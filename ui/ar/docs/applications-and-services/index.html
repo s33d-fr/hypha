@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التطبيقات والخدمات: PHP-FPM وVarnish وSquid وGunicorn وPowerDNS وOpenLDAP وKeycloak وNexus وHarbor وCeph… · HYPHA</title>
+<meta name="description" content="مجسّات مخصصة في وكيل HYPHA لـ PHP-FPM وGunicorn وVarnish وSquid وLighttpd وSupervisor وFluentd وPowerDNS (الخادم الموثوق وRecursor) وOpenLDAP وKeycloak وSonatype Nexus وHarbor وZooKeeper وCeph: الإعدادات والصلاحيات والمقاييس والفحوص.">
+<link rel="canonical" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="التطبيقات والخدمات: PHP-FPM وVarnish وSquid وGunicorn وPowerDNS وOpenLDAP وKeycloak وNexus وHarbor وCeph…">
+<meta property="og:description" content="مجسّات مخصصة في وكيل HYPHA لـ PHP-FPM وGunicorn وVarnish وSquid وLighttpd وSupervisor وFluentd وPowerDNS (الخادم الموثوق وRecursor) وOpenLDAP وKeycloak وSonatype Nexus وHarbor وZooKeeper وCeph: الإعدادات والصلاحيات والمقاييس والفحوص.">
+<meta property="og:url" content="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الوثائق", "item": "https://hypha.s33d.fr/ar/docs/"}, {"@type": "ListItem", "position": 2, "name": "التطبيقات والخدمات: PHP-FPM وVarnish وSquid وGunicorn وPowerDNS وOpenLDAP وKeycloak وNexus وHarbor وCeph…", "item": "https://hypha.s33d.fr/ar/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">الانتقال إلى المحتوى</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/pricing/">الأسعار</a><a href="/ar/faq/" class="hide-sm">الأسئلة الشائعة</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">AR</span><select data-langues aria-label="اللغة"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it">Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar" selected>العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option></select></label><a class="btn" href="/">تسجيل الدخول</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>فهرس الوثائق</summary><h2>البدء</h2><ul><li><a href="/ar/docs/">نظرة عامة</a></li><li><a href="/ar/docs/getting-started/">البدء</a></li><li><a href="/ar/docs/videos/">الفيديوهات</a></li></ul><h2>تثبيت الوكيل</h2><ul><li><a href="/ar/docs/agent-linux/">Linux</a></li><li><a href="/ar/docs/agent-windows/">Windows</a></li><li><a href="/ar/docs/agent-docker/">Docker</a></li><li><a href="/ar/docs/kubernetes/">Kubernetes</a></li><li><a href="/ar/docs/configuration/">إعدادات الوكيل</a></li><li><a href="/ar/docs/fleet/">الأسطول والتحديثات</a></li></ul><h2>التكاملات</h2><ul><li><a href="/ar/docs/integrations/">النظام والويب والبريد</a></li><li><a href="/ar/docs/databases/">قواعد البيانات</a></li><li><a href="/ar/docs/snmp/">SNMP</a></li><li><a href="/ar/docs/cloud/">السحابات</a></li><li><a href="/ar/docs/virtualization/">المحاكاة الافتراضية</a></li><li><a href="/ar/docs/generic-collection/">OpenMetrics والإضافات وsyslog</a></li><li><a href="/ar/docs/syslog-devices/">الأجهزة (syslog)</a></li><li><a href="/ar/docs/applications-and-services/" aria-current="page">التطبيقات والخدمات</a></li><li><a href="/ar/docs/prometheus-software/">برامج Prometheus</a></li><li><a href="/ar/docs/windows/">Windows</a></li><li><a href="/ar/docs/ai-and-gpu/">الذكاء الاصطناعي وGPU</a></li><li><a href="/ar/docs/ci-forges-and-business-apps/">CI والمنصات وتطبيقات الأعمال</a></li><li><a href="/ar/docs/self-hosted-apps/">التطبيقات المستضافة ذاتيًا</a></li><li><a href="/ar/docs/network-storage-backups/">الشبكة والتخزين والنسخ الاحتياطي</a></li></ul><h2>المراقبة</h2><ul><li><a href="/ar/docs/metrics/">المقاييس ولوحات المعلومات</a></li><li><a href="/ar/docs/logs/">السجلات</a></li><li><a href="/ar/docs/traces/">التتبعات وOpenTelemetry</a></li><li><a href="/ar/docs/synthetics/">الاختبارات الاصطناعية</a></li></ul><h2>التنبيه والتصرف</h2><ul><li><a href="/ar/docs/monitors/">المراقبون</a></li><li><a href="/ar/docs/alerts-and-channels/">التنبيهات والقنوات</a></li><li><a href="/ar/docs/downtimes/">فترات الصيانة</a></li><li><a href="/ar/docs/incidents/">الحوادث</a></li><li><a href="/ar/docs/slos/">SLO</a></li><li><a href="/ar/docs/status-pages/">صفحات الحالة</a></li><li><a href="/ar/docs/explain-and-repair/">الشرح والإصلاح</a></li><li><a href="/ar/docs/mobile-app/">تطبيق الجوال</a></li></ul><h2>الإدارة</h2><ul><li><a href="/ar/docs/accounts-and-roles/">الحسابات والأدوار</a></li><li><a href="/ar/docs/plans-and-billing/">الخطط والفوترة</a></li><li><a href="/ar/docs/api/">API</a></li><li><a href="/ar/docs/self-hosting/">الاستضافة الذاتية</a></li><li><a href="/ar/docs/security/">الأمان</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ar/docs/">الوثائق</a> › التكاملات</div><h1>التطبيقات والخدمات: PHP-FPM وVarnish وSquid وGunicorn وPowerDNS وOpenLDAP وKeycloak وNexus وHarbor وCeph…</h1><p class="lead">يُقرأ كل برنامج عبر واجهته الأصلية (صفحة حالة، أو مقبس إدارة، أو أمر إحصاءات، أو REST API)، للقراءة فقط.</p><h2 id="principle">المبدأ<a class="anchor" href="#principle" aria-hidden="true">#</a></h2>
+<p>تتبع هذه المجسّات قواعد التكاملات الأخرى (<a href="/ar/docs/integrations/">النظام والويب والبريد</a>): في الوضع <code>auto</code>، يُفعّل المجسّ نفسه إذا استجاب برنامجه على عنوانه المعتاد؛ أما التي تحتاج إلى حساب أو مفتاح أو عنوان بلا قيمة افتراضية فلا تبدأ إلا بعد أن تُعطاه. وبعد أن يُرى البرنامج، يصبح فحص <code>&lt;name&gt;.can_connect</code> الخاص به حرجًا إذا توقف عن الاستجابة. وتتحول العدّادات التراكمية إلى فروق لكل فاصل. وتُصرَّح بعدة أهداف لمجسّ واحد بـ <code>instances</code> (<a href="/ar/docs/configuration/">الإعدادات</a>).</p>
+<p>لكل مجسّ <a href="/ar/docs/monitors/">قوالب مراقبيه</a> ولوحة معلوماته الجاهزة (<strong>لوحات المعلومات › الفهرس</strong>).</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>يتحدث الوكيل FastCGI مباشرة مع مقبس المجمّع ويقرأ صفحة حالته: فلا توجد صفحة تُفتح في خادم الويب. دون إعدادات، يُقرأ كل مقبس <code>/run/php/php*-fpm.sock</code> أو <code>/run/php-fpm/*.sock</code>، مجمّع واحد لكل مقبس. في إعدادات كل مجمّع:</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>المقاييس (الوسم <code>pool</code>): العمليات النشطة والخاملة والإجمالية، ونسبة الانشغال (<code>php_fpm.processes.usage</code>)، وطابور الاستماع (<code>php_fpm.listen_queue.size</code>)، والطلبات المقبولة والبطيئة، وبلوغ حد <code>pm.max_children</code> (<code>php_fpm.processes.max_reached</code>). الفحصان <code>php_fpm.can_connect</code> و<code>php_fpm.can_ping</code>. ويبقى مجمّع وُجد دون صفحة حالة &quot;غير نشط&quot; (يقول <code>hypha-agent status</code> ذلك)، دون تنبيه.</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>يتعرف الوكيل على مديري Gunicorn (master) في <code>/proc</code> (العنوان <code>gunicorn: master [name]</code> عند تثبيت setproctitle، وإلا <code>--name</code> أو وحدة WSGI في سطر الأوامر) ويحسب عمالهم (workers)، المشغولين أو الخاملين (<code>gunicorn.worker_processes</code>، والوسمان <code>app</code> و<code>state</code>). فحص <code>gunicorn.is_running</code>: حرج إذا لم يبقَ لتطبيق سبق رؤيته (أو مدرج في <code>apps</code>) مدير أو عامل.</p>
+<p>تأتي الطلبات من StatsD الأصلي في Gunicorn، الذي يستقبله الوكيل:</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>مقاييس StatsD في Gunicorn: <code>gunicorn.requests</code> و<code>gunicorn.request.duration</code> و<code>gunicorn.request.status.&lt;code&gt;</code> و<code>gunicorn.workers</code> و<code>gunicorn.log.error</code>.</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code> (صيغ Varnish 6.5 وما بعده، والأقدم)، وسلامة الخوادم الخلفية عبر <code>varnishadm backend.list -j</code>. لـ Varnish في حاوية أو نسخة مسمّاة:</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>المقاييس: طلبات العملاء، وإصابات الذاكرة المؤقتة، والتمريرات (passes) والإخفاقات، ومعدل الإصابة (<code>varnish.cache_hit_rate</code>)، والكائنات، وانتهاءات الصلاحية والطرد (<code>varnish.n_lru_nuked</code>)، والجلسات المُسقطة، وخيوط العمل، والاتصالات، والطلبات والإخفاقات لكل خادم خلفي، والتخزين المستخدم والحر. فحص <code>varnish.backend_healthy</code> واحد لكل خادم خلفي (حرج عندما يفشل في مجسّاته). ودون الوصول إلى سر <code>varnishadm</code>، لا تُقرأ سلامة الخوادم الخلفية ويستمر الباقي.</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>صفحات مدير الذاكرة المؤقتة التي يقدّمها Squid على منفذه الخاص (<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code> و<code>info</code>)؛ وتكفي الإعدادات الافتراضية (<code>http_access allow localhost manager</code>) من الجهاز نفسه. ويُعطى <code>cachemgr_passwd</code> على شكل <code>password</code>.</p>
+<p>المقاييس: طلبات العملاء، والإصابات، والأخطاء، والكيبيبايت المتبادلة مع العملاء والخوادم، ومعدل الإصابة (<code>squid.cachemgr.client_http.hit_rate</code>)، والطلبات المجهَضة، والعملاء، وواصفات الملفات المستخدمة والقصوى، والتخزين.</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p>صفحة <code>mod_status</code> (<code>status.status-url = &quot;/server-status&quot;</code>)، تُقرأ بصيغة <code>?auto</code>. ولأن المنفذ 80 في المضيف يعود عادة إلى Apache أو nginx، يُعطى العنوان:</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>المقاييس: الطلبات والبايتات (الإجماليات، وفي الثانية)، والاتصالات النشطة والخاملة، ومدة التشغيل.</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>واجهة XML-RPC في Supervisor، عبر مقبس Unix في <code>[unix_http_server]</code> (يُعثر عليه تلقائيًا في <code>/run/supervisor.sock</code> و<code>/var/run/supervisor.sock</code>…) أو <code>[inet_http_server]</code> (<code>url: http://127.0.0.1:9001/RPC2</code> و<code>username</code> و<code>password</code>). والمقبس تحت <code>/tmp</code> غير مرئي للوكيل (<code>PrivateTmp</code> في وحدة systemd الخاصة به): ضعه تحت <code>/run</code>.</p>
+<p>فحص <code>supervisord.process.status</code> واحد لكل برنامج: RUNNING سليم، وSTARTING مجهول، وSTOPPED تحذير، وFATAL وEXITED وBACKOFF حرجة، مع السبب الذي يعطيه Supervisor. المقاييس: البرامج حسب الحالة، ومدة تشغيل كل منها.</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>إضافة <code>monitor_agent</code> في Fluentd:</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>لكل إضافة (الوسوم <code>plugin_id</code> و<code>type</code> و<code>plugin_category</code>): القطع والبايتات في الطابور، والمساحة الحرة في المخزن المؤقت (<code>fluentd.buffer_available_buffer_space_ratios</code>)، وإعادات المحاولة، والسجلات المُصدَرة والمكتوبة، والتراجعات، وعمليات التفريغ البطيئة. سمِّ كل إضافة (<code>@id</code>): فبدونه يتغير معرّفها عند كل إعادة تشغيل لـ Fluentd.</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>واجهة API في خادم الويب المدمج، مع مفتاح API (<code>webserver=yes</code> و<code>api=yes</code> و<code>api-key=…</code>). مجسّان: <code>powerdns</code> (الخادم الموثوق، المنفذ 8081) و<code>powerdns_recursor</code> (المنفذ 8082).</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>الخادم الموثوق: استعلامات UDP وTCP، والإجابات، وزمن الاستجابة، وذاكرتا الحزم والاستعلامات المؤقتتان (معدل الإصابة)، وSERVFAIL، والمهل، والحزم التالفة، والطابور، والتوقيعات. Recursor: الأسئلة، والاستعلامات الصادرة، والإجابات حسب دلو زمن الاستجابة، والذاكرات المؤقتة ومعدل الإصابة، وSERVFAIL، وNXDOMAIN، والمهل، والاستعلامات المتزامنة، وزمن الاستجابة. الفحصان <code>powerdns.authoritative.security_status</code> و<code>powerdns.recursor.security_status</code>: تحذير عندما توصي PowerDNS بالترقية، وحرج عندما يكون الإصدار ضعيفًا.</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>قاعدة <code>cn=Monitor</code> في slapd: الاتصالات، والعمليات المبدوءة والمكتملة لكل نوع، والبايتات والإدخالات المرسلة، والخيوط (<code>openldap.threads</code>، والوسم <code>status</code>)، وطالبو القراءة والكتابة المنتظرون، ومدة التشغيل. يجب التصريح بقاعدة <code>monitor</code> في slapd مع وصول للقراءة لحساب الوكيل:</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>السلامة على منفذ الإدارة (<code>KC_HEALTH_ENABLED=true</code> و<code>/health/ready</code>، بما فيها قاعدة البيانات) والجلسات عبر واجهة API الإدارية. وللجلسات، عميل سري (confidential) في نطاق <code>master</code> مع &quot;Service accounts roles&quot;، يملك حساب خدمته <code>view-realm</code> و<code>view-users</code> للعميل <code>&lt;realm&gt;-realm</code> في كل نطاق مقروء:</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>المقاييس: <code>keycloak.health.ready</code>، والجلسات النشطة وغير المتصلة (offline) لكل نطاق ولكل عميل، والمستخدمون لكل نطاق. الفحصان <code>keycloak.can_connect</code> (DOWN: حرج، مع الفحوص الفاشلة) و<code>keycloak.admin_api</code>. ولا تُنشر مقاييس JVM وHTTP الخاصة بـ Keycloak إلا بتنسيق Prometheus (<code>/metrics</code>): اقرأها بـ <a href="/ar/docs/generic-collection/">قارئ OpenMetrics</a>.</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>واجهة REST: التوافر (<code>/service/rest/v1/status</code>) وإمكانية الكتابة (<code>nexus.writable</code>، حرج عندما يكون للقراءة فقط) دون حساب؛ ومع حساب يملك دوره <code>nx-metrics-all</code> و<code>nx-blobstores-read</code>: فحوص سلامة النظام (<code>nexus.health</code>، تحذير مع أسماء الفحوص الفاشلة)، وكومة JVM، والخيوط، وطلبات HTTP والاستجابات لكل فئة، وزمن الاستجابة، وحجم مخازن blob ومساحتها الحرة.</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0: سلامة كل مكوّن (<code>harbor.component</code>، دون حاجة إلى حساب) والكل (<code>harbor.status</code>)، والإصدار وعلم القراءة فقط؛ ومع حساب مسؤول: المشاريع، والمستودعات، والتخزين المستهلك، وقرص السجل registry (<code>harbor.disk.usage</code>).</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p>أوامر الأحرف الأربعة <code>mntr</code> و<code>ruok</code> على <code>127.0.0.1:2181</code>. ومنذ ZooKeeper 3.5 يجب إدراجها في <code>4lw.commands.whitelist=mntr,ruok,srvr</code> (<code>ZOO_4LW_COMMANDS_WHITELIST</code> في صورة Docker الرسمية). المقاييس: أزمنة الاستجابة، والطلبات المعلقة، والاتصالات، وznodes، والمراقبات (watches)، والمؤقتة (ephemerals)، وحجم البيانات، وواصفات الملفات، والتابعون والتابعون المتزامنون (على القائد)، والحزم، والدور (<code>zookeeper.server_state</code>). الفحصان <code>zookeeper.can_connect</code> و<code>zookeeper.ruok</code>.</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p><code>ceph status</code> و<code>ceph df</code> بتنسيق JSON، على عقدة من العنقود مع أداة <code>ceph</code> وحلقة مفاتيح مقروءة؛ وفي الوضع التلقائي، فقط عند وجود <code>/etc/ceph/ceph.conf</code>. ويكفي عميل للقراءة فقط (<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>):</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>المقاييس (الوسم <code>ceph_fsid</code>): المراقِبات (monitors) والنصاب، وOSDs العاملة والمشمولة، ومجموعات التوزيع (placement groups) حسب الحالة ونسبة active+clean، والسعة والاستخدام، والإنتاجية والعمليات، واستخدام كل مجمّع (pool) ومساحته المتاحة. فحص <code>ceph.overall_status</code>: HEALTH_WARN تحذير، وHEALTH_ERR حرج، مع فحوص السلامة غير المكتومة. ويكفي وكيل واحد لكل عنقود.</p><p class="updated">آخر تحديث: 20 نوفمبر 2026</p><nav class="pager" aria-label="pages"><a href="/ar/docs/syslog-devices/"><small>السابق</small>الأجهزة (syslog)</a><a href="/ar/docs/prometheus-software/" style="text-align:right"><small>التالي</small>برامج Prometheus</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA، منتج من S33D. مستضاف في فرنسا على البنية التحتية الخاصة بـ S33D.</span><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/pricing/">الأسعار</a><a href="/ar/faq/">الأسئلة الشائعة</a><a href="/ar/legal-notice/">إشعار قانوني</a><a href="/ar/terms/">شروط البيع</a><a href="/ar/privacy/">الخصوصية</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u0646\u0633\u062e",d="\u062a\u0645 \u0627\u0644\u0646\u0633\u062e";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

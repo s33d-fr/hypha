@@ -58,9 +58,32 @@ def normalize_lang(lang) -> str:
     return primary if _LANG_RE.match(primary) else "fr"
 
 
+# Langues de l'interface hors français et anglais : nom de la langue et titres exacts des quatre parties
+# (laissé libre, le modèle garde souvent les titres anglais ; « Correctif » sert aussi aux gestes proposés).
+TITLES = {
+    "es": ("Spanish", ("Qué ocurre", "Causa probable", "Corrección", "Evitar que se repita")),
+    "de": ("German", ("Was passiert", "Wahrscheinliche Ursache", "Korrektur", "Wiederholung vermeiden")),
+    "it": ("Italian", ("Cosa succede", "Causa probabile", "Correzione", "Evitare che si ripeta")),
+    "pt": ("European Portuguese", ("O que se passa", "Causa provável", "Correção", "Evitar a repetição")),
+    "pl": ("Polish", ("Co się dzieje", "Prawdopodobna przyczyna", "Naprawa", "Zapobieganie powtórzeniom")),
+    "el": ("Greek", ("Τι συμβαίνει", "Πιθανή αιτία", "Διόρθωση", "Αποφυγή επανάληψης")),
+    "ar": ("Modern Standard Arabic", ("ما الذي يحدث", "السبب المحتمل", "الإصلاح", "منع التكرار")),
+    "zh": ("Simplified Chinese", ("发生了什么", "可能原因", "修复", "防止再次发生")),
+}
+EN_TITLES = "## What is happening\n## Probable cause\n## Fix\n## Preventing recurrence\n"
+
+
 def system_prompt(lang: str) -> str:
     if lang in SYSTEM:
         return SYSTEM[lang]
+    if lang in TITLES:
+        name, (t1, t2, t3, t4) = TITLES[lang]
+        return (SYSTEM["en"]
+                .replace("Answer in English",
+                         f"Answer entirely in {name} (the language whose ISO 639 code is \"{lang}\"), "
+                         "with exactly these titles")
+                .replace(EN_TITLES, f"## {t1}\n## {t2}\n## {t3}\n## {t4}\n")
+                .replace('In "Probable cause"', f'In "{t2}"').replace('In "Fix"', f'In "{t3}"'))
     # Autre langue : la consigne anglaise, avec l'ordre de répondre dans la langue demandée,
     # titres des quatre parties traduits.
     return SYSTEM["en"].replace(

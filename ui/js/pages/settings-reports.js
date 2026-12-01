@@ -1,6 +1,6 @@
 // Réglages › Rapports programmés (§ 22) : liste, création, aperçu dans un cadre isolé, envoi immédiat.
 import { h, clear, icon } from '../dom.js';
-import { t, tn } from '../i18n.js';
+import { t, tn, getLang } from '../i18n.js';
 import { get, post, put, del, asList, isAbort } from '../api.js';
 import { fmtDateTime, fmtRel, fmtDuration, toMs } from '../format.js';
 import { panel, empty, field, select, modal, toast, confirmDialog, errorMessage, errorState, loading } from '../components/ui.js';
@@ -32,7 +32,7 @@ function previewDialog(rep, ctx) {
   const m = modal({ title: t('rep.preview_title', { name: rep.name || '' }), body, wide: true,
     actions: [h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, t('action.close')),
       canWrite(ctx.me) ? h('button', { class: 'btn primary', type: 'button', onclick: async () => { m.close(); await sendNow(rep, ctx); } }, icon('send', 13), t('rep.send_now')) : null].filter(Boolean) });
-  get('/reports/' + encodeURIComponent(rep.id) + '/preview', null, { signal: ctx.signal }).then((html) => {
+  get('/reports/' + encodeURIComponent(rep.id) + '/preview', { lang: getLang() }, { signal: ctx.signal }).then((html) => {
     clear(body);
     const text = typeof html === 'string' ? html : (html && (html.html || html.preview)) || '';
     if (!text) { body.appendChild(empty(null, t('rep.preview_empty'))); return; }

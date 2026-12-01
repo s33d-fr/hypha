@@ -74,7 +74,7 @@ func New(cfg config.IntegrationsConfig, d Deps) *Runner {
 		newPostgres(cfg.Postgres, d), newHAProxy(cfg.HAProxy), newNginx(cfg.Nginx),
 		newApache(cfg.Apache), newBind(cfg.Bind), newPostfix(cfg.Postfix), newDovecot(cfg.Dovecot),
 		newOpenVPN(cfg.OpenVPN), newFail2ban(cfg.Fail2ban), newX509(cfg.X509), newSMART(cfg.SMART),
-		newHwmon(cfg.Hwmon), newNTP(cfg.NTP), newVirtualBox(cfg.VirtualBox),
+		newHwmon(cfg.Hwmon), newNTP(cfg.NTP), newVirtualBox(cfg.VirtualBox, d),
 		newSystemdTimers(cfg.SystemdTimers), newUpdatesIntegration(cfg.Updates, d.Updates), newRspamd(cfg.Rspamd),
 		newVSphere(cfg.VSphere, d),
 		// § 50 : entrée principale nommée = étiquetée comme ses instances.

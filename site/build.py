@@ -18,7 +18,11 @@ from datetime import date
 ICI = os.path.dirname(os.path.abspath(__file__))
 UI = os.path.join(os.path.dirname(ICI), "ui")
 SITE = "https://hypha.s33d.fr"
-LANGS = ("fr", "en")
+LANGS = ("fr", "en", "es", "de", "it", "pt", "pl", "el", "ar", "zh")
+NOMS = {"fr": "Français", "en": "English", "es": "Español", "de": "Deutsch", "it": "Italiano", "pt": "Português",
+        "pl": "Polski", "el": "Ελληνικά", "ar": "العربية", "zh": "中文"}
+LOCALES_OG = {"fr": "fr_FR", "en": "en_GB", "es": "es_ES", "de": "de_DE", "it": "it_IT", "pt": "pt_PT", "pl": "pl_PL",
+              "el": "el_GR", "ar": "ar_AR", "zh": "zh_CN"}
 
 TXT = {
     "fr": {
@@ -42,10 +46,28 @@ TXT = {
 }
 
 # Sections de la documentation, dans l'ordre du sommaire ; chaque page déclare la sienne (section:).
+TXT["es"] = {"skip": "Ir al contenido", "docs": "Documentación", "pricing": "Precios", "faq": "Preguntas frecuentes", "login": "Iniciar sesión", "by": "de S33D", "menu": "Índice de la documentación", "home": "Inicio", "prev": "Anterior", "next": "Siguiente", "updated": "Actualizado: {d}", "foot_product": "HYPHA, un producto de S33D. Alojado en Francia, en la infraestructura propia de S33D.", "legal": "Aviso legal", "terms": "Condiciones de venta", "privacy": "Privacidad", "copy": "Copiar", "copied": "Copiado", "transcript": "Lo que muestra el vídeo", "video_fallback": "Tu navegador no puede reproducir este vídeo.", "download": "Descargar el vídeo (MP4)", "langue": "Idioma"}
+TXT["de"] = {"skip": "Zum Inhalt springen", "docs": "Dokumentation", "pricing": "Preise", "faq": "FAQ", "login": "Anmelden", "by": "von S33D", "menu": "Inhalt der Dokumentation", "home": "Startseite", "prev": "Zurück", "next": "Weiter", "updated": "Aktualisiert: {d}", "foot_product": "HYPHA, ein Produkt von S33D. In Frankreich gehostet, auf der eigenen Infrastruktur von S33D.", "legal": "Impressum", "terms": "Verkaufsbedingungen", "privacy": "Datenschutz", "copy": "Kopieren", "copied": "Kopiert", "transcript": "Was das Video zeigt", "video_fallback": "Ihr Browser kann dieses Video nicht abspielen.", "download": "Video herunterladen (MP4)", "langue": "Sprache"}
+TXT["it"] = {"skip": "Vai al contenuto", "docs": "Documentazione", "pricing": "Prezzi", "faq": "FAQ", "login": "Accedi", "by": "di S33D", "menu": "Indice della documentazione", "home": "Home", "prev": "Precedente", "next": "Successiva", "updated": "Aggiornato: {d}", "foot_product": "HYPHA, un prodotto di S33D. Ospitato in Francia, sull’infrastruttura propria di S33D.", "legal": "Note legali", "terms": "Condizioni di vendita", "privacy": "Privacy", "copy": "Copia", "copied": "Copiato", "transcript": "Cosa mostra il video", "video_fallback": "Il tuo browser non riesce a riprodurre questo video.", "download": "Scarica il video (MP4)", "langue": "Lingua"}
+TXT["pt"] = {"skip": "Ir para o conteúdo", "docs": "Documentação", "pricing": "Preços", "faq": "Perguntas frequentes", "login": "Iniciar sessão", "by": "da S33D", "menu": "Índice da documentação", "home": "Início", "prev": "Anterior", "next": "Seguinte", "updated": "Atualizado: {d}", "foot_product": "HYPHA, um produto da S33D. Alojado em França, na infraestrutura própria da S33D.", "legal": "Informação legal", "terms": "Condições de venda", "privacy": "Privacidade", "copy": "Copiar", "copied": "Copiado", "transcript": "O que o vídeo mostra", "video_fallback": "O seu navegador não consegue reproduzir este vídeo.", "download": "Transferir o vídeo (MP4)", "langue": "Idioma"}
+TXT["pl"] = {"skip": "Przejdź do treści", "docs": "Dokumentacja", "pricing": "Cennik", "faq": "FAQ", "login": "Zaloguj się", "by": "od S33D", "menu": "Spis treści dokumentacji", "home": "Strona główna", "prev": "Poprzednia", "next": "Następna", "updated": "Aktualizacja: {d}", "foot_product": "HYPHA, produkt S33D. Hostowany we Francji, na własnej infrastrukturze S33D.", "legal": "Nota prawna", "terms": "Warunki sprzedaży", "privacy": "Prywatność", "copy": "Kopiuj", "copied": "Skopiowano", "transcript": "Co pokazuje film", "video_fallback": "Twoja przeglądarka nie odtworzy tego filmu.", "download": "Pobierz film (MP4)", "langue": "Język"}
+TXT["el"] = {"skip": "Μετάβαση στο περιεχόμενο", "docs": "Τεκμηρίωση", "pricing": "Τιμές", "faq": "Συχνές ερωτήσεις", "login": "Σύνδεση", "by": "από την S33D", "menu": "Περιεχόμενα της τεκμηρίωσης", "home": "Αρχική", "prev": "Προηγούμενη", "next": "Επόμενη", "updated": "Ενημέρωση: {d}", "foot_product": "HYPHA, ένα προϊόν της S33D. Φιλοξενείται στη Γαλλία, στη δική της υποδομή της S33D.", "legal": "Νομική σημείωση", "terms": "Όροι πώλησης", "privacy": "Απόρρητο", "copy": "Αντιγραφή", "copied": "Αντιγράφηκε", "transcript": "Τι δείχνει το βίντεο", "video_fallback": "Το πρόγραμμα περιήγησής σας δεν μπορεί να αναπαράγει αυτό το βίντεο.", "download": "Λήψη του βίντεο (MP4)", "langue": "Γλώσσα"}
+TXT["ar"] = {"skip": "الانتقال إلى المحتوى", "docs": "الوثائق", "pricing": "الأسعار", "faq": "الأسئلة الشائعة", "login": "تسجيل الدخول", "by": "من S33D", "menu": "فهرس الوثائق", "home": "الرئيسية", "prev": "السابق", "next": "التالي", "updated": "آخر تحديث: {d}", "foot_product": "HYPHA، منتج من S33D. مستضاف في فرنسا على البنية التحتية الخاصة بـ S33D.", "legal": "إشعار قانوني", "terms": "شروط البيع", "privacy": "الخصوصية", "copy": "نسخ", "copied": "تم النسخ", "transcript": "ما يعرضه الفيديو", "video_fallback": "لا يستطيع متصفحك تشغيل هذا الفيديو.", "download": "تنزيل الفيديو (MP4)", "langue": "اللغة"}
+TXT["zh"] = {"skip": "跳到内容", "docs": "文档", "pricing": "价格", "faq": "常见问题", "login": "登录", "by": "S33D 出品", "menu": "文档目录", "home": "首页", "prev": "上一页", "next": "下一页", "updated": "更新于：{d}", "foot_product": "HYPHA，S33D 的产品。托管于法国，运行在 S33D 自有的基础设施上。", "legal": "法律声明", "terms": "销售条款", "privacy": "隐私", "copy": "复制", "copied": "已复制", "transcript": "视频内容", "video_fallback": "您的浏览器无法播放此视频。", "download": "下载视频（MP4）", "langue": "语言"}
+TXT["fr"]["langue"], TXT["en"]["langue"] = "Langue", "Language"
+
 SECTIONS = {
     "fr": ["Démarrer", "Installer l'agent", "Intégrations", "Observer", "Alerter et agir", "Administrer"],
     "en": ["Get started", "Install the agent", "Integrations", "Observe", "Alert and act", "Administer"],
 }
+SECTIONS["es"] = ["Empezar", "Instalar el agente", "Integraciones", "Observar", "Alertar y actuar", "Administrar"]
+SECTIONS["de"] = ["Erste Schritte", "Agent installieren", "Integrationen", "Beobachten", "Alarmieren und handeln", "Verwalten"]
+SECTIONS["it"] = ["Iniziare", "Installare l’agente", "Integrazioni", "Osservare", "Avvisare e agire", "Amministrare"]
+SECTIONS["pt"] = ["Começar", "Instalar o agente", "Integrações", "Observar", "Alertar e agir", "Administrar"]
+SECTIONS["pl"] = ["Pierwsze kroki", "Instalacja agenta", "Integracje", "Obserwacja", "Alerty i działania", "Administracja"]
+SECTIONS["el"] = ["Ξεκινήστε", "Εγκατάσταση του agent", "Ενσωματώσεις", "Παρατήρηση", "Ειδοποιήσεις και ενέργειες", "Διαχείριση"]
+SECTIONS["ar"] = ["البدء", "تثبيت الوكيل", "التكاملات", "المراقبة", "التنبيه والتصرف", "الإدارة"]
+SECTIONS["zh"] = ["入门", "安装 Agent", "集成", "观测", "告警与处置", "管理"]
 
 # Vidéos servies sous /media/videos/ ; durée en secondes (ISO 8601 dans les données structurées).
 VIDEOS = json.load(open(os.path.join(ICI, "videos", "videos.json"), encoding="utf-8"))
@@ -124,13 +146,23 @@ def markdown(src, ctx):
             flush()
             level, text = len(m.group(1)), m.group(2)
             ident = slugify(text)
+            # Page traduite : ancre du titre anglais de même rang (les liens « #… » des traductions la visent) ;
+            # elle remplace « section-N » d'un titre non latin et s'ajoute sinon en seconde ancre.
+            alias = ctx["alias"].pop(0) if ctx.get("alias") else None
+            if alias and ident == "section" and alias not in ctx["ids"]:
+                ident, alias = alias, None
             n, base = 2, ident
             while ident in ctx["ids"]:
                 ident = f"{base}-{n}"; n += 1
             ctx["ids"].add(ident)
+            ctx.setdefault("ordre", []).append(ident)
+            second = ""
+            if alias and alias != ident and alias not in ctx["ids"]:
+                ctx["ids"].add(alias)
+                second = f'<span id="{alias}" aria-hidden="true"></span>'
             if level == 2:
                 toc.append((ident, text))
-            out.append(f'<h{level} id="{ident}">{inline(text)}<a class="anchor" href="#{ident}" aria-hidden="true">#</a></h{level}>')
+            out.append(f'<h{level} id="{ident}">{second}{inline(text)}<a class="anchor" href="#{ident}" aria-hidden="true">#</a></h{level}>')
             i += 1
             continue
         m = re.match(r"^\{\{video:([a-z0-9-]+)\}\}$", st)
@@ -212,14 +244,15 @@ def video_block(vid, ctx):
     v = VIDEOS[vid]
     lang = ctx["lang"]
     t = TXT[lang]
-    base = f"/media/videos/{vid}-{lang}"
-    steps = "".join(f"<li>{esc(s)}</li>" for s in v["steps"][lang])
+    vl = lang if lang in v["steps"] else "en"
+    base = f"/media/videos/{vid}-{vl}"
+    steps = "".join(f"<li>{esc(s)}</li>" for s in v["steps"][vl])
     ctx.setdefault("videos", []).append(vid)
     return (f'<figure class="video" id="video-{vid}"><video controls preload="none" playsinline poster="{base}.jpg" '
             f'width="1280" height="720"><source src="{base}.mp4" type="video/mp4">'
             f'<source src="{base}.webm" type="video/webm">{esc(t["video_fallback"])} '
             f'<a href="{base}.mp4">{esc(t["download"])}</a></video>'
-            f'<figcaption><strong>{esc(v["title"][lang])}</strong> · {v["duration"]} s</figcaption>'
+            f'<figcaption><strong>{esc(v["title"][vl])}</strong> · {v["duration"]} s</figcaption>'
             f'<details><summary>{esc(t["transcript"])}</summary><ol>{steps}</ol></details></figure>')
 
 
@@ -229,6 +262,8 @@ def read_pages():
     pages = []
     for lang in LANGS:
         folder = os.path.join(ICI, "pages", lang)
+        if not os.path.isdir(folder):
+            continue
         for name in sorted(os.listdir(folder)):
             if not name.endswith(".md"):
                 continue
@@ -260,8 +295,13 @@ def theme_script():
 def page_html(p, pages, by_id):
     lang = p["lang"]
     t = TXT[lang]
-    other = by_id.get((p["id"], "en" if lang == "fr" else "fr"))
+    versions = {l: by_id[(p["id"], l)] for l in LANGS if (p["id"], l) in by_id}
     ctx = {"ids": set(), "lang": lang}
+    en_page = by_id.get((p["id"], "en"))
+    if lang not in ("fr", "en") and en_page:
+        ctx_en = {"ids": set(), "lang": "en"}
+        markdown(en_page["body"], ctx_en)
+        ctx["alias"] = list(ctx_en.get("ordre", []))
     body, toc = markdown(p["body"], ctx)
     kind = p.get("kind", "doc")
     docs = sorted([x for x in pages if x["lang"] == lang and x.get("kind", "doc") == "doc"], key=lambda x: x["order"])
@@ -269,29 +309,32 @@ def page_html(p, pages, by_id):
     url = SITE + p["path"]
 
     head = [
-        "<!doctype html>", f'<html lang="{lang}">', "<head>", '<meta charset="utf-8">',
+        "<!doctype html>", f'<html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}">', "<head>", '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{esc(p['title'])}{'' if p['title'].startswith('HYPHA') else ' · HYPHA'}</title>",
         f'<meta name="description" content="{esc(p["description"])}">',
         f'<link rel="canonical" href="{url}">',
     ]
-    if other:
-        fr, en = (p, other) if lang == "fr" else (other, p)
-        head += [f'<link rel="alternate" hreflang="fr" href="{SITE}{fr["path"]}">',
-                 f'<link rel="alternate" hreflang="en" href="{SITE}{en["path"]}">',
-                 f'<link rel="alternate" hreflang="x-default" href="{SITE}{fr["path"]}">']
+    if len(versions) > 1:
+        head += [f'<link rel="alternate" hreflang="{l}" href="{SITE}{q["path"]}">' for l, q in versions.items()]
+        defaut = versions.get("fr") or versions.get("en") or p
+        head.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{defaut["path"]}">')
     head += [
         '<meta name="color-scheme" content="dark light">',
         f'<meta property="og:title" content="{esc(p["title"])}">',
         f'<meta property="og:description" content="{esc(p["description"])}">',
         f'<meta property="og:url" content="{url}">', '<meta property="og:type" content="website">',
-        f'<meta property="og:locale" content="{"fr_FR" if lang == "fr" else "en_GB"}">',
+        f'<meta property="og:locale" content="{LOCALES_OG.get(lang, "en_GB")}">',
         '<meta property="og:site_name" content="HYPHA">',
         '<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">',
         '<link rel="stylesheet" href="/assets/css/site.css">', theme_script(),
+        # Décor de Noël de la charte S33D (du 20/11 au 6/01) : guirlande sous la barre, étoile sur le logo.
+        '<link rel="stylesheet" href="/assets/noel/noel.css">',
+        '<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>',
+        "<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>",
     ]
     if ctx.get("videos"):
-        head.append(f'<meta property="og:image" content="{SITE}/media/videos/{ctx["videos"][0]}-{lang}.jpg">')
+        head.append(f'<meta property="og:image" content="{SITE}/media/videos/{ctx["videos"][0]}-{lang if lang in ("fr", "en") else "en"}.jpg">')
     for block in structured(p, ctx, special, url):
         head.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False) + "</script>")
     head.append("</head>")
@@ -303,15 +346,20 @@ def page_html(p, pages, by_id):
         cur = ' aria-current="page"' if (key == p["id"] or (key == "docs" and kind == "doc")) else ""
         return f'<a href="{target["path"]}"{cur}{extra}>{esc(label)}</a>'
 
-    lang_href = other["path"] if other else ("/en/docs/" if lang == "fr" else "/docs/")
+    accueils = {x["lang"]: x["path"] for x in pages if x["id"] == "docs"}
+    choix = "".join(
+        f'<option value="{(versions.get(l) or {}).get("path") or accueils.get(l) or accueils.get("en", "/en/docs/")}" lang="{l}"'
+        f'{" selected" if l == lang else ""}>{NOMS[l]}</option>' for l in LANGS if l in accueils or l in versions)
     hide_sm = ' class="hide-sm"'
     top = (f'<a class="skip" href="#contenu">{esc(t["skip"])}</a>'
            f'<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA">'
-           f'<img src="/assets/img/hypha.svg" alt="" width="28" height="28"><span>HYPHA<small>{esc(t["by"])}</small></span></a>'
+           f'<span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span>'
+           f'<span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a>'
            f'<nav aria-label="HYPHA">{nav_link("docs", t["docs"])}{nav_link("pricing", t["pricing"])}'
            f'{nav_link("faq", t["faq"], hide_sm)}'
-           f'<a class="lang" href="{lang_href}" hreflang="{"en" if lang == "fr" else "fr"}" data-lang="{"en" if lang == "fr" else "fr"}" '
-           f'title="{esc(t["other"])}">{t["other_code"]}</a>'
+           f'<label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
+           f'<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">{lang.upper()}</span>'
+           f'<select data-langues aria-label="{esc(t["langue"])}">{choix}</select></label>'
            f'<a class="btn" href="/">{esc(t["login"])}</a></nav></div></header>')
 
     if kind == "doc":
@@ -344,7 +392,7 @@ def page_html(p, pages, by_id):
     lead = f'<p class="lead">{inline(p["lead"])}</p>' if p.get("lead") else ""
     main = (f'<div class="{wrap_cls}">{side_html}<main class="doc" id="contenu">{crumbs}<h1>{esc(p["title"])}</h1>{lead}'
             f"{body}{updated}{pager}</main></div>")
-    foot = (f'<footer class="foot"><div class="foot-in"><span class="grow">{esc(t["foot_product"])}</span>'
+    foot = (f'<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · {esc(t["foot_product"])}</span>'
             + "".join(nav_link(k, lab) for k, lab in (("docs", t["docs"]), ("pricing", t["pricing"]), ("faq", t["faq"]),
                                                        ("legal", t["legal"]), ("terms", t["terms"]), ("privacy", t["privacy"])))
             + '<a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>')
@@ -354,8 +402,10 @@ def page_html(p, pages, by_id):
               "navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;"
               "setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});"
               "var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');"
-              "document.querySelectorAll('a[data-lang]').forEach(function(a){a.addEventListener('click',function(){"
-              "try{localStorage.setItem('hypha.lang',a.getAttribute('data-lang'))}catch(e){}})});"
+              "document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){"
+              "var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}"
+              "var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'"
+              "+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});"
               "})();</script>")
     return "\n".join(head) + f"\n<body>\n{top}\n{main}\n{foot}\n{script}\n</body>\n</html>\n"
 
@@ -364,10 +414,27 @@ def fmt_date(iso, lang):
     if not iso:
         return ""
     y, m, d = (int(x) for x in iso.split("-"))
-    if lang == "fr":
-        mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
-        return f"{d} {mois[m - 1]} {y}"
-    return date(y, m, d).strftime("%d %B %Y").lstrip("0")
+    mois = MOIS.get(lang)
+    if lang == "zh":
+        return f"{y}年{m}月{d}日"
+    if not mois:
+        return date(y, m, d).strftime("%d %B %Y").lstrip("0")
+    return FORMATS_DATE.get(lang, "{d} {m} {y}").format(d=d, m=mois[m - 1], y=y)
+
+
+# Mois dans une date (génitif en polonais et en grec) et ordre jour / mois / année par langue.
+MOIS = {
+    "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+    "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+    "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    "pl": ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
+    "el": ["Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου"],
+    "ar": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+}
+FORMATS_DATE = {"es": "{d} de {m} de {y}", "pt": "{d} de {m} de {y}", "de": "{d}. {m} {y}"}
 
 
 def structured(p, ctx, special, url):
@@ -386,10 +453,11 @@ def structured(p, ctx, special, url):
             for q, a in qa]})
     for vid in ctx.get("videos", []):
         v = VIDEOS[vid]
-        out.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"][lang],
-                    "description": " ".join(v["steps"][lang]), "thumbnailUrl": f"{SITE}/media/videos/{vid}-{lang}.jpg",
-                    "contentUrl": f"{SITE}/media/videos/{vid}-{lang}.mp4", "uploadDate": v["date"],
-                    "duration": f"PT{v['duration']}S", "inLanguage": lang})
+        vl = lang if lang in v["title"] else "en"   # vidéos tournées en français et en anglais seulement
+        out.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"][vl],
+                    "description": " ".join(v["steps"][vl]), "thumbnailUrl": f"{SITE}/media/videos/{vid}-{vl}.jpg",
+                    "contentUrl": f"{SITE}/media/videos/{vid}-{vl}.mp4", "uploadDate": v["date"],
+                    "duration": f"PT{v['duration']}S", "inLanguage": vl})
     if p["id"] == "pricing":
         out.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HYPHA",
                     "applicationCategory": "BusinessApplication", "operatingSystem": "Linux, Windows",
@@ -425,13 +493,14 @@ def main():
             raise SystemExit(f"{p['path']} : un chemin de page finit par /")
     for p in pages:
         write(p["path"], page_html(p, pages, by_id))
-    # Plan du site : chaque page avec sa version dans l'autre langue. Les deux entrées de
-    # l'accueil (ui/index.html et ui/en/index.html, écrites à la main) viennent en tête.
+    # Plan du site : chaque page avec sa version dans l'autre langue. Les entrées de l'accueil
+    # (ui/index.html, ui/en/index.html, ui/es/index.html…, écrites à la main) viennent en tête.
+    entrees = [("fr", "/")] + [(lg, f"/{lg}/") for lg in ("en", "es", "de", "it", "pt", "pl", "el", "ar", "zh")]
     accueil = "".join(f'<xhtml:link rel="alternate" hreflang="{lg}" href="{SITE}{u}"/>'
-                      for lg, u in (("fr", "/"), ("en", "/en/"), ("x-default", "/")))
+                      for lg, u in entrees + [("x-default", "/")])
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-          f"<url><loc>{SITE}/</loc>{accueil}</url>", f"<url><loc>{SITE}/en/</loc>{accueil}</url>"]
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    sm += [f"<url><loc>{SITE}{u}</loc>{accueil}</url>" for _, u in entrees]
     for p in sorted(pages, key=lambda x: x["path"]):
         sm.append(f"<url><loc>{SITE}{p['path']}</loc>")
         if p.get("updated"):

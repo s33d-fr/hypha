@@ -53,7 +53,7 @@ Oui : −50 % sur Pro pour les associations, l'enseignement et la recherche, sur
 
 ### Comment payer ?
 
-Par carte bancaire, sur la page sécurisée de Stripe. S33D ne voit jamais vos coordonnées bancaires. La formule Entreprise accepte le bon de commande et le mandat administratif. La souscription en ligne des formules payantes ouvre prochainement.
+Par carte bancaire, sur la page sécurisée de Stripe. S33D ne voit jamais vos coordonnées bancaires. La formule Entreprise accepte le bon de commande et le mandat administratif.
 
 ## Données et sécurité
 

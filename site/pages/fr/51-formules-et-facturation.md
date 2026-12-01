@@ -57,8 +57,6 @@ Conservation en Découverte : journaux et traces visibles 3 jours, mesures 1 jou
 3. Indiquez le courriel de facturation, le pays, et pour un professionnel la raison sociale et le numéro de TVA intracommunautaire.
 4. Le paiement se fait sur la page sécurisée de Stripe. La formule s'active dès que Stripe confirme le paiement.
 
-> La souscription en ligne des formules payantes ouvre prochainement. Découverte et Libre sont disponibles dès maintenant.
-
 ## Comment Pro est facturé
 
 - **Hôtes à l'usage réel**, comptés à l'heure, pas au pic : un hôte présent la moitié du mois compte pour un demi-hôte-mois.

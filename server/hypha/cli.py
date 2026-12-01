@@ -165,7 +165,7 @@ def main(argv=None) -> None:
     p = sub.add_parser("create-key", help="crée une clé d'API (affichée une seule fois)")
     p.add_argument("--org", required=True, help="slug de l'organisation")
     p.add_argument("--name", required=True)
-    p.add_argument("--kind", choices=("ingest", "app"), default="ingest")
+    p.add_argument("--kind", choices=("ingest", "app", "provider"), default="ingest")
     p.set_defaults(fn=_create_key)
     p = sub.add_parser("facturation", help="formule et facturation d'un espace (§ 52), réservé à S33D")
     p.add_argument("action", choices=["etat", "remise-association", "sans-remise", "formule"])

@@ -99,7 +99,22 @@ def _match(value, regex, what: str) -> str:
     return value.strip()
 
 
+CHANNEL_LANGS = ("fr", "en", "es", "de", "it", "pt", "pl", "el", "ar", "zh")
+
+
 def validate_channel(kind: str, config) -> dict:
+    """Configuration validée du canal, plus sa langue de messages (config.lang, absente = français ; le push suit
+    la langue de chaque appareil)."""
+    out = _validate_channel(kind, config)
+    lang = config.get("lang") if isinstance(config, dict) else None
+    if lang not in (None, "", "fr"):
+        if lang not in CHANNEL_LANGS or kind == "push":
+            raise ValueError(f"config.lang attendu : {'|'.join(CHANNEL_LANGS)} (sans objet pour push)")
+        out["lang"] = lang
+    return out
+
+
+def _validate_channel(kind: str, config) -> dict:
     if kind not in CHANNEL_KINDS:
         raise ValueError(f"kind attendu : {'|'.join(CHANNEL_KINDS)}")
     if not isinstance(config, dict):

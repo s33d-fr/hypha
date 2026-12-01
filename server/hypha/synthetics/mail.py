@@ -21,6 +21,7 @@ import imaplib
 import ipaddress
 import re
 import smtplib
+import socket
 import ssl
 import time
 import uuid
@@ -297,13 +298,57 @@ def _probe_message(sender: str, to: str, token: str) -> EmailMessage:
     return msg
 
 
-def _send(cfg: dict, host: str, port: int, mode: str, msg: EmailMessage, timeout: float) -> None:
+class _VettedSMTP:
+    """Mêlé à smtplib.SMTP / SMTP_SSL : la connexion part vers l'adresse vérifiée par la garde réseau,
+    jamais vers une nouvelle résolution du nom ; TLS implicite et STARTTLS gardent le nom (`_host`)
+    pour le SNI et le contrôle du certificat."""
+
+    def __init__(self, addr: str, *args, **kwargs):
+        self._vetted_addr = addr
+        super().__init__(*args, **kwargs)
+
+    def _get_socket(self, host, port, timeout):
+        return super()._get_socket(self._vetted_addr, port, timeout)
+
+
+class _SMTP(_VettedSMTP, smtplib.SMTP):
+    pass
+
+
+class _SMTPS(_VettedSMTP, smtplib.SMTP_SSL):
+    pass
+
+
+class _VettedIMAP:
+    """Même garde pour imaplib : socket vers l'adresse vérifiée, TLS sur le nom (`host`)."""
+
+    def __init__(self, addr: str, *args, **kwargs):
+        self._vetted_addr = addr
+        super().__init__(*args, **kwargs)
+
+    def _create_socket(self, timeout):
+        sock = socket.create_connection((self._vetted_addr, self.port), timeout)
+        if isinstance(self, imaplib.IMAP4_SSL):
+            return self.ssl_context.wrap_socket(sock, server_hostname=self.host)
+        return sock
+
+
+class _IMAP(_VettedIMAP, imaplib.IMAP4):
+    pass
+
+
+class _IMAPS(_VettedIMAP, imaplib.IMAP4_SSL):
+    pass
+
+
+def _send(cfg: dict, host: str, port: int, mode: str, msg: EmailMessage, timeout: float, addr: str) -> None:
+    """`addr` : adresse rendue par netguard.resolve pour `host`."""
     ctx = ssl.create_default_context()
     ehlo = cfg.get("ehlo_name") or EHLO_NAME
     if mode == "implicit":
-        s = smtplib.SMTP_SSL(host, port, local_hostname=ehlo, timeout=timeout, context=ctx)
+        s = _SMTPS(addr, host, port, local_hostname=ehlo, timeout=timeout, context=ctx)
     else:
-        s = smtplib.SMTP(host, port, local_hostname=ehlo, timeout=timeout)
+        s = _SMTP(addr, host, port, local_hostname=ehlo, timeout=timeout)
     try:
         s.ehlo()
         if mode == "starttls":
@@ -350,16 +395,19 @@ def _internaldate(meta: bytes) -> float | None:
 
 
 def _wait(cfg: dict, host: str, port: int, mode: str, token: str, deadline: float, timeout: float,
-          sent: float = 0.0) -> dict:
+          sent: float = 0.0, addr: str | None = None) -> dict:
     """Relève la boîte jusqu'à trouver le jeton, ou la réponse de l'écho reçue après l'envoi.
     N'efface que ce qui appartient à ce passage, plus les restes de sonde de plus d'une heure : deux
-    tests qui partagent la boîte ne s'effacent pas leurs messages."""
+    tests qui partagent la boîte ne s'effacent pas leurs messages. `addr` : adresse rendue par
+    netguard.resolve pour `host` (obligatoire)."""
+    if not addr:
+        raise ValueError("adresse vérifiée manquante")
     reply_from = (cfg.get("reply_from") or "").strip()
     ctx = ssl.create_default_context()
     if mode == "implicit":
-        m = imaplib.IMAP4_SSL(host, port, ssl_context=ctx, timeout=timeout)
+        m = _IMAPS(addr, host, port, ssl_context=ctx, timeout=timeout)
     else:
-        m = imaplib.IMAP4(host, port, timeout=timeout)
+        m = _IMAP(addr, host, port, timeout=timeout)
         if mode == "starttls":
             m.starttls(ssl_context=ctx)
     found: dict = {}
@@ -417,16 +465,17 @@ async def probe_mail_roundtrip(target: str, cfg: dict, allow_private: bool) -> P
     try:
         s_host, s_port = split_host_port(cfg["smtp"], 587)
         i_host, i_port = split_host_port(cfg["imap"], 993)
-        await resolve(s_host, s_port, allow_private)
-        await resolve(i_host, i_port, allow_private)
+        s_addrs, _ = await resolve(s_host, s_port, allow_private)
+        i_addrs, _ = await resolve(i_host, i_port, allow_private)
         msg = _probe_message(cfg.get("from") or mailbox, to, token)
         t0 = time.perf_counter()
-        await asyncio.to_thread(_send, cfg, s_host, s_port, tls_mode({"tls": cfg.get("smtp_tls")}, s_port), msg, timeout)
+        await asyncio.to_thread(_send, cfg, s_host, s_port, tls_mode({"tls": cfg.get("smtp_tls")}, s_port), msg, timeout,
+                                s_addrs[0])
         sent = time.time()
         details["submit_ms"] = _ms(t0, time.perf_counter())
         deadline = time.monotonic() + wait_s
         got = await asyncio.to_thread(_wait, cfg, i_host, i_port, tls_mode({"tls": cfg.get("imap_tls")}, i_port),
-                                      token, deadline, timeout, sent)
+                                      token, deadline, timeout, sent, i_addrs[0])
     except TargetRefused as e:
         return ProbeResult(False, error=str(e), details=details)
     except smtplib.SMTPAuthenticationError as e:

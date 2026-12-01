@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="el" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Συσκευές δικτύου μέσω SNMP · HYPHA</title>
+<meta name="description" content="Παρακολουθήστε switches, routers, NAS, εκτυπωτές και UPS μέσω SNMP v1, v2c και v3 από έναν agent HYPHA, χωρίς να εγκατασταθεί τίποτα στη συσκευή.">
+<link rel="canonical" href="https://hypha.s33d.fr/el/docs/snmp/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/snmp/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/snmp/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/snmp/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/snmp/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/snmp/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/snmp/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/snmp/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/snmp/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/snmp/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/snmp/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/snmp/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Συσκευές δικτύου μέσω SNMP">
+<meta property="og:description" content="Παρακολουθήστε switches, routers, NAS, εκτυπωτές και UPS μέσω SNMP v1, v2c και v3 από έναν agent HYPHA, χωρίς να εγκατασταθεί τίποτα στη συσκευή.">
+<meta property="og:url" content="https://hypha.s33d.fr/el/docs/snmp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Τεκμηρίωση", "item": "https://hypha.s33d.fr/el/docs/"}, {"@type": "ListItem", "position": 2, "name": "Συσκευές δικτύου μέσω SNMP", "item": "https://hypha.s33d.fr/el/docs/snmp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Μετάβαση στο περιεχόμενο</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/el/docs/" aria-current="page">Τεκμηρίωση</a><a href="/el/pricing/">Τιμές</a><a href="/el/faq/" class="hide-sm">Συχνές ερωτήσεις</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">EL</span><select data-langues aria-label="Γλώσσα"><option value="/docs/snmp/" lang="fr">Français</option><option value="/en/docs/snmp/" lang="en">English</option><option value="/es/docs/snmp/" lang="es">Español</option><option value="/de/docs/snmp/" lang="de">Deutsch</option><option value="/it/docs/snmp/" lang="it">Italiano</option><option value="/pt/docs/snmp/" lang="pt">Português</option><option value="/pl/docs/snmp/" lang="pl">Polski</option><option value="/el/docs/snmp/" lang="el" selected>Ελληνικά</option><option value="/ar/docs/snmp/" lang="ar">العربية</option><option value="/zh/docs/snmp/" lang="zh">中文</option></select></label><a class="btn" href="/">Σύνδεση</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Περιεχόμενα της τεκμηρίωσης</summary><h2>Ξεκινήστε</h2><ul><li><a href="/el/docs/">Επισκόπηση</a></li><li><a href="/el/docs/getting-started/">Ξεκινήστε</a></li><li><a href="/el/docs/videos/">Βίντεο</a></li></ul><h2>Εγκατάσταση του agent</h2><ul><li><a href="/el/docs/agent-linux/">Linux</a></li><li><a href="/el/docs/agent-windows/">Windows</a></li><li><a href="/el/docs/agent-docker/">Docker</a></li><li><a href="/el/docs/kubernetes/">Kubernetes</a></li><li><a href="/el/docs/configuration/">Ρυθμίσεις του agent</a></li><li><a href="/el/docs/fleet/">Στόλος και ενημερώσεις</a></li></ul><h2>Ενσωματώσεις</h2><ul><li><a href="/el/docs/integrations/">Σύστημα, web και αλληλογραφία</a></li><li><a href="/el/docs/databases/">Βάσεις δεδομένων</a></li><li><a href="/el/docs/snmp/" aria-current="page">SNMP</a></li><li><a href="/el/docs/cloud/">Clouds</a></li><li><a href="/el/docs/virtualization/">Εικονικοποίηση</a></li><li><a href="/el/docs/generic-collection/">OpenMetrics, plugins, syslog</a></li><li><a href="/el/docs/syslog-devices/">Συσκευές (syslog)</a></li><li><a href="/el/docs/applications-and-services/">Εφαρμογές και υπηρεσίες</a></li><li><a href="/el/docs/prometheus-software/">Λογισμικό Prometheus</a></li><li><a href="/el/docs/windows/">Windows</a></li><li><a href="/el/docs/ai-and-gpu/">Τεχνητή νοημοσύνη και GPU</a></li><li><a href="/el/docs/ci-forges-and-business-apps/">CI, forges και επιχειρηματικές εφαρμογές</a></li><li><a href="/el/docs/self-hosted-apps/">Αυτοφιλοξενούμενες εφαρμογές</a></li><li><a href="/el/docs/network-storage-backups/">Δίκτυο, αποθήκευση και αντίγραφα ασφαλείας</a></li></ul><h2>Παρατήρηση</h2><ul><li><a href="/el/docs/metrics/">Μετρήσεις και πίνακες ελέγχου</a></li><li><a href="/el/docs/logs/">Αρχεία καταγραφής</a></li><li><a href="/el/docs/traces/">Ίχνη και OpenTelemetry</a></li><li><a href="/el/docs/synthetics/">Συνθετικές δοκιμές</a></li></ul><h2>Ειδοποιήσεις και ενέργειες</h2><ul><li><a href="/el/docs/monitors/">Monitors</a></li><li><a href="/el/docs/alerts-and-channels/">Ειδοποιήσεις και κανάλια</a></li><li><a href="/el/docs/downtimes/">Περίοδοι συντήρησης</a></li><li><a href="/el/docs/incidents/">Περιστατικά</a></li><li><a href="/el/docs/slos/">SLO</a></li><li><a href="/el/docs/status-pages/">Σελίδες κατάστασης</a></li><li><a href="/el/docs/explain-and-repair/">Εξήγηση και επισκευή</a></li><li><a href="/el/docs/mobile-app/">Εφαρμογή για κινητά</a></li></ul><h2>Διαχείριση</h2><ul><li><a href="/el/docs/accounts-and-roles/">Λογαριασμοί και ρόλοι</a></li><li><a href="/el/docs/plans-and-billing/">Πλάνα και τιμολόγηση</a></li><li><a href="/el/docs/api/">API</a></li><li><a href="/el/docs/self-hosting/">Αυτοφιλοξενία</a></li><li><a href="/el/docs/security/">Ασφάλεια</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/el/docs/">Τεκμηρίωση</a> › Ενσωματώσεις</div><h1>Συσκευές δικτύου μέσω SNMP</h1><p class="lead">Ένας agent ερωτά τις συσκευές του δικτύου του και τις δημοσιεύει ως πλήρη hosts. Τα μυστικά SNMP δεν φεύγουν ποτέ από τον agent.</p><h2 id="declare-a-device">Δηλώστε μια συσκευή<a class="anchor" href="#declare-a-device" aria-hidden="true">#</a></h2>
+<p>Στη ρύθμιση ενός agent που φτάνει στη συσκευή, κατά προτίμηση σε ένα αρχείο <code>conf.d/20-snmp.yaml</code> (λειτουργία 600):</p>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    # SNMP v2c
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+    # SNMP v3, authentication and encryption
+    - name: backup-nas
+      address: 192.0.2.20
+      version: 3
+      user: hypha
+      level: authPriv
+      auth_protocol: sha        # md5, sha, sha224, sha256, sha384, sha512
+      auth_key: &quot;…&quot;             # 8 characters at least
+      priv_protocol: aes        # des, aes, aes192, aes256, aes192c, aes256c
+      priv_key: &quot;…&quot;
+      profile: auto</code></pre>
+<p>Άλλες ρυθμίσεις ανά συσκευή: <code>port</code> (161), <code>timeout</code> (5 s), <code>retries</code>, <code>context</code>, <code>interfaces_exclude</code> (μοτίβα), <code>interface_down</code>.</p>
+<p>Συμβουλές:</p>
+<ul><li>προτιμήστε το SNMPv3 με <code>authPriv</code>, με λογαριασμό μόνο ανάγνωσης περιορισμένο στη διεύθυνση του agent·</li><li>απενεργοποιήστε την κοινότητα <code>public</code> της συσκευής πριν ενεργοποιήσετε το SNMP·</li><li>ελέγξτε με <code>sudo hypha-agent check-config</code> και μετά επανεκκινήστε τον agent.</li></ul>
+<h2 id="profiles">Προφίλ<a class="anchor" href="#profiles" aria-hidden="true">#</a></h2>
+<p>Το <code>profile: auto</code> διαβάζει το <code>sysObjectID</code> και επιλέγει το προφίλ:</p>
+<div class="table"><table><thead><tr><th>Προφίλ</th><th>Τι προσθέτει</th></tr></thead><tbody><tr><td><code>generic</code></td><td>MIB-II, IF-MIB, HOST-RESOURCES-MIB: διεπαφές, CPU, μνήμη, αποθήκευση</td></tr><tr><td><code>mikrotik</code></td><td>CPU του RouterOS, θερμοκρασίες, ανεμιστήρες, τροφοδοτικά</td></tr><tr><td><code>synology</code></td><td>κατάσταση δίσκων, τόμων και RAID</td></tr><tr><td>ASUSTOR (εντοπίζεται)</td><td>θερμοκρασίες, ανεμιστήρες, κατάσταση και θερμοκρασία δίσκων, κατάσταση και χρήση τόμων· έλεγχοι <code>snmp.disk.health</code> και <code>snmp.volume.health</code></td></tr><tr><td><code>printer</code></td><td>κατάσταση εκτυπωτή και στάθμες αναλωσίμων</td></tr><tr><td><code>ups</code></td><td>UPS-MIB: φορτίο μπαταρίας, αυτονομία, φορτίο εξόδου</td></tr></tbody></table></div>
+<h2 id="metrics-and-checks">Μετρήσεις και έλεγχοι<a class="anchor" href="#metrics-and-checks" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Μέτρηση</th><th>Μονάδα</th></tr></thead><tbody><tr><td><code>snmp.ifBandwidthIn</code>, <code>.ifBandwidthOut</code></td><td>byte ανά δευτερόλεπτο</td></tr><tr><td><code>snmp.ifBandwidthInUsage</code>, <code>.OutUsage</code></td><td>ποσοστό της ταχύτητας της διεπαφής</td></tr><tr><td><code>snmp.ifInErrors</code>, <code>.ifOutErrors</code>, <code>.ifInDiscards</code>, <code>.ifOutDiscards</code></td><td>πακέτα ανά δευτερόλεπτο</td></tr><tr><td><code>snmp.ifOperStatus</code>, <code>snmp.ifAdminStatus</code></td><td>κατάσταση</td></tr><tr><td><code>snmp.cpu.usage</code>, <code>snmp.memory.usage</code>, <code>snmp.storage.usage</code></td><td>ποσοστό</td></tr><tr><td><code>snmp.temperature</code>, <code>snmp.fan.speed</code>, <code>snmp.psu.status</code></td><td>βαθμοί, RPM, κατάσταση</td></tr><tr><td><code>snmp.ups.battery.charge</code>, <code>.runtime</code>, <code>.load</code></td><td>ποσοστό, δευτερόλεπτα</td></tr><tr><td><code>snmp.sysUpTimeInstance</code>, <code>snmp.poll.duration</code></td><td>δευτερόλεπτα, χιλιοστά του δευτερολέπτου</td></tr></tbody></table></div>
+<p>Έλεγχοι:</p>
+<ul><li><code>snmp.can_poll</code>: κρίσιμος όταν η συσκευή σταματά να απαντά·</li><li><code>snmp.interface.status</code>: κρίσιμος για μια διεπαφή που είναι διαχειριστικά ενεργή αλλά κάτω. Με <code>interface_down: seen</code> (προεπιλογή), μετρά μόνο μια διεπαφή που έχει ήδη φανεί ενεργή: μια ελεύθερη θύρα switch παραμένει OK. Το <code>always</code> εφαρμόζει τον κανόνα σε κάθε ενεργή διεπαφή.</li></ul>
+<h2 id="traps">Traps<a class="anchor" href="#traps" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  traps: {enabled: true, listen: &quot;0.0.0.0:162&quot;, community: readonly}</code></pre>
+<p>Κάθε trap v1 ή v2c που λαμβάνεται γίνεται συμβάν (<code>source:snmp type:snmp_trap</code>), το πολύ 60 ανά λεπτό. Ένα monitor «συμβάντων» μπορεί να ειδοποιεί γι' αυτά.</p>
+<h2 id="in-the-interface">Στη διεπαφή<a class="anchor" href="#in-the-interface" aria-hidden="true">#</a></h2>
+<ul><li>Η <strong>Υποδομή</strong> φιλτράρει ανά τύπο (διακομιστές ή συσκευές δικτύου). Η σελίδα μιας συσκευής δείχνει την ταυτότητά της και τις διεπαφές της ως πίνακα: όνομα, ψευδώνυμο, κατάσταση, ταχύτητα, ρυθμός διέλευσης, σφάλματα, με μικρά γραφήματα.</li><li>Το <strong>Ρυθμίσεις › Συσκευές</strong> απαριθμεί τις συσκευές που έχουν φανεί, τον agent που τις ερωτά και την τελευταία επαφή τους.</li><li>Ο χάρτης δικτύου εμφανίζει τις συσκευές ως κόμβους.</li></ul>
+<p>Πρότυπα του καταλόγου (οικογένεια <strong>Δίκτυο</strong>): διεπαφή δικτύου κάτω, συσκευή μη προσβάσιμη.</p><p class="updated">Ενημέρωση: 19 Νοεμβρίου 2026</p><nav class="pager" aria-label="pages"><a href="/el/docs/databases/"><small>Προηγούμενη</small>Βάσεις δεδομένων</a><a href="/el/docs/cloud/" style="text-align:right"><small>Επόμενη</small>Clouds</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, ένα προϊόν της S33D. Φιλοξενείται στη Γαλλία, στη δική της υποδομή της S33D.</span><a href="/el/docs/" aria-current="page">Τεκμηρίωση</a><a href="/el/pricing/">Τιμές</a><a href="/el/faq/">Συχνές ερωτήσεις</a><a href="/el/legal-notice/">Νομική σημείωση</a><a href="/el/terms/">Όροι πώλησης</a><a href="/el/privacy/">Απόρρητο</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u0391\u03bd\u03c4\u03b9\u03b3\u03c1\u03b1\u03c6\u03ae",d="\u0391\u03bd\u03c4\u03b9\u03b3\u03c1\u03ac\u03c6\u03b7\u03ba\u03b5";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

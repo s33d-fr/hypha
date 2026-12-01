@@ -41,15 +41,43 @@ PUSH_HOSTS = ("fcm.googleapis.com", "updates.push.services.mozilla.com", "push.s
 STATE_TITLES = {
     "fr": {"ALERT": "Alerte", "WARN": "Avertissement", "NODATA": "Sans données", "OK": "Rétabli"},
     "en": {"ALERT": "Alert", "WARN": "Warning", "NODATA": "No data", "OK": "Recovered"},
+    "es": {"ALERT": "Alerta", "WARN": "Aviso", "NODATA": "Sin datos", "OK": "Restablecido"},
+    "de": {"ALERT": "Alarm", "WARN": "Warnung", "NODATA": "Keine Daten", "OK": "Behoben"},
+    "it": {"ALERT": "Allarme", "WARN": "Avviso", "NODATA": "Nessun dato", "OK": "Ripristinato"},
+    "pt": {"ALERT": "Alerta", "WARN": "Aviso", "NODATA": "Sem dados", "OK": "Reposto"},
+    "pl": {"ALERT": "Alert", "WARN": "Ostrzeżenie", "NODATA": "Brak danych", "OK": "Przywrócono"},
+    "el": {"ALERT": "Ειδοποίηση", "WARN": "Προειδοποίηση", "NODATA": "Χωρίς δεδομένα", "OK": "Αποκαταστάθηκε"},
+    "ar": {"ALERT": "تنبيه", "WARN": "تحذير", "NODATA": "لا توجد بيانات", "OK": "تمت الاستعادة"},
+    "zh": {"ALERT": "告警", "WARN": "警告", "NODATA": "无数据", "OK": "已恢复"},
 }
 KIND_PREFIX = {
     "fr": {"renotify": "Relance · ", "escalation": "Escalade · ", "flapping": "Instable · ", "reminder": "Toujours · ",
            "test": "Essai · "},
     "en": {"renotify": "Reminder · ", "escalation": "Escalation · ", "flapping": "Flapping · ", "reminder": "Still · ",
            "test": "Test · "},
+    "es": {"renotify": "Recordatorio · ", "escalation": "Escalado · ", "flapping": "Inestable · ", "reminder": "Sigue · ",
+           "test": "Prueba · "},
+    "de": {"renotify": "Erinnerung · ", "escalation": "Eskalation · ", "flapping": "Instabil · ", "reminder": "Weiterhin · ",
+           "test": "Test · "},
+    "it": {"renotify": "Promemoria · ", "escalation": "Escalation · ", "flapping": "Instabile · ", "reminder": "Ancora · ",
+           "test": "Prova · "},
+    "pt": {"renotify": "Lembrete · ", "escalation": "Escalamento · ", "flapping": "Instável · ", "reminder": "Ainda · ",
+           "test": "Teste · "},
+    "pl": {"renotify": "Przypomnienie · ", "escalation": "Eskalacja · ", "flapping": "Niestabilny · ", "reminder": "Nadal · ",
+           "test": "Test · "},
+    "el": {"renotify": "Υπενθύμιση · ", "escalation": "Κλιμάκωση · ", "flapping": "Ασταθές · ", "reminder": "Ακόμη · ",
+           "test": "Δοκιμή · "},
+    "ar": {"renotify": "تذكير · ", "escalation": "تصعيد · ", "flapping": "غير مستقر · ", "reminder": "مستمر · ",
+           "test": "اختبار · "},
+    "zh": {"renotify": "再次提醒 · ", "escalation": "升级 · ", "flapping": "抖动 · ", "reminder": "仍在 · ",
+           "test": "测试 · "},
 }
 MONITOR_KINDS = ("alert", "renotify", "escalation", "flapping", "reminder")
-TEST_TITLE = {"fr": "HYPHA · notification d'essai", "en": "HYPHA · test notification"}
+TEST_TITLE = {"fr": "HYPHA · notification d'essai", "en": "HYPHA · test notification",
+              "es": "HYPHA · notificación de prueba", "de": "HYPHA · Testbenachrichtigung",
+              "it": "HYPHA · notifica di prova", "pt": "HYPHA · notificação de teste",
+              "pl": "HYPHA · powiadomienie testowe", "el": "HYPHA · δοκιμαστική ειδοποίηση",
+              "ar": "HYPHA · إشعار تجريبي", "zh": "HYPHA · 测试通知"}
 
 
 class PushRefused(Exception):

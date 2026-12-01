@@ -74,6 +74,10 @@ Sur l'hôte, `virsh` en lecture seule (`qemu:///system` par défaut, réglable p
 
 L'agent de l'hôte relève les VM déclarées et en marche, et signale une VM à démarrage automatique arrêtée (`virtualbox.vm.running`). Réglage `user` pour ne suivre qu'un compte.
 
+Avec `vm_metrics: true` (Linux), chaque VM en marche est mesurée du dehors, sans rien installer dedans : processeur (temps CPU du processus de la VM rapporté à ses vCPU), réseau entrant et sortant, lectures et écritures disque en octets et en opérations (compteurs publics de VirtualBox, en lecture seule), état (`virtualbox.vm.*`, étiquette `vm`). VBoxManage tourne dans une unité systemd passagère, sous le compte des VM.
+
+Hébergeur : `resources: ["s33d-vm-*"]` publie les VM dont le nom correspond comme des ressources à part entière (`vm.cpu.usage`, `vm.net.rx`, `vm.net.tx`, `vm.disk.read`, `vm.disk.write`, `vm.disk.read_ops`, `vm.disk.write_ops` ; contrôle `vm.state` : pause, blocage, arrêt brutal, extinction depuis le système). Chaque VM se range ensuite dans l'espace HYPHA du client qui la loue, sous le nom qu'il lui a donné, sans rien de l'hyperviseur : c'est ainsi que S33D Hosting montre ses VPS à ses clients.
+
 ## Modèles de moniteurs
 
 Famille **Virtualisation** du catalogue : connecteur vSphere en échec, hôte ESXi en défaut, datastore inaccessible ou presque plein, VM vSphere en défaut, instantané ancien ; Proxmox injoignable, quorum perdu, nœud hors ligne, stockage indisponible ou presque plein, invité HA hors de son état, sauvegarde en échec ; VM Hyper-V en défaut, point de contrôle ancien, réplication dégradée ; VM KVM en défaut, pool inactif ou presque plein.

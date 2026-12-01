@@ -362,6 +362,12 @@ type VirtualBoxConfig struct {
 	Enabled Tristate `yaml:"enabled"`
 	// User : seul compte dont les VM sont suivies ; vide = tous les comptes de l'hôte.
 	User string `yaml:"user"`
+	// VMMetrics : mesures de chaque VM en marche vues de l'hôte (processeur, réseau, disque,
+	// état), étiquetées `vm` (Linux, VBoxManage en lecture seule).
+	VMMetrics bool `yaml:"vm_metrics"`
+	// Resources : motifs de noms (« s33d-vm-* ») des VM publiées comme ressources, hôtes sans
+	// agent (§ 53) : leurs mesures et leur état partent sous leur identité.
+	Resources []string `yaml:"resources"`
 }
 
 // DefaultX509Paths : certificats lus par défaut (§ 31).
@@ -737,6 +743,11 @@ func (c *Config) validateV04(add, warn func(string, ...any)) {
 		}
 		if a.Configured() && a.Interval.D() < time.Minute {
 			add("integrations.aws.interval : 1 min au moins (API d'un fournisseur)")
+		}
+	}
+	for _, pat := range in.VirtualBox.Resources {
+		if _, err := path.Match(pat, "x"); err != nil || strings.TrimSpace(pat) == "" || strings.ContainsAny(pat, "/\\") {
+			add("integrations.virtualbox.resources : motif de nom invalide %q (ex. s33d-vm-*)", pat)
 		}
 	}
 	if p := in.Proxmox; p.Enabled != "false" {

@@ -157,9 +157,11 @@ func TestValidateV04(t *testing.T) {
 	c.Actions.Scripts = map[string]string{"vider": "relatif.sh", "Mauvais Nom": "/x.sh"}
 	c.SNMP.Devices = []SNMPDevice{{Name: "a", Address: "192.0.2.1", Version: "3", User: "u", AuthKey: "court", PrivKey: "assezlongue"}}
 	c.Checks.Processes = []ProcessCheck{{Name: "(", Match: "regex"}}
+	c.Integrations.VirtualBox.Resources = []string{"s33d-vm-*", "[", "a/b"}
 	c.normalize()
 	errs := strings.Join(c.Validate(true), "\n")
-	for _, want := range []string{"rm_rf", "chemin absolu", "Mauvais Nom", "auth_key de 8", "expression régulière invalide"} {
+	for _, want := range []string{"rm_rf", "chemin absolu", "Mauvais Nom", "auth_key de 8", "expression régulière invalide",
+		`motif de nom invalide "["`, `motif de nom invalide "a/b"`} {
 		if !strings.Contains(errs, want) {
 			t.Errorf("erreur attendue « %s » absente :\n%s", want, errs)
 		}

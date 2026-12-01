@@ -74,6 +74,10 @@ On the host, `virsh` read-only (`qemu:///system` by default, set by `uri`).
 
 The host's agent collects the declared and running VMs, and reports an autostart VM that is stopped (`virtualbox.vm.running`). The `user` setting follows a single account.
 
+With `vm_metrics: true` (Linux), each running VM is measured from the outside, with nothing installed inside: CPU (CPU time of the VM process relative to its vCPUs), inbound and outbound network, disk reads and writes in bytes and operations (VirtualBox public counters, read-only), state (`virtualbox.vm.*`, `vm` tag). VBoxManage runs in a transient systemd unit, under the account that owns the VMs.
+
+Hosting providers: `resources: ["s33d-vm-*"]` publishes the VMs whose name matches as resources of their own (`vm.cpu.usage`, `vm.net.rx`, `vm.net.tx`, `vm.disk.read`, `vm.disk.write`, `vm.disk.read_ops`, `vm.disk.write_ops`; `vm.state` check: paused, stuck, abrupt stop, shutdown from the guest). Each VM then lands in the HYPHA space of the customer who rents it, under the name the customer gave it, with nothing about the hypervisor: this is how S33D Hosting shows its VPS to its customers.
+
 ## Monitor templates
 
 The **Virtualization** family of the catalogue: vSphere connector failing, ESXi host faulty, datastore inaccessible or almost full, vSphere VM faulty, old snapshot; Proxmox unreachable, quorum lost, node offline, storage unavailable or almost full, HA guest out of its state, backup failing; Hyper-V VM faulty, old checkpoint, degraded replication; KVM VM faulty, pool inactive or almost full.

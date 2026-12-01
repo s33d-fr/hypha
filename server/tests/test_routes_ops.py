@@ -789,6 +789,25 @@ def test_report_dashboard_build():
     assert "Tableau « Vue »" in html
 
 
+def test_report_build_in_channel_language():
+    from hypha.reports import service as S
+    STATE.clear()
+    report = dict(REPORT, kind="dashboard", dashboard_id=5)
+    subject, html, text = asyncio.run(S.build(FakeConn([]), get_settings(), report, 1, lang="de"))
+    assert subject.startswith("[HYPHA] Hebdo") and " bis " in subject and 'lang="de"' in html
+    assert "Dashboard „Vue“" in html and "HYPHA öffnen" in html and "Tableau" not in html
+    subject, html, text = asyncio.run(S.build(FakeConn([]), get_settings(), report, 1, lang="ar"))
+    assert 'dir="rtl"' in html and "border-right:4px" in html and "border-left:4px" not in html and "إلى" in subject
+    _, html, _ = asyncio.run(S.build(FakeConn([]), get_settings(), report, 1, lang="xx"))
+    assert "Tableau « Vue »" in html
+    chans = [{"id": 1, "kind": "email", "name": "a", "config": {"to": ["a@example.org"]}},
+             {"id": 2, "kind": "email", "name": "b", "config": {"to": ["b@example.org"], "lang": "es"}},
+             {"id": 3, "kind": "email", "name": "c", "config": {"to": ["c@example.org"]}}]
+    ns = asyncio.run(S.build_for(FakeConn([]), get_settings(), report, 1, chans))
+    assert [n.channel["id"] for n in ns] == [1, 2, 3]
+    assert " au " in ns[0].subject_override and " al " in ns[1].subject_override and ns[2].html_body == ns[0].html_body
+
+
 # ── § 24 : audit ───────────────────────────────────────────────────────────────
 
 def test_audit_route(client):

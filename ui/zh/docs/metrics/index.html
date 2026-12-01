@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指标与仪表板 · HYPHA</title>
+<meta name="description" content="HYPHA 的指标查询语言、公式和函数、探索器、仪表板、它们的组件以及公开的只读分享。">
+<link rel="canonical" href="https://hypha.s33d.fr/zh/docs/metrics/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/metriques/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/metrics/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/metrics/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/metrics/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/metrics/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/metrics/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/metrics/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/metrics/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/metrics/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/metrics/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/metriques/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="指标与仪表板">
+<meta property="og:description" content="HYPHA 的指标查询语言、公式和函数、探索器、仪表板、它们的组件以及公开的只读分享。">
+<meta property="og:url" content="https://hypha.s33d.fr/zh/docs/metrics/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文档", "item": "https://hypha.s33d.fr/zh/docs/"}, {"@type": "ListItem", "position": 2, "name": "指标与仪表板", "item": "https://hypha.s33d.fr/zh/docs/metrics/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">跳到内容</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/pricing/">价格</a><a href="/zh/faq/" class="hide-sm">常见问题</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">ZH</span><select data-langues aria-label="语言"><option value="/docs/metriques/" lang="fr">Français</option><option value="/en/docs/metrics/" lang="en">English</option><option value="/es/docs/metrics/" lang="es">Español</option><option value="/de/docs/metrics/" lang="de">Deutsch</option><option value="/it/docs/metrics/" lang="it">Italiano</option><option value="/pt/docs/metrics/" lang="pt">Português</option><option value="/pl/docs/metrics/" lang="pl">Polski</option><option value="/el/docs/metrics/" lang="el">Ελληνικά</option><option value="/ar/docs/metrics/" lang="ar">العربية</option><option value="/zh/docs/metrics/" lang="zh" selected>中文</option></select></label><a class="btn" href="/">登录</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>文档目录</summary><h2>入门</h2><ul><li><a href="/zh/docs/">概览</a></li><li><a href="/zh/docs/getting-started/">快速入门</a></li><li><a href="/zh/docs/videos/">视频</a></li></ul><h2>安装 Agent</h2><ul><li><a href="/zh/docs/agent-linux/">Linux</a></li><li><a href="/zh/docs/agent-windows/">Windows</a></li><li><a href="/zh/docs/agent-docker/">Docker</a></li><li><a href="/zh/docs/kubernetes/">Kubernetes</a></li><li><a href="/zh/docs/configuration/">Agent 配置</a></li><li><a href="/zh/docs/fleet/">机群与更新</a></li></ul><h2>集成</h2><ul><li><a href="/zh/docs/integrations/">系统、Web 和邮件</a></li><li><a href="/zh/docs/databases/">数据库</a></li><li><a href="/zh/docs/snmp/">SNMP</a></li><li><a href="/zh/docs/cloud/">云</a></li><li><a href="/zh/docs/virtualization/">虚拟化</a></li><li><a href="/zh/docs/generic-collection/">OpenMetrics、插件、syslog</a></li><li><a href="/zh/docs/syslog-devices/">设备（syslog）</a></li><li><a href="/zh/docs/applications-and-services/">应用与服务</a></li><li><a href="/zh/docs/prometheus-software/">Prometheus 软件</a></li><li><a href="/zh/docs/windows/">Windows</a></li><li><a href="/zh/docs/ai-and-gpu/">AI 与 GPU</a></li><li><a href="/zh/docs/ci-forges-and-business-apps/">CI、代码托管与业务应用</a></li><li><a href="/zh/docs/self-hosted-apps/">自托管应用</a></li><li><a href="/zh/docs/network-storage-backups/">网络、存储与备份</a></li></ul><h2>观测</h2><ul><li><a href="/zh/docs/metrics/" aria-current="page">指标与仪表板</a></li><li><a href="/zh/docs/logs/">日志</a></li><li><a href="/zh/docs/traces/">链路追踪与 OpenTelemetry</a></li><li><a href="/zh/docs/synthetics/">拨测</a></li></ul><h2>告警与处置</h2><ul><li><a href="/zh/docs/monitors/">监控器</a></li><li><a href="/zh/docs/alerts-and-channels/">告警与渠道</a></li><li><a href="/zh/docs/downtimes/">维护窗口</a></li><li><a href="/zh/docs/incidents/">事件</a></li><li><a href="/zh/docs/slos/">SLO</a></li><li><a href="/zh/docs/status-pages/">状态页</a></li><li><a href="/zh/docs/explain-and-repair/">解释与修复</a></li><li><a href="/zh/docs/mobile-app/">移动应用</a></li></ul><h2>管理</h2><ul><li><a href="/zh/docs/accounts-and-roles/">账号与角色</a></li><li><a href="/zh/docs/plans-and-billing/">套餐与计费</a></li><li><a href="/zh/docs/api/">API</a></li><li><a href="/zh/docs/self-hosting/">自托管</a></li><li><a href="/zh/docs/security/">安全</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/zh/docs/">文档</a> › 观测</div><h1>指标与仪表板</h1><p class="lead">一条简短的查询、公式、函数，以及整个团队共享的组件网格。</p><h2 id="the-query-language">查询语言<a class="anchor" href="#the-query-language" aria-hidden="true">#</a></h2>
+<pre><code class="language-text">&lt;aggregation&gt;:&lt;metric&gt;{&lt;filters&gt;} by {&lt;keys&gt;}</code></pre>
+<ul><li><strong>聚合</strong>（跨序列）：<code>avg</code>、<code>sum</code>、<code>min</code>、<code>max</code>、<code>count</code>。</li><li><strong>过滤器</strong>：<code>key:value</code>，<code>!key:value</code> 表示排除，<code>key:prefix*</code>，<code>*</code> 表示全部。</li><li><strong>分组</strong>：<code>by {host}</code>、<code>by {host,mount}</code>。</li><li><strong>时间聚合</strong>（可选）：<code>.rollup(avg|sum|min|max|last, &lt;seconds&gt;)</code>。</li></ul>
+<p>示例：</p>
+<pre><code class="language-text">avg:system.cpu.usage{env:prod} by {host}
+max:system.disk.in_use{role:db} by {host,mount}
+sum:nginx.requests{*}.rollup(sum, 300)</code></pre>
+<p>HYPHA 在两天内读取原始数据点，在 60 天内读取 5 分钟聚合数据，之后读取小时聚合数据。</p>
+<h3 id="formulas-and-functions">公式与函数<a class="anchor" href="#formulas-and-functions" aria-hidden="true">#</a></h3>
+<p>每条查询都有一个标识符（<code>a</code>、<code>b</code> 等）；公式将它们组合起来：<code>a / b * 100</code>。函数可用于查询或公式：</p>
+<div class="table"><table><thead><tr><th>类别</th><th>函数</th></tr></thead><tbody><tr><td>算术</td><td><code>abs</code>、<code>log2</code>、<code>log10</code>、<code>cumsum</code>、<code>per_second</code>、<code>rate</code>、<code>derivative</code></td></tr><tr><td>平滑</td><td><code>moving_avg(x, n)</code>、<code>ewma(x, n)</code>、<code>median(x, n)</code></td></tr><tr><td>对比</td><td><code>timeshift(x, -86400)</code>（同一曲线提前一天）</td></tr><tr><td>选择</td><td><code>top(x, 5, &#x27;mean&#x27;, &#x27;desc&#x27;)</code>、<code>clamp_min</code>、<code>clamp_max</code>、<code>fill(x, &#x27;zero&#x27;)</code></td></tr><tr><td>分析</td><td><code>forecast(x, &#x27;linear&#x27;, horizon)</code>、<code>anomalies(x, &#x27;agile&#x27;, 2)</code>、<code>outliers(x, &#x27;mad&#x27;, 3)</code></td></tr></tbody></table></div>
+<h2 id="the-explorer">探索器<a class="anchor" href="#the-explorer" aria-hidden="true">#</a></h2>
+<p><strong>指标</strong>页面用于查找指标、推荐其标签、绘制查询和公式，并保存视图。每个指标都可以带有单位和描述（已为 <code>system.*</code>、<code>snmp.*</code>、<code>postgresql.*</code>、<code>haproxy.*</code>、<code>nginx.*</code> 提供目录）。</p>
+<h2 id="dashboards">仪表板<a class="anchor" href="#dashboards" aria-hidden="true">#</a></h2>
+<p>内置两个仪表板：<strong>Vue système</strong>（系统）和 <strong>Vue réseau</strong>（网络），标题为法语，你可以重命名。你自己的仪表板按 12 列网格排布。</p>
+<p>组件：时间序列、查询值、排行榜、日志流、监控器摘要、备注、主机地图、检查状态、热力图、分布图、表格、变化、散点图、饼图、事件时间线、带阈值的监控器图表、监控器值、服务地图、网络地图、问题、SLO 列表、图片、嵌入式框架（同源）、分组。</p>
+<p>仪表板功能：</p>
+<ul><li>模板变量，支持多值（<code>$host</code>、<code>$env</code>）；</li><li>事件叠加，例如部署（<code>source:deploy</code>）；</li><li>与上一周期对比、对数坐标轴、彩色阈值；</li><li>克隆、文件夹、自动刷新、全屏电视模式；</li><li>JSON 导出和导入。</li></ul>
+<h3 id="ready-made-dashboard-catalogue">现成仪表板目录<a class="anchor" href="#ready-made-dashboard-catalogue" aria-hidden="true">#</a></h3>
+<p><strong>仪表板 › 目录</strong>：大约三十个现成的仪表板，按系列分类，一键安装到工作区；安装后的仪表板成为普通仪表板（可编辑、可克隆、可导出），安装两次会得到两个仪表板。它们的查询针对 Agent 发布的指标：在相应集成启用之前，仪表板会保持为空。目前仪表板标题为法语；任何仪表板都可以重命名。</p>
+<div class="table"><table><thead><tr><th>系列</th><th>仪表板</th></tr></thead><tbody><tr><td>系统</td><td>系统视图、网络视图、系统详情、硬件（SMART、传感器）、Windows（IIS、SQL Server）</td></tr><tr><td>数据库、搜索、队列</td><td>PostgreSQL、MySQL 和 MariaDB、Redis 和 Valkey、Memcached、MongoDB、OpenSearch 和 Elasticsearch、RabbitMQ</td></tr><tr><td>Web、邮件、网络、安全</td><td>nginx 和 Apache、HAProxy、邮件（Postfix、Dovecot、rspamd、Exchange）、BIND DNS、SNMP 设备、证书和访问</td></tr><tr><td>容器、虚拟化、云</td><td>Docker、Kubernetes、KVM 和 VirtualBox、Proxmox VE、Hyper-V、VMware vSphere、云（AWS、Azure、Google Cloud、Scaleway、OVHcloud）</td></tr><tr><td>通用采集</td><td>OpenMetrics 目标、node_exporter、Prometheus 服务器、插件、通过 syslog 接收的日志（参见<a href="/zh/docs/generic-collection/">通用采集</a>）</td></tr></tbody></table></div>
+<p>API：<code>GET /api/v1/dashboards/catalogue</code>、<code>POST /api/v1/dashboards/catalogue/{id}</code>。</p>
+<h3 id="public-read-only-sharing">公开的只读分享<a class="anchor" href="#public-read-only-sharing" aria-hidden="true">#</a></h3>
+<p>管理员可以通过一个秘密链接（<code>/share/?t=…</code>）发布仪表板。该链接只会以只读方式运行仪表板组件的查询。可随时撤回。</p>
+<h2 id="send-your-metrics">发送你的指标<a class="anchor" href="#send-your-metrics" aria-hidden="true">#</a></h2>
+<ul><li>StatsD：参见<a href="/zh/docs/integrations/#your-own-metrics">集成</a>。</li><li>Prometheus 或 OpenMetrics 格式的 <code>/metrics</code> 页面：参见<a href="/zh/docs/generic-collection/">通用采集</a>。</li><li>OpenTelemetry：位于 <code>/v1/metrics</code> 的 OTLP 指标，参见<a href="/zh/docs/traces/">链路追踪</a>。</li><li>部署事件：参见 <a href="/zh/docs/api/#events">API</a>。</li></ul><p class="updated">更新于：2026年11月20日</p><nav class="pager" aria-label="pages"><a href="/zh/docs/network-storage-backups/"><small>上一页</small>网络、存储与备份</a><a href="/zh/docs/logs/" style="text-align:right"><small>下一页</small>日志</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA，S33D 的产品。托管于法国，运行在 S33D 自有的基础设施上。</span><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/pricing/">价格</a><a href="/zh/faq/">常见问题</a><a href="/zh/legal-notice/">法律声明</a><a href="/zh/terms/">销售条款</a><a href="/zh/privacy/">隐私</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u590d\u5236",d="\u5df2\u590d\u5236";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

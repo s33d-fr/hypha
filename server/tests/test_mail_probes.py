@@ -108,6 +108,34 @@ async def _imap_handler(reader, writer):
     writer.close()
 
 
+def test_roundtrip_clients_connect_to_the_vetted_address():
+    """Aller-retour : smtplib et imaplib joignent l'adresse rendue par la garde, jamais une nouvelle
+    résolution du nom (`sonde.invalid` ne se résout pas) ; le nom reste celui du TLS."""
+    async def run():
+        s_srv, s_port = await _serve(_smtp_handler)
+        i_srv, i_port = await _serve(_imap_handler)
+        async with s_srv, i_srv:
+            def smtp():
+                s = M._SMTP("127.0.0.1", "sonde.invalid", s_port, local_hostname="h.test", timeout=5)
+                try:
+                    return s.ehlo()[0], s._host
+                finally:
+                    s.quit()
+
+            def imap():
+                m = M._IMAP("127.0.0.1", "sonde.invalid", i_port, timeout=5)
+                try:
+                    return m.host, "IMAP4REV1" in m.capabilities
+                finally:
+                    m.logout()
+            return await asyncio.to_thread(smtp), await asyncio.to_thread(imap)
+    (code, smtp_name), (imap_name, caps) = asyncio.run(run())
+    assert code == 250 and smtp_name == "sonde.invalid"
+    assert imap_name == "sonde.invalid" and caps
+    with pytest.raises(ValueError):
+        M._wait({}, "sonde.invalid", 993, "implicit", "jeton", time.monotonic(), 1)
+
+
 def test_probe_imap_plain():
     async def run():
         server, port = await _serve(_imap_handler)

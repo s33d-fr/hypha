@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows: سجلات الأحداث والعدّادات وWMI وActive Directory وDNS · HYPHA</title>
+<meta name="description" content="راقب Windows وWindows Server بواسطة HYPHA: سجلات أحداث مرشَّحة حسب القناة والمستوى والمصدر ومعرّف الحدث، وعدّادات أداء واستعلامات WMI من اختيارك، ووحدات تحكم نطاق Active Directory وخوادم Microsoft DNS.">
+<link rel="canonical" href="https://hypha.s33d.fr/ar/docs/windows/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/windows/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/windows/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/windows/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/windows/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/windows/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/windows/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/windows/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/windows/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/windows/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/windows/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/windows/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Windows: سجلات الأحداث والعدّادات وWMI وActive Directory وDNS">
+<meta property="og:description" content="راقب Windows وWindows Server بواسطة HYPHA: سجلات أحداث مرشَّحة حسب القناة والمستوى والمصدر ومعرّف الحدث، وعدّادات أداء واستعلامات WMI من اختيارك، ووحدات تحكم نطاق Active Directory وخوادم Microsoft DNS.">
+<meta property="og:url" content="https://hypha.s33d.fr/ar/docs/windows/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الوثائق", "item": "https://hypha.s33d.fr/ar/docs/"}, {"@type": "ListItem", "position": 2, "name": "Windows: سجلات الأحداث والعدّادات وWMI وActive Directory وDNS", "item": "https://hypha.s33d.fr/ar/docs/windows/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">الانتقال إلى المحتوى</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/pricing/">الأسعار</a><a href="/ar/faq/" class="hide-sm">الأسئلة الشائعة</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">AR</span><select data-langues aria-label="اللغة"><option value="/docs/windows/" lang="fr">Français</option><option value="/en/docs/windows/" lang="en">English</option><option value="/es/docs/windows/" lang="es">Español</option><option value="/de/docs/windows/" lang="de">Deutsch</option><option value="/it/docs/windows/" lang="it">Italiano</option><option value="/pt/docs/windows/" lang="pt">Português</option><option value="/pl/docs/windows/" lang="pl">Polski</option><option value="/el/docs/windows/" lang="el">Ελληνικά</option><option value="/ar/docs/windows/" lang="ar" selected>العربية</option><option value="/zh/docs/windows/" lang="zh">中文</option></select></label><a class="btn" href="/">تسجيل الدخول</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>فهرس الوثائق</summary><h2>البدء</h2><ul><li><a href="/ar/docs/">نظرة عامة</a></li><li><a href="/ar/docs/getting-started/">البدء</a></li><li><a href="/ar/docs/videos/">الفيديوهات</a></li></ul><h2>تثبيت الوكيل</h2><ul><li><a href="/ar/docs/agent-linux/">Linux</a></li><li><a href="/ar/docs/agent-windows/">Windows</a></li><li><a href="/ar/docs/agent-docker/">Docker</a></li><li><a href="/ar/docs/kubernetes/">Kubernetes</a></li><li><a href="/ar/docs/configuration/">إعدادات الوكيل</a></li><li><a href="/ar/docs/fleet/">الأسطول والتحديثات</a></li></ul><h2>التكاملات</h2><ul><li><a href="/ar/docs/integrations/">النظام والويب والبريد</a></li><li><a href="/ar/docs/databases/">قواعد البيانات</a></li><li><a href="/ar/docs/snmp/">SNMP</a></li><li><a href="/ar/docs/cloud/">السحابات</a></li><li><a href="/ar/docs/virtualization/">المحاكاة الافتراضية</a></li><li><a href="/ar/docs/generic-collection/">OpenMetrics والإضافات وsyslog</a></li><li><a href="/ar/docs/syslog-devices/">الأجهزة (syslog)</a></li><li><a href="/ar/docs/applications-and-services/">التطبيقات والخدمات</a></li><li><a href="/ar/docs/prometheus-software/">برامج Prometheus</a></li><li><a href="/ar/docs/windows/" aria-current="page">Windows</a></li><li><a href="/ar/docs/ai-and-gpu/">الذكاء الاصطناعي وGPU</a></li><li><a href="/ar/docs/ci-forges-and-business-apps/">CI والمنصات وتطبيقات الأعمال</a></li><li><a href="/ar/docs/self-hosted-apps/">التطبيقات المستضافة ذاتيًا</a></li><li><a href="/ar/docs/network-storage-backups/">الشبكة والتخزين والنسخ الاحتياطي</a></li></ul><h2>المراقبة</h2><ul><li><a href="/ar/docs/metrics/">المقاييس ولوحات المعلومات</a></li><li><a href="/ar/docs/logs/">السجلات</a></li><li><a href="/ar/docs/traces/">التتبعات وOpenTelemetry</a></li><li><a href="/ar/docs/synthetics/">الاختبارات الاصطناعية</a></li></ul><h2>التنبيه والتصرف</h2><ul><li><a href="/ar/docs/monitors/">المراقبون</a></li><li><a href="/ar/docs/alerts-and-channels/">التنبيهات والقنوات</a></li><li><a href="/ar/docs/downtimes/">فترات الصيانة</a></li><li><a href="/ar/docs/incidents/">الحوادث</a></li><li><a href="/ar/docs/slos/">SLO</a></li><li><a href="/ar/docs/status-pages/">صفحات الحالة</a></li><li><a href="/ar/docs/explain-and-repair/">الشرح والإصلاح</a></li><li><a href="/ar/docs/mobile-app/">تطبيق الجوال</a></li></ul><h2>الإدارة</h2><ul><li><a href="/ar/docs/accounts-and-roles/">الحسابات والأدوار</a></li><li><a href="/ar/docs/plans-and-billing/">الخطط والفوترة</a></li><li><a href="/ar/docs/api/">API</a></li><li><a href="/ar/docs/self-hosting/">الاستضافة الذاتية</a></li><li><a href="/ar/docs/security/">الأمان</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ar/docs/">الوثائق</a> › التكاملات</div><h1>Windows: سجلات الأحداث والعدّادات وWMI وActive Directory وDNS</h1><p class="lead">سجلات الأحداث التي تختارها، وعدّادات برامجك وفئات WMI الخاصة بها، ودوران من أدوار Windows Server يُراقبان جاهزين: Active Directory وDNS.</p><p>يعمل وكيل Windows (<a href="/ar/docs/agent-windows/">التثبيت</a>) كخدمة بحساب النظام: فيقرأ كل السجلات، بما فيها Security، وعدّادات أداء المضيف. كل ما يلي للقراءة فقط.</p>
+<h2 id="event-logs">سجلات الأحداث<a class="anchor" href="#event-logs" aria-hidden="true">#</a></h2>
+<p>افتراضيًا يشحن الوكيل سجلي <strong>System</strong> و<strong>Application</strong>. وتقبل القائمة <code>logs.windows_eventlog</code> أسماء قنوات، أو كائنات بمرشحات:</p>
+<pre><code class="language-yaml">logs:
+  windows_eventlog:
+    - System
+    - channel: Application
+      exclude_providers: [&quot;Microsoft-Windows-Security-SPP&quot;]   # sources left out (glob patterns)
+    - channel: Security
+      event_ids: [4625, 4740, &quot;4720-4726&quot;, 4728, 4732, 4756]  # IDs or ranges
+      service: windows-security                                # instead of the source name
+      tags: {role: dc}
+    - channel: Microsoft-Windows-TaskScheduler/Operational
+      levels: [critical, error, warning]</code></pre>
+<div class="table"><table><thead><tr><th>الإعداد</th><th>التأثير</th></tr></thead><tbody><tr><td><code>levels</code></td><td><code>critical</code> و<code>error</code> و<code>warning</code> و<code>information</code> و<code>verbose</code> و<code>audit_success</code> و<code>audit_failure</code>؛ فارغ = الكل</td></tr><tr><td><code>event_ids</code> و<code>exclude_event_ids</code></td><td>معرّفات (<code>4625</code>) أو نطاقات (<code>4624-4634</code>) يُحتفَظ بها أو تُستبعد</td></tr><tr><td><code>providers</code> و<code>exclude_providers</code></td><td>مصادر (providers) يُحتفَظ بها أو تُستبعد، دون مراعاة حالة الأحرف، وتُسمح الأنماط <code>*</code> و<code>?</code></td></tr><tr><td><code>service</code></td><td>خدمة HYPHA لأسطر القناة (الافتراضي: اسم المصدر)</td></tr><tr><td><code>tags</code></td><td>وسوم تُضاف إلى أسطر القناة</td></tr></tbody></table></div>
+<p>تدخل المستويات والمعرّفات المحتفَظ بها في استعلام XPath المرسل إلى Windows: فلا يُقرأ سجل Security لوحدة تحكم النطاق كاملًا. والحدث المستبعَد بالترشيح لا يُشحن، لكن موضع القراءة يتقدم: فلا يُعاد قراءة شيء بعد إعادة التشغيل. وتقع أحداث Security عند المستوى 0؛ فرشِّحها بـ <code>audit_success</code> و<code>audit_failure</code>، لا بـ <code>information</code>. وتُقرأ القناة المسمّاة (<code>…/Operational</code> و<code>…/Admin</code>) كأي قناة أخرى؛ ويسردها <code>wevtutil el</code>.</p>
+<p>لكل سطر المصدر <code>eventlog</code> والسمات <code>@eventlog.channel</code> و<code>.event_id</code> و<code>.provider</code> و<code>.record_id</code> و<code>.level</code> (من 0 إلى 5) و<code>.level_name</code> (أسماء <code>levels</code> أعلاه) و<code>.audit</code> (<code>success</code> أو <code>failure</code>) و<code>.task</code> و<code>.opcode</code> و<code>.keywords</code>، والتسميات التي تعرضها Windows بلغتها الخاصة (<code>.level_text</code> و<code>.task_text</code> و<code>.opcode_text</code> و<code>.keywords_text</code>)، و<code>.user_sid</code> و<code>.pid</code> و<code>.computer</code> وبيانات الحدث (<code>@eventlog.data.TargetUserName</code>…). مثال بحث: <code>source:eventlog @eventlog.event_id:4625</code>.</p>
+<p>يحصي المقياس <code>windows.eventlog.events</code> الأحداث المجموعة لكل قناة (<code>channel</code>) وحالة (<code>status</code>). قوالب المراقبين (عائلة <strong>Windows</strong> في الفهرس): حدث Windows حرج، وإيقاف غير متوقع (6008)، وإخفاقات تسجيل الدخول (4625، أضف قناة Security)، وحساب مقفل (4740)، وأخطاء لكل سجل. لوحة المعلومات الجاهزة: &quot;Journaux d'événements Windows&quot;.</p>
+<h2 id="performance-counters">عدّادات الأداء<a class="anchor" href="#performance-counters" aria-hidden="true">#</a></h2>
+<p>عدّادات برنامجك، كما تختارها، في <code>integrations.perf_counters</code>: مجموعة واحدة لكل برنامج، تُقرأ معًا.</p>
+<pre><code class="language-yaml">integrations:
+  perf_counters:
+    - name: sql-locks                    # instance_name tag
+      namespace: sqlserver               # metric prefix (default: the name)
+      interval: 30s                      # 10 s to 1 h
+      timeout: 10s
+      max_series: 500
+      counters:
+        - path: &#x27;\SQLServer:Locks(_Total)\Lock Waits/sec&#x27;
+          metric: locks.waits            # → sqlserver.locks.waits
+          unit: operation_per_second
+        - path: &#x27;\PhysicalDisk(*)\Avg. Disk sec/Read&#x27;
+          instance_tag: disk             # one series per instance, tagged disk
+          exclude_instances: [_Total]</code></pre>
+<p>تستخدم المسارات <strong>الأسماء الإنجليزية</strong> للكائنات والعدّادات، أيًا كانت لغة Windows (فتعرضها PowerShell مترجمة). القائمة الإنجليزية: <code>(Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib\009&#x27;).Counter</code>. يقرأ <code>(*)</code> كل نسخة (سلسلة لكل منها، مرشَّحة بـ <code>instances</code> و<code>exclude_instances</code>، أنماط glob)؛ وتعطي نسخة مسمّاة (<code>(_Total)</code>) سلسلة واحدة. وبدون <code>metric</code>، يأتي الاسم من العدّاد: <code>% Processor Time</code> → <code>processor_time_pct</code>، و<code>Lock Waits/sec</code> → <code>lock_waits_per_s</code>. وعدّادات &quot;/sec&quot; هي معدلات بالفعل.</p>
+<p>ضمانات: بعد <code>max_series</code>، تُسقط السلاسل الإضافية؛ وتُترك القراءة التي تتجاوز <code>timeout</code>، ولا تبدأ أي قراءة أخرى حتى تعود. ويتحول فحص <code>perf_counters.can_collect</code> إلى تحذير عندما لا يوجد عدّاد على المضيف أو تُسقط سلاسل، وإلى حرج عندما لا يمكن قراءة شيء. مقاييس القراءة: <code>perf_counters.series</code> و<code>.series.dropped</code> و<code>.duration</code>.</p>
+<h2 id="wmi"><span id="wmi-queries" aria-hidden="true"></span>استعلامات WMI<a class="anchor" href="#wmi" aria-hidden="true">#</a></h2>
+<p>لما لا تقوله العدّادات (الحالات، والأحجام، والفئات الخاصة بالبرامج)، ينفّذ <code>integrations.wmi</code> استعلامات WQL للقراءة فقط:</p>
+<pre><code class="language-yaml">integrations:
+  wmi:
+    - name: os
+      class: Win32_OperatingSystem
+      properties: [FreePhysicalMemory, NumberOfProcesses]
+    - name: physical-disks
+      wmi_namespace: root\Microsoft\Windows\Storage   # root\cimv2 by default
+      class: MSFT_PhysicalDisk
+      properties: [{property: HealthStatus, metric: health}]
+      tag_by: [FriendlyName]             # text properties turned into tags
+    - name: stopped-services
+      class: Win32_Service
+      properties: [ExitCode]
+      filter: &quot;StartMode = &#x27;Auto&#x27; AND State = &#x27;Stopped&#x27;&quot;
+      tag_by: [Name]
+      interval: 5m</code></pre>
+<p>تصبح كل خاصية رقمية في كل صف سلسلة <code>&lt;namespace&gt;.&lt;metric&gt;</code> (الافتراضي: اسم الخاصية، <code>FreePhysicalMemory</code> → <code>free_physical_memory</code>)، موسومة بـ <code>tag_by</code> (<code>FriendlyName</code> → <code>friendly_name</code>). وتُحوَّل الأعداد الصحيحة 64 بت، التي تعيدها WMI كنص؛ ويُبلَّغ عن الخاصية غير الرقمية (ضعها في <code>tag_by</code>). الفاصل من 15 ثانية إلى ساعة (دقيقة افتراضيًا)، بضمانات <code>timeout</code> و<code>max_series</code> نفسها كالعدّادات. ويتحول فحص <code>wmi.can_query</code> إلى تحذير عندما لا يعيد الاستعلام أي صف، وإلى حرج عندما يفشل. المقاييس: <code>wmi.rows</code> و<code>wmi.series</code> و<code>wmi.series.dropped</code> و<code>wmi.duration</code>. وللمعدل، فضّل عدّاد الأداء: فقراءة فئة <code>Win32_PerfFormattedData_*</code> بين الحين والآخر تعطي متوسطات غير موثوقة.</p>
+<p>تتراكم قائمتا <code>perf_counters</code> و<code>wmi</code> من عدة ملفات <code>conf.d</code>. قوالب المراقبين (عائلة <strong>Collecte générique</strong>): عدّادات أداء غير مقروءة، واستعلام WMI فاشل. لوحة المعلومات الجاهزة: &quot;Compteurs de performance et WMI&quot;.</p>
+<h2 id="active-directory">Active Directory<a class="anchor" href="#active-directory" aria-hidden="true">#</a></h2>
+<p>على وحدة تحكم نطاق (وجود خدمة NTDS) يُفعّل الوكيل نفسه: <code>integrations.active_directory: {enabled: auto}</code> (<code>false</code> لتعطيله).</p>
+<ul><li><strong>كل 30 ثانية</strong>، العدّادات: جلسات LDAP، وعمليات البحث والكتابة والربط ومدتها (<code>active_directory.ldap.*</code>)، وقراءات الدليل وكتاباته وعمليات البحث فيه (<code>.ds.*</code>)، والنسخ المتماثل الوارد والصادر والعمليات المعلقة (<code>.dra.*</code>)، وطابور ATQ، ومصادقات Kerberos وNTLM (<code>.kerberos.*</code> و<code>.ntlm.authentications</code>)، وإشارات Netlogon (semaphores)، واختناق مصادقة NTLM (<code>.netlogon.*</code>).</li><li><strong>كل 30 ثانية</strong>، فحص <code>active_directory.service</code> لخدمات الدور الموجودة: NTDS وNetlogon وKdc وADWS وDFSR وIsmServ وW32Time وLanmanServer وDNS (تُتجاهل الخدمة المعطلة)؛ و<code>active_directory.can_connect</code> حرج عندما تتوقف NTDS أو لا تُقرأ عدّاداتها.</li><li><strong>كل 5 دقائق</strong>، عبر PowerShell (وحدة ActiveDirectory، تخدمها ADWS): شركاء النسخ المتماثل الوارد، وفحص <code>active_directory.replication</code> لكل شريك وقسم (تحذير عند الفشل، وحرج دون نجاح خلال 24 ساعة أو دون أي نجاح)، وعمر آخر نجاح (<code>.replication.age</code>)، وأدوار FSMO المحتفَظ بها (<code>.fsmo_roles</code>، وفي رسالة <code>can_connect</code>)، وفحص <code>active_directory.sysvol</code> (المشاركتان SYSVOL وNETLOGON).</li><li>يُضاف سجلا <strong>Directory Service</strong> و<strong>DFS Replication</strong> إلى الجمع (<code>logs: false</code> لاستبعادهما؛ ويتقدم إدخال للقناة نفسها في <code>logs.windows_eventlog</code>، مع مرشحاته).</li></ul>
+<p>قوالب المراقبين (عائلة <strong>Active Directory</strong>): وحدة تحكم نطاق متوقفة، وخدمة دور متوقفة، وفشل النسخ المتماثل، وSYSVOL أو NETLOGON غير مشارَكين، وعمليات ربط LDAP بطيئة، واختناق Netlogon (NTLM). لوحة المعلومات الجاهزة: &quot;Active Directory&quot;. وبالنسبة إلى إخفاقات تسجيل الدخول والحسابات المقفلة، أضف قناة Security (انظر أعلاه).</p>
+<h2 id="microsoft-dns">Microsoft DNS<a class="anchor" href="#microsoft-dns" aria-hidden="true">#</a></h2>
+<p>على خادم DNS في Windows (وجود خدمة DNS)، المبدأ نفسه: <code>integrations.windows_dns</code>.</p>
+<pre><code class="language-yaml">integrations:
+  windows_dns:
+    exclude_zones: [&quot;*.in-addr.arpa&quot;]   # zones neither checked nor measured (glob patterns)
+    test_zone: example.com              # zone of the SOA question (default: the first primary zone)
+    address: 127.0.0.1:53               # the server&#x27;s address if it does not listen on loopback</code></pre>
+<ul><li><strong>كل 30 ثانية</strong>: الاستعلامات المستلمة (UDP وTCP والمُسقطة)، والإجابات، والاستعلامات العودية وإخفاقاتها ومهلها، والتحديثات الديناميكية (<code>windows_dns.*</code>)؛ والتحديثات المرفوضة، والتحديثات الآمنة الفاشلة، ونقل المناطق الناجح والفاشل، محسوبة بين قراءتين؛ وذاكرة الذاكرة المؤقتة وقاعدة البيانات.</li><li><strong>كل 30 ثانية</strong>، يطرح الوكيل على الخادم سؤال SOA حقيقيًا: <code>windows_dns.can_connect</code> حرج عندما تتوقف الخدمة، أو لا تجيب، أو تجيب بخطأ (REFUSED وSERVFAIL…) أو دون سلطة؛ وزمن الاستجابة <code>windows_dns.response_time</code>.</li><li><strong>كل 5 دقائق</strong>، عبر PowerShell (وحدة DnsServer): فحص <code>windows_dns.zone</code> لكل منطقة (تحذير عندما تكون متوقفة مؤقتًا أو عندما فشل آخر نقل لمنطقة ثانوية، وحرج عندما تكون مغلقة أو منتهية)، والرقم التسلسلي للمناطق الأساسية (<code>windows_dns.zone.serial</code>)، وعمر آخر نقل ناجح للمناطق الثانوية.</li><li>يُضاف سجل <strong>DNS Server</strong> إلى الجمع. وتغييرات السجلات في القناة <code>Microsoft-Windows-DNSServer/Audit</code>؛ أضفها إلى <code>logs.windows_eventlog</code> إذا أردت الاحتفاظ بها (كبيرة مع كثرة التحديثات الديناميكية).</li></ul>
+<p>قوالب المراقبين (عائلة <strong>DNS Microsoft</strong>): خادم DNS صامت، ومنطقة فاشلة، وإخفاقات العودية. لوحة المعلومات الجاهزة: &quot;DNS Microsoft&quot;.</p>
+<h2 id="wsus">WSUS<a class="anchor" href="#wsus" aria-hidden="true">#</a></h2>
+<p>المجسّ <strong>معطل افتراضيًا</strong>: لا يبدأ إلا بقرار صريح، على خادم WSUS نفسه (<code>integrations.wsus.enabled: true</code>). يقرأ واجهة إدارة WSUS (PowerShell، وتجميعة <code>Microsoft.UpdateServices.Administration</code>، المثبّتة مع وحدة تحكم الدور)، للقراءة فقط: فلا يُعتمد شيء ولا يُرفض ولا يُزامَن ولا يُنظَّف.</p>
+<pre><code class="language-yaml">integrations:
+  wsus:
+    enabled: true
+    stale_days: 30          # computers with no report for this many days
+    sync_max_age: 48h       # last successful synchronisation older than this: warning</code></pre>
+<ul><li><strong>كل 60 ثانية</strong>: خدمات الدور (<code>WsusService</code> وIIS <code>W3SVC</code> وقاعدة البيانات الداخلية <code>MSSQL$MICROSOFT##WID</code>)، وفحص <code>wsus.service</code> لكل خدمة.</li><li><strong>كل 5 دقائق</strong>، وكل دقيقة ما دام عطل مرئيًا: الحواسيب (<code>wsus.computers</code> و<code>.needing_updates</code> و<code>.with_errors</code> و<code>.stale</code>)، والتحديثات (<code>wsus.updates.total</code> و<code>.approved</code> و<code>.declined</code> و<code>.expired</code> و<code>.not_approved</code> و<code>.critical_not_approved</code> و<code>.needing_files</code> و<code>.with_client_errors</code> و<code>.with_server_errors</code>)، والمزامنة (<code>wsus.sync.age</code> منذ آخر مزامنة ناجحة، و<code>wsus.sync.duration</code> و<code>wsus.sync.failed</code>)، وحجم SUSDB (القاعدة الداخلية) والمساحة الحرة لمجلد المحتوى (<code>wsus.database.size</code> و<code>wsus.content.free</code>).</li><li>الفحوص: <code>wsus.can_connect</code> (خدمة متوقفة أو API فاشل: CRIT)، و<code>wsus.sync</code> (فشل آخر مزامنة: CRIT، مع رسالة WSUS؛ ولا مزامنة ناجحة، أو أقدم من <code>sync_max_age</code>، أو ملغاة: WARN؛ وجارية: OK)، و<code>wsus.app_pool</code> (مجمّع IIS <code>WsusPool</code> متوقف: CRIT).</li></ul>
+<p>قوالب المراقبين: <strong>WSUS injoignable</strong> و<strong>Synchronisation WSUS en échec</strong> و<strong>Service du rôle WSUS arrêté</strong> و<strong>Pool d'applications WsusPool arrêté</strong> و<strong>Ordinateurs en défaut dans WSUS</strong> و<strong>Place libre du contenu WSUS</strong>. لوحة المعلومات الجاهزة: <strong>WSUS</strong>.</p>
+<p>اختُبر على خادم WSUS تجريبي (Windows Server 2025 بالفرنسية، وقاعدة بيانات داخلية WID)، ورُصد في HYPHA: لم يُزامَن قط (WARN)، وأول مزامنة مع Microsoft Update جارية (OK)، وتوقف WsusService ومجمّع WsusPool (CRIT، ثم OK عند العودة)، وفشل مزامنة سببه وكيل وسيط غير موجود (CRIT، مع رسالة WSUS). لم يُرصد بعد على خادم حقيقي: مزامنة ناجحة (استغرقت أول مزامنة للفئات أكثر من ساعة على جهاز الاختبار) وحواسيب عملاء تبلّغ عن نفسها.</p>
+<h2 id="compatibility">التوافق<a class="anchor" href="#compatibility" aria-hidden="true">#</a></h2>
+<p>Windows Server 2016 وما بعده، بالإضافة إلى Windows 10 و11 للسجلات والعدّادات وWMI. أُثبت على Windows Server 2025 بالفرنسية، وحدة تحكم النطاق الوحيدة لنطاق مع DNS مدمج في الدليل: النسخ المتماثل بين عدة وحدات تحكم والمناطق الثانوية تُقرأ لكن لم تُثبت بعد على خادم حقيقي.</p><p class="updated">آخر تحديث: 21 نوفمبر 2026</p><nav class="pager" aria-label="pages"><a href="/ar/docs/prometheus-software/"><small>السابق</small>برامج Prometheus</a><a href="/ar/docs/ai-and-gpu/" style="text-align:right"><small>التالي</small>الذكاء الاصطناعي وGPU</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA، منتج من S33D. مستضاف في فرنسا على البنية التحتية الخاصة بـ S33D.</span><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/pricing/">الأسعار</a><a href="/ar/faq/">الأسئلة الشائعة</a><a href="/ar/legal-notice/">إشعار قانوني</a><a href="/ar/terms/">شروط البيع</a><a href="/ar/privacy/">الخصوصية</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u0646\u0633\u062e",d="\u062a\u0645 \u0627\u0644\u0646\u0633\u062e";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

@@ -53,7 +53,7 @@ Yes: −50% on Pro for non-profits, education and research, with proof. Local au
 
 ### How do I pay?
 
-By card, on Stripe's secure page. S33D never sees your bank details. The Entreprise plan accepts purchase orders and French public administrative mandates. Online subscription to paid plans opens soon.
+By card, on Stripe's secure page. S33D never sees your bank details. The Entreprise plan accepts purchase orders and French public administrative mandates.
 
 ## Data and security
 

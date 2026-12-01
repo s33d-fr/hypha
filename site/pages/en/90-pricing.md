@@ -16,7 +16,7 @@ lead: The software is free and open. Self-hosted, it costs nothing and has no li
 
 Prices exclude VAT. French VAT at 20% is added (€2 excl. VAT = €2.40 incl. VAT); reverse charge for a business in another European Union country with a valid VAT number.
 
-> Online subscription to the Pro and Entreprise plans opens soon. Libre and Découverte are available now.
+> Subscribe to Pro online from **Settings › Plan and billing**, by card on Stripe's page. For Entreprise, write to us.
 
 ## Every plan includes
 

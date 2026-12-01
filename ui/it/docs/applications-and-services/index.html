@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applicazioni e servizi: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph… · HYPHA</title>
+<meta name="description" content="Sonde dedicate dell’agente HYPHA per PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (server autoritativo e Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper e Ceph: impostazioni, permessi, metriche e controlli.">
+<link rel="canonical" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Applicazioni e servizi: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…">
+<meta property="og:description" content="Sonde dedicate dell’agente HYPHA per PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (server autoritativo e Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper e Ceph: impostazioni, permessi, metriche e controlli.">
+<meta property="og:url" content="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentazione", "item": "https://hypha.s33d.fr/it/docs/"}, {"@type": "ListItem", "position": 2, "name": "Applicazioni e servizi: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…", "item": "https://hypha.s33d.fr/it/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Vai al contenuto</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/it/docs/" aria-current="page">Documentazione</a><a href="/it/pricing/">Prezzi</a><a href="/it/faq/" class="hide-sm">FAQ</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">IT</span><select data-langues aria-label="Lingua"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it" selected>Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar">العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option></select></label><a class="btn" href="/">Accedi</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Indice della documentazione</summary><h2>Iniziare</h2><ul><li><a href="/it/docs/">Panoramica</a></li><li><a href="/it/docs/getting-started/">Iniziare</a></li><li><a href="/it/docs/videos/">Video</a></li></ul><h2>Installare l’agente</h2><ul><li><a href="/it/docs/agent-linux/">Linux</a></li><li><a href="/it/docs/agent-windows/">Windows</a></li><li><a href="/it/docs/agent-docker/">Docker</a></li><li><a href="/it/docs/kubernetes/">Kubernetes</a></li><li><a href="/it/docs/configuration/">Configurazione dell’agente</a></li><li><a href="/it/docs/fleet/">Flotta e aggiornamenti</a></li></ul><h2>Integrazioni</h2><ul><li><a href="/it/docs/integrations/">Sistema, web e posta</a></li><li><a href="/it/docs/databases/">Database</a></li><li><a href="/it/docs/snmp/">SNMP</a></li><li><a href="/it/docs/cloud/">Cloud</a></li><li><a href="/it/docs/virtualization/">Virtualizzazione</a></li><li><a href="/it/docs/generic-collection/">OpenMetrics, plugin, syslog</a></li><li><a href="/it/docs/syslog-devices/">Dispositivi (syslog)</a></li><li><a href="/it/docs/applications-and-services/" aria-current="page">Applicazioni e servizi</a></li><li><a href="/it/docs/prometheus-software/">Software Prometheus</a></li><li><a href="/it/docs/windows/">Windows</a></li><li><a href="/it/docs/ai-and-gpu/">IA e GPU</a></li><li><a href="/it/docs/ci-forges-and-business-apps/">CI, forge e applicazioni gestionali</a></li><li><a href="/it/docs/self-hosted-apps/">App self-hosted</a></li><li><a href="/it/docs/network-storage-backups/">Rete, storage e backup</a></li></ul><h2>Osservare</h2><ul><li><a href="/it/docs/metrics/">Metriche e dashboard</a></li><li><a href="/it/docs/logs/">Log</a></li><li><a href="/it/docs/traces/">Tracce e OpenTelemetry</a></li><li><a href="/it/docs/synthetics/">Test sintetici</a></li></ul><h2>Avvisare e agire</h2><ul><li><a href="/it/docs/monitors/">Monitor</a></li><li><a href="/it/docs/alerts-and-channels/">Avvisi e canali</a></li><li><a href="/it/docs/downtimes/">Manutenzioni</a></li><li><a href="/it/docs/incidents/">Incidenti</a></li><li><a href="/it/docs/slos/">SLO</a></li><li><a href="/it/docs/status-pages/">Pagine di stato</a></li><li><a href="/it/docs/explain-and-repair/">Spiegare e riparare</a></li><li><a href="/it/docs/mobile-app/">App mobile</a></li></ul><h2>Amministrare</h2><ul><li><a href="/it/docs/accounts-and-roles/">Account e ruoli</a></li><li><a href="/it/docs/plans-and-billing/">Formule e fatturazione</a></li><li><a href="/it/docs/api/">API</a></li><li><a href="/it/docs/self-hosting/">Self-hosting</a></li><li><a href="/it/docs/security/">Sicurezza</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/it/docs/">Documentazione</a> › Integrazioni</div><h1>Applicazioni e servizi: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…</h1><p class="lead">Ogni software viene letto tramite la sua interfaccia nativa (pagina di stato, socket di amministrazione, comando di statistiche, API REST), in sola lettura.</p><h2 id="principio"><span id="principle" aria-hidden="true"></span>Principio<a class="anchor" href="#principio" aria-hidden="true">#</a></h2>
+<p>Queste sonde seguono le regole delle altre integrazioni (<a href="/it/docs/integrations/">Sistema, web e posta</a>): in modalità <code>auto</code>, una sonda il cui software risponde all’indirizzo abituale si attiva da sola; quelle che richiedono un account, una chiave o un indirizzo senza valore predefinito si avviano solo quando ne ricevono uno. Una volta visto il software, il suo controllo <code>&lt;name&gt;.can_connect</code> diventa critico se smette di rispondere. I contatori cumulativi diventano differenze per intervallo. Più destinazioni di una stessa sonda si dichiarano con <code>instances</code> (<a href="/it/docs/configuration/">Configurazione</a>).</p>
+<p>Ogni sonda ha i suoi <a href="/it/docs/monitors/">modelli di monitor</a> e la sua dashboard pronta all’uso (<strong>Dashboard › Catalogo</strong>).</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>L’agente parla FastCGI direttamente con il socket del pool e legge la sua pagina di stato: nessuna pagina da aprire nel web server. Senza impostazioni, viene letto ogni socket <code>/run/php/php*-fpm.sock</code> o <code>/run/php-fpm/*.sock</code>, un pool per socket. Nella configurazione di ciascun pool:</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>Metriche (tag <code>pool</code>): processi attivi, idle e totali, quota occupata (<code>php_fpm.processes.usage</code>), listen queue (<code>php_fpm.listen_queue.size</code>), richieste accettate e lente, limite <code>pm.max_children</code> raggiunto (<code>php_fpm.processes.max_reached</code>). Controlli <code>php_fpm.can_connect</code> e <code>php_fpm.can_ping</code>. Un pool trovato senza pagina di stato resta «inattivo» (<code>hypha-agent status</code> lo indica), senza generare avvisi.</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>L’agente riconosce i master Gunicorn in <code>/proc</code> (titolo <code>gunicorn: master [name]</code> quando setproctitle è installato, altrimenti <code>--name</code> o il modulo WSGI della riga di comando) e ne conta i worker, occupati o idle (<code>gunicorn.worker_processes</code>, tag <code>app</code> e <code>state</code>). Controllo <code>gunicorn.is_running</code>: critico se un’applicazione già vista (o elencata in <code>apps</code>) non ha più master o worker.</p>
+<p>Le richieste provengono dallo StatsD nativo di Gunicorn, ricevuto dall’agente:</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>Metriche StatsD di Gunicorn: <code>gunicorn.requests</code>, <code>gunicorn.request.duration</code>, <code>gunicorn.request.status.&lt;code&gt;</code>, <code>gunicorn.workers</code>, <code>gunicorn.log.error</code>.</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code> (forme di Varnish 6.5 e successive, e precedenti) e salute dei backend tramite <code>varnishadm backend.list -j</code>. Per un Varnish in un container o un’istanza con nome:</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>Metriche: richieste dei client, cache hit, pass e miss, hit rate (<code>varnish.cache_hit_rate</code>), oggetti, scadenze ed eviction (<code>varnish.n_lru_nuked</code>), sessioni scartate, thread worker, connessioni, richieste e fallimenti per backend, storage usato e libero. Un controllo <code>varnish.backend_healthy</code> per backend (critico quando fallisce le sue sonde). Senza accesso al segreto di <code>varnishadm</code>, la salute dei backend non viene letta e il resto prosegue.</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>Pagine del cache manager servite da Squid sulla sua porta (<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code> e <code>info</code>); la configurazione predefinita (<code>http_access allow localhost manager</code>) basta dalla macchina stessa. Una <code>cachemgr_passwd</code> va indicata come <code>password</code>.</p>
+<p>Metriche: richieste dei client, hit, errori, KiB scambiati con client e server, hit rate (<code>squid.cachemgr.client_http.hit_rate</code>), richieste interrotte, client, descrittori di file usati e massimi, storage.</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p>Pagina <code>mod_status</code> (<code>status.status-url = &quot;/server-status&quot;</code>), letta come <code>?auto</code>. Poiché la porta 80 dell’host di solito appartiene ad Apache o nginx, l’indirizzo va indicato:</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>Metriche: richieste e byte (totali, al secondo), connessioni attive e idle, uptime.</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>API XML-RPC di Supervisor, tramite il socket Unix <code>[unix_http_server]</code> (trovato da solo in <code>/run/supervisor.sock</code>, <code>/var/run/supervisor.sock</code>…) o <code>[inet_http_server]</code> (<code>url: http://127.0.0.1:9001/RPC2</code>, <code>username</code>, <code>password</code>). Un socket sotto <code>/tmp</code> è invisibile all’agente (<code>PrivateTmp</code> della sua unit systemd): mettilo sotto <code>/run</code>.</p>
+<p>Un controllo <code>supervisord.process.status</code> per programma: RUNNING OK, STARTING UNKNOWN, STOPPED avvertimento, FATAL, EXITED e BACKOFF critico, con il motivo fornito da Supervisor. Metriche: programmi per stato, uptime di ciascuno.</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>Plugin <code>monitor_agent</code> di Fluentd:</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>Per plugin (tag <code>plugin_id</code>, <code>type</code>, <code>plugin_category</code>): chunk e byte in coda, spazio libero nel buffer (<code>fluentd.buffer_available_buffer_space_ratios</code>), retry, record emessi e scritti, rollback, flush lenti. Dai un nome a ogni plugin (<code>@id</code>): senza, il suo identificatore cambia a ogni riavvio di Fluentd.</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>API del web server integrato, con la chiave API (<code>webserver=yes</code>, <code>api=yes</code>, <code>api-key=…</code>). Due sonde: <code>powerdns</code> (server autoritativo, porta 8081) e <code>powerdns_recursor</code> (porta 8082).</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>Server autoritativo: query UDP e TCP, risposte, latenza, cache dei pacchetti e delle query (hit rate), SERVFAIL, timeout, pacchetti corrotti, coda, firme. Recursor: domande, query in uscita, risposte per fascia di latenza, cache e hit rate, SERVFAIL, NXDOMAIN, timeout, query concorrenti, latenza. Controlli <code>powerdns.authoritative.security_status</code> e <code>powerdns.recursor.security_status</code>: avvertimento quando PowerDNS raccomanda un aggiornamento, critico quando la versione è vulnerabile.</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>Database <code>cn=Monitor</code> di slapd: connessioni, operazioni avviate e completate per tipo, byte ed entry inviati, thread (<code>openldap.threads</code>, tag <code>status</code>), waiter di lettura e scrittura, uptime. Il database <code>monitor</code> deve essere dichiarato in slapd con accesso in lettura per l’account dell’agente:</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>Salute sulla porta di gestione (<code>KC_HEALTH_ENABLED=true</code>, <code>/health/ready</code>, database incluso) e sessioni tramite l’API di amministrazione. Per le sessioni, un client confidential del realm <code>master</code> con «Service accounts roles», il cui service account possiede <code>view-realm</code> e <code>view-users</code> del client <code>&lt;realm&gt;-realm</code> di ogni realm letto:</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>Metriche: <code>keycloak.health.ready</code>, sessioni attive e offline per realm e per client, utenti per realm. Controlli <code>keycloak.can_connect</code> (DOWN: critico, con i controlli in errore) e <code>keycloak.admin_api</code>. Le metriche JVM e HTTP di Keycloak sono pubblicate solo nel formato Prometheus (<code>/metrics</code>): leggile con il <a href="/it/docs/generic-collection/">lettore OpenMetrics</a>.</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>API REST: disponibilità (<code>/service/rest/v1/status</code>) e scrivibilità (<code>nexus.writable</code>, critico se in sola lettura) senza account; con un account il cui ruolo possiede <code>nx-metrics-all</code> e <code>nx-blobstores-read</code>: controlli di salute del sistema (<code>nexus.health</code>, avvertimento con i nomi dei controlli in errore), heap JVM, thread, richieste e risposte HTTP per classe, latenza, dimensione e spazio libero dei blob store.</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0: salute di ogni componente (<code>harbor.component</code>, nessun account necessario) e dell’insieme (<code>harbor.status</code>), versione e flag di sola lettura; con un account amministratore: progetti, repository, storage consumato, disco del registry (<code>harbor.disk.usage</code>).</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p>Comandi a quattro lettere <code>mntr</code> e <code>ruok</code> su <code>127.0.0.1:2181</code>. Da ZooKeeper 3.5 devono essere elencati in <code>4lw.commands.whitelist=mntr,ruok,srvr</code> (<code>ZOO_4LW_COMMANDS_WHITELIST</code> nell’immagine Docker ufficiale). Metriche: latenze, richieste in sospeso, connessioni, znode, watch, ephemeral, dimensione dei dati, descrittori di file, follower e follower sincronizzati (sul leader), pacchetti, ruolo (<code>zookeeper.server_state</code>). Controlli <code>zookeeper.can_connect</code> e <code>zookeeper.ruok</code>.</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p><code>ceph status</code> e <code>ceph df</code> in JSON, su un nodo del cluster con lo strumento <code>ceph</code> e un keyring leggibile; in modalità auto, solo quando esiste <code>/etc/ceph/ceph.conf</code>. Basta un client in sola lettura (<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>):</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>Metriche (tag <code>ceph_fsid</code>): monitor e quorum, OSD up e in, placement group per stato e quota active+clean, capacità e utilizzo, throughput e operazioni, utilizzo e spazio disponibile di ogni pool. Controllo <code>ceph.overall_status</code>: HEALTH_WARN come avvertimento, HEALTH_ERR come critico, con i health check non silenziati. Basta un agente per cluster.</p><p class="updated">Aggiornato: 20 novembre 2026</p><nav class="pager" aria-label="pages"><a href="/it/docs/syslog-devices/"><small>Precedente</small>Dispositivi (syslog)</a><a href="/it/docs/prometheus-software/" style="text-align:right"><small>Successiva</small>Software Prometheus</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, un prodotto di S33D. Ospitato in Francia, sull’infrastruttura propria di S33D.</span><a href="/it/docs/" aria-current="page">Documentazione</a><a href="/it/pricing/">Prezzi</a><a href="/it/faq/">FAQ</a><a href="/it/legal-notice/">Note legali</a><a href="/it/terms/">Condizioni di vendita</a><a href="/it/privacy/">Privacy</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copia",d="Copiato";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

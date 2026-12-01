@@ -10,7 +10,7 @@ import time
 import httpx
 
 from . import assertions as A
-from .netguard import TargetRefused, resolve
+from .netguard import TargetRefused, guarded_transport, resolve
 from .probes import MAX_BODY, REDIRECT_CODES, USER_AGENT, ProbeResult
 
 MAX_STEPS = 20
@@ -48,7 +48,8 @@ async def _exchange(client: httpx.AsyncClient, method: str, url: str, headers: d
 
 async def run_multistep(steps: list[dict], cfg: dict, allow_private: bool,
                         transport: httpx.AsyncBaseTransport | None = None) -> ProbeResult:
-    """`transport` ne sert qu'aux tests (httpx.MockTransport) : en service, la vraie pile réseau."""
+    """`transport` ne sert qu'aux tests (httpx.MockTransport) : en service, la pile réseau gardée."""
+    transport = transport or guarded_transport(allow_private, verify=True)
     variables = {str(k): str(v) for k, v in (cfg.get("variables") or {}).items()}
     played: list[dict] = []
     start = time.perf_counter()

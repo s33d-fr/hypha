@@ -44,7 +44,7 @@ ADMIT_SQL = """
     WITH me AS (SELECT id FROM hosts WHERE org_id = %s AND agent_id = %s::uuid)
     SELECT count(*) AS n FROM hosts h
      WHERE h.org_id = %s AND h.kind = ANY(%s::text[]) AND h.last_seen > now() - interval '1 hour'
-       AND h.agent_id <> %s::uuid
+       AND h.agent_id <> %s::uuid AND NOT (h.meta ? 'hosted_by')
        AND (NOT EXISTS (SELECT 1 FROM me) OR h.id < (SELECT id FROM me))
 """
 

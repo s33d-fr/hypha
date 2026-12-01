@@ -9,16 +9,16 @@
   <style>
     :root { color-scheme: dark light; }
     html, body { margin: 0; height: 100%; }
-    body { display: grid; place-items: center; background: #0f0f0e; color: #f0efec;
-           font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 0%, #0b1d3f 0%, #060c18 58%, #03060d 100%); color: #e9f0ff;
+           font: 16px/1.55 "General Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
     main { max-width: 420px; padding: 24px; text-align: center; }
     img { width: 72px; height: 72px; border-radius: 16px; }
-    h1 { font-size: 20px; margin: 16px 0 8px; }
-    p { margin: 0 0 8px; color: #c3c2b7; }
-    .en { color: #898781; font-size: 14px; }
-    button { margin-top: 16px; padding: 10px 20px; border: 0; border-radius: 8px; background: #3987e5; color: #fff;
+    h1 { font: 700 22px/1.2 "Satoshi", "General Sans", "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; margin: 18px 0 8px; }
+    p { margin: 0 0 8px; color: #b6c8e6; }
+    .en { color: #8ea4c6; font-size: 14px; }
+    button { margin-top: 18px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #49a0ff, #0d73e6); color: #04101f; font-weight: 600;
              font: inherit; cursor: pointer; }
-    @media (prefers-color-scheme: light) { body { background: #f3f3f1; color: #0b0b0b; } p { color: #52514e; } }
+    @media (prefers-color-scheme: light) { body { background: #f2f6fc; color: #0b1630; } p { color: #3d4f72; } .en { color: #5a6a88; } }
   </style>
 </head>
 <body>

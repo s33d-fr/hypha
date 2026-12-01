@@ -29,12 +29,35 @@ LABELS = {
            "stop_service": "Arrêter {name} sur {host}", "reason": "Correctif proposé par l'IA : {command}"},
     "en": {"restart_service": "Restart {name} on {host}", "start_service": "Start {name} on {host}",
            "stop_service": "Stop {name} on {host}", "reason": "Fix suggested by the AI: {command}"},
+    "es": {"restart_service": "Reiniciar {name} en {host}", "start_service": "Iniciar {name} en {host}",
+           "stop_service": "Detener {name} en {host}", "reason": "Corrección propuesta por la IA: {command}"},
+    "de": {"restart_service": "{name} auf {host} neu starten", "start_service": "{name} auf {host} starten",
+           "stop_service": "{name} auf {host} stoppen", "reason": "Von der KI vorgeschlagene Korrektur: {command}"},
+    "it": {"restart_service": "Riavvia {name} su {host}", "start_service": "Avvia {name} su {host}",
+           "stop_service": "Arresta {name} su {host}", "reason": "Correzione proposta dall’IA: {command}"},
+    "pt": {"restart_service": "Reiniciar {name} em {host}", "start_service": "Iniciar {name} em {host}",
+           "stop_service": "Parar {name} em {host}", "reason": "Correção proposta pela IA: {command}"},
+    "pl": {"restart_service": "Uruchom ponownie {name} na {host}", "start_service": "Uruchom {name} na {host}",
+           "stop_service": "Zatrzymaj {name} na {host}", "reason": "Poprawka zaproponowana przez AI: {command}"},
+    "el": {"restart_service": "Επανεκκίνηση {name} στο {host}", "start_service": "Εκκίνηση {name} στο {host}",
+           "stop_service": "Διακοπή {name} στο {host}", "reason": "Διόρθωση που προτείνει η ΤΝ: {command}"},
+    "ar": {"restart_service": "إعادة تشغيل {name} على {host}", "start_service": "تشغيل {name} على {host}",
+           "stop_service": "إيقاف {name} على {host}", "reason": "إصلاح يقترحه الذكاء الاصطناعي: {command}"},
+    "zh": {"restart_service": "在 {host} 上重启 {name}", "start_service": "在 {host} 上启动 {name}",
+           "stop_service": "在 {host} 上停止 {name}", "reason": "AI 建议的修复：{command}"},
 }
 
 
 def _fold(text: str) -> str:
     text = unicodedata.normalize("NFKD", text.lower())
     return "".join(c for c in text if not unicodedata.combining(c)).strip(" :*_`")
+
+
+# Titres de la partie « Correctif » dans les autres langues de l'interface (comparés repliés).
+FIX_TITLES |= {_fold(x) for x in (
+    "corrección", "solución", "soluzione", "lösung", "correção", "correções", "solução",
+    "poprawka", "naprawa", "rozwiązanie", "διόρθωση", "επιδιόρθωση", "λύση",
+    "الإصلاح", "الحل", "العلاج", "修复", "修复方法", "修复措施", "解决方案")}
 
 
 def fix_section(markdown: str) -> str:
@@ -52,14 +75,24 @@ def fix_section(markdown: str) -> str:
 
 UNIT_SUFFIXES = (".service", ".socket", ".timer", ".target", ".mount", ".automount", ".path", ".slice", ".scope",
                  ".swap", ".device")
+# Unités qui regroupent d'autres unités ou changent l'état de la machine (`poweroff.target`,
+# `system.slice`…) : aucun geste de service ne les touche, quelle que soit la conf de l'agent.
+REFUSED_UNIT_SUFFIXES = (".target", ".slice", ".scope", ".swap", ".device")
+# Services qui éteignent, redémarrent ou basculent la machine en mode de secours : refusés même si la
+# conf du client remplace le motif par défaut `systemd-*` de deny_services.
+REFUSED_UNITS = frozenset({"systemd-poweroff.service", "systemd-reboot.service", "systemd-halt.service",
+                           "systemd-kexec.service", "systemd-soft-reboot.service", "rescue.service",
+                           "emergency.service"})
 
 
 def unit_name(name: str) -> str | None:
-    """Nom d'unité systemd ; sans suffixe connu, `.service` (`php-fpm8.3` → `php-fpm8.3.service`)."""
+    """Nom d'unité systemd ; sans suffixe connu, `.service` (`php-fpm8.3` → `php-fpm8.3.service`).
+    None : nom invalide, type d'unité refusé (REFUSED_UNIT_SUFFIXES) ou unité refusée (REFUSED_UNITS)."""
     name = name.strip().strip("'\"")
-    if not UNIT_RE.match(name) or name.startswith("-"):
+    if not UNIT_RE.match(name) or name.startswith("-") or name.endswith(REFUSED_UNIT_SUFFIXES):
         return None
-    return name if name.endswith(UNIT_SUFFIXES) else name + ".service"
+    unit = name if name.endswith(UNIT_SUFFIXES) else name + ".service"
+    return None if unit in REFUSED_UNITS else unit
 
 
 def find_gestures(text: str) -> list[dict]:
@@ -122,7 +155,8 @@ def validate_params(kind: str, params, os_name: str | None) -> dict:
             return {"service": value.strip()}
         unit = unit_name(value)
         if unit is None:
-            raise ValueError("nom d'unité systemd invalide")
+            raise ValueError("nom d'unité systemd invalide, ou unité refusée (.target, .slice, .scope, .swap, "
+                             ".device, arrêt, redémarrage, secours)")
         return {"unit": unit}
     if kind == "run_script":
         if set(params) != {"script"} or not isinstance(params["script"], str) or not SCRIPT_RE.match(params["script"]):

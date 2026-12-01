@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البرامج التي تعرض Prometheus: Consul وVault وTraefik وKafka وGitLab وArgo CD… · HYPHA</title>
+<meta name="description" content="راقب بواسطة HYPHA البرامج التي تنشر مقاييس Prometheus (Consul وVault وetcd وCoreDNS وTraefik وEnvoy وKong وCockroachDB وScyllaDB وPulsar وCelery وn8n وTemporal وGitLab وSonarQube وSolr وWildFly وcert-manager وVelero وArgo CD وLinkerd وKEDA) وبرامج Java عبر مُصدِّر Prometheus JMX (Tomcat وKafka وActiveMQ وCassandra).">
+<link rel="canonical" href="https://hypha.s33d.fr/ar/docs/prometheus-software/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/prometheus-software/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/prometheus-software/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/prometheus-software/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/prometheus-software/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/prometheus-software/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/prometheus-software/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/prometheus-software/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/prometheus-software/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="البرامج التي تعرض Prometheus: Consul وVault وTraefik وKafka وGitLab وArgo CD…">
+<meta property="og:description" content="راقب بواسطة HYPHA البرامج التي تنشر مقاييس Prometheus (Consul وVault وetcd وCoreDNS وTraefik وEnvoy وKong وCockroachDB وScyllaDB وPulsar وCelery وn8n وTemporal وGitLab وSonarQube وSolr وWildFly وcert-manager وVelero وArgo CD وLinkerd وKEDA) وبرامج Java عبر مُصدِّر Prometheus JMX (Tomcat وKafka وActiveMQ وCassandra).">
+<meta property="og:url" content="https://hypha.s33d.fr/ar/docs/prometheus-software/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الوثائق", "item": "https://hypha.s33d.fr/ar/docs/"}, {"@type": "ListItem", "position": 2, "name": "البرامج التي تعرض Prometheus: Consul وVault وTraefik وKafka وGitLab وArgo CD…", "item": "https://hypha.s33d.fr/ar/docs/prometheus-software/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">الانتقال إلى المحتوى</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/pricing/">الأسعار</a><a href="/ar/faq/" class="hide-sm">الأسئلة الشائعة</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">AR</span><select data-langues aria-label="اللغة"><option value="/docs/logiciels-prometheus/" lang="fr">Français</option><option value="/en/docs/prometheus-software/" lang="en">English</option><option value="/es/docs/prometheus-software/" lang="es">Español</option><option value="/de/docs/prometheus-software/" lang="de">Deutsch</option><option value="/it/docs/prometheus-software/" lang="it">Italiano</option><option value="/pt/docs/prometheus-software/" lang="pt">Português</option><option value="/pl/docs/prometheus-software/" lang="pl">Polski</option><option value="/el/docs/prometheus-software/" lang="el">Ελληνικά</option><option value="/ar/docs/prometheus-software/" lang="ar" selected>العربية</option><option value="/zh/docs/prometheus-software/" lang="zh">中文</option></select></label><a class="btn" href="/">تسجيل الدخول</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>فهرس الوثائق</summary><h2>البدء</h2><ul><li><a href="/ar/docs/">نظرة عامة</a></li><li><a href="/ar/docs/getting-started/">البدء</a></li><li><a href="/ar/docs/videos/">الفيديوهات</a></li></ul><h2>تثبيت الوكيل</h2><ul><li><a href="/ar/docs/agent-linux/">Linux</a></li><li><a href="/ar/docs/agent-windows/">Windows</a></li><li><a href="/ar/docs/agent-docker/">Docker</a></li><li><a href="/ar/docs/kubernetes/">Kubernetes</a></li><li><a href="/ar/docs/configuration/">إعدادات الوكيل</a></li><li><a href="/ar/docs/fleet/">الأسطول والتحديثات</a></li></ul><h2>التكاملات</h2><ul><li><a href="/ar/docs/integrations/">النظام والويب والبريد</a></li><li><a href="/ar/docs/databases/">قواعد البيانات</a></li><li><a href="/ar/docs/snmp/">SNMP</a></li><li><a href="/ar/docs/cloud/">السحابات</a></li><li><a href="/ar/docs/virtualization/">المحاكاة الافتراضية</a></li><li><a href="/ar/docs/generic-collection/">OpenMetrics والإضافات وsyslog</a></li><li><a href="/ar/docs/syslog-devices/">الأجهزة (syslog)</a></li><li><a href="/ar/docs/applications-and-services/">التطبيقات والخدمات</a></li><li><a href="/ar/docs/prometheus-software/" aria-current="page">برامج Prometheus</a></li><li><a href="/ar/docs/windows/">Windows</a></li><li><a href="/ar/docs/ai-and-gpu/">الذكاء الاصطناعي وGPU</a></li><li><a href="/ar/docs/ci-forges-and-business-apps/">CI والمنصات وتطبيقات الأعمال</a></li><li><a href="/ar/docs/self-hosted-apps/">التطبيقات المستضافة ذاتيًا</a></li><li><a href="/ar/docs/network-storage-backups/">الشبكة والتخزين والنسخ الاحتياطي</a></li></ul><h2>المراقبة</h2><ul><li><a href="/ar/docs/metrics/">المقاييس ولوحات المعلومات</a></li><li><a href="/ar/docs/logs/">السجلات</a></li><li><a href="/ar/docs/traces/">التتبعات وOpenTelemetry</a></li><li><a href="/ar/docs/synthetics/">الاختبارات الاصطناعية</a></li></ul><h2>التنبيه والتصرف</h2><ul><li><a href="/ar/docs/monitors/">المراقبون</a></li><li><a href="/ar/docs/alerts-and-channels/">التنبيهات والقنوات</a></li><li><a href="/ar/docs/downtimes/">فترات الصيانة</a></li><li><a href="/ar/docs/incidents/">الحوادث</a></li><li><a href="/ar/docs/slos/">SLO</a></li><li><a href="/ar/docs/status-pages/">صفحات الحالة</a></li><li><a href="/ar/docs/explain-and-repair/">الشرح والإصلاح</a></li><li><a href="/ar/docs/mobile-app/">تطبيق الجوال</a></li></ul><h2>الإدارة</h2><ul><li><a href="/ar/docs/accounts-and-roles/">الحسابات والأدوار</a></li><li><a href="/ar/docs/plans-and-billing/">الخطط والفوترة</a></li><li><a href="/ar/docs/api/">API</a></li><li><a href="/ar/docs/self-hosting/">الاستضافة الذاتية</a></li><li><a href="/ar/docs/security/">الأمان</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ar/docs/">الوثائق</a> › التكاملات</div><h1>البرامج التي تعرض Prometheus: Consul وVault وTraefik وKafka وGitLab وArgo CD…</h1><p class="lead">تسعة وعشرون ملفًا تعريفيًا جاهزًا لقارئ OpenMetrics في الوكيل: سطر إعداد واحد لكل منتج، وأسماء مقاييس نظيفة، وقوالب مراقبين ولوحة معلومات في الفهرس لكل منها.</p><h2 id="at-a-glance">في لمحة<a class="anchor" href="#at-a-glance" aria-hidden="true">#</a></h2>
+<p>يُقرأ كل منتج بواسطة <a href="/ar/docs/generic-collection/">قارئ OpenMetrics</a> في الوكيل مع <strong>ملف تعريفي</strong> يحدد المنفذ والمسار والعائلات المحتفَظ بها وأسماءها في HYPHA والتسميات المحتفَظ بها. كُتبت الملفات التعريفية على عروض المنتجات الحقيقية، العاملة في حاويات في بيئة اختبار S33D (الإصدارات في العمود الأخير).</p>
+<div class="table"><table><thead><tr><th>المنتج</th><th>الملف التعريفي</th><th>العنوان الافتراضي</th><th>فضاء الأسماء</th><th>اختُبر على</th></tr></thead><tbody><tr><td>HashiCorp Consul</td><td><code>consul</code></td><td><code>http://127.0.0.1:8500/v1/agent/metrics?format=prometheus</code></td><td><code>consul.*</code></td><td>Consul 2.1.0</td></tr><tr><td>HashiCorp Vault</td><td><code>vault</code></td><td><code>https://127.0.0.1:8200/v1/sys/metrics?format=prometheus</code></td><td><code>vault.*</code></td><td>Vault 2.2.2</td></tr><tr><td>etcd</td><td><code>etcd</code></td><td><code>http://127.0.0.1:2379/metrics</code></td><td><code>etcd.*</code></td><td>etcd 3.6.5</td></tr><tr><td>CoreDNS</td><td><code>coredns</code></td><td><code>http://127.0.0.1:9153/metrics</code></td><td><code>coredns.*</code></td><td>CoreDNS 1.12.4</td></tr><tr><td>Traefik Proxy</td><td><code>traefik</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>traefik.*</code></td><td>Traefik 3.7.19</td></tr><tr><td>Envoy Proxy</td><td><code>envoy</code></td><td><code>http://127.0.0.1:9901/stats/prometheus</code></td><td><code>envoy.*</code></td><td>Envoy 1.36.13</td></tr><tr><td>Kong Gateway</td><td><code>kong</code></td><td><code>http://127.0.0.1:8100/metrics</code></td><td><code>kong.*</code></td><td>Kong 3.9.4</td></tr><tr><td>CockroachDB</td><td><code>cockroachdb</code></td><td><code>https://127.0.0.1:8080/_status/vars</code></td><td><code>cockroachdb.*</code></td><td>CockroachDB 26.4.1</td></tr><tr><td>ScyllaDB</td><td><code>scylla</code></td><td><code>http://127.0.0.1:9180/metrics</code></td><td><code>scylla.*</code></td><td>ScyllaDB 2026.3.6</td></tr><tr><td>Apache Pulsar</td><td><code>pulsar</code></td><td><code>http://127.0.0.1:8080/metrics/</code></td><td><code>pulsar.*</code></td><td>Pulsar 5.0.1 (standalone)</td></tr><tr><td>Celery (عبر Flower)</td><td><code>celery</code></td><td><code>http://127.0.0.1:5555/metrics</code></td><td><code>celery.*</code></td><td>Celery 5.7.0، Flower 2.2.0</td></tr><tr><td>n8n</td><td><code>n8n</code></td><td><code>http://127.0.0.1:5678/metrics</code></td><td><code>n8n.*</code></td><td>n8n 2.48.6</td></tr><tr><td>Temporal</td><td><code>temporal</code></td><td><code>http://127.0.0.1:9090/metrics</code></td><td><code>temporal.*</code></td><td>Temporal 1.32.2</td></tr><tr><td>GitLab (Rails وPuma)</td><td><code>gitlab</code></td><td><code>http://127.0.0.1:8080/-/metrics</code></td><td><code>gitlab.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Sidekiq)</td><td><code>gitlab_sidekiq</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>gitlab_sidekiq.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Gitaly)</td><td><code>gitaly</code></td><td><code>http://127.0.0.1:9236/metrics</code></td><td><code>gitaly.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>SonarQube</td><td><code>sonarqube</code></td><td><code>http://127.0.0.1:9000/api/monitoring/metrics</code></td><td><code>sonarqube.*</code></td><td>Community Build 26.11</td></tr><tr><td>Apache Solr</td><td><code>solr</code></td><td><code>http://127.0.0.1:8983/solr/admin/metrics?wt=prometheus</code></td><td><code>solr.*</code></td><td>Solr 10.1.0 و9.11.0</td></tr><tr><td>WildFly</td><td><code>wildfly</code></td><td><code>http://127.0.0.1:9990/metrics</code></td><td><code>wildfly.*</code></td><td>WildFly 42.0.0</td></tr><tr><td>Apache Tomcat</td><td><code>tomcat</code></td><td><code>http://127.0.0.1:9404/metrics</code> (مُصدِّر JMX)</td><td><code>tomcat.*</code></td><td>Tomcat 11.0.29</td></tr><tr><td>Apache Kafka</td><td><code>kafka</code></td><td><code>http://127.0.0.1:9405/metrics</code> (مُصدِّر JMX)</td><td><code>kafka.*</code></td><td>Kafka 4.3.1 (KRaft)</td></tr><tr><td>Apache ActiveMQ Classic</td><td><code>activemq</code></td><td><code>http://127.0.0.1:9406/metrics</code> (مُصدِّر JMX)</td><td><code>activemq.*</code></td><td>ActiveMQ 6.2.0</td></tr><tr><td>Apache Cassandra</td><td><code>cassandra</code></td><td><code>http://127.0.0.1:9407/metrics</code> (مُصدِّر JMX)</td><td><code>cassandra.*</code></td><td>Cassandra 5.0.9</td></tr><tr><td>cert-manager</td><td><code>cert_manager</code></td><td><code>http://127.0.0.1:9402/metrics</code></td><td><code>cert_manager.*</code></td><td>cert-manager 1.21.3 (k3s 1.35)</td></tr><tr><td>Velero</td><td><code>velero</code></td><td><code>http://127.0.0.1:8085/metrics</code></td><td><code>velero.*</code></td><td>Velero 1.18.2 (k3s 1.35)</td></tr><tr><td>Argo CD (المتحكم)</td><td><code>argocd</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>argocd.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Argo CD (المستودعات)</td><td><code>argocd_repo_server</code></td><td><code>http://127.0.0.1:8084/metrics</code></td><td><code>argocd_repo_server.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Linkerd (الوكيل الوسيط)</td><td><code>linkerd</code></td><td><code>http://127.0.0.1:4191/metrics</code></td><td><code>linkerd.*</code></td><td>Linkerd edge-26.11.2 (k3s 1.35)</td></tr><tr><td>KEDA</td><td><code>keda</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>keda.*</code></td><td>KEDA 2.21.1 (k3s 1.35)</td></tr></tbody></table></div>
+<p>&quot;اختُبر&quot; يعني أن المنتج عمل في حاوية، وقرأه الوكيل وأنتج الأسماء الموصوفة هنا. وبعض العائلات التي يوثّقها المصنّع لكنها غابت أثناء الاختبار (فلا تظهر إلا بعد حدثها) محتفَظ بها ومشار إليها أدناه.</p>
+<h2 id="declaring-a-product">التصريح بمنتج<a class="anchor" href="#declaring-a-product" aria-hidden="true">#</a></h2>
+<p>إدخال واحد لكل منتج في <code>integrations.openmetrics</code>:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: consul                       # default address from the table above
+    - profile: traefik
+      url: http://127.0.0.1:8082            # no path: the profile&#x27;s path is added
+    - profile: vault
+      url: https://vault.lan:8200           # ?format=prometheus is added too
+      ca_file: /etc/hypha/vault-ca.pem
+      bearer_token_file: /etc/hypha/vault-metrics.token
+    - profile: kafka
+      name: kafka-1                         # two brokers on one machine: one name each
+    - profile: kafka
+      name: kafka-2
+      url: http://127.0.0.1:9415</code></pre>
+<ul><li><code>instance_name</code> هو اسم الملف التعريفي، أو <code>name</code>؛ وتحمل كل سلسلة أيضًا <code>endpoint</code>.</li><li>يصبح فحص <code>openmetrics.can_connect</code> حرجًا عندما يتوقف الهدف عن الاستجابة؛ ويراقبه قالب <strong>برنامج لا يمكن الوصول إليه (ملف OpenMetrics تعريفي)</strong> لـ <code>instance_name</code> معين.</li><li>تتحول العدّادات إلى معدلات في الثانية، وتعطي المخططات التكرارية والملخصات <code>.count</code> و<code>.sum</code> و<code>.avg</code> ومئيناتها (<code>.p50</code> و<code>.p95</code> و<code>.p99</code>…).</li><li>تمدّد <code>metrics</code> و<code>rename</code> و<code>labels</code> و<code>tags</code> الخاصة بالإدخال الملف التعريفي؛ ويحدّد <code>max_series</code> (2000) سلاسل الهدف.</li></ul>
+<h2 id="infrastructure">البنية التحتية<a class="anchor" href="#infrastructure" aria-hidden="true">#</a></h2>
+<h3 id="hashicorp-consul">HashiCorp Consul<a class="anchor" href="#hashicorp-consul" aria-hidden="true">#</a></h3>
+<p>في إعدادات وكيل Consul: <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code> (دون مدة احتفاظ تكون الاستجابة فارغة). ومع ACL، رمز <code>agent:read</code> (<code>bearer_token_file</code>).</p>
+<ul><li><code>consul.server.is_leader</code> و<code>consul.autopilot.healthy</code> و<code>consul.autopilot.failure_tolerance</code> و<code>consul.members.servers</code> و<code>consul.members.clients</code>.</li><li>الفهرس: <code>consul.catalog.nodes</code> و<code>.catalog.services</code> و<code>.catalog.service_instances</code> و<code>consul.kv.entries</code>.</li><li>Raft: <code>consul.raft.apply</code> (في الثانية)، و<code>consul.raft.commit_time</code> و<code>consul.raft.leader.last_contact</code> (ملخصات بالميلي ثانية: <code>.p50</code> و<code>.p90</code> و<code>.p99</code>)، و<code>consul.raft.state.candidate</code> و<code>.state.leader</code> (الانتخابات).</li><li><code>consul.rpc.request</code> و<code>consul.rpc.request_error</code> و<code>consul.http.request</code> (ms، التسميتان <code>method</code> و<code>path</code>) و<code>consul.kvs.apply</code> و<code>consul.runtime.alloc</code> و<code>consul.runtime.goroutines</code> و<code>consul.agent.tls_cert_expiry</code>.</li></ul>
+<p>لا ينشر Consul حالة فحوص السلامة لديه بتنسيق Prometheus.</p>
+<h3 id="hashicorp-vault">HashiCorp Vault<a class="anchor" href="#hashicorp-vault" aria-hidden="true">#</a></h3>
+<p>في إعدادات Vault: <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code>. لا حاجة إلى رمز إذا كان للمستمع <code>telemetry { unauthenticated_metrics_access = true }</code>، وإلا رمز تقرأ سياسته <code>sys/metrics</code> (<code>bearer_token_file</code>). ويستهدف الملف التعريفي HTTPS، مثل Vault الإنتاجي.</p>
+<ul><li><code>vault.core.unsealed</code> (0 = مختوم) و<code>vault.core.active</code> و<code>vault.core.performance_standby</code> و<code>vault.core.in_flight_requests</code>.</li><li>مدد بالميلي ثانية (<code>.count</code> و<code>.p50</code> و<code>.p90</code> و<code>.p99</code>): <code>vault.core.handle_request</code> و<code>.core.handle_login_request</code> و<code>.core.check_token</code> و<code>vault.barrier.get</code> و<code>vault.barrier.put</code>.</li><li><code>vault.expire.num_leases</code> و<code>vault.expire.num_irrevocable_leases</code> و<code>vault.token.count_by_ttl</code> و<code>vault.identity.entity_count</code> و<code>vault.runtime.alloc</code> و<code>vault.runtime.goroutines</code>.</li><li>محتفَظ بها دون أن تُرى أثناء الاختبار (وضع dev): <code>vault.audit.log_request_failure</code> و<code>vault.audit.log_response_failure</code> (مع جهاز تدقيق) و<code>vault.raft.leader.last_contact</code> (التخزين المدمج).</li></ul>
+<h3 id="etcd">etcd<a class="anchor" href="#etcd" aria-hidden="true">#</a></h3>
+<p>منفذ العميل 2379، أو العنوان <code>--listen-metrics-urls</code> (<code>http://127.0.0.1:2381</code> مع kubeadm).</p>
+<ul><li><code>etcd.server.has_leader</code> و<code>etcd.server.is_leader</code> و<code>etcd.server.leader_changes</code> و<code>etcd.server.proposals.failed</code> و<code>.proposals.pending</code> و<code>.proposals.committed</code> و<code>.proposals.applied</code> و<code>etcd.server.slow_apply</code> و<code>etcd.server.heartbeat_failures</code>.</li><li>قاعدة البيانات: <code>etcd.db.size</code> و<code>etcd.db.size_in_use</code> و<code>etcd.server.quota_backend</code> و<code>etcd.mvcc.keys</code> و<code>etcd.mvcc.put</code> و<code>.range</code> و<code>.txn</code> و<code>.delete</code>.</li><li>القرص (مخططات تكرارية، ثانية): <code>etcd.disk.wal_fsync.p99</code> و<code>etcd.disk.backend_commit.p99</code>. الشبكة: <code>etcd.network.peer_round_trip</code> و<code>etcd.network.peer_sent_failures</code> (التسمية <code>to</code>، عناقيد متعددة الأعضاء)، و<code>etcd.grpc.handled</code> حسب <code>grpc_code</code>.</li></ul>
+<h2 id="network">الشبكة<a class="anchor" href="#network" aria-hidden="true">#</a></h2>
+<h3 id="coredns">CoreDNS<a class="anchor" href="#coredns" aria-hidden="true">#</a></h3>
+<p>إضافة <code>prometheus :9153</code> في Corefile.</p>
+<ul><li><code>coredns.requests</code> (التسميات <code>server</code> و<code>zone</code> و<code>type</code>) و<code>coredns.responses</code> (<code>rcode</code>) و<code>coredns.request_duration</code> (ثانية، <code>.p95</code>).</li><li>الذاكرة المؤقتة: <code>coredns.cache.entries</code> و<code>.cache.hits</code> و<code>.cache.misses</code>. التحويل: <code>coredns.proxy.request_duration</code> (CoreDNS ≥ 1.11) أو <code>coredns.forward.*</code> (الإصدارات الأقدم).</li><li><code>coredns.panics</code> و<code>coredns.reload.failed</code> و<code>coredns.process.resident_memory</code>.</li></ul>
+<h3 id="traefik-proxy">Traefik Proxy<a class="anchor" href="#traefik-proxy" aria-hidden="true">#</a></h3>
+<p><code>--metrics.prometheus=true</code>؛ وتقدّم نقطة الدخول <code>traefik</code> (8080) المقاييس، أو تلك المحددة بـ <code>--metrics.prometheus.entryPoint</code>. تسميات الموجّه والخدمة مع <code>addRoutersLabels</code> و<code>addServicesLabels</code>.</p>
+<ul><li><code>traefik.entrypoint.requests</code> (<code>code</code> و<code>entrypoint</code>) و<code>traefik.entrypoint.request_duration</code> (ثانية) و<code>.requests_bytes</code> و<code>.responses_bytes</code> و<code>traefik.open_connections</code>.</li><li><code>traefik.service.requests</code> و<code>traefik.service.request_duration</code> و<code>traefik.service.server_up</code> (<code>service</code> و<code>url</code>؛ 0 = فحص سلامة فاشل) و<code>traefik.router.requests</code>.</li><li><code>traefik.config.reloads</code> و<code>traefik.config.last_reload_success</code> و<code>traefik.tls.certs_not_after</code> (طابع زمني، التسمية <code>cn</code>).</li></ul>
+<h3 id="envoy-proxy">Envoy Proxy<a class="anchor" href="#envoy-proxy" aria-hidden="true">#</a></h3>
+<p>واجهة الإدارة (<code>admin</code>، 9901)، والمسار <code>/stats/prometheus</code>. المدد بالميلي ثانية.</p>
+<ul><li><code>envoy.server.live</code> و<code>envoy.server.state</code> و<code>envoy.server.uptime</code> و<code>envoy.server.memory.allocated</code> و<code>envoy.server.total_connections</code> و<code>envoy.server.days_until_first_cert_expiring</code>.</li><li>المنبع (<code>envoy_cluster_name</code>): <code>envoy.cluster.upstream.rq_total</code> و<code>.rq_xx</code> (<code>envoy_response_code_class</code>: 2 و4 و5…) و<code>.rq_time.p99</code> و<code>.cx_active</code> و<code>.cx_connect_fail</code> و<code>.rq_timeout</code> و<code>.rq_retry</code> و<code>envoy.cluster.membership.healthy</code> و<code>.total</code>.</li><li>المصب (<code>envoy_http_conn_manager_prefix</code>): <code>envoy.http.downstream.rq_total</code> و<code>.rq_xx</code> و<code>.rq_time</code> و<code>.cx_active</code>؛ و<code>envoy.listener.downstream.cx_active</code>.</li></ul>
+<h3 id="kong-gateway">Kong Gateway<a class="anchor" href="#kong-gateway" aria-hidden="true">#</a></h3>
+<p>إضافة <code>prometheus</code> مفعّلة (عامة أو لكل خدمة؛ مع ضبط <code>status_code_metrics</code> و<code>latency_metrics</code> و<code>bandwidth_metrics</code> و<code>upstream_health_metrics</code> على <code>true</code>)، وتُقرأ على مستمع الحالة (<code>status_listen = 0.0.0.0:8100</code>) أو واجهة Admin API. أزمنة الاستجابة بالميلي ثانية.</p>
+<ul><li><code>kong.http.requests</code> (<code>service</code> و<code>route</code> و<code>code</code>) و<code>kong.request_latency</code> و<code>kong.upstream_latency</code> و<code>kong.kong_latency</code> (<code>.p95</code>) و<code>kong.bandwidth</code> (<code>direction</code>).</li><li><code>kong.datastore.reachable</code> و<code>kong.upstream.target_health</code> (<code>upstream</code> و<code>target</code> و<code>state</code>) و<code>kong.nginx.connections</code> (<code>state</code>) و<code>kong.memory.shared_dict.used</code> و<code>.total</code>.</li></ul>
+<h2 id="databases">قواعد البيانات<a class="anchor" href="#databases" aria-hidden="true">#</a></h2>
+<h3 id="cockroachdb">CockroachDB<a class="anchor" href="#cockroachdb" aria-hidden="true">#</a></h3>
+<p><code>/_status/vars</code> على منفذ HTTP (8080)، عبر HTTPS ما لم يكن <code>--insecure</code> (مع <code>ca_file</code> يشير إلى سلطة العنقود)، دون مصادقة. العرض كبير (≈ 1.8 ميغابايت): ويكفي <code>interval: 30s</code>. أزمنة الاستجابة بالنانو ثانية.</p>
+<ul><li><code>cockroachdb.liveness.live_nodes</code> و<code>cockroachdb.ranges.unavailable</code> و<code>.ranges.underreplicated</code> و<code>.ranges.overreplicated</code> و<code>cockroachdb.replicas.*</code> و<code>cockroachdb.capacity.total</code> و<code>.available</code> و<code>.used</code>.</li><li>SQL: <code>cockroachdb.sql.conns</code> و<code>.select</code> و<code>.insert</code> و<code>.update</code> و<code>.delete</code> و<code>.failure</code> و<code>.txn.commit</code> و<code>.txn.abort</code> و<code>cockroachdb.sql.service_latency.p99</code> و<code>.exec_latency</code> و<code>.txn_latency</code>.</li><li><code>cockroachdb.sys.cpu.combined_normalized</code> و<code>cockroachdb.sys.rss</code> و<code>cockroachdb.clock_offset.mean_nanos</code> و<code>cockroachdb.requests.slow.*</code> و<code>cockroachdb.storage.l0_sublevels</code> و<code>cockroachdb.admission.io_overload</code>. التسميتان <code>node_id</code> و<code>store</code>.</li></ul>
+<h3 id="scylladb">ScyllaDB<a class="anchor" href="#scylladb" aria-hidden="true">#</a></h3>
+<p><code>/metrics</code> على المنفذ 9180. تُجمع السلاسل على كل الأنوية (تُسقط التسمية <code>shard</code>)؛ وأزمنة استجابة المنسّق بالميكرو ثانية.</p>
+<ul><li><code>scylla.reactor.utilization</code> (%) و<code>scylla.node.operation_mode</code> (3 = عادي) و<code>scylla.gossip.live</code>.</li><li><code>scylla.coordinator.read_latency</code> و<code>.write_latency</code> (<code>.p99</code>) و<code>scylla.cql.requests_served</code> و<code>.connections</code> و<code>.reads</code> و<code>.inserts</code> و<code>.errors</code> (<code>type</code>).</li><li><code>scylla.database.reads</code> و<code>.writes</code> و<code>.reads_failed</code> و<code>.writes_failed</code> و<code>.writes_timedout</code> و<code>scylla.cache.row_hits</code> و<code>.row_misses</code> و<code>scylla.compaction.running</code> و<code>.pending</code> و<code>scylla.memory.allocated</code> و<code>.free</code>.</li></ul>
+<h2 id="message-queues">طوابير الرسائل<a class="anchor" href="#message-queues" aria-hidden="true">#</a></h2>
+<h3 id="apache-pulsar">Apache Pulsar<a class="anchor" href="#apache-pulsar" aria-hidden="true">#</a></h3>
+<p><code>/metrics/</code> الخاص بالوسيط (منفذ HTTP 8080). تجميعات للوسيط ولكل فضاء أسماء في Pulsar: تُسقط التسمية <code>topic</code>، فلا يعني موضوع إضافي سلسلة إضافية.</p>
+<ul><li><code>pulsar.broker.topics</code> و<code>.subscriptions</code> و<code>.producers</code> و<code>.consumers</code> و<code>.rate_in</code> و<code>.rate_out</code> (رسائل/ثانية) و<code>.throughput_in</code> و<code>.throughput_out</code> (بايت/ثانية) و<code>.msg_backlog</code> و<code>.storage_size</code> و<code>.publish_latency</code> (ms، <code>.p99</code>).</li><li>لكل فضاء أسماء (<code>namespace</code>): <code>pulsar.namespace.topics</code> و<code>.msg_backlog</code> و<code>.rate_in</code> و<code>.rate_out</code> و<code>.storage_size</code>. JVM: <code>pulsar.jvm.memory.used</code> (<code>area</code>) و<code>pulsar.jvm.gc.collection</code>.</li></ul>
+<h3 id="celery-flower"><span id="celery-through-flower" aria-hidden="true"></span>Celery (عبر Flower)<a class="anchor" href="#celery-flower" aria-hidden="true">#</a></h3>
+<p>ينشر Flower مقاييس العمال على <code>/metrics</code> (5555). ويجب أن يرسل العمال أحداثهم (<code>celery worker -E</code>، أو <code>worker_send_task_events = True</code>).</p>
+<ul><li><code>celery.worker.online</code> (<code>worker</code>) و<code>celery.worker.executing_tasks</code> و<code>celery.worker.prefetched_tasks</code>.</li><li><code>celery.events</code> حسب <code>type</code> (<code>task-received</code> و<code>task-started</code> و<code>task-succeeded</code> و<code>task-failed</code>…) و<code>task</code>، و<code>celery.task.runtime</code> (ثانية، <code>.p95</code>) و<code>celery.task.prefetch_time</code>.</li></ul>
+<h2 id="applications">التطبيقات<a class="anchor" href="#applications" aria-hidden="true">#</a></h2>
+<h3 id="n8n">n8n<a class="anchor" href="#n8n" aria-hidden="true">#</a></h3>
+<p><code>N8N_METRICS=true</code>. تنفيذات سير العمل مع <code>N8N_METRICS_INCLUDE_MESSAGE_EVENT_BUS_METRICS=true</code>، ولكل سير عمل مع <code>N8N_METRICS_INCLUDE_WORKFLOW_ID_LABEL=true</code>.</p>
+<ul><li><code>n8n.workflows.active</code> و<code>n8n.workflow.started</code> و<code>.success</code> و<code>.failed</code> (في الثانية) و<code>n8n.workflow.execution_duration</code> (<code>status</code>، <code>.p95</code>).</li><li>وضع الطابور (<code>EXECUTIONS_MODE=queue</code>): <code>n8n.queue.jobs.waiting</code> و<code>.active</code> و<code>.completed</code> و<code>.failed</code> (محتفَظ بها، دون اختبار: فقد عمل الاختبار في الوضع العادي).</li><li><code>n8n.nodejs.eventloop_lag_p99</code> و<code>n8n.nodejs.heap_used</code> و<code>n8n.process.resident_memory</code> و<code>n8n.process.cpu_seconds</code>.</li></ul>
+<h3 id="temporal">Temporal<a class="anchor" href="#temporal" aria-hidden="true">#</a></h3>
+<p><code>global.metrics.prometheus.listenAddress</code> للخادم (9090 في مخطط Helm، و8000 في أمثلة Docker: اضبط <code>url</code>). المدد بالثواني.</p>
+<ul><li><code>temporal.service.requests</code> و<code>.errors</code> (<code>service_name</code> و<code>namespace</code> و<code>error_type</code>) و<code>temporal.service.latency</code> (<code>.p95</code>) و<code>temporal.service.pending_requests</code>.</li><li><code>temporal.persistence.requests</code> و<code>.errors</code> و<code>.latency</code>.</li><li>طوابير المهام (<code>namespace</code> و<code>taskqueue</code> و<code>task_type</code>): <code>temporal.task_queue.backlog</code> و<code>.backlog_age</code> (ثانية) و<code>.poll_timeouts</code>.</li><li>نتائج سير العمل (<code>workflowtype</code>): <code>temporal.workflow.success</code> و<code>.failed</code> و<code>.timeout</code> و<code>.terminate</code> و<code>.cancel</code> و<code>.continued_as_new</code> و<code>.schedule_to_close_latency</code>. لم يُرَ إلا <code>terminate</code> أثناء الاختبار؛ وتظهر الأخرى مع حدثها.</li></ul>
+<h3 id="gitlab">GitLab<a class="anchor" href="#gitlab" aria-hidden="true">#</a></h3>
+<p>ثلاثة ملفات تعريفية لتثبيت Omnibus، يقرؤها الوكيل على جهاز GitLab:</p>
+<ul><li><code>gitlab</code>: Rails وPuma، <code>/-/metrics</code> على Puma (<code>127.0.0.1:8080</code>) أو خلف nginx؛ ويجب أن يكون عنوان الوكيل في <code>gitlab_rails[&#x27;monitoring_whitelist&#x27;]</code> (127.0.0.0/8 افتراضيًا).</li><li><code>gitlab_sidekiq</code>: <code>sidekiq[&#x27;metrics_enabled&#x27;] = true</code> (<code>127.0.0.1:8082</code>).</li><li><code>gitaly</code>: <code>gitaly[&#x27;configuration&#x27;][:prometheus_listen_addr]</code> (<code>127.0.0.1:9236</code>).</li></ul>
+<p>المقاييس:</p>
+<ul><li><code>gitlab.http.requests</code> (<code>method</code> و<code>status</code>: 2xx… 5xx) و<code>gitlab.http.request_duration</code> و<code>gitlab.transaction.duration</code> و<code>gitlab.sql.duration</code> و<code>gitlab.rails.queue_duration</code> (ثانية).</li><li><code>gitlab.db.pool.busy</code> و<code>.waiting</code> و<code>.size</code> و<code>.dead</code> (<code>db_config_name</code>) و<code>gitlab.redis.requests</code> و<code>.exceptions</code> (<code>storage</code>) و<code>gitlab.sli.rails.requests</code> و<code>.errors</code> و<code>.apdex_total</code> و<code>.apdex_success</code>.</li><li><code>gitlab.puma.running</code> و<code>.queued_connections</code> و<code>.workers</code> و<code>gitlab.ruby.resident_memory</code>.</li><li><code>gitlab_sidekiq.jobs.completion</code> (<code>job_status</code>: <code>done</code> و<code>fail</code>) و<code>gitlab_sidekiq.jobs.queue_duration</code> و<code>.jobs.running</code> و<code>.concurrency</code>.</li><li><code>gitaly.grpc.handled</code> (<code>grpc_code</code>) و<code>gitaly.pack_objects.in_progress</code> و<code>.queued</code> و<code>gitaly.concurrency_limiting.queued</code> و<code>gitaly.commands.running</code>.</li></ul>
+<p>عمل الاختبار بإعدادات مخفَّضة (Puma بوضع مفرد، و5 خيوط Sidekiq، وPrometheus المضمَّن معطل)؛ وينطبق الملف التعريفي على الإعدادات الافتراضية أيضًا.</p>
+<h3 id="sonarqube">SonarQube<a class="anchor" href="#sonarqube" aria-hidden="true">#</a></h3>
+<p><code>/api/monitoring/metrics</code> (SonarQube 9.3 وما بعده)، يُقرأ بترويسة رمز مرور النظام (<code>sonar.web.systemPasscode</code>) أو رمز مسؤول:</p>
+<pre><code class="language-yaml">    - profile: sonarqube
+      headers:
+        X-Sonar-Passcode: &quot;the passcode&quot;   # configuration file in mode 600</code></pre>
+<ul><li><code>sonarqube.health.web</code> و<code>.health.compute_engine</code> و<code>.health.elasticsearch</code> (1 = يعمل).</li><li><code>sonarqube.compute_engine.pending_tasks</code> و<code>.compute_engine.task_duration</code> و<code>sonarqube.elasticsearch.disk_usage</code> (%) و<code>.disk_free</code> و<code>.read_only_indices</code> و<code>sonarqube.db.latency</code> (ثانية) و<code>sonarqube.web.api_v1.request_duration</code> و<code>.api_v2.request_duration</code> و<code>sonarqube.web.uptime_minutes</code>.</li></ul>
+<h2 id="java">Java<a class="anchor" href="#java" aria-hidden="true">#</a></h2>
+<h3 id="prometheus-jmx"><span id="the-prometheus-jmx-exporter" aria-hidden="true"></span>مُصدِّر Prometheus JMX<a class="anchor" href="#prometheus-jmx" aria-hidden="true">#</a></h3>
+<p>لا تنشر Tomcat وKafka وActiveMQ وCassandra مقاييس Prometheus: بل تُقرأ MBeans الخاصة بها عبر <strong>مُصدِّر Prometheus JMX</strong> الرسمي، المحمَّل كـ javaagent في JVM. نزّل <code>jmx_prometheus_javaagent-1.7.0.jar</code> من إصدارات مشروع <code>prometheus/jmx_exporter</code> على GitHub (مجموع SHA-256 منشور بجانبه؛ وتتوقف Maven Central عند 1.0.1)، وضع ملف قواعد المنتج (أدناه) بجانبه، ثم أضف إلى JVM:</p>
+<pre><code class="language-text">-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml</code></pre>
+<p>يُبقي <code>127.0.0.1:</code> قبل المنفذ المُصدِّر على الواجهة المحلية (loopback). ويحتفظ كل ملف تعريفي أيضًا بمقاييس JVM التي ينشرها المُصدِّر: <code>&lt;namespace&gt;.jvm.memory.used</code> و<code>.memory.committed</code> و<code>.memory.max</code> (<code>area</code>: <code>heap</code> و<code>nonheap</code>) و<code>&lt;namespace&gt;.jvm.gc.collection</code> (<code>.count</code> و<code>.sum</code>) و<code>.jvm.threads.current</code> و<code>.jvm.threads.deadlocked</code> و<code>.jvm.classes.loaded</code> و<code>&lt;namespace&gt;.process.cpu_seconds</code> و<code>.process.open_fds</code> و<code>&lt;namespace&gt;.jmx.scrape_error</code> (1 = MBeans غير مقروءة) و<code>.jmx.scrape_duration</code>.</p>
+<p>تقيّد القواعد MBeans المقروءة (<code>includeObjectNames</code>): فالجمع الكامل لـ Kafka أو Cassandra مكلف لـ JVM ويعطي آلاف السلاسل.</p>
+<h3 id="apache-tomcat">Apache Tomcat<a class="anchor" href="#apache-tomcat" aria-hidden="true">#</a></h3>
+<p>في <code>bin/setenv.sh</code>: <code>CATALINA_OPTS=&quot;$CATALINA_OPTS -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml&quot;</code>.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Tomcat (Prometheus JMX exporter, javaagent 1.x).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;Catalina:type=GlobalRequestProcessor,*&quot;
+  - &quot;Catalina:type=ThreadPool,*&quot;
+  - &quot;Catalina:type=Manager,*&quot;
+rules:
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(requestCount|errorCount|bytesReceived|bytesSent|processingTime):&#x27;
+    name: tomcat_requestprocessor_$2_total
+    labels:
+      connector: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;maxTime:&#x27;
+    name: tomcat_requestprocessor_maxtime
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=ThreadPool, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(currentThreadCount|currentThreadsBusy|maxThreads|connectionCount|maxConnections):&#x27;
+    name: tomcat_threadpool_$2
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(activeSessions|maxActiveSessions):&#x27;
+    name: tomcat_session_$3
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(rejectedSessions|expiredSessions|sessionCounter):&#x27;
+    name: tomcat_session_$3_total
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: COUNTER</code></pre>
+<ul><li>لكل موصّل (<code>connector</code>): <code>tomcat.requests</code> و<code>tomcat.errors</code> و<code>tomcat.bytes_received</code> و<code>.bytes_sent</code> و<code>tomcat.processing_time</code> (ms في الثانية) و<code>tomcat.max_time</code> و<code>tomcat.threads.current</code> و<code>.busy</code> و<code>.max</code> و<code>tomcat.connections.current</code> و<code>.max</code>.</li><li>لكل تطبيق (<code>context</code>): <code>tomcat.sessions.active</code> و<code>.max_active</code> و<code>.created</code> و<code>.expired</code> و<code>.rejected</code>.</li></ul>
+<h3 id="apache-kafka">Apache Kafka<a class="anchor" href="#apache-kafka" aria-hidden="true">#</a></h3>
+<p><code>KAFKA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9405:/opt/jmx/kafka.yml&quot;</code> قبل بدء الوسيط. وتقرأ أدوات Kafka (<code>kafka-*.sh</code>) أيضًا <code>KAFKA_OPTS</code>: شغّلها بـ <code>KAFKA_OPTS=</code> فارغ، وإلا استولت على منفذ المُصدِّر.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Kafka 3.x/4.x (KRaft or ZooKeeper), Prometheus JMX exporter 1.x.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;kafka.server:type=BrokerTopicMetrics,*&quot;
+  - &quot;kafka.server:type=ReplicaManager,*&quot;
+  - &quot;kafka.server:type=KafkaRequestHandlerPool,*&quot;
+  - &quot;kafka.controller:type=KafkaController,*&quot;
+  - &quot;kafka.controller:type=ControllerStats,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=TotalTimeMs,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=RequestsPerSec,*&quot;
+  - &quot;kafka.network:type=SocketServer,*&quot;
+  - &quot;kafka.log:type=LogFlushStats,*&quot;
+rules:
+  - pattern: &#x27;kafka.server&lt;type=BrokerTopicMetrics, name=(MessagesInPerSec|BytesInPerSec|BytesOutPerSec|BytesRejectedPerSec|FailedProduceRequestsPerSec|FailedFetchRequestsPerSec|TotalProduceRequestsPerSec|TotalFetchRequestsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_brokertopicmetrics_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|AtMinIsrPartitionCount|OfflineReplicaCount|PartitionCount|LeaderCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_server_replicamanager_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(IsrShrinksPerSec|IsrExpandsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_replicamanager_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=KafkaRequestHandlerPool, name=RequestHandlerAvgIdlePercent&gt;&lt;&gt;OneMinuteRate:&#x27;
+    name: kafka_server_requesthandler_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount|GlobalTopicCount|GlobalPartitionCount|PreferredReplicaImbalanceCount|ActiveBrokerCount|FencedBrokerCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_controller_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=ControllerStats, name=(UncleanLeaderElectionsPerSec|LeaderElectionRateAndTimeMs)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_controller_stats_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=TotalTimeMs, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit)&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: kafka_network_request_totaltimems_$2
+    labels:
+      request: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=RequestsPerSec, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit), version=(\d+)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_network_requests_total
+    labels:
+      request: &quot;$1&quot;
+      version: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=SocketServer, name=NetworkProcessorAvgIdlePercent&gt;&lt;&gt;Value:&#x27;
+    name: kafka_network_processor_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;Count:&#x27;
+    name: kafka_log_flushes_total
+    type: COUNTER
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;99thPercentile:&#x27;
+    name: kafka_log_flush_time_ms_p99
+    type: GAUGE</code></pre>
+<ul><li>الوسيط (كل المواضيع): <code>kafka.broker.messages_in</code> و<code>.bytes_in</code> و<code>.bytes_out</code> و<code>.bytes_rejected</code> و<code>.produce.requests</code> و<code>.produce.failed</code> و<code>.fetch.requests</code> و<code>.fetch.failed</code>.</li><li>النسخ المتماثل: <code>kafka.replication.under_replicated_partitions</code> و<code>.under_min_isr_partitions</code> و<code>.offline_replicas</code> و<code>.partitions</code> و<code>.leaders</code> و<code>.isr_shrinks</code> و<code>.isr_expands</code>.</li><li>المتحكم: <code>kafka.controller.active</code> (1 على المتحكم النشط) و<code>.offline_partitions</code> و<code>.topics</code> و<code>.partitions</code> و<code>.active_brokers</code> و<code>.fenced_brokers</code> و<code>.unclean_leader_elections</code>.</li><li>الطلبات (<code>request</code>: Produce وFetchConsumer وFetchFollower وMetadata وOffsetCommit): <code>kafka.request.count</code> و<code>kafka.request.total_time.mean</code> و<code>.p99</code> (ms). الخمول: <code>kafka.network.processor_avg_idle</code> و<code>kafka.request_handler.avg_idle</code> (كسر، 1 = خامل). <code>kafka.log.flushes</code> و<code>kafka.log.flush_time.p99</code>.</li></ul>
+<p>يُقرأ تأخر المستهلكين (consumer lag) عند المستهلكين، لا في الوسيط.</p>
+<h3 id="apache-activemq-classic">Apache ActiveMQ Classic<a class="anchor" href="#apache-activemq-classic" aria-hidden="true">#</a></h3>
+<p><code>ACTIVEMQ_OPTS</code> (في <code>bin/setenv</code> أو البيئة): القيمة تحل محل قيمة النص البرمجي، فاحتفظ بإعدادات الذاكرة وتسجيل الدخول، مثلًا <code>-Xms64M -Xmx1G -Djava.util.logging.config.file=logging.properties -Djava.security.auth.login.config=$ACTIVEMQ_CONF/login.config -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9406:/opt/jmx/activemq.yml</code>. وتقرأ الأوامر <code>activemq producer</code> و<code>consumer</code>… أيضًا <code>ACTIVEMQ_OPTS</code>: أعطها قيمة دون javaagent.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache ActiveMQ Classic 5.x/6.x (Prometheus JMX exporter 1.x). The internal
+# advisory destinations (ActiveMQ.Advisory.*) are left out.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.activemq:type=Broker,brokerName=*&quot;
+  - &quot;org.apache.activemq:type=Broker,brokerName=*,destinationType=*,destinationName=*&quot;
+rules:
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(QueueSize|ConsumerCount|ProducerCount|InFlightCount|MemoryPercentUsage|AverageEnqueueTime):&#x27;
+    name: activemq_destination_$4
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(EnqueueCount|DequeueCount|ExpiredCount|DispatchCount):&#x27;
+    name: activemq_destination_$4_total
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(MemoryPercentUsage|StorePercentUsage|TempPercentUsage|CurrentConnectionsCount|TotalConsumerCount|TotalProducerCount|TotalMessageCount):&#x27;
+    name: activemq_broker_$2
+    labels:
+      broker: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(TotalEnqueueCount|TotalDequeueCount):&#x27;
+    name: activemq_broker_$2_total
+    labels:
+      broker: &quot;$1&quot;
+    type: COUNTER</code></pre>
+<ul><li>الوسيط (<code>broker</code>): <code>activemq.broker.memory_usage</code> و<code>.store_usage</code> و<code>.temp_usage</code> (% من الحدود؛ وعند 100 % يُحجب المنتجون) و<code>.connections</code> و<code>.consumers</code> و<code>.producers</code> و<code>.messages</code> و<code>.enqueued</code> و<code>.dequeued</code>.</li><li>الطوابير والمواضيع (<code>destination</code> و<code>destination_type</code>)، دون وجهات الإشعار <code>ActiveMQ.Advisory.*</code>: <code>activemq.destination.size</code> و<code>.consumers</code> و<code>.producers</code> و<code>.in_flight</code> و<code>.memory_usage</code> و<code>.average_enqueue_time</code> و<code>.enqueued</code> و<code>.dequeued</code> و<code>.dispatched</code> و<code>.expired</code>.</li></ul>
+<h3 id="apache-cassandra">Apache Cassandra<a class="anchor" href="#apache-cassandra" aria-hidden="true">#</a></h3>
+<p><code>JVM_EXTRA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9407:/opt/jmx/cassandra.yml&quot;</code> (يقرأه <code>cassandra-env.sh</code>). أزمنة استجابة طلبات العميل بالميكرو ثانية.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Cassandra 4.x/5.x (Prometheus JMX exporter 1.x). Client request
+# latencies in microseconds (Cassandra timers).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.cassandra.metrics:type=ClientRequest,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Storage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Compaction,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=ThreadPools,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=DroppedMessage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Client,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Cache,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=CommitLog,*&quot;
+rules:
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_requests_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: cassandra_clientrequest_latency_$2
+    labels:
+      scope: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=(Timeouts|Unavailables|Failures)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_$2_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Load|TotalHintsInProgress)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Exceptions|TotalHints)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(CompletedTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(BytesCompacted)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(ActiveTasks|PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_threadpools_$3
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(TotalBlockedTasks)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_threadpools_$3_total
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=DroppedMessage, scope=(\w+), name=Dropped&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_droppedmessage_dropped_total
+    labels:
+      message_type: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Client, name=(connectedNativeClients)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_client_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Cache, scope=(KeyCache|RowCache|CounterCache), name=(HitRate|Size|Capacity)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_cache_$2
+    labels:
+      cache: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=CommitLog, name=(PendingTasks|TotalCommitLogSize)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_commitlog_$1
+    type: GAUGE</code></pre>
+<ul><li>طلبات العميل (<code>scope</code>: Read وWrite وCASRead وCASWrite وRangeSlice): <code>cassandra.client_request.count</code> و<code>.latency.mean</code> و<code>.latency.p99</code> و<code>.timeouts</code> و<code>.unavailables</code> و<code>.failures</code>.</li><li><code>cassandra.storage.load</code> و<code>.exceptions</code> و<code>.hints</code> و<code>cassandra.compaction.pending_tasks</code> و<code>.completed_tasks</code> و<code>.bytes_compacted</code> و<code>cassandra.thread_pools.pending_tasks</code> و<code>.active_tasks</code> و<code>.blocked_tasks</code> (<code>pool</code>) و<code>cassandra.dropped_messages</code> و<code>cassandra.client.connected_native_clients</code> و<code>cassandra.cache.hit_rate</code> (<code>cache</code>) و<code>cassandra.commitlog.pending_tasks</code>.</li></ul>
+<h3 id="apache-solr"><span id="apache-solr-native-metrics" aria-hidden="true"></span>Apache Solr (مقاييس أصلية)<a class="anchor" href="#apache-solr" aria-hidden="true">#</a></h3>
+<p>تنشر Solr 9 و10 مقاييسها بتنسيق Prometheus على <code>/solr/admin/metrics?wt=prometheus</code>، دون مُصدِّر (لم يبقَ في Solr 10 أي MBeans JMX لقراءتها). تستخدم Solr 10 أسماء OpenTelemetry، وSolr 9 أسماء <code>solr_metrics_*</code>: وتُحفظ المجموعتان.</p>
+<ul><li>Solr 10 (<code>core</code> و<code>category</code>): <code>solr.core.requests</code> و<code>solr.core.request_errors</code> و<code>solr.core.request_time</code> (ms، <code>.p95</code>) و<code>solr.core.num_docs</code> و<code>solr.core.index_size_mb</code> و<code>solr.core.segments</code> و<code>solr.core.cache.lookups</code> (<code>result</code>: hit وmiss) و<code>solr.core.update.docs_pending</code> و<code>solr.cores</code> و<code>solr.disk_space_mb</code> و<code>solr.jvm.memory.used</code> (<code>jvm_memory_type</code>) و<code>solr.jvm.gc.duration</code> و<code>solr.jvm.threads</code>.</li><li>Solr 9: <code>solr.metrics.core.requests</code> (<code>type</code>: requests وerrors وtimeouts…) و<code>solr.metrics.core.request_time</code> (ms، ملخص) و<code>solr.metrics.core.index_size</code> و<code>solr.metrics.core.searcher_documents</code> و<code>solr.metrics.jetty.responses</code> (<code>status</code>) و<code>solr.metrics.node.cores</code>.</li></ul>
+<h3 id="wildfly"><span id="wildfly-native-metrics" aria-hidden="true"></span>WildFly (مقاييس أصلية)<a class="anchor" href="#wildfly" aria-hidden="true">#</a></h3>
+<p>تنشر WildFly مقاييسها على <code>/metrics</code> في واجهة الإدارة (9990، النظام الفرعي <code>metrics</code>)، دون مُصدِّر. إحصاءات Undertow ومصادر البيانات والمعاملات مع <code>-Dwildfly.statistics-enabled=true</code> (أو <code>statistics-enabled</code> لكل نظام فرعي). ولا يبدأ مُصدِّر JMX كـ javaagent على WildFly 42 (تعارض مع JBoss LogManager): فنقطة النهاية الأصلية هي السبيل.</p>
+<ul><li>Undertow (<code>http_listener</code> و<code>https_listener</code>): <code>wildfly.undertow.requests</code> و<code>.errors</code> و<code>.max_processing_time</code> (ثانية).</li><li>مصادر البيانات (<code>data_source</code>): <code>wildfly.datasource.pool.active</code> و<code>.available</code> و<code>.in_use</code> و<code>.idle</code> و<code>.max_used</code> و<code>.wait_count</code> و<code>.timed_out</code> و<code>.average_get_time</code> (ms).</li><li>المعاملات: <code>wildfly.transactions.started</code> و<code>.committed</code> و<code>.aborted</code> و<code>.timed_out</code> و<code>.application_rollbacks</code> و<code>.resource_rollbacks</code> و<code>.inflight</code>.</li><li><code>wildfly.jvm.memory.heap_used</code> و<code>.heap_max</code> و<code>.nonheap_used</code> و<code>wildfly.jvm.threads</code> و<code>wildfly.jvm.gc.collections</code> و<code>wildfly.process.cpu_load</code> و<code>wildfly.ee.hung_threads</code>.</li></ul>
+<h2 id="kubernetes">Kubernetes<a class="anchor" href="#kubernetes" aria-hidden="true">#</a></h2>
+<p>تعمل هذه المنتجات داخل العنقود: صرّح بها في الوكيل الذي يقرأ العنقود أصلًا (انظر <a href="/ar/docs/kubernetes/">Kubernetes</a>)، بعنوان خدمتها، مثلًا:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: cert_manager
+      url: http://cert-manager.cert-manager.svc:9402
+    - profile: velero
+      url: http://velero.velero.svc:8085
+    - profile: argocd
+      url: http://argocd-metrics.argocd.svc:8082
+    - profile: argocd_repo_server
+      url: http://argocd-repo-server.argocd.svc:8084
+    - profile: keda
+      url: http://keda-operator.keda.svc:8080</code></pre>
+<p>اختُبرت في عنقود k3s 1.35 مؤقت (k3d)، وقُرئت عبر تحويل المنافذ.</p>
+<h3 id="cert-manager">cert-manager<a class="anchor" href="#cert-manager" aria-hidden="true">#</a></h3>
+<p>مخطط Helm مع <code>prometheus.enabled=true</code> (خدمة على 9402).</p>
+<ul><li><code>cert_manager.certificate.ready</code> (<code>condition</code>: True وFalse وUnknown؛ و<code>namespace</code> و<code>name</code> و<code>issuer_name</code>) و<code>cert_manager.clusterissuer.ready</code> و<code>cert_manager.issuer.ready</code>.</li><li><code>cert_manager.certificate.expiration_timestamp</code> و<code>.renewal_timestamp</code>: طوابع Unix الزمنية (ثواني)، و<code>cert_manager.clock_time</code> (ساعة cert-manager) و<code>cert_manager.controller.sync_calls</code> (<code>controller</code>).</li></ul>
+<p>يُنشر الانتهاء كطابع زمني: وتعرضه HYPHA كما هو، وينبّه قالب <strong>شهادة cert-manager غير جاهزة</strong> عند فشل الإصدار أو التجديد.</p>
+<h3 id="velero">Velero<a class="anchor" href="#velero" aria-hidden="true">#</a></h3>
+<p>خادم Velero، <code>/metrics</code> على 8085 (<code>metrics.enabled</code> في المخطط).</p>
+<ul><li><code>velero.backup.attempts</code> و<code>.success</code> و<code>.failure</code> و<code>.partial_failure</code> و<code>.validation_failure</code> (في الثانية) و<code>velero.backup.last_status</code> (<code>schedule</code>؛ 1 = نجح، 0 = فشل) و<code>velero.backups</code> و<code>velero.backup.items_errors</code>.</li><li><code>velero.backup_location.available</code> (<code>backup_location_name</code>؛ 0 = تخزين لا يمكن الوصول إليه) و<code>velero.restore.success</code> و<code>.failed</code> و<code>.partial_failure</code>.</li><li><code>velero.backup.last_successful_timestamp</code> (الطابع الزمني لآخر نسخة احتياطية ناجحة): محتفَظ به، ولم يُرَ أثناء الاختبار الذي فشلت نسخته الاحتياطية لعدم توفر تخزين.</li></ul>
+<h3 id="argo-cd">Argo CD<a class="anchor" href="#argo-cd" aria-hidden="true">#</a></h3>
+<ul><li><code>argocd</code>: متحكم التطبيقات، 8082 (خدمة <code>argocd-metrics</code>). <code>argocd.app.info</code> تساوي 1 لكل تطبيق وتحمل تسمياته الحالة: <code>name</code> و<code>health_status</code> (Healthy وProgressing وDegraded وMissing…) و<code>sync_status</code> (Synced وOutOfSync وUnknown). و<code>argocd.app.syncs</code> (<code>phase</code>) و<code>argocd.app.reconcile</code> (ثانية) و<code>argocd.app.orphaned_resources</code> و<code>argocd.cluster.connection_status</code> و<code>.api_resource_objects</code> و<code>.cache_age</code>.</li><li><code>argocd_repo_server</code>: خادم المستودعات، 8084. <code>argocd_repo_server.git.requests</code> (<code>request_type</code>: fetch وls-remote) و<code>.git.request_duration</code> و<code>.pending_requests</code>.</li></ul>
+<h3 id="linkerd">Linkerd<a class="anchor" href="#linkerd" aria-hidden="true">#</a></h3>
+<p>ينشر الوكيل الوسيط لكل pod داخل الشبكة المتشابكة (mesh) مقاييسه على <code>:4191/metrics</code>. وللشبكة كلها، وجّه بالأحرى إلى Prometheus الخاص بـ <code>linkerd-viz</code> (<code>/federate?match[]={job=&quot;linkerd-proxy&quot;}</code>)، الذي يعيد الأسماء نفسها مع التسميتين <code>namespace</code> و<code>deployment</code> (دون اختبار: فقد قرأ الاختبار وكيلًا وسيطًا واحدًا).</p>
+<ul><li><code>linkerd.requests</code> (<code>direction</code>: inbound وoutbound) و<code>linkerd.responses</code> (<code>classification</code>: success وfailure؛ و<code>status_code</code>) و<code>linkerd.response_latency</code> (ms، <code>.p95</code>).</li><li><code>linkerd.tcp.open_connections</code> و<code>.opens</code> و<code>.closes</code> و<code>linkerd.inbound.authz_allowed</code> و<code>.authz_denied</code> و<code>linkerd.identity.cert_expiration_timestamp</code> و<code>linkerd.identity.cert_refreshes</code> (<code>result</code>).</li></ul>
+<h3 id="keda">KEDA<a class="anchor" href="#keda" aria-hidden="true">#</a></h3>
+<p>مشغّل KEDA، <code>/metrics</code> على 8080 (<code>prometheus.operator.enabled=true</code> في المخطط).</p>
+<ul><li><code>keda.scaler.errors</code> (<code>namespace</code> و<code>scaledobject</code> و<code>scaler</code>) و<code>keda.scaled_object.errors</code> و<code>keda.scaler.active</code> و<code>keda.scaler.metrics_value</code> و<code>keda.scaler.metrics_latency</code> (ثانية) و<code>keda.scale_loop_latency</code> (ثانية) و<code>keda.scaled_object.paused</code> و<code>keda.resources.registered</code> و<code>keda.triggers.registered</code>.</li></ul>
+<h2 id="monitor-templates">قوالب المراقبين<a class="anchor" href="#monitor-templates" aria-hidden="true">#</a></h2>
+<p>في <strong>المراقبون › جديد › من قالب</strong>:</p>
+<ul><li><strong>الجمع العام</strong>: برنامج لا يمكن الوصول إليه (حسب <code>instance_name</code>)، وفشل جمع JMX.</li><li><strong>البنية التحتية</strong>: عنقود Consul غير سليم، وVault مختوم، وetcd دون قائد، وقرص etcd بطيء جدًا.</li><li><strong>الشبكة</strong>: استجابات SERVFAIL من CoreDNS، وخادم علوي في Traefik متوقف، وأخطاء 5xx من منبع Envoy، وKong لا يصل إلى قاعدة بياناته، وهدف منبع Kong غير سليم.</li><li><strong>قواعد البيانات</strong>: نطاقات CockroachDB غير متاحة أو ناقصة النسخ، ومهل Cassandra وعقد نسخ متماثلة غير متاحة، وعمليات الضغط (compaction) في Cassandra متأخرة، وScyllaDB مشبعة، وكتابات ScyllaDB فاشلة.</li><li><strong>طوابير الرسائل</strong>: أقسام Kafka ناقصة النسخ أو غير متصلة، وذاكرة وسيط ActiveMQ أو مخزنه مشبعان، وطابور ActiveMQ يتراكم، وتراكم Pulsar، وعامل Celery غير متصل، ومهام Celery فاشلة.</li><li><strong>التطبيقات</strong>: طابور مهام Temporal يتقادم، وأخطاء استمرارية Temporal، وسير عمل n8n فاشلة، وأخطاء 5xx في GitLab، وطلبات منتظرة في Puma، ومهام Sidekiq فاشلة، ومكوّن SonarQube متوقف، وقرص Elasticsearch في SonarQube.</li><li><strong>الويب</strong>: أخطاء Tomcat، وأخطاء WildFly ومعاملاته منتهية المهلة؛ و<strong>البحث</strong>: أخطاء طلبات Solr.</li><li><strong>Kubernetes</strong>: شهادة cert-manager غير جاهزة، وفشل آخر نسخة احتياطية في Velero، وتخزين Velero لا يمكن الوصول إليه، وتطبيق Argo CD متدهور أو غير متزامن، واستجابات فاشلة في شبكة Linkerd، ومقيّسات KEDA في حالة خطأ.</li></ul>
+<h2 id="ready-dashboards">لوحات المعلومات الجاهزة<a class="anchor" href="#ready-dashboards" aria-hidden="true">#</a></h2>
+<p><strong>لوحات المعلومات › الفهرس</strong>: لوحة لكل منتج (Consul وVault وetcd وCoreDNS وTraefik وEnvoy وKong وCockroachDB وn8n وTemporal وCelery وTomcat وKafka وActiveMQ وCassandra وSolr وWildFly وPulsar وScyllaDB وSonarQube وGitLab وcert-manager وVelero وArgo CD وLinkerd وKEDA)، تُثبَّت بنقرة واحدة، ثم تُحرَّر كأي لوحة.</p><p class="updated">آخر تحديث: 20 نوفمبر 2026</p><nav class="pager" aria-label="pages"><a href="/ar/docs/applications-and-services/"><small>السابق</small>التطبيقات والخدمات</a><a href="/ar/docs/windows/" style="text-align:right"><small>التالي</small>Windows</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA، منتج من S33D. مستضاف في فرنسا على البنية التحتية الخاصة بـ S33D.</span><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/pricing/">الأسعار</a><a href="/ar/faq/">الأسئلة الشائعة</a><a href="/ar/legal-notice/">إشعار قانوني</a><a href="/ar/terms/">شروط البيع</a><a href="/ar/privacy/">الخصوصية</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u0646\u0633\u062e",d="\u062a\u0645 \u0627\u0644\u0646\u0633\u062e";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

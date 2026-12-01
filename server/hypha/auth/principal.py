@@ -89,7 +89,67 @@ async def _from_session(sid: str) -> Principal | None:
     return principal
 
 
+@dataclass(frozen=True)
+class ProviderKey:
+    """Clé « provider » (§ 53) : l'espace fournisseur qui la détient."""
+    id: int
+    org_id: int
+
+
+PROVIDER_ROLE = "member"     # ce que peut un fournisseur dans un espace qu'il gère
+
+
+async def provider_key(request: Request) -> ProviderKey:
+    """Dépendance des routes /provider/* : clé « provider » valide dans X-Hypha-Provider-Key."""
+    key = (request.headers.get("x-hypha-provider-key") or "").strip()
+    if not key or not KEY_RE.match(key):
+        raise unauthenticated("clé de fournisseur absente ou inconnue")
+    runtime = rt()
+    digest = key_hash(key)
+    row = runtime.app_keys.get(("provider", digest), False)
+    if row is False:
+        async with runtime.db.writer() as conn:
+            row = await fetch_one(conn, "SELECT id, org_id, kind, revoked_at IS NOT NULL AS revoked "
+                                        "FROM api_keys WHERE key_hash = %s", (digest,))
+            if row and row["kind"] == "provider" and not row["revoked"]:
+                last = runtime.key_touched.get(row["id"], 0.0)
+                if time.monotonic() - last >= 60:
+                    runtime.key_touched[row["id"]] = time.monotonic()
+                    await conn.execute("UPDATE api_keys SET last_used_at = now() WHERE id = %s", (row["id"],))
+        runtime.app_keys.set(("provider", digest), row)
+    if not row:
+        raise unauthenticated("clé de fournisseur inconnue")
+    if row["revoked"]:
+        raise forbidden("clé de fournisseur révoquée", "revoked_api_key")
+    if row["kind"] != "provider":
+        raise forbidden("une clé « provider » est attendue", "wrong_key_kind")
+    return ProviderKey(row["id"], row["org_id"])
+
+
+async def managed_org(provider_org_id: int, tenant) -> int:
+    """Id d'un espace géré par ce fournisseur ; 403 pour tout autre espace (§ 53)."""
+    try:
+        org_id = int(str(tenant).strip())
+    except ValueError:
+        raise forbidden("X-Hypha-Tenant : identifiant d'espace attendu", "not_managed")
+    runtime = rt()
+    managed_by = runtime.app_keys.get(("managed", org_id), False)
+    if managed_by is False:
+        async with runtime.db.writer() as conn:
+            row = await fetch_one(conn, "SELECT managed_by FROM orgs WHERE id = %s", (org_id,))
+        managed_by = row["managed_by"] if row else None
+        runtime.app_keys.set(("managed", org_id), managed_by)
+    if managed_by is None or managed_by != provider_org_id:
+        raise forbidden("espace non géré par ce fournisseur", "not_managed")
+    return org_id
+
+
 async def authenticate(request: Request) -> Principal:
+    if request.headers.get("x-hypha-provider-key"):
+        # § 53 : le fournisseur agit dans un espace qu'il gère (lecture, moniteurs), rôle member.
+        pk = await provider_key(request)
+        org_id = await managed_org(pk.org_id, request.headers.get("x-hypha-tenant", ""))
+        return Principal(None, None, "fournisseur", org_id, PROVIDER_ROLE, app_key_id=pk.id)
     key = request.headers.get("x-hypha-app-key")
     if key:
         return await _from_app_key(key.strip())

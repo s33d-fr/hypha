@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referencia de configuración del agente · HYPHA</title>
+<meta name="description" content="Todas las claves de hypha.yaml y conf.d: clave, servidor, etiquetas, registros, procesos, red, comprobaciones, integraciones, SNMP, acciones, actualizaciones.">
+<link rel="canonical" href="https://hypha.s33d.fr/es/docs/configuration/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/configuration/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/configuration/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/configuration/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/configuration/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/configuration/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/configuration/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/configuration/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/configuration/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/configuration/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/configuration/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/configuration/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Referencia de configuración del agente">
+<meta property="og:description" content="Todas las claves de hypha.yaml y conf.d: clave, servidor, etiquetas, registros, procesos, red, comprobaciones, integraciones, SNMP, acciones, actualizaciones.">
+<meta property="og:url" content="https://hypha.s33d.fr/es/docs/configuration/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentación", "item": "https://hypha.s33d.fr/es/docs/"}, {"@type": "ListItem", "position": 2, "name": "Referencia de configuración del agente", "item": "https://hypha.s33d.fr/es/docs/configuration/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Ir al contenido</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/es/docs/" aria-current="page">Documentación</a><a href="/es/pricing/">Precios</a><a href="/es/faq/" class="hide-sm">Preguntas frecuentes</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">ES</span><select data-langues aria-label="Idioma"><option value="/docs/configuration/" lang="fr">Français</option><option value="/en/docs/configuration/" lang="en">English</option><option value="/es/docs/configuration/" lang="es" selected>Español</option><option value="/de/docs/configuration/" lang="de">Deutsch</option><option value="/it/docs/configuration/" lang="it">Italiano</option><option value="/pt/docs/configuration/" lang="pt">Português</option><option value="/pl/docs/configuration/" lang="pl">Polski</option><option value="/el/docs/configuration/" lang="el">Ελληνικά</option><option value="/ar/docs/configuration/" lang="ar">العربية</option><option value="/zh/docs/configuration/" lang="zh">中文</option></select></label><a class="btn" href="/">Iniciar sesión</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Índice de la documentación</summary><h2>Empezar</h2><ul><li><a href="/es/docs/">Resumen</a></li><li><a href="/es/docs/getting-started/">Primeros pasos</a></li><li><a href="/es/docs/videos/">Vídeos</a></li></ul><h2>Instalar el agente</h2><ul><li><a href="/es/docs/agent-linux/">Linux</a></li><li><a href="/es/docs/agent-windows/">Windows</a></li><li><a href="/es/docs/agent-docker/">Docker</a></li><li><a href="/es/docs/kubernetes/">Kubernetes</a></li><li><a href="/es/docs/configuration/" aria-current="page">Configuración del agente</a></li><li><a href="/es/docs/fleet/">Flota y actualizaciones</a></li></ul><h2>Integraciones</h2><ul><li><a href="/es/docs/integrations/">Sistema, web y correo</a></li><li><a href="/es/docs/databases/">Bases de datos</a></li><li><a href="/es/docs/snmp/">SNMP</a></li><li><a href="/es/docs/cloud/">Nubes</a></li><li><a href="/es/docs/virtualization/">Virtualización</a></li><li><a href="/es/docs/generic-collection/">OpenMetrics, plugins, syslog</a></li><li><a href="/es/docs/syslog-devices/">Dispositivos (syslog)</a></li><li><a href="/es/docs/applications-and-services/">Aplicaciones y servicios</a></li><li><a href="/es/docs/prometheus-software/">Software de Prometheus</a></li><li><a href="/es/docs/windows/">Windows</a></li><li><a href="/es/docs/ai-and-gpu/">IA y GPU</a></li><li><a href="/es/docs/ci-forges-and-business-apps/">CI, forjas y aplicaciones de negocio</a></li><li><a href="/es/docs/self-hosted-apps/">Aplicaciones autoalojadas</a></li><li><a href="/es/docs/network-storage-backups/">Red, almacenamiento y copias de seguridad</a></li></ul><h2>Observar</h2><ul><li><a href="/es/docs/metrics/">Métricas y paneles</a></li><li><a href="/es/docs/logs/">Registros</a></li><li><a href="/es/docs/traces/">Trazas y OpenTelemetry</a></li><li><a href="/es/docs/synthetics/">Pruebas sintéticas</a></li></ul><h2>Alertar y actuar</h2><ul><li><a href="/es/docs/monitors/">Monitores</a></li><li><a href="/es/docs/alerts-and-channels/">Alertas y canales</a></li><li><a href="/es/docs/downtimes/">Inactividad programada</a></li><li><a href="/es/docs/incidents/">Incidentes</a></li><li><a href="/es/docs/slos/">SLO</a></li><li><a href="/es/docs/status-pages/">Páginas de estado</a></li><li><a href="/es/docs/explain-and-repair/">Explicar y reparar</a></li><li><a href="/es/docs/mobile-app/">Aplicación móvil</a></li></ul><h2>Administrar</h2><ul><li><a href="/es/docs/accounts-and-roles/">Cuentas y roles</a></li><li><a href="/es/docs/plans-and-billing/">Planes y facturación</a></li><li><a href="/es/docs/api/">API</a></li><li><a href="/es/docs/self-hosting/">Autoalojamiento</a></li><li><a href="/es/docs/security/">Seguridad</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/es/docs/">Documentación</a> › Instalar el agente</div><h1>Referencia de configuración del agente</h1><p class="lead">Un archivo principal, ampliaciones en conf.d y un comando que lo comprueba todo antes de reiniciar.</p><h2 id="d-nde-est-la-configuraci-n"><span id="where-the-configuration-lives" aria-hidden="true"></span>Dónde está la configuración<a class="anchor" href="#d-nde-est-la-configuraci-n" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Sistema</th><th>Archivo principal</th><th>Ampliaciones</th></tr></thead><tbody><tr><td>Linux</td><td><code>/etc/hypha/hypha.yaml</code> (600)</td><td><code>/etc/hypha/conf.d/*.yaml</code></td></tr><tr><td>Windows</td><td><code>C:\ProgramData\Hypha\hypha.yaml</code></td><td><code>C:\ProgramData\Hypha\conf.d\*.yaml</code></td></tr><tr><td>Docker</td><td><code>/etc/hypha/hypha.yaml</code> en el contenedor</td><td><code>/etc/hypha/conf.d/</code> montado</td></tr></tbody></table></div>
+<p>Reglas de lectura:</p>
+<ul><li>Los archivos <code>conf.d/*.yaml</code> se leen después del principal, por orden alfabético, y se combinan clave a clave: un objeto se fusiona, una lista sustituye a la lista, una clave ausente conserva su valor.</li><li>Las variables <code>HYPHA_API_KEY</code> y <code>HYPHA_URL</code> tienen prioridad sobre los archivos.</li><li>Un archivo ilegible o no válido detiene el agente: nunca hay una configuración leída a medias. Una clave desconocida solo genera un aviso.</li></ul>
+<p>Antes de cada reinicio:</p>
+<pre><code class="language-bash">sudo hypha-agent check-config</code></pre>
+<p>El comando muestra la configuración combinada, con los secretos enmascarados, e indica el archivo de origen de cada error.</p>
+<h2 id="claves-generales"><span id="general-keys" aria-hidden="true"></span>Claves generales<a class="anchor" href="#claves-generales" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Clave</th><th>Valor por defecto</th><th>Utilidad</th></tr></thead><tbody><tr><td><code>api_key</code></td><td>(obligatoria)</td><td>clave de ingesta, <code>hph_</code> seguido de 40 caracteres</td></tr><tr><td><code>url</code></td><td><code>https://hypha.s33d.fr</code></td><td>servidor de ingesta; tu propia dirección si autoaloja</td></tr><tr><td><code>hostname</code></td><td>nombre del sistema</td><td>nombre del host en HYPHA</td></tr><tr><td><code>tags</code></td><td><code>{}</code></td><td>etiquetas añadidas a todo lo que envía el agente; claves <code>a-z 0-9 _ . - /</code></td></tr><tr><td><code>interval</code></td><td><code>15s</code></td><td>intervalo de métricas y comprobaciones (mínimo 1 s)</td></tr><tr><td><code>tls_skip_verify</code></td><td><code>false</code></td><td>desactiva la comprobación de certificados solo para un servidor autoalojado con certificado interno</td></tr><tr><td><code>proxy</code></td><td>(vacío)</td><td>proxy HTTP; vacío = variables <code>HTTPS_PROXY</code> y <code>NO_PROXY</code></td></tr><tr><td><code>buffer.dir</code>, <code>buffer.max_mb</code></td><td><code>/var/lib/hypha/buffer</code>, <code>256</code></td><td>búfer en disco para los envíos fallidos; los más antiguos se descartan al superar el límite</td></tr></tbody></table></div>
+<h2 id="registros"><span id="logs" aria-hidden="true"></span>Registros<a class="anchor" href="#registros" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">logs:
+  enabled: true
+  journald: true                       # Linux: systemd journal
+  windows_eventlog: [System, Application]
+  files:
+    - {path: /var/log/nginx/*.log, service: nginx, source: nginx}
+    - {path: /srv/app/logs/*.json, service: shop}
+  exclude_patterns: [&quot;GET /health&quot;]    # regular expressions, lines never sent</code></pre>
+<p>Una línea JSON se decodifica: <code>message</code> o <code>msg</code> pasa a ser el mensaje, <code>level</code> o <code>severity</code> el estado, y el resto va a los atributos. Un mensaje se trunca a 32 KiB. Para reducir el volumen en el servidor, consulta también los <a href="/es/docs/logs/#filtros-de-exclusi-n-y-muestreo">filtros de exclusión</a>.</p>
+<h2 id="procesos-red-contenedores"><span id="processes-network-containers" aria-hidden="true"></span>Procesos, red, contenedores<a class="anchor" href="#procesos-red-contenedores" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">processes:
+  enabled: true
+  include: [&quot;^java&quot;, &quot;gunicorn&quot;]   # always collected, on top of the top 30 by CPU and by memory
+network:
+  enabled: true
+  # exclude_interfaces: [lo, &quot;docker*&quot;, &quot;veth*&quot;, &quot;br-*&quot;, &quot;virbr*&quot;, &quot;cali*&quot;, &quot;flannel*&quot;, &quot;cni*&quot;]
+containers:
+  enabled: auto                     # auto = if /var/run/docker.sock exists</code></pre>
+<h2 id="comprobaciones"><span id="checks" aria-hidden="true"></span>Comprobaciones<a class="anchor" href="#comprobaciones" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">checks:
+  systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
+  windows_services: [W3SVC]         # followed; a stopped automatic service is reported
+  windows_services_exclude: [&quot;^Veeam&quot;]
+  windows_auto_services: auto       # auto, always, never
+  http:
+    - {name: site, url: &quot;https://example.com/&quot;, expect_status: 200, timeout: 5s}
+  tcp:
+    - {name: db, address: &quot;192.0.2.5:5432&quot;, timeout: 3s}
+  processes:
+    - {name: nginx}
+    - {name: gunicorn, match: contains, min: 2}
+    - {name: &quot;^php-fpm[0-9.]*$&quot;, match: regex, min: 1, max: 1}</code></pre>
+<p>Las comprobaciones HTTP y TCP parten del host: ven las direcciones internas. Para pruebas programadas con historial y aserciones, consulta las <a href="/es/docs/synthetics/">pruebas sintéticas</a>.</p>
+<h2 id="integraciones"><span id="integrations" aria-hidden="true"></span>Integraciones<a class="anchor" href="#integraciones" aria-hidden="true">#</a></h2>
+<p>Cada integración se activa sola cuando se detecta su software (<code>enabled: auto</code>), o se fuerza (<code>true</code>) o se desactiva (<code>false</code>). Su estado aparece en <strong>Ajustes › Agentes</strong>: ok, ausente, desactivada o el error encontrado. Cada una se describe en las páginas <a href="/es/docs/integrations/">Integraciones</a>, <a href="/es/docs/databases/">Bases de datos</a>, <a href="/es/docs/snmp/">SNMP</a>, <a href="/es/docs/cloud/">Nubes</a>, <a href="/es/docs/virtualization/">Virtualización</a>, <a href="/es/docs/kubernetes/">Kubernetes</a>, <a href="/es/docs/ai-and-gpu/">IA y GPU</a> y <a href="/es/docs/generic-collection/">Recopilación genérica</a> (<code>integrations.openmetrics</code>, <code>integrations.plugins</code>: listas, que además se acumulan entre los archivos de <code>conf.d</code>).</p>
+<h3 id="varias-instancias"><span id="several-instances" aria-hidden="true"></span>Varias instancias<a class="anchor" href="#varias-instancias" aria-hidden="true">#</a></h3>
+<p>Para leer varios destinos de una misma integración (ovhcloud, mysql, redis, memcached, rabbitmq, mongodb, opensearch, kubernetes, libvirt, proxmox, aws, scaleway, azure, gcp, ollama, phpfpm, varnish, squid, lighttpd, supervisord, pgbouncer, proxysql, clickhouse, couchdb, couchbase, zookeeper, ceph, openldap, powerdns, powerdns_recursor, keycloak, nexus, harbor, fluentd, wazuh, suricata), indica una lista <code>instances</code>. Cada entrada tiene un <code>name</code> (letras minúsculas, cifras, <code>-</code> y <code>_</code>), parte de los valores por defecto de la integración y se acumula entre los archivos de <code>conf.d</code>. Sus datos llevan la etiqueta <code>instance_name</code>.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    instances:
+      - {name: sessions, address: &quot;127.0.0.1:6379&quot;}
+      - {name: queue, address: &quot;127.0.0.1:6380&quot;, password: &quot;…&quot;}</code></pre>
+<h2 id="metricas-de-aplicaci-n-y-trazas"><span id="application-metrics-and-traces" aria-hidden="true"></span>Métricas de aplicación y trazas<a class="anchor" href="#metricas-de-aplicaci-n-y-trazas" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">statsd:
+  enabled: true
+  listen: 127.0.0.1:8125     # DogStatsD format: name:value|g|c|ms|h|s|#tag:value
+otlp:
+  enabled: false
+  listen: 127.0.0.1:4318     # OTLP/HTTP: the agent relays to HYPHA, adding the key</code></pre>
+<p>Escuchar fuera del bucle local genera un aviso: abre el puerto a la red.</p>
+<p>La recepción de syslog (<code>syslog:</code>, desactivada por defecto) se describe en <a href="/es/docs/generic-collection/#recepci-n-de-syslog">Recopilación genérica</a>.</p>
+<h2 id="canal-de-control-actualizaciones-acciones"><span id="control-channel-updates-actions" aria-hidden="true"></span>Canal de control, actualizaciones, acciones<a class="anchor" href="#canal-de-control-actualizaciones-acciones" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">control:
+  enabled: true
+  interval: 30s            # the agent polls the server; no port open on the host
+auto_update: false         # follow the target version set in Settings › Agents
+actions:
+  enabled: false
+  allow: [restart_service, start_service, stop_service]   # also: run_script, update_agent
+  services: [&quot;*&quot;]
+  deny_services: [&quot;sshd*&quot;, &quot;ssh*&quot;, &quot;hypha-agent*&quot;, &quot;systemd-*&quot;]
+  scripts:
+    clear-cache: /etc/hypha/scripts/clear-cache.sh
+  timeout: 120s
+synthetics:
+  enabled: false           # private synthetic test location
+  max_concurrent: 4
+inventory:
+  enabled: true
+  interval: 6h
+  packages: true</code></pre>
+<p>Las acciones están desactivadas por defecto. El propio servicio del agente nunca se toca, sea cual sea la lista. Un script con nombre debe tener una ruta absoluta, pertenecer a root y no ser escribible ni por el grupo ni por otros; se ejecuta sin argumentos y su salida se limita a 64 KiB. Consulta <a href="/es/docs/explain-and-repair/">Explicar y reparar</a> y <a href="/es/docs/fleet/">Flota y actualizaciones</a>.</p>
+<h2 id="snmp">SNMP<a class="anchor" href="#snmp" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+  traps: {enabled: false, listen: &quot;0.0.0.0:162&quot;, community: public}</code></pre>
+<p>Las versiones, los perfiles y los ajustes de SNMPv3 están en la página <a href="/es/docs/snmp/">SNMP</a>. Los secretos de SNMP permanecen en la configuración del agente: nunca van al servidor.</p><p class="updated">Actualizado: 20 de noviembre de 2026</p><nav class="pager" aria-label="pages"><a href="/es/docs/kubernetes/"><small>Anterior</small>Kubernetes</a><a href="/es/docs/fleet/" style="text-align:right"><small>Siguiente</small>Flota y actualizaciones</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, un producto de S33D. Alojado en Francia, en la infraestructura propia de S33D.</span><a href="/es/docs/" aria-current="page">Documentación</a><a href="/es/pricing/">Precios</a><a href="/es/faq/">Preguntas frecuentes</a><a href="/es/legal-notice/">Aviso legal</a><a href="/es/terms/">Condiciones de venta</a><a href="/es/privacy/">Privacidad</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copiar",d="Copiado";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

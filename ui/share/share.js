@@ -1,7 +1,7 @@
 // Tableau de bord partagé en lecture (§ 30) : /share/?t=<jeton>. Aucune session : seules les routes
 // publiques GET /api/public/dashboards/{jeton} et POST …/query sont appelées.
 import { h, clear, icon } from '../js/dom.js';
-import { t } from '../js/i18n.js';
+import { t, initLang } from '../js/i18n.js';
 import { get, isAbort } from '../js/api.js';
 import { fmtDateTime, fmtHM } from '../js/format.js';
 import { destroyAllCharts } from '../js/components/chart.js';
@@ -108,4 +108,4 @@ function draw(dash) {
   cleanups.push(() => { if (ctrl) ctrl.abort(); });
 }
 
-boot();
+initLang().then(boot);

@@ -1,3 +1,3 @@
 """HYPHA : serveur d'observabilité S33D (ingestion, API de l'interface, alertes, synthétiques)."""
 
-__version__ = "0.14.0"
+__version__ = "0.15.2"

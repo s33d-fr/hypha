@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bases de dados, caches, filas e motores de pesquisa · HYPHA</title>
+<meta name="description" content="PostgreSQL e as suas consultas mais dispendiosas (DBM), MySQL e MariaDB, Redis e Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch e Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: definições, permissões e métricas.">
+<link rel="canonical" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Bases de dados, caches, filas e motores de pesquisa">
+<meta property="og:description" content="PostgreSQL e as suas consultas mais dispendiosas (DBM), MySQL e MariaDB, Redis e Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch e Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: definições, permissões e métricas.">
+<meta property="og:url" content="https://hypha.s33d.fr/pt/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentação", "item": "https://hypha.s33d.fr/pt/docs/"}, {"@type": "ListItem", "position": 2, "name": "Bases de dados, caches, filas e motores de pesquisa", "item": "https://hypha.s33d.fr/pt/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Ir para o conteúdo</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/pt/docs/" aria-current="page">Documentação</a><a href="/pt/pricing/">Preços</a><a href="/pt/faq/" class="hide-sm">Perguntas frequentes</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">PT</span><select data-langues aria-label="Idioma"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt" selected>Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option></select></label><a class="btn" href="/">Iniciar sessão</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Índice da documentação</summary><h2>Começar</h2><ul><li><a href="/pt/docs/">Visão geral</a></li><li><a href="/pt/docs/getting-started/">Começar</a></li><li><a href="/pt/docs/videos/">Vídeos</a></li></ul><h2>Instalar o agente</h2><ul><li><a href="/pt/docs/agent-linux/">Linux</a></li><li><a href="/pt/docs/agent-windows/">Windows</a></li><li><a href="/pt/docs/agent-docker/">Docker</a></li><li><a href="/pt/docs/kubernetes/">Kubernetes</a></li><li><a href="/pt/docs/configuration/">Configuração do agente</a></li><li><a href="/pt/docs/fleet/">Frota e atualizações</a></li></ul><h2>Integrações</h2><ul><li><a href="/pt/docs/integrations/">Sistema, web e correio</a></li><li><a href="/pt/docs/databases/" aria-current="page">Bases de dados</a></li><li><a href="/pt/docs/snmp/">SNMP</a></li><li><a href="/pt/docs/cloud/">Clouds</a></li><li><a href="/pt/docs/virtualization/">Virtualização</a></li><li><a href="/pt/docs/generic-collection/">OpenMetrics, plugins, syslog</a></li><li><a href="/pt/docs/syslog-devices/">Dispositivos (syslog)</a></li><li><a href="/pt/docs/applications-and-services/">Aplicações e serviços</a></li><li><a href="/pt/docs/prometheus-software/">Software Prometheus</a></li><li><a href="/pt/docs/windows/">Windows</a></li><li><a href="/pt/docs/ai-and-gpu/">IA e GPU</a></li><li><a href="/pt/docs/ci-forges-and-business-apps/">CI, forjas e aplicações de gestão</a></li><li><a href="/pt/docs/self-hosted-apps/">Aplicações de alojamento próprio</a></li><li><a href="/pt/docs/network-storage-backups/">Rede, armazenamento e cópias de segurança</a></li></ul><h2>Observar</h2><ul><li><a href="/pt/docs/metrics/">Métricas e painéis</a></li><li><a href="/pt/docs/logs/">Registos</a></li><li><a href="/pt/docs/traces/">Rastreios e OpenTelemetry</a></li><li><a href="/pt/docs/synthetics/">Testes sintéticos</a></li></ul><h2>Alertar e agir</h2><ul><li><a href="/pt/docs/monitors/">Monitores</a></li><li><a href="/pt/docs/alerts-and-channels/">Alertas e canais</a></li><li><a href="/pt/docs/downtimes/">Inatividade programada</a></li><li><a href="/pt/docs/incidents/">Incidentes</a></li><li><a href="/pt/docs/slos/">SLO</a></li><li><a href="/pt/docs/status-pages/">Páginas de estado</a></li><li><a href="/pt/docs/explain-and-repair/">Explicar e reparar</a></li><li><a href="/pt/docs/mobile-app/">Aplicação móvel</a></li></ul><h2>Administrar</h2><ul><li><a href="/pt/docs/accounts-and-roles/">Contas e funções</a></li><li><a href="/pt/docs/plans-and-billing/">Fórmulas e faturação</a></li><li><a href="/pt/docs/api/">API</a></li><li><a href="/pt/docs/self-hosting/">Alojamento próprio</a></li><li><a href="/pt/docs/security/">Segurança</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/pt/docs/">Documentação</a> › Integrações</div><h1>Bases de dados, caches, filas e motores de pesquisa</h1><p class="lead">Cada integração lê o software com uma conta de monitorização só de leitura, ou através do socket local sempre que possível.</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>Ativa por omissão se o socket <code>/var/run/postgresql/.s.PGSQL.5432</code> existir. O agente liga-se através desse socket como utilizador do sistema <code>postgres</code> (autenticação <code>peer</code>, sem palavra-passe), numa sessão só de leitura.</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>Métricas: ligações e a sua parte do máximo, transações confirmadas e revertidas, linhas lidas e escritas, tamanhos das bases de dados, taxa de acertos da cache, bloqueios, consultas em espera, consulta mais longa, sessões inativas em transação, escritor em segundo plano, função de primário ou de réplica, atraso de replicação (<code>postgresql.replication_delay</code>, <code>postgresql.replication.wal_lag_bytes</code>).</p>
+<h3 id="consultas-mais-dispendiosas-dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>Consultas mais dispendiosas (DBM)<a class="anchor" href="#consultas-mais-dispendiosas-dbm" aria-hidden="true">#</a></h3>
+<p>Se a extensão <code>pg_stat_statements</code> existir na base de dados <code>postgres</code>, o agente envia as 50 consultas mais dispendiosas (tempo total) de 5 em 5 minutos, com o texto normalizado devolvido pelo PostgreSQL. A página <strong>Bases de dados</strong> ordena-as por tempo total, número de chamadas ou tempo médio, com a taxa de acertos da cache e a tendência de cada consulta.</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>O agente procura de novo a extensão uma vez por hora: depois de a criar, reinicie o <code>hypha-agent</code> para a ver de imediato.</p>
+<h2 id="mysql-e-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL e MariaDB<a class="anchor" href="#mysql-e-mariadb" aria-hidden="true">#</a></h2>
+<p>Sem definições, o agente liga-se como <code>root</code> através do socket local <code>/run/mysqld/mysqld.sock</code> (autenticação por socket dos pacotes Debian e Ubuntu). Caso contrário, uma conta de monitorização:</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>Métricas: ligações (atuais, máximo, parte utilizada, recusadas, abortadas), consultas e consultas lentas, comandos por tipo, threads em execução, tabelas temporárias em disco, buffer pool InnoDB, esperas por bloqueios de linhas, tamanhos das bases de dados, atraso e estado da replicação (<code>mysql.replication</code>).</p>
+<h2 id="redis-e-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis e Valkey<a class="anchor" href="#redis-e-valkey" aria-hidden="true">#</a></h2>
+<p>O comando <code>INFO</code>, em <code>127.0.0.1:6379</code> por omissão, ou um socket Unix.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>Métricas: clientes ligados e bloqueados, memória utilizada, limite, fragmentação, taxa de acertos da cache, chaves, chaves expiradas e despejadas, comandos, débito de rede, replicação e réplicas, persistência em disco (<code>redis.persistence</code>).</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p>O comando <code>stats</code> em <code>127.0.0.1:11211</code>: bytes e limite, taxa de acertos dos pedidos get, despejos, ligações e ligações recusadas, itens, threads.</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>Um URI de ligação, <code>mongodb://127.0.0.1:27017</code> por omissão. Com a autenticação ativa, uma conta com a função <code>clusterMonitor</code>:</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>Métricas: ligações atuais e disponíveis, operações, filas de leitura e de escrita, cache WiredTiger, memória residente, tamanhos das bases de dados, estado e atraso do conjunto de réplicas.</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>A API de gestão (<code>http://127.0.0.1:15672</code>), com uma conta que tenha a etiqueta <code>monitoring</code> (sem conta: <code>guest</code>, que o RabbitMQ só aceita a partir da própria máquina).</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Métricas: ligações, canais, consumidores, filas, mensagens prontas e não confirmadas, taxas de publicação, de entrega e de confirmação, alarmes dos nós (memória, disco, descritores) através da verificação <code>rabbitmq.node</code>, mensagens por fila.</p>
+<h2 id="opensearch-e-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch e Elasticsearch<a class="anchor" href="#opensearch-e-elasticsearch" aria-hidden="true">#</a></h2>
+<p>A API REST do nó local: o agente encontra o endereço em que a porta 9200 escuta, ou usa <code>url</code>.</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>Métricas: saúde do cluster (<code>opensearch.cluster_health</code>), nós, shards ativos, em inicialização e não atribuídos, tarefas pendentes, heap da JVM e recolha de lixo, utilização do disco, documentos, indexação e pesquisa (taxa, latência), escritas e pesquisas rejeitadas, disjuntores acionados.</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>No Windows, através de contadores de desempenho, quando o SQL Server está presente: <code>mssql.buffer_cache_hit_ratio</code>, <code>mssql.batch_requests_per_s</code>, <code>mssql.user_connections</code>.</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>Consola de administração (base de dados <code>pgbouncer</code>), com uma conta listada em <code>stats_users</code> do <code>pgbouncer.ini</code>:</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>Métricas: clientes ativos e em espera, ligações de servidor ativas, inativas, utilizadas, em teste e em início de sessão, espera mais longa (<code>pgbouncer.pools.maxwait</code>) por base de dados e utilizador; consultas, transações, bytes recebidos e enviados, tempos médios de consulta e de transação por base de dados; ligações e tamanho do pool por base de dados. Verificações <code>pgbouncer.can_connect</code> e <code>pgbouncer.database</code> (aviso para uma base de dados em pausa ou desativada).</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>Interface de administração (porta 6032), com a conta <code>admin-stats_credentials</code> (lê apenas as tabelas <code>stats</code>):</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>Métricas: transações ativas, ligações de clientes e de servidores (abertas, criadas, abortadas), consultas e consultas lentas, tempo de processamento, memória de buffers, cache de consultas (taxa de acertos), acessos negados; por servidor MySQL atrás do ProxySQL (etiquetas <code>hostgroup</code>, <code>backend</code>): ligações utilizadas e livres, ligações bem-sucedidas e falhadas, consultas, bytes, latência. Uma verificação <code>proxysql.backend.status</code> por servidor: ONLINE OK, OFFLINE_SOFT aviso, SHUNNED e OFFLINE_HARD crítico.</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>Interface HTTP (<code>http://127.0.0.1:8123</code>), tabelas <code>system.metrics</code>, <code>system.events</code> e <code>system.asynchronous_metrics</code>. Uma conta só de leitura basta (<code>readonly = 1</code>); sem conta, o utilizador <code>default</code>. A identidade segue nos cabeçalhos <code>X-ClickHouse-User</code> e <code>X-ClickHouse-Key</code>, nunca no URL.</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Métricas: consultas em execução, contadas e falhadas (SELECT e INSERT em separado), duração média, linhas e bytes inseridos e lidos, inserções atrasadas e rejeitadas, fusões e mutações, ligações por protocolo, memória rastreada e residente, partes por partição (<code>clickhouse.part.max_per_partition</code>), réplicas só de leitura, atraso e fila das réplicas, número de bases de dados, tabelas e partes, tempo de atividade.</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>API REST do nó (<code>/_node/_local/_stats</code>, <code>/_system</code>, <code>/_active_tasks</code>). O CouchDB 3 restringe estas páginas a um administrador do servidor: a sonda espera por essa conta.</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>Métricas: pedidos HTTP (incluindo pedidos em massa e leituras de vistas), respostas por classe de estado, tempo de resposta (média, p95, p99, máximo), leituras e escritas de documentos, bases de dados e ficheiros abertos, replicações em execução, pendentes e falhadas (<code>couchdb.couch_replicator.jobs.crashed</code>), tarefas ativas por tipo, memória Erlang e fila de execução.</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>API REST do cluster (porta 8091), com uma conta «Read-Only Admin»:</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Métricas: RAM e disco do cluster (totais, utilizados, quotas), nós ativos, equilíbrio; por nó: CPU, memória, operações, itens; por bucket: operações por segundo, itens, memória, disco, quota de RAM utilizada (<code>couchbase.by_bucket.quota_percent_used</code>). Uma verificação <code>couchbase.node.health</code> por nó: crítica se estiver fora do cluster ou em mau estado, aviso durante o aquecimento.</p>
+<h2 id="modelos-de-monitores"><span id="monitor-templates" aria-hidden="true"></span>Modelos de monitores<a class="anchor" href="#modelos-de-monitores" aria-hidden="true">#</a></h2>
+<p>As famílias <strong>Bases de dados</strong>, <strong>Filas de mensagens</strong> e <strong>Pesquisa</strong> do catálogo: inacessível, replicação parada ou atrasada, ligações quase saturadas, memória do Redis quase cheia, persistência do Redis em falha, fila do RabbitMQ a crescer, alarme de nó RabbitMQ, cluster OpenSearch degradado, heap da JVM saturada, disco na marca de água, escritas rejeitadas; clientes do PgBouncer em espera e espera demasiado longa, servidor MySQL isolado pelo ProxySQL, demasiadas partes ClickHouse, réplica ClickHouse só de leitura, replicação CouchDB em falha, nó Couchbase em baixo, bucket Couchbase quase cheio.</p><p class="updated">Atualizado: 20 de novembro de 2026</p><nav class="pager" aria-label="pages"><a href="/pt/docs/integrations/"><small>Anterior</small>Sistema, web e correio</a><a href="/pt/docs/snmp/" style="text-align:right"><small>Seguinte</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, um produto da S33D. Alojado em França, na infraestrutura própria da S33D.</span><a href="/pt/docs/" aria-current="page">Documentação</a><a href="/pt/pricing/">Preços</a><a href="/pt/faq/">Perguntas frequentes</a><a href="/pt/legal-notice/">Informação legal</a><a href="/pt/terms/">Condições de venda</a><a href="/pt/privacy/">Privacidade</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copiar",d="Copiado";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

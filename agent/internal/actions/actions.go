@@ -240,6 +240,25 @@ var serviceNameRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9@:._\-$\\]{0,254}$
 // pourrait plus rendre compte), quelle que soit la conf.
 var selfServices = []string{"hypha-agent.service", "hypha-agent", "HyphaAgent"}
 
+// refusedUnitSuffixes : unités systemd qui regroupent d'autres unités ou changent l'état de la
+// machine (poweroff.target, system.slice…). Aucun geste de service ne les touche, quelle que soit
+// la conf (actions.services: ["*"] compris) ni ce que demande le serveur.
+var refusedUnitSuffixes = []string{".target", ".slice", ".scope", ".swap", ".device"}
+
+// refusedUnits : services qui éteignent, redémarrent ou basculent la machine en mode de secours,
+// refusés même si la conf remplace le motif par défaut « systemd-* » de deny_services.
+var refusedUnits = []string{"systemd-poweroff.service", "systemd-reboot.service", "systemd-halt.service",
+	"systemd-kexec.service", "systemd-soft-reboot.service", "rescue.service", "emergency.service"}
+
+func refusedUnitType(name string) bool {
+	for _, s := range refusedUnitSuffixes {
+		if strings.HasSuffix(name, s) {
+			return true
+		}
+	}
+	return slices.Contains(refusedUnits, name)
+}
+
 // decide applique la conf : rend la cible, ou le motif du refus.
 func (e *Executor) decide(a Action, now time.Time) (plan, string) {
 	switch {
@@ -266,6 +285,9 @@ func (e *Executor) decide(a Action, now time.Time) (plan, string) {
 		}
 		if runtime.GOOS == "linux" && !strings.Contains(name, ".") {
 			name += ".service"
+		}
+		if runtime.GOOS == "linux" && refusedUnitType(name) {
+			return plan{}, fmt.Sprintf("%s : unité refusée (.target, .slice, .scope, .swap, .device, arrêt, redémarrage, secours)", name)
 		}
 		if matchService(selfServices, name) {
 			return plan{}, "le service de l'agent HYPHA n'est jamais touché par une action"

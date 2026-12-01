@@ -10,7 +10,7 @@ from ..errors import ApiError
 from ..runtime import rt
 from ..util import jdump, ms_to_dt, now_ms
 from . import body as B
-from . import extras, otlp, pipelines
+from . import extras, otlp, pipelines, tenants
 from .log_filters import LogFilters
 from .store import Store, extract_key
 
@@ -99,6 +99,10 @@ async def intake_host(request: Request):
                                "last_seen = now() WHERE id = %s AND org_id = %s",
                                (h["status"], h["agent_version"], h["capabilities"], h["update_status"],
                                 h.get("config_hash"), agent.id, key.org_id))
+        if agent.via and h["kind"] == "cloud_resource":
+            route = await tenants.route_for(conn, rt(), key.org_id, agent.hostname)
+            if route:
+                await tenants.copy_host(conn, rt(), key.org_id, route, agent, h)
         await st.touch_key(conn, key)
     if h["hostname"] != agent.hostname:
         st.forget_host(key.org_id, agent.id)
@@ -118,6 +122,10 @@ async def intake_metrics(request: Request):
             rows = [(sid, ts, v) for sid, b in zip(ids, batches) for ts, v in b.points]
             written, d = await st.copy(conn, "metric_points", ("series_id", "ts", "value"), rows, 1)
             dropped += d
+            route = await tenants.route_for(conn, rt(), key.org_id, agent.hostname) if agent.via else None
+            if route:
+                n = await tenants.copy_series(conn, rt(), st, key.org_id, route, agent, batches)
+                extras.state_of(rt()).usage.add(route.tenant_org_id, metric_points=n)
         extras.state_of(rt()).usage.add(key.org_id, metric_points=written)
         await extras.flush_due(conn, rt(), st)
         await st.touch_key(conn, key)
@@ -161,8 +169,13 @@ async def intake_checks(request: Request):
     items = B.require_list(body, "checks")
     async with rt().db.writer(timeout=3) as conn:
         host_id = await st.ensure_host(conn, key.org_id, agent, client_ip(request))
-        rows, dropped = B.parse_checks(items, B.Window.around(), key.org_id, host_id)
+        window = B.Window.around()
+        rows, dropped = B.parse_checks(items, window, key.org_id, host_id)
         written, d = await st.copy(conn, "check_runs", B.CHECK_COLUMNS, rows, 2)
+        route = await tenants.route_for(conn, rt(), key.org_id, agent.hostname) if agent.via else None
+        if route:
+            n = await tenants.copy_checks(conn, rt(), st, key.org_id, route, agent, items, window)
+            extras.state_of(rt()).usage.add(route.tenant_org_id, checks=n)
         extras.state_of(rt()).usage.add(key.org_id, checks=written)
         await extras.flush_due(conn, rt(), st)
         await st.touch_key(conn, key)

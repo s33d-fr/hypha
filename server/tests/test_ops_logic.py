@@ -434,9 +434,21 @@ def test_action_params_and_capabilities():
     assert P.validate_params("update_agent", {"version": "0.4.0"}, "linux") == {"version": "0.4.0"}
     for kind, params in (("restart_service", {"unit": "a;b"}), ("restart_service", {"unit": "a", "x": 1}),
                          ("run_script", {"script": "/etc/passwd"}), ("update_agent", {"version": "latest"}),
-                         ("format_disk", {}), ("restart_service", "nginx")):
+                         ("format_disk", {}), ("restart_service", "nginx"),
+                         # unités qui éteignent la machine ou arrêtent tout un arbre de services
+                         ("start_service", {"unit": "poweroff.target"}), ("start_service", {"unit": "reboot.target"}),
+                         ("stop_service", {"unit": "system.slice"}), ("stop_service", {"unit": "user-0.slice"}),
+                         ("stop_service", {"unit": "session-1.scope"}), ("stop_service", {"unit": "dev-sda1.swap"}),
+                         # services d'arrêt, de redémarrage et de secours, même sans le motif systemd-*
+                         ("start_service", {"unit": "systemd-poweroff"}),
+                         ("start_service", {"unit": "systemd-reboot.service"}),
+                         ("start_service", {"unit": "systemd-kexec"}), ("start_service", {"unit": "rescue"}),
+                         ("start_service", {"unit": "emergency.service"})):
         with pytest.raises(ValueError):
             P.validate_params(kind, params, "linux")
+    assert P.validate_params("restart_service", {"unit": "certbot.timer"}, "linux") == {"unit": "certbot.timer"}
+    assert P.find_gestures("systemctl start poweroff.target") == []
+    assert P.find_gestures("systemctl stop system.slice") == []
     caps = {"actions": {"enabled": True, "kinds": ["restart_service", "run_script"], "scripts": ["vider-cache"]}}
     assert P.capable(caps, "restart_service", {"unit": "x.service"}) == (True, "")
     assert not P.capable(caps, "stop_service", {"unit": "x.service"})[0]
@@ -548,4 +560,5 @@ def test_report_render():
     html = R.page("Rapport <x>", "sous-titre", [R.section("S", R.table(["a"], [["<b>"]]))], "https://h")
     assert "&lt;b&gt;" in html and "<b>" not in html and "Rapport &lt;x&gt;" in html
     assert R.duration(59) == "59 s" and R.duration(7260) == "2 h 01" and R.duration(90000) == "1 j 1 h"
+    assert R.duration(7260, ("d", "h", "min", "s"), True) == "2 h 01 min" and R.duration(90000, ("天", "小时", "分钟", "秒")) == "1 天 1 小时"
     assert R.fmt(None) == "—" and R.fmt(0.5) == "0.5" and R.fmt(12345678.0) == "1.23e+07"

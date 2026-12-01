@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 import httpx
 
-from .netguard import TargetRefused, is_public, resolve
+from .netguard import TargetRefused, guarded_transport, is_public, resolve
 
 USER_AGENT = "HYPHA-Synthetics/0.1 (+https://hypha.s33d.fr)"
 MAX_BODY = 1024 * 1024
@@ -88,7 +88,8 @@ async def probe_http(target: str, cfg: dict, allow_private: bool) -> ProbeResult
     start = time.perf_counter()
     url = target
     try:
-        async with httpx.AsyncClient(timeout=timeout, follow_redirects=False, verify=True) as client:
+        async with httpx.AsyncClient(timeout=timeout, follow_redirects=False,
+                                     transport=guarded_transport(allow_private, verify=True)) as client:
             while True:
                 parsed = httpx.URL(url)
                 if parsed.scheme not in ("http", "https") or not parsed.host:

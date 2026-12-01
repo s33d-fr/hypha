@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>账号、角色、密钥与审计日志 · HYPHA</title>
+<meta name="description" content="管理 HYPHA 工作区的成员、其角色、接入密钥和应用密钥，以及审计日志。">
+<link rel="canonical" href="https://hypha.s33d.fr/zh/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/comptes-et-roles/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/accounts-and-roles/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/comptes-et-roles/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="账号、角色、密钥与审计日志">
+<meta property="og:description" content="管理 HYPHA 工作区的成员、其角色、接入密钥和应用密钥，以及审计日志。">
+<meta property="og:url" content="https://hypha.s33d.fr/zh/docs/accounts-and-roles/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文档", "item": "https://hypha.s33d.fr/zh/docs/"}, {"@type": "ListItem", "position": 2, "name": "账号、角色、密钥与审计日志", "item": "https://hypha.s33d.fr/zh/docs/accounts-and-roles/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">跳到内容</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/pricing/">价格</a><a href="/zh/faq/" class="hide-sm">常见问题</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">ZH</span><select data-langues aria-label="语言"><option value="/docs/comptes-et-roles/" lang="fr">Français</option><option value="/en/docs/accounts-and-roles/" lang="en">English</option><option value="/es/docs/accounts-and-roles/" lang="es">Español</option><option value="/de/docs/accounts-and-roles/" lang="de">Deutsch</option><option value="/it/docs/accounts-and-roles/" lang="it">Italiano</option><option value="/pt/docs/accounts-and-roles/" lang="pt">Português</option><option value="/pl/docs/accounts-and-roles/" lang="pl">Polski</option><option value="/el/docs/accounts-and-roles/" lang="el">Ελληνικά</option><option value="/ar/docs/accounts-and-roles/" lang="ar">العربية</option><option value="/zh/docs/accounts-and-roles/" lang="zh" selected>中文</option></select></label><a class="btn" href="/">登录</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>文档目录</summary><h2>入门</h2><ul><li><a href="/zh/docs/">概览</a></li><li><a href="/zh/docs/getting-started/">快速入门</a></li><li><a href="/zh/docs/videos/">视频</a></li></ul><h2>安装 Agent</h2><ul><li><a href="/zh/docs/agent-linux/">Linux</a></li><li><a href="/zh/docs/agent-windows/">Windows</a></li><li><a href="/zh/docs/agent-docker/">Docker</a></li><li><a href="/zh/docs/kubernetes/">Kubernetes</a></li><li><a href="/zh/docs/configuration/">Agent 配置</a></li><li><a href="/zh/docs/fleet/">机群与更新</a></li></ul><h2>集成</h2><ul><li><a href="/zh/docs/integrations/">系统、Web 和邮件</a></li><li><a href="/zh/docs/databases/">数据库</a></li><li><a href="/zh/docs/snmp/">SNMP</a></li><li><a href="/zh/docs/cloud/">云</a></li><li><a href="/zh/docs/virtualization/">虚拟化</a></li><li><a href="/zh/docs/generic-collection/">OpenMetrics、插件、syslog</a></li><li><a href="/zh/docs/syslog-devices/">设备（syslog）</a></li><li><a href="/zh/docs/applications-and-services/">应用与服务</a></li><li><a href="/zh/docs/prometheus-software/">Prometheus 软件</a></li><li><a href="/zh/docs/windows/">Windows</a></li><li><a href="/zh/docs/ai-and-gpu/">AI 与 GPU</a></li><li><a href="/zh/docs/ci-forges-and-business-apps/">CI、代码托管与业务应用</a></li><li><a href="/zh/docs/self-hosted-apps/">自托管应用</a></li><li><a href="/zh/docs/network-storage-backups/">网络、存储与备份</a></li></ul><h2>观测</h2><ul><li><a href="/zh/docs/metrics/">指标与仪表板</a></li><li><a href="/zh/docs/logs/">日志</a></li><li><a href="/zh/docs/traces/">链路追踪与 OpenTelemetry</a></li><li><a href="/zh/docs/synthetics/">拨测</a></li></ul><h2>告警与处置</h2><ul><li><a href="/zh/docs/monitors/">监控器</a></li><li><a href="/zh/docs/alerts-and-channels/">告警与渠道</a></li><li><a href="/zh/docs/downtimes/">维护窗口</a></li><li><a href="/zh/docs/incidents/">事件</a></li><li><a href="/zh/docs/slos/">SLO</a></li><li><a href="/zh/docs/status-pages/">状态页</a></li><li><a href="/zh/docs/explain-and-repair/">解释与修复</a></li><li><a href="/zh/docs/mobile-app/">移动应用</a></li></ul><h2>管理</h2><ul><li><a href="/zh/docs/accounts-and-roles/" aria-current="page">账号与角色</a></li><li><a href="/zh/docs/plans-and-billing/">套餐与计费</a></li><li><a href="/zh/docs/api/">API</a></li><li><a href="/zh/docs/self-hosting/">自托管</a></li><li><a href="/zh/docs/security/">安全</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/zh/docs/">文档</a> › 管理</div><h1>账号、角色、密钥与审计日志</h1><p class="lead">四种角色，两种密钥，以及对每一次变更的记录。</p><h2 id="workspaces-and-sign-in">工作区与登录<a class="anchor" href="#workspaces-and-sign-in" aria-hidden="true">#</a></h2>
+<ul><li>在 hypha.s33d.fr 上，你使用 S33D 账号登录（单点登录）。一个账号可以属于多个工作区；屏幕顶部的选择器可在它们之间切换。</li><li>自托管时，账号为本地账号（登录名和密码），并且可以添加 OpenID Connect 登录。</li><li>会话有效期为 7 天。</li></ul>
+<h2 id="roles">角色<a class="anchor" href="#roles" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>角色</th><th>权限</th></tr></thead><tbody><tr><td>只读（<code>viewer</code>）</td><td>查看所有内容，请求解释</td></tr><tr><td>成员（<code>member</code>）</td><td>另外：监控器、仪表板、维护窗口、事件、视图、拨测、SLO、报告，提出操作</td></tr><tr><td>管理员（<code>admin</code>）</td><td>另外：渠道、密钥、成员、日志脱敏、机群、操作审批、状态页、仪表板公开分享</td></tr><tr><td>所有者（<code>owner</code>）</td><td>一切权限；只有所有者才能任命另一位所有者</td></tr></tbody></table></div>
+<h2 id="invite">邀请<a class="anchor" href="#invite" aria-hidden="true">#</a></h2>
+<p><strong>设置 › 成员</strong>：填写邮箱地址和角色。邀请在对方使用该地址登录时生效。管理员可以随时更改角色或移除成员。</p>
+<h2 id="keys">密钥<a class="anchor" href="#keys" aria-hidden="true">#</a></h2>
+<p><strong>设置 › API 密钥</strong>：</p>
+<div class="table"><table><thead><tr><th>密钥</th><th>用途</th><th>请求头</th></tr></thead><tbody><tr><td>接入密钥</td><td>发送数据：Agent、OpenTelemetry</td><td><code>X-Hypha-Api-Key</code>（OTLP 也可使用 <code>Authorization: Bearer</code>）</td></tr><tr><td>应用密钥</td><td>通过脚本调用界面 API</td><td><code>X-Hypha-App-Key</code></td></tr></tbody></table></div>
+<ul><li>密钥以 <code>hph_</code> 开头，后跟 40 个字符。它只在创建时显示一次：HYPHA 只保留其指纹。</li><li>应用密钥以创建它的人员的角色行事。</li><li>接入密钥无法访问界面 API。</li><li>密钥可一键吊销；使用该密钥的 Agent 会立即被拒绝。要替换密钥，请先创建新密钥，安装它（重新安装时使用 <code>HYPHA_FORCE_CONF=1</code>），然后吊销旧密钥。</li></ul>
+<h2 id="audit-log">审计日志<a class="anchor" href="#audit-log" aria-hidden="true">#</a></h2>
+<p><strong>设置 › 审计</strong>（管理员）：通过界面或 API 进行的每一次写入都会记录在内：创建、修改、删除、确认、维护窗口、操作的批准或拒绝、测试发送、密钥轮换、登录、退出。每条记录包含：日期、操作者、对象、摘要、变更前后的状态、IP 地址。可按时间段、操作者、对象类型、操作和文本过滤。</p>
+<p>记录保留 13 个月。</p>
+<h2 id="usage">用量<a class="anchor" href="#usage" aria-hidden="true">#</a></h2>
+<p><strong>设置 › 用量</strong>按天显示接收到的日志行及其数据量、指标数据点、span、RUM 事件和检查，以及主机、设备和序列的数量，还有最“话多”的服务。另见<a href="/zh/docs/plans-and-billing/">套餐与计费</a>。</p>
+<h2 id="profile">个人资料<a class="anchor" href="#profile" aria-hidden="true">#</a></h2>
+<p><strong>设置 › 个人资料</strong>：你的账号、你的工作区、其托管方式，以及保存在浏览器中的语言（法语或英语）和主题（深色或浅色）偏好。</p><p class="updated">更新于：2026年11月19日</p><nav class="pager" aria-label="pages"><a href="/zh/docs/mobile-app/"><small>上一页</small>移动应用</a><a href="/zh/docs/plans-and-billing/" style="text-align:right"><small>下一页</small>套餐与计费</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA，S33D 的产品。托管于法国，运行在 S33D 自有的基础设施上。</span><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/pricing/">价格</a><a href="/zh/faq/">常见问题</a><a href="/zh/legal-notice/">法律声明</a><a href="/zh/terms/">销售条款</a><a href="/zh/privacy/">隐私</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u590d\u5236",d="\u5df2\u590d\u5236";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

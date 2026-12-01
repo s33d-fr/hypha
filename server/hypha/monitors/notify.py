@@ -23,19 +23,20 @@ import httpx
 
 from ..config import Settings
 from ..push import service as push
-from ..synthetics.netguard import TargetRefused, check_url
+from ..synthetics.netguard import ALLOW_PRIVATE, TargetRefused, check_url, guarded_transport
 
 log = logging.getLogger("hypha.notify")
 
 STATE_COLORS = {"OK": "2EB67D", "WARN": "ECB22E", "ALERT": "E01E5A", "NODATA": "888888"}
-STATE_LABELS = {"OK": "rétabli", "WARN": "avertissement", "ALERT": "alerte", "NODATA": "sans données"}
-PRIORITY_LABELS = {1: "P1 critique", 2: "P2 haute", 3: "P3 moyenne", 4: "P4 basse", 5: "P5 info"}
+# Libellés des notifications dans la langue du canal (config.lang ; français par défaut).
+TEXTES = {'fr': {'state': {'OK': 'rétabli', 'WARN': 'avertissement', 'ALERT': 'alerte', 'NODATA': 'sans données'}, 'prio': {1: 'P1 critique', 2: 'P2 haute', 3: 'P3 moyenne', 4: 'P4 basse', 5: 'P5 info'}, 'prefix': {'renotify': '[relance] ', 'escalation': '[escalade] ', 'flapping': '[instable] ', 'reminder': '[toujours] ', 'test': '[essai] '}, 'etat': 'État', 'priorite': 'Priorité', 'groupe': 'Groupe', 'valeur': 'Valeur', 'seuil': 'Seuil', 'explication': 'Explication', 'erreurs': "Dernières erreurs de l'hôte", 'ouvrir': 'Ouvrir dans HYPHA', 'expliquer': "Expliquer avec l'IA", 'pied': 'HYPHA, supervision S33D'}, 'en': {'state': {'OK': 'recovered', 'WARN': 'warning', 'ALERT': 'alert', 'NODATA': 'no data'}, 'prio': {1: 'P1 critical', 2: 'P2 high', 3: 'P3 medium', 4: 'P4 low', 5: 'P5 info'}, 'prefix': {'renotify': '[reminder] ', 'escalation': '[escalation] ', 'flapping': '[flapping] ', 'reminder': '[still] ', 'test': '[test] '}, 'etat': 'State', 'priorite': 'Priority', 'groupe': 'Group', 'valeur': 'Value', 'seuil': 'Threshold', 'explication': 'Explanation', 'erreurs': 'Latest errors on the host', 'ouvrir': 'Open in HYPHA', 'expliquer': 'Explain with AI', 'pied': 'HYPHA, monitoring by S33D'}, 'es': {'state': {'OK': 'restablecido', 'WARN': 'aviso', 'ALERT': 'alerta', 'NODATA': 'sin datos'}, 'prio': {1: 'P1 crítica', 2: 'P2 alta', 3: 'P3 media', 4: 'P4 baja', 5: 'P5 info'}, 'prefix': {'renotify': '[recordatorio] ', 'escalation': '[escalado] ', 'flapping': '[inestable] ', 'reminder': '[sigue] ', 'test': '[prueba] '}, 'etat': 'Estado', 'priorite': 'Prioridad', 'groupe': 'Grupo', 'valeur': 'Valor', 'seuil': 'Umbral', 'explication': 'Explicación', 'erreurs': 'Últimos errores del host', 'ouvrir': 'Abrir en HYPHA', 'expliquer': 'Explicar con la IA', 'pied': 'HYPHA, la supervisión de S33D'}, 'de': {'state': {'OK': 'behoben', 'WARN': 'Warnung', 'ALERT': 'Alarm', 'NODATA': 'keine Daten'}, 'prio': {1: 'P1 kritisch', 2: 'P2 hoch', 3: 'P3 mittel', 4: 'P4 niedrig', 5: 'P5 Info'}, 'prefix': {'renotify': '[Erinnerung] ', 'escalation': '[Eskalation] ', 'flapping': '[instabil] ', 'reminder': '[weiterhin] ', 'test': '[Test] '}, 'etat': 'Status', 'priorite': 'Priorität', 'groupe': 'Gruppe', 'valeur': 'Wert', 'seuil': 'Schwellenwert', 'explication': 'Erklärung', 'erreurs': 'Letzte Fehler des Hosts', 'ouvrir': 'In HYPHA öffnen', 'expliquer': 'Mit KI erklären', 'pied': 'HYPHA, Monitoring von S33D'}, 'it': {'state': {'OK': 'ripristinato', 'WARN': 'avviso', 'ALERT': 'allarme', 'NODATA': 'nessun dato'}, 'prio': {1: 'P1 critica', 2: 'P2 alta', 3: 'P3 media', 4: 'P4 bassa', 5: 'P5 info'}, 'prefix': {'renotify': '[promemoria] ', 'escalation': '[escalation] ', 'flapping': '[instabile] ', 'reminder': '[ancora] ', 'test': '[prova] '}, 'etat': 'Stato', 'priorite': 'Priorità', 'groupe': 'Gruppo', 'valeur': 'Valore', 'seuil': 'Soglia', 'explication': 'Spiegazione', 'erreurs': 'Ultimi errori dell’host', 'ouvrir': 'Apri in HYPHA', 'expliquer': 'Spiega con l’IA', 'pied': 'HYPHA, il monitoraggio di S33D'}, 'pt': {'state': {'OK': 'reposto', 'WARN': 'aviso', 'ALERT': 'alerta', 'NODATA': 'sem dados'}, 'prio': {1: 'P1 crítica', 2: 'P2 alta', 3: 'P3 média', 4: 'P4 baixa', 5: 'P5 info'}, 'prefix': {'renotify': '[lembrete] ', 'escalation': '[escalamento] ', 'flapping': '[instável] ', 'reminder': '[ainda] ', 'test': '[teste] '}, 'etat': 'Estado', 'priorite': 'Prioridade', 'groupe': 'Grupo', 'valeur': 'Valor', 'seuil': 'Limiar', 'explication': 'Explicação', 'erreurs': 'Últimos erros do anfitrião', 'ouvrir': 'Abrir no HYPHA', 'expliquer': 'Explicar com a IA', 'pied': 'HYPHA, a supervisão da S33D'}, 'pl': {'state': {'OK': 'przywrócono', 'WARN': 'ostrzeżenie', 'ALERT': 'alert', 'NODATA': 'brak danych'}, 'prio': {1: 'P1 krytyczny', 2: 'P2 wysoki', 3: 'P3 średni', 4: 'P4 niski', 5: 'P5 info'}, 'prefix': {'renotify': '[przypomnienie] ', 'escalation': '[eskalacja] ', 'flapping': '[niestabilny] ', 'reminder': '[nadal] ', 'test': '[test] '}, 'etat': 'Stan', 'priorite': 'Priorytet', 'groupe': 'Grupa', 'valeur': 'Wartość', 'seuil': 'Próg', 'explication': 'Wyjaśnienie', 'erreurs': 'Ostatnie błędy hosta', 'ouvrir': 'Otwórz w HYPHA', 'expliquer': 'Wyjaśnij z AI', 'pied': 'HYPHA, monitoring od S33D'}, 'el': {'state': {'OK': 'αποκαταστάθηκε', 'WARN': 'προειδοποίηση', 'ALERT': 'ειδοποίηση', 'NODATA': 'χωρίς δεδομένα'}, 'prio': {1: 'P1 κρίσιμη', 2: 'P2 υψηλή', 3: 'P3 μέτρια', 4: 'P4 χαμηλή', 5: 'P5 πληροφορία'}, 'prefix': {'renotify': '[υπενθύμιση] ', 'escalation': '[κλιμάκωση] ', 'flapping': '[ασταθές] ', 'reminder': '[ακόμη] ', 'test': '[δοκιμή] '}, 'etat': 'Κατάσταση', 'priorite': 'Προτεραιότητα', 'groupe': 'Ομάδα', 'valeur': 'Τιμή', 'seuil': 'Όριο', 'explication': 'Εξήγηση', 'erreurs': 'Τελευταία σφάλματα του host', 'ouvrir': 'Άνοιγμα στο HYPHA', 'expliquer': 'Εξήγηση με ΤΝ', 'pied': 'HYPHA, η παρακολούθηση της S33D'}, 'ar': {'state': {'OK': 'تمت الاستعادة', 'WARN': 'تحذير', 'ALERT': 'تنبيه', 'NODATA': 'لا توجد بيانات'}, 'prio': {1: 'P1 حرجة', 2: 'P2 عالية', 3: 'P3 متوسطة', 4: 'P4 منخفضة', 5: 'P5 معلومات'}, 'prefix': {'renotify': '[تذكير] ', 'escalation': '[تصعيد] ', 'flapping': '[غير مستقر] ', 'reminder': '[مستمر] ', 'test': '[اختبار] '}, 'etat': 'الحالة', 'priorite': 'الأولوية', 'groupe': 'المجموعة', 'valeur': 'القيمة', 'seuil': 'العتبة', 'explication': 'الشرح', 'erreurs': 'آخر أخطاء المضيف', 'ouvrir': 'فتح في HYPHA', 'expliquer': 'الشرح بالذكاء الاصطناعي', 'pied': 'HYPHA، المراقبة من S33D'}, 'zh': {'state': {'OK': '已恢复', 'WARN': '警告', 'ALERT': '告警', 'NODATA': '无数据'}, 'prio': {1: 'P1 紧急', 2: 'P2 高', 3: 'P3 中', 4: 'P4 低', 5: 'P5 信息'}, 'prefix': {'renotify': '[再次提醒] ', 'escalation': '[升级] ', 'flapping': '[抖动] ', 'reminder': '[仍在] ', 'test': '[测试] '}, 'etat': '状态', 'priorite': '优先级', 'groupe': '分组', 'valeur': '数值', 'seuil': '阈值', 'explication': '原因说明', 'erreurs': '主机最近的错误', 'ouvrir': '在 HYPHA 中打开', 'expliquer': '用 AI 解释', 'pied': 'HYPHA，S33D 的监控平台'}}
+STATE_LABELS = TEXTES["fr"]["state"]
+PRIORITY_LABELS = TEXTES["fr"]["prio"]
 TIMEOUT_S = 10
 ATTEMPTS = ((1, 2), (2, 10), (3, 0))          # essai, pause avant le suivant
 PAGERDUTY_URL = "https://events.pagerduty.com/v2/enqueue"
 OPSGENIE_URLS = {"eu": "https://api.eu.opsgenie.com", "us": "https://api.opsgenie.com"}
-PREFIX = {"renotify": "[relance] ", "escalation": "[escalade] ", "flapping": "[instable] ",
-          "reminder": "[toujours] ", "test": "[essai] "}
+PREFIX = TEXTES["fr"]["prefix"]
 
 
 @dataclass
@@ -59,10 +60,20 @@ class Notice:
     dedup_key: str | None = None
 
     @property
+    def lang(self) -> str:
+        lg = ((self.channel or {}).get("config") or {}).get("lang")
+        return lg if lg in TEXTES else "fr"
+
+    @property
+    def T(self) -> dict:
+        return TEXTES[self.lang]
+
+    @property
     def subject(self) -> str:
         if self.subject_override:
             return self.subject_override
-        prefix = "[relance] " if self.renotify and self.kind == "alert" else PREFIX.get(self.kind, "")
+        pf = self.T["prefix"]
+        prefix = pf["renotify"] if self.renotify and self.kind == "alert" else pf.get(self.kind, "")
         group = "" if self.group == "*" else f" ({self.group})"
         prio = self.monitor.get("priority")
         p = f"[P{prio}] " if prio else ""
@@ -112,7 +123,11 @@ class Notifier:
 
 
 def make_client() -> httpx.AsyncClient:
-    return httpx.AsyncClient(timeout=TIMEOUT_S, follow_redirects=False, headers={"User-Agent": "HYPHA-Notifier/0.4"})
+    """Client partagé entre organisations : connexions gardées (garde posée par `send` pour chaque envoi)
+    et jamais réutilisées, pour qu'une connexion ouverte sous une garde ne serve pas sous une autre."""
+    transport = guarded_transport(None, limits=httpx.Limits(max_keepalive_connections=0))
+    return httpx.AsyncClient(timeout=TIMEOUT_S, follow_redirects=False, headers={"User-Agent": "HYPHA-Notifier/0.4"},
+                             transport=transport)
 
 
 async def deliver(settings: Settings, client: httpx.AsyncClient, n: Notice, db=None) -> tuple[bool, str]:
@@ -150,57 +165,63 @@ MONITOR_KINDS = ("alert", "renotify", "escalation", "flapping", "reminder")
 
 
 def text_body(n: Notice) -> str:
+    T = n.T
+    sep = " : " if n.lang == "fr" else ": "
     lines = [n.message, ""]
     if n.kind in MONITOR_KINDS:
-        lines += [f"État : {n.state} ({STATE_LABELS.get(n.state, n.state)})"]
+        lines += [f"{T['etat']}{sep}{n.state} ({T['state'].get(n.state, n.state)})"]
         if n.group != "*":
-            lines.append(f"Groupe : {n.group}")
+            lines.append(f"{T['groupe']}{sep}{n.group}")
         if n.value is not None:
-            lines.append(f"Valeur : {n.value}")
+            lines.append(f"{T['valeur']}{sep}{n.value}")
         if n.threshold is not None:
-            lines.append(f"Seuil : {n.threshold}")
+            lines.append(f"{T['seuil']}{sep}{n.threshold}")
     lines += ["", n.url]
     if n.explain_url:
-        lines.append(f"Explication : {n.explain_url}")
+        lines.append(f"{T['explication']}{sep}{n.explain_url}")
     if n.logs:
-        lines += ["", "Dernières erreurs de l'hôte :"] + [f"  {line}" for line in n.logs]
+        lines += ["", f"{T['erreurs']}{sep.rstrip()}"] + [f"  {line}" for line in n.logs]
     return "\n".join(lines) + "\n"
 
 
 def alert_html(n: Notice) -> str:
     """Courriel HTML sobre : bandeau coloré par état, valeur, seuil, liens, dernières erreurs."""
     e = html.escape
+    # Libellés fixes, en contenu d'élément : apostrophes laissées telles quelles (même octet qu'avant les langues).
+    lab = lambda v: html.escape(v, quote=False)  # noqa: E731
+    T = n.T
+    rtl = n.lang == "ar"
     color = STATE_COLORS.get(n.state, "888888")
     rows = []
     if n.kind in MONITOR_KINDS:
-        rows.append(("État", f"{n.state} ({STATE_LABELS.get(n.state, n.state)})"))
+        rows.append((T["etat"], f"{n.state} ({T['state'].get(n.state, n.state)})"))
         if n.monitor.get("priority"):
-            rows.append(("Priorité", PRIORITY_LABELS.get(n.monitor["priority"], str(n.monitor["priority"]))))
+            rows.append((T["priorite"], T["prio"].get(n.monitor["priority"], str(n.monitor["priority"]))))
     if n.group != "*":
-        rows.append(("Groupe", n.group))
+        rows.append((T["groupe"], n.group))
     if n.value is not None:
-        rows.append(("Valeur", f"{n.value:.4g}" if isinstance(n.value, float) else str(n.value)))
+        rows.append((T["valeur"], f"{n.value:.4g}" if isinstance(n.value, float) else str(n.value)))
     if n.threshold is not None:
-        rows.append(("Seuil", f"{n.threshold:g}"))
-    table = "".join(f'<tr><td style="padding:4px 12px 4px 0;color:#666">{e(k)}</td>'
+        rows.append((T["seuil"], f"{n.threshold:g}"))
+    table = "".join(f'<tr><td style="padding:{"4px 0 4px 12px" if rtl else "4px 12px 4px 0"};color:#666">{e(k)}</td>'
                     f'<td style="padding:4px 0"><strong>{e(str(v))}</strong></td></tr>' for k, v in rows)
-    links = f'<a href="{e(n.url)}" style="color:#1d4ed8">Ouvrir dans HYPHA</a>'
+    links = f'<a href="{e(n.url)}" style="color:#1d4ed8">{lab(T["ouvrir"])}</a>'
     if n.explain_url:
-        links += f' · <a href="{e(n.explain_url)}" style="color:#1d4ed8">Expliquer avec l\'IA</a>'
+        links += f' · <a href="{e(n.explain_url)}" style="color:#1d4ed8">{lab(T["expliquer"])}</a>'
     logs = ""
     if n.logs:
-        logs = ('<p style="margin:16px 0 4px;color:#666">Dernières erreurs de l\'hôte</p>'
+        logs = (f'<p style="margin:16px 0 4px;color:#666">{lab(T["erreurs"])}</p>'
                 '<pre style="background:#f4f4f5;padding:8px;font-size:12px;white-space:pre-wrap;margin:0">'
                 + e("\n".join(n.logs)) + "</pre>")
     message = e(n.message).replace("\n", "<br>")
-    return (f'<!doctype html><html><body style="margin:0;padding:16px;background:#ffffff">'
+    return (f'<!doctype html><html lang="{n.lang}" dir="{"rtl" if rtl else "ltr"}"><body style="margin:0;padding:16px;background:#ffffff">'
             f'<div style="font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;max-width:640px;color:#18181b">'
-            f'<div style="border-left:6px solid #{color};background:#fafafa;padding:10px 14px;font-size:16px">'
+            f'<div style="border-{"right" if rtl else "left"}:6px solid #{color};background:#fafafa;padding:10px 14px;font-size:16px">'
             f'<strong>{e(n.subject)}</strong></div>'
             f'<p style="margin:16px 0">{message}</p>'
             f'<table style="border-collapse:collapse;font-size:14px">{table}</table>'
             f'<p style="margin:16px 0">{links}</p>{logs}'
-            f'<p style="margin:24px 0 0;color:#999;font-size:12px">HYPHA, supervision S33D</p>'
+            f'<p style="margin:24px 0 0;color:#999;font-size:12px">{lab(T["pied"])}</p>'
             f'</div></body></html>')
 
 
@@ -260,7 +281,15 @@ def _runtime_db():
 
 async def send(settings: Settings, client: httpx.AsyncClient, n: Notice, db=None) -> str | None:
     """Un envoi ; rend un détail facultatif (push : appareils servis). `db` : base du worker, sinon celle
-    du processus API."""
+    du processus API. La garde réseau du client vaut celle de l'organisation pendant tout l'envoi."""
+    token = ALLOW_PRIVATE.set(bool(n.allow_private))
+    try:
+        return await _send(settings, client, n, db)
+    finally:
+        ALLOW_PRIVATE.reset(token)
+
+
+async def _send(settings: Settings, client: httpx.AsyncClient, n: Notice, db=None) -> str | None:
     kind, cfg = n.channel["kind"], n.channel.get("config") or {}
     if kind == "push":
         return await push.send_notice(settings, client, n, db or _runtime_db())

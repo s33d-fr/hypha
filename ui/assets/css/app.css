@@ -1,45 +1,49 @@
-/* HYPHA : feuille de style unique. Jetons d'abord, puis mise en page, puis composants. */
+/* HYPHA : feuille de style unique. Jetons d'abord, puis mise en page, puis composants.
+   Charte S33D (MARQUE/socle-donnees) : nuit et azur en sombre, glace et encre en clair ; polices
+   Satoshi (titres) et General Sans (texte), absentes de la copie publique (repli sur le système). */
+@font-face { font-family: "Satoshi"; src: url(../polices/Satoshi-Variable.woff2) format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url(../polices/GeneralSans-Variable.woff2) format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
 
 /* ── Jetons ─────────────────────────────────────────────────────────────── */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f0f0e;
-  --surface: #1a1a19;
-  --surface-2: #21211f;
-  --surface-3: #2a2a27;
-  --overlay: rgba(0, 0, 0, .55);
-  --hover: rgba(255, 255, 255, .045);
-  --selected: rgba(57, 135, 229, .16);
-  --border: #2c2c2a;
-  --border-strong: #3a3a37;
-  --text: #f0efec;
-  --text-2: #c3c2b7;
-  --muted: #898781;
-  --accent: #3987e5;
-  --accent-hover: #5598e7;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(57, 135, 229, .14);
-  --focus: #86b6ef;
+  --bg: #05090f;
+  --surface: #0a1426;
+  --surface-2: #0d1a31;
+  --surface-3: #13233f;
+  --overlay: rgba(2, 5, 12, .62);
+  --hover: rgba(143, 200, 255, .055);
+  --selected: rgba(47, 139, 255, .18);
+  --border: #16284a;
+  --border-strong: #22395f;
+  --text: #e9f0ff;
+  --text-2: #b6c8e6;
+  --muted: #8197bb;
+  --accent: #2f8bff;
+  --accent-hover: #4cb0ff;
+  --accent-ink: #04101f;
+  --accent-soft: rgba(47, 139, 255, .16);
+  --focus: #8fc8ff;
 
   --ok: #0ca30c;
   --warn: #fab219;
   --serious: #ec835a;
   --crit: #d03b3b;
-  --nodata: #6f6d68;
+  --nodata: #5f6f8c;
   --ok-soft: rgba(12, 163, 12, .14);
   --warn-soft: rgba(250, 178, 25, .14);
   --crit-soft: rgba(208, 59, 59, .16);
   --ink-on-status: #ffffff;
   --ink-on-warn: #0b0b0b;
 
-  --chart-grid: #2c2c2a;
-  --chart-axis: #383835;
-  --chart-text: #898781;
+  --chart-grid: #16284a;
+  --chart-axis: #22395f;
+  --chart-text: #8197bb;
 
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
   --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767;
-  --s-other: #5c5b57;
+  --s-other: #4f5f7c;
 
   --log-emergency: #9b2c2c;
   --log-alert: #9b2c2c;
@@ -48,65 +52,66 @@
   --log-warning: #fab219;
   --log-notice: #86b6ef;
   --log-info: #3987e5;
-  --log-debug: #6f6d68;
+  --log-debug: #5f6f8c;
 
   --hex-1: #0a7d2c; --hex-2: #3ba33b; --hex-3: #fab219; --hex-4: #ec835a; --hex-5: #d03b3b;
-  --hex-down: #3a3a37;
+  --hex-down: #22395f;
 
-  --code-bg: #121211;
-  --shadow: 0 10px 30px rgba(0, 0, 0, .45);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .35);
+  --code-bg: #071122;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .6);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .45);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f3f3f1;
-  --surface: #fcfcfb;
-  --surface-2: #f6f6f4;
-  --surface-3: #ecebe7;
-  --overlay: rgba(20, 20, 18, .35);
-  --hover: rgba(11, 11, 11, .04);
-  --selected: rgba(42, 120, 214, .12);
-  --border: #e1e0d9;
-  --border-strong: #c9c8c0;
-  --text: #0b0b0b;
-  --text-2: #52514e;
-  --muted: #6e6c67;
-  --accent: #2a78d6;
-  --accent-hover: #256abf;
+  --bg: #f2f6fc;
+  --surface: #ffffff;
+  --surface-2: #f6f9fd;
+  --surface-3: #e8eef8;
+  --overlay: rgba(11, 22, 48, .35);
+  --hover: rgba(11, 22, 48, .04);
+  --selected: rgba(13, 115, 230, .12);
+  --border: #dbe4f1;
+  --border-strong: #c3d1e6;
+  --text: #0b1630;
+  --text-2: #3d4f72;
+  --muted: #5a6a88;
+  --accent: #0e5cc4;
+  --accent-hover: #124d9e;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(42, 120, 214, .10);
-  --focus: #2a78d6;
+  --accent-soft: rgba(13, 115, 230, .10);
+  --focus: #0d73e6;
 
   --ok: #0ca30c;
   --warn: #fab219;
   --serious: #ec835a;
   --crit: #d03b3b;
-  --nodata: #a3a19a;
+  --nodata: #9aa8c0;
   --ok-soft: rgba(12, 163, 12, .10);
   --warn-soft: rgba(250, 178, 25, .16);
   --crit-soft: rgba(208, 59, 59, .10);
 
-  --chart-grid: #e8e7e1;
-  --chart-axis: #c3c2b7;
-  --chart-text: #6e6c67;
+  --chart-grid: #e3eaf5;
+  --chart-axis: #c3d1e6;
+  --chart-text: #5a6a88;
 
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
   --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
-  --s-other: #b9b7b0;
+  --s-other: #b3bfd3;
 
   --log-notice: #5598e7;
   --log-info: #2a78d6;
-  --log-debug: #a3a19a;
-  --hex-down: #d6d5cf;
+  --log-debug: #9aa8c0;
+  --hex-down: #d3ddeb;
 
-  --code-bg: #f1f0ec;
-  --shadow: 0 10px 30px rgba(20, 20, 18, .14);
-  --shadow-sm: 0 2px 8px rgba(20, 20, 18, .10);
+  --code-bg: #eef3fa;
+  --shadow: 0 10px 30px rgba(11, 22, 48, .14);
+  --shadow-sm: 0 2px 8px rgba(11, 22, 48, .10);
 }
 
 :root {
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "General Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --titre: "Satoshi", "General Sans", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --fs-xs: 11px;
   --fs-sm: 12px;
@@ -196,9 +201,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 0 14px; border-bottom: 1px solid var(--border); color: var(--text);
 }
 .brand:hover { text-decoration: none; }
-.brand img { width: 24px; height: 24px; flex: 0 0 24px; }
-.brand-name { font-weight: 700; letter-spacing: .08em; font-size: var(--fs-md); }
-.brand-name small { display: block; font-weight: 400; letter-spacing: 0; font-size: 10px; color: var(--muted); }
+.brand img { width: 20px; height: 20px; flex: 0 0 20px; }
+.brand-mark {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 9px;
+  background: radial-gradient(120% 120% at 30% 20%, #1c4f9c 0%, #0b2552 55%, #071634 100%);
+  box-shadow: inset 0 0 0 1px rgba(143, 200, 255, .28), 0 6px 18px -8px rgba(47, 139, 255, .9);
+}
+.brand-name { font: 700 16px/1.05 var(--titre); letter-spacing: .01em; }
+.brand-name small { display: block; font: 700 9px/1 var(--titre); letter-spacing: .22em; color: var(--muted); margin-bottom: 3px; }
 .nav { flex: 1 1 auto; overflow-y: auto; padding: var(--sp-2) 0; }
 .nav-section { padding: 10px 16px 4px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .nav-item {
@@ -758,3 +768,28 @@ button.tag:hover { border-color: var(--accent); color: var(--text); }
 .lf-row.drop-before td { box-shadow: inset 0 2px 0 var(--accent); }
 .lf-row.drop-after td { box-shadow: inset 0 -2px 0 var(--accent); }
 .lf-grip { color: var(--muted); display: inline-flex; }
+
+/* ── Charte S33D : titres ─────────────────────────────────────────────── */
+h1, h2, .page-title, .drawer-head h2, .login-card h2 { font-family: var(--titre); letter-spacing: -.01em; }
+
+/* ── Arabe : lecture de droite à gauche ───────────────────────────────── */
+/* Les rangées flex et les grilles suivent le sens du document ; restent à retourner les bords et les
+   positions fixes. Codes, métriques, adresses et nombres gardent leur sens gauche-droite. */
+[dir="rtl"] .sidebar { border-right: 0; border-left: 1px solid var(--border); }
+[dir="rtl"] .nav-item { border-left: 0; border-right: 2px solid transparent; padding: 0 16px 0 14px; }
+[dir="rtl"] .nav-item.active { border-right-color: var(--accent); }
+[dir="rtl"] .nav-sub a { padding: 4px 42px 4px 14px; }
+[dir="rtl"] .drawer { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--border-strong); }
+[dir="rtl"] .menu { right: auto; left: 0; }
+[dir="rtl"] .menu.left { left: auto; right: 0; }
+[dir="rtl"] .toast { border-left: 0; border-right: 3px solid var(--accent); }
+[dir="rtl"] .toast.ok { border-right-color: var(--ok); }
+[dir="rtl"] .toast.error { border-right-color: var(--crit); }
+[dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+[dir="rtl"] code, [dir="rtl"] pre, [dir="rtl"] .mono, [dir="rtl"] .num, [dir="rtl"] input[type="url"],
+[dir="rtl"] input[type="email"], [dir="rtl"] .input.mono { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] pre { text-align: left; }
+
+/* ── Écritures sans glyphes dans Satoshi / General Sans : polices du système adaptées ── */
+:root[lang="ar"] { --font: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif; --titre: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif; }
+:root[lang="zh"] { --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; --titre: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; }

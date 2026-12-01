@@ -57,8 +57,6 @@ Retention on Découverte: logs and traces visible for 3 days, metrics 1 day at f
 3. Enter the billing email, the country, and for a business the company name and EU VAT number.
 4. Payment happens on Stripe's secure page. The plan turns on as soon as Stripe confirms the payment.
 
-> Online subscription to paid plans opens soon. Libre and Découverte are available now.
-
 ## How Pro is billed
 
 - **Hosts at actual usage**, counted by the hour, not at peak: a host present half the month counts as half a host-month.

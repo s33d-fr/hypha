@@ -162,6 +162,11 @@ def test_prompts():
     assert "## Probable cause" in en and "220 words" in en
     de = system_prompt("de")
     assert 'ISO 639 code is "de"' in de and "Answer in English" not in de
+    assert "## Korrektur" in de and '"Wahrscheinliche Ursache"' in de and "## Fix" not in de
+    ar = system_prompt("ar")
+    assert "## الإصلاح" in ar and "Modern Standard Arabic" in ar
+    xx = system_prompt("ja")
+    assert 'ISO 639 code is "ja"' in xx and "## Fix" in xx
     messages = build_messages("alert", "### Sujet\nx", "fr")
     assert [m["role"] for m in messages] == ["system", "user"]
     assert messages[1]["content"].startswith("Explique cette alerte.\n\n### Sujet")

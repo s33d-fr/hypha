@@ -1,6 +1,6 @@
 // Réglages › Canaux de notification (§§ 7, 18) : un formulaire par type, « Envoyer un essai ».
 import { h, clear, icon } from '../dom.js';
-import { t } from '../i18n.js';
+import { t, languages } from '../i18n.js';
 import { get, post, put, del, asList } from '../api.js';
 import { fmtRel, toMs } from '../format.js';
 import { section, empty, panel, modal, field, select, toast, confirmDialog, errorMessage } from '../components/ui.js';
@@ -173,6 +173,11 @@ function channelDialog(ctx, existing) {
         }
         box.appendChild(field(t('channels.f.' + c.kind + '.' + f.key) + (f.required ? '' : ' (' + t('channels.optional') + ')'), ctl, t('channels.h.' + c.kind + '.' + f.key)));
       }
+    }
+    // Langue des messages du canal (le push suit la langue de chaque appareil) ; français par défaut, non stocké.
+    if (c.kind !== 'push') {
+      box.appendChild(field(t('channels.f.lang'), select(languages().map((l) => ({ value: l.code, label: l.label })), c.config.lang || 'fr',
+        (v) => { if (v === 'fr') delete c.config.lang; else c.config.lang = v; drawButtons(); }), t('channels.f.lang_hint')));
     }
     const en = h('input', { type: 'checkbox', checked: c.enabled !== false });
     en.addEventListener('change', () => { c.enabled = en.checked; drawButtons(); });

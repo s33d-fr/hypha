@@ -16,7 +16,7 @@ lead: Le logiciel est libre. Auto-hébergé, il est gratuit et sans limite. Héb
 
 Prix hors taxes. TVA française de 20 % en sus (2 € HT = 2,40 € TTC) ; autoliquidation pour un professionnel d'un autre pays de l'Union européenne dont le numéro de TVA est valide.
 
-> La souscription en ligne des formules Pro et Entreprise ouvre prochainement. Libre et Découverte sont disponibles dès maintenant.
+> Pro se souscrit en ligne depuis **Réglages › Formule et facturation**, par carte sur la page de Stripe. Pour Entreprise, écrivez-nous.
 
 ## Toutes les formules comprennent
 

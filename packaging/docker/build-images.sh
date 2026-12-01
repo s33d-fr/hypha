@@ -7,6 +7,8 @@
 # agent/dist contient les binaires de la version publiée.
 # L'image serveur exécute pip à la construction : l'architecture étrangère passe par QEMU
 # (binfmt), posé ici s'il manque. Un constructeur BuildKit temporaire est créé puis supprimé.
+# Le constructeur est borné à CPUS (défaut 0-3, quatre processeurs) : la machine de construction est un
+# hôte de production.
 # Usage : VERSION=0.2.0 packaging/docker/build-images.sh
 set -euo pipefail
 VERSION="${VERSION:?VERSION à fixer, par exemple VERSION=0.2.0}"
@@ -22,7 +24,7 @@ if ! ls /proc/sys/fs/binfmt_misc/ | grep -q qemu-aarch64 && [ "$(uname -m)" != a
     docker run --privileged --rm tonistiigi/binfmt:latest --install arm64 >/dev/null
 fi
 
-docker buildx create --name "$BUILDER" --driver docker-container >/dev/null
+docker buildx create --name "$BUILDER" --driver docker-container --driver-opt "cpuset-cpus=${CPUS:-0-3}" >/dev/null
 trap 'docker buildx rm --force "$BUILDER" >/dev/null 2>&1 || true; rm -rf build/oci-server build/oci-web' EXIT
 mkdir -p build
 for nom in server web; do

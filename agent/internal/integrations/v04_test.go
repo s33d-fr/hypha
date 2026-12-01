@@ -271,9 +271,9 @@ func TestVirtualBox(t *testing.T) {
 	if err != nil || len(e) != 2 || e[0][0] != "0b5b4a1c-1111-2222-3333-444455556666" || e[1][1] != "lab/lab.vbox" {
 		t.Fatalf("VirtualBox.xml : %v %v", e, err)
 	}
-	name, auto, err := parseVBoxMachine([]byte(`<VirtualBox><Machine uuid="{x}" name="VM-01"><Autostart enabled="true" delay="0"/></Machine></VirtualBox>`))
-	if err != nil || name != "VM-01" || !auto {
-		t.Fatalf(".vbox : %q %v %v", name, auto, err)
+	m, err := parseVBoxMachine([]byte(`<VirtualBox><Machine uuid="{x}" name="VM-01" aborted="true"><Hardware><CPU count="2"/><Memory RAMSize="2048"/></Hardware><Autostart enabled="true" delay="0"/></Machine></VirtualBox>`))
+	if err != nil || m.Name != "VM-01" || m.Autostart.Enabled != "true" || m.Aborted != "true" || m.Hardware.CPU.Count != 2 || m.Hardware.Memory.RAMSize != 2048 {
+		t.Fatalf(".vbox : %+v %v", m, err)
 	}
 	if v := startvmArg([]string{"/usr/lib/virtualbox/VBoxHeadless", "--comment", "VM-01", "--startvm", "0b5b4a1c-1111-2222-3333-444455556666", "--vrde", "config"}); v != "0b5b4a1c-1111-2222-3333-444455556666" {
 		t.Fatal(v)

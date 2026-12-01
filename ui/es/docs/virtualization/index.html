@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipervisores: vSphere, Proxmox VE, Hyper-V, KVM y VirtualBox · HYPHA</title>
+<meta name="description" content="Monitoriza con HYPHA, en solo lectura, ESXi y vCenter, Proxmox VE, Hyper-V, KVM con libvirt y VirtualBox: hosts, VM, datastores, copias de seguridad, instantáneas.">
+<link rel="canonical" href="https://hypha.s33d.fr/es/docs/virtualization/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/virtualisation/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/virtualization/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/virtualization/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/virtualization/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/virtualization/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/virtualization/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/virtualization/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/virtualization/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/virtualization/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/virtualization/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/virtualisation/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Hipervisores: vSphere, Proxmox VE, Hyper-V, KVM y VirtualBox">
+<meta property="og:description" content="Monitoriza con HYPHA, en solo lectura, ESXi y vCenter, Proxmox VE, Hyper-V, KVM con libvirt y VirtualBox: hosts, VM, datastores, copias de seguridad, instantáneas.">
+<meta property="og:url" content="https://hypha.s33d.fr/es/docs/virtualization/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentación", "item": "https://hypha.s33d.fr/es/docs/"}, {"@type": "ListItem", "position": 2, "name": "Hipervisores: vSphere, Proxmox VE, Hyper-V, KVM y VirtualBox", "item": "https://hypha.s33d.fr/es/docs/virtualization/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Ir al contenido</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/es/docs/" aria-current="page">Documentación</a><a href="/es/pricing/">Precios</a><a href="/es/faq/" class="hide-sm">Preguntas frecuentes</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">ES</span><select data-langues aria-label="Idioma"><option value="/docs/virtualisation/" lang="fr">Français</option><option value="/en/docs/virtualization/" lang="en">English</option><option value="/es/docs/virtualization/" lang="es" selected>Español</option><option value="/de/docs/virtualization/" lang="de">Deutsch</option><option value="/it/docs/virtualization/" lang="it">Italiano</option><option value="/pt/docs/virtualization/" lang="pt">Português</option><option value="/pl/docs/virtualization/" lang="pl">Polski</option><option value="/el/docs/virtualization/" lang="el">Ελληνικά</option><option value="/ar/docs/virtualization/" lang="ar">العربية</option><option value="/zh/docs/virtualization/" lang="zh">中文</option></select></label><a class="btn" href="/">Iniciar sesión</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Índice de la documentación</summary><h2>Empezar</h2><ul><li><a href="/es/docs/">Resumen</a></li><li><a href="/es/docs/getting-started/">Primeros pasos</a></li><li><a href="/es/docs/videos/">Vídeos</a></li></ul><h2>Instalar el agente</h2><ul><li><a href="/es/docs/agent-linux/">Linux</a></li><li><a href="/es/docs/agent-windows/">Windows</a></li><li><a href="/es/docs/agent-docker/">Docker</a></li><li><a href="/es/docs/kubernetes/">Kubernetes</a></li><li><a href="/es/docs/configuration/">Configuración del agente</a></li><li><a href="/es/docs/fleet/">Flota y actualizaciones</a></li></ul><h2>Integraciones</h2><ul><li><a href="/es/docs/integrations/">Sistema, web y correo</a></li><li><a href="/es/docs/databases/">Bases de datos</a></li><li><a href="/es/docs/snmp/">SNMP</a></li><li><a href="/es/docs/cloud/">Nubes</a></li><li><a href="/es/docs/virtualization/" aria-current="page">Virtualización</a></li><li><a href="/es/docs/generic-collection/">OpenMetrics, plugins, syslog</a></li><li><a href="/es/docs/syslog-devices/">Dispositivos (syslog)</a></li><li><a href="/es/docs/applications-and-services/">Aplicaciones y servicios</a></li><li><a href="/es/docs/prometheus-software/">Software de Prometheus</a></li><li><a href="/es/docs/windows/">Windows</a></li><li><a href="/es/docs/ai-and-gpu/">IA y GPU</a></li><li><a href="/es/docs/ci-forges-and-business-apps/">CI, forjas y aplicaciones de negocio</a></li><li><a href="/es/docs/self-hosted-apps/">Aplicaciones autoalojadas</a></li><li><a href="/es/docs/network-storage-backups/">Red, almacenamiento y copias de seguridad</a></li></ul><h2>Observar</h2><ul><li><a href="/es/docs/metrics/">Métricas y paneles</a></li><li><a href="/es/docs/logs/">Registros</a></li><li><a href="/es/docs/traces/">Trazas y OpenTelemetry</a></li><li><a href="/es/docs/synthetics/">Pruebas sintéticas</a></li></ul><h2>Alertar y actuar</h2><ul><li><a href="/es/docs/monitors/">Monitores</a></li><li><a href="/es/docs/alerts-and-channels/">Alertas y canales</a></li><li><a href="/es/docs/downtimes/">Inactividad programada</a></li><li><a href="/es/docs/incidents/">Incidentes</a></li><li><a href="/es/docs/slos/">SLO</a></li><li><a href="/es/docs/status-pages/">Páginas de estado</a></li><li><a href="/es/docs/explain-and-repair/">Explicar y reparar</a></li><li><a href="/es/docs/mobile-app/">Aplicación móvil</a></li></ul><h2>Administrar</h2><ul><li><a href="/es/docs/accounts-and-roles/">Cuentas y roles</a></li><li><a href="/es/docs/plans-and-billing/">Planes y facturación</a></li><li><a href="/es/docs/api/">API</a></li><li><a href="/es/docs/self-hosting/">Autoalojamiento</a></li><li><a href="/es/docs/security/">Seguridad</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/es/docs/">Documentación</a> › Integraciones</div><h1>Hipervisores: vSphere, Proxmox VE, Hyper-V, KVM y VirtualBox</h1><p class="lead">El estado de los hipervisores y de sus VM, en solo lectura, junto a los agentes instalados dentro de las VM.</p><h2 id="vmware-vsphere-esxi-y-vcenter"><span id="vmware-vsphere-esxi-and-vcenter" aria-hidden="true"></span>VMware vSphere (ESXi y vCenter)<a class="anchor" href="#vmware-vsphere-esxi-y-vcenter" aria-hidden="true">#</a></h2>
+<p>No se instala ningún agente en un host ESXi: un agente de tu flota consulta la API de vSphere con una cuenta que tenga el rol <strong>ReadOnly</strong>.</p>
+<pre><code class="language-yaml">integrations:
+  vsphere:
+    interval: 60s
+    targets:
+      - name: vcenter
+        url: https://vcenter.example/sdk
+        username: hypha@vsphere.local
+        password: &quot;…&quot;
+        thumbprint: &quot;AA:BB:…&quot;     # SHA-1 fingerprint of a self-signed certificate
+        # insecure: true          # avoid: accepts any certificate
+        tags: {site: paris}</code></pre>
+<p>Lo que recopila HYPHA:</p>
+<ul><li>hosts ESXi: estado, alarmas, modo de mantenimiento, CPU, memoria, VM en ejecución, tiempo de actividad (<code>vsphere.host.*</code>);</li><li>datastores: accesibilidad y uso (<code>vsphere.datastore.*</code>);</li><li>VM: energía, estado, latido del invitado, CPU, memoria, antigüedad de la instantánea más antigua (<code>vsphere.vm.*</code>);</li><li>eventos de vSphere.</li></ul>
+<p>Los hosts ESXi y las VM se convierten en recursos de <strong>Infraestructura</strong>. Una VM que además ejecuta un agente de HYPHA se asocia a su host por número de serie («VMware-…»): una sola línea, y su página muestra lo que vSphere dice de ella.</p>
+<h2 id="proxmox-ve">Proxmox VE<a class="anchor" href="#proxmox-ve" aria-hidden="true">#</a></h2>
+<p>Dos formas de leer el clúster:</p>
+<ul><li><strong>En un nodo de Proxmox</strong>: el agente usa <code>pvesh</code> como root, sin cuenta, en una unidad systemd separada y acotada. Solo el primer nodo en línea lee el clúster: los demás agentes permanecen en silencio, sin duplicados.</li><li><strong>De forma remota</strong>: la API con un token que tenga el rol <strong>PVEAuditor</strong>.</li></ul>
+<pre><code class="language-yaml">integrations:
+  proxmox:
+    url: https://pve.example:8006
+    token_id: &quot;hypha@pve!readonly&quot;
+    token_secret: &quot;…&quot;
+    ca_file: /etc/hypha/pve-ca.pem</code></pre>
+<p>Comprobaciones: quórum del clúster, nodo fuera de línea, almacenamiento no disponible, invitado de HA fuera del estado solicitado, última copia de seguridad (vzdump) de cada nodo fallida, que se borra en cuanto la siguiente tiene éxito. Métricas de nodos, almacenamientos e invitados (VM y contenedores). Las tareas fallidas se convierten en eventos.</p>
+<h2 id="hyper-v">Hyper-V<a class="anchor" href="#hyper-v" aria-hidden="true">#</a></h2>
+<p>En Windows, el agente lee <code>Get-VM</code> cuando el servicio Hyper-V está presente; no hace falta ningún ajuste.</p>
+<ul><li>Comprobación <code>hyperv.vm</code> por VM: estado crítico (almacenamiento inaccesible), en pausa, detenida mientras su inicio automático es «siempre», latido del invitado perdido.</li><li>Comprobación <code>hyperv.vm.replication</code>: estado de salud de la replicación.</li><li>Métricas: CPU, memoria asignada y demandada, vCPU, tiempo de actividad, número de puntos de control y antigüedad del más antiguo (un archivo AVHDX olvidado crece sin límite).</li></ul>
+<h2 id="kvm-y-libvirt"><span id="kvm-and-libvirt" aria-hidden="true"></span>KVM y libvirt<a class="anchor" href="#kvm-y-libvirt" aria-hidden="true">#</a></h2>
+<p>En el host, <code>virsh</code> en solo lectura (<code>qemu:///system</code> por defecto, definido con <code>uri</code>).</p>
+<ul><li>Dominios: estado y motivo, CPU, vCPU, memoria, discos, red (<code>libvirt.domain.*</code>).</li><li>Comprobaciones: dominio bloqueado, en pausa por un error de E/S (pool lleno, el caso clásico), detenido con el autoarranque activado; pool de almacenamiento inactivo o inaccesible.</li><li>Pools: uso y espacio disponible (<code>libvirt.pool.*</code>).</li></ul>
+<h2 id="virtualbox">VirtualBox<a class="anchor" href="#virtualbox" aria-hidden="true">#</a></h2>
+<p>El agente del host recopila las VM declaradas y en ejecución, y notifica una VM con autoarranque que está detenida (<code>virtualbox.vm.running</code>). El ajuste <code>user</code> sigue una única cuenta.</p>
+<p>Con <code>vm_metrics: true</code> (Linux), cada VM en marcha se mide desde fuera, sin instalar nada dentro: procesador (tiempo de CPU del proceso de la VM respecto a sus vCPU), red entrante y saliente, lecturas y escrituras de disco en bytes y en operaciones (contadores públicos de VirtualBox, solo lectura), estado (<code>virtualbox.vm.*</code>, etiqueta <code>vm</code>). VBoxManage se ejecuta en una unidad systemd transitoria, con la cuenta propietaria de las VM.</p>
+<p>Proveedores de alojamiento: <code>resources: [&quot;s33d-vm-*&quot;]</code> publica las VM cuyo nombre coincide como recursos propios (<code>vm.cpu.usage</code>, <code>vm.net.rx</code>, <code>vm.net.tx</code>, <code>vm.disk.read</code>, <code>vm.disk.write</code>, <code>vm.disk.read_ops</code>, <code>vm.disk.write_ops</code>; control <code>vm.state</code>: pausa, bloqueo, parada brusca, apagado desde el sistema). Cada VM pasa después al espacio HYPHA del cliente que la alquila, con el nombre que este le dio y sin nada del hipervisor: así muestra S33D Hosting sus VPS a sus clientes.</p>
+<h2 id="plantillas-de-monitores"><span id="monitor-templates" aria-hidden="true"></span>Plantillas de monitores<a class="anchor" href="#plantillas-de-monitores" aria-hidden="true">#</a></h2>
+<p>La familia <strong>Virtualización</strong> del catálogo: conector de vSphere con fallos, host ESXi defectuoso, datastore inaccesible o casi lleno, VM de vSphere defectuosa, instantánea antigua; Proxmox inaccesible, quórum perdido, nodo fuera de línea, almacenamiento no disponible o casi lleno, invitado de HA fuera de su estado, copia de seguridad fallida; VM de Hyper-V defectuosa, punto de control antiguo, replicación degradada; VM de KVM defectuosa, pool inactivo o casi lleno.</p><p class="updated">Actualizado: 19 de noviembre de 2026</p><nav class="pager" aria-label="pages"><a href="/es/docs/cloud/"><small>Anterior</small>Nubes</a><a href="/es/docs/generic-collection/" style="text-align:right"><small>Siguiente</small>OpenMetrics, plugins, syslog</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, un producto de S33D. Alojado en Francia, en la infraestructura propia de S33D.</span><a href="/es/docs/" aria-current="page">Documentación</a><a href="/es/pricing/">Precios</a><a href="/es/faq/">Preguntas frecuentes</a><a href="/es/legal-notice/">Aviso legal</a><a href="/es/terms/">Condiciones de venta</a><a href="/es/privacy/">Privacidad</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copiar",d="Copiado";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

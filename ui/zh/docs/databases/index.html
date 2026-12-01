@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据库、缓存、消息队列与搜索引擎 · HYPHA</title>
+<meta name="description" content="PostgreSQL 及其开销最大的查询（DBM）、MySQL 和 MariaDB、Redis 和 Valkey、Memcached、MongoDB、RabbitMQ、OpenSearch 和 Elasticsearch、PgBouncer、ProxySQL、ClickHouse、CouchDB、Couchbase、SQL Server：设置、权限与指标。">
+<link rel="canonical" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="数据库、缓存、消息队列与搜索引擎">
+<meta property="og:description" content="PostgreSQL 及其开销最大的查询（DBM）、MySQL 和 MariaDB、Redis 和 Valkey、Memcached、MongoDB、RabbitMQ、OpenSearch 和 Elasticsearch、PgBouncer、ProxySQL、ClickHouse、CouchDB、Couchbase、SQL Server：设置、权限与指标。">
+<meta property="og:url" content="https://hypha.s33d.fr/zh/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文档", "item": "https://hypha.s33d.fr/zh/docs/"}, {"@type": "ListItem", "position": 2, "name": "数据库、缓存、消息队列与搜索引擎", "item": "https://hypha.s33d.fr/zh/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">跳到内容</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/pricing/">价格</a><a href="/zh/faq/" class="hide-sm">常见问题</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">ZH</span><select data-langues aria-label="语言"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh" selected>中文</option></select></label><a class="btn" href="/">登录</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>文档目录</summary><h2>入门</h2><ul><li><a href="/zh/docs/">概览</a></li><li><a href="/zh/docs/getting-started/">快速入门</a></li><li><a href="/zh/docs/videos/">视频</a></li></ul><h2>安装 Agent</h2><ul><li><a href="/zh/docs/agent-linux/">Linux</a></li><li><a href="/zh/docs/agent-windows/">Windows</a></li><li><a href="/zh/docs/agent-docker/">Docker</a></li><li><a href="/zh/docs/kubernetes/">Kubernetes</a></li><li><a href="/zh/docs/configuration/">Agent 配置</a></li><li><a href="/zh/docs/fleet/">机群与更新</a></li></ul><h2>集成</h2><ul><li><a href="/zh/docs/integrations/">系统、Web 和邮件</a></li><li><a href="/zh/docs/databases/" aria-current="page">数据库</a></li><li><a href="/zh/docs/snmp/">SNMP</a></li><li><a href="/zh/docs/cloud/">云</a></li><li><a href="/zh/docs/virtualization/">虚拟化</a></li><li><a href="/zh/docs/generic-collection/">OpenMetrics、插件、syslog</a></li><li><a href="/zh/docs/syslog-devices/">设备（syslog）</a></li><li><a href="/zh/docs/applications-and-services/">应用与服务</a></li><li><a href="/zh/docs/prometheus-software/">Prometheus 软件</a></li><li><a href="/zh/docs/windows/">Windows</a></li><li><a href="/zh/docs/ai-and-gpu/">AI 与 GPU</a></li><li><a href="/zh/docs/ci-forges-and-business-apps/">CI、代码托管与业务应用</a></li><li><a href="/zh/docs/self-hosted-apps/">自托管应用</a></li><li><a href="/zh/docs/network-storage-backups/">网络、存储与备份</a></li></ul><h2>观测</h2><ul><li><a href="/zh/docs/metrics/">指标与仪表板</a></li><li><a href="/zh/docs/logs/">日志</a></li><li><a href="/zh/docs/traces/">链路追踪与 OpenTelemetry</a></li><li><a href="/zh/docs/synthetics/">拨测</a></li></ul><h2>告警与处置</h2><ul><li><a href="/zh/docs/monitors/">监控器</a></li><li><a href="/zh/docs/alerts-and-channels/">告警与渠道</a></li><li><a href="/zh/docs/downtimes/">维护窗口</a></li><li><a href="/zh/docs/incidents/">事件</a></li><li><a href="/zh/docs/slos/">SLO</a></li><li><a href="/zh/docs/status-pages/">状态页</a></li><li><a href="/zh/docs/explain-and-repair/">解释与修复</a></li><li><a href="/zh/docs/mobile-app/">移动应用</a></li></ul><h2>管理</h2><ul><li><a href="/zh/docs/accounts-and-roles/">账号与角色</a></li><li><a href="/zh/docs/plans-and-billing/">套餐与计费</a></li><li><a href="/zh/docs/api/">API</a></li><li><a href="/zh/docs/self-hosting/">自托管</a></li><li><a href="/zh/docs/security/">安全</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/zh/docs/">文档</a> › 集成</div><h1>数据库、缓存、消息队列与搜索引擎</h1><p class="lead">每个集成都使用只读监控账号读取相应软件，条件允许时则通过本地套接字。</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>如果存在套接字 <code>/var/run/postgresql/.s.PGSQL.5432</code>，则默认启用。Agent 通过该套接字以系统用户 <code>postgres</code> 连接（<code>peer</code> 认证，无需密码），使用只读会话。</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>指标：连接数及其占最大值的比例、已提交和已回滚的事务、读写的行数、数据库大小、缓存命中率、锁、等待中的查询、最长的查询、事务中空闲的会话、后台写入进程、主库或从库角色、复制延迟（<code>postgresql.replication_delay</code>、<code>postgresql.replication.wal_lag_bytes</code>）。</p>
+<h3 id="dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>开销最大的查询（DBM）<a class="anchor" href="#dbm" aria-hidden="true">#</a></h3>
+<p>如果 <code>postgres</code> 数据库中存在 <code>pg_stat_statements</code> 扩展，Agent 每 5 分钟发送一次开销最大（按总耗时）的 50 条查询，附带 PostgreSQL 返回的规范化文本。<strong>数据库</strong>页面按总耗时、调用次数或平均耗时对它们排序，并显示缓存命中率和每条查询的趋势。</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>Agent 每小时重新检查一次该扩展是否存在：创建扩展后，重启 <code>hypha-agent</code> 即可立即看到。</p>
+<h2 id="mysql-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL 和 MariaDB<a class="anchor" href="#mysql-mariadb" aria-hidden="true">#</a></h2>
+<p>在没有任何设置时，Agent 通过本地套接字 <code>/run/mysqld/mysqld.sock</code> 以 <code>root</code> 身份连接（Debian 和 Ubuntu 软件包的套接字认证）。否则请使用监控账号：</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>指标：连接（当前、最大、已用比例、被拒绝、被中止）、查询和慢查询、按类型统计的命令、运行中的线程、磁盘上的临时表、InnoDB 缓冲池、行锁等待、数据库大小、复制延迟和状态（<code>mysql.replication</code>）。</p>
+<h2 id="redis-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis 和 Valkey<a class="anchor" href="#redis-valkey" aria-hidden="true">#</a></h2>
+<p>使用 <code>INFO</code> 命令，默认地址为 <code>127.0.0.1:6379</code>，或使用 Unix 套接字。</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>指标：已连接和被阻塞的客户端、已用内存、上限、碎片率、缓存命中率、键数、过期和被逐出的键、命令数、网络吞吐量、复制和副本、持久化到磁盘（<code>redis.persistence</code>）。</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p>在 <code>127.0.0.1:11211</code> 上执行 <code>stats</code> 命令：字节数和上限、get 命中率、逐出、连接和被拒绝的连接、条目、线程。</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>使用连接 URI，默认为 <code>mongodb://127.0.0.1:27017</code>。启用认证时，使用拥有 <code>clusterMonitor</code> 角色的账号：</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>指标：当前连接数和可用连接数、操作、读写队列、WiredTiger 缓存、常驻内存、数据库大小、副本集状态和延迟。</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>管理 API（<code>http://127.0.0.1:15672</code>），使用带有 <code>monitoring</code> 标签的账号（没有账号时使用 <code>guest</code>，RabbitMQ 只接受它来自本机）。</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>指标：连接、通道、消费者、队列、就绪和未确认的消息、发布、投递和确认速率、通过 <code>rabbitmq.node</code> 检查得到的节点告警（内存、磁盘、描述符）、每个队列的消息数。</p>
+<h2 id="opensearch-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch 和 Elasticsearch<a class="anchor" href="#opensearch-elasticsearch" aria-hidden="true">#</a></h2>
+<p>本地节点的 REST API：Agent 会找到 9200 端口所监听的地址，或使用 <code>url</code>。</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>指标：集群健康状态（<code>opensearch.cluster_health</code>）、节点、活动、初始化中和未分配的分片、待处理任务、JVM 堆和垃圾回收、磁盘使用率、文档、索引和搜索（速率、延迟）、被拒绝的写入和搜索、已触发的断路器。</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>在 Windows 上，当存在 SQL Server 时通过性能计数器读取：<code>mssql.buffer_cache_hit_ratio</code>、<code>mssql.batch_requests_per_s</code>、<code>mssql.user_connections</code>。</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>管理控制台（<code>pgbouncer</code> 数据库），使用列在 <code>pgbouncer.ini</code> 的 <code>stats_users</code> 中的账号：</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>指标：按数据库和用户统计的活动和等待中的客户端、活动、空闲、已使用、测试中和登录中的服务端连接、最长等待时间（<code>pgbouncer.pools.maxwait</code>）；每个数据库的查询、事务、收发字节数、平均查询和事务耗时；每个数据库的连接数和连接池大小。检查 <code>pgbouncer.can_connect</code> 和 <code>pgbouncer.database</code>（数据库被暂停或禁用时为警告）。</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>管理接口（端口 6032），使用 <code>admin-stats_credentials</code> 账号（仅读取 <code>stats</code> 表）：</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>指标：活动事务、客户端和服务端连接（打开、已创建、被中止）、查询和慢查询、处理时间、缓冲区内存、查询缓存（命中率）、被拒绝的访问；对于 ProxySQL 后面的每台 MySQL 服务器（<code>hostgroup</code>、<code>backend</code> 标签）：已用和空闲连接、成功和失败的连接、查询、字节数、延迟。每台服务器一个 <code>proxysql.backend.status</code> 检查：ONLINE 为正常，OFFLINE_SOFT 为警告，SHUNNED 和 OFFLINE_HARD 为严重。</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>HTTP 接口（<code>http://127.0.0.1:8123</code>），表 <code>system.metrics</code>、<code>system.events</code> 和 <code>system.asynchronous_metrics</code>。只读账号即可（<code>readonly = 1</code>）；没有账号时使用 <code>default</code> 用户。身份信息通过 <code>X-ClickHouse-User</code> 和 <code>X-ClickHouse-Key</code> 请求头传递，绝不放在 URL 中。</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>指标：运行中、已计数和失败的查询（SELECT 和 INSERT 分开统计）、平均耗时、插入和读取的行数与字节数、被延迟和被拒绝的插入、合并和变更、按协议统计的连接、已跟踪和常驻的内存、每个分区的数据分片数（<code>clickhouse.part.max_per_partition</code>）、只读副本、副本延迟和队列、数据库、表和数据分片的数量、运行时间。</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>节点 REST API（<code>/_node/_local/_stats</code>、<code>/_system</code>、<code>/_active_tasks</code>）。CouchDB 3 将这些页面限制为服务器管理员可访问：探针需要该账号。</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>指标：HTTP 请求（包括批量请求和视图读取）、按状态类别统计的响应、响应时间（平均值、p95、p99、最大值）、文档读写、打开的数据库和文件、运行中、待处理和已崩溃的复制（<code>couchdb.couch_replicator.jobs.crashed</code>）、按类型统计的活动任务、Erlang 内存和运行队列。</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>集群 REST API（端口 8091），使用“Read-Only Admin”账号：</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>指标：集群的内存和磁盘（总量、已用、配额）、活动节点、均衡状态；每个节点：CPU、内存、操作、条目；每个存储桶：每秒操作数、条目、内存、磁盘、已用内存配额（<code>couchbase.by_bucket.quota_percent_used</code>）。每个节点一个 <code>couchbase.node.health</code> 检查：脱离集群或不健康时为严重，预热期间为警告。</p>
+<h2 id="monitor-templates">监控器模板<a class="anchor" href="#monitor-templates" aria-hidden="true">#</a></h2>
+<p>目录中的<strong>数据库</strong>、<strong>消息队列</strong>和<strong>搜索</strong>系列：不可达、复制停止或延迟、连接即将饱和、Redis 内存即将占满、Redis 持久化失败、RabbitMQ 队列持续增长、RabbitMQ 节点告警、OpenSearch 集群降级、JVM 堆饱和、磁盘达到水位线、写入被拒绝；PgBouncer 客户端等待且等待过久、MySQL 服务器被 ProxySQL 隔离、ClickHouse 数据分片过多、ClickHouse 只读副本、CouchDB 复制失败、Couchbase 节点宕机、Couchbase 存储桶即将占满。</p><p class="updated">更新于：2026年11月20日</p><nav class="pager" aria-label="pages"><a href="/zh/docs/integrations/"><small>上一页</small>系统、Web 和邮件</a><a href="/zh/docs/snmp/" style="text-align:right"><small>下一页</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA，S33D 的产品。托管于法国，运行在 S33D 自有的基础设施上。</span><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/pricing/">价格</a><a href="/zh/faq/">常见问题</a><a href="/zh/legal-notice/">法律声明</a><a href="/zh/terms/">销售条款</a><a href="/zh/privacy/">隐私</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u590d\u5236",d="\u5df2\u590d\u5236";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

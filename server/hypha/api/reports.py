@@ -141,10 +141,11 @@ async def delete_report(report_id: int, request: Request, p: Principal = Depends
 
 
 @router.get("/reports/{report_id}/preview")
-async def preview_report(report_id: int, p: Principal = Depends(member)):
+async def preview_report(report_id: int, lang: str = "fr", p: Principal = Depends(member)):
+    # Langue de l'interface de qui regarde ; chaque destinataire reçoit, lui, la langue de son canal.
     async with rt().db.reader() as conn:
         report = await _load(conn, p.org_id, report_id)
-        _, html, _ = await S.build(conn, rt().settings, report, p.org_id)
+        _, html, _ = await S.build(conn, rt().settings, report, p.org_id, lang=lang)
     # Rendu dans un cadre de l'interface : aucune ressource ni script, rien à exécuter.
     return HTMLResponse(html, headers={"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:",
                                        "X-Content-Type-Options": "nosniff"})
@@ -155,15 +156,15 @@ async def send_report(report_id: int, request: Request, p: Principal = Depends(m
     settings = rt().settings
     async with rt().db.writer() as conn:
         report = await _load(conn, p.org_id, report_id)
-        subject, html, text = await S.build(conn, settings, report, p.org_id)
         channels = await S.email_channels(conn, p.org_id, report["channel_ids"] or [])
         if not channels:
             raise bad_request("aucun canal courriel actif pour ce rapport", "no_channel")
+        prepared = await S.build_for(conn, settings, report, p.org_id, channels)
         await conn.execute("UPDATE report_schedules SET last_sent_at = now() WHERE org_id = %s AND id = %s",
                            (p.org_id, report_id))
         await audit.record(conn, org_id=p.org_id, principal=p, action="send", object_type="report",
                            object_id=report_id, summary=f"rapport « {report['name']} » envoyé à la demande",
                            after={"channel_ids": [c["id"] for c in channels]}, request=request)
-    results = await deliver_all(settings, S.notices(settings, report, channels, subject, html, text))
+    results = await deliver_all(settings, prepared)
     return ok({"ok": all(r[0] for r in results), "sent_to": [c["id"] for c in channels],
                "detail": "; ".join(f"{c['name']} : {r[1]}" for c, r in zip(channels, results))})

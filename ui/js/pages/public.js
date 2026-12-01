@@ -1,6 +1,10 @@
-// Accueil public : présentation de HYPHA et connexion (SSO S33D, ou compte local en auto-hébergé).
+// Accueil public : présentation de HYPHA, installation de l'agent et connexion (SSO S33D, ou compte
+// local en auto-hébergé). Styles : assets/css/accueil.css (charte S33D, tout sous .acc).
 import { h, icon, mount } from '../dom.js';
 import { t, getLang, setLang, languages } from '../i18n.js';
+
+// Documentation, tarifs, FAQ et pages légales existent en français et en anglais ; les autres langues
+// renvoient vers l'anglais.
 import { post } from '../api.js';
 
 const POINTS = [
@@ -12,13 +16,38 @@ const POINTS = [
   ['synthetic', 'public.p.synth.t', 'public.p.synth.d'],
 ];
 
+const CHIFFRES = ['step', 'free', 'port', 'pro'];
+// Captures de démonstration (écran Problèmes, explication réelle du modèle) disponibles par langue.
+const DEMOS = ['fr', 'en', 'es', 'de', 'it', 'pt', 'pl', 'el', 'ar', 'zh'];
+
 // Pages publiques (documentation, tarifs, FAQ, pages légales) : générées par site/build.py, une
 // adresse par langue.
 const SITE_PAGES = {
-  fr: { docs: '/docs/', pricing: '/tarifs/', faq: '/faq/', legal: '/mentions-legales/', terms: '/cgv/', privacy: '/confidentialite/', self: '/docs/auto-hebergement/' },
-  en: { docs: '/en/docs/', pricing: '/en/pricing/', faq: '/en/faq/', legal: '/en/legal-notice/', terms: '/en/terms/', privacy: '/en/privacy/', self: '/en/docs/self-hosting/' },
+  fr: { docs: '/docs/', pricing: '/tarifs/', faq: '/faq/', legal: '/mentions-legales/', terms: '/cgv/', privacy: '/confidentialite/', self: '/docs/auto-hebergement/', videos: '/docs/videos/', install: '/docs/agent-linux/' },
+  en: { docs: '/en/docs/', pricing: '/en/pricing/', faq: '/en/faq/', legal: '/en/legal-notice/', terms: '/en/terms/', privacy: '/en/privacy/', self: '/en/docs/self-hosting/', videos: '/en/docs/videos/', install: '/en/docs/agent-linux/' },
 };
-export function sitePage(key) { return (SITE_PAGES[getLang()] || SITE_PAGES.fr)[key]; }
+export function sitePage(key) { return (SITE_PAGES[getLang()] || SITE_PAGES.en)[key]; }
+
+const SOURCE = 'https://github.com/s33d-fr/hypha';
+const BASE = 'https://hypha.s33d.fr';
+
+// Commandes d'installation de l'agent (mêmes lignes que la documentation et que Réglages › Installer l'agent).
+function commands(key, version) {
+  return {
+    linux: `curl -fsSL ${BASE}/install/install.sh | sudo HYPHA_API_KEY=${key} bash`,
+    windows: `[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY='${key}'; iwr -useb ${BASE}/install/install.ps1 | iex`,
+    docker: [
+      'docker run -d --name hypha-agent --restart unless-stopped --network host --pid host \\',
+      '  --cap-add SYS_PTRACE --security-opt apparmor=unconfined \\',
+      '  -v /proc:/host/proc:ro -v /sys:/host/sys:ro -v /:/host/root:ro \\',
+      '  -v /var/run/docker.sock:/var/run/docker.sock:ro \\',
+      '  -v hypha-agent:/var/lib/hypha \\',
+      `  -e HYPHA_API_KEY=${key} -e HYPHA_URL=${BASE} \\`,
+      `  registre-vm.s33d.fr/hypha/agent-docker:${version || 'latest'}`,
+    ].join('\n'),
+  };
+}
+const SYSTEMS = ['linux', 'windows', 'docker'];
 
 function connectUrl() {
   const next = '/' + (location.hash || '#/overview');
@@ -38,19 +67,144 @@ async function probeMode() {
   }
 }
 
-export function renderPublic(root, info) {
-  let mode = info.mode || null;
-  const card = h('div', { class: 'login-card' });
+// Version publiée de l'agent (même fichier que celui que lit install.sh).
+let agentVersion = null;
+async function loadVersion() {
+  if (agentVersion) return agentVersion;
+  try {
+    const r = await fetch('/install/version.txt', { cache: 'no-store' });
+    const v = r.ok ? (await r.text()).trim() : '';
+    if (/^\d{1,4}\.\d{1,4}\.\d{1,6}$/.test(v)) agentVersion = v;
+  } catch (e) { /* hors ligne : liens sans version */ }
+  return agentVersion;
+}
 
-  function ssoButton(primary) {
-    return h('a', { class: ['btn', primary ? 'primary' : null], href: connectUrl() }, icon('lock', 15), t('auth.login'));
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+  } catch (e) { /* repli ci-dessous */ }
+  const area = h('textarea', { style: { position: 'fixed', top: '-1000px', opacity: '0' }, readonly: true }, text);
+  document.body.appendChild(area);
+  area.select();
+  let done = false;
+  try { done = document.execCommand('copy'); } catch (e) { done = false; }
+  area.remove();
+  return done;
+}
+
+// Ancre interne sans toucher au hash : le hash porte la route de l'application (et le « next » de la connexion).
+function jump(id) {
+  return (e) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  };
+}
+
+function brand() {
+  return h('a', { class: 'acc-logo', href: '/', 'aria-label': 'HYPHA S33D' },
+    h('span', { class: 'acc-logo-mark' }, h('img', { src: 'assets/img/hypha.svg', alt: '', width: 24, height: 24 })),
+    h('span', { class: 'acc-logo-texte' }, h('span', { class: 'acc-logo-s33d' }, 'S33D'), h('span', { class: 'acc-logo-nom' }, 'HYPHA')));
+}
+
+function title() {
+  return h('h1', { class: 'acc-titre', id: 'acc-titre' }, h('span', t('public.h1a')), h('em', t('public.h1b')));
+}
+
+// Bloc d'installation : onglets Linux, Windows, Docker ; commande à copier ; téléchargement manuel.
+function installCard() {
+  const key = t('public.inst.placeholder');
+  let current = /windows/i.test(navigator.userAgent || '') ? 'windows' : 'linux';
+  const pre = h('pre', { id: 'acc-cmd' });
+  const hint = h('p', { class: 'acc-indice' });
+  const copyLabel = h('span', t('public.copy'));
+  const copyBtn = h('button', { class: 'acc-copier', type: 'button', 'aria-describedby': 'acc-cmd' }, icon('copy', 14), copyLabel);
+  const version = h('span', { class: 'acc-version num' });
+  const manual = h('div', { class: 'acc-telech' });
+  const tabs = SYSTEMS.map((sys) => h('button', {
+    type: 'button', role: 'tab', id: 'acc-onglet-' + sys, 'aria-controls': 'acc-panneau',
+    onclick: () => { current = sys; paint(); },
+    onkeydown: (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const i = (SYSTEMS.indexOf(current) + (e.key === 'ArrowRight' ? 1 : SYSTEMS.length - 1)) % SYSTEMS.length;
+      current = SYSTEMS[i];
+      paint();
+      tabs[i].focus();
+    },
+  }, t('public.inst.' + sys)));
+
+  function paint() {
+    const cmds = commands(key, agentVersion);
+    pre.textContent = cmds[current];
+    const multi = cmds[current].includes('\n');
+    pre.classList.toggle('acc-lignes', multi);
+    if (pre.parentNode) pre.parentNode.classList.toggle('acc-lignes', multi);
+    hint.textContent = t('public.inst.' + current + '_hint');
+    tabs.forEach((b, i) => {
+      const on = SYSTEMS[i] === current;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    const panel = pre.closest('[role="tabpanel"]');
+    if (panel) panel.setAttribute('aria-labelledby', 'acc-onglet-' + current);
+    version.textContent = agentVersion ? t('public.inst.version', { v: agentVersion }) : '';
+    const v = agentVersion;
+    mount(manual,
+      h('b', t('public.inst.manual')),
+      h('a', { class: 'acc-pastille', href: '/install/hypha-agent-linux-amd64', download: '' }, icon('download', 14), 'Linux x86_64'),
+      h('a', { class: 'acc-pastille', href: '/install/hypha-agent-linux-arm64', download: '' }, icon('download', 14), 'Linux ARM64'),
+      h('a', { class: 'acc-pastille', href: '/install/hypha-agent-windows-amd64.exe', download: '' }, icon('download', 14), 'Windows x64'),
+      v ? h('a', { class: 'acc-pastille', href: `/install/hypha-agent_${v}_amd64.deb`, download: '' }, icon('package', 14), '.deb') : null,
+      v ? h('a', { class: 'acc-pastille', href: `/install/hypha-agent-${v}-1.x86_64.rpm`, download: '' }, icon('package', 14), '.rpm') : null,
+      h('a', { class: 'acc-pastille', href: '/install/SHA256SUMS' }, icon('shield', 14), t('public.inst.sums')),
+      version);
   }
 
+  copyBtn.addEventListener('click', async () => {
+    const okCopy = await copyText(pre.textContent);
+    copyLabel.textContent = t(okCopy ? 'public.copied' : 'public.copy_fail');
+    copyBtn.classList.toggle('est-fait', okCopy);
+    setTimeout(() => { copyLabel.textContent = t('public.copy'); copyBtn.classList.remove('est-fait'); }, 2200);
+  });
+
+  const card = h('div', { class: 'acc-carte' },
+    h('div', { class: 'acc-onglets', role: 'tablist', 'aria-label': t('public.inst.systems') }, tabs),
+    h('div', { role: 'tabpanel', id: 'acc-panneau' },
+      hint,
+      h('div', { class: 'acc-cmd' }, pre, copyBtn),
+      h('p', { class: 'acc-cle' }, t('public.inst.key_a'), h('code', key), t('public.inst.key_b'))),
+    manual);
+  paint();
+  loadVersion().then((v) => { if (v && card.isConnected) paint(); });
+  return card;
+}
+
+export function renderPublic(root, info) {
+  let mode = info.mode || null;
+
+  // Choix de la langue : liste native (accessible au clavier et sur téléphone), habillée d'un globe.
+  function langSwitch() {
+    const sel = h('select', { class: 'acc-langue-liste', 'aria-label': t('public.lang') },
+      languages().map((l) => h('option', { value: l.code, lang: l.code, selected: l.code === getLang() }, l.label)));
+    sel.addEventListener('change', async () => {
+      const ok = await setLang(sel.value);
+      if (ok) renderPublic(root, Object.assign({}, info, { mode }));
+      else sel.value = getLang();
+    });
+    return h('label', { class: 'acc-langue' }, icon('globe', 16), h('span', { class: 'acc-langue-code', 'aria-hidden': 'true' }, getLang().toUpperCase()), sel);
+  }
+
+  // Formulaire du compte local (serveur auto-hébergé).
   function localForm() {
     const login = h('input', { class: 'input', name: 'username', autocomplete: 'username', required: true, placeholder: t('auth.login_id') });
     const pwd = h('input', { class: 'input', type: 'password', name: 'password', autocomplete: 'current-password', required: true, placeholder: t('auth.password') });
-    const err = h('div', { class: 'small', style: { color: 'var(--crit)' }, hidden: true, role: 'alert' });
-    const submit = h('button', { class: 'btn primary', type: 'submit' }, t('auth.login'));
+    const err = h('div', { class: 'small', style: { color: 'var(--ambre-300)' }, hidden: true, role: 'alert' });
+    const submit = h('button', { class: 'acc-btn azur', type: 'submit' }, t('auth.login'));
     const form = h('form', { novalidate: true },
       h('label', { class: 'field' }, h('span', { class: 'lbl' }, t('auth.login_id')), login),
       h('label', { class: 'field' }, h('span', { class: 'lbl' }, t('auth.password')), pwd),
@@ -74,64 +228,148 @@ export function renderPublic(root, info) {
     return form;
   }
 
-  function renderCard() {
-    const kids = [];
-    if (info.expired) kids.push(h('div', { class: 'callout mb-3' }, icon('info', 16), h('span', t('auth.expired'))));
-    if (mode === 'selfhosted') {
-      kids.push(h('h2', t('auth.local_title')), h('p', { class: 'muted' }, t('auth.local_text')), localForm());
-      if (info.oidc) kids.push(h('p', { class: 'or' }, t('auth.or')), ssoButton(false));
-    } else {
-      kids.push(h('h2', t('auth.title')), h('p', { class: 'muted' }, t('auth.sso_text')), ssoButton(true));
-      if (mode === null) kids.push(h('p', { class: 'or' }, h('span', { class: 'spinner' })));
-      // Données chez soi : le kit d'auto-hébergement (docker-compose et notice).
-      kids.push(h('p', { class: 'or' }, t('public.self_q'), ' ', h('a', { href: sitePage('self') }, t('public.self_link'))));
-    }
-    mount(card, kids);
+  function expiredNote() {
+    return info.expired ? h('div', { class: 'acc-alerte', role: 'status' }, icon('info', 16), h('span', t('auth.expired'))) : null;
   }
 
-  // Auto-hébergé : la page est celle du serveur du client. Ni tarifs, ni pages légales et
+  function topBar(self) {
+    return h('header', { class: 'acc-barre' }, h('div', { class: 'acc-env' },
+      brand(),
+      h('nav', { class: 'acc-nav', 'aria-label': t('public.nav') },
+        h('a', { href: sitePage('docs') }, t('public.foot.docs')),
+        self ? null : h('a', { href: sitePage('pricing') }, t('public.foot.pricing')),
+        self ? null : h('a', { href: sitePage('faq') }, t('public.foot.faq')),
+        self ? h('a', { href: SOURCE, rel: 'noopener' }, t('public.foot.source')) : null),
+      h('div', { class: 'acc-droite' },
+        langSwitch(),
+        self ? null : h('a', { class: 'acc-compte', href: connectUrl() }, icon('user', 16), h('span', t('auth.login'))))));
+  }
+
+  // Service hébergé par S33D.
+  function saasPage() {
+    const lang = DEMOS.includes(getLang()) ? getLang() : 'en';
+    return [
+      topBar(false),
+      h('main', { id: 'acc-contenu' },
+        h('section', { class: 'acc-heros', 'aria-labelledby': 'acc-titre' },
+          h('div', { class: 'acc-env' },
+            h('div', { class: 'acc-heros-texte' },
+              expiredNote(),
+              h('span', { class: 'acc-surtitre' }, t('public.kicker')),
+              title(),
+              h('p', { class: 'acc-chapeau' }, t('public.lead')),
+              h('div', { class: 'acc-actions' },
+                h('a', { class: 'acc-btn azur', href: connectUrl() }, t('public.start'), icon('arrow', 17)),
+                h('a', { class: 'acc-btn verre', href: '#installer', onclick: jump('installer') }, icon('download', 16), t('public.download'))),
+              h('p', { class: 'acc-note' }, t('public.start_note'))),
+            h('div', { class: 'acc-chiffres' }, CHIFFRES.map((k) => h('div', { class: 'acc-chiffre' },
+              h('b', t('public.s.' + k + '.v')), h('span', t('public.s.' + k + '.l'))))),
+            h('figure', { class: 'acc-demo' },
+              h('div', { class: 'acc-demo-cadre' },
+                h('div', { class: 'acc-demo-barre', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('span', 'hypha.s33d.fr')),
+                h('img', { src: `assets/img/accueil-demo-${lang}.webp`, width: 2400, height: 1500, alt: t('public.demo_alt'), decoding: 'async', fetchpriority: 'high' })),
+              h('figcaption', t('public.demo_cap'))))),
+        h('div', { class: 'acc-horizon', 'aria-hidden': 'true' }),
+
+        h('section', { class: 'acc-section', id: 'installer', 'aria-labelledby': 'acc-installer' },
+          h('div', { class: 'acc-env' },
+            h('div', { class: 'acc-tete' }, h('span', { class: 'acc-embleme' }, icon('download', 26)),
+              h('div', h('h2', { id: 'acc-installer' }, t('public.inst.t')), h('p', t('public.inst.d')))),
+            h('div', { class: 'acc-install' },
+              h('ol', { class: 'acc-pas' },
+                h('li', h('b', t('public.step1.t')), h('span', t('public.step1.d')),
+                  h('div', h('a', { class: 'acc-btn azur', href: connectUrl() }, t('public.start')))),
+                h('li', h('b', t('public.step2.t')), h('span', t('public.step2.d'))),
+                h('li', h('b', t('public.step3.t')), h('span', t('public.step3.d'), ' ', h('a', { href: sitePage('install') }, t('public.inst.doc'))))),
+              installCard()))),
+
+        h('section', { class: 'acc-section', 'aria-labelledby': 'acc-reparer' },
+          h('div', { class: 'acc-env' },
+            h('div', { class: 'acc-tete' }, h('span', { class: 'acc-embleme' }, icon('spark', 26)),
+              h('div', h('h2', { id: 'acc-reparer' }, t('public.fix.t')), h('p', t('public.fix.d')))),
+            h('div', { class: 'acc-trois' }, [1, 2, 3].map((n) => h('div', { class: 'acc-carte acc-etape' },
+              h('span', { class: 'acc-etape-num' }, '0' + n),
+              h('h3', t(`public.fix.${n}.t`)),
+              h('p', t(`public.fix.${n}.d`))))))),
+
+        h('section', { class: 'acc-section', 'aria-labelledby': 'acc-supervise' },
+          h('div', { class: 'acc-env' },
+            h('div', { class: 'acc-tete' }, h('span', { class: 'acc-embleme' }, icon('overview', 26)),
+              h('div', h('h2', { id: 'acc-supervise' }, t('public.p.t')), h('p', t('public.p.d')))),
+            h('div', { class: 'acc-points' }, POINTS.map(([ic, ti, de]) => h('div', { class: 'acc-carte acc-point' },
+              h('span', { class: 'acc-point-ic' }, icon(ic, 20)),
+              h('div', h('b', t(ti)), h('span', t(de)))))))),
+
+        h('section', { class: 'acc-section' },
+          h('div', { class: 'acc-env' },
+            h('div', { class: 'acc-bandeau' },
+              h('div', h('h2', t('public.self_q')), h('p', t('public.self.d'))),
+              h('nav', { 'aria-label': t('public.self_q') },
+                h('a', { class: 'acc-btn azur', href: sitePage('self') }, t('public.self_link')),
+                h('a', { class: 'acc-btn verre', href: SOURCE, rel: 'noopener' }, t('public.foot.source'))))))),
+      footer(false),
+    ];
+  }
+
+  // Serveur auto-hébergé : la page est celle du serveur du client. Ni tarifs, ni pages légales et
   // commerciales du service hébergé de S33D ; la documentation et le code source restent.
+  function selfPage() {
+    const card = h('div', { class: 'acc-verre' });
+    const kids = [h('h2', t('auth.local_title')), h('p', t('auth.local_text')), localForm()];
+    if (info.oidc) kids.push(h('p', { class: 'acc-ou' }, t('auth.or')), h('a', { class: 'acc-btn verre', href: connectUrl() }, icon('lock', 15), t('auth.login')));
+    mount(card, kids);
+    return [
+      topBar(true),
+      h('main', { id: 'acc-contenu' },
+        h('section', { class: 'acc-heros', 'aria-labelledby': 'acc-titre' },
+          h('div', { class: 'acc-env acc-heros-grille' },
+            h('div', expiredNote(), title(), h('p', { class: 'acc-chapeau' }, t('public.lead_self'))),
+            h('aside', card))),
+        h('div', { class: 'acc-horizon', 'aria-hidden': 'true' }),
+        h('section', { class: 'acc-section', 'aria-labelledby': 'acc-supervise' },
+          h('div', { class: 'acc-env' },
+            h('div', { class: 'acc-tete' }, h('span', { class: 'acc-embleme' }, icon('overview', 26)),
+              h('div', h('h2', { id: 'acc-supervise' }, t('public.p.t')), h('p', t('public.p.d')))),
+            h('div', { class: 'acc-points' }, POINTS.map(([ic, ti, de]) => h('div', { class: 'acc-carte acc-point' },
+              h('span', { class: 'acc-point-ic' }, icon(ic, 20)),
+              h('div', h('b', t(ti)), h('span', t(de))))))))),
+      footer(true),
+    ];
+  }
+
+  function footer(self) {
+    const col = (titleKey, links) => h('div', h('h3', t(titleKey)), h('ul', links.filter(Boolean).map((l) => h('li', l))));
+    const page = (k) => h('a', { href: sitePage(k) }, t('public.foot.' + k));
+    return h('footer', { class: 'acc-pied' }, h('div', { class: 'acc-env' },
+      h('div', { class: 'acc-pied-grille' },
+        h('div', { class: 'acc-pied-marque' }, brand(), h('p', t(self ? 'public.foot.self_where' : 'public.foot.where'))),
+        col('public.foot.col_product', [page('docs'), self ? null : page('pricing'), self ? null : page('faq'), page('videos')]),
+        self ? col('public.foot.col_code', [h('a', { href: SOURCE, rel: 'noopener' }, t('public.foot.source'))])
+          : col('public.foot.col_legal', [page('legal'), page('terms'), page('privacy')]),
+        col('public.foot.col_s33d', [
+          h('a', { href: 'https://www.s33d.fr/', rel: 'noopener' }, 's33d.fr'),
+          self ? null : h('a', { href: SOURCE, rel: 'noopener' }, t('public.foot.source')),
+          h('a', { href: 'https://incidents.s33d.fr/', rel: 'noopener' }, t('public.foot.status'))])),
+      h('div', { class: 'acc-pied-bas' }, h('span', '© 2026 S33D · ', t('public.foot.product')), h('span', t('public.foot.license')))));
+  }
+
   function draw() {
     const self = mode === 'selfhosted';
-    const langSwitch = h('div', { class: 'pill-group' }, languages().map((l) => h('button', {
-      type: 'button', class: l.code === getLang() ? 'on' : null,
-      onclick: () => { setLang(l.code); renderPublic(root, Object.assign({}, info, { mode })); },
-    }, l.code.toUpperCase())));
+    mount(root, h('div', { class: 'acc' },
+      h('a', { class: 'acc-saut', href: '#acc-contenu', onclick: jump('acc-contenu') }, t('public.skip')),
+      self ? selfPage() : saasPage()));
+    noel();
+  }
 
-    const page = h('div', { class: 'public' },
-      h('header', { class: 'public-top' },
-        h('span', { class: 'brand' }, h('img', { src: 'assets/img/hypha.svg', alt: '' }), h('span', { class: 'brand-name' }, 'HYPHA', h('small', t('brand.by')))),
-        h('span', { class: 'spacer' }),
-        h('a', { class: 'btn ghost sm', href: sitePage('docs') }, t('public.foot.docs')),
-        self ? null : h('a', { class: 'btn ghost sm', href: sitePage('pricing') }, t('public.foot.pricing')),
-        langSwitch),
-      h('main', { class: 'public-main' },
-        h('section', { class: 'hero' },
-          h('h1', t('public.headline')),
-          h('p', { class: 'lead' }, t(self ? 'public.lead_self' : 'public.lead')),
-          self ? null : h('div', { class: 'public-cover' },
-            ['public.c.hosted', 'public.c.self', 'public.c.free', 'public.c.lang'].map((k) => h('span', { class: 'badge info' }, t(k)))),
-          h('div', { class: 'points' }, POINTS.map(([ic, ti, de]) => h('div', { class: 'point' }, icon(ic, 18), h('div', h('b', t(ti)), h('span', t(de))))))),
-        h('aside', card)),
-      self
-        ? h('footer', { class: 'public-foot' },
-          h('span', t('public.foot.product')),
-          h('span', t('public.foot.self_where')),
-          h('a', { href: sitePage('docs') }, t('public.foot.docs')),
-          h('a', { href: 'https://github.com/s33d-fr/hypha', rel: 'noopener' }, t('public.foot.source')))
-        : h('footer', { class: 'public-foot' },
-          h('span', t('public.foot.product')),
-          h('span', t('public.foot.where')),
-          ['docs', 'pricing', 'faq', 'legal', 'terms', 'privacy'].map((k) => h('a', { href: sitePage(k) }, t('public.foot.' + k))),
-          h('a', { href: 'https://s33d.fr', rel: 'noopener' }, 's33d.fr')));
-
-    mount(root, page);
-    renderCard();
+  // Décor de Noël de la charte S33D (assets/noel, du 20/11 au 6/01) posé sur la coque de l'accueil.
+  function noel() {
+    const poser = () => window.S33DNoel && window.S33DNoel.poser({ barre: '.acc-barre', logo: '.acc-logo-mark', nuit: '.acc-heros' });
+    if (window.S33DNoel) poser(); else window.addEventListener('load', poser, { once: true });
   }
 
   document.title = 'HYPHA · ' + t('public.title_suffix');
   draw();
   if (mode === null) {
-    probeMode().then((m) => { mode = m; if (card.isConnected) draw(); });
+    probeMode().then((m) => { mode = m; if (root.querySelector('.acc') && m === 'selfhosted') draw(); });
   }
 }

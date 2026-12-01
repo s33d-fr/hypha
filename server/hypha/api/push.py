@@ -63,7 +63,7 @@ class SubscriptionIn(BaseModel):
     endpoint: str = Field(min_length=10, max_length=1000)
     keys: Keys
     label: str = Field("", max_length=100)
-    lang: str = Field("fr", pattern="^(fr|en)$")
+    lang: str = Field("fr", pattern="^(fr|en|es|de|it|pt|pl|el|ar|zh)$")
 
 
 @router.post("/push/subscriptions")
@@ -132,7 +132,15 @@ async def test_device(sub_id: int, p: Principal = Depends(any_user)):
         raise not_found("appareil introuvable")
     lang = sub.get("lang") or "fr"
     text = {"fr": "Si vous lisez ceci, les alertes de HYPHA arriveront sur cet appareil.",
-            "en": "If you can read this, HYPHA alerts will reach this device."}
+            "en": "If you can read this, HYPHA alerts will reach this device.",
+            "es": "Si puedes leer esto, las alertas de HYPHA llegarán a este dispositivo.",
+            "de": "Wenn Sie dies lesen können, erreichen die Alarme von HYPHA dieses Gerät.",
+            "it": "Se riesci a leggere questo messaggio, gli avvisi di HYPHA arriveranno su questo dispositivo.",
+            "pt": "Se consegue ler isto, os alertas do HYPHA chegarão a este dispositivo.",
+            "pl": "Jeśli to widzisz, alerty HYPHA będą docierać na to urządzenie.",
+            "el": "Αν διαβάζετε αυτό, οι ειδοποιήσεις του HYPHA θα φτάνουν σε αυτή τη συσκευή.",
+            "ar": "إذا كنت تقرأ هذه الرسالة، فستصل تنبيهات HYPHA إلى هذا الجهاز.",
+            "zh": "如果您能看到这条消息，HYPHA 的告警将发送到此设备。"}
     notice = notify.Notice({"id": 0, "kind": "push", "name": "", "config": {}}, {"id": 0, "name": "", "type": "test"},
                            "*", "OK", None, None, text.get(lang, text["fr"]), s.public_url, kind="test")
     async with notify.make_client() as client:

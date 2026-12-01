@@ -23,6 +23,7 @@ class Runtime:
     hosts: TTLCache = field(default_factory=lambda: TTLCache(3600))
     hosts_by_name: TTLCache = field(default_factory=lambda: TTLCache(60))
     rum_apps: TTLCache = field(default_factory=lambda: TTLCache(60))
+    provider_routes: TTLCache = field(default_factory=lambda: TTLCache(60))   # § 53 : ressource → espace du client
     series: dict = field(default_factory=dict)
     key_touched: dict = field(default_factory=dict)
     otlp_state: CumulativeState = field(default_factory=CumulativeState)

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاستضافة الذاتية · HYPHA</title>
+<meta name="description" content="ثبّت HYPHA على خادمك الخاص بواسطة Docker Compose (خطة Libre): المتطلبات، والتثبيت، والحسابات، والذكاء الاصطناعي المحلي، والتحديث، والنسخ الاحتياطي. تبقى بياناتك عندك.">
+<link rel="canonical" href="https://hypha.s33d.fr/ar/docs/self-hosting/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/auto-hebergement/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/self-hosting/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/self-hosting/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/self-hosting/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/self-hosting/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/self-hosting/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/self-hosting/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/self-hosting/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/self-hosting/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/self-hosting/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/auto-hebergement/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="الاستضافة الذاتية">
+<meta property="og:description" content="ثبّت HYPHA على خادمك الخاص بواسطة Docker Compose (خطة Libre): المتطلبات، والتثبيت، والحسابات، والذكاء الاصطناعي المحلي، والتحديث، والنسخ الاحتياطي. تبقى بياناتك عندك.">
+<meta property="og:url" content="https://hypha.s33d.fr/ar/docs/self-hosting/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الوثائق", "item": "https://hypha.s33d.fr/ar/docs/"}, {"@type": "ListItem", "position": 2, "name": "الاستضافة الذاتية", "item": "https://hypha.s33d.fr/ar/docs/self-hosting/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">الانتقال إلى المحتوى</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/pricing/">الأسعار</a><a href="/ar/faq/" class="hide-sm">الأسئلة الشائعة</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">AR</span><select data-langues aria-label="اللغة"><option value="/docs/auto-hebergement/" lang="fr">Français</option><option value="/en/docs/self-hosting/" lang="en">English</option><option value="/es/docs/self-hosting/" lang="es">Español</option><option value="/de/docs/self-hosting/" lang="de">Deutsch</option><option value="/it/docs/self-hosting/" lang="it">Italiano</option><option value="/pt/docs/self-hosting/" lang="pt">Português</option><option value="/pl/docs/self-hosting/" lang="pl">Polski</option><option value="/el/docs/self-hosting/" lang="el">Ελληνικά</option><option value="/ar/docs/self-hosting/" lang="ar" selected>العربية</option><option value="/zh/docs/self-hosting/" lang="zh">中文</option></select></label><a class="btn" href="/">تسجيل الدخول</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>فهرس الوثائق</summary><h2>البدء</h2><ul><li><a href="/ar/docs/">نظرة عامة</a></li><li><a href="/ar/docs/getting-started/">البدء</a></li><li><a href="/ar/docs/videos/">الفيديوهات</a></li></ul><h2>تثبيت الوكيل</h2><ul><li><a href="/ar/docs/agent-linux/">Linux</a></li><li><a href="/ar/docs/agent-windows/">Windows</a></li><li><a href="/ar/docs/agent-docker/">Docker</a></li><li><a href="/ar/docs/kubernetes/">Kubernetes</a></li><li><a href="/ar/docs/configuration/">إعدادات الوكيل</a></li><li><a href="/ar/docs/fleet/">الأسطول والتحديثات</a></li></ul><h2>التكاملات</h2><ul><li><a href="/ar/docs/integrations/">النظام والويب والبريد</a></li><li><a href="/ar/docs/databases/">قواعد البيانات</a></li><li><a href="/ar/docs/snmp/">SNMP</a></li><li><a href="/ar/docs/cloud/">السحابات</a></li><li><a href="/ar/docs/virtualization/">المحاكاة الافتراضية</a></li><li><a href="/ar/docs/generic-collection/">OpenMetrics والإضافات وsyslog</a></li><li><a href="/ar/docs/syslog-devices/">الأجهزة (syslog)</a></li><li><a href="/ar/docs/applications-and-services/">التطبيقات والخدمات</a></li><li><a href="/ar/docs/prometheus-software/">برامج Prometheus</a></li><li><a href="/ar/docs/windows/">Windows</a></li><li><a href="/ar/docs/ai-and-gpu/">الذكاء الاصطناعي وGPU</a></li><li><a href="/ar/docs/ci-forges-and-business-apps/">CI والمنصات وتطبيقات الأعمال</a></li><li><a href="/ar/docs/self-hosted-apps/">التطبيقات المستضافة ذاتيًا</a></li><li><a href="/ar/docs/network-storage-backups/">الشبكة والتخزين والنسخ الاحتياطي</a></li></ul><h2>المراقبة</h2><ul><li><a href="/ar/docs/metrics/">المقاييس ولوحات المعلومات</a></li><li><a href="/ar/docs/logs/">السجلات</a></li><li><a href="/ar/docs/traces/">التتبعات وOpenTelemetry</a></li><li><a href="/ar/docs/synthetics/">الاختبارات الاصطناعية</a></li></ul><h2>التنبيه والتصرف</h2><ul><li><a href="/ar/docs/monitors/">المراقبون</a></li><li><a href="/ar/docs/alerts-and-channels/">التنبيهات والقنوات</a></li><li><a href="/ar/docs/downtimes/">فترات الصيانة</a></li><li><a href="/ar/docs/incidents/">الحوادث</a></li><li><a href="/ar/docs/slos/">SLO</a></li><li><a href="/ar/docs/status-pages/">صفحات الحالة</a></li><li><a href="/ar/docs/explain-and-repair/">الشرح والإصلاح</a></li><li><a href="/ar/docs/mobile-app/">تطبيق الجوال</a></li></ul><h2>الإدارة</h2><ul><li><a href="/ar/docs/accounts-and-roles/">الحسابات والأدوار</a></li><li><a href="/ar/docs/plans-and-billing/">الخطط والفوترة</a></li><li><a href="/ar/docs/api/">API</a></li><li><a href="/ar/docs/self-hosting/" aria-current="page">الاستضافة الذاتية</a></li><li><a href="/ar/docs/security/">الأمان</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ar/docs/">الوثائق</a> › الإدارة</div><h1>الاستضافة الذاتية</h1><p class="lead">البرنامج نفسه الذي يشغّل hypha.s33d.fr، على جهازك، مجانًا ودون حدود. تبقى مقاييسك وسجلاتك وتتبعاتك في قاعدة بيانات PostgreSQL الخاصة بك.</p><h2 id="requirements">المتطلبات<a class="anchor" href="#requirements" aria-hidden="true">#</a></h2>
+<ul><li>خادم Linux بنظام 64 بت (amd64 أو arm64) مع Docker وDocker Compose.</li><li>ذاكرة وقرص بحسب عدد المضيفات المراقبة ومدة الاحتفاظ بالسجلات.</li><li>اسم DNS وشهادة TLS الخاصة به (<code>fullchain.pem</code> و<code>privkey.pem</code>)، أو، للتجربة، شهادة موقّعة ذاتيًا (انظر قسم «تجربة على شبكة محلية» أدناه). ولا يُنشر إلا منفذ HTTPS.</li></ul>
+<h2 id="install">التثبيت<a class="anchor" href="#install" aria-hidden="true">#</a></h2>
+<pre><code class="language-bash">mkdir hypha &amp;&amp; cd hypha
+curl -fsSLO https://hypha.s33d.fr/auto-hebergement/docker-compose.yml
+curl -fsSL https://hypha.s33d.fr/auto-hebergement/env.example -o .env</code></pre>
+<p>املأ <code>.env</code>. القيم الأربع المطلوبة:</p>
+<pre><code class="language-bash">HYPHA_DB_PASSWORD=     # openssl rand -hex 24
+HYPHA_PUBLIC_URL=      # https://hypha.your-domain.com
+HYPHA_ADMIN_PASSWORD=  # password of the &quot;admin&quot; account
+HYPHA_SECRET=          # openssl rand -hex 32</code></pre>
+<p>ثبّت الشهادة، ثم ابدأ:</p>
+<pre><code class="language-bash">mkdir certs
+cp /path/fullchain.pem /path/privkey.pem certs/
+docker compose up -d</code></pre>
+<p>عند أول بدء، تنشئ HYPHA قاعدة البيانات والمؤسسة (<code>HYPHA_ORG_NAME</code>) وحساب الإدارة (<code>HYPHA_ADMIN_LOGIN</code>، و<code>admin</code> افتراضيًا) وستة مراقبين أساسيين. افتح <code>HYPHA_PUBLIC_URL</code> وسجّل الدخول.</p>
+<p>ثم ثبّت الوكلاء من <strong>الإعدادات › تثبيت الوكيل</strong>: ينزّل الأمر الوكيل من خادمك ويربطه به (<code>HYPHA_URL</code>).</p>
+<h2 id="trial-on-a-local-network">تجربة على شبكة محلية<a class="anchor" href="#trial-on-a-local-network" aria-hidden="true">#</a></h2>
+<p>دون اسم DNS أو سلطة شهادات، تكفي شهادة موقّعة ذاتيًا لعنوان الخادم (هنا <code>192.0.2.20</code>، استبدله بعنوانك):</p>
+<pre><code class="language-bash">mkdir -p certs
+openssl req -x509 -newkey rsa:2048 -nodes -days 825 -subj &quot;/CN=192.0.2.20&quot; \
+  -addext &quot;subjectAltName=IP:192.0.2.20&quot; \
+  -keyout certs/privkey.pem -out certs/fullchain.pem</code></pre>
+<p>يصبح <code>HYPHA_PUBLIC_URL</code> حينئذ <code>https://192.0.2.20</code>. وسينبّه متصفحك إلى هذه الشهادة عند أول زيارة. وتتعرف عليها صفحة <strong>الإعدادات › تثبيت الوكيل</strong>: فتثبّت أوامرها المفتاح العام لخادمك (<code>HYPHA_TLS_PIN</code>)، ويتحقق منه المثبِّت ثم الوكيل عند كل اتصال. وعلى Windows، ينزّل الأمر بواسطة <code>curl.exe</code>، المضمَّن منذ Windows Server 2019 وWindows 10 1803.</p>
+<p>لتجديد هذه الشهادة دون المساس بالوكلاء، احتفظ بالمفتاح نفسه: <code>-key certs/privkey.pem</code> بدل <code>-newkey rsa:2048 -nodes -keyout certs/privkey.pem</code>، ثم <code>docker compose restart nginx</code>.</p>
+<h2 id="what-the-kit-contains">ما الذي تحتويه الحزمة<a class="anchor" href="#what-the-kit-contains" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>الخدمة</th><th>الدور</th></tr></thead><tbody><tr><td><code>db</code></td><td>PostgreSQL 18؛ البيانات في وحدة التخزين <code>hypha-db</code></td></tr><tr><td><code>migrate</code></td><td>يحدّث المخطط، ثم يتوقف</td></tr><tr><td><code>api</code></td><td>واجهة HYPHA البرمجية واستقبال بيانات الوكلاء</td></tr><tr><td><code>worker</code></td><td>المراقبون، والاختبارات الاصطناعية، والإشعارات، وأقسام قاعدة البيانات</td></tr><tr><td><code>nginx</code></td><td>الواجهة، والملفات التنفيذية الموقّعة للوكلاء، والمنفذ الوحيد المنشور (HTTPS)</td></tr></tbody></table></div>
+<p>الصور العامة: <code>registre-vm.s33d.fr/hypha/server</code> و<code>registre-vm.s33d.fr/hypha/web</code>، لمعماريتي amd64 وarm64.</p>
+<h2 id="useful-settings">إعدادات مفيدة<a class="anchor" href="#useful-settings" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>المتغير</th><th>الغرض</th></tr></thead><tbody><tr><td><code>HYPHA_SMTP_HOST</code> و<code>_PORT</code> و<code>_USER</code> و<code>_PASSWORD</code> و<code>_FROM</code> و<code>_SECURITY</code></td><td>إرسال التنبيهات بالبريد الإلكتروني</td></tr><tr><td><code>HYPHA_OIDC_ISSUER</code> و<code>_CLIENT_ID</code> و<code>_CLIENT_SECRET</code></td><td>تسجيل الدخول عبر OpenID Connect، بالإضافة إلى الحسابات المحلية؛ ولا يدخل إلا الحسابات المدعوة</td></tr><tr><td><code>HYPHA_VAPID_PRIVATE_KEY</code> و<code>HYPHA_VAPID_SUBJECT</code></td><td>الإشعارات الفورية إلى الهواتف والحواسيب: مفتاح يُولَّد بـ <code>docker compose exec api python -m hypha vapid-key</code> (انظر <a href="/ar/docs/mobile-app/">تطبيق الجوال</a>)؛ وإن كان فارغًا، تُعطَّل القناة</td></tr><tr><td><code>HYPHA_LLM_URL</code> و<code>HYPHA_LLM_MODEL</code></td><td>خادم النماذج الخاص بك من طراز Ollama، الذي يمكن الوصول إليه من حاوية <code>api</code>، واسم النموذج عليه، لشرح الأعطال وتحليلات ما بعد الحادث؛ وإن كان فارغًا، تُعطَّل الميزة</td></tr><tr><td><code>HYPHA_LLM_TIMEOUT_S</code></td><td>أقصى انتظار لإجابة النموذج، بالثواني (90 افتراضيًا)؛ ومن دون GPU، يستغرق نموذج صغير عدة دقائق لقراءة سياق عطل: 600 (و900 على الأكثر خلف nginx الحزمة)</td></tr><tr><td><code>HYPHA_ALLOW_PRIVATE_TARGETS</code></td><td>السماح للاختبارات الاصطناعية وwebhooks بالتوجه إلى عناوين داخلية</td></tr><tr><td><code>HYPHA_LOG_LEVEL</code></td><td>مستوى سجل الخادم</td></tr><tr><td><code>HYPHA_OTEL_ENDPOINT</code> و<code>HYPHA_OTEL_SAMPLE</code></td><td>تتبعات الخادم نفسه، عبر مرحّل OTLP لوكيل</td></tr></tbody></table></div>
+<h2 id="accounts">الحسابات<a class="anchor" href="#accounts" aria-hidden="true">#</a></h2>
+<p>عند الاستضافة الذاتية، تكون الحسابات محلية. أضفها من <strong>الإعدادات › الأعضاء</strong>، أو من سطر الأوامر:</p>
+<pre><code class="language-bash">docker compose exec api python -m hypha create-user --org &lt;slug&gt; --login maria --role member</code></pre>
+<h2 id="update">التحديث<a class="anchor" href="#update" aria-hidden="true">#</a></h2>
+<pre><code class="language-bash"># in .env: HYPHA_VERSION=&lt;new version&gt;
+docker compose pull
+docker compose up -d</code></pre>
+<p>تشغّل الخدمة <code>migrate</code> عمليات الترحيل قبل إعادة تشغيل API. وتقدّم الحزمة الملفات التنفيذية الموقّعة للوكلاء وتوقيعها: فتتحدّث وكلاؤك من خادمك (انظر <a href="/ar/docs/fleet/">الأسطول والتحديثات</a>).</p>
+<h2 id="back-up">النسخ الاحتياطي<a class="anchor" href="#back-up" aria-hidden="true">#</a></h2>
+<pre><code class="language-bash">docker compose exec -T db pg_dump -U hypha -Fc hypha &gt; hypha-$(date +%F).dump</code></pre>
+<h2 id="licences">التراخيص<a class="anchor" href="#licences" aria-hidden="true">#</a></h2>
+<p>يُوزَّع الخادم والواجهة بترخيص <strong>AGPL v3</strong>، والوكيل بترخيص <strong>Apache 2.0</strong>. لا حد في خطة Libre ولا فوترة. والدعم بأزمنة استجابة مضمونة جزء من خطة Entreprise للخدمة المستضافة.</p><p class="updated">آخر تحديث: 21 نوفمبر 2026</p><nav class="pager" aria-label="pages"><a href="/ar/docs/api/"><small>السابق</small>API</a><a href="/ar/docs/security/" style="text-align:right"><small>التالي</small>الأمان</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA، منتج من S33D. مستضاف في فرنسا على البنية التحتية الخاصة بـ S33D.</span><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/pricing/">الأسعار</a><a href="/ar/faq/">الأسئلة الشائعة</a><a href="/ar/legal-notice/">إشعار قانوني</a><a href="/ar/terms/">شروط البيع</a><a href="/ar/privacy/">الخصوصية</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u0646\u0633\u062e",d="\u062a\u0645 \u0627\u0644\u0646\u0633\u062e";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

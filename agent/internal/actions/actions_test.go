@@ -49,6 +49,11 @@ func TestDecide(t *testing.T) {
 		{act("restart_service", map[string]any{"unit": "hypha-agent"}), "", "service de l'agent"},
 		{act("restart_service", map[string]any{"unit": "nginx; rm -rf /"}), "", "refusé"},
 		{act("restart_service", map[string]any{"unit": "--force"}), "", "refusé"},
+		{act("start_service", map[string]any{"unit": "poweroff.target"}), "", "unité refusée"},
+		{act("start_service", map[string]any{"unit": "reboot.target"}), "", "unité refusée"},
+		{act("stop_service", map[string]any{"unit": "system.slice"}), "", "unité refusée"},
+		{act("stop_service", map[string]any{"unit": "session-1.scope"}), "", "unité refusée"},
+		{act("restart_service", map[string]any{"unit": "certbot.timer"}), "certbot.timer", ""},
 		{act("restart_service", nil), "", "manquant"},
 		{act("run_command", map[string]any{"cmd": "id"}), "", "inconnu"},
 		{act("run_script", map[string]any{"script": "absent"}), "", "absent de actions.scripts"},
@@ -78,6 +83,19 @@ func TestDecide(t *testing.T) {
 	}
 	if _, why := e3.decide(act("restart_service", map[string]any{"unit": "mysql"}), now); !strings.Contains(why, "hors de actions.services") {
 		t.Fatalf("service hors liste : %q", why)
+	}
+	// Conf qui remplace les interdits par défaut (plus de « systemd-* ») : l'arrêt, le redémarrage et
+	// le mode de secours restent refusés.
+	open := testCfg()
+	open.DenyServices = nil
+	e4 := New(open, &state.Store{Dir: t.TempDir()}, slog.New(slog.NewTextHandler(io.Discard, nil)), Deps{})
+	for _, u := range []string{"systemd-poweroff", "systemd-reboot.service", "systemd-kexec", "rescue", "emergency.service"} {
+		if _, why := e4.decide(act("start_service", map[string]any{"unit": u}), now); !strings.Contains(why, "unité refusée") {
+			t.Fatalf("%s sans deny_services : %q", u, why)
+		}
+	}
+	if p, why := e4.decide(act("restart_service", map[string]any{"unit": "systemd-journald"}), now); why != "" || p.target != "systemd-journald.service" {
+		t.Fatalf("systemd-journald sans deny_services : %q", why)
 	}
 }
 

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="el" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Βάσεις δεδομένων, caches, ουρές και μηχανές αναζήτησης · HYPHA</title>
+<meta name="description" content="PostgreSQL και τα πιο δαπανηρά ερωτήματά της (DBM), MySQL και MariaDB, Redis και Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch και Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: ρυθμίσεις, δικαιώματα και μετρήσεις.">
+<link rel="canonical" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Βάσεις δεδομένων, caches, ουρές και μηχανές αναζήτησης">
+<meta property="og:description" content="PostgreSQL και τα πιο δαπανηρά ερωτήματά της (DBM), MySQL και MariaDB, Redis και Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch και Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: ρυθμίσεις, δικαιώματα και μετρήσεις.">
+<meta property="og:url" content="https://hypha.s33d.fr/el/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Τεκμηρίωση", "item": "https://hypha.s33d.fr/el/docs/"}, {"@type": "ListItem", "position": 2, "name": "Βάσεις δεδομένων, caches, ουρές και μηχανές αναζήτησης", "item": "https://hypha.s33d.fr/el/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Μετάβαση στο περιεχόμενο</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/el/docs/" aria-current="page">Τεκμηρίωση</a><a href="/el/pricing/">Τιμές</a><a href="/el/faq/" class="hide-sm">Συχνές ερωτήσεις</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">EL</span><select data-langues aria-label="Γλώσσα"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el" selected>Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option></select></label><a class="btn" href="/">Σύνδεση</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Περιεχόμενα της τεκμηρίωσης</summary><h2>Ξεκινήστε</h2><ul><li><a href="/el/docs/">Επισκόπηση</a></li><li><a href="/el/docs/getting-started/">Ξεκινήστε</a></li><li><a href="/el/docs/videos/">Βίντεο</a></li></ul><h2>Εγκατάσταση του agent</h2><ul><li><a href="/el/docs/agent-linux/">Linux</a></li><li><a href="/el/docs/agent-windows/">Windows</a></li><li><a href="/el/docs/agent-docker/">Docker</a></li><li><a href="/el/docs/kubernetes/">Kubernetes</a></li><li><a href="/el/docs/configuration/">Ρυθμίσεις του agent</a></li><li><a href="/el/docs/fleet/">Στόλος και ενημερώσεις</a></li></ul><h2>Ενσωματώσεις</h2><ul><li><a href="/el/docs/integrations/">Σύστημα, web και αλληλογραφία</a></li><li><a href="/el/docs/databases/" aria-current="page">Βάσεις δεδομένων</a></li><li><a href="/el/docs/snmp/">SNMP</a></li><li><a href="/el/docs/cloud/">Clouds</a></li><li><a href="/el/docs/virtualization/">Εικονικοποίηση</a></li><li><a href="/el/docs/generic-collection/">OpenMetrics, plugins, syslog</a></li><li><a href="/el/docs/syslog-devices/">Συσκευές (syslog)</a></li><li><a href="/el/docs/applications-and-services/">Εφαρμογές και υπηρεσίες</a></li><li><a href="/el/docs/prometheus-software/">Λογισμικό Prometheus</a></li><li><a href="/el/docs/windows/">Windows</a></li><li><a href="/el/docs/ai-and-gpu/">Τεχνητή νοημοσύνη και GPU</a></li><li><a href="/el/docs/ci-forges-and-business-apps/">CI, forges και επιχειρηματικές εφαρμογές</a></li><li><a href="/el/docs/self-hosted-apps/">Αυτοφιλοξενούμενες εφαρμογές</a></li><li><a href="/el/docs/network-storage-backups/">Δίκτυο, αποθήκευση και αντίγραφα ασφαλείας</a></li></ul><h2>Παρατήρηση</h2><ul><li><a href="/el/docs/metrics/">Μετρήσεις και πίνακες ελέγχου</a></li><li><a href="/el/docs/logs/">Αρχεία καταγραφής</a></li><li><a href="/el/docs/traces/">Ίχνη και OpenTelemetry</a></li><li><a href="/el/docs/synthetics/">Συνθετικές δοκιμές</a></li></ul><h2>Ειδοποιήσεις και ενέργειες</h2><ul><li><a href="/el/docs/monitors/">Monitors</a></li><li><a href="/el/docs/alerts-and-channels/">Ειδοποιήσεις και κανάλια</a></li><li><a href="/el/docs/downtimes/">Περίοδοι συντήρησης</a></li><li><a href="/el/docs/incidents/">Περιστατικά</a></li><li><a href="/el/docs/slos/">SLO</a></li><li><a href="/el/docs/status-pages/">Σελίδες κατάστασης</a></li><li><a href="/el/docs/explain-and-repair/">Εξήγηση και επισκευή</a></li><li><a href="/el/docs/mobile-app/">Εφαρμογή για κινητά</a></li></ul><h2>Διαχείριση</h2><ul><li><a href="/el/docs/accounts-and-roles/">Λογαριασμοί και ρόλοι</a></li><li><a href="/el/docs/plans-and-billing/">Πλάνα και τιμολόγηση</a></li><li><a href="/el/docs/api/">API</a></li><li><a href="/el/docs/self-hosting/">Αυτοφιλοξενία</a></li><li><a href="/el/docs/security/">Ασφάλεια</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/el/docs/">Τεκμηρίωση</a> › Ενσωματώσεις</div><h1>Βάσεις δεδομένων, caches, ουρές και μηχανές αναζήτησης</h1><p class="lead">Κάθε ενσωμάτωση διαβάζει το λογισμικό με λογαριασμό παρακολούθησης μόνο ανάγνωσης ή, όταν είναι δυνατό, μέσω του τοπικού socket.</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>Ενεργή από προεπιλογή αν υπάρχει το socket <code>/var/run/postgresql/.s.PGSQL.5432</code>. Ο agent συνδέεται μέσω αυτού του socket ως ο χρήστης συστήματος <code>postgres</code> (ταυτοποίηση <code>peer</code>, χωρίς κωδικό), σε συνεδρία μόνο ανάγνωσης.</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>Μετρήσεις: συνδέσεις και το μερίδιό τους επί του μέγιστου, συναλλαγές που επικυρώθηκαν και ακυρώθηκαν, γραμμές που διαβάστηκαν και γράφτηκαν, μεγέθη βάσεων, ποσοστό επιτυχιών cache, κλειδώματα, ερωτήματα σε αναμονή, μακρύτερο ερώτημα, συνεδρίες idle-in-transaction, background writer, ρόλος primary ή replica, καθυστέρηση αναπαραγωγής (<code>postgresql.replication_delay</code>, <code>postgresql.replication.wal_lag_bytes</code>).</p>
+<h3 id="dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>Τα πιο δαπανηρά ερωτήματα (DBM)<a class="anchor" href="#dbm" aria-hidden="true">#</a></h3>
+<p>Αν η επέκταση <code>pg_stat_statements</code> υπάρχει στη βάση <code>postgres</code>, ο agent στέλνει κάθε 5 λεπτά τα 50 πιο δαπανηρά ερωτήματα (συνολικός χρόνος), με το κανονικοποιημένο κείμενο που επιστρέφει η PostgreSQL. Η σελίδα <strong>Βάσεις δεδομένων</strong> τα κατατάσσει κατά συνολικό χρόνο, κλήσεις ή μέσο χρόνο, με το ποσοστό επιτυχιών cache και την τάση κάθε ερωτήματος.</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>Ο agent ελέγχει ξανά για την επέκταση μία φορά την ώρα: μετά τη δημιουργία της, επανεκκινήστε το <code>hypha-agent</code> για να τη δείτε αμέσως.</p>
+<h2 id="mysql-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL και MariaDB<a class="anchor" href="#mysql-mariadb" aria-hidden="true">#</a></h2>
+<p>Χωρίς ρυθμίσεις, ο agent συνδέεται ως <code>root</code> μέσω του τοπικού socket <code>/run/mysqld/mysqld.sock</code> (ταυτοποίηση socket των πακέτων Debian και Ubuntu). Διαφορετικά, με λογαριασμό παρακολούθησης:</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>Μετρήσεις: συνδέσεις (τρέχουσες, μέγιστες, ποσοστό χρήσης, απορριφθείσες, ματαιωμένες), ερωτήματα και αργά ερωτήματα, εντολές ανά τύπο, νήματα σε εκτέλεση, προσωρινοί πίνακες στον δίσκο, buffer pool του InnoDB, αναμονές κλειδωμάτων γραμμής, μεγέθη βάσεων, καθυστέρηση και κατάσταση αναπαραγωγής (<code>mysql.replication</code>).</p>
+<h2 id="redis-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis και Valkey<a class="anchor" href="#redis-valkey" aria-hidden="true">#</a></h2>
+<p>Η εντολή <code>INFO</code>, από προεπιλογή στο <code>127.0.0.1:6379</code>, ή ένα socket Unix.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>Μετρήσεις: συνδεδεμένοι και μπλοκαρισμένοι πελάτες, χρησιμοποιούμενη μνήμη, όριο, κατακερματισμός, ποσοστό επιτυχιών cache, κλειδιά, κλειδιά που έληξαν και εκδιώχθηκαν, εντολές, ρυθμός διέλευσης δικτύου, αναπαραγωγή και replicas, διατήρηση στον δίσκο (<code>redis.persistence</code>).</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p>Η εντολή <code>stats</code> στο <code>127.0.0.1:11211</code>: byte και όριο, ποσοστό επιτυχιών get, εκδιώξεις, συνδέσεις και απορριφθείσες συνδέσεις, αντικείμενα, νήματα.</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>Ένα URI σύνδεσης, από προεπιλογή <code>mongodb://127.0.0.1:27017</code>. Με ενεργή ταυτοποίηση, ένας λογαριασμός με τον ρόλο <code>clusterMonitor</code>:</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>Μετρήσεις: τρέχουσες και διαθέσιμες συνδέσεις, λειτουργίες, ουρές ανάγνωσης και εγγραφής, cache WiredTiger, resident μνήμη, μεγέθη βάσεων, κατάσταση και καθυστέρηση του replica set.</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>Το API διαχείρισης (<code>http://127.0.0.1:15672</code>), με λογαριασμό που διαθέτει την ετικέτα <code>monitoring</code> (χωρίς λογαριασμό: <code>guest</code>, τον οποίο το RabbitMQ δέχεται μόνο από το ίδιο το μηχάνημα).</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Μετρήσεις: συνδέσεις, κανάλια, καταναλωτές, ουρές, έτοιμα και μη επιβεβαιωμένα μηνύματα, ρυθμοί publish, deliver και ack, συναγερμοί κόμβου (μνήμη, δίσκος, descriptors) μέσω του ελέγχου <code>rabbitmq.node</code>, μηνύματα ανά ουρά.</p>
+<h2 id="opensearch-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch και Elasticsearch<a class="anchor" href="#opensearch-elasticsearch" aria-hidden="true">#</a></h2>
+<p>Το REST API του τοπικού κόμβου: ο agent βρίσκει τη διεύθυνση στην οποία ακούει η θύρα 9200 ή χρησιμοποιεί το <code>url</code>.</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>Μετρήσεις: υγεία του cluster (<code>opensearch.cluster_health</code>), κόμβοι, ενεργά, αρχικοποιούμενα και μη ανατεθειμένα shards, εκκρεμείς εργασίες, JVM heap και garbage collection, χρήση δίσκου, έγγραφα, ευρετηρίαση και αναζήτηση (ρυθμός, καθυστέρηση), απορριφθείσες εγγραφές και αναζητήσεις, circuit breakers που ενεργοποιήθηκαν.</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>Σε Windows, μέσω μετρητών επιδόσεων, όταν υπάρχει ο SQL Server: <code>mssql.buffer_cache_hit_ratio</code>, <code>mssql.batch_requests_per_s</code>, <code>mssql.user_connections</code>.</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>Κονσόλα διαχείρισης (βάση <code>pgbouncer</code>), με λογαριασμό που αναφέρεται στο <code>stats_users</code> του <code>pgbouncer.ini</code>:</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>Μετρήσεις: ενεργοί και αναμένοντες πελάτες, ενεργές, αδρανείς, χρησιμοποιημένες, δοκιμασμένες και υπό σύνδεση συνδέσεις διακομιστή, μακρύτερη αναμονή (<code>pgbouncer.pools.maxwait</code>) ανά βάση και χρήστη· ερωτήματα, συναλλαγές, byte που ελήφθησαν και στάλθηκαν, μέσοι χρόνοι ερωτημάτων και συναλλαγών ανά βάση· συνδέσεις και μέγεθος pool ανά βάση. Έλεγχοι <code>pgbouncer.can_connect</code> και <code>pgbouncer.database</code> (προειδοποίηση για βάση σε παύση ή απενεργοποιημένη).</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>Διεπαφή διαχείρισης (θύρα 6032), με τον λογαριασμό <code>admin-stats_credentials</code> (διαβάζει μόνο τους πίνακες <code>stats</code>):</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>Μετρήσεις: ενεργές συναλλαγές, συνδέσεις πελατών και διακομιστών (ανοιχτές, δημιουργημένες, ματαιωμένες), ερωτήματα και αργά ερωτήματα, χρόνος επεξεργασίας, μνήμη buffer, cache ερωτημάτων (ποσοστό επιτυχιών), απορριφθείσες προσβάσεις· ανά διακομιστή MySQL πίσω από το ProxySQL (ετικέτες <code>hostgroup</code>, <code>backend</code>): χρησιμοποιούμενες και ελεύθερες συνδέσεις, επιτυχείς και αποτυχημένες συνδέσεις, ερωτήματα, byte, καθυστέρηση. Ένας έλεγχος <code>proxysql.backend.status</code> ανά διακομιστή: ONLINE OK, OFFLINE_SOFT προειδοποίηση, SHUNNED και OFFLINE_HARD κρίσιμο.</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>Διεπαφή HTTP (<code>http://127.0.0.1:8123</code>), πίνακες <code>system.metrics</code>, <code>system.events</code> και <code>system.asynchronous_metrics</code>. Αρκεί ένας λογαριασμός μόνο ανάγνωσης (<code>readonly = 1</code>)· χωρίς λογαριασμό, ο χρήστης <code>default</code>. Η ταυτότητα ταξιδεύει στις κεφαλίδες <code>X-ClickHouse-User</code> και <code>X-ClickHouse-Key</code>, ποτέ στο URL.</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Μετρήσεις: ερωτήματα σε εκτέλεση, μετρημένα και αποτυχημένα (χωριστά τα SELECT και INSERT), μέση διάρκεια, γραμμές και byte που εισήχθησαν και διαβάστηκαν, καθυστερημένες και απορριφθείσες εισαγωγές, συγχωνεύσεις και μεταλλάξεις, συνδέσεις ανά πρωτόκολλο, παρακολουθούμενη και resident μνήμη, parts ανά partition (<code>clickhouse.part.max_per_partition</code>), replicas μόνο ανάγνωσης, καθυστέρηση και ουρά των replicas, αριθμός βάσεων, πινάκων και parts, χρόνος λειτουργίας.</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>REST API κόμβου (<code>/_node/_local/_stats</code>, <code>/_system</code>, <code>/_active_tasks</code>). Το CouchDB 3 περιορίζει αυτές τις σελίδες σε διαχειριστή διακομιστή: ο ανιχνευτής περιμένει αυτόν τον λογαριασμό.</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>Μετρήσεις: αιτήματα HTTP (συμπεριλαμβανομένων των μαζικών αιτημάτων και των αναγνώσεων προβολών), απαντήσεις ανά κλάση κατάστασης, χρόνος απόκρισης (μέσος, p95, p99, μέγιστος), αναγνώσεις και εγγραφές εγγράφων, ανοιχτές βάσεις και αρχεία, αναπαραγωγές σε εκτέλεση, σε αναμονή και κρασαρισμένες (<code>couchdb.couch_replicator.jobs.crashed</code>), ενεργές εργασίες ανά τύπο, μνήμη Erlang και run queue.</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>REST API του cluster (θύρα 8091), με λογαριασμό «Read-Only Admin»:</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Μετρήσεις: RAM και δίσκος του cluster (σύνολα, χρησιμοποιούμενα, quotas), ενεργοί κόμβοι, ισορροπία· ανά κόμβο: CPU, μνήμη, λειτουργίες, αντικείμενα· ανά bucket: λειτουργίες ανά δευτερόλεπτο, αντικείμενα, μνήμη, δίσκος, χρησιμοποιούμενο quota RAM (<code>couchbase.by_bucket.quota_percent_used</code>). Ένας έλεγχος <code>couchbase.node.health</code> ανά κόμβο: κρίσιμος αν είναι εκτός cluster ή μη υγιής, προειδοποίηση κατά τη διάρκεια της προθέρμανσης.</p>
+<h2 id="monitors"><span id="monitor-templates" aria-hidden="true"></span>Πρότυπα monitors<a class="anchor" href="#monitors" aria-hidden="true">#</a></h2>
+<p>Οι οικογένειες <strong>Βάσεις δεδομένων</strong>, <strong>Ουρές μηνυμάτων</strong> και <strong>Αναζήτηση</strong> του καταλόγου: μη προσβάσιμο, αναπαραγωγή σταματημένη ή με καθυστέρηση, συνδέσεις σχεδόν κορεσμένες, μνήμη Redis σχεδόν γεμάτη, διατήρηση Redis που αποτυγχάνει, ουρά RabbitMQ που μεγαλώνει, συναγερμός κόμβου RabbitMQ, υποβαθμισμένο cluster OpenSearch, κορεσμένο JVM heap, δίσκος στο watermark, απορριφθείσες εγγραφές· πελάτες PgBouncer σε αναμονή και υπερβολικά μεγάλη αναμονή, διακομιστής MySQL σε shunned από το ProxySQL, υπερβολικά πολλά parts ClickHouse, replica ClickHouse μόνο ανάγνωσης, αναπαραγωγή CouchDB που αποτυγχάνει, κόμβος Couchbase εκτός λειτουργίας, bucket Couchbase σχεδόν γεμάτο.</p><p class="updated">Ενημέρωση: 20 Νοεμβρίου 2026</p><nav class="pager" aria-label="pages"><a href="/el/docs/integrations/"><small>Προηγούμενη</small>Σύστημα, web και αλληλογραφία</a><a href="/el/docs/snmp/" style="text-align:right"><small>Επόμενη</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, ένα προϊόν της S33D. Φιλοξενείται στη Γαλλία, στη δική της υποδομή της S33D.</span><a href="/el/docs/" aria-current="page">Τεκμηρίωση</a><a href="/el/pricing/">Τιμές</a><a href="/el/faq/">Συχνές ερωτήσεις</a><a href="/el/legal-notice/">Νομική σημείωση</a><a href="/el/terms/">Όροι πώλησης</a><a href="/el/privacy/">Απόρρητο</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u0391\u03bd\u03c4\u03b9\u03b3\u03c1\u03b1\u03c6\u03ae",d="\u0391\u03bd\u03c4\u03b9\u03b3\u03c1\u03ac\u03c6\u03b7\u03ba\u03b5";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

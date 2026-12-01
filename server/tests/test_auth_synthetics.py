@@ -53,6 +53,83 @@ def test_netguard_public():
         assert not netguard.is_public(addr), addr
 
 
+class _Inner:
+    """Pile réseau factice : note les adresses jointes ; `down` : adresses injoignables."""
+
+    def __init__(self, down=()):
+        self.connected, self.down = [], set(down)
+
+    async def connect_tcp(self, host, port, **kw):
+        import httpcore
+        if host in self.down:
+            raise httpcore.ConnectError(f"{host} injoignable")
+        self.connected.append((host, port))
+        return "flux"
+
+
+def test_guarded_backend_connects_to_the_vetted_address(monkeypatch):
+    import asyncio
+    answers = {"rebind.example": ["172.16.5.7"], "public.example": ["2001:db8::1", "93.184.216.34"]}
+
+    async def fake_resolve(host, port, allow_private):
+        addrs = answers[host]
+        if not allow_private and any(a.startswith("172.16.") for a in addrs):
+            raise netguard.TargetRefused(f"adresse non publique refusée : {addrs[0]}")
+        return addrs, 0.1
+    monkeypatch.setattr(netguard, "resolve", fake_resolve)
+
+    # SaaS : le nom qui répond par une adresse privée au moment de la connexion est refusé, rien n'est joint.
+    b = netguard.GuardedBackend(False)
+    b._inner = _Inner()
+    with pytest.raises(netguard.TargetRefused):
+        asyncio.run(b.connect_tcp("rebind.example", 80))
+    assert b._inner.connected == []
+    # La connexion se fait à l'adresse vérifiée ; une adresse injoignable passe à la suivante.
+    b._inner = _Inner(down={"2001:db8::1"})
+    assert asyncio.run(b.connect_tcp("public.example", 443)) == "flux"
+    assert b._inner.connected == [("93.184.216.34", 443)]
+    # Auto-hébergé ou organisation autorisée : l'adresse privée passe.
+    b2 = netguard.GuardedBackend(True)
+    b2._inner = _Inner()
+    asyncio.run(b2.connect_tcp("rebind.example", 8080))
+    assert b2._inner.connected == [("172.16.5.7", 8080)]
+    # Client partagé (notifications) : la garde du contexte, refus par défaut.
+    b3 = netguard.GuardedBackend(None)
+    b3._inner = _Inner()
+    with pytest.raises(netguard.TargetRefused):
+        asyncio.run(b3.connect_tcp("rebind.example", 80))
+
+    async def allowed():
+        token = netguard.ALLOW_PRIVATE.set(True)
+        try:
+            return await b3.connect_tcp("rebind.example", 81)
+        finally:
+            netguard.ALLOW_PRIVATE.reset(token)
+    assert asyncio.run(allowed()) == "flux" and b3._inner.connected == [("172.16.5.7", 81)]
+
+
+def test_guarded_transport_refuses_private_through_httpx():
+    import asyncio
+
+    import httpx
+    transport = netguard.guarded_transport(False)
+    assert isinstance(transport._pool._network_backend, netguard.GuardedBackend)
+
+    async def go():
+        async with httpx.AsyncClient(transport=transport) as client:
+            await client.get("http://127.0.0.1:9/")
+    with pytest.raises(netguard.TargetRefused):
+        asyncio.run(go())
+
+
+def test_notify_client_is_guarded_without_keepalive():
+    from hypha.monitors import notify
+    client = notify.make_client()
+    pool = client._transport._pool
+    assert isinstance(pool._network_backend, netguard.GuardedBackend) and pool._network_backend.allow_private is None
+    assert pool._max_keepalive_connections == 0
+
+
 def test_split_host_port():
     assert split_host_port("192.0.2.1:5432") == ("192.0.2.1", 5432)
     assert split_host_port("[::1]:443") == ("::1", 443)

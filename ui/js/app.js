@@ -141,8 +141,8 @@ export function startApp(root, me, hooks) {
   function renderSidebar(match) {
     clear(sidebar);
     sidebar.appendChild(h('a', { class: 'brand', href: href('/overview') },
-      h('img', { src: 'assets/img/hypha.svg', alt: '' }),
-      h('span', { class: 'brand-name' }, 'HYPHA', h('small', t('brand.by')))));
+      h('span', { class: 'brand-mark' }, h('img', { src: 'assets/img/hypha.svg', alt: '' })),
+      h('span', { class: 'brand-name' }, h('small', 'S33D'), 'HYPHA')));
     const nav = h('nav', { class: 'nav', 'aria-label': t('nav.aria') });
     const cur = parseHash();
     for (const item of NAV) {
@@ -271,7 +271,7 @@ export function startApp(root, me, hooks) {
   }
 
   // Documentation publique (site/build.py), dans la langue de l'interface.
-  function docsUrl() { return getLang() === 'en' ? '/en/docs/' : '/docs/'; }
+  function docsUrl() { return getLang() === 'fr' ? '/docs/' : '/en/docs/'; }
 
   async function logout() {
     // Appareil partagé : plus aucune notification push pour ce compte après une déconnexion explicite.

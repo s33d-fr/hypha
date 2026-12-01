@@ -59,7 +59,7 @@ async def refresh_hourly(conn, now: datetime | None = None) -> int:
     for h in hours:
         cur = await conn.execute("""
             INSERT INTO usage_hourly (org_id, hour, hosts, devices)
-            SELECT org_id, %s, count(*) FILTER (WHERE kind = 'agent'), count(*) FILTER (WHERE kind <> 'agent')
+            SELECT org_id, %s, count(*) FILTER (WHERE kind = 'agent'), count(*) FILTER (WHERE kind <> 'agent' AND NOT (meta ? 'hosted_by'))
               FROM hosts WHERE last_seen >= %s AND first_seen < %s
              GROUP BY org_id
             ON CONFLICT (org_id, hour) DO UPDATE

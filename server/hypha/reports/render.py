@@ -9,6 +9,11 @@ ACCENT = "#2563eb"
 MUTED = "#71717a"
 STATE_COLORS = {"ok": "#16a34a", "warning": "#ca8a04", "breached": "#dc2626", "ALERT": "#dc2626",
                 "WARN": "#ca8a04", "OK": "#16a34a"}
+RTL_SWAPS = (
+    ('style="text-align:left;padding:4px 10px 4px 0;', 'style="text-align:right;padding:4px 0 4px 10px;'),
+    ('style="padding:4px 10px 4px 0;', 'style="padding:4px 0 4px 10px;'),
+    (f'border-left:4px solid {ACCENT};padding-left:8px"', f'border-right:4px solid {ACCENT};padding-right:8px"'),
+)
 
 
 def esc(v) -> str:
@@ -78,24 +83,33 @@ def paragraph(text: str) -> str:
     return f'<p style="margin:6px 0;font-size:14px">{esc(text)}</p>'
 
 
-def page(title: str, subtitle: str, sections: list[str], url: str) -> str:
-    return (f'<!doctype html><html><head><meta charset="utf-8"><title>{esc(title)}</title></head>'
+def page(title: str, subtitle: str, sections: list[str], url: str, footer: str = "HYPHA, supervision S33D",
+         open_label: str = "ouvrir HYPHA", lang: str = "fr", rtl: bool = False) -> str:
+    body = "".join(sections)
+    if rtl:
+        # Styles en ligne écrits pour la gauche : retournés pour l'arabe (le texte est échappé, aucun « style=" » n'y figure).
+        for a, b in RTL_SWAPS:
+            body = body.replace(a, b)
+    d = ' dir="rtl"' if rtl else ""
+    return (f'<!doctype html><html lang="{esc(lang)}"{d}><head><meta charset="utf-8"><title>{esc(title)}</title></head>'
             f'<body style="margin:0;padding:16px;background:#ffffff">'
-            f'<div style="font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;max-width:760px;color:#18181b">'
+            f'<div{d} style="font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;max-width:760px;color:#18181b">'
             f'<h1 style="font-size:20px;margin:0 0 4px">{esc(title)}</h1>'
             f'<p style="margin:0 0 8px;color:{MUTED};font-size:13px">{esc(subtitle)}</p>'
-            f'{"".join(sections)}'
-            f'<p style="margin:28px 0 0;color:{MUTED};font-size:12px">HYPHA, supervision S33D · '
-            f'<a href="{esc(url)}" style="color:{ACCENT}">ouvrir HYPHA</a></p>'
+            f'{body}'
+            f'<p style="margin:28px 0 0;color:{MUTED};font-size:12px">{esc(footer)} · '
+            f'<a href="{esc(url)}" style="color:{ACCENT}">{esc(open_label)}</a></p>'
             f'</div></body></html>')
 
 
-def duration(seconds: float) -> str:
+def duration(seconds: float, units: tuple = ("j", "h", "min", "s"), minutes_after_hours: bool = False) -> str:
+    """Durée lisible ; `units` = (jour, heure, minute, seconde) de la langue du rapport."""
+    d, h, m, sec = units
     s = int(seconds)
     if s < 60:
-        return f"{s} s"
+        return f"{s} {sec}"
     if s < 3600:
-        return f"{s // 60} min"
+        return f"{s // 60} {m}"
     if s < 86400:
-        return f"{s // 3600} h {s % 3600 // 60:02d}"
-    return f"{s // 86400} j {s % 86400 // 3600} h"
+        return f"{s // 3600} {h} {s % 3600 // 60:02d}" + (f" {m}" if minutes_after_hours else "")
+    return f"{s // 86400} {d} {s % 86400 // 3600} {h}"

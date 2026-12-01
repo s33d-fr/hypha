@@ -1,6 +1,6 @@
 // Démarrage : GET /api/v1/me décide entre l'accueil public (401) et l'application.
 import { h, mount } from './dom.js';
-import { t } from './i18n.js';
+import { t, initLang } from './i18n.js';
 import { get, post, onUnauthorized } from './api.js';
 import { errorState } from './components/ui.js';
 import { startApp } from './app.js';
@@ -9,7 +9,9 @@ import { parseHash, buildHash } from './router.js';
 import { registerServiceWorker } from './pwa.js';
 
 // Lien venu d'un courriel ou d'une notification (`/monitors/6`) : la route passe dans le hash.
-if (location.pathname !== '/' && location.pathname !== '/index.html' && !location.hash) {
+// Les entrées de langue (/en/, /es/, /ar/…) restent telles quelles : ce ne sont pas des routes.
+const LANG_ENTRY = /^\/(en|es|de|it|pt|pl|el|ar|zh)\/(index\.html)?$/;
+if (location.pathname !== '/' && location.pathname !== '/index.html' && !LANG_ENTRY.test(location.pathname) && !location.hash) {
   history.replaceState(null, '', '/#' + location.pathname + location.search);
 }
 
@@ -76,5 +78,8 @@ onUnauthorized(() => {
   if (app) showPublic({ expired: true });
 });
 
-document.title = 'HYPHA · ' + t('public.title_suffix');
-boot();
+// La langue retenue (espagnol, arabe…) se charge avant le premier rendu.
+initLang().then(() => {
+  document.title = 'HYPHA · ' + t('public.title_suffix');
+  boot();
+});

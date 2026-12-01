@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispositivi di rete via SNMP · HYPHA</title>
+<meta name="description" content="Monitora switch, router, NAS, stampanti e UPS via SNMP v1, v2c e v3 da un agente HYPHA, senza installare nulla sul dispositivo.">
+<link rel="canonical" href="https://hypha.s33d.fr/it/docs/snmp/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/snmp/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/snmp/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/snmp/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/snmp/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/snmp/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/snmp/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/snmp/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/snmp/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/snmp/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/snmp/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/snmp/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Dispositivi di rete via SNMP">
+<meta property="og:description" content="Monitora switch, router, NAS, stampanti e UPS via SNMP v1, v2c e v3 da un agente HYPHA, senza installare nulla sul dispositivo.">
+<meta property="og:url" content="https://hypha.s33d.fr/it/docs/snmp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentazione", "item": "https://hypha.s33d.fr/it/docs/"}, {"@type": "ListItem", "position": 2, "name": "Dispositivi di rete via SNMP", "item": "https://hypha.s33d.fr/it/docs/snmp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Vai al contenuto</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/it/docs/" aria-current="page">Documentazione</a><a href="/it/pricing/">Prezzi</a><a href="/it/faq/" class="hide-sm">FAQ</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">IT</span><select data-langues aria-label="Lingua"><option value="/docs/snmp/" lang="fr">Français</option><option value="/en/docs/snmp/" lang="en">English</option><option value="/es/docs/snmp/" lang="es">Español</option><option value="/de/docs/snmp/" lang="de">Deutsch</option><option value="/it/docs/snmp/" lang="it" selected>Italiano</option><option value="/pt/docs/snmp/" lang="pt">Português</option><option value="/pl/docs/snmp/" lang="pl">Polski</option><option value="/el/docs/snmp/" lang="el">Ελληνικά</option><option value="/ar/docs/snmp/" lang="ar">العربية</option><option value="/zh/docs/snmp/" lang="zh">中文</option></select></label><a class="btn" href="/">Accedi</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Indice della documentazione</summary><h2>Iniziare</h2><ul><li><a href="/it/docs/">Panoramica</a></li><li><a href="/it/docs/getting-started/">Iniziare</a></li><li><a href="/it/docs/videos/">Video</a></li></ul><h2>Installare l’agente</h2><ul><li><a href="/it/docs/agent-linux/">Linux</a></li><li><a href="/it/docs/agent-windows/">Windows</a></li><li><a href="/it/docs/agent-docker/">Docker</a></li><li><a href="/it/docs/kubernetes/">Kubernetes</a></li><li><a href="/it/docs/configuration/">Configurazione dell’agente</a></li><li><a href="/it/docs/fleet/">Flotta e aggiornamenti</a></li></ul><h2>Integrazioni</h2><ul><li><a href="/it/docs/integrations/">Sistema, web e posta</a></li><li><a href="/it/docs/databases/">Database</a></li><li><a href="/it/docs/snmp/" aria-current="page">SNMP</a></li><li><a href="/it/docs/cloud/">Cloud</a></li><li><a href="/it/docs/virtualization/">Virtualizzazione</a></li><li><a href="/it/docs/generic-collection/">OpenMetrics, plugin, syslog</a></li><li><a href="/it/docs/syslog-devices/">Dispositivi (syslog)</a></li><li><a href="/it/docs/applications-and-services/">Applicazioni e servizi</a></li><li><a href="/it/docs/prometheus-software/">Software Prometheus</a></li><li><a href="/it/docs/windows/">Windows</a></li><li><a href="/it/docs/ai-and-gpu/">IA e GPU</a></li><li><a href="/it/docs/ci-forges-and-business-apps/">CI, forge e applicazioni gestionali</a></li><li><a href="/it/docs/self-hosted-apps/">App self-hosted</a></li><li><a href="/it/docs/network-storage-backups/">Rete, storage e backup</a></li></ul><h2>Osservare</h2><ul><li><a href="/it/docs/metrics/">Metriche e dashboard</a></li><li><a href="/it/docs/logs/">Log</a></li><li><a href="/it/docs/traces/">Tracce e OpenTelemetry</a></li><li><a href="/it/docs/synthetics/">Test sintetici</a></li></ul><h2>Avvisare e agire</h2><ul><li><a href="/it/docs/monitors/">Monitor</a></li><li><a href="/it/docs/alerts-and-channels/">Avvisi e canali</a></li><li><a href="/it/docs/downtimes/">Manutenzioni</a></li><li><a href="/it/docs/incidents/">Incidenti</a></li><li><a href="/it/docs/slos/">SLO</a></li><li><a href="/it/docs/status-pages/">Pagine di stato</a></li><li><a href="/it/docs/explain-and-repair/">Spiegare e riparare</a></li><li><a href="/it/docs/mobile-app/">App mobile</a></li></ul><h2>Amministrare</h2><ul><li><a href="/it/docs/accounts-and-roles/">Account e ruoli</a></li><li><a href="/it/docs/plans-and-billing/">Formule e fatturazione</a></li><li><a href="/it/docs/api/">API</a></li><li><a href="/it/docs/self-hosting/">Self-hosting</a></li><li><a href="/it/docs/security/">Sicurezza</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/it/docs/">Documentazione</a> › Integrazioni</div><h1>Dispositivi di rete via SNMP</h1><p class="lead">Un agente interroga i dispositivi della sua rete e li pubblica come host a tutti gli effetti. I segreti SNMP non lasciano mai l’agente.</p><h2 id="dichiarare-un-dispositivo"><span id="declare-a-device" aria-hidden="true"></span>Dichiarare un dispositivo<a class="anchor" href="#dichiarare-un-dispositivo" aria-hidden="true">#</a></h2>
+<p>Nella configurazione di un agente che raggiunge il dispositivo, preferibilmente in un file <code>conf.d/20-snmp.yaml</code> (modo 600):</p>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    # SNMP v2c
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+    # SNMP v3, authentication and encryption
+    - name: backup-nas
+      address: 192.0.2.20
+      version: 3
+      user: hypha
+      level: authPriv
+      auth_protocol: sha        # md5, sha, sha224, sha256, sha384, sha512
+      auth_key: &quot;…&quot;             # 8 characters at least
+      priv_protocol: aes        # des, aes, aes192, aes256, aes192c, aes256c
+      priv_key: &quot;…&quot;
+      profile: auto</code></pre>
+<p>Altre impostazioni per dispositivo: <code>port</code> (161), <code>timeout</code> (5 s), <code>retries</code>, <code>context</code>, <code>interfaces_exclude</code> (pattern), <code>interface_down</code>.</p>
+<p>Consigli:</p>
+<ul><li>preferisci SNMPv3 con <code>authPriv</code>, con un account in sola lettura limitato all’indirizzo dell’agente;</li><li>disattiva la community <code>public</code> del dispositivo prima di attivare SNMP;</li><li>verifica con <code>sudo hypha-agent check-config</code>, poi riavvia l’agente.</li></ul>
+<h2 id="profili"><span id="profiles" aria-hidden="true"></span>Profili<a class="anchor" href="#profili" aria-hidden="true">#</a></h2>
+<p><code>profile: auto</code> legge <code>sysObjectID</code> e sceglie il profilo:</p>
+<div class="table"><table><thead><tr><th>Profilo</th><th>Cosa aggiunge</th></tr></thead><tbody><tr><td><code>generic</code></td><td>MIB-II, IF-MIB, HOST-RESOURCES-MIB: interfacce, CPU, memoria, storage</td></tr><tr><td><code>mikrotik</code></td><td>CPU, temperature, ventole, alimentatori di RouterOS</td></tr><tr><td><code>synology</code></td><td>stato di dischi, volumi e RAID</td></tr><tr><td>ASUSTOR (rilevato)</td><td>temperature, ventole, stato e temperatura dei dischi, stato e utilizzo dei volumi; controlli <code>snmp.disk.health</code> e <code>snmp.volume.health</code></td></tr><tr><td><code>printer</code></td><td>stato della stampante e livelli dei materiali di consumo</td></tr><tr><td><code>ups</code></td><td>UPS-MIB: carica della batteria, autonomia, carico in uscita</td></tr></tbody></table></div>
+<h2 id="metriche-e-controlli"><span id="metrics-and-checks" aria-hidden="true"></span>Metriche e controlli<a class="anchor" href="#metriche-e-controlli" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Metrica</th><th>Unità</th></tr></thead><tbody><tr><td><code>snmp.ifBandwidthIn</code>, <code>.ifBandwidthOut</code></td><td>byte al secondo</td></tr><tr><td><code>snmp.ifBandwidthInUsage</code>, <code>.OutUsage</code></td><td>percentuale della velocità dell’interfaccia</td></tr><tr><td><code>snmp.ifInErrors</code>, <code>.ifOutErrors</code>, <code>.ifInDiscards</code>, <code>.ifOutDiscards</code></td><td>pacchetti al secondo</td></tr><tr><td><code>snmp.ifOperStatus</code>, <code>snmp.ifAdminStatus</code></td><td>stato</td></tr><tr><td><code>snmp.cpu.usage</code>, <code>snmp.memory.usage</code>, <code>snmp.storage.usage</code></td><td>percentuale</td></tr><tr><td><code>snmp.temperature</code>, <code>snmp.fan.speed</code>, <code>snmp.psu.status</code></td><td>gradi, giri/min, stato</td></tr><tr><td><code>snmp.ups.battery.charge</code>, <code>.runtime</code>, <code>.load</code></td><td>percentuale, secondi</td></tr><tr><td><code>snmp.sysUpTimeInstance</code>, <code>snmp.poll.duration</code></td><td>secondi, millisecondi</td></tr></tbody></table></div>
+<p>Controlli:</p>
+<ul><li><code>snmp.can_poll</code>: critico quando il dispositivo smette di rispondere;</li><li><code>snmp.interface.status</code>: critico per un’interfaccia attiva dal punto di vista amministrativo ma giù. Con <code>interface_down: seen</code> (predefinito) conta solo un’interfaccia già vista attiva: una porta libera di uno switch resta OK. <code>always</code> applica la regola a ogni interfaccia attiva.</li></ul>
+<h2 id="trap"><span id="traps" aria-hidden="true"></span>Trap<a class="anchor" href="#trap" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  traps: {enabled: true, listen: &quot;0.0.0.0:162&quot;, community: readonly}</code></pre>
+<p>Ogni trap v1 o v2c ricevuta diventa un evento (<code>source:snmp type:snmp_trap</code>), al massimo 60 al minuto. Un monitor di tipo «evento» può generare avvisi su di essi.</p>
+<h2 id="nell-interfaccia"><span id="in-the-interface" aria-hidden="true"></span>Nell’interfaccia<a class="anchor" href="#nell-interfaccia" aria-hidden="true">#</a></h2>
+<ul><li><strong>Infrastruttura</strong> filtra per tipo (server o dispositivi di rete). La pagina di un dispositivo mostra la sua identità e le sue interfacce in una tabella: nome, alias, stato, velocità, throughput, errori, con piccoli grafici.</li><li><strong>Impostazioni › Dispositivi</strong> elenca i dispositivi rilevati, l’agente che li interroga e il loro ultimo contatto.</li><li>La mappa di rete mostra i dispositivi come nodi.</li></ul>
+<p>Modelli del catalogo (famiglia <strong>Rete</strong>): interfaccia di rete giù, dispositivo irraggiungibile.</p><p class="updated">Aggiornato: 19 novembre 2026</p><nav class="pager" aria-label="pages"><a href="/it/docs/databases/"><small>Precedente</small>Database</a><a href="/it/docs/cloud/" style="text-align:right"><small>Successiva</small>Cloud</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, un prodotto di S33D. Ospitato in Francia, sull’infrastruttura propria di S33D.</span><a href="/it/docs/" aria-current="page">Documentazione</a><a href="/it/pricing/">Prezzi</a><a href="/it/faq/">FAQ</a><a href="/it/legal-notice/">Note legali</a><a href="/it/terms/">Condizioni di vendita</a><a href="/it/privacy/">Privacy</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copia",d="Copiato";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

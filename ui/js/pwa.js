@@ -97,7 +97,7 @@ export async function subscribeDevice(publicKey) {
   if (sub && !sameKey(sub, publicKey)) { await sub.unsubscribe().catch(() => {}); sub = null; }
   if (!sub) sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) });
   const j = sub.toJSON();
-  return post('/push/subscriptions', { endpoint: j.endpoint, keys: j.keys, label: deviceLabel(), lang: getLang() === 'en' ? 'en' : 'fr' });
+  return post('/push/subscriptions', { endpoint: j.endpoint, keys: j.keys, label: deviceLabel(), lang: getLang() });
 }
 
 // Désabonne cet appareil (serveur puis navigateur). `devices` : liste déjà lue, sinon relue.

@@ -49,7 +49,7 @@ async def overview(conn, p: Principal) -> dict:
         return out
     usage = state_of(rt()).usage
     hosts = await fetch_one(conn, """
-        SELECT count(*) FILTER (WHERE kind = 'agent') AS hosts, count(*) FILTER (WHERE kind <> 'agent') AS devices
+        SELECT count(*) FILTER (WHERE kind = 'agent') AS hosts, count(*) FILTER (WHERE kind <> 'agent' AND NOT (meta ? 'hosted_by')) AS devices
           FROM hosts WHERE org_id = %s AND last_seen > now() - interval '1 hour'
     """, (p.org_id,)) or {}
     tests = await fetch_one(conn, """
