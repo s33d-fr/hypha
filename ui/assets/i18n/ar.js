@@ -32,6 +32,7 @@ export default {
   'public.foot.legal': 'الإشعار القانوني',
   'public.foot.terms': 'شروط البيع',
   'public.foot.privacy': 'الخصوصية',
+  'public.foot.cookies': 'ملفات تعريف الارتباط',
   'public.start': 'ابدأ مجانًا',
   'public.download': 'نزّل الوكيل',
   'public.start_note': 'دون بطاقة ائتمان. أول تسجيل دخول بحساب S33D ينشئ مساحتك.',

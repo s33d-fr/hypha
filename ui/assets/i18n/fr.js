@@ -32,6 +32,7 @@ export default {
   'public.foot.legal': 'Mentions légales',
   'public.foot.terms': 'Conditions de vente',
   'public.foot.privacy': 'Confidentialité',
+  'public.foot.cookies': 'Cookies',
   'public.start': 'Commencer gratuitement',
   'public.download': 'Télécharger l’agent',
   'public.start_note': 'Sans carte bancaire. Votre première connexion avec un compte S33D crée votre espace.',

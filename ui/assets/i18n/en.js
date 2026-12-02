@@ -32,6 +32,7 @@ export default {
   'public.foot.legal': 'Legal notice',
   'public.foot.terms': 'Terms of sale',
   'public.foot.privacy': 'Privacy',
+  'public.foot.cookies': 'Cookies',
   'public.start': 'Get started for free',
   'public.download': 'Download the agent',
   'public.start_note': 'No credit card. Your first sign-in with an S33D account creates your space.',

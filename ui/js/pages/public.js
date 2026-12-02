@@ -345,7 +345,10 @@ export function renderPublic(root, info) {
         h('div', { class: 'acc-pied-marque' }, brand(), h('p', t(self ? 'public.foot.self_where' : 'public.foot.where'))),
         col('public.foot.col_product', [page('docs'), self ? null : page('pricing'), self ? null : page('faq'), page('videos')]),
         self ? col('public.foot.col_code', [h('a', { href: SOURCE, rel: 'noopener' }, t('public.foot.source'))])
-          : col('public.foot.col_legal', [page('legal'), page('terms'), page('privacy')]),
+          : col('public.foot.col_legal', [page('legal'), page('terms'), page('privacy'),
+            // Rouvre le bandeau de consentement (retrait de l'accord), servi par consentement-boot.js.
+            h('a', { href: '#', onclick: (e) => { e.preventDefault(); if (window.S33DCookies) window.S33DCookies.open(); } },
+              t('public.foot.cookies'))]),
         col('public.foot.col_s33d', [
           h('a', { href: 'https://www.s33d.fr/', rel: 'noopener' }, 's33d.fr'),
           self ? null : h('a', { href: SOURCE, rel: 'noopener' }, t('public.foot.source')),

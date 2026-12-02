@@ -18,6 +18,10 @@ from datetime import date
 ICI = os.path.dirname(os.path.abspath(__file__))
 UI = os.path.join(os.path.dirname(ICI), "ui")
 SITE = "https://hypha.s33d.fr"
+# Lien du pied qui rouvre le bandeau de consentement (caché : js/consentement-boot.js ne le montre que sur
+# hypha.s33d.fr, un auto-hébergé n'a pas ce bandeau).
+COOKIES = {"fr": "Cookies", "en": "Cookies", "es": "Cookies", "de": "Cookies", "it": "Cookie", "pt": "Cookies",
+           "pl": "Pliki cookie", "el": "Cookies", "ar": "ملفات تعريف الارتباط", "zh": "Cookie"}
 LANGS = ("fr", "en", "es", "de", "it", "pt", "pl", "el", "ar", "zh")
 NOMS = {"fr": "Français", "en": "English", "es": "Español", "de": "Deutsch", "it": "Italiano", "pt": "Português",
         "pl": "Polski", "el": "Ελληνικά", "ar": "العربية", "zh": "中文"}
@@ -331,6 +335,7 @@ def page_html(p, pages, by_id):
         # Décor de Noël de la charte S33D (du 20/11 au 6/01) : guirlande sous la barre, étoile sur le logo.
         '<link rel="stylesheet" href="/assets/noel/noel.css">',
         '<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>',
+        '<script src="/js/consentement-boot.js" defer></script>',
         "<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>",
     ]
     if ctx.get("videos"):
@@ -395,6 +400,7 @@ def page_html(p, pages, by_id):
     foot = (f'<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · {esc(t["foot_product"])}</span>'
             + "".join(nav_link(k, lab) for k, lab in (("docs", t["docs"]), ("pricing", t["pricing"]), ("faq", t["faq"]),
                                                        ("legal", t["legal"]), ("terms", t["terms"]), ("privacy", t["privacy"])))
+            + f'<a href="#" data-s33d-cookies hidden>{esc(COOKIES.get(lang, "Cookies"))}</a>'
             + '<a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>')
     script = ("<script>(function(){var c=" + json.dumps(t["copy"]) + ",d=" + json.dumps(t["copied"]) + ";"
               "document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');"

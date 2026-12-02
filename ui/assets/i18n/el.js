@@ -32,6 +32,7 @@ export default {
   'public.foot.legal': 'Νομικές πληροφορίες',
   'public.foot.terms': 'Όροι πώλησης',
   'public.foot.privacy': 'Απόρρητο',
+  'public.foot.cookies': 'Cookies',
   'public.start': 'Ξεκινήστε δωρεάν',
   'public.download': 'Λήψη του πράκτορα',
   'public.start_note': 'Χωρίς πιστωτική κάρτα. Η πρώτη σύνδεσή σας με λογαριασμό S33D δημιουργεί τον χώρο σας.',

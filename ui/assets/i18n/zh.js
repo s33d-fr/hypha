@@ -32,6 +32,7 @@ export default {
   'public.foot.legal': '法律声明',
   'public.foot.terms': '销售条款',
   'public.foot.privacy': '隐私',
+  'public.foot.cookies': 'Cookie',
   'public.start': '免费开始使用',
   'public.download': '下载 Agent',
   'public.start_note': '无需信用卡。首次使用 S33D 账号登录即会创建您的空间。',

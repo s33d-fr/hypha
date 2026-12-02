@@ -29,6 +29,7 @@
 <script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/noel/noel.css">
 <script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
 <script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文档", "item": "https://hypha.s33d.fr/zh/docs/"}, {"@type": "ListItem", "position": 2, "name": "事件与复盘", "item": "https://hypha.s33d.fr/zh/docs/incidents/"}]}</script>
 </head>
@@ -45,7 +46,7 @@
 <p><strong>复盘</strong>标签页，<strong>用 AI 起草</strong>按钮。HYPHA 会收集时间线、关联的告警，以及事件期间相关主机的错误日志，然后由 S33D 的模型用 Markdown 撰写：</p>
 <ul><li>摘要、影响、时间线；</li><li>根本原因；</li><li>哪些做得好，哪些没有；</li><li>行动项，以表格形式：行动、负责人、截止日期。</li></ul>
 <p>文本仍可编辑。起草过程会记入时间线。AI 起草的次数取决于套餐：参见<a href="/zh/pricing/">价格</a>。</p><p class="updated">更新于：2026年11月19日</p><nav class="pager" aria-label="pages"><a href="/zh/docs/downtimes/"><small>上一页</small>维护窗口</a><a href="/zh/docs/slos/" style="text-align:right"><small>下一页</small>SLO</a></nav></main></div>
-<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA，S33D 的产品。托管于法国，运行在 S33D 自有的基础设施上。</span><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/pricing/">价格</a><a href="/zh/faq/">常见问题</a><a href="/zh/legal-notice/">法律声明</a><a href="/zh/terms/">销售条款</a><a href="/zh/privacy/">隐私</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA，S33D 的产品。托管于法国，运行在 S33D 自有的基础设施上。</span><a href="/zh/docs/" aria-current="page">文档</a><a href="/zh/pricing/">价格</a><a href="/zh/faq/">常见问题</a><a href="/zh/legal-notice/">法律声明</a><a href="/zh/terms/">销售条款</a><a href="/zh/privacy/">隐私</a><a href="#" data-s33d-cookies hidden>Cookie</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
 <script>(function(){var c="\u590d\u5236",d="\u5df2\u590d\u5236";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
 </body>
 </html>

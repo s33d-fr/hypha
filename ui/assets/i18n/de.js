@@ -32,6 +32,7 @@ export default {
   'public.foot.legal': 'Impressum',
   'public.foot.terms': 'Verkaufsbedingungen',
   'public.foot.privacy': 'Datenschutz',
+  'public.foot.cookies': 'Cookies',
   'public.start': 'Kostenlos starten',
   'public.download': 'Agent herunterladen',
   'public.start_note': 'Keine Kreditkarte. Ihre erste Anmeldung mit einem S33D-Konto erstellt Ihren Bereich.',
