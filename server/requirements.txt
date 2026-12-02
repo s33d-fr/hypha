@@ -17,6 +17,10 @@ cryptography==50.0.2
 opentelemetry-proto==1.45.2
 protobuf==7.36.2
 dnspython==2.9.2
+# Expressions propres des organisations (masquage, assertions synthétiques) en temps linéaire (RE2) :
+# aucune entrée ne bloque la boucle asyncio. Sans dépendance ; roues cp314 manylinux x86_64 et aarch64
+# relevées sur PyPI le 01/12/2026 (version publiée le 05/11/2025).
+google-re2==1.1.20251105
 
 # Traces OpenTelemetry du serveur (facultatives : actives si HYPHA_OTEL_ENDPOINT est posé).
 # Série alignée sur opentelemetry-proto 1.45.2 ; toutes pures Python sauf wrapt et charset-normalizer

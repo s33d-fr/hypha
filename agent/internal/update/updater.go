@@ -32,6 +32,33 @@ const (
 	StateFailed      = "failed"
 )
 
+// Codes d'état explicites (host.status.update.code), lus par la page Flotte.
+const (
+	// CodeBlockedBySecurity : le binaire téléchargé n'a pas pu être lancé (accès refusé, fichier
+	// retiré par l'antivirus, ou premier lancement retenu au-delà du délai).
+	CodeBlockedBySecurity = "blocked_by_security_software"
+	// CodeDowngradeRefused : la cible est plus ancienne que la version en place ; la mise à jour
+	// automatique ne rétrograde jamais (action update_agent approuvée seulement).
+	CodeDowngradeRefused = "downgrade_refused"
+)
+
+// codedError porte un code d'état avec l'erreur.
+type codedError struct {
+	code string
+	err  error
+}
+
+func (e *codedError) Error() string { return e.err.Error() }
+func (e *codedError) Unwrap() error { return e.err }
+
+func codeOf(err error) string {
+	var ce *codedError
+	if errors.As(err, &ce) {
+		return ce.code
+	}
+	return ""
+}
+
 // Bornes : un échec n'est retenté qu'après une heure, et trois fois au plus pour une même
 // version cible (au-delà, il faut changer la cible ou relancer l'agent).
 const (
@@ -41,11 +68,13 @@ const (
 	maxSigBytes     = 4 << 10
 	maxBinaryBytes  = 256 << 20
 	downloadTimeout = 10 * time.Minute
-	checkTimeout    = 3 * time.Minute
 	stateFile       = "update.json"
 	// DirName : dossier de travail sous le répertoire d'état.
 	DirName = "update"
 )
+
+// checkTimeout : délai du premier lancement du binaire téléchargé (variable pour les tests).
+var checkTimeout = 3 * time.Minute
 
 // Options règle le metteur à jour.
 type Options struct {
@@ -72,6 +101,8 @@ type Updater struct {
 	mu     sync.Mutex
 	status model.UpdateStatus
 	st     persisted
+	// downgradeSeen : dernière cible plus ancienne déjà signalée au journal (une fois par cible).
+	downgradeSeen string
 }
 
 // persisted : suivi d'une mise à jour, gardé d'un démarrage à l'autre.
@@ -80,6 +111,7 @@ type persisted struct {
 	From        string `json:"from"`
 	Phase       string `json:"phase"` // installing, failed, done
 	Error       string `json:"error,omitempty"`
+	Code        string `json:"code,omitempty"`
 	Attempts    int    `json:"attempts"`
 	LastAttempt int64  `json:"last_attempt"`
 }
@@ -101,7 +133,8 @@ func (u *Updater) Status() model.UpdateStatus {
 func (u *Updater) setStatus(s model.UpdateStatus) {
 	s.TS = time.Now().UnixMilli()
 	u.mu.Lock()
-	same := u.status.State == s.State && u.status.To == s.To && u.status.Error == s.Error && u.status.From == s.From
+	same := u.status.State == s.State && u.status.To == s.To && u.status.Error == s.Error && u.status.From == s.From &&
+		u.status.Code == s.Code
 	u.status = s
 	u.mu.Unlock()
 	if !same && u.o.OnStatus != nil {
@@ -140,7 +173,17 @@ func (u *Updater) Startup() {
 		u.status = model.UpdateStatus{State: StateFailed, From: u.o.Version, To: u.st.Target, Error: msg, TS: time.Now().UnixMilli()}
 		u.o.Log.Error("mise à jour non appliquée", "vers", u.st.Target, "err", msg)
 	case u.st.Phase == "failed":
-		u.status = model.UpdateStatus{State: StateFailed, From: u.o.Version, To: u.st.Target, Error: u.st.Error, TS: time.Now().UnixMilli()}
+		u.status = model.UpdateStatus{State: StateFailed, From: u.o.Version, To: u.st.Target, Error: u.st.Error,
+			Code: u.st.Code, TS: time.Now().UnixMilli()}
+		if u.st.Code == CodeBlockedBySecurity {
+			// Relance de l'agent après un blocage par l'antivirus : l'administrateur vient sans doute
+			// d'autoriser le dossier. Un nouvel essai part au prochain contact, au lieu d'attendre
+			// l'heure ; chaque relance en accorde un, jamais plus.
+			u.st.LastAttempt = 0
+			u.st.Attempts = min(u.st.Attempts, maxAttempts-1)
+			u.save()
+			u.o.Log.Info("mise à jour bloquée par un logiciel de sécurité : nouvel essai au prochain contact", "vers", u.st.Target)
+		}
 	}
 }
 
@@ -169,6 +212,23 @@ func (u *Updater) Want(ctx context.Context, target string, restart func()) {
 		return
 	case !u.o.Enabled:
 		u.setStatus(model.UpdateStatus{State: StateIdle, From: u.o.Version, To: target, Error: "mise à jour automatique coupée (auto_update: false)"})
+		return
+	}
+	// Revue A6 : la mise à jour automatique ne rétrograde jamais. Une cible plus ancienne (ou
+	// illisible) n'est posée que par une action update_agent approuvée (Prepare, plus bas).
+	if c, ok := CompareVersions(target, u.o.Version); !ok || c < 0 {
+		msg := fmt.Sprintf("cible %s plus ancienne que la version en place %s : rétrogradation refusée en mise à jour automatique (action update_agent approuvée seulement)", target, u.o.Version)
+		if !ok {
+			msg = fmt.Sprintf("cible %q ou version en place %q illisible : mise à jour automatique refusée", target, u.o.Version)
+		}
+		u.mu.Lock()
+		first := u.downgradeSeen != target
+		u.downgradeSeen = target
+		u.mu.Unlock()
+		if first {
+			u.o.Log.Warn("rétrogradation refusée", "cible", target, "version", u.o.Version)
+		}
+		u.setStatus(model.UpdateStatus{State: StateIdle, From: u.o.Version, To: target, Error: msg, Code: CodeDowngradeRefused})
 		return
 	}
 	u.mu.Lock()
@@ -216,17 +276,18 @@ func (u *Updater) Prepare(ctx context.Context, target string) error {
 	u.mu.Unlock()
 
 	err := u.prepare(ctx, target)
+	code := codeOf(err)
 	u.mu.Lock()
 	if err != nil {
-		u.st.Phase, u.st.Error = "failed", err.Error()
+		u.st.Phase, u.st.Error, u.st.Code = "failed", err.Error(), code
 	} else {
-		u.st.Phase, u.st.Error = "installing", ""
+		u.st.Phase, u.st.Error, u.st.Code = "installing", "", ""
 	}
 	u.save()
 	u.mu.Unlock()
 	if err != nil {
-		u.o.Log.Error("mise à jour refusée ou en échec", "vers", target, "err", err)
-		u.setStatus(model.UpdateStatus{State: StateFailed, From: u.o.Version, To: target, Error: err.Error()})
+		u.o.Log.Error("mise à jour refusée ou en échec", "vers", target, "code", code, "err", err)
+		u.setStatus(model.UpdateStatus{State: StateFailed, From: u.o.Version, To: target, Error: err.Error(), Code: code})
 		_ = os.RemoveAll(u.workDir())
 		return err
 	}
@@ -271,19 +332,22 @@ func (u *Updater) prepare(ctx context.Context, target string) error {
 	if !ok {
 		return fmt.Errorf("%s absent de SHA256SUMS", asset)
 	}
-	// version.txt, couvert par la signature quand build.sh l'inscrit dans SHA256SUMS : une
-	// publication d'une autre version est refusée avant de télécharger le binaire.
-	if vsum, ok := table["version.txt"]; ok {
-		v, err := u.fetch(ctx, "version.txt", 1024)
-		if err != nil {
-			return err
-		}
-		if got := sha256Hex(v); got != vsum {
-			return errors.New("somme de version.txt fausse")
-		}
-		if pv := strings.TrimSpace(string(v)); pv != target {
-			return fmt.Errorf("version publiée %s, cible %s : rien n'est posé", pv, target)
-		}
+	// version.txt, obligatoire dans SHA256SUMS signé (revue A6) : la version publiée est garantie
+	// par la signature, et une publication d'une autre version est refusée avant de télécharger le
+	// binaire. Une publication ancienne sans cette ligne est refusée.
+	vsum, ok := table["version.txt"]
+	if !ok {
+		return errors.New("version.txt absent de SHA256SUMS signé : version publiée non garantie, rien n'est posé")
+	}
+	v, err := u.fetch(ctx, "version.txt", 1024)
+	if err != nil {
+		return err
+	}
+	if got := sha256Hex(v); got != vsum {
+		return errors.New("somme de version.txt fausse")
+	}
+	if pv := strings.TrimSpace(string(v)); pv != target {
+		return fmt.Errorf("version publiée %s, cible %s : rien n'est posé", pv, target)
 	}
 
 	if err := os.MkdirAll(u.workDir(), 0o700); err != nil {
@@ -328,8 +392,8 @@ func (u *Updater) checkBinary(ctx context.Context, path, target string) error {
 	defer cancel()
 	out, err := exec.CommandContext(vctx, path, "version").Output()
 	if err != nil {
-		if vctx.Err() != nil {
-			return fmt.Errorf("le binaire téléchargé n'a pas répondu en %s (antivirus ?)", checkTimeout)
+		if b := u.blocked(vctx, path, err); b != nil {
+			return b
 		}
 		return fmt.Errorf("le binaire téléchargé ne s'exécute pas : %w", err)
 	}
@@ -340,9 +404,38 @@ func (u *Updater) checkBinary(ctx context.Context, path, target string) error {
 	defer cancel2()
 	cmd := exec.CommandContext(cctx, path, "check-config", "--config", u.o.ConfigPath)
 	if out, err := cmd.CombinedOutput(); err != nil {
+		if b := u.blocked(cctx, path, err); b != nil {
+			return b
+		}
 		return fmt.Errorf("la version %s refuse la conf en place : %s", target, lastLines(string(out), 3))
 	}
 	return nil
+}
+
+// blocked reconnaît un lancement empêché par un logiciel de sécurité : accès refusé (« fork/exec …
+// Accès refusé » de Norton), fichier retiré après le téléchargement (quarantaine), ou premier
+// lancement retenu au-delà du délai (Norton retient environ une minute un exécutable inconnu).
+// Rend l'erreur codée CodeBlockedBySecurity avec le remède, ou nil.
+func (u *Updater) blocked(runCtx context.Context, path string, err error) error {
+	why := ""
+	_, statErr := os.Stat(path)
+	switch {
+	case runCtx.Err() != nil:
+		why = fmt.Sprintf("son premier lancement n'a pas répondu en %s", checkTimeout)
+	case errors.Is(err, os.ErrPermission):
+		why = "accès refusé à son exécution"
+	case errors.Is(statErr, os.ErrNotExist):
+		why = "le fichier a disparu après le téléchargement (quarantaine)"
+	default:
+		return nil
+	}
+	remedy := "autoriser l'exécution depuis " + u.workDir() + " (montage noexec, SELinux, fapolicyd ou antivirus)"
+	if runtime.GOOS == "windows" {
+		remedy = "autoriser le dossier " + u.workDir() + `\ dans l'antivirus, ou lancer une fois le nouveau binaire en administrateur`
+	}
+	return &codedError{code: CodeBlockedBySecurity, err: fmt.Errorf(
+		"binaire téléchargé bloqué par un logiciel de sécurité (%s ; %v) : %s ; nouvel essai dans une heure, ou au prochain contact après une relance du service de l'agent",
+		why, err, remedy)}
 }
 
 func lastLines(s string, n int) string {

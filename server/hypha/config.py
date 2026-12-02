@@ -100,6 +100,9 @@ class Settings:
     # Notifications push (Web Push) : clé privée VAPID P-256 en base64url ; vide = canal push coupé.
     vapid_private_key: str = field(default="", repr=False)
     vapid_subject: str = ""         # contact VAPID (mailto: ou https:) ; défaut : HYPHA_PUBLIC_URL
+    # Plafonds d'ingestion par espace (SaaS, hors formule interne ; 0 = sans plafond) : voir CAPS.
+    caps: dict = field(default_factory=dict)
+    rum_app_events_per_day: int = 0     # par application RUM et par jour UTC (0 = sans plafond)
 
     @property
     def billing_enabled(self) -> bool:
@@ -122,6 +125,35 @@ class Settings:
     def cookie_secure(self) -> bool:
         # Un auto-hébergé servi en http simple (réseau local) ne recevrait jamais un cookie Secure.
         return not self.public_url.startswith("http://")
+
+
+# Plafonds quotidiens par espace (jour UTC) des signaux sans limite de formule, et des séries de
+# métriques actives (vues sur 24 h). Défauts fixés au moins 10 fois au-dessus du plus gros espace
+# mesuré en production le 01/12/2026 :
+#   points de métriques 44,4 M/j · contrôles 2,8 M/j · événements 170/j · processus 2,6 M/j ·
+#   connexions 4,9 M/j · conteneurs 32 k/j · paquets d'inventaire ≈ 0,2 M/j · requêtes DBM 38 k/j ·
+#   RUM 367/j au plus · séries actives 10 247 (15 553 en tout).
+# Les signaux rares (événements, conteneurs, DBM, RUM) gardent une marge plus large : un espace qui
+# en produit beaucoup plus que S33D reste légitime. Un plafond atteint : 402 `plan_limit` (l'agent
+# abandonne le lot), compté dans usage_daily.refused_rows, un événement de l'espace par jour.
+CAPS = {
+    "metric_points": ("HYPHA_CAP_METRIC_POINTS_PER_DAY", 450_000_000),
+    "checks": ("HYPHA_CAP_CHECKS_PER_DAY", 30_000_000),
+    "events": ("HYPHA_CAP_EVENTS_PER_DAY", 1_000_000),
+    "processes": ("HYPHA_CAP_PROCESSES_PER_DAY", 30_000_000),
+    "connections": ("HYPHA_CAP_CONNECTIONS_PER_DAY", 50_000_000),
+    "containers": ("HYPHA_CAP_CONTAINERS_PER_DAY", 20_000_000),
+    "inventory": ("HYPHA_CAP_INVENTORY_PER_DAY", 5_000_000),
+    "dbm_queries": ("HYPHA_CAP_DBM_PER_DAY", 2_000_000),
+    "rum_events": ("HYPHA_CAP_RUM_EVENTS_PER_DAY", 20_000_000),
+    "active_series": ("HYPHA_CAP_ACTIVE_SERIES", 200_000),
+}
+# Débit par clé d'ingestion, en requêtes par minute et PAR PROCESSUS de l'API (chaque worker uvicorn a
+# son seau). Production le 01/12/2026 : 973 requêtes/min au plus, toutes clés ensemble ; 6 000 tient
+# ce pic 6 fois même si un seul processus recevait tout. 429 : l'agent retente.
+# Auto-hébergé : 0 (un seul processus pour tout un parc derrière une clé), comme avant.
+INGEST_RATE_SAAS = 6000
+RUM_APP_EVENTS_PER_DAY = 5_000_000
 
 
 @lru_cache(maxsize=1)
@@ -173,7 +205,7 @@ def get_settings() -> Settings:
         synthetics_location=_env("HYPHA_SYNTHETICS_LOCATION", "fr-s33d"),
         # En SaaS, un test ou un webhook vers une adresse privée sonderait le réseau d'S33D.
         allow_private_targets=_bool("HYPHA_ALLOW_PRIVATE_TARGETS", mode == "selfhosted"),
-        ingest_rate_per_min=_int("HYPHA_INGEST_RATE_PER_MIN", 0),
+        ingest_rate_per_min=_int("HYPHA_INGEST_RATE_PER_MIN", INGEST_RATE_SAAS if mode == "saas" else 0),
         rum_rate_per_min=_int("HYPHA_RUM_RATE_PER_MIN", 120),
         llm_url=_env("HYPHA_LLM_URL").rstrip("/"),
         llm_model=_env("HYPHA_LLM_MODEL", "qwen3.5:35b"),
@@ -186,6 +218,8 @@ def get_settings() -> Settings:
         billing_open=mode == "saas" and _env("HYPHA_FACTURATION", "fermee").lower() in ("ouverte", "open"),
         vapid_private_key=_env("HYPHA_VAPID_PRIVATE_KEY"),
         vapid_subject=_env("HYPHA_VAPID_SUBJECT"),
+        caps={name: max(0, _int(env, default)) for name, (env, default) in CAPS.items()},
+        rum_app_events_per_day=max(0, _int("HYPHA_RUM_APP_EVENTS_PER_DAY", RUM_APP_EVENTS_PER_DAY)),
     )
 
 

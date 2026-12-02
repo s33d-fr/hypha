@@ -10,6 +10,9 @@ import unicodedata
 
 KINDS = ("restart_service", "start_service", "stop_service", "run_script", "update_agent")
 SERVICE_KINDS = ("restart_service", "start_service", "stop_service")
+# Gestes jamais proposés depuis une réponse de l'IA (ni retenus par service.proposals, ni acceptés
+# par POST /actions avec origin.explain) : l'arrêt d'un service se propose à la main.
+AI_REFUSED_KINDS = ("stop_service",)
 VERB_KIND = {"restart": "restart_service", "start": "start_service", "stop": "stop_service"}
 UNIT_RE = re.compile(r"^[A-Za-z0-9@._:\\-]{1,200}$")
 WIN_SERVICE_RE = re.compile(r"^[A-Za-z0-9_.\-$ ]{1,200}$")

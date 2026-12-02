@@ -97,6 +97,32 @@ type Sender struct {
 	dropped   atomic.Int64
 	lastOK    atomic.Int64
 	lastErr   atomic.Value // string
+	// secret : secret propre de l'agent (revue A4), présenté sur toutes les requêtes une fois reçu.
+	secret atomic.Value // string
+}
+
+// En-têtes de l'identité propre de l'agent (revue A4).
+const (
+	HeaderAgentSecret   = "X-Hypha-Agent-Secret"
+	HeaderAgentFeatures = "X-Hypha-Agent-Features"
+	// Features : ce que l'agent sait faire au-delà de la 0.15 ; le serveur n'émet un secret qu'à
+	// un agent qui le demande.
+	Features = "agent-secret, signed-actions"
+)
+
+// SetAgentSecret pose le secret propre présenté sur toutes les requêtes (vide : aucun).
+func (s *Sender) SetAgentSecret(v string) { s.secret.Store(v) }
+
+// AgentSecret rend le secret propre en usage (vide : aucun).
+func (s *Sender) AgentSecret() string {
+	v, _ := s.secret.Load().(string)
+	return v
+}
+
+func (s *Sender) setIdentity(h http.Header) {
+	if v := s.AgentSecret(); v != "" {
+		h.Set(HeaderAgentSecret, v)
+	}
 }
 
 type payload struct {
@@ -430,6 +456,7 @@ func (s *Sender) post(ctx context.Context, route string, gz []byte) (int, string
 	req.Header.Set("Content-Encoding", "gzip")
 	req.Header.Set("X-Hypha-Api-Key", s.o.APIKey)
 	req.Header.Set("User-Agent", "hypha-agent/"+s.o.Agent.Version)
+	s.setIdentity(req.Header)
 	resp, err := s.client.Do(req)
 	if err != nil {
 		return 0, "", err
@@ -507,6 +534,8 @@ func (s *Sender) Do(ctx context.Context, method, route string, body map[string]a
 	req.Header.Set("X-Hypha-Agent-Id", s.o.Agent.ID)
 	req.Header.Set("X-Hypha-Agent-Version", s.o.Agent.Version)
 	req.Header.Set("User-Agent", "hypha-agent/"+s.o.Agent.Version)
+	req.Header.Set(HeaderAgentFeatures, Features)
+	s.setIdentity(req.Header)
 	resp, err := s.client.Do(req)
 	if err != nil {
 		return 0, nil, err

@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"runtime"
+	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/actions"
@@ -26,10 +27,40 @@ var ErrRestart = errors.New("relance après mise à jour")
 
 // controlResponse : réponse de GET /api/v1/agent/control (§ 27).
 type controlResponse struct {
-	ServerTime    int64              `json:"server_time"`
-	TargetVersion *string            `json:"target_version"`
-	Actions       []actions.Action   `json:"actions"`
-	Synthetics    []synthetics.Test  `json:"synthetics"`
+	ServerTime    int64             `json:"server_time"`
+	TargetVersion *string           `json:"target_version"`
+	Actions       []actions.Action  `json:"actions"`
+	Synthetics    []synthetics.Test `json:"synthetics"`
+	// Revue A2 : clé d'approbation de l'organisation (absente d'un serveur 0.15.x).
+	SigningKey *actions.SigningKey `json:"signing_key"`
+	// Revue A4 : secret propre de l'agent, livré une seule fois (absent sinon).
+	AgentSecret string `json:"agent_secret"`
+}
+
+// agentSecretFile : secret propre de l'agent dans son dossier d'état (0600, ou SYSTEM et
+// Administrateurs seuls sous Windows).
+const agentSecretFile = "agent_secret"
+
+// loadAgentSecret relit le secret propre gardé, présenté ensuite sur toutes les requêtes.
+func (a *Agent) loadAgentSecret() {
+	if s, err := a.store.ReadText(agentSecretFile); err == nil && s != "" {
+		a.sender.SetAgentSecret(s)
+	}
+}
+
+// adoptAgentSecret garde le secret reçu, puis seulement le présente : un secret qu'on ne saurait
+// pas relire après une relance verrouillerait l'agent dehors une fois confirmé par le serveur.
+func (a *Agent) adoptAgentSecret(s string) {
+	s = strings.TrimSpace(s)
+	if s == "" || len(s) > 200 || strings.ContainsAny(s, " \t\r\n") {
+		return
+	}
+	if err := a.store.WriteSecret(agentSecretFile, []byte(s+"\n")); err != nil {
+		a.log.Error("secret propre reçu mais non gardé : non présenté (nouveau secret au prochain contact)", "err", err)
+		return
+	}
+	a.sender.SetAgentSecret(s)
+	a.log.Info("identité propre de l'agent reçue et gardée dans le dossier d'état", "fichier", a.store.Path(agentSecretFile))
 }
 
 // updateOffReason : motif qui interdit la mise à jour automatique ici (vide sinon).
@@ -60,6 +91,7 @@ func fileExists(p string) bool {
 // SNMP, inventaire.
 func (a *Agent) setupV04() error {
 	cfg := a.cfg
+	a.loadAgentSecret()
 	a.updateOff = updateOffReason(a.opt)
 	tr, err := sender.NewTransport(cfg.Proxy, cfg.TLSSkipVerify, cfg.TLSPin)
 	if err != nil {
@@ -70,7 +102,8 @@ func (a *Agent) setupV04() error {
 		ConfigPath: cfg.Path, Enabled: cfg.AutoUpdate, Disabled: a.updateOff, Log: a.log,
 		OnStatus: a.onUpdateStatus,
 	})
-	deps := actions.Deps{Report: a.reportAction, CheckService: a.checkServiceNow, Restart: a.requestRestart, UpdateOff: a.updateOff}
+	deps := actions.Deps{Report: a.reportAction, CheckService: a.checkServiceNow, Restart: a.requestRestart, UpdateOff: a.updateOff,
+		AgentID: a.agentID}
 	if a.updateOff == "" {
 		deps.Update = a.updater.Prepare
 	}
@@ -85,6 +118,7 @@ func (a *Agent) setupV04() error {
 		a.synth = synthetics.New(a.hostname, cfg.Synthetics.MaxConcurrent, func(r []model.SyntheticResult) {
 			a.sender.Post(sender.RouteSynthetics, map[string]any{"results": r}, nil)
 		}, func(s string) { a.status.Set("synthetics", s) }, a.log)
+		a.synth.SetAllowLinkLocal(cfg.Synthetics.AllowLinkLocal)
 		a.status.Set("synthetics", "ok")
 	} else {
 		a.status.Set("synthetics", "disabled")
@@ -187,6 +221,10 @@ func (a *Agent) controlCycle(ctx context.Context, now time.Time) {
 	case code == http.StatusNotFound:
 		a.controlFail(now, "absent : serveur sans canal de contrôle (antérieur à la 0.4.0)", 10*time.Minute)
 		return
+	case code == http.StatusForbidden && strings.Contains(string(body), "agent_secret"):
+		a.controlFail(now, "erreur : HTTP 403 (identité de l'agent refusée : secret absent ou faux ; "+
+			"Réglages › Agents › Réinitialiser l'identité si l'agent a perdu son dossier d'état)", 5*time.Minute)
+		return
 	case code == http.StatusUnauthorized || code == http.StatusForbidden:
 		a.controlFail(now, fmt.Sprintf("erreur : HTTP %d (clé refusée)", code), 5*time.Minute)
 		return
@@ -202,8 +240,11 @@ func (a *Agent) controlCycle(ctx context.Context, now time.Time) {
 	a.controlFails = 0
 	a.status.Set("control", "ok")
 	a.status.Clear("control")
-	if len(r.Actions) > 0 {
-		a.actions.Submit(r.Actions, r.ServerTime)
+	if r.AgentSecret != "" {
+		a.adoptAgentSecret(r.AgentSecret)
+	}
+	if len(r.Actions) > 0 || r.SigningKey != nil {
+		a.actions.Submit(r.Actions, r.ServerTime, r.SigningKey)
 	}
 	if a.synth != nil {
 		a.synth.Update(r.Synthetics)

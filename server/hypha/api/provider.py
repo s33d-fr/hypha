@@ -38,6 +38,16 @@ def _actor(k: ProviderKey) -> Principal:
 
 # ── espaces gérés ──────────────────────────────────────────────────────────────
 
+TAKE_INVITE = """
+    UPDATE users u SET sub = %s
+     WHERE u.sub = %s
+       AND EXISTS (SELECT 1 FROM memberships m WHERE m.user_id = u.id)
+       AND NOT EXISTS (SELECT 1 FROM memberships m JOIN orgs o ON o.id = m.org_id
+                        WHERE m.user_id = u.id AND o.managed_by IS DISTINCT FROM %s)
+    RETURNING u.id AS id
+"""
+
+
 class TenantBody(BaseModel):
     sub: str = Field(min_length=1, max_length=200)
     email: str | None = Field(None, max_length=320)
@@ -60,9 +70,10 @@ async def ensure_tenant(body: TenantBody, request: Request, k: ProviderKey = Dep
             await conn.execute("SELECT pg_advisory_xact_lock(7268053, hashtext(%s))", (f"{k.org_id}:{body.sub}",))
             user = await fetch_one(conn, "SELECT id FROM users WHERE sub = %s", (body.sub,))
             if user is None and email:
-                # Invité par e-mail avant sa première connexion : le compte réservé prend le vrai sujet.
-                user = await fetch_one(conn, "UPDATE users SET sub = %s WHERE sub = %s RETURNING id",
-                                       (body.sub, "invite:" + email))
+                # Invité par e-mail avant sa première connexion : le compte réservé prend le vrai sujet,
+                # seulement si chaque espace qui l'a invité est géré par ce fournisseur. Sinon un compte
+                # neuf : une clé « provider » ne s'approprie jamais l'invitation d'un autre espace.
+                user = await fetch_one(conn, TAKE_INVITE, (body.sub, "invite:" + email, k.org_id))
             if user is None:
                 user = await fetch_one(conn, """
                     INSERT INTO users (sub, email, name) VALUES (%s, %s, %s)

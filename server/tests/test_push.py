@@ -21,6 +21,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from hypha.api.settings_routes import validate_channel  # noqa: E402
 from hypha.app import create_app  # noqa: E402
+from hypha.auth import accounts  # noqa: E402
 from hypha.config import get_settings  # noqa: E402
 from hypha.monitors.notify import Notice  # noqa: E402
 from hypha.push import service, webpush  # noqa: E402
@@ -372,7 +373,8 @@ def client(monkeypatch):
     db = RouteDB()
     set_runtime(Runtime(settings=get_settings(), db=db))
     c = TestClient(create_app(), raise_server_exceptions=True)
-    c.cookies.set("hypha_session", SESSION)
+    c.cookies.set(accounts.session_cookie_name(get_settings()), SESSION)
+    c.headers["Origin"] = get_settings().public_url        # écritures de l'interface : même origine
     c.db = db
     yield c
     set_runtime(None)

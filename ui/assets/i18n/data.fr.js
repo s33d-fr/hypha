@@ -1100,4 +1100,18 @@ export default {
   'dash.cat.missing': 'Ce serveur ne propose pas encore de catalogue (version antérieure à la 0.5.0).',
   'dash.cat.widgets_one': '{n} widget',
   'dash.cat.widgets_other': '{n} widgets',
+  // Revue de sécurité (A2, A3, A4, antivirus)
+  'fleet.upd.blocked': "bloquée par l’antivirus",
+  'fleet.upd.downgrade': "rétrogradation refusée",
+  'fleet.av.title_one': "{n} agent : mise à jour bloquée par un logiciel de sécurité",
+  'fleet.av.title_other': "{n} agents : mise à jour bloquée par un logiciel de sécurité",
+  'fleet.av.remedy': "Le premier lancement du nouveau binaire a été refusé ou retenu. Autorisez le dossier C:\\ProgramData\\Hypha\\update\\ dans l’antivirus, ou lancez une fois le nouveau binaire en administrateur, puis redémarrez le service HyphaAgent : un nouvel essai part aussitôt (sinon dans l’heure).",
+  'fleet.av.doc': "Documentation : antivirus et mise à jour automatique",
+  'fleet.cap.signed': "actions signées",
+  'fleet.identity.confirmed': "identité propre",
+  'fleet.identity.confirmed_help': "L’agent présente son secret propre : le serveur refuse toute requête qui se fait passer pour lui.",
+  'fleet.identity.reset': "Réinitialiser l’identité",
+  'fleet.identity.reset_help': "Pour un agent réinstallé qui a perdu son dossier d’état : efface l’empreinte de son secret propre.",
+  'fleet.identity.reset_text': "L’empreinte du secret propre de cet agent est effacée. Il en recevra un nouveau à son prochain contact ; d’ici là, toute requête qui porte son identifiant est acceptée. À faire seulement pour un agent réinstallé, ou dont l’identité a été prise par un autre.",
+  'fleet.identity.reset_done': "Identité réinitialisée : nouveau secret au prochain contact de l’agent",
 };

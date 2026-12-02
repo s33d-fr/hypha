@@ -64,11 +64,11 @@ Depuis la page Journaux, **Exclure ces lignes** préremplit un filtre avec la re
 
 ## Masquage des données sensibles
 
-Appliqué à l'arrivée, avant l'écriture, sur le message et les attributs texte. Une donnée masquée devient `[masqué:<règle>]`.
+Appliqué à l'arrivée, avant l'écriture, sur le message et les attributs texte des journaux, et sur les autres données qui peuvent porter un secret : ligne de commande des processus, message, ressource et attributs des spans, texte des requêtes des bases (DBM), adresse, nom et attributs des événements RUM, titre et texte des événements, sortie des actions à distance. Le contexte envoyé au modèle (explication, post-mortem) passe aussi par les règles actives, données anciennes comprises. Hors journaux, une règle s'applique sans sa portée, qui est une requête de journaux. Une donnée masquée devient `[masqué:<règle>]`.
 
 | Règle | Ce qu'elle masque | État d'un espace neuf |
 |---|---|---|
-| `secrets` | jetons Bearer, `password=…`, clés AWS, GitHub, Slack, clés HYPHA, JWT, clés privées PEM | active |
+| `secrets` | jetons Bearer, `password=…`, mots de passe en argument (`--password …`, `mysql -p…`, `sshpass -p`, `redis-cli -a`) ou dans une URL (`postgresql://compte:…@hôte`), clés AWS, GitHub, Slack, clés HYPHA, JWT, clés privées PEM | active |
 | `credit_card` | numéros de carte (contrôle de Luhn) | proposée |
 | `iban` | IBAN | proposée |
 | `email` | adresses e-mail | proposée |
@@ -77,6 +77,8 @@ Appliqué à l'arrivée, avant l'écriture, sur le message et les attributs text
 | `fr_nir` | numéros de sécurité sociale | proposée |
 
 Un administrateur active les règles et vérifie un texte d'essai dans **Réglages › Journaux**.
+
+Une règle propre se décrit par une expression régulière, exécutée par le moteur RE2 en temps linéaire : aucune ligne, si longue soit-elle, ne ralentit la réception. RE2 n'a ni renvoi (`\1`) ni regard avant ou arrière (`(?=…)`, `(?<=…)`), et ses `\w`, `\d` et `\b` ne reconnaissent que l'ASCII. Une expression refusée l'est à l'enregistrement, avec la raison ; une règle déjà enregistrée qui ne se compile plus est ignorée et signalée par un événement (source `hypha`). Les expressions des assertions des tests synthétiques suivent le même moteur, celui de l'agent.
 
 ## Métriques tirées des journaux
 

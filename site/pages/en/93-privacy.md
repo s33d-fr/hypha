@@ -26,7 +26,7 @@ When self-hosting (Libre plan), S33D receives no data: everything stays on the c
 |---|---|---|---|
 | Account: identifier, email address, name, last sign-in date | create and secure access, link to workspaces | performance of the contract | as long as the account exists; erasure on request |
 | Workspaces: membership, role, invitations | manage rights within a workspace | performance of the contract | as long as the workspace exists |
-| Session: `hypha_session` cookie, IP address and browser of the session | keep you signed in | performance of the contract | 7 days |
+| Session: `__Host-hypha_session` cookie, IP address and browser of the session | keep you signed in | performance of the contract | 7 days |
 | Audit log: author, action, object, date, IP address | security, proof of changes | legitimate interest | 13 months |
 | Billing: company name, billing email, country, VAT number, subscription, usage, invoices | bill paid plans | performance of the contract, legal obligation | 10 years for accounting records |
 | Exchanges with support | answer requests | performance of the contract, legitimate interest | 3 years after the last exchange |
@@ -93,7 +93,7 @@ S33D encrypts exchanges (HTTPS), only keeps the fingerprint of API keys, records
 
 | Name | Type | Purpose | Duration |
 |---|---|---|---|
-| `hypha_session` | cookie, necessary | sign-in to the interface | 7 days |
+| `__Host-hypha_session` (`hypha_session` on a self-hosted server without HTTPS) | cookie, necessary | sign-in to the interface | 7 days |
 | `hypha_oidc` | cookie, necessary | protect sign-in with the S33D account | 10 minutes |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | local storage | chosen language, theme, menu and refresh | until you clear them |
 | `hypha_rum_sid` | session storage | interface performance measurement | 30 minutes of inactivity, and closing the tab |

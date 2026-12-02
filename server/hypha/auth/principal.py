@@ -12,7 +12,7 @@ from ..db import fetch_one
 from ..errors import ApiError, forbidden, unauthenticated
 from ..runtime import rt
 from ..util import KEY_RE, key_hash
-from .accounts import COOKIE_NAME, first_membership
+from .accounts import first_membership, session_cookie_name
 
 ROLE_RANK = {"viewer": 1, "member": 2, "admin": 3, "owner": 4}
 APP_KEY_DEFAULT_ROLE = "member"     # clé `app` créée en ligne de commande, sans auteur
@@ -153,7 +153,7 @@ async def authenticate(request: Request) -> Principal:
     key = request.headers.get("x-hypha-app-key")
     if key:
         return await _from_app_key(key.strip())
-    sid = request.cookies.get(COOKIE_NAME)
+    sid = request.cookies.get(session_cookie_name(rt().settings))
     if sid and len(sid) <= 100:
         principal = await _from_session(sid)
         if principal:
@@ -188,3 +188,14 @@ async def admin(request: Request) -> Principal:
 
 async def owner(request: Request) -> Principal:
     return await _need(request, "owner")
+
+
+async def admin_session(request: Request) -> Principal:
+    """Administrateur en session interactive (revue A3) : approuver ou rejeter une action, poser la
+    version cible de la flotte, régler l'approbation, réinitialiser l'identité d'un agent. Aucune clé
+    d'application ni de fournisseur, même créée par un administrateur."""
+    p = await _need(request, "admin")
+    if p.app_key_id is not None or p.session_id is None:
+        raise forbidden("session interactive requise : une clé d'application ne peut pas faire ce geste",
+                        "session_required")
+    return p

@@ -127,12 +127,42 @@ def jsonb_path(obj, path: list[str]):
 
 def like_matcher(pattern_parts: list[str], anchored: bool) -> Callable[[str], bool]:
     """Motif LIKE issu d'une valeur à `*` : les parties sont littérales, `*` vaut toute suite (sauts
-    de ligne compris). Ancré : la chaîne entière (fullmatch, car `$` tolère un saut de ligne final,
-    LIKE non) ; non ancré : les parties dans l'ordre, n'importe où (LIKE '%…%')."""
-    rx = re.compile(".*".join(re.escape(p) for p in pattern_parts), re.S)
-    if anchored:
-        return lambda s: rx.fullmatch(s) is not None
-    return lambda s: rx.search(s) is not None
+    de ligne compris). Ancré : la chaîne entière ; non ancré : les parties dans l'ordre, n'importe où
+    (LIKE '%…%').
+
+    Recherche des parties dans l'ordre, la plus à gauche à chaque fois (juste pour un motif qui n'a
+    que `*`), en temps linéaire : l'ancienne expression `a.*b.*c…` revenait en arrière sur chaque
+    étoile, et un motif à nombreuses étoiles (filtre, portée d'une règle de masquage, métrique de
+    journaux, toutes saisies par une organisation) pouvait bloquer l'ingestion de tout le processus."""
+    parts = list(pattern_parts)
+    if not anchored:
+        needles = [p for p in parts if p]
+
+        def unanchored(s: str) -> bool:
+            pos = 0
+            for n in needles:
+                i = s.find(n, pos)
+                if i < 0:
+                    return False
+                pos = i + len(n)
+            return True
+        return unanchored
+    if len(parts) == 1:
+        only = parts[0]
+        return lambda s: s == only
+    first, last, middle = parts[0], parts[-1], [p for p in parts[1:-1] if p]
+
+    def anchored_match(s: str) -> bool:
+        if len(s) < len(first) + len(last) or not s.startswith(first) or not s.endswith(last):
+            return False
+        pos, end = len(first), len(s) - len(last)
+        for n in middle:
+            i = s.find(n, pos, end)
+            if i < 0:
+                return False
+            pos = i + len(n)
+        return True
+    return anchored_match
 
 
 # ── compilation ────────────────────────────────────────────────────────────────

@@ -27,6 +27,24 @@ export function actionLabel(a, hostname) {
 
 export function isFinal(status) { return FINAL.includes(status); }
 
+// Geste tiré d'une explication de l'IA (proposition marquée, ou origine `explain`).
+export function fromAi(a) { return !!(a && (a.proposed_by_ai || (a.origin && a.origin.explain))); }
+
+// Ce que l'on approuve, tel quel : hôte, geste, cible exacte (unité, service, script), origine.
+export function gestureDetails(a, hostname) {
+  const host = hostname || (a && (a.hostname || (a.host && a.host.hostname))) || (a && a.host_id !== undefined && a.host_id !== null ? '#' + a.host_id : '-');
+  const kind = a && ACTION_KINDS.includes(a.kind) ? a.kind : 'unknown';
+  return h('dl', { class: 'kv' },
+    h('dt', t('col.host')), h('dd', h('b', host)),
+    h('dt', t('act.f.kind')), h('dd', t('act.kind.' + kind)),
+    h('dt', t('act.f.target')), h('dd', h('span', { class: 'mono small' }, actionTarget(a) || '-')),
+    h('dt', t('act.col.origin')), h('dd', fromAi(a) ? h('span', { class: 'badge info' }, icon('spark', 11), t('act.origin.ai_full')) : t('act.origin.manual')));
+}
+
+export function aiWarning(a) {
+  return fromAi(a) ? h('div', { class: 'callout warn' }, icon('warn', 16), h('span', { class: 'small' }, t('act.ai_warning'))) : null;
+}
+
 export function actionStatusBadge(status) {
   const map = {
     pending_approval: 'warn', approved: 'info', sent: 'info', running: 'info',
@@ -49,7 +67,8 @@ function actionErrorText(e) {
   return errorMessage(e);
 }
 
-// Crée l'action ; un administrateur l'approuve aussitôt (« valider d'un clic »).
+// Crée l'action ; un administrateur l'approuve aussitôt (« valider d'un clic »), sauf si
+// l'organisation exige l'approbation par une autre personne : le geste attend alors, sans erreur.
 export async function createAction(me, body) {
   const created = await post('/actions', body);
   const a = created && created.action ? created.action : created;
@@ -59,7 +78,8 @@ export async function createAction(me, body) {
       const ap = await post('/actions/' + encodeURIComponent(a.id) + '/approve', {});
       return (ap && ap.action) || ap || a;
     } catch (e) {
-      a._approveError = e;
+      if (e && e.code === 'four_eyes_required') a._awaitingOther = true;
+      else a._approveError = e;
       return a;
     }
   }
@@ -112,7 +132,7 @@ export function actionTracker(action, opts = {}) {
     if (a0 && a1 && a1 >= a0) meta.push(t('act.meta.took', { d: fmtDuration(a1 - a0) }));
     if (cur.exit_code !== null && cur.exit_code !== undefined) meta.push(t('act.meta.exit', { n: cur.exit_code }));
     if (meta.length) el.appendChild(h('div', { class: 'xsmall muted' }, meta.join(' · ')));
-    if (st === 'pending_approval') el.appendChild(h('div', { class: 'callout mt-2' }, icon('info', 16), h('span', { class: 'small' }, t('act.waiting_approval'))));
+    if (st === 'pending_approval') el.appendChild(h('div', { class: 'callout mt-2' }, icon('info', 16), h('span', { class: 'small' }, t(cur._awaitingOther ? 'act.waiting_other' : 'act.waiting_approval'))));
     if (cur._approveError) el.appendChild(h('div', { class: 'callout crit mt-2' }, icon('warn', 16), h('span', { class: 'small' }, t('act.err.approve') + ' ' + actionErrorText(cur._approveError))));
     if (st === 'expired') el.appendChild(h('div', { class: 'callout warn mt-2' }, icon('clock', 16), h('span', { class: 'small' }, t('act.expired_text'))));
     const out = typeof cur.output === 'string' ? cur.output : '';
@@ -132,7 +152,13 @@ export function actionTracker(action, opts = {}) {
     try {
       const r = await get('/actions/' + encodeURIComponent(cur.id), null, { signal: opts.signal });
       const next = (r && r.action) || r;
-      if (next && typeof next === 'object') { const ae = cur._approveError; cur = Object.assign({}, next); if (ae && cur.status === 'pending_approval') cur._approveError = ae; }
+      if (next && typeof next === 'object') {
+        const ae = cur._approveError;
+        const other = cur._awaitingOther;
+        cur = Object.assign({}, next);
+        if (ae && cur.status === 'pending_approval') cur._approveError = ae;
+        if (other && cur.status === 'pending_approval') cur._awaitingOther = true;
+      }
       draw();
       if (opts.onUpdate) opts.onUpdate(cur);
     } catch (e) {
@@ -159,10 +185,8 @@ export function confirmAndRun(me, spec) {
   const body = h('div', { class: 'col gap-3' },
     h('div', { class: 'act-confirm' }, icon(spec.kind === 'run_script' ? 'play' : 'refresh', 18), h('div', h('b', label),
       h('div', { class: 'small text-2' }, t('act.kind.' + spec.kind)))),
-    h('dl', { class: 'kv' },
-      h('dt', t('col.host')), h('dd', h('b', spec.hostname || (spec.host_id !== undefined ? '#' + spec.host_id : '-'))),
-      h('dt', t('act.f.kind')), h('dd', t('act.kind.' + spec.kind)),
-      h('dt', t('act.f.target')), h('dd', h('span', { class: 'mono small' }, actionTarget(spec) || '-'))),
+    gestureDetails(spec, spec.hostname),
+    aiWarning(spec),
     h('label', { class: 'field' }, h('span', { class: 'lbl' }, t('act.f.reason')), reason),
     h('div', { class: 'callout' }, icon('shield', 16), h('span', { class: 'small' }, t(admin ? 'act.confirm_admin' : 'act.confirm_member'))),
     err);

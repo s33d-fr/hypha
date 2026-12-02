@@ -14,7 +14,7 @@ hôte refusé n'actualise pas `last_seen`, il ne prend donc la place de personne
 import logging
 from datetime import datetime, timezone
 
-from .db import fetch_one
+from .db import fetch_all, fetch_one
 from .errors import ApiError
 from .plans import MB, OrgPlan, get_plan
 from .util import TTLCache
@@ -128,6 +128,172 @@ async def admit_ingest(conn, org_id: int, what: str, count: int, usage) -> None:
                     f"Formule {_name(plan)} : {cap // MB} Mo de journaux et de traces par jour, atteints "
                     f"({used // MB} Mo reçus aujourd'hui) ; envois refusés jusqu'à minuit UTC. Ajoutez des "
                     f"filtres d'exclusion (Réglages › Journaux) ou {UPGRADE}.", cap, plan.code)
+
+
+# ── plafonds quotidiens des autres signaux (revue de sécurité du 01/12/2026, C3) ─
+# Protection du service commun, pas une limite commerciale : SaaS seulement, hors formule interne
+# (l'espace de S33D n'a aucun quota) ; l'auto-hébergé n'en a aucun. Valeurs : config.CAPS.
+
+DAILY_LABELS = {
+    "metric_points": "points de métriques", "checks": "résultats de contrôles", "events": "événements",
+    "processes": "lignes de processus", "connections": "lignes de connexions réseau",
+    "containers": "lignes de conteneurs", "inventory": "paquets d'inventaire", "dbm_queries": "requêtes DBM",
+    "rum_events": "événements RUM",
+}
+_usage_db = TTLCache(30)          # (org, jour) → ligne usage_daily du jour
+_reported: dict = {}              # (org, plafond, jour) → déjà signalé par ce processus
+
+
+def _capped(plan: OrgPlan) -> bool:
+    return plan.code not in (None, "interne")
+
+
+async def _usage_row(conn, org_id: int, day) -> dict:
+    key = (org_id, day)
+    row = _usage_db.get(key)
+    if row is None:
+        row = await fetch_one(conn, "SELECT * FROM usage_daily WHERE org_id = %s AND day = %s", (org_id, day)) or {}
+        _usage_db.set(key, row)
+    return row
+
+
+async def report_cap(org_id: int, quota: str, title: str, text: str) -> None:
+    """Journal (une fois par jour et par processus) et événement de l'espace (une fois par jour), écrit
+    hors de la transaction de la requête : le refus l'annule."""
+    from .runtime import rt
+    from .system_events import once_a_day
+    day = _today()
+    if _reported.get((org_id, quota)) == day:
+        return
+    _reported[(org_id, quota)] = day
+    log.warning("plafond %s atteint pour l'espace %s : %s", quota, org_id, text)
+    try:
+        async with rt().db.writer(timeout=3) as c:
+            await once_a_day(c, org_id, "quota_reached", f"quota:{quota}:{day.isoformat()}", title, text)
+    except Exception as e:
+        log.warning("événement de plafond non écrit (org %s, %s) : %s", org_id, quota, e)
+
+
+async def admit_daily(conn, org_id: int, signal: str, count: int, usage) -> None:
+    """Refuse (402) un lot de `count` lignes du signal quand l'espace a atteint son plafond du jour."""
+    from .runtime import rt
+    settings = rt().settings
+    cap = settings.caps.get(signal, 0)
+    if count <= 0 or cap <= 0 or not settings.saas:
+        return
+    plan = await get_plan(org_id, conn)
+    if not _capped(plan):
+        return
+    day = _today()
+    used = int((await _usage_row(conn, org_id, day)).get(signal) or 0) + usage.pending_count(org_id, day, signal)
+    if used < cap:
+        return
+    usage.add(org_id, refused_rows=count)
+    label = DAILY_LABELS.get(signal, signal)
+    detail = (f"Plafond de {cap} {label} par jour atteint ({used} reçus aujourd'hui) : envois refusés jusqu'à "
+              f"minuit UTC. Ce plafond protège le service commun ; écrivez à contact@s33d.fr s'il gêne un "
+              f"usage normal.")
+    await report_cap(org_id, signal, f"Plafond quotidien atteint : {label}", detail)
+    raise PlanLimit(f"daily_{signal}", detail, cap, plan.code)
+
+
+# Séries actives : vues dans les dernières 24 h (last_seen n'est touché qu'une fois par heure et par
+# processus : la fenêtre d'un jour les compte toutes). Les séries plus anciennes ne sont jamais purgées.
+ACTIVE_SERIES_SQL = "SELECT count(*) AS n FROM metric_series WHERE org_id = %s AND last_seen > now() - interval '1 day'"
+EXISTING_SERIES_SQL = """
+    SELECT name, tags_hash FROM metric_series WHERE org_id = %s AND name = ANY(%s::text[]) AND tags_hash = ANY(%s::bytea[])
+"""
+SERIES_COUNT_TTL_S = 60
+_series_count: dict = {}          # org → [séries actives estimées, lues à (monotonic)]
+
+
+async def refuse_new_series(conn, runtime, org_id: int, specs: list[tuple]) -> tuple[set[int], int]:
+    """(indices des entrées du lot refusées, nombre de séries refusées) par le plafond de séries
+    actives de l'espace ; `specs` : (nom, type, unité, étiquettes). Seules les CRÉATIONS sont
+    refusées, les séries connues passent toujours. À appeler par la route, pour l'organisation de la
+    clé, avant Store.resolve_series (jamais dans Store : il sert aussi d'autres espaces)."""
+    import time
+    from .util import tags_hash
+    cap = runtime.settings.caps.get("active_series", 0)
+    if cap <= 0 or not runtime.settings.saas or not specs:
+        return set(), 0
+    plan = await get_plan(org_id, conn)
+    if not _capped(plan):
+        return set(), 0
+    unseen: dict = {}
+    for i, (name, _type, _unit, tags) in enumerate(specs):
+        k = (org_id, name, tags_hash(tags))
+        if k not in runtime.series:
+            unseen.setdefault(k, []).append(i)
+    if not unseen:
+        return set(), 0
+    now = time.monotonic()
+    entry = _series_count.get(org_id)
+    if entry is None or now - entry[1] > SERIES_COUNT_TTL_S:
+        row = await fetch_one(conn, ACTIVE_SERIES_SQL, (org_id,))
+        entry = _series_count[org_id] = [int((row or {}).get("n") or 0), now]
+    if entry[0] + len(unseen) <= cap:
+        entry[0] += len(unseen)          # estimation haute : une série connue hors cache compte aussi
+        return set(), 0
+    # Près du plafond : une série déjà en base (cache vide après un redémarrage) n'est pas une création.
+    keys = list(unseen)
+    rows = await fetch_all(conn, EXISTING_SERIES_SQL, (org_id, sorted({k[1] for k in keys}), [k[2] for k in keys]))
+    existing = {(org_id, r["name"], bytes(r["tags_hash"])) for r in rows}
+    new = [k for k in keys if k not in existing]
+    room = max(0, cap - entry[0])
+    entry[0] += min(room, len(new))
+    refused = new[room:]
+    return {i for k in refused for i in unseen[k]}, len(refused)
+
+
+async def series_refused(org_id: int, n_series: int, n_points: int, usage) -> None:
+    from .runtime import rt
+    cap = rt().settings.caps.get("active_series", 0)
+    usage.add(org_id, refused_series=n_series, refused_rows=n_points)
+    await report_cap(org_id, "active_series", "Plafond de séries de métriques atteint",
+                     f"Plafond de {cap} séries de métriques actives (vues sur 24 h) atteint : les nouvelles séries "
+                     f"sont refusées (aujourd'hui au moins {n_series}), les séries connues continuent. Une étiquette "
+                     f"à valeurs uniques (identifiant de requête, horodatage) en crée souvent sans fin.")
+
+
+# ── RUM : plafond quotidien par application (C5) ───────────────────────────────
+
+_rum_app_db = TTLCache(30)        # (application, jour) → événements déjà comptés en base
+
+
+async def rum_app_today(conn, app_id: int, rum_pending: dict) -> int:
+    day = _today()
+    stored = _rum_app_db.get((app_id, day))
+    if stored is None:
+        row = await fetch_one(conn, "SELECT events FROM rum_app_daily WHERE app_id = %s AND day = %s", (app_id, day))
+        stored = int((row or {}).get("events") or 0)
+        _rum_app_db.set((app_id, day), stored)
+    pending = sum(v[0] for (a, _o, d), v in rum_pending.items() if a == app_id and d == day)
+    return stored + pending
+
+
+async def admit_rum_app(conn, app: dict, count: int, usage, rum_pending: dict) -> None:
+    """Refuse (402) un envoi RUM quand l'application a atteint son plafond du jour."""
+    from .runtime import rt
+    settings = rt().settings
+    cap = settings.rum_app_events_per_day
+    if count <= 0 or cap <= 0 or not settings.saas:
+        return
+    plan = await get_plan(app["org_id"], conn)
+    if not _capped(plan):
+        return
+    used = await rum_app_today(conn, app["id"], rum_pending)
+    if used < cap:
+        return
+    day = _today()
+    entry = rum_pending.setdefault((app["id"], app["org_id"], day), [0, 0])
+    entry[1] += count
+    usage.add(app["org_id"], refused_rows=count)
+    name = app.get("name") or f"#{app['id']}"
+    detail = (f"Plafond de {cap} événements RUM par jour atteint pour l'application « {name} » : envois refusés "
+              f"jusqu'à minuit UTC.")
+    await report_cap(app["org_id"], f"rum_app:{app['id']}", f"Plafond RUM atteint : {name}", detail)
+    raise PlanLimit("rum_app_events_per_day", detail, cap, plan.code)
 
 
 # ── tests synthétiques publics ─────────────────────────────────────────────────

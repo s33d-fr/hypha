@@ -7,15 +7,15 @@ formes « clé=valeur » (password=…, Authorization: Bearer …), seule la val
 Règles livrées (`builtin`) : `secrets`, `iban`, `fr_nir`, `credit_card`, `phone_fr`, `email`,
 `ipv4_public`, essayées dans cet ordre (un IBAN ou un NIR ne doit pas être pris pour une carte).
 Les cartes passent la clé de Luhn, les IBAN le modulo 97, les NIR leur clé de contrôle, les IPv4
-le caractère public de l'adresse. Une organisation créée après la migration 006 reçoit `secrets`
-active ; les autres règles, et toutes celles d'une organisation plus ancienne, sont posées inactives.
+le caractère public de l'adresse. Toute organisation reçoit `secrets` active (même antérieure à la
+migration 006, depuis la 016) ; les autres règles sont posées inactives.
 
 Coût : chaque règle a un test préalable bon marché (une sous-chaîne ou une expression courte) ;
 les attributs ne sont décodés que si une règle reconnaît quelque chose dans leur JSON brut.
 
-Expression propre d'une organisation : refusée si elle porte des répétitions imbriquées
-(`(a+)+`) ou des renvois (`\\1`), qui peuvent bloquer l'ingestion de tout le processus. Risque
-restant : une alternance ambiguë sous répétition (`(a|a)*`) n'est pas détectée.
+Expression propre d'une organisation : compilée par RE2 (temps linéaire, voir compile_pattern) ;
+une expression que RE2 refuse est refusée à l'enregistrement (400) et, déjà en base, ignorée à
+l'ingestion avec un événement de l'organisation.
 """
 import ipaddress
 import json
@@ -157,11 +157,25 @@ _HPH_RE = re.compile(r"\bhph_[0-9A-Za-z]{40}\b")
 _JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*")
 _PEM_RE = re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----[\s\S]{0,10000}?"
                      r"(?:-----END (?:[A-Z0-9]+ )*PRIVATE KEY-----|\Z)")
+# Lignes de commande (processus, journaux de tâches) : mot de passe en argument séparé, mysql -p…,
+# sshpass -p, redis-cli -a, et mot de passe d'une URL (postgresql://compte:secret@hôte).
+_URL_CRED_RE = re.compile(r"\b[A-Za-z][A-Za-z0-9+.\-]{1,30}://[^\s:/?#@]{1,200}:(?P<v>[^\s/?#@]{1,300})@")
+_PASS_ARG_RE = re.compile(r"(?i)(?:^|\s)--?(?:password|passwd|pass|pwd|secret|token|api-key|apikey)\s+"
+                          r"(?P<v>[^\s\-][^\s]{0,300})")
+_MYSQL_P_RE = re.compile(r"\b(?:mysql|mysqldump|mysqladmin|mysqlimport|mysqlcheck|mysqlpump|mariadb|mariadb-dump"
+                         r"|mariadb-admin)\b[^\n]{0,400}?\s-p(?P<v>[^\s\-][^\s]{0,200})")
+_SSHPASS_RE = re.compile(r"\bsshpass\s+-p\s*(?P<v>[^\s\-][^\s]{0,200})")
+_REDIS_A_RE = re.compile(r"\bredis-cli\b[^\n]{0,300}?\s-a\s+(?P<v>[^\s\-][^\s]{0,200})")
 # (mots qui doivent figurer, cherchés en minuscules ?, expression)
 _SECRET_PARTS = [
     (("authoriz",), True, _AUTH_RE),
     (("bearer",), True, _BEARER_RE),
     (("pass", "pwd", "secret", "token", "key"), True, _KV_RE),
+    (("pass", "pwd", "secret", "token", "key"), True, _PASS_ARG_RE),
+    (lambda t: "@" in t and "://" in t, False, _URL_CRED_RE),     # une URL seule ne coûte rien
+    (("mysql", "mariadb"), True, _MYSQL_P_RE),
+    (("sshpass",), True, _SSHPASS_RE),
+    (("redis-cli",), True, _REDIS_A_RE),
     (("AKIA", "ASIA"), False, _AWS_RE),
     (("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"), False, _GH_RE),
     (("xox",), False, _SLACK_RE),
@@ -170,7 +184,8 @@ _SECRET_PARTS = [
     (("PRIVATE KEY",), False, _PEM_RE),
 ]
 _SECRET_WORDS = ("pass", "pwd", "secret", "token", "key", "authoriz", "bearer", "cookie", "akia", "asia", "ghp_",
-                 "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "xox", "hph_", "eyj")
+                 "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "xox", "hph_", "eyj", "://", "mysql", "mariadb",
+                 "redis-cli")
 SECRET_KEY_RE = re.compile(r"(?i)^(?:password|passwd|passphrase|pwd|secret|client_secret|api[_-]?key|apikey"
                            r"|access[_-]?key|secret[_-]?key|access[_-]?token|refresh[_-]?token|auth[_-]?token|token"
                            r"|private[_-]?key|authorization|proxy-authorization|cookie|set-cookie|x-hypha-api-key"
@@ -189,9 +204,16 @@ def _prev(text: str, start: int) -> str:
     return text[start - 1] if start > 0 else " "
 
 
-def secrets_hint(text: str) -> bool:
-    low = text.lower()
-    return any(w in low for w in _SECRET_WORDS)
+_RAW_WORDS = tuple(w for w in _SECRET_WORDS if w != "://")
+
+
+def secrets_raw_hint(raw: str) -> bool:
+    """Test préalable du JSON brut des attributs : une URL seule (référent, adresse appelée) ne fait
+    pas décoder les attributs, seulement une URL qui porte un mot de passe."""
+    low = raw.lower()
+    if any(w in low for w in _RAW_WORDS):
+        return True
+    return "@" in raw and "://" in raw and _URL_CRED_RE.search(raw) is not None
 
 
 def _secrets_spans(text: str):
@@ -204,7 +226,10 @@ def _secrets_spans(text: str):
             hay = low
         else:
             hay = text
-        if not any(w in hay for w in words):
+        if callable(words):
+            if not words(hay):
+                continue
+        elif not any(w in hay for w in words):
             continue
         has_v = "v" in rx.groupindex
         for m in rx.finditer(text):
@@ -279,7 +304,7 @@ class Builtin:
 
 
 BUILTINS = {
-    "secrets": Builtin(_secrets_spans, None, secrets_hint, secret_keys=True),
+    "secrets": Builtin(_secrets_spans, None, secrets_raw_hint, secret_keys=True),
     "iban": Builtin(_iban_spans, detector=_IBAN_RE),
     "fr_nir": Builtin(_nir_spans, detector=_NIR_RE),
     "credit_card": Builtin(_card_spans, detector=_CARD_RE),
@@ -289,50 +314,40 @@ BUILTINS = {
 }
 
 
-# ── expression propre : contrôle de sûreté ─────────────────────────────────────
+# ── expression propre : moteur linéaire ────────────────────────────────────────
+# Les expressions saisies par une organisation passent par RE2 (google-re2), en temps linéaire : aucune
+# entrée ne peut bloquer la boucle asyncio du processus, donc l'ingestion des autres clients. RE2 ne
+# connaît ni renvois (\1) ni regards avant ou arrière ; \w, \d et \b y sont ASCII. Les règles livrées
+# restent écrites pour `re` (expressions du code, relues). Sans google-re2 sur le nœud, une expression
+# propre est refusée à l'enregistrement et ignorée à l'ingestion, jamais exécutée par `re`.
 
 try:
-    from re import _constants as _C, _parser as _P      # Python ≥ 3.11
-except ImportError:                                      # pragma: no cover
-    import sre_constants as _C
-    import sre_parse as _P
-
-_REPEATS = {_C.MAX_REPEAT, _C.MIN_REPEAT} | ({_C.POSSESSIVE_REPEAT} if hasattr(_C, "POSSESSIVE_REPEAT") else set())
-
-
-def _walk(items, inside_repeat: bool) -> None:
-    for op, av in items:
-        if op in _REPEATS:
-            lo, hi, sub = av
-            unbounded = hi == _C.MAXREPEAT or hi > 100
-            if inside_repeat and unbounded:
-                raise QueryError("expression refusée : répétitions imbriquées (risque de blocage)")
-            _walk(sub, inside_repeat or unbounded)
-        elif op in (_C.GROUPREF, getattr(_C, "GROUPREF_EXISTS", None)):
-            raise QueryError("expression refusée : les renvois (\\1) ne sont pas acceptés")
-        elif op == _C.SUBPATTERN:
-            _walk(av[-1], inside_repeat)
-        elif op == _C.BRANCH:
-            for alt in av[1]:
-                _walk(alt, inside_repeat)
-        elif op in (_C.ASSERT, _C.ASSERT_NOT):
-            _walk(av[1], inside_repeat)
-        elif op == getattr(_C, "ATOMIC_GROUP", None):
-            _walk(av, inside_repeat)
+    import re2 as _re2
+    _RE2_OPTIONS = _re2.Options()
+    _RE2_OPTIONS.log_errors = False         # l'erreur part dans la réponse 400, pas dans stderr
+except ImportError:                         # pragma: no cover - dépendance absente du nœud
+    _re2 = None
+    _RE2_OPTIONS = None
 
 
-def compile_pattern(pattern, allow_empty: bool = False) -> re.Pattern:
-    """Expression d'une règle propre, compilée après contrôle ; lève QueryError (message montré)."""
+def _re2_message(e: Exception) -> str:
+    msg = e.args[0] if e.args else str(e)
+    return msg.decode("utf-8", "replace") if isinstance(msg, bytes) else str(msg)
+
+
+def compile_pattern(pattern, allow_empty: bool = False):
+    """Expression d'une règle propre, compilée par RE2 ; lève QueryError (message montré)."""
     if not isinstance(pattern, str) or not pattern.strip():
         raise QueryError("pattern est obligatoire pour une règle sans builtin")
     if len(pattern) > MAX_PATTERN:
         raise QueryError(f"expression de plus de {MAX_PATTERN} caractères")
+    if _re2 is None:
+        raise QueryError("expression propre impossible : moteur RE2 (google-re2) absent de ce serveur")
     try:
-        parsed = _P.parse(pattern)
-        compiled = re.compile(pattern)
-    except re.error as e:
-        raise QueryError(f"expression invalide : {e}")
-    _walk(list(parsed), False)
+        compiled = _re2.compile(pattern, _RE2_OPTIONS)
+    except Exception as e:      # re2.error, et toute autre erreur du moteur : expression refusée
+        raise QueryError(f"expression refusée par le moteur linéaire RE2 : {_re2_message(e)} "
+                         "(ni renvoi \\1, ni regard avant ou arrière)")
     if not allow_empty and compiled.search("") is not None:
         raise QueryError("expression refusée : elle reconnaît la chaîne vide")
     return compiled
@@ -504,9 +519,11 @@ SEED_FLAG = "sensitive_rules_seeded"
 
 
 def builtin_rows(new_org: bool) -> list[tuple]:
-    """(nom, builtin, remplacement, actif, position) des règles livrées."""
-    return [(BUILTIN_LABELS[k], k, replacement_for(k), new_org and k == "secrets", i)
-            for i, k in enumerate(BUILTIN_ORDER)]
+    """(nom, builtin, remplacement, actif, position) des règles livrées. `secrets` est active pour
+    tout espace, même antérieur à la migration 006 (revue du 01/12/2026, D3 ; la migration 016 l'a
+    activée là où personne ne l'avait touchée) ; les autres sont proposées inactives. `new_org` ne
+    change plus rien, il reste pour les appelants."""
+    return [(BUILTIN_LABELS[k], k, replacement_for(k), k == "secrets", i) for i, k in enumerate(BUILTIN_ORDER)]
 
 
 async def seed_builtin(conn, org_id: int) -> bool:
@@ -536,8 +553,12 @@ async def seed_builtin(conn, org_id: int) -> bool:
     return True
 
 
-async def load_rules(conn, org_id: int, bad: set) -> RuleSet:
+async def load_rules(conn, org_id: int, bad: set, report: bool = True) -> RuleSet:
+    """Règles actives compilées ; une règle illisible (expression que RE2 refuse, moteur absent) est
+    ignorée, journalisée, et signalée par un événement de l'organisation (`report`, connexion en
+    écriture seulement)."""
     from ..db import fetch_all
+    from ..system_events import once_a_day
     rules = []
     for r in await fetch_all(conn, RULES_SQL, (org_id,)):
         try:
@@ -546,6 +567,11 @@ async def load_rules(conn, org_id: int, bad: set) -> RuleSet:
             if r["id"] not in bad:
                 bad.add(r["id"])
                 log.warning("règle de masquage %s (« %s ») ignorée : %s", r["id"], r["name"], e)
+                if report:
+                    await once_a_day(conn, org_id, "sensitive_rule_ignored", f"sensitive_rule_ignored:{r['id']}",
+                                     f"Règle de masquage « {r['name']} » ignorée",
+                                     f"Le masquage n'applique pas cette règle : {e}. Corrigez son expression "
+                                     "(Réglages › Journaux › Masquage).")
     return RuleSet(rules)
 
 

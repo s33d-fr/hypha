@@ -41,7 +41,7 @@ await S('Runtime.enable');
 await S('Network.enable');
 await S('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
 await S('Network.setCookie', {
-  name: 'hypha_session', value: process.env.DEMO_SESSION || '', domain: new URL(BASE).hostname,
+  name: '__Host-hypha_session', value: process.env.DEMO_SESSION || '', url: new URL(BASE).origin,
   path: '/', secure: true, httpOnly: true, sameSite: 'Lax',
 });
 // Langue, thème sombre, rafraîchissement coupé ; curseur dessiné dans la page (headless n'en a pas).

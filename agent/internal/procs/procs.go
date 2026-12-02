@@ -133,12 +133,14 @@ func (c *Collector) Collect(now time.Time, totalMem uint64) ([]model.Process, er
 		if totalMem > 0 {
 			memPct = float64(sc.s.rss) / float64(totalMem) * 100
 		}
+		// Mots de passe en argument masqués avant la troncature et l'envoi ; processes.include a
+		// déjà filtré sur la ligne brute, qui ne quitte pas l'hôte.
 		out = append(out, model.Process{
 			PID:        sc.s.pid,
 			PPID:       sc.s.ppid,
 			Name:       sc.s.name,
 			User:       sc.s.user,
-			Cmdline:    model.Truncate(sc.s.cmdline, 2048),
+			Cmdline:    model.Truncate(MaskCmdline(sc.s.cmdline), 2048),
 			State:      sc.s.state,
 			CPUPct:     round2(sc.cpu),
 			MemRSS:     sc.s.rss,

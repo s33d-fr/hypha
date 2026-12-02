@@ -216,19 +216,29 @@ actions:
   allow: [restart_service, start_service, stop_service]
   # Unités systemd ou services Windows admis (motifs) ; "*" = tous, sauf deny_services.
   services: ["*"]
+  # Défaut sous Linux ; sous Windows s'y ajoutent TermService, WinDefend, MpsSvc, EventLog, Sense,
+  # WinRM et HyphaAgent*. Une liste posée ici remplace le défaut : y reprendre ces services.
   deny_services: ["sshd*", "ssh*", "hypha-agent*", "systemd-*"]
-  # Scripts nommés (chemin absolu, propriétaire root, non modifiable par le groupe ou par
-  # tous) : lancés sans argument, sortie bornée à 64 Kio. Sous l'unité systemd, /usr et /etc
-  # restent en lecture seule pour eux (ProtectSystem).
+  # Scripts nommés (chemin absolu ; sous Linux propriétaire root, ni le script ni aucun dossier
+  # jusqu'à / modifiable par le groupe ou par tous ; sous Windows modifiable seulement par
+  # SYSTEM, Administrateurs ou TrustedInstaller, dossiers compris) : lancés sans argument, sortie
+  # bornée à 64 Kio. Sous l'unité systemd, /usr et /etc restent en lecture seule pour eux.
   scripts: {}
   #  vider-cache-nginx: /etc/hypha/scripts/vider-cache-nginx.sh
   timeout: 120s
+  # Clé publique d'approbation de l'organisation (Réglages › Actions), à épingler ici : l'agent
+  # refuse alors toute action qui n'est pas signée par elle. Sans elle, la première clé annoncée
+  # par le serveur est épinglée (dossier d'état, actions_signing_key.json).
+  # signing_key: "<clé publique en base64>"
 
 # Emplacement privé de tests synthétiques : les tests dont un emplacement est agent:<hôte>
 # tournent depuis le réseau de cet hôte (adresses internes comprises).
 synthetics:
   enabled: false
   max_concurrent: 4
+  # Adresses de métadonnées du nuage (169.254.0.0/16, fe80::/10, fd00:ec2::254) refusées par
+  # défaut, après résolution et à chaque redirection ; true pour les autoriser (choix local).
+  allow_link_local: false
 
 # Inventaire matériel et logiciel (CMDB légère) : au démarrage puis à cet intervalle,
 # envoyé seulement s'il a changé, et au moins une fois par jour.

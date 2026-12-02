@@ -9,7 +9,8 @@ from types import SimpleNamespace
 
 from fastapi import APIRouter, Request
 
-from .. import audit
+from .. import audit, quotas
+from ..actions import signing
 from ..api.common import ok
 from ..db import copy_rows, fetch_all, fetch_one
 from ..errors import ApiError, not_found
@@ -17,6 +18,8 @@ from ..runtime import rt
 from ..util import now_ms
 from . import agent_bodies as AB
 from . import body as B
+from . import identity
+from .extras import mask_columns, mask_output, state_of
 from .routes import accepted, client_ip, prologue, read_raw, store
 from .store import extract_key
 
@@ -53,9 +56,11 @@ async def intake_inventory(request: Request):
         """, (host_id, key.org_id, inv["ts"], inv["hardware"], inv["os"], inv["updates"], count, count))
         written = 0
         if replace:
+            await quotas.admit_daily(conn, key.org_id, "inventory", len(inv["packages"]), state_of(rt()).usage)
             await conn.execute("DELETE FROM host_packages WHERE host_id = %s", (host_id,))
             written = await copy_rows(conn, "host_packages", PACKAGE_COLUMNS,
                                       [(key.org_id, host_id) + p for p in inv["packages"]])
+            state_of(rt()).usage.add(key.org_id, inventory=written)
         await st.touch_key(conn, key)
     return accepted(written, inv["dropped"])
 
@@ -68,7 +73,10 @@ async def intake_dbm(request: Request):
     async with rt().db.writer(timeout=3) as conn:
         host_id = await st.ensure_host(conn, key.org_id, agent, client_ip(request))
         rows, dropped = AB.parse_dbm(body, key.org_id, host_id, B.Window.around())
+        await quotas.admit_daily(conn, key.org_id, "dbm_queries", len(rows), state_of(rt()).usage)
+        rows = await mask_columns(conn, rt(), key.org_id, rows, text=(AB.DBM_COLUMNS.index("query"),))   # D1
         written, d = await st.copy(conn, "dbm_queries", AB.DBM_COLUMNS, rows, 2)
+        state_of(rt()).usage.add(key.org_id, dbm_queries=written)
         await st.touch_key(conn, key)
     return accepted(written, dropped + d)
 
@@ -106,7 +114,7 @@ TAKE_ACTIONS = f"""
      WHERE id IN (SELECT id FROM agent_actions
                    WHERE org_id = %s AND agent_id = %s AND status = 'approved' AND expires_at > now()
                    ORDER BY id LIMIT {MAX_ACTIONS_PER_POLL} FOR UPDATE SKIP LOCKED)
-    RETURNING id, kind, params, expires_at
+    RETURNING id, kind, params, expires_at, signed_payload, signature, signing_key_id
 """
 AGENT_SYNTHETICS = """
     SELECT id, kind, target, config, steps, interval_s FROM synthetic_tests
@@ -122,6 +130,8 @@ async def agent_control(request: Request):
     key = await st.auth_ingest(extract_key(request.headers))
     agent_id = AB.header_agent_id(request.headers.get("x-hypha-agent-id"))
     version = B.opt_text(request.headers.get("x-hypha-agent-version"), 50)
+    # Revue A4 : un agent à secret confirmé doit le présenter (403 et audit sinon).
+    await identity.check(request, key.org_id, agent_id, "/api/v1/agent/control")
     out = {"server_time": now_ms(), "target_version": None, "actions": [], "synthetics": []}
     async with rt().db.writer(timeout=3) as conn:
         agent = await fetch_one(conn, CONTROL_AGENT, (agent_id, key.org_id))
@@ -131,14 +141,37 @@ async def agent_control(request: Request):
         await conn.execute("UPDATE agents SET last_seen = now(), version = COALESCE(%s, version) "
                            "WHERE id = %s AND org_id = %s", (version, agent_id, key.org_id))
         out["target_version"] = agent["target_version"]
+        secret = await identity.issue(conn, request, key.org_id, agent_id)
+        if secret:
+            out["agent_secret"] = secret
+        # Revue A2 : clé publique d'approbation de l'organisation, créée au premier besoin (agent qui
+        # accepte des actions) ; l'agent l'épingle et refuse ensuite toute action non signée par elle.
+        caps = agent["capabilities"] or {}
+        acts = caps.get("actions") if isinstance(caps.get("actions"), dict) else {}
+        announced = await signing.announce(conn, key.org_id, rt().settings, create=bool(acts.get("enabled")))
+        if announced:
+            out["signing_key"] = announced
         actions = await fetch_all(conn, TAKE_ACTIONS, (key.org_id, agent_id))
         who = agent_principal(agent_id, agent["hostname"])
+        if signing.enabled(rt().settings):
+            # Revue A2 : seule une action dont la signature se vérifie avec la clé de l'organisation part.
+            kept = []
+            for a in actions:
+                why = signing.delivery_refusal(announced, a, key.org_id, agent_id)
+                if not why:
+                    kept.append(a)
+                    continue
+                await conn.execute("UPDATE agent_actions SET status = 'failed', finished_at = now(), output = %s "
+                                   "WHERE id = %s AND org_id = %s", (why, a["id"], key.org_id))
+                await audit.record(conn, org_id=key.org_id, principal=who, action="refuse_delivery",
+                                   object_type="action", object_id=a["id"], summary=why,
+                                   after={"status": "failed", "kind": a["kind"]}, request=request)
+            actions = kept
         for a in actions:
             await audit.record(conn, org_id=key.org_id, principal=who, action="send", object_type="action",
                                object_id=a["id"], summary=f"action {a['kind']} livrée à l'agent",
                                after={"status": "sent", "kind": a["kind"], "params": a["params"]}, request=request)
-        out["actions"] = [{"id": a["id"], "kind": a["kind"], "params": a["params"], "expires_at": a["expires_at"]}
-                          for a in actions]
+        out["actions"] = [signing.delivered(a) for a in actions]
         if (agent["capabilities"] or {}).get("synthetics") and agent["host_id"] is not None:
             out["synthetics"] = await fetch_all(conn, AGENT_SYNTHETICS, (key.org_id, f"agent:{agent['host_id']}"))
         await st.touch_key(conn, key)
@@ -157,8 +190,10 @@ async def action_result(action_id: int, request: Request):
     if not header and isinstance(body.get("agent"), dict):
         header = str(body["agent"].get("id") or "")
     agent_id = AB.header_agent_id(header)
+    await identity.check(request, key.org_id, agent_id, "/api/v1/agent/actions/result")
     res = AB.parse_action_result(body)
     async with rt().db.writer(timeout=3) as conn:
+        res["output"] = await mask_output(conn, rt(), key.org_id, res["output"])    # D1 : base et audit
         row = await fetch_one(conn, """
             UPDATE agent_actions SET status = %s, exit_code = COALESCE(%s, exit_code), output = %s,
                    finished_at = CASE WHEN %s = 'running' THEN NULL ELSE now() END

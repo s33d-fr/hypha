@@ -26,7 +26,7 @@ La page vit à l'adresse `https://hypha.s33d.fr/status/?p=<slug>`. Elle suit le 
 - Un bandeau global : opérationnel, dégradé, panne partielle, panne majeure, maintenance.
 - Chaque composant et sa barre des 90 derniers jours ; le survol d'un jour donne sa disponibilité.
 - Les incidents en cours, puis l'historique des 90 jours, avec leurs mises à jour publiques.
-- Les maintenances actives et celles des 7 prochains jours.
+- Les maintenances actives et celles des 7 prochains jours. Une maintenance qui touche un composant de la page garde son nom ; une maintenance sans portée (tout l'espace) s'affiche « Maintenance planifiée », avec ses seuls horaires : son nom reste interne.
 
 ## Comment l'état est calculé
 

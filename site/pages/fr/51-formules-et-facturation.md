@@ -50,6 +50,25 @@ Un bandeau dans l'interface et le message renvoyé à l'agent disent quelle limi
 
 Conservation en Découverte : journaux et traces visibles 3 jours, mesures 1 jour en pleine résolution et 30 jours au pas de 5 minutes.
 
+## Plafonds de protection du service
+
+En plus des limites de formule, chaque espace a des plafonds quotidiens (jour UTC) qui protègent le service commun : ils sont fixés au moins dix fois au-dessus du plus gros espace mesuré, et un usage normal ne les approche pas. La formule interne de S33D et l'auto-hébergement n'en ont pas.
+
+| Signal | Plafond par jour |
+|---|---|
+| Points de métriques | 450 millions |
+| Résultats de contrôles | 30 millions |
+| Événements | 1 million |
+| Lignes de processus | 30 millions |
+| Lignes de connexions réseau | 50 millions |
+| Lignes de conteneurs | 20 millions |
+| Paquets d'inventaire | 5 millions |
+| Requêtes de bases (DBM) | 2 millions |
+| Événements RUM | 20 millions par espace, 5 millions par application |
+| Séries de métriques actives (vues sur 24 h) | 200 000 |
+
+Un plafond atteint refuse les envois de ce signal jusqu'à minuit UTC (réponse 402, que l'agent abandonne), les compte et écrit un événement dans l'espace. Au plafond de séries, seules les nouvelles séries sont refusées : les séries connues continuent. Chaque clé d'ingestion est aussi limitée à 6 000 requêtes par minute et par processus du service (réponse 429, que l'agent renvoie plus tard). Écrivez à [contact@s33d.fr](mailto:contact@s33d.fr) si un plafond gêne un usage normal.
+
 ## Passer à Pro
 
 1. **Réglages › Formule et facturation › Choisir Pro**.

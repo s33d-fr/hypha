@@ -9,9 +9,11 @@ pointe vers sa dernière ligne (`last_log_id`).
 Un échec d'écriture d'un traitement annexe (problèmes, compteurs) est isolé dans un point de
 sauvegarde : il ne fait jamais perdre le lot de journaux. Seule une base perdue interrompt.
 """
+import json
 import logging
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 
 from ..util import TTLCache, clean_tags, ms_to_dt, now_ms
 from . import error_tracking as ET
@@ -24,6 +26,13 @@ log = logging.getLogger("hypha.ingest")
 
 SENSITIVE_FLUSH_S = 60.0
 METRICS_FLUSH_S = BUCKET_MS / 1000
+# Événements RUM par application et par jour (plafond par application, migration 016).
+RUM_APP_UPSERT = """
+    INSERT INTO rum_app_daily (app_id, org_id, day, events, refused)
+    SELECT * FROM unnest(%s::bigint[], %s::bigint[], %s::date[], %s::bigint[], %s::bigint[]) ORDER BY 1, 3
+    ON CONFLICT (app_id, day) DO UPDATE SET events = rum_app_daily.events + EXCLUDED.events,
+                                            refused = rum_app_daily.refused + EXCLUDED.refused
+"""
 _I_MESSAGE = LOG_COLUMNS.index("message")
 LOG_ID_COLUMNS = LOG_COLUMNS + ("id",)
 
@@ -40,7 +49,15 @@ class IngestState:
         self.aggregator = Aggregator()
         self.metrics_flushed_at = 0.0
         self.usage = Usage()
+        self.rum_apps_pending: dict = {}       # (application RUM, org, jour) → [événements, refusés]
+        self.rum_flushed_at = time.monotonic()
         self.warned_at: dict[str, float] = {}
+
+    def count_rum_app(self, app: dict, events: int) -> None:
+        if events:
+            day = datetime.now(timezone.utc).date()
+            entry = self.rum_apps_pending.setdefault((app["id"], app["org_id"], day), [0, 0])
+            entry[0] += events
 
     def warn(self, what: str, err: Exception) -> None:
         now = time.monotonic()
@@ -118,6 +135,133 @@ def forget_org(runtime, org_id: int) -> None:
     state = state_of(runtime)
     state.sensitive.pop(org_id)
     state.log_metrics.pop(org_id)
+
+
+# ── masquage des autres signaux (revue de sécurité du 01/12/2026, D1) ──────────
+# Mêmes règles que les journaux, sur : ligne de commande des processus, attributs, message et
+# ressource des spans, texte des requêtes DBM, champs texte du RUM, titre et texte des événements,
+# sortie d'une action à distance, contexte envoyé au modèle. Hors journaux, une règle s'applique sans
+# sa portée (`scope_query` est une requête de journaux) : on masque plus, jamais moins. Une règle
+# « message » vaut pour les champs texte, une règle « attributs » pour les attributs.
+
+def _note(state: IngestState, org_id: int, counts: dict) -> None:
+    for rule_id, n in counts.items():
+        state.sensitive_pending[(org_id, rule_id)] = state.sensitive_pending.get((org_id, rule_id), 0) + n
+
+
+def mask_str(text, rules: list, counts: dict):
+    """Champ texte masqué (le même objet si rien n'est reconnu)."""
+    if not text or not isinstance(text, str):
+        return text
+    for rule in rules:
+        if rule.on_message:
+            text, n = rule.apply(text)
+            if n:
+                counts[rule.id] = counts.get(rule.id, 0) + n
+    return text
+
+
+def mask_obj(obj, rules: list, counts: dict) -> None:
+    """Attributs (dict ou liste) masqués sur place, clés sensibles comprises (règle secrets). Comme
+    pour les journaux, une règle n'en parcourt les valeurs que si elle reconnaît quelque chose dans
+    leur JSON brut (une sérialisation, au lieu d'un essai par valeur et par règle)."""
+    if not obj:
+        return
+    todo = [r for r in rules if r.on_attributes]
+    if not todo:
+        return
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), default=str)
+    for rule in todo:
+        if not rule.triggers(raw):
+            continue
+        n = S._mask_tree(obj, rule)
+        if n:
+            counts[rule.id] = counts.get(rule.id, 0) + n
+
+
+def mask_json(raw, rules: list, counts: dict):
+    """Attributs déjà sérialisés : décodés seulement si une règle reconnaît quelque chose dans le brut."""
+    if not raw or not isinstance(raw, str) or raw in ("{}", "[]"):
+        return raw
+    todo = [r for r in rules if r.on_attributes and r.triggers(raw)]
+    if not todo:
+        return raw
+    obj = json.loads(raw)
+    changed = False
+    for rule in todo:
+        n = S._mask_tree(obj, rule)
+        if n:
+            changed = True
+            counts[rule.id] = counts.get(rule.id, 0) + n
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")) if changed else raw
+
+
+async def mask_columns(conn, runtime, org_id: int, rows: list[tuple], text: tuple = (), attrs: tuple = ()) -> list:
+    """Lignes prêtes pour le COPY, colonnes texte (`text`) et JSON (`attrs`) masquées."""
+    if not rows:
+        return rows
+    rules = await rules_for(conn, runtime, org_id)
+    if not rules:
+        return rows
+    counts: dict = {}
+    out = []
+    for r in rows:
+        new = None
+        for i in text:
+            v = r[i]
+            m = mask_str(v, rules, counts)
+            if m is not v:
+                new = new or list(r)
+                new[i] = m
+        for i in attrs:
+            v = r[i]
+            m = mask_json(v, rules, counts)
+            if m is not v:
+                new = new or list(r)
+                new[i] = m
+        out.append(tuple(new) if new is not None else r)
+    _note(state_of(runtime), org_id, counts)
+    return out
+
+
+async def mask_spans(conn, runtime, org_id: int, spans: list[dict]) -> None:
+    """Spans OTLP (dict) masqués sur place, AVANT le suivi des erreurs : les problèmes ne gardent pas
+    le secret d'un message ou d'une pile."""
+    if not spans:
+        return
+    rules = await rules_for(conn, runtime, org_id)
+    if not rules:
+        return
+    counts: dict = {}
+    for s in spans:
+        for k in ("status_message", "resource"):
+            if s.get(k):
+                s[k] = mask_str(s[k], rules, counts)
+        for k in ("attributes", "resource_attributes", "events"):
+            if s.get(k):
+                mask_obj(s[k], rules, counts)
+    _note(state_of(runtime), org_id, counts)
+
+
+async def mask_output(conn, runtime, org_id: int, text: str) -> str:
+    rules = await rules_for(conn, runtime, org_id)
+    counts: dict = {}
+    out = mask_str(text, rules, counts) if rules else text
+    _note(state_of(runtime), org_id, counts)
+    return out
+
+
+async def mask_for_llm(conn, runtime, org_id: int, text: str) -> str:
+    """Contexte envoyé au modèle (explication, post-mortem), masqué par toutes les règles actives de
+    l'espace : il reprend aussi des lignes écrites avant leur masquage. Connexion en lecture : aucune
+    écriture (ni ensemencement ni événement) ; une erreur de lecture des règles fait échouer la
+    demande plutôt que d'envoyer le texte en clair."""
+    rules = state_of(runtime).sensitive.get(org_id)
+    if rules is None:
+        rules = await S.load_rules(conn, org_id, set(), report=False)
+    for rule in rules:
+        text, _ = rule.apply(text)
+    return text
 
 
 # ── journaux ───────────────────────────────────────────────────────────────────
@@ -231,6 +375,18 @@ async def flush_due(conn, runtime, store) -> None:
         if not await _isolated(conn, state, "consommation non écrite",
                                lambda: conn.execute(USAGE_UPSERT, Usage.params(pending))):
             state.usage.restore(pending)
+    if state.rum_apps_pending and now - state.rum_flushed_at >= SENSITIVE_FLUSH_S:
+        pending, state.rum_apps_pending = state.rum_apps_pending, {}
+        state.rum_flushed_at = now
+        items = sorted(pending.items())
+        params = ([k[0] for k, _ in items], [k[1] for k, _ in items], [k[2] for k, _ in items],
+                  [v[0] for _, v in items], [v[1] for _, v in items])
+        if not await _isolated(conn, state, "consommation RUM par application non écrite",
+                               lambda: conn.execute(RUM_APP_UPSERT, params)):
+            for k, v in pending.items():
+                entry = state.rum_apps_pending.setdefault(k, [0, 0])
+                entry[0] += v[0]
+                entry[1] += v[1]
     if state.sensitive_pending and now - state.sensitive_flushed_at >= SENSITIVE_FLUSH_S:
         pending, state.sensitive_pending = state.sensitive_pending, {}
         state.sensitive_flushed_at = now

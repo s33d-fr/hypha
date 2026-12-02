@@ -12,7 +12,7 @@ from ..explain.context import assemble
 from ..explain.llm import HourlyQuota, LlmUnavailable, chat
 from ..explain.prompt import build_messages
 from ..explain.request import parse_request
-from ..ingest.extras import state_of
+from ..ingest.extras import mask_for_llm, state_of
 from ..runtime import rt
 from .common import ok
 
@@ -36,10 +36,11 @@ async def explain(data: dict = Body(...), p: Principal = Depends(viewer)):
     async with rt().db.reader() as conn:
         ctx = await collect(conn, p.org_id, req)
         await quotas.check_explanation(conn, p.org_id, usage)     # formule Découverte : 30 par mois (§ 52)
+        # Masquage de l'espace sur tout le contexte (D1) : il reprend aussi des données d'avant leur masquage.
+        text = await mask_for_llm(conn, rt(), p.org_id, assemble(ctx))
     # Le quota se compte après la vérification de l'objet : un 404 ne consomme rien.
     if not _quota.allow(p.org_id):
         raise ApiError(429, "rate_limited", f"{QUOTA_PER_HOUR} explications par heure au plus pour l'organisation")
-    text = assemble(ctx)
     try:
         explanation, duration_ms = await chat(settings.llm_url, settings.llm_model,
                                               build_messages(req.kind, text, req.lang), settings.llm_timeout_s)

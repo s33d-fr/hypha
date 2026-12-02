@@ -26,6 +26,8 @@ OWNER = {"X-Hypha-App-Key": APP_KEY}
 MEMBER = {"X-Hypha-App-Key": MEMBER_KEY}
 VIEWER = {"X-Hypha-App-Key": VIEWER_KEY}
 STATE: dict = {}
+OWNER_SID = "o" * 43
+MEMBER_SID = "m" * 43
 
 MON = {"id": 3, "name": "CPU", "type": "metric", "query": {"q": "avg:system.cpu.usage{*} by {host}", "window_s": 300,
        "aggregation": "avg", "comparator": ">"}, "thresholds": {"critical": 90.0}, "message": "", "channel_ids": [],
@@ -82,6 +84,10 @@ def _points(params) -> list[dict]:
 
 def respond(sql: str, params) -> list[dict]:
     s = " ".join(sql.split())
+    if "FROM sessions s JOIN users u" in s and params[0] in (OWNER_SID, MEMBER_SID):
+        # Revue A3 : approuver ou rejeter une action demande une session interactive.
+        return [{"id": params[0], "user_id": 1, "org_id": 1, "email": "alice@example.org", "name": "Alice",
+                 "role": "owner" if params[0] == OWNER_SID else "member"}]
     if "FROM api_keys k" in s:
         role = "viewer" if params[0] == key_hash(VIEWER_KEY) else "member" if params[0] == key_hash(MEMBER_KEY) else "owner"
         return [{"id": 2, "org_id": 1, "kind": "app", "revoked": False, "created_by": 1, "role": role,
@@ -407,7 +413,8 @@ def client(monkeypatch):
     monkeypatch.setattr(rep_route, "deliver_all", fake_deliver_all)
     from hypha.api import status_pages
     status_pages._cache.clear()
-    c = TestClient(create_app(), raise_server_exceptions=True)
+    c = TestClient(create_app(), raise_server_exceptions=True,
+                   headers={"Origin": "https://hypha.s33d.fr"})   # écritures par cookie : origine de l'interface (revue B3)
     c.db, c.sent = db, sent
     yield c
     set_runtime(None)
@@ -822,8 +829,8 @@ def test_audit_route(client):
 
 
 def test_logout_is_audited(client):
-    client.cookies.set("hypha_session", "s" * 43)
-    r = client.post("/api/auth/deconnexion")
+    client.cookies.set("__Host-hypha_session", "s" * 43)
+    r = client.post("/api/auth/deconnexion", headers={"Origin": "https://hypha.s33d.fr"})
     assert r.status_code == 200
     assert sqls(client, "DELETE FROM sessions s USING users u")
 
@@ -846,16 +853,22 @@ def test_actions_flow(client):
     assert client.post("/api/v1/actions", headers=MEMBER, json={**body, "origin": {"cmd": "rm"}}).status_code == 400
     assert client.post("/api/v1/actions", headers=VIEWER, json=body).status_code == 403
     assert client.post("/api/v1/actions/5/approve", headers=MEMBER).status_code == 403
-    r = client.post("/api/v1/actions/5/approve", headers=OWNER)
+    # Revue A3 : une clé d'application (même d'un administrateur) n'approuve ni ne rejette.
+    assert client.post("/api/v1/actions/5/approve", headers=OWNER).status_code == 403
+    assert client.post("/api/v1/actions/5/reject", headers=OWNER).status_code == 403
+    client.cookies.set("__Host-hypha_session", OWNER_SID)
+    r = client.post("/api/v1/actions/5/approve")
     assert r.status_code == 200 and audited(client, "approve", "action")
     assert "interval '10 minutes'" in sqls(client, "UPDATE agent_actions SET status = 'approved'")[0][1]
     STATE["action_status"] = "sent"
-    assert client.post("/api/v1/actions/5/approve", headers=OWNER).status_code == 409
-    assert client.post("/api/v1/actions/5/reject", headers=OWNER).status_code == 409
+    assert client.post("/api/v1/actions/5/approve").status_code == 409
+    assert client.post("/api/v1/actions/5/reject").status_code == 409
     STATE["action_status"] = "pending_approval"
-    assert client.post("/api/v1/actions/5/reject", headers=MEMBER, json={"comment": "pas maintenant"}).status_code == 200
+    client.cookies.set("__Host-hypha_session", MEMBER_SID)
+    assert client.post("/api/v1/actions/5/reject", json={"comment": "pas maintenant"}).status_code == 200
     STATE["proposer"] = 42
-    assert client.post("/api/v1/actions/5/reject", headers=MEMBER).status_code == 403
+    assert client.post("/api/v1/actions/5/reject").status_code == 403
+    client.cookies.clear()
     assert audited(client, "reject", "action")
     r = client.get("/api/v1/actions?status=pending_approval,sent&host_id=10", headers=VIEWER)
     assert r.status_code == 200 and r.json()[0]["id"] == 5

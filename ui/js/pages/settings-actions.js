@@ -2,11 +2,11 @@
 // historique filtrable, détail avec suivi en direct et sortie de l'agent.
 import { h, clear, icon } from '../dom.js';
 import { t, tn } from '../i18n.js';
-import { get, post, asList, isAbort } from '../api.js';
+import { get, post, put, asList, isAbort } from '../api.js';
 import { fmtDateTime, fmtRel, toMs } from '../format.js';
-import { panel, empty, select, tabs, drawer, kv, toast, errorMessage, loading, modal, field } from '../components/ui.js';
+import { panel, empty, select, tabs, drawer, kv, toast, errorMessage, loading, modal, field, copyButton } from '../components/ui.js';
 import { dataTable } from '../components/table.js';
-import { actionLabel, actionStatusBadge, actionTracker, isFinal, ACTION_KINDS } from '../components/remote-action.js';
+import { actionLabel, actionStatusBadge, actionTracker, isFinal, ACTION_KINDS, fromAi, gestureDetails, aiWarning } from '../components/remote-action.js';
 import { isAdmin, canWrite, listErrorState } from './ops-shared.js';
 
 const STATUSES = ['pending_approval', 'approved', 'sent', 'running', 'succeeded', 'failed', 'rejected', 'expired', 'refused_by_agent'];
@@ -15,7 +15,7 @@ const POLL_MS = 5000;
 function originCell(a, href) {
   const o = a.origin && typeof a.origin === 'object' ? a.origin : {};
   const parts = [];
-  if (a.proposed_by_ai || o.explain) parts.push(h('span', { class: 'badge info' }, icon('spark', 11), t('act.origin.ai')));
+  if (fromAi(a)) parts.push(h('span', { class: 'badge info', title: t('act.origin.ai_full') }, icon('spark', 11), t('act.origin.ai')));
   if (o.monitor_id !== undefined && o.monitor_id !== null) parts.push(h('a', { class: 'small', href: href('/monitors/' + o.monitor_id) }, t('act.origin.monitor', { id: o.monitor_id })));
   if (o.group) parts.push(h('span', { class: 'mono xsmall muted' }, o.group));
   return parts.length ? h('div', { class: 'tags' }, parts) : h('span', { class: 'muted' }, t('act.origin.manual'));
@@ -32,7 +32,22 @@ async function decide(a, verdict, ctx, onDone) {
     });
     btn.addEventListener('click', async () => {
       btn.disabled = true;
-      try { await post('/actions/' + encodeURIComponent(a.id) + '/reject', { reason: reason.value.trim() }); m.close(); toast(t('act.rejected_done'), 'ok'); onDone(); } catch (e) { btn.disabled = false; toast(errorMessage(e), 'error'); }
+      try { await post('/actions/' + encodeURIComponent(a.id) + '/reject', { comment: reason.value.trim() }); m.close(); toast(t('act.rejected_done'), 'ok'); onDone(); } catch (e) { btn.disabled = false; toast(errorMessage(e), 'error'); }
+    });
+    return;
+  }
+  if (fromAi(a)) {
+    // Geste tiré d'une explication de l'IA : jamais d'un seul clic ; le geste exact et son origine
+    // s'affichent avant l'approbation.
+    const btn = h('button', { class: 'btn primary', type: 'button' }, icon('check', 14), t('act.approve'));
+    const m = modal({
+      title: t('act.approve_title'),
+      body: h('div', { class: 'col gap-3' }, gestureDetails(a), a.reason ? h('p', { class: 'small text-2' }, a.reason) : null, aiWarning(a)),
+      actions: [h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, t('action.cancel')), btn],
+    });
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try { await post('/actions/' + encodeURIComponent(a.id) + '/approve', {}); m.close(); toast(t('act.approved_done'), 'ok'); onDone(); } catch (e) { btn.disabled = false; toast(e && e.status === 409 ? t('act.err.409') : errorMessage(e), 'error'); }
     });
     return;
   }
@@ -40,7 +55,39 @@ async function decide(a, verdict, ctx, onDone) {
     await post('/actions/' + encodeURIComponent(a.id) + '/approve', {});
     toast(t('act.approved_done'), 'ok');
     onDone();
-  } catch (e) { toast(e && e.status === 409 ? t('act.err.409') : errorMessage(e), 'error'); }
+  } catch (e) { toast(e && e.status === 409 ? t('act.err.409') : e && e.code === 'four_eyes_required' ? t('act.err.four_eyes') : errorMessage(e), 'error'); }
+}
+
+// Règle d'approbation (une autre personne que l'auteur) et clé publique d'approbation à épingler
+// dans la conf des agents (actions.signing_key).
+async function renderApproval(slot, ctx) {
+  const admin = isAdmin(ctx.me);
+  let s;
+  try { s = await get('/actions/settings', null, { signal: ctx.signal }); } catch (e) { return; }
+  clear(slot);
+  const cb = h('input', { type: 'checkbox', checked: !!s.four_eyes, disabled: !admin });
+  cb.addEventListener('change', async () => {
+    const want = cb.checked;
+    cb.disabled = true;
+    try {
+      const r = await put('/actions/settings', { four_eyes: want });
+      cb.checked = !!(r && r.four_eyes);
+      toast(t('act.set.saved'), 'ok');
+    } catch (e) { cb.checked = !want; toast(errorMessage(e), 'error'); }
+    cb.disabled = !admin;
+  });
+  const four = h('label', { class: 'row', style: { gap: '8px', alignItems: 'flex-start' } }, cb,
+    h('div', h('div', { class: 'small' }, h('b', t('act.set.four_eyes'))), h('div', { class: 'xsmall muted' }, t('act.set.four_eyes_help'))));
+  const key = s.signing && s.signing.key;
+  const snippet = key ? 'actions:\n  signing_key: "' + key.public_key + '"' : '';
+  const keyBox = key
+    ? h('div', { class: 'col gap-2' },
+      h('div', { class: 'small' }, h('b', t('act.set.key')), ' ', h('span', { class: 'mono xsmall muted' }, key.key_id)),
+      h('div', { class: 'xsmall muted' }, t('act.set.key_help')),
+      h('div', { class: 'act-out-head' }, h('span', { class: 'spacer' }), copyButton(() => snippet, { label: false })),
+      h('pre', { class: 'act-out' }, snippet))
+    : h('div', { class: 'xsmall muted' }, t('act.set.key_off'));
+  slot.appendChild(panel(t('act.set.title'), h('div', { class: 'panel-body col gap-3' }, four, keyBox)));
 }
 
 function openDetail(a, ctx, members, onChange) {
@@ -78,6 +125,9 @@ export async function renderActions(root, ctx) {
   const listEl = h('div');
   const countEl = h('span', { class: 'sub' });
   root.appendChild(h('div', { class: 'callout mb-3' }, icon('shield', 16), h('div', { class: 'small' }, h('div', t('act.intro')), h('div', { class: 'muted mt-2' }, t(admin ? 'act.intro_admin' : canWrite(ctx.me) ? 'act.intro_member' : 'act.intro_viewer')))));
+  const approvalSlot = h('div', { class: 'mb-3' });
+  root.appendChild(approvalSlot);
+  renderApproval(approvalSlot, ctx);
   root.appendChild(tabSlot);
   root.appendChild(filterSlot);
   root.appendChild(panel(t('nav.settings.actions'), listEl, { flush: true, actions: countEl }));

@@ -49,7 +49,7 @@
 <p>O HYPHA relê a parte <strong>Correção</strong>. Se encontrar uma ação que conheça (<code>systemctl restart|start|stop &lt;unit&gt;</code>, <code>Restart-Service &lt;service&gt;</code>, <code>service &lt;name&gt; restart</code>), propõe-a como um botão, por exemplo «Reiniciar shop-worker.service em web-01», com duas condições: o agente do anfitrião aceita essa ação e a unidade ou o serviço existe no anfitrião.</p>
 <ol><li>Um clique abre uma confirmação: ação, anfitrião, motivo.</li><li>Se for administrador, a ação é criada e aprovada no mesmo passo. Caso contrário, aguarda a aprovação de um administrador em <strong>Definições › Ações</strong>.</li><li>O agente recebe-a pelo seu canal de controlo, verifica se é permitida, executa-a e devolve depois o código de saída e a saída.</li><li>O acompanhamento é em direto: pendente, enviada, em execução, concluída com êxito ou falhada. O agente envia de imediato o estado da unidade.</li></ol>
 <p>Uma ação não aprovada expira ao fim de uma hora; uma ação aprovada que o agente não tenha recolhido expira ao fim de 10 minutos. Tudo vai para o <a href="/pt/docs/accounts-and-roles/#audit-log">registo de auditoria</a>.</p>
-<h2 id="o-que-o-agente-aceita"><span id="what-the-agent-accepts" aria-hidden="true"></span>O que o agente aceita<a class="anchor" href="#o-que-o-agente-aceita" aria-hidden="true">#</a></h2>
+<h2 id="o-que-o-agente-aceita"><span id="approval-and-signature" aria-hidden="true"></span>O que o agente aceita<a class="anchor" href="#o-que-o-agente-aceita" aria-hidden="true">#</a></h2>
 <p>As ações estão <strong>desativadas por omissão</strong>. Em cada anfitrião, é você que decide:</p>
 <pre><code class="language-yaml">actions:
   enabled: true

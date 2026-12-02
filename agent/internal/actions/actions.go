@@ -9,6 +9,7 @@ package actions
 
 import (
 	"context"
+	"crypto/ed25519"
 	"fmt"
 	"log/slog"
 	"path"
@@ -18,6 +19,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
@@ -42,8 +44,14 @@ type Action struct {
 	Kind      string         `json:"kind"`
 	Params    map[string]any `json:"params"`
 	ExpiresAt int64          `json:"expires_at"`
+	// Revue A2 : octets signés par le serveur (JSON canonique), signature Ed25519 en base64 et
+	// identifiant de la clé d'approbation. Absents d'un serveur 0.15.x.
+	Signed    string `json:"signed,omitempty"`
+	Signature string `json:"signature,omitempty"`
+	KeyID     string `json:"key_id,omitempty"`
 
 	deadline time.Time // échéance ramenée à l'horloge locale
+	refuse   string    // motif d'un refus décidé à la réception (signature)
 }
 
 // Result : compte rendu (POST /api/v1/agent/actions/{id}/result).
@@ -64,6 +72,8 @@ type Deps struct {
 	UpdateOff string
 	// Restart relance l'agent après une mise à jour posée.
 	Restart func()
+	// AgentID : identifiant de cet agent ; une action signée pour un autre est refusée.
+	AgentID string
 }
 
 // Executor traite les actions une par une, dans l'ordre reçu.
@@ -76,6 +86,13 @@ type Executor struct {
 
 	mu   sync.Mutex
 	seen []int64
+
+	// Revue A2 : clé d'approbation épinglée (conf ou première annonce du serveur).
+	pinned         ed25519.PublicKey
+	pinnedID       string
+	pinSource      string // conf | serveur
+	pinBroken      string // clé de la conf ou épinglée illisible : tout est refusé
+	warnedUnsigned atomic.Bool
 }
 
 const seenFile = "actions_seen.json"
@@ -84,6 +101,7 @@ const seenFile = "actions_seen.json"
 func New(cfg config.ActionsConfig, store *state.Store, log *slog.Logger, d Deps) *Executor {
 	e := &Executor{cfg: cfg, store: store, log: log, d: d, queue: make(chan Action, 32)}
 	_ = store.ReadJSON(seenFile, &e.seen)
+	e.loadPin()
 	return e
 }
 
@@ -108,12 +126,15 @@ func (e *Executor) Capabilities() model.ActionCapabilities {
 		c.Services = append(c.Services, e.cfg.Services...)
 		c.DenyServices = append(append(c.DenyServices, selfServices...), e.cfg.DenyServices...)
 	}
+	c.SigningKeyID = e.PinnedKeyID()
 	return c
 }
 
 // Submit range les actions reçues ; serverTime (ms) corrige l'écart d'horloge pour
-// l'échéance. Une action déjà vue est ignorée.
-func (e *Executor) Submit(list []Action, serverTime int64) {
+// l'échéance ; announced est la clé d'approbation annoncée par le serveur (nil : aucune). Une
+// action déjà vue est ignorée ; une action dont la signature ne tient pas part en refus.
+func (e *Executor) Submit(list []Action, serverTime int64, announced *SigningKey) {
+	e.pinFrom(announced)
 	skew := time.Duration(0)
 	if serverTime > 0 {
 		skew = time.Until(time.UnixMilli(serverTime)) // serveur − local
@@ -122,6 +143,7 @@ func (e *Executor) Submit(list []Action, serverTime int64) {
 		if a.ID <= 0 || e.markSeen(a.ID) {
 			continue
 		}
+		a.refuse = e.verify(&a, announced)
 		a.deadline = time.UnixMilli(a.ExpiresAt).Add(-skew)
 		select {
 		case e.queue <- a:
@@ -171,6 +193,11 @@ func (e *Executor) handle(ctx context.Context, a Action) {
 			e.d.Report(ctx, a.ID, Result{Status: StatusFailed, Output: fmt.Sprintf("erreur interne de l'agent : %v", p)})
 		}
 	}()
+	if a.refuse != "" {
+		e.log.Error("action refusée : signature", "id", a.ID, "motif", a.refuse)
+		e.d.Report(ctx, a.ID, refused(a.refuse))
+		return
+	}
 	plan, why := e.decide(a, time.Now())
 	if why != "" {
 		e.log.Warn("action refusée", "id", a.ID, "geste", a.Kind, "motif", why)
@@ -234,6 +261,9 @@ func bound(s string) string {
 
 type plan struct{ target string }
 
+// resolveService rend le nom réel d'un service demandé (remplacée dans les tests).
+var resolveService = platformResolveService
+
 var serviceNameRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9@:._\-$\\]{0,254}$`)
 
 // selfServices : le service de l'agent n'est jamais touché par une action (l'agent ne
@@ -289,16 +319,24 @@ func (e *Executor) decide(a Action, now time.Time) (plan, string) {
 		if runtime.GOOS == "linux" && refusedUnitType(name) {
 			return plan{}, fmt.Sprintf("%s : unité refusée (.target, .slice, .scope, .swap, .device, arrêt, redémarrage, secours)", name)
 		}
-		if matchService(selfServices, name) {
-			return plan{}, "le service de l'agent HYPHA n'est jamais touché par une action"
+		// Revue A7 : sous Windows, un service se demande aussi par son nom affiché ; les règles
+		// portent sur le nom réel du service ouvert (et, par prudence, aussi sur le nom demandé).
+		real, err := resolveService(name)
+		if err != nil {
+			return plan{}, err.Error()
 		}
-		if matchService(e.cfg.DenyServices, name) {
-			return plan{}, fmt.Sprintf("%s interdit par actions.deny_services", name)
+		for _, n := range []string{name, real} {
+			if matchService(selfServices, n) {
+				return plan{}, "le service de l'agent HYPHA n'est jamais touché par une action"
+			}
+			if matchService(e.cfg.DenyServices, n) {
+				return plan{}, fmt.Sprintf("%s interdit par actions.deny_services", n)
+			}
 		}
-		if !matchService(e.cfg.Services, name) {
-			return plan{}, fmt.Sprintf("%s hors de actions.services", name)
+		if !matchService(e.cfg.Services, real) {
+			return plan{}, fmt.Sprintf("%s hors de actions.services", real)
 		}
-		return plan{target: name}, ""
+		return plan{target: real}, ""
 	case "run_script":
 		n := param(a.Params, "script")
 		p, ok := e.cfg.Scripts[n]

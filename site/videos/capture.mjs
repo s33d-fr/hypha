@@ -24,7 +24,7 @@ await S('Page.enable');
 await S('Network.enable');
 await S('Emulation.setDeviceMetricsOverride', { width: +w, height: +hgt, deviceScaleFactor: 1, mobile: +w < 700 });
 if (process.env.DEMO_SESSION) {
-  await S('Network.setCookie', { name: 'hypha_session', value: process.env.DEMO_SESSION, domain: new URL(url).hostname, path: '/', secure: true, httpOnly: true });
+  await S('Network.setCookie', { name: '__Host-hypha_session', value: process.env.DEMO_SESSION, url: new URL(url).origin, path: '/', secure: true, httpOnly: true });
 }
 await S('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('hypha.lang', ${JSON.stringify(lang)}); } catch (e) {}` });
 await S('Page.navigate', { url });

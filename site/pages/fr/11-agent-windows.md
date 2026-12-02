@@ -49,7 +49,9 @@ Sur une édition de poste de travail, les services arrêtés ne sont pas signal�
 
 ## Antivirus
 
-Certains antivirus retiennent ou refusent le premier lancement d'un exécutable qu'ils ne connaissent pas. Si l'installation ou une mise à jour échoue avec « Accès refusé », autorisez `C:\Program Files\Hypha\hypha-agent.exe`. Pendant une mise à jour automatique, l'agent attend jusqu'à 3 minutes que le nouveau binaire réponde ; sinon il garde l'ancien et réessaie une heure plus tard, trois fois au plus.
+Certains antivirus retiennent ou refusent le premier lancement d'un exécutable qu'ils ne connaissent pas. Si l'installation échoue avec « Accès refusé », autorisez `C:\Program Files\Hypha\hypha-agent.exe`.
+
+Pendant une mise à jour automatique, l'agent lance une fois le binaire téléchargé dans `C:\ProgramData\Hypha\update\` et attend jusqu'à 3 minutes qu'il réponde. S'il est refusé, retenu plus longtemps ou mis en quarantaine, l'agent garde l'ancien binaire et la page Agents affiche **bloquée par l'antivirus**. Autorisez ce dossier dans l'antivirus, ou lancez une fois le nouveau binaire en administrateur, puis redémarrez le service **HyphaAgent** : un nouvel essai part aussitôt. Sinon l'agent réessaie une heure plus tard, trois fois au plus. Détails : [Antivirus et mise à jour automatique](/docs/flotte/#antivirus-et-mise-a-jour-automatique).
 
 ## Mettre à jour
 

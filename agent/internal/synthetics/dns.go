@@ -37,6 +37,9 @@ func probeDNS(ctx context.Context, target string, cfg map[string]any) Result {
 			return Result{Error: "erreur DNS : aucun serveur DNS système"}
 		}
 		ns = list[0]
+		// Résolveur du système (169.254.169.254 sur Google Cloud, 169.254.169.253 sur AWS) : choisi
+		// par l'hôte, pas par le test ; la garde ne vaut que pour un nameserver venu du serveur.
+		ctx = withLinkLocal(ctx, true)
 	}
 	name := strings.TrimSuffix(strings.TrimSpace(target), ".") + "."
 	t0 := time.Now()
@@ -141,7 +144,7 @@ func dnsQuery(ctx context.Context, ns, name string, qt dnsmessage.Type, timeout 
 }
 
 func exchange(ctx context.Context, network, server string, query []byte, timeout time.Duration) ([]byte, error) {
-	d := net.Dialer{Timeout: timeout}
+	d := guardedDialer(ctx, timeout)
 	c, err := d.DialContext(ctx, network, server)
 	if err != nil {
 		return nil, err

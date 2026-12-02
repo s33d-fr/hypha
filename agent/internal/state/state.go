@@ -90,6 +90,44 @@ func (s *Store) WriteFile(name string, data []byte) error {
 	return nil
 }
 
+// WriteSecret écrit un fichier sensible de façon atomique (secret propre de l'agent, clé
+// d'approbation épinglée) : droits 0600 sous Linux, liste de droits protégée SYSTEM et
+// Administrateurs seuls sous Windows, posés sur le fichier temporaire avant d'y écrire. En lecture
+// seule (--dry-run), rien n'est écrit et l'erreur ErrReadOnly le dit : l'appelant ne doit pas faire
+// comme si le fichier existait.
+func (s *Store) WriteSecret(name string, data []byte) error {
+	if s.ReadOnly {
+		return ErrReadOnly
+	}
+	if err := s.Ensure(); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(s.Dir, "."+name+".tmp*")
+	if err != nil {
+		return err
+	}
+	if err := protectFile(tmp.Name()); err != nil {
+		tmp.Close()
+		os.Remove(tmp.Name())
+		return err
+	}
+	_, werr := tmp.Write(data)
+	serr := tmp.Sync()
+	cerr := tmp.Close()
+	if err := errors.Join(werr, serr, cerr); err != nil {
+		os.Remove(tmp.Name())
+		return err
+	}
+	if err := os.Rename(tmp.Name(), s.Path(name)); err != nil {
+		os.Remove(tmp.Name())
+		return err
+	}
+	return nil
+}
+
+// ErrReadOnly : écriture demandée sur un dossier d'état en lecture seule (--dry-run).
+var ErrReadOnly = errors.New("dossier d'état en lecture seule (--dry-run)")
+
 // AgentID rend l'identifiant persistant de l'agent, créé au premier démarrage et jamais
 // régénéré (contrat § 5). En lecture seule, un identifiant éphémère est rendu sans être
 // écrit ; ephemeral le signale.

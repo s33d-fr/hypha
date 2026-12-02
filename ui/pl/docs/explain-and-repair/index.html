@@ -49,7 +49,7 @@
 <p>HYPHA ponownie czyta część <strong>Naprawa</strong>. Jeśli znajdzie znane sobie działanie (<code>systemctl restart|start|stop &lt;unit&gt;</code>, <code>Restart-Service &lt;service&gt;</code>, <code>service &lt;name&gt; restart</code>), proponuje je jako przycisk, na przykład „Zrestartuj shop-worker.service na web-01”, pod dwoma warunkami: agent hosta akceptuje to działanie, a jednostka lub usługa istnieje na hoście.</p>
 <ol><li>Kliknięcie otwiera potwierdzenie: działanie, host, powód.</li><li>Jeśli jesteś administratorem, działanie jest tworzone i zatwierdzane w jednym kroku. W przeciwnym razie czeka na zatwierdzenie przez administratora w <strong>Ustawienia › Działania</strong>.</li><li>Agent otrzymuje je przez swój kanał sterowania, sprawdza, czy jest dozwolone, wykonuje je, a następnie zwraca kod wyjścia i wynik.</li><li>Śledzenie odbywa się na żywo: oczekuje, wysłane, w toku, powiodło się lub nie powiodło. Agent od razu wysyła stan jednostki.</li></ol>
 <p>Niezatwierdzone działanie wygasa po godzinie; zatwierdzone działanie, którego agent nie odebrał, wygasa po 10 minutach. Wszystko trafia do <a href="/pl/docs/accounts-and-roles/#dziennik-audytu">dziennika audytu</a>.</p>
-<h2 id="co-akceptuje-agent"><span id="what-the-agent-accepts" aria-hidden="true"></span>Co akceptuje agent<a class="anchor" href="#co-akceptuje-agent" aria-hidden="true">#</a></h2>
+<h2 id="co-akceptuje-agent"><span id="approval-and-signature" aria-hidden="true"></span>Co akceptuje agent<a class="anchor" href="#co-akceptuje-agent" aria-hidden="true">#</a></h2>
 <p>Działania są <strong>domyślnie wyłączone</strong>. Na każdym hoście sam decydujesz:</p>
 <pre><code class="language-yaml">actions:
   enabled: true

@@ -26,7 +26,7 @@ En auto-hébergement (formule Libre), S33D ne reçoit aucune donnée : tout rest
 |---|---|---|---|
 | Compte : identifiant, adresse e-mail, nom, date de dernière connexion | créer et sécuriser l'accès, rattacher aux espaces | exécution du contrat | tant que le compte existe ; effacement sur demande |
 | Espaces : appartenance, rôle, invitations | gérer les droits dans un espace | exécution du contrat | tant que l'espace existe |
-| Session : cookie `hypha_session`, adresse IP et navigateur de la session | maintenir la connexion | exécution du contrat | 7 jours |
+| Session : cookie `__Host-hypha_session`, adresse IP et navigateur de la session | maintenir la connexion | exécution du contrat | 7 jours |
 | Journal d'audit : auteur, action, objet, date, adresse IP | sécurité, preuve des modifications | intérêt légitime | 13 mois |
 | Facturation : raison sociale, e-mail de facturation, pays, numéro de TVA, abonnement, consommation, factures | facturer les formules payantes | exécution du contrat, obligation légale | 10 ans pour les pièces comptables |
 | Échanges avec le support | répondre aux demandes | exécution du contrat, intérêt légitime | 3 ans après le dernier échange |
@@ -93,7 +93,7 @@ S33D chiffre les échanges (HTTPS), ne garde que l'empreinte des clés d'API, tr
 
 | Nom | Type | Rôle | Durée |
 |---|---|---|---|
-| `hypha_session` | cookie, nécessaire | connexion à l'interface | 7 jours |
+| `__Host-hypha_session` (`hypha_session` sur un auto-hébergé sans HTTPS) | cookie, nécessaire | connexion à l'interface | 7 jours |
 | `hypha_oidc` | cookie, nécessaire | protéger la connexion par le compte S33D | 10 minutes |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | stockage local | langue, thème, menu et rafraîchissement choisis | jusqu'à effacement par vous |
 | `hypha_rum_sid` | stockage de session | mesure des performances de l'interface | 30 minutes d'inactivité, et la fermeture de l'onglet |

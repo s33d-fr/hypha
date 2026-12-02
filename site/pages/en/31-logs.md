@@ -64,11 +64,11 @@ From the Logs page, **Exclude these lines** pre-fills a filter with the current 
 
 ## Masking sensitive data
 
-Applied on arrival, before writing, to the message and text attributes. Masked data becomes `[masqué:<rule>]`.
+Applied on arrival, before writing, to the message and text attributes of logs, and to the other data that may carry a secret: process command lines, span message, resource and attributes, database query text (DBM), RUM event address, name and attributes, event title and text, remote action output. The context sent to the model (explanation, postmortem) also goes through the active rules, older data included. Outside logs, a rule applies without its scope, which is a log query. Masked data becomes `[masqué:<rule>]`.
 
 | Rule | What it masks | State in a new workspace |
 |---|---|---|
-| `secrets` | Bearer tokens, `password=…`, AWS, GitHub and Slack keys, HYPHA keys, JWTs, PEM private keys | on |
+| `secrets` | Bearer tokens, `password=…`, passwords given as arguments (`--password …`, `mysql -p…`, `sshpass -p`, `redis-cli -a`) or in a URL (`postgresql://account:…@host`), AWS, GitHub and Slack keys, HYPHA keys, JWTs, PEM private keys | on |
 | `credit_card` | card numbers (Luhn check) | offered |
 | `iban` | IBANs | offered |
 | `email` | email addresses | offered |
@@ -77,6 +77,8 @@ Applied on arrival, before writing, to the message and text attributes. Masked d
 | `fr_nir` | French social security numbers | offered |
 
 An administrator turns rules on and tests a sample text in **Settings › Logs**.
+
+A custom rule is a regular expression, run by the RE2 engine in linear time: no line, however long, slows down reception. RE2 has no backreferences (`\1`) and no lookahead or lookbehind (`(?=…)`, `(?<=…)`), and its `\w`, `\d` and `\b` only match ASCII. A refused expression is refused when saved, with the reason; an already saved rule that no longer compiles is ignored and reported by an event (source `hypha`). Synthetic test assertions use the same engine, the agent's.
 
 ## Log-based metrics
 

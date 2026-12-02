@@ -4,7 +4,7 @@ from fastapi import APIRouter, Body, Depends, Query, Request
 from .. import audit, quotas
 from ..auth.principal import Principal, member, viewer
 from ..db import fetch_all, fetch_one
-from ..errors import bad_request, not_found
+from ..errors import bad_request, forbidden, not_found
 from ..runtime import rt
 from ..synthetics import runner
 from ..synthetics.netguard import is_public
@@ -33,6 +33,16 @@ LAST = """
     ) upt ON true
 """
 EDITABLE = ("name", "kind", "target", "config", "interval_s", "enabled", "steps", "locations")
+
+
+def _require_admin_for_agents(p: Principal, *location_lists) -> None:
+    """Un test lancé par l'agent d'un client (`agent:<hôte>`) s'exécute dans son réseau, avec ses
+    droits : le créer, le modifier ou y ajouter un agent demande le rôle admin."""
+    agent = any(isinstance(loc, str) and loc.strip().startswith("agent:")
+                for locs in location_lists if isinstance(locs, list) for loc in locs)
+    if agent and not p.at_least("admin"):
+        raise forbidden("rôle « admin » requis pour un test lancé par un agent (emplacement agent:…)",
+                        "admin_required")
 
 
 async def _org_settings(conn, org_id: int) -> dict:
@@ -104,6 +114,7 @@ async def list_synthetics(p: Principal = Depends(viewer)):
 async def create_synthetic(request: Request, data: dict = Body(...), p: Principal = Depends(member)):
     async with rt().db.writer() as conn:
         test = await _validated(conn, p.org_id, data, await _org_settings(conn, p.org_id))
+        _require_admin_for_agents(p, test["locations"])
         row = await fetch_one(conn, """
             INSERT INTO synthetic_tests (org_id, name, kind, target, config, interval_s, enabled, steps, locations)
             VALUES (%s, %s, %s, %s, %s::jsonb, %s, %s, %s::jsonb, %s::text[]) RETURNING id
@@ -124,6 +135,9 @@ async def get_synthetic(test_id: int, p: Principal = Depends(viewer)):
 async def update_synthetic(test_id: int, request: Request, data: dict = Body(...), p: Principal = Depends(member)):
     async with rt().db.writer() as conn:
         current = await _load(conn, p.org_id, test_id)
+        # Emplacement actuel ET nouveau : un membre ne retire pas l'agent d'un test pour le modifier.
+        _require_admin_for_agents(p, current.get("locations"), data.get("locations")
+                                  if isinstance(data.get("locations"), list) else None)
         merged = _snapshot(current)
         merged.update({k: v for k, v in data.items() if k in merged})
         merged["config"] = keep_secret(merged.get("config"), current.get("config"))

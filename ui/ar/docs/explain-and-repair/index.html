@@ -49,7 +49,7 @@
 <p>تعيد HYPHA قراءة جزء <strong>الحل</strong>. فإذا وجدت إجراءً تعرفه (<code>systemctl restart|start|stop &lt;unit&gt;</code> أو <code>Restart-Service &lt;service&gt;</code> أو <code>service &lt;name&gt; restart</code>)، تقترحه على شكل زر، مثل &quot;إعادة تشغيل shop-worker.service على web-01&quot;، بشرطين: أن يقبل وكيل المضيف هذا الإجراء، وأن توجد الوحدة أو الخدمة على المضيف.</p>
 <ol><li>تفتح النقرة نافذة تأكيد: الإجراء، والمضيف، والسبب.</li><li>إذا كنت مسؤولًا، يُنشأ الإجراء ويُعتمد في الخطوة نفسها. وإلا فإنه ينتظر اعتماد مسؤول في <strong>الإعدادات › الإجراءات</strong>.</li><li>يتلقاه الوكيل عبر قناة التحكم، ويتحقق من أنه مسموح به، وينفّذه، ثم يعيد رمز الخروج والمخرجات.</li><li>تتم المتابعة مباشرة: قيد الانتظار، مرسَل، قيد التنفيذ، نجح أو فشل. ويرسل الوكيل حالة الوحدة فورًا.</li></ol>
 <p>تنتهي صلاحية الإجراء غير المعتمد بعد ساعة واحدة؛ وتنتهي صلاحية الإجراء المعتمد الذي لم يلتقطه الوكيل بعد 10 دقائق. ويُسجَّل كل شيء في <a href="/ar/docs/accounts-and-roles/">سجل التدقيق</a>.</p>
-<h2 id="what-the-agent-accepts">ما الذي يقبله الوكيل<a class="anchor" href="#what-the-agent-accepts" aria-hidden="true">#</a></h2>
+<h2 id="approval-and-signature">ما الذي يقبله الوكيل<a class="anchor" href="#approval-and-signature" aria-hidden="true">#</a></h2>
 <p>الإجراءات <strong>معطلة افتراضيًا</strong>. وعلى كل مضيف، أنت من يقرر:</p>
 <pre><code class="language-yaml">actions:
   enabled: true

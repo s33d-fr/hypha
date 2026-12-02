@@ -17,6 +17,9 @@ from . import compute as C
 
 HOST_DOWN_S = 120
 MAINTENANCE_AHEAD = timedelta(days=7)
+# Libellé d'une maintenance sans portée ; la page publique le traduit (`generic`), ce texte ne sert
+# qu'à une ancienne version de la page restée dans le cache d'un navigateur.
+GENERIC_MAINTENANCE = "Maintenance planifiée"
 
 
 def _changes(rows) -> list[SC.Change]:
@@ -217,7 +220,10 @@ def _maintenances(downtimes: list[dict], now: datetime, comps: list[dict], histo
         if not touches:
             continue
         for w in D.occurrences(d, now, now + MAINTENANCE_AHEAD)[:5]:
-            out.append({"name": d["name"], "start": dt_to_ms(w.start), "end": dt_to_ms(w.end) if w.end else None})
+            # Maintenance sans portée : elle vaut pour tout l'espace, son nom est interne (« bascule de
+            # PROD-SQL-02… ») ; la page publique n'en montre qu'un libellé générique et les horaires.
+            item = {"name": GENERIC_MAINTENANCE, "generic": True} if is_global else {"name": d["name"]}
+            out.append({**item, "start": dt_to_ms(w.start), "end": dt_to_ms(w.end) if w.end else None})
     out.sort(key=lambda x: x["start"])
     return out[:20]
 

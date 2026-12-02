@@ -86,4 +86,4 @@ Optional attributes: `data-env`, `data-version`, `data-sample` (share of session
 
 The dependency-free script collects page views and their load time, the LCP, CLS and INP web vitals, JavaScript errors and resources slower than one second. It sets no cookie: the session lives in the tab (`sessionStorage`) and expires after 30 minutes of inactivity. The RUM page shows views, sessions, errors, the 75th percentile of web vitals and the slowest pages.
 
-The client token only opens the sending of RUM events: it can appear in a public page.
+The client token only opens the sending of RUM events: it can appear in a public page. So that it is not enough to fill your data from another site, declare the application's **allowed origins** (Setup tab, one per line, `https://www.example.com`): a send from any other origin is then refused. Each application receives at most 5 million events per day on the hosted service.

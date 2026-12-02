@@ -1,12 +1,14 @@
 package config
 
 import (
+	"encoding/base64"
 	"fmt"
 	"net"
 	"net/url"
 	"path"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"sort"
 	"strconv"
 	"strings"
@@ -31,6 +33,9 @@ type ActionsConfig struct {
 	DenyServices []string          `yaml:"deny_services"`
 	Scripts      map[string]string `yaml:"scripts"`
 	Timeout      Duration          `yaml:"timeout"`
+	// SigningKey : clé publique d'approbation de l'organisation (base64, Réglages › Actions), épinglée
+	// ici (méthode recommandée). Sans elle, la première clé annoncée par le serveur est épinglée.
+	SigningKey string `yaml:"signing_key"`
 }
 
 // Gestes que l'agent sait faire (§ 28).
@@ -39,10 +44,27 @@ var ActionKinds = []string{"restart_service", "start_service", "stop_service", "
 // DefaultDenyServices : unités jamais touchées par une action, même si services les admet.
 var DefaultDenyServices = []string{"sshd*", "ssh*", "hypha-agent*", "systemd-*"}
 
+// DefaultDenyServicesWindows : services Windows ajoutés au défaut sous Windows : bureau à distance,
+// antivirus et pare-feu, journal d'événements, Defender for Endpoint, WinRM (accès d'administration),
+// et le service de l'agent lui-même.
+var DefaultDenyServicesWindows = []string{"TermService", "WinDefend", "MpsSvc", "EventLog", "Sense", "WinRM", "HyphaAgent*"}
+
+// DefaultDenyServicesFor rend les interdits par défaut du système goos (runtime.GOOS).
+func DefaultDenyServicesFor(goos string) []string {
+	out := append([]string{}, DefaultDenyServices...)
+	if goos == "windows" {
+		out = append(out, DefaultDenyServicesWindows...)
+	}
+	return out
+}
+
 // SyntheticsConfig : emplacement privé de tests synthétiques (§ 29).
 type SyntheticsConfig struct {
 	Enabled       bool `yaml:"enabled"`
 	MaxConcurrent int  `yaml:"max_concurrent"`
+	// AllowLinkLocal : autorise les tests vers 169.254.0.0/16, fe80::/10 et fd00:ec2::254
+	// (métadonnées du nuage), refusés par défaut. Choix local, jamais posé par le serveur.
+	AllowLinkLocal bool `yaml:"allow_link_local"`
 }
 
 // InventoryConfig : inventaire matériel et logiciel (§ 15).
@@ -386,7 +408,7 @@ func defaultsV04(c *Config) {
 		Enabled:      false,
 		Allow:        []string{"restart_service", "start_service", "stop_service"},
 		Services:     []string{"*"},
-		DenyServices: append([]string{}, DefaultDenyServices...),
+		DenyServices: DefaultDenyServicesFor(runtime.GOOS),
 		Scripts:      map[string]string{},
 		Timeout:      Duration(120 * time.Second),
 	}
@@ -539,12 +561,22 @@ func (c *Config) validateV04(add, warn func(string, ...any)) {
 	if a.Timeout.D() < time.Second || a.Timeout.D() > time.Hour {
 		add("actions.timeout : %s hors de 1s à 1h", a.Timeout.D())
 	}
+	if k := strings.TrimSpace(a.SigningKey); k != "" {
+		if raw, err := base64.StdEncoding.DecodeString(k); err != nil || len(raw) != 32 {
+			add("actions.signing_key : clé publique Ed25519 en base64 attendue (32 octets, Réglages › Actions)")
+		}
+	} else if a.Enabled {
+		warn("actions.signing_key absente : la première clé d'approbation annoncée par le serveur sera épinglée (l'épingler dans la conf est plus sûr)")
+	}
 	if a.Enabled && !c.Control.Enabled {
 		warn("actions.enabled actif mais control.enabled faux : aucune action ne sera reçue")
 	}
 
 	if s := c.Synthetics; s.MaxConcurrent < 1 || s.MaxConcurrent > 16 {
 		add("synthetics.max_concurrent : %d hors de 1 à 16", s.MaxConcurrent)
+	}
+	if s := c.Synthetics; s.Enabled && s.AllowLinkLocal {
+		warn("synthetics.allow_link_local actif : un test écrit dans l'interface peut lire les métadonnées du nuage de cet hôte (169.254.169.254)")
 	}
 	if c.Inventory.Interval.D() < 10*time.Minute {
 		add("inventory.interval : %s trop court (10m au moins, 6h conseillé)", c.Inventory.Interval.D())

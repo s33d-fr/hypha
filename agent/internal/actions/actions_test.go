@@ -165,7 +165,7 @@ func TestExecutorScripts(t *testing.T) {
 		{ID: 13, Kind: "run_script", Params: map[string]any{"script": "env"}, ExpiresAt: exp},
 		{ID: 14, Kind: "update_agent", Params: map[string]any{"version": "0.4.0"}, ExpiresAt: exp},
 		{ID: 10, Kind: "run_script", Params: map[string]any{"script": "bavard"}, ExpiresAt: exp},
-	}, time.Now().UnixMilli())
+	}, time.Now().UnixMilli(), nil)
 	deadline := time.Now().Add(15 * time.Second)
 	for {
 		if r, _ := rep.last(14); r.Status == StatusSucceeded {

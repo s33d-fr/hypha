@@ -45,6 +45,8 @@ type Runner struct {
 	post     func([]model.SyntheticResult)
 	log      *slog.Logger
 	setState func(string)
+	// allowLinkLocal : synthetics.allow_link_local (adresses de métadonnées du nuage permises).
+	allowLinkLocal bool
 
 	mu      sync.Mutex
 	tests   map[int64]*entry
@@ -57,6 +59,10 @@ func New(hostname string, maxConcurrent int, post func([]model.SyntheticResult),
 	return &Runner{location: "agent:" + hostname, max: max(1, maxConcurrent), post: post, log: log, setState: setState,
 		tests: map[int64]*entry{}, skipped: map[int64]string{}}
 }
+
+// SetAllowLinkLocal lève la garde des adresses de lien local (169.254.0.0/16, fe80::/10,
+// fd00:ec2::254) : choix local explicite (synthetics.allow_link_local), jamais du serveur.
+func (r *Runner) SetAllowLinkLocal(allow bool) { r.allowLinkLocal = allow }
 
 // Update remplace la liste des tests ; un test inchangé garde son prochain passage, un test
 // nouveau part dans la minute (étalé, pour ne pas tout lancer à la même seconde).
@@ -163,7 +169,7 @@ func (r *Runner) runOne(ctx context.Context, e *entry) {
 		r.mu.Unlock()
 	}()
 	start := time.Now()
-	res := Execute(ctx, e.t)
+	res := Execute(withLinkLocal(ctx, r.allowLinkLocal), e.t)
 	if res.Skip != "" {
 		r.mu.Lock()
 		first := r.skipped[e.t.ID] == ""

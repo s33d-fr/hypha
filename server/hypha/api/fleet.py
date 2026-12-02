@@ -2,6 +2,10 @@
 
 `viewer` lit, `admin` lance ou annule une mise à jour. L'agent lit sa version visée dans le canal
 de contrôle (`GET /agent/control`) et ne se met à jour que si sa conf le permet (`auto_update`).
+
+Revue de sécurité A3 : poser la version cible demande une session interactive (jamais une clé
+d'application). A4 : `identity` dit si l'agent a une identité propre (secret confirmé, émis, aucun),
+et un administrateur en session peut la réinitialiser (agent réinstallé sans son dossier d'état).
 """
 import os
 import re
@@ -10,9 +14,10 @@ import uuid
 from fastapi import APIRouter, Body, Depends, Request
 
 from .. import audit
-from ..auth.principal import Principal, admin, viewer
+from ..auth.principal import Principal, admin_session, viewer
 from ..db import fetch_all, fetch_one
-from ..errors import bad_request
+from ..errors import bad_request, not_found
+from ..ingest import identity
 from ..runtime import rt
 from ..util import TTLCache
 from .common import ok
@@ -27,7 +32,9 @@ FLEET_SQL = """
     SELECT a.id AS agent_id, a.host_id, h.hostname, a.version, a.os, a.arch, a.last_seen,
            CASE WHEN a.last_seen > now() - make_interval(secs => %s) THEN 'up' ELSE 'down' END AS status,
            a.capabilities, a.target_version, a.update_status, a.status -> 'collectors' AS collectors,
-           a.status -> 'errors' AS errors, a.last_ip
+           a.status -> 'errors' AS errors, a.last_ip,
+           CASE WHEN a.secret_confirmed_at IS NOT NULL THEN 'confirmed'
+                WHEN a.secret_hash IS NOT NULL THEN 'issued' ELSE 'none' END AS identity
       FROM agents a LEFT JOIN hosts h ON h.id = a.host_id AND h.org_id = a.org_id
      WHERE a.org_id = %s
      ORDER BY h.hostname NULLS LAST, a.id
@@ -119,7 +126,7 @@ def _selection(data: dict) -> tuple[str, list]:
 
 
 @router.post("/fleet/upgrade")
-async def fleet_upgrade(request: Request, data: dict = Body(...), p: Principal = Depends(admin)):
+async def fleet_upgrade(request: Request, data: dict = Body(...), p: Principal = Depends(admin_session)):
     # Sans version : la dernière publiée (version.txt), pour ne jamais faire redescendre la flotte
     # vers la valeur par défaut de la configuration quand elle retarde sur la publication.
     version = (data.get("version") or published_version(rt().settings.install_dir)
@@ -138,8 +145,27 @@ async def fleet_upgrade(request: Request, data: dict = Body(...), p: Principal =
     return ok({"updated": len(ids), "agent_ids": ids, "version": version})
 
 
+@router.post("/fleet/reset-identity")
+async def fleet_reset_identity(request: Request, data: dict = Body(...), p: Principal = Depends(admin_session)):
+    """Efface l'empreinte du secret propre d'un agent : il en reçoit un nouveau à sa prochaine relève
+    du canal de contrôle (fenêtre de premier usage rouverte). Pour un agent réinstallé qui a perdu
+    son dossier d'état, ou dont l'identité a été prise par un autre."""
+    try:
+        agent_id = str(uuid.UUID(str(data.get("agent_id") or "")))
+    except ValueError:
+        raise bad_request("agent_id (UUID) est obligatoire")
+    async with rt().db.writer() as conn:
+        row = await identity.reset(conn, p.org_id, agent_id)
+        if row is None:
+            raise not_found("agent introuvable")
+        await audit.record(conn, org_id=p.org_id, principal=p, action="reset_identity", object_type="agent",
+                           object_id=agent_id, summary="identité propre de l'agent réinitialisée",
+                           after={"host_id": row["host_id"]}, request=request)
+    return ok({"agent_id": agent_id, "reset": True})
+
+
 @router.post("/fleet/cancel-upgrade")
-async def fleet_cancel_upgrade(request: Request, data: dict = Body(...), p: Principal = Depends(admin)):
+async def fleet_cancel_upgrade(request: Request, data: dict = Body(...), p: Principal = Depends(admin_session)):
     cond, params = _selection(data)
     async with rt().db.writer() as conn:
         rows = await fetch_all(conn, f"UPDATE agents SET target_version = NULL WHERE org_id = %s{cond} "

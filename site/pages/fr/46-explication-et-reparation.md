@@ -40,11 +40,21 @@ Limite : 60 explications par heure et par espace ; le nombre mensuel dépend de 
 HYPHA relit la partie **Correctif**. S'il y trouve un geste qu'il connaît (`systemctl restart|start|stop <unité>`, `Restart-Service <service>`, `service <nom> restart`), il le propose sous forme de bouton, par exemple « Redémarrer shop-worker.service sur web-01 », à deux conditions : l'agent de l'hôte accepte ce geste, et l'unité ou le service existe sur l'hôte.
 
 1. Un clic ouvre une confirmation : geste, hôte, raison.
-2. Si vous êtes administrateur, l'action est créée et approuvée d'un même geste. Sinon, elle attend l'approbation d'un administrateur dans **Réglages › Actions**.
+2. Si vous êtes administrateur, l'action est créée et approuvée d'un même geste. Sinon, elle attend l'approbation d'un administrateur dans **Réglages › Actions**. Si l'organisation exige l'approbation par une autre personne que l'auteur, l'action attend toujours un second administrateur.
 3. L'agent la reçoit par son canal de contrôle, vérifie qu'elle est permise, l'exécute, puis rend le code de sortie et la sortie.
 4. Le suivi est en direct : en attente, envoyée, en cours, réussie ou échouée. L'agent renvoie aussitôt l'état de l'unité.
 
 Une action non approuvée expire après une heure ; une action approuvée que l'agent n'a pas prise expire après 10 minutes. Tout passe au [journal d'audit](/docs/comptes-et-roles/#journal-d-audit).
+
+## Approbation et signature
+
+- **Une personne, pas une clé.** Approuver ou rejeter une action demande une session ouverte dans l'interface : une clé d'application, même créée par un administrateur, reçoit un refus.
+- **Quatre yeux.** **Réglages › Actions › Exiger l'approbation par une autre personne que l'auteur** : coupé par défaut (un administrateur seul répare d'un clic) ; activé, l'auteur d'un geste ne peut pas l'approuver lui-même.
+- **Signature.** Chaque action approuvée est signée par la clé d'approbation de votre organisation. L'agent vérifie la signature avec la clé qu'il a épinglée, puis n'exécute que ce qui est signé : une action non signée, mal signée ou destinée à un autre agent est refusée, avec le motif.
+
+Épinglez la clé dans la configuration de chaque agent (méthode recommandée) : `signing_key: "<clé publique en base64>"` dans le bloc `actions`. Elle s'affiche, prête à copier, dans **Réglages › Actions**.
+
+Sans `signing_key`, l'agent épingle la première clé que le serveur lui annonce et la garde dans son dossier d'état (`actions_signing_key.json`). Un agent qui a une clé épinglée refuse toute action qu'elle ne signe pas. En auto-hébergement, la signature demande `HYPHA_SECRET` : sans lui, les actions partent non signées, comme avant.
 
 ## Ce que l'agent accepte
 
@@ -65,6 +75,8 @@ actions:
 - Un geste hors liste, un service interdit ou une action expirée sont refusés par l'agent, avec le motif.
 - Le service de l'agent n'est jamais touché.
 - Un script se désigne par son nom ; son chemin vient de la configuration de l'agent, jamais du serveur. Il est lancé sans argument, sa sortie est bornée à 64 Kio.
+- Un script n'est lancé que si personne d'autre que l'administrateur ne peut le remplacer : sous Linux, propriétaire root et ni le fichier ni aucun dossier jusqu'à `/` modifiable par le groupe ou par tous ; sous Windows, le fichier et ses dossiers modifiables seulement par SYSTEM, Administrateurs ou TrustedInstaller.
+- Sous Windows, `deny_services` interdit aussi par défaut `TermService`, `WinDefend`, `MpsSvc`, `EventLog`, `Sense` et `WinRM`, et les règles s'appliquent au nom réel du service, même demandé par son nom affiché.
 - En conteneur, les actions sur les services de l'hôte ne sont pas disponibles.
 
 Une action se propose aussi à la main, par le formulaire de proposition (geste, unité ou script, raison) ou par l'[API](/docs/api/). L'historique et les actions en attente sont dans **Réglages › Actions**.

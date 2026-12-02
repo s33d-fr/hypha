@@ -49,7 +49,9 @@ On a desktop edition, stopped services are not reported by default: set `checks.
 
 ## Antivirus software
 
-Some antivirus products hold or refuse the first launch of an executable they do not know. If an installation or an update fails with "Access denied", allow `C:\Program Files\Hypha\hypha-agent.exe`. During an automatic update, the agent waits up to 3 minutes for the new binary to answer; otherwise it keeps the old one and tries again an hour later, three times at most.
+Some antivirus products hold or refuse the first launch of an executable they do not know. If an installation fails with "Access denied", allow `C:\Program Files\Hypha\hypha-agent.exe`.
+
+During an automatic update, the agent runs the binary downloaded into `C:\ProgramData\Hypha\update\` once and waits up to 3 minutes for it to answer. If it is refused, held longer or quarantined, the agent keeps the old binary and the Agents page shows **blocked by antivirus**. Allow that folder in the antivirus, or run the new binary once as administrator, then restart the **HyphaAgent** service: a new attempt starts right away. Otherwise the agent tries again an hour later, three times at most. Details: [Antivirus and automatic updates](/en/docs/fleet/#antivirus-and-automatic-updates).
 
 ## Update
 

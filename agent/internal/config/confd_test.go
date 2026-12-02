@@ -3,10 +3,30 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"runtime"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 )
+
+// Sous Windows, le défaut de deny_services ajoute RDP, Defender, pare-feu, journal d'événements,
+// Defender for Endpoint, WinRM et le service de l'agent ; sous Linux il reste inchangé.
+func TestDefaultDenyServicesWindows(t *testing.T) {
+	win := DefaultDenyServicesFor("windows")
+	for _, s := range []string{"TermService", "WinDefend", "MpsSvc", "EventLog", "Sense", "WinRM", "HyphaAgent*", "sshd*"} {
+		if !slices.Contains(win, s) {
+			t.Errorf("%s absent du défaut Windows : %v", s, win)
+		}
+	}
+	if lin := DefaultDenyServicesFor("linux"); len(lin) != 4 || slices.Contains(lin, "WinRM") {
+		t.Errorf("défaut Linux modifié : %v", lin)
+	}
+	// La liste partagée n'est pas modifiée par l'ajout des services Windows.
+	if len(DefaultDenyServices) != 4 {
+		t.Errorf("DefaultDenyServices touchée : %v", DefaultDenyServices)
+	}
+}
 
 func writeConf(t *testing.T, dir string, files map[string]string) string {
 	t.Helper()
@@ -71,7 +91,7 @@ tags: {role: base}
 		t.Errorf("fichier ignoré lu : interval=%s", c.Interval.D())
 	case c.Actions.Timeout.D() != 30*time.Second || len(c.Actions.Allow) != 1:
 		t.Errorf("ordre alphabétique : %+v", c.Actions)
-	case len(c.Actions.DenyServices) != 4:
+	case len(c.Actions.DenyServices) != len(DefaultDenyServicesFor(runtime.GOOS)):
 		t.Errorf("clé absente : valeur par défaut perdue : %v", c.Actions.DenyServices)
 	case len(c.Files) != 3:
 		t.Errorf("fichiers lus : %v", c.Files)

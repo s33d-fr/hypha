@@ -11,7 +11,7 @@ from ..errors import ApiError, bad_request, not_found
 from ..explain.llm import HourlyQuota, LlmUnavailable, chat
 from ..incidents import postmortem as PM
 from ..incidents import service as S
-from ..ingest.extras import state_of
+from ..ingest.extras import mask_for_llm, state_of
 from ..monitors.notify import deliver_all
 from ..runtime import rt
 from ..util import jdump, now_ms, parse_group_key
@@ -410,9 +410,13 @@ async def write_postmortem(incident_id: int, request: Request, data: dict | None
         links = await S.links(conn, incident_id)
         timeline, alerts, logs = await _postmortem_context(conn, p.org_id, inc, links)
         await quotas.check_explanation(conn, p.org_id, state_of(rt()).usage)     # même compte que l'IA (§ 52)
+        messages = PM.build_messages(lang, inc, links, timeline, alerts, logs)
+        # Masquage de l'espace sur le contexte envoyé au modèle (D1), consigne exceptée.
+        for m in messages:
+            if m["role"] == "user":
+                m["content"] = await mask_for_llm(conn, rt(), p.org_id, m["content"])
     if not _quota.allow(p.org_id):
         raise ApiError(429, "rate_limited", f"{POSTMORTEM_PER_HOUR} post-mortems par heure au plus pour l'organisation")
-    messages = PM.build_messages(lang, inc, links, timeline, alerts, logs)
     try:
         text, duration_ms = await chat(settings.llm_url, settings.llm_model, messages, settings.llm_timeout_s * 2)
     except LlmUnavailable as e:

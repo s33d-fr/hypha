@@ -1100,4 +1100,18 @@ export default {
   'dash.cat.missing': 'Este servidor ainda não tem catálogo (versão anterior à 0.5.0).',
   'dash.cat.widgets_one': '{n} widget',
   'dash.cat.widgets_other': '{n} widgets',
+  // Revue de sécurité (A2, A3, A4, antivirus)
+  'fleet.upd.blocked': "bloqueada pelo antivírus",
+  'fleet.upd.downgrade': "retrocesso recusado",
+  'fleet.av.title_one': "{n} agente: atualização bloqueada por um software de segurança",
+  'fleet.av.title_other': "{n} agentes: atualização bloqueada por um software de segurança",
+  'fleet.av.remedy': "O primeiro arranque do novo binário foi recusado ou retido. Autorize a pasta C:\\ProgramData\\Hypha\\update\\ no antivírus, ou execute uma vez o novo binário como administrador, e reinicie o serviço HyphaAgent: uma nova tentativa parte logo (senão, dentro de uma hora).",
+  'fleet.av.doc': "Documentação: antivírus e atualização automática",
+  'fleet.cap.signed': "ações assinadas",
+  'fleet.identity.confirmed': "identidade própria",
+  'fleet.identity.confirmed_help': "O agente apresenta o seu segredo próprio: o servidor recusa qualquer pedido que se faça passar por ele.",
+  'fleet.identity.reset': "Repor a identidade",
+  'fleet.identity.reset_help': "Para um agente reinstalado que perdeu a pasta de estado: apaga a impressão do seu segredo próprio.",
+  'fleet.identity.reset_text': "A impressão do segredo próprio deste agente é apagada. Receberá um novo no próximo contacto; até lá, é aceite qualquer pedido que traga o seu identificador. Faça-o só para um agente reinstalado, ou cuja identidade tenha sido tomada por outro.",
+  'fleet.identity.reset_done': "Identidade reposta: novo segredo no próximo contacto do agente",
 };

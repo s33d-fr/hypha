@@ -1100,4 +1100,18 @@ export default {
   'dash.cat.missing': '此服务器尚无目录（版本低于 0.5.0）。',
   'dash.cat.widgets_one': '{n} 个组件',
   'dash.cat.widgets_other': '{n} 个组件',
+  // Revue de sécurité (A2, A3, A4, antivirus)
+  'fleet.upd.blocked': "被杀毒软件阻止",
+  'fleet.upd.downgrade': "已拒绝降级",
+  'fleet.av.title_one': "{n} 个代理：更新被安全软件阻止",
+  'fleet.av.title_other': "{n} 个代理：更新被安全软件阻止",
+  'fleet.av.remedy': "新二进制文件的首次启动被拒绝或被扣留。请在杀毒软件中放行文件夹 C:\\ProgramData\\Hypha\\update\\，或以管理员身份运行一次新二进制文件，然后重启 HyphaAgent 服务：新的尝试会立即开始（否则在一小时内）。",
+  'fleet.av.doc': "文档：杀毒软件与自动更新",
+  'fleet.cap.signed': "已签名的操作",
+  'fleet.identity.confirmed': "独立身份",
+  'fleet.identity.confirmed_help': "代理出示其自身的密钥：服务器拒绝任何冒充它的请求。",
+  'fleet.identity.reset': "重置身份",
+  'fleet.identity.reset_help': "用于重新安装且丢失状态目录的代理：清除其自身密钥的指纹。",
+  'fleet.identity.reset_text': "此代理自身密钥的指纹将被清除。它会在下次联系时收到新的密钥；在此之前，任何带有其标识符的请求都会被接受。仅对重新安装的代理，或身份被他人占用的代理执行此操作。",
+  'fleet.identity.reset_done': "身份已重置：代理下次联系时获得新密钥",
 };

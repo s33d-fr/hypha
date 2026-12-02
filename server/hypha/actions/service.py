@@ -58,8 +58,10 @@ def exists(gesture: dict, units: set[str], services: set[str], procs: set[str]) 
 
 async def proposals(conn, org_id: int, explanation: str, lang: str, hostname: str | None,
                     host_id: int | None = None) -> list[dict]:
-    """Gestes tirés du « Correctif », retenus si l'agent de l'hôte sait les faire et que l'unité existe."""
-    gestures = P.find_gestures(P.fix_section(explanation))
+    """Gestes tirés du « Correctif », retenus si l'agent de l'hôte sait les faire et que l'unité existe.
+    Jamais d'arrêt (`stop_service`) : le texte de l'IA vient en partie des journaux, qu'un tiers peut
+    écrire (injection) ; arrêter un service se propose à la main."""
+    gestures = [g for g in P.find_gestures(P.fix_section(explanation)) if g["kind"] not in P.AI_REFUSED_KINDS]
     if not gestures or not (hostname or host_id):
         return []
     host = await host_agent(conn, org_id, host_id, hostname)

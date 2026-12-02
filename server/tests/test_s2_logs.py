@@ -167,7 +167,8 @@ def test_scope_and_targets():
 def test_custom_pattern_and_safety():
     rule = S.compile_rule({"id": 9, "name": "Matricule", "pattern": r"MAT-\d{6}", "replacement": "[masqué:matricule]"})
     assert S.mask_text("agent MAT-123456 vu", [rule])[0] == "agent [masqué:matricule] vu"
-    for bad in [r"(a+)+$", r"(\w*)*x", r"(.)\1", r"", r"a|", "(" * 3, "x" * 600]:
+    # Répétitions imbriquées : acceptées depuis RE2 (temps linéaire, voir test_securite_d2).
+    for bad in [r"(.)\1", r"(?<=a)b", r"", r"a|", "(" * 3, "x" * 600]:
         with pytest.raises(QueryError):
             S.compile_pattern(bad)
     assert S.compile_pattern(r"(?:ab){2,5}c").search("ababc")
@@ -179,7 +180,8 @@ def test_seed_rows_new_org_gets_secrets_active():
     new = S.builtin_rows(True)
     old = S.builtin_rows(False)
     assert [r[1] for r in new] == list(S.BUILTIN_ORDER)
-    assert [r[1] for r in new if r[3]] == ["secrets"] and not any(r[3] for r in old)
+    # Revue du 01/12/2026, D3 : `secrets` active aussi pour un espace antérieur à la migration 006.
+    assert [r[1] for r in new if r[3]] == ["secrets"] and [r[1] for r in old if r[3]] == ["secrets"]
     assert all(r[2] == f"[masqué:{r[1]}]" for r in new)
 
 

@@ -5,12 +5,13 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, Response
 
 from .. import quotas
+from ..auth.csrf import origin_of
 from ..db import fetch_one
 from ..errors import ApiError
 from ..runtime import rt
 from ..util import jdump, ms_to_dt, now_ms
 from . import body as B
-from . import extras, otlp, pipelines, tenants
+from . import extras, identity, otlp, pipelines, tenants
 from .log_filters import LogFilters
 from .store import Store, extract_key
 
@@ -20,6 +21,10 @@ router = APIRouter()
 SPAN_COLUMNS = ("org_id", "ts", "trace_id", "span_id", "parent_span_id", "service", "name", "resource",
                 "kind", "duration_ns", "status", "status_message", "host_id", "hostname", "attributes",
                 "resource_attributes", "events")
+# Champs masqués (D1) des événements et du RUM ; les spans sont masqués avant leur sérialisation.
+_EVENT_TEXT = (B.EVENT_COLUMNS.index("title"), B.EVENT_COLUMNS.index("text"))
+_RUM_TEXT = (B.RUM_COLUMNS.index("view_url"), B.RUM_COLUMNS.index("name"))
+_RUM_ATTRS = (B.RUM_COLUMNS.index("attributes"),)
 
 
 def span_bytes(rows: list[tuple]) -> int:
@@ -64,6 +69,11 @@ async def prologue(request: Request):
     data = B.decompress(raw, request.headers.get("content-encoding"))
     body = B.parse_json_object(data)
     agent = B.parse_agent(body)
+    # Revue A4 : secret propre exigé d'un agent qui en a un (403 sinon), pour l'identité portée par le
+    # corps et pour l'agent qui interroge un équipement (via) ; preuve gardée pour A5.
+    agent.proven = await identity.check(request, key.org_id, agent.id, request.url.path)
+    if agent.via:
+        await identity.check(request, key.org_id, agent.via, request.url.path)
     return st, key, body, agent
 
 
@@ -109,13 +119,30 @@ async def intake_host(request: Request):
     return accepted(1, 0)
 
 
+async def _admit_series(conn, org_id: int, items: list, spec, weight, usage) -> tuple[list, int]:
+    """Plafond de séries actives (C3) : retire du lot les entrées des séries nouvelles refusées ;
+    rend (entrées gardées, points écartés)."""
+    refused, n_series = await quotas.refuse_new_series(conn, rt(), org_id, [spec(x) for x in items])
+    if not refused:
+        return items, 0
+    n_points = sum(weight(x) for i, x in enumerate(items) if i in refused)
+    await quotas.series_refused(org_id, n_series, n_points, usage)
+    return [x for i, x in enumerate(items) if i not in refused], n_points
+
+
 @router.post("/api/v1/intake/metrics")
 async def intake_metrics(request: Request):
     st, key, body, agent = await prologue(request)
     batches, dropped = B.parse_series(B.require_list(body, "series"), B.Window.around(), agent.hostname)
     written = 0
+    usage = extras.state_of(rt()).usage
     async with rt().db.writer(timeout=3) as conn:
         host_id = await st.ensure_host(conn, key.org_id, agent, client_ip(request))
+        if batches:
+            await quotas.admit_daily(conn, key.org_id, "metric_points", sum(len(b.points) for b in batches), usage)
+            batches, d = await _admit_series(conn, key.org_id, batches, lambda b: (b.name, b.type, b.unit, b.tags),
+                                             lambda b: len(b.points), usage)
+            dropped += d
         if batches:
             ids = await st.resolve_series(conn, key.org_id, host_id,
                                           [(b.name, b.type, b.unit, b.tags) for b in batches])
@@ -171,6 +198,7 @@ async def intake_checks(request: Request):
         host_id = await st.ensure_host(conn, key.org_id, agent, client_ip(request))
         window = B.Window.around()
         rows, dropped = B.parse_checks(items, window, key.org_id, host_id)
+        await quotas.admit_daily(conn, key.org_id, "checks", len(rows), extras.state_of(rt()).usage)
         written, d = await st.copy(conn, "check_runs", B.CHECK_COLUMNS, rows, 2)
         route = await tenants.route_for(conn, rt(), key.org_id, agent.hostname) if agent.via else None
         if route:
@@ -189,40 +217,56 @@ async def intake_events(request: Request):
     async with rt().db.writer(timeout=3) as conn:
         host_id = await st.ensure_host(conn, key.org_id, agent, client_ip(request))
         rows, dropped = B.parse_events(items, B.Window.around(), key.org_id, host_id)
+        usage = extras.state_of(rt()).usage
+        await quotas.admit_daily(conn, key.org_id, "events", len(rows), usage)
+        rows = await extras.mask_columns(conn, rt(), key.org_id, rows, text=_EVENT_TEXT)
         written, d = await st.copy(conn, "events", B.EVENT_COLUMNS, rows, 1)
+        usage.add(key.org_id, events=written)
+        await extras.flush_due(conn, rt(), st)
         await st.touch_key(conn, key)
     return accepted(written, dropped + d)
 
 
-async def _snapshot(request: Request, list_key: str, table: str, columns, parser):
+async def _snapshot(request: Request, list_key: str, table: str, columns, parser, signal: str,
+                    masked: tuple = ()):
     st, key, body, agent = await prologue(request)
     items = B.require_list(body, list_key)
     ts = B.snapshot_ts(body, B.Window.around())
+    usage = extras.state_of(rt()).usage
     async with rt().db.writer(timeout=3) as conn:
         host_id = await st.ensure_host(conn, key.org_id, agent, client_ip(request))
         if ts is None:
             written, dropped = 0, len(items)
         else:
             rows, dropped = parser(items, ts, key.org_id, host_id)
+            await quotas.admit_daily(conn, key.org_id, signal, len(rows), usage)
+            if masked:
+                rows = await extras.mask_columns(conn, rt(), key.org_id, rows, text=masked)
             written, d = await st.copy(conn, table, columns, rows, 2)
             dropped += d
+            usage.add(key.org_id, **{signal: written})
+            await extras.flush_due(conn, rt(), st)
         await st.touch_key(conn, key)
     return accepted(written, dropped)
 
 
 @router.post("/api/v1/intake/processes")
 async def intake_processes(request: Request):
-    return await _snapshot(request, "processes", "process_snapshots", B.PROCESS_COLUMNS, B.parse_processes)
+    # Ligne de commande masquée (D1) : mysqldump -p…, --password …, DSN avec mot de passe.
+    return await _snapshot(request, "processes", "process_snapshots", B.PROCESS_COLUMNS, B.parse_processes,
+                           "processes", masked=(B.PROCESS_COLUMNS.index("cmdline"),))
 
 
 @router.post("/api/v1/intake/connections")
 async def intake_connections(request: Request):
-    return await _snapshot(request, "connections", "net_connections", B.CONNECTION_COLUMNS, B.parse_connections)
+    return await _snapshot(request, "connections", "net_connections", B.CONNECTION_COLUMNS, B.parse_connections,
+                           "connections")
 
 
 @router.post("/api/v1/intake/containers")
 async def intake_containers(request: Request):
-    return await _snapshot(request, "containers", "container_snapshots", B.CONTAINER_COLUMNS, B.parse_containers)
+    return await _snapshot(request, "containers", "container_snapshots", B.CONTAINER_COLUMNS, B.parse_containers,
+                           "containers")
 
 
 # ── OTLP/HTTP ──────────────────────────────────────────────────────────────────
@@ -251,6 +295,7 @@ async def _otlp(request: Request, signal: str) -> Response:
         if signal == "traces":
             spans, dropped = otlp.convert_traces(doc, window)
             await quotas.admit_ingest(conn, org, "spans", len(spans), extras.state_of(rt()).usage)
+            await extras.mask_spans(conn, rt(), org, spans)                 # D1, avant le suivi des erreurs
             host_ids = [await st.host_by_name(conn, org, s["hostname"]) for s in spans]
             occurrences = extras.span_occurrences(spans, host_ids)      # § 25, avant la sérialisation
             rows = []
@@ -280,11 +325,18 @@ async def _otlp(request: Request, signal: str) -> Response:
             _, d, _ = await write_logs(conn, st, org, rows)
         else:
             points, dropped = otlp.convert_metrics(doc, window, rt().otlp_state)
+            usage = extras.state_of(rt()).usage
+            await quotas.admit_daily(conn, org, "metric_points", len(points), usage)
             by_host: dict = {}
             for p in points:
                 by_host.setdefault(p.hostname, []).append(p)
             rows = []
             for hostname, group in by_host.items():
+                group, n = await _admit_series(conn, org, group, lambda p: (p.name, p.type, p.unit, p.tags),
+                                               lambda p: 1, usage)
+                dropped += n
+                if not group:
+                    continue
                 host_id = await st.host_by_name(conn, org, hostname)
                 ids = await st.resolve_series(conn, org, host_id, [(p.name, p.type, p.unit, p.tags) for p in group])
                 rows += [(sid, ms_to_dt(p.ts_ms), p.value) for sid, p in zip(ids, group)]
@@ -347,21 +399,33 @@ async def _rum(request: Request, token: str) -> JSONResponse:
     app = runtime.rum_apps.get(token, False)
     if app is False:
         async with runtime.db.writer(timeout=3) as conn:
-            app = await fetch_one(conn, "SELECT id, org_id, name FROM rum_apps WHERE client_token = %s", (token,))
+            app = await fetch_one(conn, "SELECT id, org_id, name, settings FROM rum_apps WHERE client_token = %s",
+                                  (token,))
         runtime.rum_apps.set(token, app)
     if not app:
         raise ApiError(401, "invalid_token", "jeton client RUM inconnu")
+    # Origines admises (C5), déclarées par le client : le jeton est public, l'origine ne se choisit pas
+    # depuis un navigateur. Liste vide : toute origine, comme avant.
+    allowed = (app.get("settings") or {}).get("allowed_origins") or []
+    if allowed and origin_of(request.headers.get("origin")) not in allowed:
+        raise ApiError(403, "origin_not_allowed", "origine non admise pour cette application RUM")
     data = B.decompress(await read_raw(request), request.headers.get("content-encoding"))
     body = B.parse_json_object(data)
     country = request.headers.get("x-country-code") or request.headers.get("cf-ipcountry")
     rows, dropped = B.parse_rum(body, B.Window.around(), app["org_id"], app["id"],
                                 request.headers.get("user-agent"), country)
-    rows, occurrences = extras.rum_occurrences(rows, app.get("name") or f"rum-{app['id']}")
+    state = extras.state_of(runtime)
     async with runtime.db.writer(timeout=3) as conn:
         st = store()
+        await quotas.admit_daily(conn, app["org_id"], "rum_events", len(rows), state.usage)
+        await quotas.admit_rum_app(conn, app, len(rows), state.usage, state.rum_apps_pending)
+        # D1 : adresse de la page, nom (message d'erreur) et attributs masqués avant le suivi des erreurs.
+        rows = await extras.mask_columns(conn, runtime, app["org_id"], rows, text=_RUM_TEXT, attrs=_RUM_ATTRS)
+        rows, occurrences = extras.rum_occurrences(rows, app.get("name") or f"rum-{app['id']}")
         written, d = await st.copy(conn, "rum_events", B.RUM_COLUMNS, rows, 2)
         await extras.record_occurrences(conn, runtime, app["org_id"], occurrences)
-        extras.state_of(runtime).usage.add(app["org_id"], rum_events=written)
+        state.usage.add(app["org_id"], rum_events=written)
+        state.count_rum_app(app, written)
         await extras.flush_due(conn, runtime, st)
     return JSONResponse({"status": "ok", "accepted": written, "dropped": dropped + d},
                         status_code=202, headers=CORS_HEADERS)

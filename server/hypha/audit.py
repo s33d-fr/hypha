@@ -51,8 +51,9 @@ async def record(conn, *, org_id: int | None, principal, action: str, object_typ
         diff["apres"] = scrub(after)
     ip = ua = None
     if request is not None:
-        ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or \
-            (request.client.host if request.client else None)
+        # Adresse établie par uvicorn (proxies de confiance seulement) : un client ne choisit pas
+        # l'adresse inscrite au journal en écrivant X-Forwarded-For.
+        ip = request.client.host if request.client else None
         ua = (request.headers.get("user-agent") or "")[:300] or None
     await conn.execute(
         "INSERT INTO hypha.audit_log (org_id, user_id, actor, action, object_type, object_id, summary, diff, ip, user_agent) "

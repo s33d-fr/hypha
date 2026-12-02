@@ -1100,4 +1100,18 @@ export default {
   'dash.cat.missing': 'Questo server non ha ancora un catalogo (versione precedente alla 0.5.0).',
   'dash.cat.widgets_one': '{n} widget',
   'dash.cat.widgets_other': '{n} widget',
+  // Revue de sécurité (A2, A3, A4, antivirus)
+  'fleet.upd.blocked': "bloccato dall’antivirus",
+  'fleet.upd.downgrade': "retrocessione rifiutata",
+  'fleet.av.title_one': "{n} agente: aggiornamento bloccato da un software di sicurezza",
+  'fleet.av.title_other': "{n} agenti: aggiornamento bloccato da un software di sicurezza",
+  'fleet.av.remedy': "Il primo avvio del nuovo binario è stato rifiutato o trattenuto. Autorizza la cartella C:\\ProgramData\\Hypha\\update\\ nell’antivirus, oppure avvia una volta il nuovo binario come amministratore, poi riavvia il servizio HyphaAgent: un nuovo tentativo parte subito (altrimenti entro l’ora).",
+  'fleet.av.doc': "Documentazione: antivirus e aggiornamento automatico",
+  'fleet.cap.signed': "azioni firmate",
+  'fleet.identity.confirmed': "identità propria",
+  'fleet.identity.confirmed_help': "L’agente presenta il proprio segreto: il server rifiuta qualsiasi richiesta che si spacci per lui.",
+  'fleet.identity.reset': "Reimposta l’identità",
+  'fleet.identity.reset_help': "Per un agente reinstallato che ha perso la cartella di stato: cancella l’impronta del suo segreto.",
+  'fleet.identity.reset_text': "L’impronta del segreto proprio di questo agente viene cancellata. Ne riceverà uno nuovo al prossimo contatto; fino ad allora è accettata qualsiasi richiesta con il suo identificativo. Da fare solo per un agente reinstallato, o la cui identità è stata presa da un altro.",
+  'fleet.identity.reset_done': "Identità reimpostata: nuovo segreto al prossimo contatto dell’agente",
 };

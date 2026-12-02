@@ -40,7 +40,7 @@ cp /chemin/fullchain.pem /chemin/privkey.pem certs/
 docker compose up -d
 ```
 
-Au premier démarrage, HYPHA crée la base, l'organisation (`HYPHA_ORG_NAME`), le compte d'administration (`HYPHA_ADMIN_LOGIN`, `admin` par défaut) et six moniteurs de base. Ouvrez `HYPHA_PUBLIC_URL` et connectez-vous.
+Au premier démarrage, HYPHA crée la base, l'organisation (`HYPHA_ORG_NAME`), le compte d'administration (`HYPHA_ADMIN_LOGIN`, `admin` par défaut) et six moniteurs de base. Ouvrez `HYPHA_PUBLIC_URL` et connectez-vous. Cette adresse est aussi l'origine attendue des écritures de l'interface (protection contre la falsification de requêtes) : ouvrez HYPHA par elle.
 
 Installez ensuite les agents depuis **Réglages › Installer l'agent** : la commande télécharge l'agent depuis votre serveur et le relie à lui (`HYPHA_URL`).
 
@@ -81,6 +81,7 @@ Images publiques : `registre-vm.s33d.fr/hypha/server` et `registre-vm.s33d.fr/hy
 | `HYPHA_LLM_URL`, `HYPHA_LLM_MODEL` | votre serveur de modèle de type Ollama, joignable depuis le conteneur `api`, et le nom du modèle chez lui, pour l'explication des pannes et le post-mortem ; vide, la fonction est coupée |
 | `HYPHA_LLM_TIMEOUT_S` | attente maximale d'une réponse du modèle, en secondes (90 par défaut) ; sans GPU, un petit modèle lit le contexte d'une panne en plusieurs minutes : 600 (900 au plus derrière le nginx du kit) |
 | `HYPHA_ALLOW_PRIVATE_TARGETS` | autoriser les tests synthétiques et les webhooks vers des adresses internes |
+| `HYPHA_INGEST_RATE_PER_MIN` | requêtes par minute et par clé d'ingestion, par processus de l'API ; 0 (défaut en auto-hébergé) : sans limite. Au-delà, réponse 429 et l'agent renvoie plus tard |
 | `HYPHA_LOG_LEVEL` | niveau du journal du serveur |
 | `HYPHA_OTEL_ENDPOINT`, `HYPHA_OTEL_SAMPLE` | traces du serveur lui-même, par le relais OTLP d'un agent |
 

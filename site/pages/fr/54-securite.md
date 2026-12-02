@@ -48,13 +48,14 @@ Les actions à distance sont coupées par défaut. Activées, elles ne passent q
 - Quatre rôles (lecture, membre, administrateur, propriétaire).
 - Clés de 40 caractères aléatoires ; HYPHA n'en garde que l'empreinte SHA-256 et ne les montre qu'une fois. Une clé d'ingestion n'ouvre pas l'API de l'interface.
 - Les secrets des canaux de notification ne sont jamais réaffichés.
+- Une écriture faite par l'interface (cookie de session) n'est acceptée que si elle vient de l'adresse de HYPHA (`Sec-Fetch-Site`, `Origin` ou `Referer`) : aucun autre site, même un sous-domaine voisin, n'agit à votre place. En HTTPS, le cookie de session porte le préfixe `__Host-` : aucun autre site ne peut le poser.
 - Le [journal d'audit](/docs/comptes-et-roles/#journal-d-audit) garde 13 mois chaque écriture, son auteur et son adresse IP.
 
 ## Données
 
 - Service hébergé : sur l'infrastructure en propre de S33D, en France. Chiffrement en transit (HTTPS).
 - Les explications et post-mortem sont rédigés par le modèle de S33D, sur ses propres serveurs : rien ne part chez un fournisseur d'IA.
-- Le [masquage](/docs/journaux/#masquage-des-donnees-sensibles) retire les secrets des journaux avant leur écriture, d'office pour la règle `secrets`.
+- Le [masquage](/docs/journaux/#masquage-des-donnees-sensibles) retire les secrets avant leur écriture, d'office pour la règle `secrets` : journaux, lignes de commande des processus, traces, requêtes des bases, RUM, événements, sorties des actions, et contexte envoyé au modèle. Les expressions propres passent par un moteur en temps linéaire (RE2).
 - Les tests synthétiques et les webhooks lancés depuis S33D ne visent que des adresses publiques : le réseau interne de S33D leur est fermé.
 - Les pages de statut publiques et les tableaux partagés n'exposent que ce que vous avez choisi.
 - Auto-hébergement : rien ne quitte votre serveur.

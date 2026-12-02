@@ -1,7 +1,7 @@
 // RUM : applications, résumé (vues, sessions, erreurs, LCP/INP/CLS p75, pages lentes), extrait de code.
 import { h, clear, icon } from '../dom.js';
 import { t, tn } from '../i18n.js';
-import { get, post, asList, isAbort } from '../api.js';
+import { get, post, put, asList, isAbort } from '../api.js';
 import { fmtDuration, fmtNum, fmtCompact, fmtRel, fmtDateTime, toMs, isNum } from '../format.js';
 import { section, empty, panel, modal, field, toast, errorMessage, errorState, loading, codeBlock, tabs } from '../components/ui.js';
 import { dataTable } from '../components/table.js';
@@ -150,6 +150,27 @@ function summaryView(s2, app) {
   return box;
 }
 
+// Origines admises (liste vide : toute origine) : un envoi d'un autre site est refusé par le serveur.
+function originsPanel(app) {
+  const area = h('textarea', { class: 'input mono small', rows: 4, placeholder: 'https://www.example.fr' });
+  area.value = (Array.isArray(app.allowed_origins) ? app.allowed_origins : []).join('\n');
+  const err = h('div', { class: 'small', style: { color: 'var(--crit)' }, hidden: true });
+  const btn = h('button', { class: 'btn primary', type: 'button' }, t('action.save'));
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    err.hidden = true;
+    const list = area.value.split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
+    try {
+      const r = await put('/rum/apps/' + encodeURIComponent(app.id), { allowed_origins: list });
+      app.allowed_origins = (r && Array.isArray(r.allowed_origins)) ? r.allowed_origins : list;
+      area.value = app.allowed_origins.join('\n');
+      toast(t('rum.origins.saved'), 'ok');
+    } catch (e) { err.textContent = errorMessage(e); err.hidden = false; }
+    btn.disabled = false;
+  });
+  return panel(t('rum.origins.title'), h('div', { class: 'col gap-3' }, h('p', { class: 'small text-2' }, t('rum.origins.hint')), area, err, h('div', btn)));
+}
+
 function setupView(app) {
   return h('div', { class: 'grid c2' },
     panel(t('rum.setup.title'), h('div', { class: 'col gap-3' },
@@ -164,5 +185,6 @@ function setupView(app) {
           [['data-token', 'rum.setup.opt.token'], ['data-service', 'rum.setup.opt.service'], ['data-env', 'rum.setup.opt.env'], ['data-version', 'rum.setup.opt.version'],
             ['data-sample', 'rum.setup.opt.sample'], ['data-full-url', 'rum.setup.opt.full_url'], ['data-endpoint', 'rum.setup.opt.endpoint']]
             .map(([a, k]) => h('tr', h('td', h('span', { class: 'mono small' }, a)), h('td', { class: 'wrap small' }, t(k)))))),
-      h('p', { class: 'small muted' }, t('rum.setup.privacy')))));
+      h('p', { class: 'small muted' }, t('rum.setup.privacy')))),
+    originsPanel(app));
 }

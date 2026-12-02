@@ -153,6 +153,8 @@ class AgentInfo:
     os: str | None = None
     arch: str | None = None
     via: str | None = None      # équipement réseau (§ 14) : id de l'agent qui l'interroge
+    # Revue A4/A5 : la requête a présenté le secret propre (confirmé) de l'agent (ou de `via`).
+    proven: bool = False
 
 
 def parse_agent(body: dict) -> AgentInfo:

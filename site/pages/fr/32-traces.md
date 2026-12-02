@@ -86,4 +86,4 @@ Attributs facultatifs : `data-env`, `data-version`, `data-sample` (part des sess
 
 Le script, sans dépendance, relève les vues et leur temps de chargement, les signaux web LCP, CLS et INP, les erreurs JavaScript et les ressources de plus d'une seconde. Il ne pose aucun cookie : la session tient dans l'onglet (`sessionStorage`) et expire après 30 minutes d'inactivité. La page RUM montre vues, sessions, erreurs, percentile 75 des signaux web et pages les plus lentes.
 
-Le jeton client n'ouvre que l'envoi d'événements RUM : il peut figurer dans une page publique.
+Le jeton client n'ouvre que l'envoi d'événements RUM : il peut figurer dans une page publique. Pour qu'il ne suffise pas à remplir vos données depuis un autre site, déclarez les **origines admises** de l'application (onglet Installation, une par ligne, `https://www.example.fr`) : un envoi venu d'une autre origine est alors refusé. Chaque application reçoit au plus 5 millions d'événements par jour sur le service hébergé.

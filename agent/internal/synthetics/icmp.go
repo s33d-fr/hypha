@@ -25,6 +25,9 @@ func probeICMP(ctx context.Context, target string, cfg map[string]any) Result {
 	if err != nil {
 		return Result{Error: err.Error()}
 	}
+	if err := checkAddr(ctx, addr); err != nil {
+		return Result{Error: err.Error()}
+	}
 	ip := net.ParseIP(addr)
 	rtts, err := ping(ctx, ip, count, timeout)
 	if errors.Is(err, errICMPUnavailable) {

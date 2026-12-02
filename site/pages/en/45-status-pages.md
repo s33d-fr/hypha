@@ -26,7 +26,7 @@ The page lives at `https://hypha.s33d.fr/status/?p=<slug>`. It follows the visit
 - An overall banner: operational, degraded, partial outage, major outage, maintenance.
 - Each component and its bar for the last 90 days; hovering a day gives its availability.
 - Ongoing incidents, then the 90-day history, with their public updates.
-- Active downtimes and those of the next 7 days.
+- Active downtimes and those of the next 7 days. A downtime that covers a component of the page keeps its name; a downtime without a scope (the whole workspace) shows as "Scheduled maintenance", with its times only: its name stays internal.
 
 ## How the state is computed
 

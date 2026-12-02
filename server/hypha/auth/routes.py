@@ -12,7 +12,7 @@ from ..db import fetch_one
 from ..errors import ApiError
 from ..runtime import rt
 from . import accounts, signing
-from .accounts import COOKIE_NAME, SESSION_DAYS
+from .accounts import COOKIE_NAME, SESSION_DAYS, session_cookie_name
 from .oidc import OidcError, pkce_pair, safe_next
 from .passwords import verify_password
 from .principal import Principal, any_user
@@ -25,8 +25,12 @@ STATE_MAX_AGE = 600
 
 
 def _set_session_cookie(resp, sid: str) -> None:
-    resp.set_cookie(COOKIE_NAME, sid, max_age=SESSION_DAYS * 86400, httponly=True,
-                    secure=rt().settings.cookie_secure, samesite="lax", path="/")
+    settings = rt().settings
+    name = session_cookie_name(settings)
+    resp.set_cookie(name, sid, max_age=SESSION_DAYS * 86400, httponly=True,
+                    secure=settings.cookie_secure, samesite="lax", path="/")
+    if name != COOKIE_NAME:
+        resp.delete_cookie(COOKIE_NAME, path="/")       # cookie d'avant le préfixe __Host-, ignoré
 
 
 def _oidc():
@@ -73,8 +77,17 @@ async def rappel(request: Request, code: str = "", state: str = "", error: str =
     try:
         tokens = await oidc.exchange(code, payload["v"])
         claims = await oidc.verify_id_token(tokens.get("id_token", ""), payload["n"])
-        if not claims.get("email") and tokens.get("access_token"):
-            info = await oidc.userinfo(tokens["access_token"])
+        # userinfo complète l'adresse, ou sa vérification quand le jeton d'identité ne la porte pas
+        # (la reprise d'une invitation exige email_verified vrai).
+        if (not claims.get("email") or "email_verified" not in claims) and tokens.get("access_token"):
+            try:
+                info = await oidc.userinfo(tokens["access_token"])
+            except Exception as e:
+                if not claims.get("email"):
+                    raise
+                # Adresse connue, vérification non : la connexion passe, sans reprise d'invitation.
+                log.warning("userinfo illisible, adresse tenue pour non vérifiée : %s", e)
+                info = {}
             if info.get("sub") == claims["sub"]:
                 claims = {**info, **claims}
     except (OidcError, KeyError) as e:
@@ -138,7 +151,8 @@ async def local_login(body: LocalLogin, request: Request):
 @router.post("/api/auth/deconnexion")
 async def deconnexion(request: Request):
     runtime = rt()
-    sid = request.cookies.get(COOKIE_NAME)
+    name = session_cookie_name(runtime.settings)
+    sid = request.cookies.get(name)
     if sid and len(sid) <= 100:
         async with runtime.db.writer() as conn:
             gone = await fetch_one(conn, """
@@ -156,7 +170,9 @@ async def deconnexion(request: Request):
     if runtime.oidc is not None and runtime.settings.saas:
         logout_url = await runtime.oidc.end_session_url(runtime.settings.public_url + "/") or "/"
     resp = JSONResponse({"status": "ok", "logout_url": logout_url})
-    resp.delete_cookie(COOKIE_NAME, path="/")
+    resp.delete_cookie(name, path="/", secure=runtime.settings.cookie_secure)
+    if name != COOKIE_NAME:
+        resp.delete_cookie(COOKIE_NAME, path="/")
     return resp
 
 

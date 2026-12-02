@@ -46,7 +46,7 @@ Chaque étape peut extraire une valeur (`json_path`, en-tête ou expression rég
 ## Emplacements
 
 - **S33D** : le test part des serveurs de S33D, vers des adresses publiques seulement.
-- **Vos agents** (emplacement privé) : le test part du réseau d'un hôte, adresses internes comprises. Activez `synthetics.enabled: true` sur l'agent ; il reçoit ses tests par le canal de contrôle et renvoie les résultats. `max_concurrent` borne les tests simultanés (4 par défaut).
+- **Vos agents** (emplacement privé) : le test part du réseau d'un hôte, adresses internes comprises. Activez `synthetics.enabled: true` sur l'agent ; il reçoit ses tests par le canal de contrôle et renvoie les résultats. `max_concurrent` borne les tests simultanés (4 par défaut). Les adresses de métadonnées du nuage (`169.254.0.0/16`, `fe80::/10`, `fd00:ec2::254`) sont refusées, redirections comprises, pour qu'un test ne lise pas les identifiants de l'hôte ; `synthetics.allow_link_local: true` dans la configuration de l'agent les autorise.
 
 Un test peut partir de plusieurs emplacements ; la page du test montre les résultats par emplacement, et le moniteur peut n'alerter qu'à partir d'un nombre d'emplacements en échec. Les tests de messagerie `mail_roundtrip` et `mail_dns` partent de S33D seulement.
 

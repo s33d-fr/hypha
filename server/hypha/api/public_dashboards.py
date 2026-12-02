@@ -27,8 +27,9 @@ PUBLIC_FIELDS = ("title", "description", "widgets", "template_vars", "folder", "
 
 
 def _client(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-    return fwd or (request.client.host if request.client else "?")
+    """Adresse du client telle qu'uvicorn l'a établie (X-Forwarded-For lu seulement depuis les proxies
+    de confiance, HYPHA_TRUSTED_PROXIES) ; jamais le premier élément de l'en-tête, que le client écrit."""
+    return request.client.host if request.client else "?"
 
 
 def _tag_filter(tag: str, value: str) -> str:
@@ -72,16 +73,17 @@ def _widgets(widgets: list):
 
 
 def allowed(dashboard: dict) -> tuple[set, set]:
-    """Formes canoniques des requêtes et des formules que le tableau partagé peut demander."""
+    """Formes canoniques des requêtes et des formules que le tableau partagé peut demander : la forme
+    substituée seule (variables à leur valeur par défaut). La forme brute n'est jamais admise, car
+    une variable laissée telle quelle pourrait valoir « aucun filtre » et lire tous les hôtes."""
     queries, formulas = set(), set()
     tvars = dashboard.get("template_vars") or []
     for w in _widgets(dashboard.get("widgets") or []):
         for q in w.get("queries") or []:
-            for text in {q.get("q", ""), substitute(q.get("q", ""), tvars)}:
-                try:
-                    queries.add(FX.canonical(FX.parse_query(text)))
-                except QueryError:
-                    continue
+            try:
+                queries.add(FX.canonical(FX.parse_query(substitute(q.get("q", ""), tvars))))
+            except QueryError:
+                continue
         for f in (w.get("options") or {}).get("formulas") or []:
             try:
                 formulas.add(FX.canonical(FX.parse_formula(f.get("formula", ""))))

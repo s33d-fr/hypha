@@ -49,7 +49,7 @@
 <p>Το HYPHA διαβάζει ξανά το μέρος <strong>Διόρθωση</strong>. Αν βρει μια ενέργεια που γνωρίζει (<code>systemctl restart|start|stop &lt;unit&gt;</code>, <code>Restart-Service &lt;service&gt;</code>, <code>service &lt;name&gt; restart</code>), την προτείνει ως κουμπί, για παράδειγμα «Επανεκκίνηση του shop-worker.service στο web-01», υπό δύο όρους: ο agent του host δέχεται αυτή την ενέργεια και η μονάδα ή η υπηρεσία υπάρχει στο host.</p>
 <ol><li>Ένα κλικ ανοίγει μια επιβεβαίωση: ενέργεια, host, λόγος.</li><li>Αν είστε διαχειριστής, η ενέργεια δημιουργείται και εγκρίνεται στο ίδιο βήμα. Διαφορετικά, περιμένει την έγκριση ενός διαχειριστή στο <strong>Ρυθμίσεις › Ενέργειες</strong>.</li><li>Ο agent τη λαμβάνει μέσω του καναλιού ελέγχου του, ελέγχει ότι επιτρέπεται, την εκτελεί και μετά επιστρέφει τον κωδικό εξόδου και την έξοδο.</li><li>Η παρακολούθηση είναι ζωντανή: σε αναμονή, σταλμένη, σε εκτέλεση, επιτυχής ή αποτυχημένη. Ο agent στέλνει αμέσως την κατάσταση της μονάδας.</li></ol>
 <p>Μια μη εγκεκριμένη ενέργεια λήγει μετά από μία ώρα· μια εγκεκριμένη ενέργεια που ο agent δεν έχει παραλάβει λήγει μετά από 10 λεπτά. Όλα καταγράφονται στο <a href="/el/docs/accounts-and-roles/">αρχείο καταγραφής ελέγχου</a>.</p>
-<h2 id="agent"><span id="what-the-agent-accepts" aria-hidden="true"></span>Τι δέχεται ο agent<a class="anchor" href="#agent" aria-hidden="true">#</a></h2>
+<h2 id="agent"><span id="approval-and-signature" aria-hidden="true"></span>Τι δέχεται ο agent<a class="anchor" href="#agent" aria-hidden="true">#</a></h2>
 <p>Οι ενέργειες είναι <strong>απενεργοποιημένες από προεπιλογή</strong>. Σε κάθε host, αποφασίζετε εσείς:</p>
 <pre><code class="language-yaml">actions:
   enabled: true

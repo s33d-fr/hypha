@@ -43,7 +43,7 @@ def test_assertions():
     assert [x["ok"] for x in bad] == [False, False] and bad[0]["actual"] == 200
     assert "en échec" in A.describe_failure(bad[0])
     for wrong in ([{"type": "x"}], [{"type": "status", "op": "lt", "value": "abc"}],
-                  [{"type": "json_path", "op": "eq", "value": 1}], [{"type": "status", "op": "matches", "value": "(a+)+"}],
+                  [{"type": "json_path", "op": "eq", "value": 1}], [{"type": "status", "op": "matches", "value": "(a)\\1"}],
                   [{"type": "status"}], {"type": "status"}):
         with pytest.raises(ValueError):
             A.validate_assertions(wrong)

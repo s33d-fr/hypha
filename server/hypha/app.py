@@ -23,6 +23,7 @@ from .api import provider as provider_routes
 from .api import push as push_routes
 from .ingest import agent_routes
 from .auth import accounts, routes as auth_routes
+from .auth.csrf import OriginCheck
 from .auth.oidc import OidcClient
 from .auth.passwords import hash_password
 from .config import get_settings
@@ -184,4 +185,7 @@ def create_app() -> FastAPI:
     app.include_router(push_routes.router, prefix="/api/v1")
     # Hébergement (contrat § 53) : espaces gérés par un fournisseur, routes de ses ressources.
     app.include_router(provider_routes.router, prefix="/api/v1")
+    # Anti-CSRF : une écriture authentifiée par le cookie de session vient de HYPHA_PUBLIC_URL.
+    app.add_middleware(OriginCheck, public_url=settings.public_url,
+                       cookie_names=(accounts.SECURE_COOKIE_NAME, accounts.COOKIE_NAME))
     return app

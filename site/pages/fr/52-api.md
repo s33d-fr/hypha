@@ -65,7 +65,7 @@ curl -s -H "X-Hypha-App-Key: $HYPHA_APP_KEY" -H "Content-Type: application/json"
 | `POST /incidents`, `POST /incidents/from-alert` | incidents |
 | `POST /synthetics`, `POST /synthetics/{id}/run` | tests synthétiques, exécution immédiate |
 | `POST /dashboards`, `POST /dashboards/import` | tableaux de bord |
-| `POST /actions`, `POST /actions/{id}/approve` | proposer et approuver une action à distance |
+| `POST /actions` | proposer une action à distance ; l'approuver ou la rejeter demande une session ouverte dans l'interface, jamais une clé |
 | `POST /explain` | explication par l'IA : `{"kind": "alert", "monitor_id": 6, "group": "host:web-02", "lang": "fr"}` ; `kind` vaut aussi `host`, `log`, `trace` ou `error` |
 
 ## Événements

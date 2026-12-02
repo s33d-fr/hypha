@@ -1100,4 +1100,18 @@ export default {
   'dash.cat.missing': 'This server has no catalog yet (version older than 0.5.0).',
   'dash.cat.widgets_one': '{n} widget',
   'dash.cat.widgets_other': '{n} widgets',
+  // Revue de sécurité (A2, A3, A4, antivirus)
+  'fleet.upd.blocked': "blocked by antivirus",
+  'fleet.upd.downgrade': "downgrade refused",
+  'fleet.av.title_one': "{n} agent: update blocked by security software",
+  'fleet.av.title_other': "{n} agents: update blocked by security software",
+  'fleet.av.remedy': "The first launch of the new binary was refused or held. Allow the folder C:\\ProgramData\\Hypha\\update\\ in the antivirus, or run the new binary once as administrator, then restart the HyphaAgent service: a new attempt starts right away (otherwise within the hour).",
+  'fleet.av.doc': "Documentation: antivirus and automatic updates",
+  'fleet.cap.signed': "signed actions",
+  'fleet.identity.confirmed': "own identity",
+  'fleet.identity.confirmed_help': "The agent presents its own secret: the server refuses any request impersonating it.",
+  'fleet.identity.reset': "Reset identity",
+  'fleet.identity.reset_help': "For a reinstalled agent that lost its state folder: erases the fingerprint of its own secret.",
+  'fleet.identity.reset_text': "The fingerprint of this agent’s own secret is erased. It will receive a new one at its next contact; until then, any request carrying its identifier is accepted. Only do this for a reinstalled agent, or one whose identity was taken by someone else.",
+  'fleet.identity.reset_done': "Identity reset: new secret at the agent’s next contact",
 };

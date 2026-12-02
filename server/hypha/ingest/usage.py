@@ -11,7 +11,10 @@ from datetime import datetime, timezone
 
 FIELDS = ("log_lines", "log_bytes", "metric_points", "spans", "rum_events", "checks", "span_bytes",
           "synthetic_runs", "synthetic_billable_runs", "explanations", "sms", "refused_log_lines",
-          "refused_spans")
+          "refused_spans",
+          # Migration 016 : signaux sans limite de formule (plafonds quotidiens) et refus de ces plafonds.
+          "events", "processes", "connections", "containers", "inventory", "dbm_queries", "refused_rows",
+          "refused_series")
 FLUSH_EVERY_S = 60.0
 
 UPSERT = (

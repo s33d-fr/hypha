@@ -46,7 +46,7 @@ Each step can extract a value (`json_path`, header or regular expression) and re
 ## Locations
 
 - **S33D**: the test runs from S33D's servers, towards public addresses only.
-- **Your agents** (private location): the test runs from a host's network, internal addresses included. Turn on `synthetics.enabled: true` on the agent; it receives its tests through the control channel and returns the results. `max_concurrent` caps simultaneous tests (4 by default).
+- **Your agents** (private location): the test runs from a host's network, internal addresses included. Turn on `synthetics.enabled: true` on the agent; it receives its tests through the control channel and returns the results. `max_concurrent` caps simultaneous tests (4 by default). Cloud metadata addresses (`169.254.0.0/16`, `fe80::/10`, `fd00:ec2::254`) are refused, redirects included, so that a test cannot read the host's credentials; `synthetics.allow_link_local: true` in the agent's configuration allows them.
 
 A test can run from several locations; the test page shows results per location, and the monitor can alert only from a given number of failing locations. The `mail_roundtrip` and `mail_dns` tests run from S33D only.
 

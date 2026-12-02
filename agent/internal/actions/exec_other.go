@@ -16,3 +16,5 @@ func serviceAction(context.Context, string, string) (int, string) {
 func scriptUnsafe(string) string { return "scripts non pris en charge sur ce système" }
 
 func runScript(context.Context, string) (int, string) { return -1, "non pris en charge" }
+
+func platformResolveService(name string) (string, error) { return name, nil }

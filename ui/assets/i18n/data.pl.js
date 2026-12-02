@@ -1100,4 +1100,18 @@ export default {
   'dash.cat.missing': 'Ten serwer nie ma jeszcze katalogu (wersja starsza niż 0.5.0).',
   'dash.cat.widgets_one': '{n} widget',
   'dash.cat.widgets_other': 'Liczba widgetów: {n}',
+  // Revue de sécurité (A2, A3, A4, antivirus)
+  'fleet.upd.blocked': "zablokowana przez antywirus",
+  'fleet.upd.downgrade': "obniżenie wersji odrzucone",
+  'fleet.av.title_one': "{n} agent: aktualizacja zablokowana przez oprogramowanie zabezpieczające",
+  'fleet.av.title_other': "Agenci ({n}): aktualizacja zablokowana przez oprogramowanie zabezpieczające",
+  'fleet.av.remedy': "Pierwsze uruchomienie nowego pliku binarnego zostało odrzucone lub wstrzymane. Zezwól na folder C:\\ProgramData\\Hypha\\update\\ w antywirusie albo uruchom raz nowy plik binarny jako administrator, a następnie uruchom ponownie usługę HyphaAgent: nowa próba rusza od razu (inaczej w ciągu godziny).",
+  'fleet.av.doc': "Dokumentacja: antywirus i automatyczna aktualizacja",
+  'fleet.cap.signed': "podpisane akcje",
+  'fleet.identity.confirmed': "własna tożsamość",
+  'fleet.identity.confirmed_help': "Agent przedstawia własny sekret: serwer odrzuca każde żądanie, które się pod niego podszywa.",
+  'fleet.identity.reset': "Zresetuj tożsamość",
+  'fleet.identity.reset_help': "Dla agenta zainstalowanego ponownie, który stracił folder stanu: usuwa odcisk jego własnego sekretu.",
+  'fleet.identity.reset_text': "Odcisk własnego sekretu tego agenta zostanie usunięty. Przy następnym kontakcie otrzyma nowy; do tego czasu przyjmowane jest każde żądanie z jego identyfikatorem. Rób to tylko dla agenta zainstalowanego ponownie lub takiego, którego tożsamość przejął ktoś inny.",
+  'fleet.identity.reset_done': "Tożsamość zresetowana: nowy sekret przy następnym kontakcie agenta",
 };

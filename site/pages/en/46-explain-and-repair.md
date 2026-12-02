@@ -40,11 +40,21 @@ Limit: 60 explanations per hour per workspace; the monthly number depends on the
 HYPHA reads the **Fix** part again. If it finds an action it knows (`systemctl restart|start|stop <unit>`, `Restart-Service <service>`, `service <name> restart`), it proposes it as a button, for example "Restart shop-worker.service on web-01", on two conditions: the host's agent accepts that action, and the unit or service exists on the host.
 
 1. A click opens a confirmation: action, host, reason.
-2. If you are an administrator, the action is created and approved in the same step. Otherwise, it waits for an administrator's approval in **Settings › Actions**.
+2. If you are an administrator, the action is created and approved in the same step. Otherwise, it waits for an administrator's approval in **Settings › Actions**. If your organisation requires approval by someone other than the author, the action always waits for a second administrator.
 3. The agent receives it through its control channel, checks that it is allowed, runs it, then returns the exit code and the output.
 4. Follow-up is live: pending, sent, running, succeeded or failed. The agent sends the unit's state right away.
 
 An unapproved action expires after one hour; an approved action that the agent has not picked up expires after 10 minutes. Everything goes to the [audit log](/en/docs/accounts-and-roles/#audit-log).
+
+## Approval and signature
+
+- **A person, not a key.** Approving or rejecting an action requires a session opened in the interface: an application key, even one created by an administrator, is refused.
+- **Four eyes.** **Settings › Actions › Require approval by someone other than the author**: off by default (a lone administrator repairs in one click); when on, the author of an action cannot approve it.
+- **Signature.** Every approved action is signed with your organisation's approval key. The agent checks the signature with the key it has pinned, then runs only what is signed: an unsigned action, a wrong signature or an action meant for another agent is refused, with the reason.
+
+Pin the key in each agent's configuration (recommended): `signing_key: "<public key in base64>"` in the `actions` block. It is shown, ready to copy, in **Settings › Actions**.
+
+Without `signing_key`, the agent pins the first key the server announces and keeps it in its state folder (`actions_signing_key.json`). An agent with a pinned key refuses any action that key does not sign. When self-hosting, signing requires `HYPHA_SECRET`: without it, actions go out unsigned, as before.
 
 ## What the agent accepts
 
@@ -65,6 +75,8 @@ actions:
 - An action outside the list, a forbidden service or an expired action are refused by the agent, with the reason.
 - The agent's own service is never touched.
 - A script is designated by its name; its path comes from the agent's configuration, never from the server. It runs without arguments, its output is capped at 64 KiB.
+- A script only runs if nobody but the administrator can replace it: on Linux, owned by root, and neither the file nor any folder up to `/` writable by the group or by everyone; on Windows, the file and its folders writable only by SYSTEM, Administrators or TrustedInstaller.
+- On Windows, `deny_services` also forbids `TermService`, `WinDefend`, `MpsSvc`, `EventLog`, `Sense` and `WinRM` by default, and the rules apply to the service's real name, even when it is requested by its display name.
 - In a container, actions on the host's services are not available.
 
 An action can also be proposed by hand, through the proposal form (action, unit or script, reason) or the [API](/en/docs/api/). History and pending actions are in **Settings › Actions**.

@@ -1,7 +1,7 @@
 // Flotte d'agents (§ 27, Réglages › Agents) : versions (en retard en couleur), collecteurs, capacités,
 // mise à jour en lot vers la version publiée (signée), suivi en direct de l'état de mise à jour.
 import { h, clear, icon } from '../dom.js';
-import { t, tn } from '../i18n.js';
+import { t, tn, getLang } from '../i18n.js';
 import { get, post, asList, isAbort } from '../api.js';
 import { fmtRel, fmtDateTime, fmtInt, toMs } from '../format.js';
 import { empty, panel, searchInput, select, pills, toast, errorMessage, modal, field } from '../components/ui.js';
@@ -17,6 +17,10 @@ function agentUp(a) {
 }
 
 function upd(a) { return a.update_status && typeof a.update_status === 'object' ? a.update_status : {}; }
+// Mise à jour bloquée par l'antivirus (code posé par l'agent) : remède et page de la documentation.
+const BLOCKED = 'blocked_by_security_software';
+function blocked(a) { return upd(a).code === BLOCKED; }
+function avDocUrl() { return getLang() === 'fr' ? '/docs/flotte/#antivirus-et-mise-a-jour-automatique' : '/en/docs/fleet/#antivirus-and-automatic-updates'; }
 function pending(a) { return !!a.target_version && cmpVersion(a.version, a.target_version) !== 0; }
 function busy(a) { return BUSY.includes(upd(a).state) || (pending(a) && upd(a).state !== 'failed'); }
 
@@ -25,8 +29,10 @@ function updateBadge(a) {
   const st = u.state || (pending(a) ? 'queued' : 'idle');
   if (st === 'idle' && !pending(a)) return h('span', { class: 'muted small' }, t('fleet.upd.idle'));
   const cls = st === 'failed' ? 'alert' : BUSY.includes(st) || st === 'queued' ? 'info' : 'muted';
+  const label = blocked(a) ? t('fleet.upd.blocked') : u.code === 'downgrade_refused' ? t('fleet.upd.downgrade')
+    : t('fleet.upd.' + (['downloading', 'verifying', 'installing', 'failed', 'queued', 'idle'].includes(st) ? st : 'idle'));
   return h('span', { class: 'row', style: { gap: '6px' } },
-    h('span', { class: ['badge', cls], title: u.error || '' }, BUSY.includes(st) ? h('span', { class: 'spinner', style: { width: '10px', height: '10px', borderWidth: '2px' } }) : null, t('fleet.upd.' + (['downloading', 'verifying', 'installing', 'failed', 'queued', 'idle'].includes(st) ? st : 'idle'))),
+    h('span', { class: ['badge', blocked(a) ? 'alert' : cls], title: blocked(a) ? t('fleet.av.remedy') + '\n' + (u.error || '') : u.error || '' }, BUSY.includes(st) ? h('span', { class: 'spinner', style: { width: '10px', height: '10px', borderWidth: '2px' } }) : null, label),
     a.target_version ? h('span', { class: 'xsmall muted mono' }, '→ ' + a.target_version) : null);
 }
 
@@ -41,7 +47,9 @@ function capabilities(a) {
   const c = a.capabilities && typeof a.capabilities === 'object' ? a.capabilities : {};
   const out = [];
   const act = c.actions && typeof c.actions === 'object' ? c.actions : null;
-  if (act && act.enabled) out.push(h('span', { class: 'badge info', title: asList(act.kinds).join(', ') + (asList(act.scripts).length ? ' · ' + asList(act.scripts).join(', ') : '') }, t('fleet.cap.actions')));
+  if (act && act.enabled) out.push(h('span', { class: 'badge info', title: asList(act.kinds).join(', ') + (asList(act.scripts).length ? ' · ' + asList(act.scripts).join(', ') : '') + (act.signing_key_id ? ' · ' + act.signing_key_id : '') }, t('fleet.cap.actions')));
+  if (act && act.signing_key_id) out.push(h('span', { class: 'badge ok', title: act.signing_key_id }, t('fleet.cap.signed')));
+  if (a.identity === 'confirmed') out.push(h('span', { class: 'badge ok', title: t('fleet.identity.confirmed_help') }, t('fleet.identity.confirmed')));
   if (c.synthetics) out.push(h('span', { class: 'badge info' }, t('fleet.cap.synthetics')));
   if (c.auto_update) out.push(h('span', { class: 'badge ok' }, t('fleet.cap.auto_update')));
   if (c.snmp_devices > 0) out.push(h('span', { class: 'badge muted' }, tn('fleet.cap.snmp', c.snmp_devices)));
@@ -80,6 +88,8 @@ export async function renderFleet(root, ctx) {
     pills([{ key: 'all', label: t('fleet.only.all') }, { key: 'late', label: t('fleet.only.late') }, { key: 'updating', label: t('fleet.only.updating') }, { key: 'failed', label: t('fleet.only.failed') }], only, (k) => { only = k; ctx.setParams({ only: k === 'all' ? null : k }, { silent: true }); draw(); }),
     liveEl));
   root.appendChild(tilesEl);
+  const avEl = h('div');
+  root.appendChild(avEl);
   root.appendChild(distEl);
   root.appendChild(panel(t('fleet.agents'), h('div', h('div', { class: 'panel-body fleet-actions' }, actionsEl), tableEl), { flush: true, actions: countEl }));
   root.appendChild(h('div', { class: 'callout mt-3' }, icon('lock', 16), h('div', { class: 'small' }, t('fleet.signed_note'))));
@@ -97,7 +107,19 @@ export async function renderFleet(root, ctx) {
     });
   }
 
+  // Agents dont la mise à jour est bloquée par un antivirus : remède et lien vers la documentation.
+  function drawAntivirus() {
+    clear(avEl);
+    const list = agents.filter(blocked);
+    if (!list.length) return;
+    avEl.appendChild(h('div', { class: 'callout crit mb-3' }, icon('shield', 16), h('div', { class: 'small' },
+      h('b', tn('fleet.av.title', list.length)), ' ', h('span', { class: 'mono xsmall' }, list.map((a) => a.hostname || a.agent_id).slice(0, 8).join(', ')),
+      h('div', { class: 'mt-2' }, t('fleet.av.remedy')),
+      h('div', { class: 'mt-2' }, h('a', { href: avDocUrl(), target: '_blank', rel: 'noopener' }, t('fleet.av.doc'))))));
+  }
+
   function drawTiles() {
+    drawAntivirus();
     clear(tilesEl);
     const up = agents.filter((a) => agentUp(a) === 'up').length;
     const late = latest ? agents.filter((a) => versionLag(a.version, latest) !== 'ok').length : 0;
@@ -134,11 +156,13 @@ export async function renderFleet(root, ctx) {
     clear(actionsEl);
     if (!admin) { actionsEl.appendChild(h('span', { class: 'small muted' }, t('fleet.read_only'))); return; }
     const sel = agents.filter((a) => selected.has(String(a.agent_id)));
+    const one = sel.length === 1 ? sel[0] : null;
     const noAuto = sel.filter((a) => !(a.capabilities && a.capabilities.auto_update));
     actionsEl.appendChild(h('span', { class: 'small text-2' }, tn('fleet.selected', sel.length)));
     actionsEl.appendChild(h('button', { class: 'btn sm primary', type: 'button', disabled: !sel.length || !latest, onclick: () => upgrade({ agent_ids: sel.map((a) => a.agent_id) }, sel.length) }, icon('download', 12), latest ? t('fleet.upgrade_to', { v: latest }) : t('fleet.upgrade')));
     actionsEl.appendChild(h('button', { class: 'btn sm', type: 'button', disabled: !sel.some(pending), onclick: () => cancel(sel.filter(pending).map((a) => a.agent_id)) }, t('fleet.cancel_upgrade')));
     actionsEl.appendChild(h('span', { class: 'spacer' }));
+    actionsEl.appendChild(h('button', { class: 'btn sm', type: 'button', disabled: !one || !one.identity || one.identity === 'none', title: t('fleet.identity.reset_help'), onclick: () => resetIdentityDialog(one) }, t('fleet.identity.reset')));
     actionsEl.appendChild(h('button', { class: 'btn sm', type: 'button', disabled: !latest, onclick: () => upgradeAllDialog() }, t('fleet.upgrade_all')));
     if (noAuto.length) actionsEl.appendChild(h('div', { class: 'callout warn', style: { flexBasis: '100%', padding: '6px 10px' } }, icon('warn', 14), h('span', { class: 'xsmall' }, tn('fleet.no_auto', noAuto.length))));
   }
@@ -154,6 +178,21 @@ export async function renderFleet(root, ctx) {
 
   async function cancel(ids) {
     try { await post('/fleet/cancel-upgrade', { agent_ids: ids }); toast(t('fleet.cancel_done'), 'ok'); refreshNow(); } catch (e) { toast(errorMessage(e), 'error'); }
+  }
+
+  // Revue A4 : identité propre d'un agent réinstallé qui a perdu son dossier d'état (secret effacé
+  // côté serveur ; l'agent en reçoit un nouveau à sa prochaine relève du canal de contrôle).
+  function resetIdentityDialog(a) {
+    const ok = h('button', { class: 'btn danger solid', type: 'button' }, t('fleet.identity.reset'));
+    const m = modal({
+      title: t('fleet.identity.reset'),
+      body: h('div', { class: 'col gap-3' }, h('p', { class: 'small' }, h('b', a.hostname || a.agent_id)), h('div', { class: 'callout warn' }, icon('warn', 16), h('span', { class: 'small' }, t('fleet.identity.reset_text')))),
+      actions: [h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, t('action.cancel')), ok],
+    });
+    ok.addEventListener('click', async () => {
+      ok.disabled = true;
+      try { await post('/fleet/reset-identity', { agent_id: a.agent_id }); m.close(); toast(t('fleet.identity.reset_done'), 'ok'); refreshNow(); } catch (e) { ok.disabled = false; toast(errorMessage(e), 'error'); }
+    });
   }
 
   function upgradeAllDialog() {

@@ -48,13 +48,14 @@ Remote actions are off by default. When on, they only pass named actions, on the
 - Four roles (read-only, member, administrator, owner).
 - Keys of 40 random characters; HYPHA only keeps their SHA-256 fingerprint and shows them only once. An ingestion key does not open the interface API.
 - Notification channel secrets are never shown again.
+- A write made by the interface (session cookie) is only accepted if it comes from HYPHA's address (`Sec-Fetch-Site`, `Origin` or `Referer`): no other site, not even a neighbouring subdomain, acts on your behalf. Over HTTPS, the session cookie has the `__Host-` prefix: no other site can set it.
 - The [audit log](/en/docs/accounts-and-roles/#audit-log) keeps every write, its author and IP address for 13 months.
 
 ## Data
 
 - Hosted service: on S33D's own infrastructure, in France. Encryption in transit (HTTPS).
 - Explanations and postmortems are written by S33D's model, on its own servers: nothing goes to an AI provider.
-- [Masking](/en/docs/logs/#masking-sensitive-data) removes secrets from logs before they are written, by default for the `secrets` rule.
+- [Masking](/en/docs/logs/#masking-sensitive-data) removes secrets before they are written, by default for the `secrets` rule: logs, process command lines, traces, database queries, RUM, events, action outputs, and the context sent to the model. Custom expressions run on a linear-time engine (RE2).
 - Synthetic tests and webhooks run from S33D only target public addresses: S33D's internal network is closed to them.
 - Public status pages and shared dashboards only expose what you chose.
 - Self-hosting: nothing leaves your server.

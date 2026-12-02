@@ -245,7 +245,7 @@ func mailTLSMode(cfg map[string]any, port int) string {
 
 // mailUnverified : échéance d'un certificat refusé, lue sans vérification (STARTTLS rejoué).
 func mailUnverified(ctx context.Context, dst, name, proto, mode, ehlo string, timeout time.Duration) (float64, int64, bool) {
-	d := net.Dialer{Timeout: timeout}
+	d := guardedDialer(ctx, timeout)
 	raw, err := d.DialContext(ctx, "tcp", dst)
 	if err != nil {
 		return 0, 0, false
@@ -285,9 +285,12 @@ func probeMail(ctx context.Context, proto, target string, cfg map[string]any) Re
 		return Result{Error: err.Error(), Details: details}
 	}
 	details["address"] = addr
+	if err := checkAddr(ctx, addr); err != nil {
+		return Result{Error: err.Error(), Details: details}
+	}
 	dst := net.JoinHostPort(addr, strconv.Itoa(port))
 	t0 := time.Now()
-	d := net.Dialer{Timeout: timeout}
+	d := guardedDialer(ctx, timeout)
 	raw, err := d.DialContext(ctx, "tcp", dst)
 	if err != nil {
 		return Result{Error: "connexion impossible : " + err.Error(), Details: details}

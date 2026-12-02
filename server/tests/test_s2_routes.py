@@ -146,7 +146,8 @@ def c():
     get_settings.cache_clear()
     db = DB()
     set_runtime(Runtime(settings=get_settings(), db=db))
-    client = TestClient(create_app(), raise_server_exceptions=True)
+    client = TestClient(create_app(), raise_server_exceptions=True,
+                   headers={"Origin": "https://hypha.s33d.fr"})   # écritures par cookie : origine de l'interface (revue B3)
     client.db = db
     yield client
     set_runtime(None)
@@ -336,21 +337,28 @@ def test_fleet(c, monkeypatch):
     s = c.get("/api/v1/fleet/summary", headers=UI).json()
     assert s["down"] == 1 and "latest" in s and "latest_version" in s
     c.db.on("UPDATE agents SET target_version = %s", rows=[{"id": AGENT_ID}])
+    # Revue A3 : la version cible se pose en session interactive, jamais par une clé d'application.
     r = c.post("/api/v1/fleet/upgrade", headers=UI, json={"all": True, "os": "linux", "version": "0.4.0"})
+    assert r.status_code == 403 and r.json()["error"] == "session_required"
+    c.db.on("FROM sessions s JOIN users u", rows=[{"id": "s" * 43, "user_id": 1, "org_id": 1,
+                                                   "email": "alice@example.org", "name": "Alice", "role": "owner"}])
+    c.cookies.set("__Host-hypha_session", "s" * 43)
+    r = c.post("/api/v1/fleet/upgrade", json={"all": True, "os": "linux", "version": "0.4.0"})
     assert r.status_code == 200 and r.json()["updated"] == 1
     upd = c.db.sql("UPDATE agents SET target_version = %s")[0]
     assert upd[2] == ["0.4.0", 1, "linux"]
-    r = c.post("/api/v1/fleet/upgrade", headers=UI, json={"agent_ids": [AGENT_ID], "version": "0.4.0"})
+    r = c.post("/api/v1/fleet/upgrade", json={"agent_ids": [AGENT_ID], "version": "0.4.0"})
     assert c.db.sql("UPDATE agents SET target_version = %s")[-1][2][2] == [AGENT_ID]
     # Sans version : la dernière publiée, pas la valeur par défaut de la configuration.
     from hypha.api import fleet
     monkeypatch.setattr(fleet, "published_version", lambda install_dir: "9.8.7")
-    r = c.post("/api/v1/fleet/upgrade", headers=UI, json={"all": True})
+    r = c.post("/api/v1/fleet/upgrade", json={"all": True})
     assert r.status_code == 200 and r.json()["version"] == "9.8.7"
     for bad in ({"version": "0.4.0"}, {"all": True, "version": "dernière"}, {"agent_ids": ["x"], "version": "0.4.0"},
                 {"all": True, "os": "macos"}):
-        assert c.post("/api/v1/fleet/upgrade", headers=UI, json=bad).status_code == 400, bad
-    assert c.post("/api/v1/fleet/cancel-upgrade", headers=UI, json={"all": True}).status_code == 200
+        assert c.post("/api/v1/fleet/upgrade", json=bad).status_code == 400, bad
+    assert c.post("/api/v1/fleet/cancel-upgrade", headers=UI, json={"all": True}).status_code == 403
+    assert c.post("/api/v1/fleet/cancel-upgrade", json={"all": True}).status_code == 200
     assert len(audited(c.db, "fleet")) == 4
 
 
@@ -523,7 +531,7 @@ def test_sensitive_routes(c):
     assert r.status_code == 201
     ins = c.db.sql("INSERT INTO sensitive_rules (org_id, name, builtin, pattern")[0][2]
     assert ins[4] == "[masqué:matricule]" and ins[6] == ["message", "attributes"]
-    for bad in ({"name": "x", "pattern": "(a+)+"}, {"name": "x"}, {"builtin": "inconnu"},
+    for bad in ({"name": "x", "pattern": r"(a)\1"}, {"name": "x"}, {"builtin": "inconnu"},
                 {"name": "x", "pattern": "a", "targets": ["tags"]}, {"name": "x", "pattern": "a", "scope_query": '"'}):
         assert c.post("/api/v1/logs/sensitive", headers=UI, json=bad).status_code == 400, bad
     r = c.post("/api/v1/logs/sensitive/test", headers=UI, json={"text": "carte 4111 1111 1111 1111",

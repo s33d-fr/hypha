@@ -67,7 +67,9 @@ type httpOutcome struct {
 // redirigé en 301/302 deviennent GET, comme le serveur) et mesure la dernière étape.
 func doHTTP(ctx context.Context, method, rawURL string, headers map[string]string, body string, follow bool) (*httpOutcome, error) {
 	tr := &http.Transport{
-		Proxy:             nil, // un emplacement privé vise le réseau de l'hôte, sans mandataire
+		Proxy: nil, // un emplacement privé vise le réseau de l'hôte, sans mandataire
+		// Adresse vérifiée à chaque connexion, redirections comprises (garde.go).
+		DialContext:       guardedDialer(ctx, 0).DialContext,
 		TLSClientConfig:   &tls.Config{MinVersion: tls.VersionTLS12},
 		DisableKeepAlives: true,
 		ForceAttemptHTTP2: true,
@@ -170,7 +172,10 @@ func classifyNetErr(ctx context.Context, err error) error {
 	var uaErr x509.UnknownAuthorityError
 	var hostErr x509.HostnameError
 	var invErr x509.CertificateInvalidError
+	var refused *refusedAddr
 	switch {
+	case errors.As(err, &refused):
+		return refused
 	case errors.Is(err, context.DeadlineExceeded) || ctx.Err() != nil:
 		return errors.New("délai dépassé")
 	case errors.As(err, &dnsErr):
@@ -332,8 +337,11 @@ func probeTCP(ctx context.Context, target string, cfg map[string]any) Result {
 	if err != nil {
 		return Result{Error: err.Error(), Details: details}
 	}
+	if err := checkAddr(ctx, addr); err != nil {
+		return Result{Error: err.Error(), Details: details}
+	}
 	t0 := time.Now()
-	d := net.Dialer{Timeout: timeout}
+	d := guardedDialer(ctx, timeout)
 	c, err := d.DialContext(ctx, "tcp", net.JoinHostPort(addr, strconv.Itoa(port)))
 	if err != nil {
 		if ne, ok := err.(net.Error); ok && ne.Timeout() {
@@ -372,9 +380,12 @@ func probeSSL(ctx context.Context, target string, cfg map[string]any) Result {
 	if err != nil {
 		return Result{Error: err.Error(), Details: details}
 	}
+	if err := checkAddr(ctx, addr); err != nil {
+		return Result{Error: err.Error(), Details: details}
+	}
 	dst := net.JoinHostPort(addr, strconv.Itoa(port))
 	t0 := time.Now()
-	d := net.Dialer{Timeout: timeout}
+	d := guardedDialer(ctx, timeout)
 	raw, err := d.DialContext(ctx, "tcp", dst)
 	if err != nil {
 		return Result{Error: "poignée de main TLS impossible : " + err.Error(), Details: details}
@@ -430,7 +441,7 @@ func isCertError(err error) bool {
 }
 
 func unverifiedDays(ctx context.Context, dst, host string, timeout time.Duration) (float64, int64, bool) {
-	d := net.Dialer{Timeout: timeout}
+	d := guardedDialer(ctx, timeout)
 	raw, err := d.DialContext(ctx, "tcp", dst)
 	if err != nil {
 		return 0, 0, false

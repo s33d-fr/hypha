@@ -61,7 +61,10 @@ type UpdateStatus struct {
 	From  string `json:"from,omitempty"`
 	To    string `json:"to,omitempty"`
 	Error string `json:"error,omitempty"`
-	TS    int64  `json:"ts"`
+	// Code : cause reconnue d'un échec ou d'un refus (blocked_by_security_software,
+	// downgrade_refused), pour un message et un remède dans l'interface.
+	Code string `json:"code,omitempty"`
+	TS   int64  `json:"ts"`
 }
 
 // Capabilities : ce que l'agent accepte de faire (§ 27).
@@ -82,6 +85,8 @@ type ActionCapabilities struct {
 	Scripts      []string `json:"scripts"`
 	Services     []string `json:"services"`
 	DenyServices []string `json:"deny_services"`
+	// SigningKeyID : clé d'approbation épinglée (revue A2), vide si aucune.
+	SigningKeyID string `json:"signing_key_id,omitempty"`
 }
 
 // Device : fiche d'un équipement réseau (§ 14, host.device).

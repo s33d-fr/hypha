@@ -11,6 +11,7 @@ from ..db import copy_rows, fetch_all, fetch_one
 from ..errors import ApiError
 from ..runtime import Runtime
 from ..util import KEY_RE, key_hash, tags_hash
+from . import identity
 from .body import AgentInfo
 
 log = logging.getLogger("hypha.ingest")
@@ -72,8 +73,15 @@ UPSERT_DEVICE = """
     RETURNING id
 """
 
+# Revue A5 : organisation actuelle d'un agent, avant tout rattachement à une autre.
+AGENT_OWNER_SQL = """
+    SELECT org_id, secret_confirmed_at IS NOT NULL AS confirmed,
+           last_seen < now() - make_interval(secs => %s) AS silent
+      FROM agents WHERE id = %s
+"""
+
 # agents.id est unique pour tout le parc : un agent reconfiguré avec la clé d'une autre
-# organisation change d'organisation, il ne se duplique pas.
+# organisation change d'organisation, il ne se duplique pas (rattachement contrôlé : _check_org).
 UPSERT_AGENT = """
     INSERT INTO agents (id, org_id, host_id, version, os, arch, last_ip)
     VALUES (%s, %s, %s, %s, %s, %s, %s)
@@ -146,6 +154,7 @@ class Store:
             row = await fetch_one(conn, UPSERT_DEVICE, (org_id, agent.id, agent.hostname, kind, org_id, agent.via))
             host_id = row["id"]
         else:
+            await self._check_org(conn, org_id, agent, ip)
             row = await fetch_one(conn, UPSERT_HOST, (org_id, agent.id, agent.hostname, agent.os, agent.arch,
                                                       agent.version))
             host_id = row["id"]
@@ -154,6 +163,39 @@ class Store:
         if entry is None or entry.hostname != agent.hostname:
             self.rt.hosts_by_name.pop((org_id, agent.hostname.lower()))
         return host_id
+
+    async def _check_org(self, conn, org_id: int, agent: AgentInfo, ip: str | None) -> None:
+        """Revue A5 : un agent existant ne change d'organisation que si la requête prouve sa possession
+        (secret propre confirmé). Un agent sans secret (0.15.2, ou secret pas encore présenté) n'est
+        rattaché ailleurs qu'après 15 min de silence dans son organisation : un agent vivant ne peut
+        plus être détourné, un agent reconfiguré avec la clé d'une autre organisation suit seul.
+        Refus : 409, journal et audit (dans les deux organisations), avant toute écriture."""
+        cur = await fetch_one(conn, AGENT_OWNER_SQL, (identity.MOVE_SILENCE_S, agent.id))
+        if cur is None or cur["org_id"] == org_id:
+            return
+        if cur["confirmed"]:
+            allowed = agent.proven
+            why = "secret propre présenté" if allowed else "secret propre absent ou faux"
+        else:
+            allowed = bool(cur["silent"])
+            why = ("agent sans secret, muet depuis 15 min dans son organisation" if allowed
+                   else "agent sans secret encore actif dans son organisation (15 min de silence requises)")
+        after = {"de": cur["org_id"], "vers": org_id, "motif": why}
+        if allowed:
+            log.warning("agent %s rattaché à l'organisation %s (venant de %s) : %s", agent.id, org_id,
+                        cur["org_id"], why)
+            await identity.audit_move((cur["org_id"], org_id), agent.id,
+                                      f"agent rattaché à l'organisation n° {org_id} (venant de n° {cur['org_id']}) : {why}",
+                                      after, ip, conn=conn)
+            return
+        log.warning("rattachement de l'agent %s à l'organisation %s refusé (organisation actuelle %s) : %s",
+                    agent.id, org_id, cur["org_id"], why)
+        if identity.should_audit(("move", agent.id, org_id)):
+            await identity.audit_move((cur["org_id"], org_id), agent.id,
+                                      f"rattachement de l'agent à l'organisation n° {org_id} refusé : {why}",
+                                      after, ip)
+        raise ApiError(409, "agent_other_org",
+                       f"cet agent est inscrit dans une autre organisation : rattachement refusé ({why})")
 
     def forget_host(self, org_id: int, agent_id: str) -> None:
         self.rt.hosts.pop((org_id, agent_id))

@@ -49,7 +49,7 @@
 <p>HYPHA 会重新读取<strong>修复</strong>部分。如果发现它所认识的操作（<code>systemctl restart|start|stop &lt;unit&gt;</code>、<code>Restart-Service &lt;service&gt;</code>、<code>service &lt;name&gt; restart</code>），就会把它作为按钮提出，例如“在 web-01 上重启 shop-worker.service”，前提有两个：该主机的 Agent 接受该操作，且该单元或服务在主机上存在。</p>
 <ol><li>点击后会打开确认窗口：操作、主机、原因。</li><li>如果你是管理员，操作会在同一步中创建并批准。否则，它会等待管理员在<strong>设置 › 操作</strong>中批准。</li><li>Agent 通过其控制通道收到该操作，检查其是否被允许，执行它，然后返回退出码和输出。</li><li>实时跟进：待处理、已发送、运行中、成功或失败。Agent 会立即发送该单元的状态。</li></ol>
 <p>未批准的操作在一小时后过期；已批准但 Agent 尚未获取的操作在 10 分钟后过期。所有内容都会进入<a href="/zh/docs/accounts-and-roles/#audit-log">审计日志</a>。</p>
-<h2 id="agent"><span id="what-the-agent-accepts" aria-hidden="true"></span>Agent 接受什么<a class="anchor" href="#agent" aria-hidden="true">#</a></h2>
+<h2 id="agent"><span id="approval-and-signature" aria-hidden="true"></span>Agent 接受什么<a class="anchor" href="#agent" aria-hidden="true">#</a></h2>
 <p>操作<strong>默认关闭</strong>。在每台主机上，由你决定：</p>
 <pre><code class="language-yaml">actions:
   enabled: true

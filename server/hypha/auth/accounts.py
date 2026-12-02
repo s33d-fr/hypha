@@ -10,7 +10,15 @@ log = logging.getLogger("hypha.auth")
 
 SESSION_DAYS = 7
 COOKIE_NAME = "hypha_session"
+# En HTTPS, le cookie de session porte le préfixe __Host- : le navigateur ne l'accepte que Secure,
+# Path=/ et sans Domain, si bien qu'aucun sous-domaine frère (*.s33d.fr) ne peut le poser ni le
+# remplacer (fixation de session). Un auto-hébergé en http simple garde le nom sans préfixe.
+SECURE_COOKIE_NAME = "__Host-" + COOKIE_NAME
 ROLES = ("owner", "admin", "member", "viewer")
+
+
+def session_cookie_name(settings) -> str:
+    return SECURE_COOKIE_NAME if settings.cookie_secure else COOKIE_NAME
 
 async def create_org(conn, name: str, slug: str | None = None) -> dict:
     """Crée une organisation ; le slug reçoit un suffixe -2, -3… s'il est déjà pris."""
@@ -90,8 +98,9 @@ async def oidc_login(conn, claims: dict, saas: bool) -> tuple[int, int]:
     email = (claims.get("email") or "").strip().lower() or None
     name = claims.get("name") or claims.get("preferred_username") or email
     row = await fetch_one(conn, "SELECT id FROM users WHERE sub = %s", (sub,))
-    if row is None and email and claims.get("email_verified", True) is not False:
-        # Invitation par e-mail (POST /org/members) : le compte réservé prend le vrai sujet OIDC.
+    if row is None and email and claims.get("email_verified") is True:
+        # Invitation par e-mail (POST /org/members) : le compte réservé prend le vrai sujet OIDC,
+        # seulement si le fournisseur d'identité dit l'adresse vérifiée (absente = non vérifiée).
         row = await fetch_one(conn, "UPDATE users SET sub = %s WHERE sub = %s RETURNING id",
                               (sub, "invite:" + email))
     if row is None:

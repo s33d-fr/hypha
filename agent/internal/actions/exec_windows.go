@@ -80,26 +80,44 @@ func serviceAction(ctx context.Context, verb, name string) (int, string) {
 	return 0, out
 }
 
-// openService ouvre un service par son nom, ou par son nom affiché.
-func openService(m *mgr.Mgr, name string) (*mgr.Service, string, error) {
+// platformResolveService rend le nom réel (clé du gestionnaire de services) d'un service demandé
+// par son nom ou par son nom affiché : allow et deny s'appliquent à ce nom réel (revue A7), et le
+// geste ouvre ce nom exact, jamais une recherche par nom affiché.
+func platformResolveService(name string) (string, error) {
+	m, err := mgr.Connect()
+	if err != nil {
+		return "", fmt.Errorf("gestionnaire de services : %w", err)
+	}
+	defer m.Disconnect()
 	if s, err := m.OpenService(name); err == nil {
-		return s, name, nil
+		s.Close()
+		return name, nil
 	}
 	names, err := m.ListServices()
 	if err != nil {
-		return nil, "", err
+		return "", err
 	}
 	for _, n := range names {
 		s, err := m.OpenService(n)
 		if err != nil {
 			continue
 		}
-		if c, err := s.Config(); err == nil && strings.EqualFold(c.DisplayName, name) {
-			return s, n, nil
-		}
+		c, err := s.Config()
 		s.Close()
+		if err == nil && strings.EqualFold(c.DisplayName, name) {
+			return n, nil
+		}
 	}
-	return nil, "", fmt.Errorf("service %s introuvable", name)
+	return "", fmt.Errorf("service %s introuvable", name)
+}
+
+// openService ouvre un service par son nom réel, résolu par decide.
+func openService(m *mgr.Mgr, name string) (*mgr.Service, string, error) {
+	s, err := m.OpenService(name)
+	if err != nil {
+		return nil, "", fmt.Errorf("service %s introuvable : %w", name, err)
+	}
+	return s, name, nil
 }
 
 func wait(ctx context.Context, s *mgr.Service, want svc.State) error {
@@ -119,7 +137,8 @@ func wait(ctx context.Context, s *mgr.Service, want svc.State) error {
 	}
 }
 
-// scriptUnsafe : le script doit exister et être un fichier ordinaire.
+// scriptUnsafe : le script doit exister, être un fichier ordinaire d'une extension admise, et n'être
+// modifiable que par des comptes de confiance.
 func scriptUnsafe(p string) string {
 	fi, err := os.Stat(p)
 	if err != nil {
@@ -130,9 +149,12 @@ func scriptUnsafe(p string) string {
 	}
 	switch strings.ToLower(filepath.Ext(p)) {
 	case ".ps1", ".cmd", ".bat", ".exe":
-		return ""
+	default:
+		return fmt.Sprintf("script %s : extension .ps1, .cmd, .bat ou .exe attendue", p)
 	}
-	return fmt.Sprintf("script %s : extension .ps1, .cmd, .bat ou .exe attendue", p)
+	// Lancé en SYSTEM : le script et ses dossiers ne doivent être modifiables que par SYSTEM,
+	// Administrateurs ou TrustedInstaller (revue A7).
+	return aclUnsafe(p)
 }
 
 // runScript lance le script, sans argument, par son interpréteur.

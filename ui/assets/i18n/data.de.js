@@ -1100,4 +1100,18 @@ export default {
   'dash.cat.missing': 'Dieser Server hat noch keinen Katalog (Version älter als 0.5.0).',
   'dash.cat.widgets_one': '{n} Widget',
   'dash.cat.widgets_other': '{n} Widgets',
+  // Revue de sécurité (A2, A3, A4, antivirus)
+  'fleet.upd.blocked': "vom Virenschutz blockiert",
+  'fleet.upd.downgrade': "Herabstufung abgelehnt",
+  'fleet.av.title_one': "{n} Agent: Update durch Sicherheitssoftware blockiert",
+  'fleet.av.title_other': "{n} Agenten: Update durch Sicherheitssoftware blockiert",
+  'fleet.av.remedy': "Der erste Start der neuen Binärdatei wurde abgelehnt oder zurückgehalten. Erlauben Sie den Ordner C:\\ProgramData\\Hypha\\update\\ im Virenschutz oder starten Sie die neue Binärdatei einmal als Administrator, dann starten Sie den Dienst HyphaAgent neu: Ein neuer Versuch startet sofort (sonst innerhalb einer Stunde).",
+  'fleet.av.doc': "Dokumentation: Virenschutz und automatische Updates",
+  'fleet.cap.signed': "signierte Aktionen",
+  'fleet.identity.confirmed': "eigene Identität",
+  'fleet.identity.confirmed_help': "Der Agent legt sein eigenes Geheimnis vor: Der Server lehnt jede Anfrage ab, die sich als dieser Agent ausgibt.",
+  'fleet.identity.reset': "Identität zurücksetzen",
+  'fleet.identity.reset_help': "Für einen neu installierten Agenten ohne seinen Statusordner: löscht den Fingerabdruck seines eigenen Geheimnisses.",
+  'fleet.identity.reset_text': "Der Fingerabdruck des eigenen Geheimnisses dieses Agenten wird gelöscht. Er erhält beim nächsten Kontakt ein neues; bis dahin wird jede Anfrage mit seiner Kennung angenommen. Nur für einen neu installierten Agenten tun, oder für einen, dessen Identität ein anderer übernommen hat.",
+  'fleet.identity.reset_done': "Identität zurückgesetzt: neues Geheimnis beim nächsten Kontakt des Agenten",
 };
