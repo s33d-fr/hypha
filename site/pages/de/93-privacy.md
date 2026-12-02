@@ -95,8 +95,8 @@ S33D verschlüsselt den Austausch (HTTPS), bewahrt von API-Schlüsseln nur den F
 
 | Name | Typ | Zweck | Dauer |
 |---|---|---|---|
-| `hypha_session` | Cookie, notwendig | Anmeldung an der Oberfläche | 7 Tage |
-| `hypha_oidc` | Cookie, notwendig | Anmeldung mit dem S33D-Konto absichern | 10 Minuten |
+| `__Host-hypha_session` | Cookie, notwendig | Anmeldung an der Oberfläche | 7 Tage |
+| `__Host-hypha_oidc` | Cookie, notwendig | Anmeldung mit dem S33D-Konto absichern | 10 Minuten |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | lokaler Speicher | gewählte Sprache, Theme, Menü und Aktualisierung | bis Sie sie löschen |
 | `hypha_rum_sid` | Sitzungsspeicher | Messung der Leistung der Oberfläche | 30 Minuten Inaktivität und Schließen des Tabs |
 

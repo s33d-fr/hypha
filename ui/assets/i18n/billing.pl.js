@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': 'Osiągnięto dzienny wolumen logów i śladów ({limit}): dane są odrzucane do północy UTC (odrzucone dziś: linie logów: {lines}, spany: {spans}).',
   'billing.alert.ingest_warn': 'Logi i ślady: dziś odebrano {used} z dozwolonych {limit} dziennie.',
   'billing.alert.explanations': 'Wykorzystano miesięczny limit wyjaśnień AI ({limit}): ponownie dostępne od 1. dnia miesiąca.',
+  'billing.alert.daily_caps': 'Dzienny limit ochronny osiągnięty dziś: odrzucono {rows} wierszy i {series} nowych serii. Odnawia się o północy (UTC); plany Pro i Enterprise go nie mają.',
   'billing.alert.generic': 'Osiągnięto limit Twojego planu.',
   'billing.alert.see': 'Zobacz plan',
 

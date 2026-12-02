@@ -1,6 +1,7 @@
 """Revue de sécurité du 01/12/2026, C3 : limite de débit par clé d'ingestion non nulle par défaut (SaaS),
 plafonds quotidiens par espace pour les signaux qui n'en avaient pas, plafond de séries actives.
-Formule interne et auto-hébergé : aucun plafond."""
+Plafonds pour la formule Découverte seule (décision du 02/12/2026) : Pro, Entreprise, interne et
+auto-hébergé n'en ont aucun."""
 import pytest
 from fausse_base import INGEST_KEY, NOW, mk  # noqa: F401  (mk : fixture)
 
@@ -83,13 +84,13 @@ def test_daily_cap_refuses_with_402_and_counts(mk, monkeypatch):
 ])
 def test_every_signal_has_its_cap(mk, monkeypatch, route, body, signal):
     monkeypatch.setenv(CAPS[signal][0], "1")
-    c = mk(plan_is("pro", {signal: 1}))
+    c = mk(plan_is("decouverte", {signal: 1}))
     r = c.post(route, headers=KEY, json={"agent": AGENT, **body})
     assert r.status_code == 402 and r.json()["quota"] == f"daily_{signal}", r.text
 
 
-@pytest.mark.parametrize("code", ["interne", None])
-def test_internal_plan_and_self_hosted_have_no_cap(mk, monkeypatch, code):
+@pytest.mark.parametrize("code", ["pro", "entreprise", "interne", None])
+def test_paid_internal_and_self_hosted_have_no_cap(mk, monkeypatch, code):
     monkeypatch.setenv("HYPHA_CAP_EVENTS_PER_DAY", "1")
     if code is None:
         monkeypatch.setenv("HYPHA_MODE", "selfhosted")

@@ -60,7 +60,8 @@ async def overview(conn, p: Principal) -> dict:
     """, (p.org_id,)) or {}
     pages = await fetch_one(conn, "SELECT count(*) AS n FROM status_pages WHERE org_id = %s", (p.org_id,)) or {}
     today = await fetch_one(conn, """
-        SELECT refused_log_lines, refused_spans FROM usage_daily WHERE org_id = %s AND day = (now() AT TIME ZONE 'UTC')::date
+        SELECT refused_log_lines, refused_spans, refused_rows, refused_series
+          FROM usage_daily WHERE org_id = %s AND day = (now() AT TIME ZONE 'UTC')::date
     """, (p.org_id,)) or {}
     refused = await fetch_all(conn, """
         SELECT hostname, kind, first_at, last_at, attempts FROM org_refused_hosts
@@ -74,6 +75,9 @@ async def overview(conn, p: Principal) -> dict:
         "explanations_month": await quotas.explanations_this_month(conn, p.org_id, usage),
         "refused_log_lines_today": today.get("refused_log_lines", 0) or 0,
         "refused_spans_today": today.get("refused_spans", 0) or 0,
+        # Plafonds quotidiens de protection (formule Découverte, quotas.admit_daily et refuse_new_series).
+        "refused_rows_today": today.get("refused_rows", 0) or 0,
+        "refused_series_today": today.get("refused_series", 0) or 0,
     }
     out["refused_hosts"] = refused
     out["alerts"] = _alerts(plan, out["now"], refused)
@@ -122,6 +126,9 @@ def _alerts(plan: plans.OrgPlan, now: dict, refused: list) -> list[dict]:
                     "used": now["ingest_bytes_today"]})
     if lim.explanations_per_month and now["explanations_month"] >= lim.explanations_per_month:
         out.append({"quota": "explanations_per_month", "limit": lim.explanations_per_month})
+    if now.get("refused_rows_today") or now.get("refused_series_today"):
+        out.append({"quota": "daily_caps", "refused_rows": now.get("refused_rows_today", 0),
+                    "refused_series": now.get("refused_series_today", 0)})
     return out
 
 

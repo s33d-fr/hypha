@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': 'Tagesvolumen für Logs und Traces erreicht ({limit}): Daten werden bis Mitternacht UTC abgelehnt (heute {lines} Logzeilen und {spans} Spans abgelehnt).',
   'billing.alert.ingest_warn': 'Logs und Traces: heute {used} von {limit} pro Tag empfangen.',
   'billing.alert.explanations': 'Die {limit} KI-Erklärungen dieses Monats sind aufgebraucht: ab dem 1. wieder verfügbar.',
+  'billing.alert.daily_caps': 'Tägliche Schutzgrenze heute erreicht: {rows} Zeilen und {series} neue Serien abgelehnt. Sie wird um Mitternacht (UTC) zurückgesetzt; die Tarife Pro und Enterprise haben keine.',
   'billing.alert.generic': 'Ein Limit Ihres Tarifs ist erreicht.',
   'billing.alert.see': 'Tarif ansehen',
 

@@ -95,8 +95,8 @@ S33D szyfruje wymianę danych (HTTPS), przechowuje wyłącznie odcisk kluczy API
 
 | Nazwa | Typ | Cel | Czas |
 |---|---|---|---|
-| `hypha_session` | ciasteczko, niezbędne | logowanie do interfejsu | 7 dni |
-| `hypha_oidc` | ciasteczko, niezbędne | ochrona logowania kontem S33D | 10 minut |
+| `__Host-hypha_session` | ciasteczko, niezbędne | logowanie do interfejsu | 7 dni |
+| `__Host-hypha_oidc` | ciasteczko, niezbędne | ochrona logowania kontem S33D | 10 minut |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | pamięć lokalna | wybrany język, motyw, menu i odświeżanie | dopóki ich nie wyczyścisz |
 | `hypha_rum_sid` | pamięć sesji | pomiar wydajności interfejsu | 30 minut bezczynności i zamknięcie karty |
 

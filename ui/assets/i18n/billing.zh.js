@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': '已达每日日志和链路追踪用量上限（{limit}）：在 UTC 午夜之前将拒绝数据（今日已拒绝 {lines} 行日志和 {spans} 个 span）。',
   'billing.alert.ingest_warn': '日志和链路追踪：今日已接收 {used}，每日上限 {limit}。',
   'billing.alert.explanations': '本月 {limit} 次 AI 解释已用完：将于 1 日恢复。',
+  'billing.alert.daily_caps': '今日已达每日保护上限：拒绝了 {rows} 行和 {series} 个新序列。将于午夜（UTC）重置；Pro 和企业版不受此限制。',
   'billing.alert.generic': '已达到您套餐的某项上限。',
   'billing.alert.see': '查看套餐',
 

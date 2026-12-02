@@ -388,13 +388,13 @@ async def add_member(body: MemberIn, request: Request, p: Principal = Depends(ad
             pw_hash = await asyncio.to_thread(hash_password, body.password)
             user_id = await accounts.upsert_local_user(conn, body.login, pw_hash, email, body.name)
         else:
-            row = await fetch_one(conn, "SELECT id FROM users WHERE lower(email) = %s "
-                                        "ORDER BY last_login_at DESC NULLS LAST LIMIT 1", (email,))
-            if row is None:
-                # Compte réservé : la première connexion SSO avec cet e-mail le reprend (oidc_login).
-                row = await fetch_one(conn, "INSERT INTO users (sub, email, name) VALUES (%s, %s, %s) "
-                                            "ON CONFLICT (sub) DO UPDATE SET email = EXCLUDED.email RETURNING id",
-                                      ("invite:" + email, email, body.name))
+            # Toujours le compte réservé, jamais un compte existant retrouvé par son adresse : celle-ci a pu
+            # venir d'un fournisseur ou d'un fournisseur d'identité qui ne l'a pas vérifiée. La connexion SSO
+            # dont l'adresse est vérifiée le reprend (nouveau compte) ou en reçoit les adhésions (compte
+            # existant) : accounts.oidc_login.
+            row = await fetch_one(conn, "INSERT INTO users (sub, email, name) VALUES (%s, %s, %s) "
+                                        "ON CONFLICT (sub) DO UPDATE SET email = EXCLUDED.email RETURNING id",
+                                  ("invite:" + email, email, body.name))
             user_id = row["id"]
         before = await fetch_one(conn, "SELECT role FROM memberships WHERE org_id = %s AND user_id = %s",
                                  (p.org_id, user_id))

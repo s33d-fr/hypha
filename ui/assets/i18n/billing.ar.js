@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': 'تم بلوغ الحجم اليومي للسجلات والتتبعات ({limit}): تُرفض البيانات حتى منتصف الليل بالتوقيت العالمي UTC (رُفض اليوم: أسطر سجلات {lines}، ومقاطع {spans}).',
   'billing.alert.ingest_warn': 'السجلات والتتبعات: استُلم اليوم {used} من أصل {limit} مسموح به يوميًا.',
   'billing.alert.explanations': 'استُنفدت شروحات الذكاء الاصطناعي لهذا الشهر ({limit}): تتاح من جديد في الأول من الشهر.',
+  'billing.alert.daily_caps': 'تم بلوغ الحد اليومي للحماية اليوم: رُفض {rows} سطرًا و{series} سلسلة جديدة. يُعاد تعيينه عند منتصف الليل (UTC)؛ لا تخضع له خطتا Pro وEnterprise.',
   'billing.alert.generic': 'تم بلوغ أحد حدود خطتك.',
   'billing.alert.see': 'عرض الخطة',
 

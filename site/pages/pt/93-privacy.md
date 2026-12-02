@@ -95,8 +95,8 @@ A S33D cifra as trocas (HTTPS), só conserva a impressão digital das chaves de 
 
 | Nome | Tipo | Finalidade | Duração |
 |---|---|---|---|
-| `hypha_session` | cookie, necessário | início de sessão na interface | 7 dias |
-| `hypha_oidc` | cookie, necessário | proteger o início de sessão com a conta S33D | 10 minutos |
+| `__Host-hypha_session` | cookie, necessário | início de sessão na interface | 7 dias |
+| `__Host-hypha_oidc` | cookie, necessário | proteger o início de sessão com a conta S33D | 10 minutos |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | armazenamento local | língua, tema, menu e atualização escolhidos | até os apagar |
 | `hypha_rum_sid` | armazenamento de sessão | medição do desempenho da interface | 30 minutos de inatividade e fecho do separador |
 

@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': 'Daily log and trace volume reached ({limit}): data is refused until midnight UTC ({lines} log lines and {spans} spans refused today).',
   'billing.alert.ingest_warn': 'Logs and traces: {used} received today out of {limit} allowed per day.',
   'billing.alert.explanations': 'This month’s {limit} AI explanations are used up: available again on the 1st.',
+  'billing.alert.daily_caps': 'Daily protection cap reached today: {rows} rows and {series} new series refused. It resets at midnight (UTC); Pro and Enterprise plans have no such cap.',
   'billing.alert.generic': 'A limit of your plan has been reached.',
   'billing.alert.see': 'See the plan',
 

@@ -93,6 +93,8 @@ export function alertCallout(a) {
       : t('billing.alert.ingest_warn', { used: sizeDec(a.used), limit: sizeDec(a.limit) });
   } else if (a.quota === 'explanations_per_month') {
     text = t('billing.alert.explanations', { limit: fmtInt(a.limit) });
+  } else if (a.quota === 'daily_caps') {
+    text = t('billing.alert.daily_caps', { rows: fmtInt(a.refused_rows || 0), series: fmtInt(a.refused_series || 0) });
   } else {
     text = t('billing.alert.generic');
   }

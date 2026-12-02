@@ -52,7 +52,7 @@ Retention on Découverte: logs and traces visible for 3 days, metrics 1 day at f
 
 ## Service protection caps
 
-On top of plan limits, every workspace has daily caps (UTC day) that protect the shared service: they are set at least ten times above the largest workspace measured, and normal use does not come near them. S33D's internal plan and self-hosting have none.
+On top of plan limits, a workspace on the Discovery plan has daily caps (UTC day) that protect the shared service: they are set at least ten times above the largest workspace measured, and normal use does not come near them. The Pro and Enterprise plans, paid per host, have none, nor do S33D's internal plan and self-hosting.
 
 | Signal | Cap per day |
 |---|---|
@@ -67,7 +67,7 @@ On top of plan limits, every workspace has daily caps (UTC day) that protect the
 | RUM events | 20 million per workspace, 5 million per application |
 | Active metric series (seen in 24 h) | 200,000 |
 
-A cap reached refuses that signal's sends until midnight UTC (402 response, which the agent drops), counts them and writes an event in the workspace. At the series cap, only new series are refused: known series carry on. Each ingestion key is also limited to 6,000 requests per minute and per service process (429 response, which the agent sends again later). Write to [contact@s33d.fr](mailto:contact@s33d.fr) if a cap gets in the way of normal use.
+A cap reached refuses that signal's sends until midnight UTC (402 response, which the agent drops), counts them, writes an event in the workspace and shows a banner in **Settings › Plan and billing**. At the series cap, only new series are refused: known series carry on. Whatever the plan, each ingestion key is also limited to 6,000 requests per minute and per service process (429 response, which the agent sends again later). Write to [contact@s33d.fr](mailto:contact@s33d.fr) if a cap gets in the way of normal use.
 
 ## Moving to Pro
 

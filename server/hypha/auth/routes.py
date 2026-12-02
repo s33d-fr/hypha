@@ -24,6 +24,19 @@ STATE_COOKIE = "hypha_oidc"
 STATE_MAX_AGE = 600
 
 
+def _state_cookie() -> str:
+    """Cookie d'état de la connexion OIDC (10 min). En HTTPS il porte le préfixe __Host- (Secure, Path=/,
+    sans Domain) : un sous-domaine frère ne peut pas y déposer l'état d'une connexion qu'il aurait
+    lancée lui-même (connexion forcée sur le compte d'un tiers)."""
+    return "__Host-" + STATE_COOKIE if rt().settings.cookie_secure else STATE_COOKIE
+
+
+def _clear_state(resp) -> None:
+    resp.delete_cookie(_state_cookie(), path="/", secure=rt().settings.cookie_secure)
+    if rt().settings.cookie_secure:
+        resp.delete_cookie(STATE_COOKIE, path="/api/auth")   # nom et chemin d'avant le préfixe
+
+
 def _set_session_cookie(resp, sid: str) -> None:
     settings = rt().settings
     name = session_cookie_name(settings)
@@ -54,14 +67,14 @@ async def connexion(next: str = "/"):
         raise ApiError(502, "oidc_unavailable", "le fournisseur d'identité ne répond pas")
     token = signing.sign({"s": state, "v": verifier, "n": nonce, "r": safe_next(next)}, rt().settings.secret)
     resp = RedirectResponse(url, status_code=302)
-    resp.set_cookie(STATE_COOKIE, token, max_age=STATE_MAX_AGE, httponly=True,
-                    secure=rt().settings.cookie_secure, samesite="lax", path="/api/auth")
+    resp.set_cookie(_state_cookie(), token, max_age=STATE_MAX_AGE, httponly=True,
+                    secure=rt().settings.cookie_secure, samesite="lax", path="/")
     return resp
 
 
 def _fail(reason: str) -> RedirectResponse:
     resp = RedirectResponse(f"/?connexion={reason}", status_code=302)
-    resp.delete_cookie(STATE_COOKIE, path="/api/auth")
+    _clear_state(resp)
     return resp
 
 
@@ -71,7 +84,7 @@ async def rappel(request: Request, code: str = "", state: str = "", error: str =
         return _fail("refusee")
     oidc = _oidc()
     runtime = rt()
-    payload = signing.unsign(request.cookies.get(STATE_COOKIE), runtime.settings.secret, STATE_MAX_AGE)
+    payload = signing.unsign(request.cookies.get(_state_cookie()), runtime.settings.secret, STATE_MAX_AGE)
     if not payload or not code or not secrets.compare_digest(str(payload.get("s", "")), state):
         return _fail("expiree")
     try:
@@ -108,7 +121,7 @@ async def rappel(request: Request, code: str = "", state: str = "", error: str =
                            action="login", object_type="session", object_id=user_id,
                            summary=f"connexion SSO de {email or user_id}", request=request)
     resp = RedirectResponse(safe_next(payload.get("r")), status_code=302)
-    resp.delete_cookie(STATE_COOKIE, path="/api/auth")
+    _clear_state(resp)
     _set_session_cookie(resp, sid)
     return resp
 

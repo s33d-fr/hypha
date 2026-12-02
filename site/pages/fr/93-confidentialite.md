@@ -94,7 +94,7 @@ S33D chiffre les échanges (HTTPS), ne garde que l'empreinte des clés d'API, tr
 | Nom | Type | Rôle | Durée |
 |---|---|---|---|
 | `__Host-hypha_session` (`hypha_session` sur un auto-hébergé sans HTTPS) | cookie, nécessaire | connexion à l'interface | 7 jours |
-| `hypha_oidc` | cookie, nécessaire | protéger la connexion par le compte S33D | 10 minutes |
+| `__Host-hypha_oidc` (`hypha_oidc` sans HTTPS) | cookie, nécessaire | protéger la connexion par le compte S33D | 10 minutes |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | stockage local | langue, thème, menu et rafraîchissement choisis | jusqu'à effacement par vous |
 | `hypha_rum_sid` | stockage de session | mesure des performances de l'interface | 30 minutes d'inactivité, et la fermeture de l'onglet |
 

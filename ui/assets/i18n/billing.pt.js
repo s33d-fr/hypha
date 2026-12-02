@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': 'Volume diário de registos e rastreios atingido ({limit}): os dados são recusados até à meia-noite UTC ({lines} linhas de registo e {spans} spans recusados hoje).',
   'billing.alert.ingest_warn': 'Registos e rastreios: {used} recebidos hoje, em {limit} permitidos por dia.',
   'billing.alert.explanations': 'As {limit} explicações de IA deste mês estão esgotadas: voltam a estar disponíveis no dia 1.',
+  'billing.alert.daily_caps': 'Limite diário de proteção atingido hoje: {rows} linhas e {series} novas séries recusadas. É reposto à meia-noite (UTC); os planos Pro e Empresa não o têm.',
   'billing.alert.generic': 'Foi atingido um limite do seu plano.',
   'billing.alert.see': 'Ver o plano',
 

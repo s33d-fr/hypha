@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': 'Volume giornaliero di log e tracce raggiunto ({limit}): i dati vengono rifiutati fino a mezzanotte UTC ({lines} righe di log e {spans} span rifiutati oggi).',
   'billing.alert.ingest_warn': 'Log e tracce: {used} ricevuti oggi su {limit} consentiti al giorno.',
   'billing.alert.explanations': 'Le {limit} spiegazioni IA di questo mese sono esaurite: di nuovo disponibili il 1° del mese.',
+  'billing.alert.daily_caps': 'Limite giornaliero di protezione raggiunto oggi: {rows} righe e {series} nuove serie rifiutate. Si azzera a mezzanotte (UTC); i piani Pro ed Enterprise non lo hanno.',
   'billing.alert.generic': 'È stato raggiunto un limite del tuo piano.',
   'billing.alert.see': 'Vedi il piano',
 

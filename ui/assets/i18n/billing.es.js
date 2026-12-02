@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': 'Volumen diario de registros y trazas alcanzado ({limit}): se rechazan los datos hasta medianoche UTC (hoy se han rechazado {lines} líneas de registro y {spans} spans).',
   'billing.alert.ingest_warn': 'Registros y trazas: {used} recibidos hoy de {limit} permitidos al día.',
   'billing.alert.explanations': 'Se han agotado las {limit} explicaciones de IA de este mes: volverán a estar disponibles el día 1.',
+  'billing.alert.daily_caps': 'Límite diario de protección alcanzado hoy: {rows} filas y {series} series nuevas rechazadas. Se restablece a medianoche (UTC); los planes Pro y Empresa no lo tienen.',
   'billing.alert.generic': 'Se ha alcanzado un límite de tu plan.',
   'billing.alert.see': 'Ver el plan',
 

@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 
 from .db import fetch_all, fetch_one
 from .errors import ApiError
-from .plans import MB, OrgPlan, get_plan
+from .plans import DECOUVERTE, MB, OrgPlan, get_plan
 from .util import TTLCache
 
 log = logging.getLogger("hypha.quotas")
@@ -131,8 +131,10 @@ async def admit_ingest(conn, org_id: int, what: str, count: int, usage) -> None:
 
 
 # ── plafonds quotidiens des autres signaux (revue de sécurité du 01/12/2026, C3) ─
-# Protection du service commun, pas une limite commerciale : SaaS seulement, hors formule interne
-# (l'espace de S33D n'a aucun quota) ; l'auto-hébergé n'en a aucun. Valeurs : config.CAPS.
+# Protection du service commun contre l'abus d'une inscription gratuite, pas une limite commerciale :
+# SaaS, formule Découverte seule. Pro et Entreprise (payées à l'hôte, abonnement Stripe) et la formule
+# interne n'en ont pas, l'auto-hébergé non plus ; la limite de débit par clé vaut pour tous. Valeurs :
+# config.CAPS. Les refus du jour s'affichent en bandeau sur la page Formule (api/billing.py).
 
 DAILY_LABELS = {
     "metric_points": "points de métriques", "checks": "résultats de contrôles", "events": "événements",
@@ -145,7 +147,7 @@ _reported: dict = {}              # (org, plafond, jour) → déjà signalé par
 
 
 def _capped(plan: OrgPlan) -> bool:
-    return plan.code not in (None, "interne")
+    return plan.code == DECOUVERTE
 
 
 async def _usage_row(conn, org_id: int, day) -> dict:

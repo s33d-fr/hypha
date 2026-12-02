@@ -111,6 +111,8 @@ async def oidc_login(conn, claims: dict, saas: bool) -> tuple[int, int]:
     user_id = row["id"]
     await conn.execute("UPDATE users SET email = COALESCE(%s, email), name = COALESCE(%s, name), "
                        "last_login_at = now() WHERE id = %s", (email, name, user_id))
+    if email and claims.get("email_verified") is True:
+        await claim_invitations(conn, user_id, email)
     # Deux onglets qui se connectent en même temps ne doivent pas créer deux organisations.
     await conn.execute("SELECT pg_advisory_xact_lock(7268003, (%s)::int)", (user_id % 2_000_000_000,))
     member = await first_membership(conn, user_id)
@@ -126,6 +128,25 @@ async def oidc_login(conn, claims: dict, saas: bool) -> tuple[int, int]:
     await provision_org(conn, org["id"], user_id, email)
     log.info("organisation %s créée à la première connexion de l'utilisateur %s", org["slug"], user_id)
     return user_id, org["id"]
+
+
+async def claim_invitations(conn, user_id: int, email: str) -> list[int]:
+    """Adhésions réservées à `invite:<email>` (POST /org/members) reportées sur un compte existant dont le
+    fournisseur d'identité dit l'adresse vérifiée. Un rôle déjà tenu dans l'espace n'est pas changé.
+    Rend les espaces rejoints."""
+    reserved = await fetch_one(conn, "SELECT id FROM users WHERE sub = %s", ("invite:" + email,))
+    if reserved is None or reserved["id"] == user_id:
+        return []
+    rows = await fetch_all(conn, """
+        INSERT INTO memberships (org_id, user_id, role)
+        SELECT org_id, %s, role FROM memberships WHERE user_id = %s
+        ON CONFLICT (org_id, user_id) DO NOTHING RETURNING org_id
+    """, (user_id, reserved["id"]))
+    await conn.execute("DELETE FROM memberships WHERE user_id = %s", (reserved["id"],))
+    joined = [r["org_id"] for r in rows]
+    if joined:
+        log.info("invitation(s) reprise(s) par l'utilisateur %s : espaces %s", user_id, joined)
+    return joined
 
 
 async def bootstrap_selfhosted(conn, org_name: str, admin_login: str, admin_password_hash: str | None) -> None:

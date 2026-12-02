@@ -52,7 +52,7 @@ Conservation en Découverte : journaux et traces visibles 3 jours, mesures 1 jou
 
 ## Plafonds de protection du service
 
-En plus des limites de formule, chaque espace a des plafonds quotidiens (jour UTC) qui protègent le service commun : ils sont fixés au moins dix fois au-dessus du plus gros espace mesuré, et un usage normal ne les approche pas. La formule interne de S33D et l'auto-hébergement n'en ont pas.
+En plus des limites de formule, un espace en formule Découverte a des plafonds quotidiens (jour UTC) qui protègent le service commun : ils sont fixés au moins dix fois au-dessus du plus gros espace mesuré, et un usage normal ne les approche pas. Les formules Pro et Entreprise, payées à l'hôte, n'en ont pas, pas plus que la formule interne de S33D et l'auto-hébergement.
 
 | Signal | Plafond par jour |
 |---|---|
@@ -67,7 +67,7 @@ En plus des limites de formule, chaque espace a des plafonds quotidiens (jour UT
 | Événements RUM | 20 millions par espace, 5 millions par application |
 | Séries de métriques actives (vues sur 24 h) | 200 000 |
 
-Un plafond atteint refuse les envois de ce signal jusqu'à minuit UTC (réponse 402, que l'agent abandonne), les compte et écrit un événement dans l'espace. Au plafond de séries, seules les nouvelles séries sont refusées : les séries connues continuent. Chaque clé d'ingestion est aussi limitée à 6 000 requêtes par minute et par processus du service (réponse 429, que l'agent renvoie plus tard). Écrivez à [contact@s33d.fr](mailto:contact@s33d.fr) si un plafond gêne un usage normal.
+Un plafond atteint refuse les envois de ce signal jusqu'à minuit UTC (réponse 402, que l'agent abandonne), les compte, écrit un événement dans l'espace et l'affiche en bandeau dans **Réglages › Formule et facturation**. Au plafond de séries, seules les nouvelles séries sont refusées : les séries connues continuent. Quelle que soit la formule, chaque clé d'ingestion est aussi limitée à 6 000 requêtes par minute et par processus du service (réponse 429, que l'agent renvoie plus tard). Écrivez à [contact@s33d.fr](mailto:contact@s33d.fr) si un plafond gêne un usage normal.
 
 ## Passer à Pro
 

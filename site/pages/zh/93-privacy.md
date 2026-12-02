@@ -95,8 +95,8 @@ S33D 对通信加密（HTTPS），只保留 API 密钥的指纹，在审计日�
 
 | 名称 | 类型 | 目的 | 时长 |
 |---|---|---|---|
-| `hypha_session` | cookie，必要 | 登录界面 | 7 天 |
-| `hypha_oidc` | cookie，必要 | 保护使用 S33D 账号的登录 | 10 分钟 |
+| `__Host-hypha_session` | cookie，必要 | 登录界面 | 7 天 |
+| `__Host-hypha_oidc` | cookie，必要 | 保护使用 S33D 账号的登录 | 10 分钟 |
 | `hypha.lang`、`hypha.theme`、`hypha.nav`、`hypha.refresh` | 本地存储 | 所选的语言、主题、菜单和刷新 | 直到你清除为止 |
 | `hypha_rum_sid` | 会话存储 | 界面性能度量 | 闲置 30 分钟，以及关闭标签页 |
 

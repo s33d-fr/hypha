@@ -620,6 +620,15 @@ def test_new_channels_validation_redaction_and_test(client, monkeypatch):
     assert client.post("/api/v1/channels/1/test", headers=MEMBER).status_code == 403
 
 
+def test_member_invitation_always_goes_to_the_reserved_account(client):
+    # Décision du 02/12/2026 : jamais un compte existant retrouvé par son adresse (elle a pu ne pas être
+    # vérifiée) ; le compte réservé est repris à la connexion SSO dont l'adresse est vérifiée.
+    r = client.post("/api/v1/org/members", headers=OWNER, json={"email": "Eve@Example.org", "role": "member"})
+    assert r.status_code == 201, r.text
+    assert not sqls(client, "WHERE lower(email)")
+    assert any(e[2][0] == "invite:eve@example.org" for e in sqls(client, "INSERT INTO users"))
+
+
 def test_settings_writes_are_audited(client):
     r = client.post("/api/v1/keys", headers=OWNER, json={"name": "parc"})
     assert r.status_code == 201 and audited(client, "create", "key")

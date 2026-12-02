@@ -20,6 +20,7 @@ export default {
   'billing.alert.ingest': 'Volume quotidien de journaux et de traces atteint ({limit}) : les envois sont refusés jusqu’à minuit UTC ({lines} lignes et {spans} spans refusés aujourd’hui).',
   'billing.alert.ingest_warn': 'Journaux et traces : {used} reçus aujourd’hui sur {limit} permis par jour.',
   'billing.alert.explanations': 'Les {limit} explications par l’IA du mois sont utilisées : de nouveau disponibles le 1er du mois.',
+  'billing.alert.daily_caps': 'Plafond quotidien de protection atteint aujourd’hui : {rows} lignes et {series} nouvelles séries refusées. Il repart à zéro à minuit (UTC) ; les formules Pro et Entreprise n’en ont pas.',
   'billing.alert.generic': 'Une limite de votre formule est atteinte.',
   'billing.alert.see': 'Voir la formule',
 

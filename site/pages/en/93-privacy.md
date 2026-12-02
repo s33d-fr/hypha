@@ -94,7 +94,7 @@ S33D encrypts exchanges (HTTPS), only keeps the fingerprint of API keys, records
 | Name | Type | Purpose | Duration |
 |---|---|---|---|
 | `__Host-hypha_session` (`hypha_session` on a self-hosted server without HTTPS) | cookie, necessary | sign-in to the interface | 7 days |
-| `hypha_oidc` | cookie, necessary | protect sign-in with the S33D account | 10 minutes |
+| `__Host-hypha_oidc` (`hypha_oidc` without HTTPS) | cookie, necessary | protect sign-in with the S33D account | 10 minutes |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | local storage | chosen language, theme, menu and refresh | until you clear them |
 | `hypha_rum_sid` | session storage | interface performance measurement | 30 minutes of inactivity, and closing the tab |
 
