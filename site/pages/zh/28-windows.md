@@ -33,9 +33,12 @@ logs:
 |---|---|
 | `levels` | `critical`、`error`、`warning`、`information`、`verbose`、`audit_success`、`audit_failure`；为空 = 全部 |
 | `event_ids`、`exclude_event_ids` | 保留或排除的 ID（`4625`）或范围（`4624-4634`） |
+| `local_event_ids` | 代理为自身检查（主机防御）读取、从不发送的 ID；若已设置 `event_ids`，也需将其列入该列表 |
 | `providers`、`exclude_providers` | 保留或排除的来源（提供程序），不区分大小写，允许使用 `*` 和 `?` 模式 |
 | `service` | 该通道日志行对应的 HYPHA 服务（默认：来源名称） |
 | `tags` | 添加到该通道日志行上的标签 |
+
+列表中没有 `Security` 条目时，代理默认读取该通道的 4624 和 4625 事件，用于[主机防御](/zh/docs/boxes-and-defense/)，仅在主机上读取：这些日志行一条也不会发送。列表中的 `Security` 条目优先，并沿用其过滤条件。
 
 保留的级别和 ID 会写入发送给 Windows 的 XPath 查询：域控制器的 Security 日志不会被完整读取。被过滤掉的事件不会发送，但读取位置会前移：重启后不会重复读取任何内容。Security 事件的级别为 0；请使用 `audit_success` 和 `audit_failure` 过滤它们，而不是 `information`。具名通道（`…/Operational`、`…/Admin`）与其他通道的读取方式相同；`wevtutil el` 可列出它们。
 

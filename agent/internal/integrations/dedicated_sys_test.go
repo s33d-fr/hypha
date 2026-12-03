@@ -486,7 +486,7 @@ func TestSuricataEve(t *testing.T) {
 	}
 	alert := `{"timestamp":"x","event_type":"alert","alert":{"severity":1,"action":"allowed","signature":"ET SCAN"}}` + "\n"
 	os.WriteFile(eve, []byte(alert+stats(10, 1000, 0, 1, ts(-time.Minute))), 0o644)
-	s := newSuricata(config.SuricataConfig{Enabled: "auto", EveFile: eve, StaleAfter: config.Duration(5 * time.Minute)})
+	s := newSuricata(config.SuricataConfig{Enabled: "auto", EveFile: eve, StaleAfter: config.Duration(5 * time.Minute)}, nil)
 	b := model.NewSeriesBuilder(0, testTags)
 	checks, _ := s.collect(context.Background(), time.Now(), b, testTags)
 	if _, ok := index(b.Series())["suricata.alerts{action=allowed,eve_file="+eve+",severity=1}"]; ok {

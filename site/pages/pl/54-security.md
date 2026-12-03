@@ -5,13 +5,15 @@ title: Bezpieczeństwo
 nav: Bezpieczeństwo
 section: Administracja
 order: 54
-updated: 2026-11-19
+updated: 2026-12-02
 description: "Środki bezpieczeństwa HYPHA: agent bez otwartego portu, podpisane aktualizacje, konektory tylko do odczytu, naprawy z listy dozwolonych, zahaszowane klucze, maskowanie, audyt, hosting we Francji."
 lead: Co robi HYPHA, aby ograniczyć to, co może zrobić agent, klucz lub konto, i dokąd trafiają Twoje dane.
 ---
 ## Agent
 
-- **Żadnego otwartego portu** na hoście: agent wysyła dane przez HTTPS i sam odpytuje serwer o instrukcje. StatsD i przekaźnik OTLP nasłuchują wyłącznie na pętli zwrotnej (loopback); każdy inny adres wywołuje ostrzeżenie.
+- **Żadnego otwartego portu** domyślnie na hoście: agent wysyła dane przez HTTPS i sam odpytuje serwer o instrukcje. StatsD i przekaźnik OTLP nasłuchują wyłącznie na pętli zwrotnej (loopback); każdy inny adres wywołuje ostrzeżenie.
+- **Odbiorniki sieciowe, domyślnie wyłączone**: po włączeniu dwa odbiorniki otwierają port na wszystkich adresach hosta. Pułapki SNMP (`snmp.traps`) nasłuchują na porcie UDP 162. Odbiór syslog (`syslog`) nasłuchuje na porcie 514 przez UDP i TCP. Aby je ograniczyć, ustaw konkretny adres nasłuchu (`snmp.traps.listen`, `syslog.udp`, `syslog.tcp`), wskaż dozwolonych nadawców syslog w `syslog.allowed_sources` i filtruj te porty na zaporze.
+- **Routery i obrona**: agent odczytuje router tylko do odczytu i niczego w nim nie zmienia; z listy podłączonych urządzeń sieć opuszcza tylko ich liczba, a każde otwarcie routera jest wysyłane z portem i docelowym adresem lokalnym. Dzienniki dostępu WWW są czytane na miejscu i nigdy nie są wysyłane. Logowania Windows (4624, 4625), które agent domyślnie czyta na potrzeby obrony, zostają na hoście, chyba że wymienisz kanał Security. Aby rozpoznać urządzenia już widziane, agent przechowuje na hoście solony skrót ich adresów MAC; taki skrót nie jest anonimowy i nigdy nie opuszcza hosta. Obrona wykrywa i niczego nie blokuje. Zobacz [Routery i obrona](/pl/docs/boxes-and-defense/).
 - **Certyfikat serwera jest sprawdzany**; wyłączenie sprawdzania (`tls_skip_verify`) wywołuje ostrzeżenie.
 - **Uprawnienia**: w Linuksie agent działa jako root, aby czytać wszystkie logi i `/proc`. Jednostka systemd go utwardza: `/usr`, `/boot` i `/etc` tylko do odczytu, `/home` tylko do odczytu, prywatny `/tmp`, brak podnoszenia uprawnień, zapis wyłącznie w `/var/lib/hypha`, limity CPU i pamięci. W Windows działa jako usługa LocalSystem.
 - **Konfiguracja**: `hypha.yaml` w trybie 600. Sekrety (SNMP, bazy danych, chmury) zostają w konfiguracji agenta i nigdy nie trafiają na serwer; `check-config` pokazuje je zamaskowane.

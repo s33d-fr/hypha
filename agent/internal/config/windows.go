@@ -31,6 +31,9 @@ type EventlogChannel struct {
 	// EventIDs : identifiants retenus (« 4625 » ou plage « 4624-4634 ») ; vide = tous.
 	EventIDs        []string `yaml:"event_ids"`
 	ExcludeEventIDs []string `yaml:"exclude_event_ids"`
+	// LocalEventIDs : identifiants lus par l'agent pour ses propres contrôles (défense), jamais
+	// envoyés au serveur (0.17.2).
+	LocalEventIDs []string `yaml:"local_event_ids"`
 	// Providers : sources (noms de fournisseurs, sans casse, motif glob permis) ; vide = toutes.
 	Providers        []string          `yaml:"providers"`
 	ExcludeProviders []string          `yaml:"exclude_providers"`
@@ -41,7 +44,7 @@ type EventlogChannel struct {
 }
 
 var eventlogKeys = map[string]bool{"channel": true, "levels": true, "event_ids": true, "exclude_event_ids": true,
-	"providers": true, "exclude_providers": true, "service": true, "tags": true}
+	"local_event_ids": true, "providers": true, "exclude_providers": true, "service": true, "tags": true}
 
 // UnmarshalYAML accepte un nom de canal seul ou un objet.
 func (e *EventlogChannel) UnmarshalYAML(n *yaml.Node) error {
@@ -77,7 +80,7 @@ func (e EventlogChannel) MarshalYAML() (any, error) {
 
 // Plain dit si le canal n'a aucun filtre ni réglage.
 func (e EventlogChannel) Plain() bool {
-	return len(e.Levels)+len(e.EventIDs)+len(e.ExcludeEventIDs)+len(e.Providers)+len(e.ExcludeProviders)+len(e.Tags) == 0 &&
+	return len(e.Levels)+len(e.EventIDs)+len(e.ExcludeEventIDs)+len(e.LocalEventIDs)+len(e.Providers)+len(e.ExcludeProviders)+len(e.Tags) == 0 &&
 		e.Service == ""
 }
 
@@ -126,6 +129,53 @@ func ParseEventIDs(list []string) ([]IDRange, error) {
 		out = append(out, IDRange{uint32(a), uint32(b)})
 	}
 	return out, nil
+}
+
+func (r IDRange) String() string {
+	if r.Lo == r.Hi {
+		return strconv.Itoa(int(r.Lo))
+	}
+	return fmt.Sprintf("%d-%d", r.Lo, r.Hi)
+}
+
+// rangeCovered dit si toute la plage r tient dans une seule plage de list.
+func rangeCovered(r IDRange, list []IDRange) bool {
+	for _, x := range list {
+		if r.Lo >= x.Lo && r.Hi <= x.Hi {
+			return true
+		}
+	}
+	return false
+}
+
+// DefenseSecurityChannel (0.17.2) : canal Security lu d'office sous Windows pour la défense
+// (defense.auth) quand la conf ne le liste pas : ouvertures de session réussies (4624) et en échec
+// (4625), lues sur l'hôte et jamais envoyées. Une entrée Security de la conf l'emporte, avec ses
+// filtres. Rend faux si la défense des connexions est coupée ou si le canal est déjà listé.
+func DefenseSecurityChannel(list []EventlogChannel, integ IntegrationsConfig) (EventlogChannel, bool) {
+	if !integ.Defense.Auth.Enabled {
+		return EventlogChannel{}, false
+	}
+	for _, c := range list {
+		if strings.EqualFold(strings.TrimSpace(c.Channel), "Security") {
+			return EventlogChannel{}, false
+		}
+	}
+	ids := []string{"4624", "4625"}
+	return EventlogChannel{Channel: "Security", EventIDs: ids, LocalEventIDs: ids}, true
+}
+
+// SecurityChannelRead dit si l'agent lira le canal Security (listé, ou ajouté pour la défense).
+func SecurityChannelRead(list []EventlogChannel, integ IntegrationsConfig) bool {
+	if _, add := DefenseSecurityChannel(list, integ); add {
+		return true
+	}
+	for _, c := range list {
+		if strings.EqualFold(strings.TrimSpace(c.Channel), "Security") {
+			return true
+		}
+	}
+	return false
 }
 
 // PerfCounterSet : un jeu de compteurs de performance relevés ensemble (étiquette instance_name).
@@ -375,9 +425,18 @@ func (c *Config) validateWindows(add, warn func(string, ...any)) {
 				add("%s : niveau %q inconnu (%s)", at, l, strings.Join(EventlogLevels, ", "))
 			}
 		}
-		for _, list := range [][]string{e.EventIDs, e.ExcludeEventIDs} {
+		for _, list := range [][]string{e.EventIDs, e.ExcludeEventIDs, e.LocalEventIDs} {
 			if _, err := ParseEventIDs(list); err != nil {
 				add("%s : %v", at, err)
+			}
+		}
+		if ids, err := ParseEventIDs(e.EventIDs); err == nil && len(ids) > 0 {
+			if loc, err := ParseEventIDs(e.LocalEventIDs); err == nil {
+				for _, r := range loc {
+					if !rangeCovered(r, ids) {
+						warn("%s : local_event_ids %s hors de event_ids : jamais lus", at, r)
+					}
+				}
 			}
 		}
 		for _, p := range append(append([]string{}, e.Providers...), e.ExcludeProviders...) {

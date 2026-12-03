@@ -19,6 +19,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/model"
+	"s33d.fr/hypha/agent/internal/state"
 	"s33d.fr/hypha/agent/internal/updates"
 )
 
@@ -50,6 +51,14 @@ type Deps struct {
 	AgentID      string
 	AgentVersion string
 	Tags         map[string]string
+
+	// Store : dossier d'état (références d'exposition, certificats des box retenus) ; nil = en
+	// mémoire seule. En lecture seule (--dry-run), rien n'y est écrit.
+	Store *state.Store
+
+	// SecurityChannel : sous Windows, l'agent lit le canal Security (listé dans la conf, ou
+	// ajouté pour la défense) ; sinon la défense le signale.
+	SecurityChannel bool
 }
 
 // Runner fait tourner les intégrations configurées.
@@ -98,8 +107,9 @@ func New(cfg config.IntegrationsConfig, d Deps) *Runner {
 	list = append(list, vague5Integrations(cfg, d)...)
 	list = append(list, dedicatedIntegrations(cfg, d)...) // vague 3 : sondes dédiées
 	list = append(list, vague6Integrations(cfg, d)...)    // vague 6 : Jenkins, GitHub, Odoo, WSUS
-	list = append(list, vague7Integrations(cfg, d)...)   // vague 7 : applications auto-hébergées
+	list = append(list, vague7Integrations(cfg, d)...)    // vague 7 : applications auto-hébergées
 	list = append(list, vague8Integrations(cfg, d)...)    // vague 8 : réseau, stockage, sauvegardes
+	list = append(list, defenseIntegrations(cfg, d)...)   // 0.17.0 : box opérateur, défense de l'hôte
 	return &Runner{list: list, setStatus: d.SetStatus, next: map[string]time.Time{}, state: map[string]string{}}
 }
 

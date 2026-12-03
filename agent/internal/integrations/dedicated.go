@@ -109,9 +109,9 @@ func dedicatedIntegrations(cfg config.IntegrationsConfig, d Deps) []integration 
 	for _, c := range x.Wazuh {
 		add("wazuh", c.Name, func() integration { return newWazuh(c) })
 	}
-	add("suricata", in.Suricata.Name, func() integration { return newSuricata(in.Suricata) })
+	add("suricata", in.Suricata.Name, func() integration { return newSuricata(in.Suricata, d.Post) })
 	for _, c := range x.Suricata {
-		add("suricata", c.Name, func() integration { return newSuricata(c) })
+		add("suricata", c.Name, func() integration { return newSuricata(c, d.Post) })
 	}
 	out = append(out, newGunicorn(in.Gunicorn), newBtrfs(in.Btrfs), newNFS(in.NFS), newSSHProbe(in.SSH))
 	return out

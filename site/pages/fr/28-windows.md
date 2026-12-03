@@ -33,9 +33,12 @@ logs:
 |---|---|
 | `levels` | `critical`, `error`, `warning`, `information`, `verbose`, `audit_success`, `audit_failure` ; vide = tous |
 | `event_ids`, `exclude_event_ids` | identifiants (`4625`) ou plages (`4624-4634`) retenus ou écartés |
+| `local_event_ids` | identifiants lus par l'agent pour ses propres contrôles (défense), jamais envoyés ; à mettre aussi dans `event_ids` quand cette liste est posée |
 | `providers`, `exclude_providers` | sources (fournisseurs) retenues ou écartées, sans casse, motifs `*` et `?` permis |
 | `service` | service HYPHA des lignes du canal (par défaut le nom de la source) |
 | `tags` | étiquettes ajoutées aux lignes du canal |
+
+Sans entrée `Security` dans la liste, l'agent lit d'office les événements 4624 et 4625 de ce canal pour la [défense de l'hôte](/docs/box-et-defense/), sur l'hôte seulement : aucune de ces lignes ne part. Une entrée `Security` de votre liste l'emporte, avec ses filtres.
 
 Les niveaux et identifiants retenus partent dans la requête XPath adressée à Windows : un journal Sécurité de contrôleur de domaine n'est pas relu en entier. Un événement écarté ne part pas, mais la position de lecture avance : rien n'est relu au redémarrage. Les événements Sécurité sont au niveau 0 ; ils se filtrent par `audit_success` et `audit_failure`, pas par `information`. Un canal nommé (`…/Operational`, `…/Admin`) se lit comme les autres ; `wevtutil el` les liste.
 

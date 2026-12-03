@@ -127,6 +127,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/ar/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/ar/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -258,7 +271,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/ar/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -375,7 +388,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/ar/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -738,6 +751,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/de/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/de/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -869,7 +895,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/de/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -986,7 +1012,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/de/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -1349,6 +1375,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/docs/box-et-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/docs/ci-forges-et-gestion/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -1506,7 +1545,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -1623,7 +1662,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/network-storage-backups/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/docs/securite/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -1843,6 +1882,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/el/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/el/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -1974,7 +2026,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/el/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -2091,7 +2143,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/el/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -2428,6 +2480,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/en/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/en/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -2559,7 +2624,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/en/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -2676,7 +2741,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/en/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -3013,6 +3078,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/es/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/es/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -3144,7 +3222,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/es/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -3261,7 +3339,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/es/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -3611,6 +3689,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/it/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/it/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -3742,7 +3833,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/it/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -3859,7 +3950,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/it/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -4209,6 +4300,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/pl/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/pl/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -4340,7 +4444,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/pl/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -4457,7 +4561,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/pl/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -4794,6 +4898,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/pt/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/pt/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -4925,7 +5042,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/pt/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -5042,7 +5159,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/pt/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>
@@ -5392,6 +5509,19 @@
 <xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/"/>
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/"/>
 </url>
+<url><loc>https://hypha.s33d.fr/zh/docs/boxes-and-defense/</loc>
+<lastmod>2026-12-02</lastmod>
+<xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/box-et-defense/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/boxes-and-defense/"/>
+<xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/boxes-and-defense/"/>
+</url>
 <url><loc>https://hypha.s33d.fr/zh/docs/ci-forges-and-business-apps/</loc>
 <lastmod>2026-11-21</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ci-forges-et-gestion/"/>
@@ -5523,7 +5653,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/incidents/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/zh/docs/integrations/</loc>
-<lastmod>2026-11-20</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/integrations/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/integrations/"/>
@@ -5640,7 +5770,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/"/>
 </url>
 <url><loc>https://hypha.s33d.fr/zh/docs/security/</loc>
-<lastmod>2026-11-19</lastmod>
+<lastmod>2026-12-02</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/security/"/>
 <xhtml:link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/security/"/>

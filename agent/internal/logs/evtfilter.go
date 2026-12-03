@@ -32,7 +32,8 @@ type evtFilter struct {
 	channel     string
 	levels      map[string]bool
 	ids, exIDs  []config.IDRange
-	providers   []string // motifs glob en minuscules
+	local       []config.IDRange // lus pour les contrôles de l'agent, jamais envoyés
+	providers   []string         // motifs glob en minuscules
 	exProviders []string
 	service     string
 	tags        map[string]string
@@ -51,6 +52,7 @@ func newEvtFilter(c config.EventlogChannel) *evtFilter {
 	}
 	f.ids, _ = config.ParseEventIDs(c.EventIDs)
 	f.exIDs, _ = config.ParseEventIDs(c.ExcludeEventIDs)
+	f.local, _ = config.ParseEventIDs(c.LocalEventIDs)
 	for _, p := range c.Providers {
 		f.providers = append(f.providers, strings.ToLower(strings.TrimSpace(p)))
 	}
@@ -189,6 +191,15 @@ func (f *evtFilter) match(ev *evtEvent) bool {
 		return false
 	}
 	return !matchAny(sys.Provider.Name, f.exProviders)
+}
+
+// isLocal dit si l'événement reste sur l'hôte (local_event_ids).
+func (f *evtFilter) isLocal(ev *evtEvent) bool {
+	if len(f.local) == 0 {
+		return false
+	}
+	id, _ := strconv.ParseUint(strings.TrimSpace(ev.System.EventID), 10, 32)
+	return inRanges(uint32(id), f.local)
 }
 
 // apply pose le service et les étiquettes propres au canal.

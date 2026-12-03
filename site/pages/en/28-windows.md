@@ -33,9 +33,12 @@ logs:
 |---|---|
 | `levels` | `critical`, `error`, `warning`, `information`, `verbose`, `audit_success`, `audit_failure`; empty = all |
 | `event_ids`, `exclude_event_ids` | IDs (`4625`) or ranges (`4624-4634`) kept or left out |
+| `local_event_ids` | IDs the agent reads for its own checks (host defence), never sent; also put them in `event_ids` when that list is set |
 | `providers`, `exclude_providers` | sources (providers) kept or left out, case-insensitive, `*` and `?` patterns allowed |
 | `service` | HYPHA service of the channel's lines (default: the source name) |
 | `tags` | tags added to the channel's lines |
+
+Without a `Security` entry in the list, the agent reads events 4624 and 4625 of that channel by default for [host defence](/en/docs/boxes-and-defense/), on the host only: none of these lines is sent. A `Security` entry in your list takes precedence, with its filters.
 
 Kept levels and IDs go into the XPath query sent to Windows: a domain controller's Security log is not read in full. A filtered-out event is not shipped, but the read position moves on: nothing is read again after a restart. Security events sit at level 0; filter them with `audit_success` and `audit_failure`, not `information`. A named channel (`…/Operational`, `…/Admin`) is read like any other; `wevtutil el` lists them.
 

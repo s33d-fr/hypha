@@ -5,13 +5,15 @@ title: Sécurité
 nav: Sécurité
 section: Administrer
 order: 54
-updated: 2026-11-19
+updated: 2026-12-02
 description: Les mesures de sécurité de HYPHA : agent sans port ouvert, mises à jour signées, connecteurs en lecture seule, réparations en liste blanche, clés hachées, masquage, audit, hébergement en France.
 lead: Ce que HYPHA fait pour limiter ce qu'un agent, une clé ou un compte peut faire, et où vont vos données.
 ---
 ## L'agent
 
-- **Aucun port ouvert** sur l'hôte : l'agent envoie ses données en HTTPS et interroge lui-même le serveur pour ses consignes. StatsD et le relais OTLP n'écoutent que sur la boucle locale ; une autre adresse déclenche un avertissement.
+- **Aucun port ouvert** par défaut sur l'hôte : l'agent envoie ses données en HTTPS et interroge lui-même le serveur pour ses consignes. StatsD et le relais OTLP n'écoutent que sur la boucle locale ; une autre adresse déclenche un avertissement.
+- **Réceptions réseau, coupées par défaut** : deux réceptions ouvrent un port sur toutes les adresses de l'hôte quand vous les activez. Les traps SNMP (`snmp.traps`) écoutent sur le port UDP 162. La réception syslog (`syslog`) écoute sur le port 514 en UDP et en TCP. Pour les restreindre, fixez une adresse d'écoute précise (`snmp.traps.listen`, `syslog.udp`, `syslog.tcp`), limitez les émetteurs syslog admis par `syslog.allowed_sources` et filtrez ces ports au pare-feu.
+- **Box et défense** : l'agent lit la box en lecture seule et n'y change rien ; de la liste des appareils connectés, seul leur nombre quitte le réseau, et chaque ouverture de la box part avec son port et l'adresse locale visée. Les journaux d'accès web sont lus sur place et jamais envoyés. Les ouvertures de session de Windows (4624, 4625) que l'agent lit d'office pour la défense restent sur l'hôte, sauf si vous listez le canal Security. Pour reconnaître les appareils déjà vus, l'agent garde sur l'hôte l'empreinte salée de leurs adresses MAC ; cette empreinte n'est pas anonyme et ne quitte jamais l'hôte. La défense détecte et ne bloque rien. Voir [Box et défense](/docs/box-et-defense/).
 - **Certificat du serveur vérifié** ; le couper (`tls_skip_verify`) déclenche un avertissement.
 - **Droits** : sous Linux, l'agent tourne en root pour lire tous les journaux et `/proc`. L'unité systemd le durcit : `/usr`, `/boot` et `/etc` en lecture seule pour lui, `/home` en lecture seule, `/tmp` privé, aucune élévation de droits, écriture sous `/var/lib/hypha` seulement, plafonds de processeur et de mémoire. Sous Windows, il tourne en service LocalSystem.
 - **Configuration** : `hypha.yaml` en 600. Les secrets (SNMP, bases, clouds) restent dans la configuration de l'agent et ne partent jamais vers le serveur ; `check-config` les affiche masqués.

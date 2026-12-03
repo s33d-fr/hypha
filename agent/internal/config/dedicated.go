@@ -217,6 +217,9 @@ type SuricataConfig struct {
 	Enabled    Tristate `yaml:"enabled"`
 	EveFile    string   `yaml:"eve_file"`
 	StaleAfter Duration `yaml:"stale_after"`
+	// AlertEvents (0.17.0) : gravité la plus basse (1 = haute … 3 = basse) dont chaque alerte devient
+	// un événement HYPHA, regroupé par signature, hôte à l'origine du flux et cible ; 0 = aucun.
+	AlertEvents int `yaml:"alert_events"`
 
 	Multi `yaml:",inline"`
 }
@@ -247,7 +250,7 @@ func defaultsDedicated(c *Config) {
 	d.NFS = NFSConfig{Enabled: "auto", Timeout: Duration(5 * time.Second)}
 	d.SSH = SSHConfig{Enabled: "auto"}
 	d.Wazuh = ServiceProbe{Enabled: "auto", URL: "https://127.0.0.1:55000"}
-	d.Suricata = SuricataConfig{Enabled: "auto", EveFile: "/var/log/suricata/eve.json", StaleAfter: Duration(5 * time.Minute)}
+	d.Suricata = SuricataConfig{Enabled: "auto", EveFile: "/var/log/suricata/eve.json", StaleAfter: Duration(5 * time.Minute), AlertEvents: 1}
 }
 
 func (c *Config) normalizeDedicated() {

@@ -33,9 +33,12 @@ logs:
 |---|---|
 | `levels` | `critical`, `error`, `warning`, `information`, `verbose`, `audit_success`, `audit_failure`; leer = alle |
 | `event_ids`, `exclude_event_ids` | IDs (`4625`) oder Bereiche (`4624-4634`), die behalten oder ausgeschlossen werden |
+| `local_event_ids` | IDs, die der Agent für seine eigenen Prüfungen (Host-Abwehr) liest und nie sendet; auch in `event_ids` aufnehmen, wenn diese Liste gesetzt ist |
 | `providers`, `exclude_providers` | Quellen (Provider), die behalten oder ausgeschlossen werden, Groß-/Kleinschreibung egal, Muster mit `*` und `?` erlaubt |
 | `service` | HYPHA-Dienst der Zeilen des Kanals (Standard: der Quellenname) |
 | `tags` | Tags, die den Zeilen des Kanals hinzugefügt werden |
+
+Ohne `Security`-Eintrag in der Liste liest der Agent die Ereignisse 4624 und 4625 dieses Kanals standardmäßig für die [Host-Abwehr](/de/docs/boxes-and-defense/), nur auf dem Host: Keine dieser Zeilen wird gesendet. Ein `Security`-Eintrag in Ihrer Liste hat Vorrang, mit seinen Filtern.
 
 Die behaltenen Stufen und IDs fließen in die XPath-Abfrage ein, die an Windows geht: Das Sicherheitsprotokoll eines Domänencontrollers wird nicht vollständig gelesen. Ein herausgefiltertes Ereignis wird nicht gesendet, aber die Leseposition rückt weiter: Nach einem Neustart wird nichts erneut gelesen. Sicherheitsereignisse liegen auf Stufe 0; filtern Sie sie mit `audit_success` und `audit_failure`, nicht mit `information`. Ein benannter Kanal (`…/Operational`, `…/Admin`) wird wie jeder andere gelesen; `wevtutil el` listet sie auf.
 

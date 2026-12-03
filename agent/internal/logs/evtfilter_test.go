@@ -118,3 +118,18 @@ func TestAddChannels(t *testing.T) {
 		t.Fatal("liste d'origine modifiée")
 	}
 }
+
+// local_event_ids (0.17.2) : l'événement passe le filtre, reste sur l'hôte.
+func TestEventlogFilterLocal(t *testing.T) {
+	failed, deleted := mustEvent(t, evt4625), mustEvent(t, evt4726)
+	f := newEvtFilter(config.EventlogChannel{Channel: "Security", EventIDs: []string{"4625", "4726"}, LocalEventIDs: []string{"4624-4625"}})
+	if !f.match(failed) || !f.isLocal(failed) {
+		t.Fatal("4625 : lu et local attendu")
+	}
+	if !f.match(deleted) || f.isLocal(deleted) {
+		t.Fatal("4726 : lu et envoyé attendu")
+	}
+	if g := newEvtFilter(config.EventlogChannel{Channel: "Security"}); g.isLocal(failed) {
+		t.Fatal("sans local_event_ids : rien de local")
+	}
+}

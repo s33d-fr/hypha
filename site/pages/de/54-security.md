@@ -5,13 +5,15 @@ title: Sicherheit
 nav: Sicherheit
 section: Verwalten
 order: 54
-updated: 2026-11-19
+updated: 2026-12-02
 description: "Sicherheitsmaßnahmen von HYPHA: Agent ohne offenen Port, signierte Updates, schreibgeschützte Konnektoren, Reparaturen per Allowlist, gehashte Schlüssel, Maskierung, Audit, Hosting in Frankreich."
 lead: Was HYPHA tut, um zu begrenzen, was ein Agent, ein Schlüssel oder ein Konto darf, und wohin Ihre Daten gehen.
 ---
 ## Der Agent
 
-- **Kein offener Port** auf dem Host: Der Agent sendet seine Daten über HTTPS und fragt den Server selbst nach Anweisungen ab. StatsD und das OTLP-Relay lauschen nur auf dem Loopback; jede andere Adresse löst eine Warnung aus.
+- **Kein offener Port** standardmäßig auf dem Host: Der Agent sendet seine Daten über HTTPS und fragt den Server selbst nach Anweisungen ab. StatsD und das OTLP-Relay lauschen nur auf dem Loopback; jede andere Adresse löst eine Warnung aus.
+- **Netzwerkempfänger, standardmäßig aus**: Zwei Empfänger öffnen einen Port auf allen Adressen des Hosts, sobald Sie sie aktivieren. SNMP-Traps (`snmp.traps`) lauschen auf UDP-Port 162. Der Syslog-Empfang (`syslog`) lauscht auf Port 514 über UDP und TCP. Zur Eingrenzung legen Sie eine bestimmte Lauschadresse fest (`snmp.traps.listen`, `syslog.udp`, `syslog.tcp`), beschränken die zugelassenen Syslog-Absender mit `syslog.allowed_sources` und filtern diese Ports in der Firewall.
+- **Router und Abwehr**: Der Agent liest den Router schreibgeschützt und ändert nichts daran; von den verbundenen Geräten verlässt nur ihre Anzahl das Netz, und jede Öffnung des Routers wird mit ihrem Port und der angesteuerten lokalen Adresse gesendet. Web-Zugriffslogs werden vor Ort gelesen und nie gesendet. Windows-Anmeldungen (4624, 4625), die der Agent standardmäßig für die Abwehr liest, bleiben auf dem Host, außer Sie listen den Kanal Security auf. Um bereits gesehene Geräte wiederzuerkennen, behält der Agent auf dem Host einen gesalzenen Hash ihrer MAC-Adressen; dieser Hash ist nicht anonym und verlässt den Host nie. Die Abwehr erkennt und blockiert nichts. Siehe [Router und Abwehr](/de/docs/boxes-and-defense/).
 - **Serverzertifikat geprüft**; das Abschalten der Prüfung (`tls_skip_verify`) löst eine Warnung aus.
 - **Berechtigungen**: Unter Linux läuft der Agent als root, um jedes Log und `/proc` zu lesen. Die systemd-Unit härtet ihn ab: `/usr`, `/boot` und `/etc` sind für ihn schreibgeschützt, `/home` schreibgeschützt, privates `/tmp`, keine Rechteausweitung, Schreibzugriff nur unter `/var/lib/hypha`, Obergrenzen für CPU und Speicher. Unter Windows läuft er als LocalSystem-Dienst.
 - **Konfiguration**: `hypha.yaml` im Modus 600. Secrets (SNMP, Datenbanken, Clouds) bleiben in der Konfiguration des Agents und gehen nie an den Server; `check-config` zeigt sie maskiert.

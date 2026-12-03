@@ -5,7 +5,7 @@ title: Integrazioni di sistema, web e posta
 nav: Sistema, web e posta
 section: Integrazioni
 order: 20
-updated: 2026-11-20
+updated: 2026-12-02
 description: Integrazioni dell’agente HYPHA: nginx, Apache, HAProxy, IIS, BIND, Postfix, Dovecot, rspamd, Exchange, OpenVPN, fail2ban, SSH, Wazuh, Suricata, certificati, SMART, sensori, orologio, aggiornamenti, timer systemd, VirtualBox, Btrfs, NFS.
 lead: L’agente riconosce il software installato e ne raccoglie le metriche, con nomi compatibili con Datadog. La maggior parte delle integrazioni si attiva da sola.
 ---
@@ -51,6 +51,8 @@ Jenkins, GitHub (e GitHub Enterprise Cloud), il registry Zot e Odoo: vedi [CI, f
 `bind` legge il canale di statistiche JSON (`statistics-channels { inet 127.0.0.1 port 8053; };`), altrimenti `rndc status`. Metriche: `bind.queries` per tipo, `bind.responses.nxdomain`, `bind.responses.servfail`, `bind.zone.serial` per zona, `bind.recursive_clients`.
 
 Pi-hole, AdGuard Home e Unbound, così come Caddy, MinIO, Mosquitto, Proxmox Backup Server, Borg e restic, hanno una pagina propria: [Rete, storage e backup](/it/docs/network-storage-backups/).
+
+La Freebox e la Livebox (lettura del router in sola lettura) e la difesa dell'host (porte in ascolto, errori di autenticazione, sondaggi web) hanno una pagina propria: [Router e difesa](/it/docs/boxes-and-defense/).
 
 ## Posta
 

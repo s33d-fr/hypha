@@ -5,13 +5,15 @@ title: Security
 nav: Security
 section: Administer
 order: 54
-updated: 2026-11-19
+updated: 2026-12-02
 description: HYPHA security measures: agent with no open port, signed updates, read-only connectors, allow-listed repairs, hashed keys, masking, audit, hosting in France.
 lead: What HYPHA does to limit what an agent, a key or an account can do, and where your data goes.
 ---
 ## The agent
 
-- **No open port** on the host: the agent sends its data over HTTPS and polls the server itself for instructions. StatsD and the OTLP relay only listen on the loopback; any other address triggers a warning.
+- **No open port** by default on the host: the agent sends its data over HTTPS and polls the server itself for instructions. StatsD and the OTLP relay only listen on the loopback; any other address triggers a warning.
+- **Network receivers, off by default**: two receivers open a port on every host address once you enable them. SNMP traps (`snmp.traps`) listen on UDP port 162. Syslog reception (`syslog`) listens on port 514 over UDP and TCP. To narrow them, set a specific listen address (`snmp.traps.listen`, `syslog.udp`, `syslog.tcp`), list the allowed syslog senders in `syslog.allowed_sources` and filter these ports at the firewall.
+- **Boxes and defence**: the agent reads the box read-only and changes nothing on it; of the connected devices, only their number leaves the network, and each opening of the box is sent with its port and the local address it targets. Web access logs are read in place and never sent. Windows logons (4624, 4625), which the agent reads by default for the defence, stay on the host unless you list the Security channel. To recognise devices already seen, the agent keeps on the host a salted hash of their MAC addresses; that hash is not anonymous and never leaves the host. Defence detects and blocks nothing. See [Boxes and defence](/en/docs/boxes-and-defense/).
 - **Server certificate checked**; turning the check off (`tls_skip_verify`) triggers a warning.
 - **Privileges**: on Linux, the agent runs as root to read every log and `/proc`. The systemd unit hardens it: `/usr`, `/boot` and `/etc` read-only for it, `/home` read-only, private `/tmp`, no privilege escalation, writes under `/var/lib/hypha` only, CPU and memory caps. On Windows, it runs as a LocalSystem service.
 - **Configuration**: `hypha.yaml` in mode 600. Secrets (SNMP, databases, clouds) stay in the agent's configuration and never go to the server; `check-config` shows them masked.

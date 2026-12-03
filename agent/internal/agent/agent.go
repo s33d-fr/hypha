@@ -191,7 +191,9 @@ func New(cfg *config.Config, opt Options) (*Agent, error) {
 	a.integr = integrations.New(cfg.Integrations, integrations.Deps{
 		Log: a.log, SetStatus: a.status.Set, Updates: a.updates,
 		Post:    func(route string, fields map[string]any) { a.sender.Post(route, fields, nil) },
-		AgentID: a.agentID, AgentVersion: a.opt.Version, Tags: a.cfg.Tags,
+		AgentID: a.agentID, AgentVersion: a.opt.Version, Tags: a.cfg.Tags, Store: a.store,
+		SecurityChannel: runtime.GOOS == "windows" && cfg.Logs.Enabled &&
+			config.SecurityChannelRead(cfg.Logs.WindowsEventlog, cfg.Integrations),
 	})
 	a.configHash = cfg.Hash()
 	if err := a.setupV04(); err != nil {

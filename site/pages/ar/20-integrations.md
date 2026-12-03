@@ -5,7 +5,7 @@ title: تكاملات النظام والويب والبريد
 nav: النظام والويب والبريد
 section: التكاملات
 order: 20
-updated: 2026-11-20
+updated: 2026-12-02
 description: "تكاملات وكيل HYPHA: nginx وApache وHAProxy وIIS وBIND وPostfix وDovecot وrspamd وExchange وOpenVPN وfail2ban وSSH وWazuh وSuricata، والشهادات، وSMART، والحساسات، والساعة، والتحديثات، ومؤقتات systemd، وVirtualBox، وBtrfs، وNFS."
 lead: يتعرف الوكيل على البرامج المثبتة ويجمع مقاييسها، بأسماء متوافقة مع Datadog. ومعظم التكاملات تُفعّل نفسها.
 ---
@@ -51,6 +51,8 @@ Jenkins وGitHub (وGitHub Enterprise Cloud) ومستودع Zot وOdoo: انظر
 يقرأ `bind` قناة الإحصاءات بتنسيق JSON (`statistics-channels { inet 127.0.0.1 port 8053; };`)، وإلا `rndc status`. المقاييس: `bind.queries` حسب النوع، و`bind.responses.nxdomain`، و`bind.responses.servfail`، و`bind.zone.serial` لكل منطقة، و`bind.recursive_clients`.
 
 لـ Pi-hole وAdGuard Home وUnbound، وكذلك Caddy وMinIO وMosquitto وProxmox Backup Server وBorg وrestic، صفحتها الخاصة: [الشبكة والتخزين والنسخ الاحتياطي](/ar/docs/network-storage-backups/).
+
+لـ Freebox وLivebox (قراءة الموجّه للقراءة فقط) ولحماية المضيف (المنافذ المستمعة، إخفاقات المصادقة، استطلاع الويب) صفحتها الخاصة: [الموجّهات والحماية](/ar/docs/boxes-and-defense/).
 
 ## البريد
 

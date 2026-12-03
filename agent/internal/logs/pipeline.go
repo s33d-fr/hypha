@@ -32,6 +32,8 @@ type Entry struct {
 	Log    model.Log
 	Commit func() // position à noter quand la ligne est en sécurité ; peut être nil
 	Skip   bool   // ligne à ne pas envoyer (vide) dont la position doit quand même avancer
+	// Local : ligne vue par les intégrations (défense), jamais envoyée ; sa position avance aussi.
+	Local bool
 }
 
 // SendFunc envoie un lot ; onDurable est appelé quand le lot est en sécurité.
@@ -121,7 +123,7 @@ func (p *Pipeline) Run(ctx context.Context) {
 		if p.observe != nil && !e.Skip {
 			p.observe(&e.Log)
 		}
-		if e.Skip || !p.keep(&e.Log) {
+		if e.Skip || e.Local || !p.keep(&e.Log) {
 			// Ligne exclue : elle ne part pas, mais sa position doit avancer avec le lot
 			// (dans l'ordre, sinon un arrêt pourrait sauter une ligne non encore envoyée).
 			return

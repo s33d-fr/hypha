@@ -88,6 +88,10 @@ func main() {
 			fmt.Fprintln(os.Stderr, err)
 			code = 1
 		}
+	case "exposition":
+		code = cmdExposition(args)
+	case "freebox-autoriser":
+		code = cmdFreeboxAuthorize(args)
 	case "help", "-h", "--help":
 		usage(os.Stdout)
 	default:
@@ -111,6 +115,11 @@ Commandes :
   install | uninstall | start | stop
                      service Windows « Hypha Agent » (sous Linux : systemctl)
   apply-update               pose une mise à jour préparée et vérifiée (lancée par l'unité systemd)
+  exposition [liste]         ports de l'hôte et ouvertures des box, hors référence marqués « + »
+  exposition accepter [portée…]
+                     accepte le dernier relevé comme référence (toutes les portées par défaut)
+  freebox-autoriser [--url U] [--sortie F]
+                     demande un jeton de lecture à la Freebox (validation sur la box)
 
 Configuration par défaut : %s, puis conf.d/*.yaml du même dossier
 (ordre alphabétique, fusion par clé).

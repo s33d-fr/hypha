@@ -5,13 +5,15 @@ title: Segurança
 nav: Segurança
 section: Administrar
 order: 54
-updated: 2026-11-19
+updated: 2026-12-02
 description: "Medidas de segurança do HYPHA: agente sem porta aberta, atualizações assinadas, conectores só de leitura, reparações em lista de autorização, chaves com hash, ocultação, auditoria, alojamento em França."
 lead: O que o HYPHA faz para limitar o que um agente, uma chave ou uma conta podem fazer, e para onde vão os seus dados.
 ---
 ## O agente
 
-- **Nenhuma porta aberta** no anfitrião: o agente envia os seus dados em HTTPS e consulta ele próprio o servidor para obter instruções. O StatsD e o relé OTLP só escutam no loopback; qualquer outro endereço desencadeia um aviso.
+- **Nenhuma porta aberta** por predefinição no anfitrião: o agente envia os seus dados em HTTPS e consulta ele próprio o servidor para obter instruções. O StatsD e o relé OTLP só escutam no loopback; qualquer outro endereço desencadeia um aviso.
+- **Receções de rede, desativadas por predefinição**: duas receções abrem uma porta em todos os endereços do anfitrião quando as ativa. As traps SNMP (`snmp.traps`) escutam na porta UDP 162. A receção syslog (`syslog`) escuta na porta 514 em UDP e TCP. Para as restringir, defina um endereço de escuta preciso (`snmp.traps.listen`, `syslog.udp`, `syslog.tcp`), limite os emissores syslog admitidos com `syslog.allowed_sources` e filtre estas portas na firewall.
+- **Routers e defesa**: o agente lê o router só em leitura e não altera nada nele; dos dispositivos ligados só sai da rede o seu número, e cada abertura do router é enviada com a sua porta e o endereço local de destino. Os registos de acesso web são lidos no local e nunca enviados. Os inícios de sessão do Windows (4624, 4625), que o agente lê por omissão para a defesa, ficam no anfitrião, a menos que liste o canal Security. Para reconhecer os dispositivos já vistos, o agente guarda no anfitrião um hash com sal dos seus endereços MAC; esse hash não é anónimo e nunca sai do anfitrião. A defesa deteta e não bloqueia nada. Veja [Routers e defesa](/pt/docs/boxes-and-defense/).
 - **Certificado do servidor verificado**; desativar a verificação (`tls_skip_verify`) desencadeia um aviso.
 - **Privilégios**: no Linux, o agente executa-se como root para ler todos os registos e o `/proc`. A unidade systemd reforça-o: `/usr`, `/boot` e `/etc` só de leitura para ele, `/home` só de leitura, `/tmp` privado, sem escalada de privilégios, escritas apenas em `/var/lib/hypha`, limites de CPU e de memória. No Windows, executa-se como serviço LocalSystem.
 - **Configuração**: `hypha.yaml` em modo 600. Os segredos (SNMP, bases de dados, clouds) ficam na configuração do agente e nunca vão para o servidor; o `check-config` mostra-os ocultados.

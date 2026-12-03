@@ -5,7 +5,7 @@ title: Ενσωματώσεις συστήματος, web και αλληλογ�
 nav: Σύστημα, web και αλληλογραφία
 section: Ενσωματώσεις
 order: 20
-updated: 2026-11-20
+updated: 2026-12-02
 description: "Ενσωματώσεις του agent HYPHA: nginx, Apache, HAProxy, IIS, BIND, Postfix, Dovecot, rspamd, Exchange, OpenVPN, fail2ban, SSH, Wazuh, Suricata, πιστοποιητικά, SMART, αισθητήρες, ρολόι, ενημερώσεις, χρονιστές systemd, VirtualBox, Btrfs, NFS."
 lead: Ο agent αναγνωρίζει το εγκατεστημένο λογισμικό και συλλέγει τις μετρήσεις του, με ονόματα συμβατά με το Datadog. Οι περισσότερες ενσωματώσεις ενεργοποιούνται μόνες τους.
 ---
@@ -51,6 +51,8 @@ Jenkins, GitHub (και GitHub Enterprise Cloud), μητρώο Zot και Odoo: 
 Το `bind` διαβάζει το κανάλι στατιστικών JSON (`statistics-channels { inet 127.0.0.1 port 8053; };`), διαφορετικά το `rndc status`. Μετρήσεις: `bind.queries` ανά τύπο, `bind.responses.nxdomain`, `bind.responses.servfail`, `bind.zone.serial` ανά ζώνη, `bind.recursive_clients`.
 
 Τα Pi-hole, AdGuard Home και Unbound, καθώς και τα Caddy, MinIO, Mosquitto, Proxmox Backup Server, Borg και restic, έχουν τη δική τους σελίδα: [Δίκτυο, αποθήκευση και αντίγραφα ασφαλείας](/el/docs/network-storage-backups/).
+
+Το Freebox και το Livebox (ανάγνωση του router μόνο για ανάγνωση) και η άμυνα του host (θύρες σε ακρόαση, αποτυχίες ταυτοποίησης, ανιχνεύσεις web) έχουν δική τους σελίδα: [Router και άμυνα](/el/docs/boxes-and-defense/).
 
 ## Αλληλογραφία
 

@@ -37,6 +37,10 @@ func EventlogChannels(list []config.EventlogChannel, integ config.IntegrationsCo
 	if len(out) > len(list) {
 		log.Info("journaux d'événements des rôles Windows ajoutés", "canaux", config.EventlogNames(out[len(list):]))
 	}
+	if sec, add := config.DefenseSecurityChannel(out, integ); add {
+		out = append(out, sec)
+		log.Info("canal Security lu pour la défense (4624, 4625), sur l'hôte seulement")
+	}
 	return out
 }
 

@@ -1189,6 +1189,10 @@ CATALOGUE += boards_v7(board, ts, qv, top, checks, WARN80)
 from .dashboard_catalogue_vague8 import boards as boards_v8  # noqa: E402
 
 CATALOGUE += boards_v8(board, ts, qv, top, checks, WARN80)
+# 0.17.0 : box opérateur et défense de l'hôte (dashboard_catalogue_defense.py), en fin de catalogue.
+from .dashboard_catalogue_defense import boards as boards_defense  # noqa: E402
+
+CATALOGUE += boards_defense(board, ts, qv, top, checks, WARN80)
 BY_ID = {c["id"]: c for c in CATALOGUE}
 
 

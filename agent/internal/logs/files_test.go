@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -175,5 +176,30 @@ func TestPipelineBatchAndExclude(t *testing.T) {
 	last.done()
 	if commits != batchLines+3 {
 		t.Fatalf("positions avancées : %d, attendu %d (exclue comprise)", commits, batchLines+3)
+	}
+}
+
+// Ligne locale (0.17.2) : vue par l'observateur, jamais envoyée, position avancée.
+func TestPipelineLocal(t *testing.T) {
+	log := slog.New(slog.NewTextHandler(io.Discard, nil))
+	got := make(chan []model.Log, 4)
+	p := NewPipeline(nil, func(...string) map[string]string { return nil },
+		func(l []model.Log, done func()) { got <- l; done() }, log)
+	var seen []string
+	p.SetObserver(func(l *model.Log) { seen = append(seen, l.Message) })
+	ctx, cancel := context.WithCancel(context.Background())
+	finished := make(chan struct{})
+	go func() { p.Run(ctx); close(finished) }()
+	commits := 0
+	p.Submit(ctx, Entry{Log: model.Log{Message: "locale"}, Local: true, Commit: func() { commits++ }})
+	p.Submit(ctx, Entry{Log: model.Log{Message: "envoyée"}, Commit: func() { commits++ }})
+	cancel()
+	<-finished
+	sent := <-got
+	if len(sent) != 1 || sent[0].Message != "envoyée" {
+		t.Fatalf("lot envoyé : %+v", sent)
+	}
+	if strings.Join(seen, ",") != "locale,envoyée" || commits != 2 {
+		t.Fatalf("vues %v, positions %d", seen, commits)
 	}
 }

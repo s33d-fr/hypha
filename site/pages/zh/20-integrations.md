@@ -5,7 +5,7 @@ title: 系统、Web 和邮件集成
 nav: 系统、Web 和邮件
 section: 集成
 order: 20
-updated: 2026-11-20
+updated: 2026-12-02
 description: "HYPHA Agent 集成：nginx、Apache、HAProxy、IIS、BIND、Postfix、Dovecot、rspamd、Exchange、OpenVPN、fail2ban、SSH、Wazuh、Suricata、证书、SMART、传感器、时钟、更新、systemd 定时器、VirtualBox、Btrfs、NFS。"
 lead: Agent 能识别已安装的软件并采集其指标，指标名称与 Datadog 兼容。大多数集成会自动启用。
 ---
@@ -51,6 +51,8 @@ Jenkins、GitHub（以及 GitHub Enterprise Cloud）、Zot 镜像仓库和 Odoo�
 `bind` 读取 JSON 统计通道（`statistics-channels { inet 127.0.0.1 port 8053; };`），否则读取 `rndc status`。指标：按类型统计的 `bind.queries`、`bind.responses.nxdomain`、`bind.responses.servfail`、每个区域的 `bind.zone.serial`、`bind.recursive_clients`。
 
 Pi-hole、AdGuard Home 和 Unbound，以及 Caddy、MinIO、Mosquitto、Proxmox Backup Server、Borg 和 restic，有各自的页面：[网络、存储与备份](/zh/docs/network-storage-backups/)。
+
+Freebox 和 Livebox（只读读取路由器）以及主机防御（监听端口、认证失败、Web 探测）有各自的页面：[路由器与防御](/zh/docs/boxes-and-defense/)。
 
 ## 邮件
 

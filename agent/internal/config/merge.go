@@ -145,7 +145,7 @@ func mergeMapping(dst, src *yaml.Node, prefix, file string, origins map[string]s
 
 // concatLists : listes qui s'additionnent d'un fichier à l'autre au lieu de se remplacer.
 var concatLists = map[string]bool{"integrations.openmetrics": true, "integrations.plugins": true, "integrations.nagios": true,
-	"integrations.perf_counters": true, "integrations.wmi": true}
+	"integrations.perf_counters": true, "integrations.wmi": true, "integrations.boxes": true}
 
 // declaresPlugins dit si un document pose integrations.plugins (ou son ancienne clé).
 func declaresPlugins(root *yaml.Node) bool {

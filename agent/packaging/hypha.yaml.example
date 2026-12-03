@@ -350,8 +350,11 @@ syslog:
 #     - System
 #     - {channel: Application, exclude_providers: [Microsoft-Windows-Security-SPP]}
 #     - channel: Security
-#       event_ids: [4625, 4740, "4720-4726"]   # ou plages ; levels: [audit_failure]…
+#       event_ids: [4624, 4625, 4740, "4720-4726"]   # ou plages ; levels: [audit_failure]…
+#       local_event_ids: [4624]               # lus pour la défense, jamais envoyés (0.17.2)
 #       service: securite-windows
+# Sans entrée Security, l'agent lit d'office 4624 et 4625 pour la défense (defense.auth), sur
+# l'hôte seulement : aucune de ces lignes ne part (0.17.2).
 # Active Directory (contrôleur de domaine) et DNS Microsoft : auto, journaux Directory Service,
 # DFS Replication et DNS Server ajoutés d'office (logs: false pour les laisser).
 # integrations:
@@ -488,3 +491,26 @@ syslog:
 #     - profile: caddy                                         # option globale metrics du Caddyfile
 #     - profile: minio                                         # mc admin prometheus generate <alias>
 #       bearer_token_file: /etc/hypha/minio.token
+
+# --- Box opérateur et défense de l'hôte (0.17.0) ---------------------------------------------
+
+# Box : lecture seule de la box Internet par son interface locale, en HTTPS (certificat de la box
+# retenu au premier contact). Freebox : jeton par « hypha-agent freebox-autoriser » (validation sur
+# la box). Livebox : compte admin, mot de passe en fichier 600. De la liste des appareils, seul leur
+# nombre quitte le réseau ; chaque ouverture de la box part avec son port et l'adresse locale visée.
+# Détail : https://hypha.s33d.fr/docs/box-et-defense/
+# integrations:
+#   boxes:
+#     - {name: freebox, type: freebox, url: "https://mafreebox.freebox.fr", app_token_file: /etc/hypha/freebox.token}
+#     - {name: livebox, type: livebox, url: "https://livebox", password_file: /etc/hypha/livebox.pass}
+#
+# Défense (active par défaut, détection seule, rien n'est bloqué) : ports en écoute sur le réseau,
+# rafales d'échecs d'authentification (journaux collectés), sondages web (journaux d'accès lus sur
+# place, jamais envoyés). Sous Windows, les ouvertures de session 4624 et 4625 du canal Security
+# sont lues sur l'hôte. « hypha-agent exposition » liste ce qui est ouvert ; « … accepter » pose
+# la référence.
+#   defense:
+#     listeners: {enabled: true, ignore: ["udp/5353"]}
+#     auth: {enabled: true, threshold: 20, total_threshold: 200, window: 10m, ignore_sources: ["172.24.0.0/16"]}
+#     web: {enabled: auto, threshold: 20, window: 10m, max_read_mb: 32, ignore_sources: []}
+#   suricata: {alert_events: 1}                                # 1 = alertes de gravité haute en événements, 0 = aucune

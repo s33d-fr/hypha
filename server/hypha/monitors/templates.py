@@ -1071,6 +1071,10 @@ TEMPLATES += vague7(_v, _metric, _check, two, SCOPE)
 from .templates_vague8 import vague8  # noqa: E402
 
 TEMPLATES += vague8(_v, _metric, _check, two, SCOPE)
+# 0.17.0 : box opérateur et défense de l'hôte (templates_defense.py), en fin de catalogue.
+from .templates_defense import defense  # noqa: E402
+
+TEMPLATES += defense(_v, _metric, _check, two, SCOPE)
 BY_ID = {t["id"]: t for t in TEMPLATES}
 
 

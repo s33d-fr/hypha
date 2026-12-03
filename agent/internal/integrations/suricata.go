@@ -7,7 +7,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"os"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -25,6 +27,12 @@ import (
 // seuls les 4 derniers Mio sont lus (aucune alerte passée n'est recomptée). Un relevé « stats »
 // plus vieux que stale_after passe suricata.can_read en CRIT (Suricata arrêté ou stats coupées
 // dans suricata.yaml : outputs, eve-log, types, stats).
+//
+// 0.17.0 : chaque alerte de gravité inférieure ou égale à alert_events (1 = haute par défaut)
+// devient un événement HYPHA, regroupé par signature, hôte à l'origine du flux (flow.src_ip,
+// jamais l'auteur du paquet alerté, qui peut être un serveur qui nous répond) et cible : un
+// événement au plus par groupe et par heure (le suivant compte les alertes de l'heure), 20 au plus
+// par relevé.
 
 const (
 	suricataFirstRead = 4 << 20
@@ -34,6 +42,9 @@ const (
 type Suricata struct {
 	probe
 	cfg       config.SuricataConfig
+	post      func(string, map[string]any)
+	alerts    map[string]*suriAlert // groupes en attente d'événement
+	emitted   map[string]time.Time  // dernier événement par groupe
 	offset    int64
 	file      os.FileInfo
 	last      map[string]any
@@ -42,9 +53,22 @@ type Suricata struct {
 	started   bool
 }
 
-func newSuricata(cfg config.SuricataConfig) *Suricata {
+// suriAlert : alertes d'un même groupe (signature, origine du flux, cible).
+type suriAlert struct {
+	sid                     int
+	signature, category     string
+	severity                int
+	initiator, target, prot string
+	count                   int
+	first                   time.Time
+}
+
+const suriMaxGroups = 5000
+
+func newSuricata(cfg config.SuricataConfig, post func(string, map[string]any)) *Suricata {
 	explicit := cfg.EveFile != "/var/log/suricata/eve.json"
-	return &Suricata{cfg: cfg, sevCounts: map[string]float64{},
+	return &Suricata{cfg: cfg, post: post, sevCounts: map[string]float64{},
+		alerts: map[string]*suriAlert{}, emitted: map[string]time.Time{},
 		probe: newProbe("suricata", "suricata.can_read", intent(cfg.Enabled, explicit), "eve_file", cfg.EveFile)}
 }
 
@@ -113,14 +137,12 @@ func (s *Suricata) readNew(path string) (int64, error) {
 				}
 			}
 		case countAlerts && bytes.Contains(line, eveAlert):
-			var ev struct {
-				Alert struct {
-					Severity int    `json:"severity"`
-					Action   string `json:"action"`
-				} `json:"alert"`
-			}
+			var ev suriEve
 			if json.Unmarshal(line, &ev) == nil {
 				s.sevCounts[strconv.Itoa(ev.Alert.Severity)+"/"+ev.Alert.Action]++
+				if s.cfg.AlertEvents > 0 && ev.Alert.Severity > 0 && ev.Alert.Severity <= s.cfg.AlertEvents {
+					s.group(ev)
+				}
 			}
 		}
 		if err != nil {
@@ -129,6 +151,102 @@ func (s *Suricata) readNew(path string) (int64, error) {
 	}
 	s.offset = start + read
 	return read, nil
+}
+
+// suriEve : champs d'une alerte d'eve.json.
+type suriEve struct {
+	SrcIP    string `json:"src_ip"`
+	DestIP   string `json:"dest_ip"`
+	DestPort int    `json:"dest_port"`
+	Proto    string `json:"proto"`
+	AppProto string `json:"app_proto"`
+	Alert    struct {
+		Severity  int    `json:"severity"`
+		Action    string `json:"action"`
+		SID       int    `json:"signature_id"`
+		Signature string `json:"signature"`
+		Category  string `json:"category"`
+	} `json:"alert"`
+	Flow struct {
+		SrcIP    string `json:"src_ip"`
+		DestIP   string `json:"dest_ip"`
+		DestPort int    `json:"dest_port"`
+	} `json:"flow"`
+}
+
+// group range une alerte dans son groupe : l'origine est l'hôte qui a ouvert le flux.
+func (s *Suricata) group(ev suriEve) {
+	init, dst, dport := ev.Flow.SrcIP, ev.Flow.DestIP, ev.Flow.DestPort
+	if init == "" { // Suricata antérieur à la 7 : le sens du paquet alerté
+		init, dst, dport = ev.SrcIP, ev.DestIP, ev.DestPort
+	}
+	target := dst
+	if dport > 0 {
+		target = net.JoinHostPort(dst, strconv.Itoa(dport))
+	}
+	key := strconv.Itoa(ev.Alert.SID) + "|" + init + "|" + target
+	a := s.alerts[key]
+	if a == nil {
+		if len(s.alerts) >= suriMaxGroups {
+			return
+		}
+		prot := strings.ToLower(ev.Proto)
+		if ev.AppProto != "" && ev.AppProto != "failed" {
+			prot += "/" + ev.AppProto
+		}
+		a = &suriAlert{sid: ev.Alert.SID, signature: ev.Alert.Signature, category: ev.Alert.Category, severity: ev.Alert.Severity,
+			initiator: init, target: target, prot: prot, first: time.Now()}
+		s.alerts[key] = a
+	}
+	a.count++
+}
+
+// alertEvents rend les événements dus : un par groupe et par heure, 20 au plus par relevé.
+func (s *Suricata) alertEvents(now time.Time, tags map[string]string) []model.Event {
+	for k, t := range s.emitted {
+		if now.Sub(t) > time.Hour && s.alerts[k] == nil {
+			delete(s.emitted, k)
+		}
+	}
+	keys := make([]string, 0, len(s.alerts))
+	for k := range s.alerts {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		a, b := s.alerts[keys[i]], s.alerts[keys[j]]
+		if a.severity != b.severity {
+			return a.severity < b.severity
+		}
+		if a.count != b.count {
+			return a.count > b.count
+		}
+		return keys[i] < keys[j]
+	})
+	var out []model.Event
+	for _, k := range keys {
+		if len(out) >= 20 {
+			break
+		}
+		if t, ok := s.emitted[k]; ok && now.Sub(t) < time.Hour {
+			continue
+		}
+		a := s.alerts[k]
+		alert := "info"
+		switch a.severity {
+		case 1:
+			alert = "error"
+		case 2:
+			alert = "warning"
+		}
+		out = append(out, model.Event{TS: model.Ms(now), Source: "suricata", Type: "suricata_alert", AlertType: alert, Priority: "normal",
+			AggregationKey: "suricata:" + k, Tags: tags,
+			Title: model.Truncate(fmt.Sprintf("Suricata : %s (gravité %d)", a.signature, a.severity), 200),
+			Text: model.Truncate(fmt.Sprintf("Signature %q (sid %d, catégorie %q). Flux ouvert par %s vers %s (%s). %d alerte(s) depuis %s.",
+				a.signature, a.sid, a.category, a.initiator, a.target, a.prot, a.count, a.first.Format("02/01 15:04:05")), 4000)})
+		s.emitted[k] = now
+		delete(s.alerts, k)
+	}
+	return out
 }
 
 // statPath lit un nombre dans l'arbre « stats » (« capture.kernel_packets »).
@@ -237,6 +355,9 @@ func (s *Suricata) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		b.Add("suricata.alerts", model.TypeCount, "alert", n, append(append([]string{}, kv...), "severity", sev, "action", action)...)
 	}
 	s.sevCounts = map[string]float64{}
+	if evs := s.alertEvents(now, tags(kv...)); len(evs) > 0 && s.post != nil {
+		s.post(routeEvents, map[string]any{"events": evs})
+	}
 	age := now.Sub(s.lastAt)
 	if s.lastAt.IsZero() || age > s.cfg.StaleAfter.D() {
 		return []model.Check{{TS: ts, Name: "suricata.can_read", Status: model.CheckCrit,

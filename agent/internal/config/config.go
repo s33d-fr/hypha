@@ -214,6 +214,8 @@ type IntegrationsConfig struct {
 	IntegrationsV7 `yaml:",inline"`
 	// Vague 8 : réseau, stockage et sauvegardes auto-hébergés (vague8.go).
 	IntegrationsV8 `yaml:",inline"`
+	// 0.17.0 : box opérateur et défense de l'hôte (defense.go).
+	IntegrationsDefense `yaml:",inline"`
 }
 
 // PostgresConfig : serveur PostgreSQL local. Sans dsn, connexion par la socket Unix en
@@ -312,6 +314,7 @@ func Default() *Config {
 	defaultsV6(c)
 	defaultsV7(c)
 	defaultsV8(c)
+	defaultsDefense(c)
 	return c
 }
 
@@ -449,6 +452,7 @@ func (c *Config) normalize() {
 	c.normalizeV6()
 	c.normalizeV7()
 	c.normalizeV8()
+	c.normalizeDefense()
 }
 
 var (
@@ -607,6 +611,7 @@ func (c *Config) Validate(requireKey bool) []string {
 	c.validateV6(add, warn)
 	c.validateV7(add, warn)
 	c.validateV8(add, warn)
+	c.validateDefense(add, warn)
 	// Avec plusieurs fichiers, chaque erreur nomme celui qui a posé la clé fautive.
 	if len(c.Files) > 1 {
 		for i, e := range errs {

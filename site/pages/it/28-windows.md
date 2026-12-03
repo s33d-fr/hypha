@@ -33,9 +33,12 @@ logs:
 |---|---|
 | `levels` | `critical`, `error`, `warning`, `information`, `verbose`, `audit_success`, `audit_failure`; vuoto = tutti |
 | `event_ids`, `exclude_event_ids` | ID (`4625`) o intervalli (`4624-4634`) mantenuti o esclusi |
+| `local_event_ids` | ID che l'agente legge per i propri controlli (difesa dell'host), mai inviati; mettili anche in `event_ids` quando quella lista è impostata |
 | `providers`, `exclude_providers` | sorgenti (provider) mantenute o escluse, senza distinzione tra maiuscole e minuscole, pattern `*` e `?` ammessi |
 | `service` | servizio HYPHA delle righe del canale (predefinito: il nome della sorgente) |
 | `tags` | tag aggiunti alle righe del canale |
+
+Senza una voce `Security` nella lista, l'agente legge per impostazione predefinita gli eventi 4624 e 4625 di quel canale per la [difesa dell'host](/it/docs/boxes-and-defense/), solo sull'host: nessuna di queste righe viene inviata. Una voce `Security` della tua lista ha la precedenza, con i suoi filtri.
 
 I livelli e gli ID mantenuti entrano nella query XPath inviata a Windows: il registro Security di un controller di dominio non viene letto per intero. Un evento filtrato non viene inviato, ma la posizione di lettura avanza: dopo un riavvio non viene riletto nulla. Gli eventi Security sono a livello 0; filtrali con `audit_success` e `audit_failure`, non con `information`. Un canale con nome (`…/Operational`, `…/Admin`) si legge come tutti gli altri; `wevtutil el` li elenca.
 

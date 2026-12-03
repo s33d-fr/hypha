@@ -5,13 +5,15 @@ title: 安全
 nav: 安全
 section: 管理
 order: 54
-updated: 2026-11-19
+updated: 2026-12-02
 description: HYPHA 的安全措施：不开放端口的 Agent、签名更新、只读连接器、白名单修复操作、哈希存储的密钥、脱敏、审计、托管在法国。
 lead: HYPHA 为限制 Agent、密钥或账号所能做的事而采取的措施，以及你的数据去向何处。
 ---
 ## Agent
 
-- 主机上**不开放任何端口**：Agent 通过 HTTPS 发送数据，并自行向服务器轮询指令。StatsD 和 OTLP 中继只监听回环地址；监听任何其他地址都会触发警告。
+- 主机上默认**不开放任何端口**：Agent 通过 HTTPS 发送数据，并自行向服务器轮询指令。StatsD 和 OTLP 中继只监听回环地址；监听任何其他地址都会触发警告。
+- **网络接收器，默认关闭**：启用后，两个接收器会在主机的所有地址上开放端口。SNMP trap（`snmp.traps`）监听 UDP 162 端口。syslog 接收（`syslog`）通过 UDP 和 TCP 监听 514 端口。如需收窄范围，请指定具体的监听地址（`snmp.traps.listen`、`syslog.udp`、`syslog.tcp`），在 `syslog.allowed_sources` 中列出允许的 syslog 发送方，并在防火墙上过滤这些端口。
+- **路由器与防御**：代理以只读方式读取路由器，不做任何更改；关于已连接设备，离开网络的只有其数量；路由器的每项开放会连同端口和目标本地地址一起发送。Web 访问日志在本地读取，从不发送。代理为防御默认读取的 Windows 登录事件（4624、4625）留在主机上，除非您列出 Security 通道。为了识别已见过的设备，代理在主机上保存其 MAC 地址的加盐哈希；该哈希并不匿名，从不离开主机。防御只检测，不拦截任何东西。参见[路由器与防御](/zh/docs/boxes-and-defense/)。
 - **校验服务器证书**；关闭校验（`tls_skip_verify`）会触发警告。
 - **权限**：在 Linux 上，Agent 以 root 身份运行，以便读取所有日志和 `/proc`。systemd 单元对其进行了加固：`/usr`、`/boot` 和 `/etc` 对它只读，`/home` 只读，`/tmp` 私有，禁止提权，仅写入 `/var/lib/hypha`，并设有 CPU 和内存上限。在 Windows 上，它作为 LocalSystem 服务运行。
 - **配置**：`hypha.yaml` 权限为 600。机密信息（SNMP、数据库、云）保留在 Agent 的配置中，绝不会发送到服务器；`check-config` 会将它们脱敏显示。

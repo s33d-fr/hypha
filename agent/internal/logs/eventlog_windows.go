@@ -212,7 +212,7 @@ func (e *Eventlog) readAfter(ctx context.Context, f *evtFilter, after uint64) (i
 		e.mu.Unlock()
 		entry := Entry{Skip: true}
 		if f.match(ev) {
-			entry = Entry{Log: eventToLog(ev, now)}
+			entry = Entry{Log: eventToLog(ev, now), Local: f.isLocal(ev)}
 			f.apply(&entry.Log)
 		}
 		channel, rid := ch, id

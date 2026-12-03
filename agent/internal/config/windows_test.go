@@ -244,3 +244,47 @@ func TestMetricNameAndCounterPath(t *testing.T) {
 		}
 	}
 }
+
+// local_event_ids et canal Security de la défense (0.17.2).
+func TestWindowsLocalEventIDs(t *testing.T) {
+	path := writeConf(t, t.TempDir(), map[string]string{"hypha.yaml": "api_key: " + testKey + `
+logs:
+  windows_eventlog:
+    - System
+    - {channel: Security, event_ids: [4624, 4625], local_event_ids: [4624, 4740, x]}
+`})
+	c, err := Load(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sec := c.Logs.WindowsEventlog[1]
+	if strings.Join(sec.LocalEventIDs, ",") != "4624,4740,x" || sec.Plain() {
+		t.Fatalf("Security : %+v", sec)
+	}
+	errs := strings.Join(c.Validate(true), "\n")
+	if !strings.Contains(errs, `identifiant "x"`) {
+		t.Fatalf("identifiant invalide non signalé : %s", errs)
+	}
+	c.Logs.WindowsEventlog[1].LocalEventIDs = []string{"4624", "4740"}
+	c.Warnings = nil
+	if errs := c.Validate(true); len(errs) != 0 {
+		t.Fatalf("erreurs : %v", errs)
+	}
+	if w := strings.Join(c.Warnings, "\n"); !strings.Contains(w, "local_event_ids 4740 hors de event_ids") || strings.Contains(w, "4624 hors") {
+		t.Fatalf("avertissements : %s", w)
+	}
+
+	// Canal ajouté d'office pour la défense : seulement si Security n'est pas listé et defense.auth active.
+	d := Default()
+	if ch, ok := DefenseSecurityChannel(d.Logs.WindowsEventlog, d.Integrations); !ok || ch.Channel != "Security" ||
+		strings.Join(ch.EventIDs, ",") != "4624,4625" || strings.Join(ch.LocalEventIDs, ",") != "4624,4625" {
+		t.Fatalf("canal de la défense : %+v %v", ch, ok)
+	}
+	if _, ok := DefenseSecurityChannel(c.Logs.WindowsEventlog, c.Integrations); ok || !SecurityChannelRead(c.Logs.WindowsEventlog, c.Integrations) {
+		t.Fatal("Security listé : l'entrée de la conf l'emporte")
+	}
+	d.Integrations.Defense.Auth.Enabled = false
+	if _, ok := DefenseSecurityChannel(d.Logs.WindowsEventlog, d.Integrations); ok || SecurityChannelRead(d.Logs.WindowsEventlog, d.Integrations) {
+		t.Fatal("defense.auth coupée : aucun canal ajouté")
+	}
+}
