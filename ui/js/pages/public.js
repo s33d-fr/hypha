@@ -38,6 +38,7 @@ const BASE = 'https://hypha.s33d.fr';
 function commands(key, version) {
   return {
     linux: `curl -fsSL ${BASE}/install/install.sh | sudo HYPHA_API_KEY=${key} bash`,
+    macos: `curl -fsSL ${BASE}/install/install.sh | sudo HYPHA_API_KEY=${key} bash`,
     windows: `[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY='${key}'; iwr -useb ${BASE}/install/install.ps1 | iex`,
     docker: [
       'docker run -d --name hypha-agent --restart unless-stopped --network host --pid host \\',
@@ -50,7 +51,7 @@ function commands(key, version) {
     ].join('\n'),
   };
 }
-const SYSTEMS = ['linux', 'windows', 'docker'];
+const SYSTEMS = ['linux', 'windows', 'macos', 'docker'];
 
 function connectUrl() {
   const next = '/' + (location.hash || '#/overview');
@@ -118,10 +119,12 @@ function title() {
   return h('h1', { class: 'acc-titre', id: 'acc-titre' }, h('span', t('public.h1a')), h('em', t('public.h1b')));
 }
 
-// Bloc d'installation : onglets Linux, Windows, Docker ; commande à copier ; téléchargement manuel.
+// Bloc d'installation : onglets Linux, Windows, macOS, Docker ; commande à copier ; téléchargement manuel.
 function installCard() {
   const key = t('public.inst.placeholder');
-  let current = /windows/i.test(navigator.userAgent || '') ? 'windows' : 'linux';
+  const ua = navigator.userAgent || '';
+  // « Macintosh » seul : l'iPhone et l'iPad se disent aussi « like Mac OS X ».
+  let current = /windows/i.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'macos' : 'linux';
   const pre = h('pre', { id: 'acc-cmd' });
   const hint = h('p', { class: 'acc-indice' });
   const copyLabel = h('span', t('public.copy'));
@@ -163,6 +166,7 @@ function installCard() {
       h('a', { class: 'acc-pastille', href: '/install/hypha-agent-linux-arm64', download: '' }, icon('download', 14), 'Linux ARM64'),
       h('a', { class: 'acc-pastille', href: '/install/hypha-agent-windows-amd64.exe', download: '' }, icon('download', 14), 'Windows x64'),
       h('a', { class: 'acc-pastille', href: '/install/hypha-agent-darwin-arm64', download: '' }, icon('download', 14), 'macOS Apple Silicon'),
+      h('a', { class: 'acc-pastille', href: '/install/hypha-agent-darwin-amd64', download: '' }, icon('download', 14), 'macOS Intel'),
       v ? h('a', { class: 'acc-pastille', href: `/install/hypha-agent_${v}_amd64.deb`, download: '' }, icon('package', 14), '.deb') : null,
       v ? h('a', { class: 'acc-pastille', href: `/install/hypha-agent-${v}-1.x86_64.rpm`, download: '' }, icon('package', 14), '.rpm') : null,
       h('a', { class: 'acc-pastille', href: '/install/SHA256SUMS' }, icon('shield', 14), t('public.inst.sums')),

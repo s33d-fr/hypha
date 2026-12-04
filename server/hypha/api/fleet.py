@@ -26,7 +26,7 @@ from .infra import HOST_DOWN_S
 router = APIRouter()
 
 VERSION_RE = re.compile(r"^\d{1,4}\.\d{1,4}\.\d{1,6}(?:[-+][0-9A-Za-z.\-]{1,40})?$")
-OS_VALUES = ("linux", "windows")
+OS_VALUES = ("linux", "windows", "darwin")
 
 FLEET_SQL = """
     SELECT a.id AS agent_id, a.host_id, h.hostname, a.version, a.os, a.arch, a.last_seen,

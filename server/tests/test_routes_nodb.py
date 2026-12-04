@@ -368,6 +368,13 @@ def test_ui_get_routes(client):
     assert r.status_code == 400 and r.json()["error"] == "invalid_query"
     inst = client.get("/api/v1/install", headers=UI).json()
     assert inst["linux"].startswith("curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=")
+    # macOS : même install.sh, qui reconnaît darwin et pose le démon launchd.
+    assert inst["macos"] == inst["linux"]
+
+
+def test_fleet_os_values_include_macos():
+    from hypha.api import fleet
+    assert fleet.OS_VALUES == ("linux", "windows", "darwin")
 
 
 def test_install_follows_published_agent(client, monkeypatch):

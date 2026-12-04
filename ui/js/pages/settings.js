@@ -115,7 +115,7 @@ async function renderInstall(root, ctx) {
     h('div', { class: 'split-v' },
       panel(t('install.after'), h('div', { class: 'col gap-3 small text-2' },
         h('div', h('b', t('install.check')), codeBlock('sudo hypha-agent status\nsudo hypha-agent check-config')),
-        h('div', h('b', t('install.conf')), kv([['Linux', h('span', { class: 'mono' }, '/etc/hypha/hypha.yaml')], ['Windows', h('span', { class: 'mono' }, 'C:\\ProgramData\\Hypha\\hypha.yaml')]])),
+        h('div', h('b', t('install.conf')), kv([['Linux', h('span', { class: 'mono' }, '/etc/hypha/hypha.yaml')], ['macOS', h('span', { class: 'mono' }, '/etc/hypha/hypha.yaml')], ['Windows', h('span', { class: 'mono' }, 'C:\\ProgramData\\Hypha\\hypha.yaml')]])),
         h('div', h('b', t('install.logs_conf')), codeBlock('logs:\n  enabled: true\n  journald: true\n  files:\n    - {path: /var/log/nginx/*.log, service: nginx, source: nginx}')),
         h('div', h('b', t('install.statsd')), h('div', t('install.statsd_text')), codeBlock('echo "app.orders:1|c|#env:prod" | nc -u -w0 127.0.0.1 8125')),
         h('div', h('b', t('install.otlp')), h('div', t('install.otlp_text'))),
@@ -137,7 +137,7 @@ async function renderInstall(root, ctx) {
   function pinned(cmd) {
     if (!cmd || !tlsInfo || tlsInfo.public !== false || !PIN_RE.test(tlsInfo.pin || '')) return cmd;
     const pin = tlsInfo.pin;
-    if (os === 'linux') return cmd.replace('curl -fsSL ', `curl -fsSLk --pinnedpubkey '${pin}' `).replace('| sudo ', `| sudo HYPHA_TLS_PIN='${pin}' `);
+    if (os === 'linux' || os === 'macos') return cmd.replace('curl -fsSL ', `curl -fsSLk --pinnedpubkey '${pin}' `).replace('| sudo ', `| sudo HYPHA_TLS_PIN='${pin}' `);
     if (os === 'windows') {
       // install.ps1 téléchargé par curl.exe --pinnedpubkey (Windows Server 2019, Windows 10 1803
       // et suivants), puis lancé : le rappel de validation de .NET échoue hors du fil de
@@ -158,7 +158,7 @@ async function renderInstall(root, ctx) {
     if (!data) return;
     cmdEl.appendChild(h('div', { class: 'row mb-3' }, h('span', { class: 'small muted' }, t('install.version', { v: data.version || '-' })), h('span', { class: 'spacer' }),
       data.url ? h('span', { class: 'small muted mono' }, data.url) : null));
-    cmdEl.appendChild(tabs(['linux', 'windows', 'docker'].map((k) => ({ key: k, label: t('install.os.' + k) })), os, (k) => { os = k; ctx.setParams({ os: k }, { silent: true }); drawCommands(); }));
+    cmdEl.appendChild(tabs(['linux', 'windows', 'macos', 'docker'].map((k) => ({ key: k, label: t('install.os.' + k) })), os, (k) => { os = k; ctx.setParams({ os: k }, { silent: true }); drawCommands(); }));
     const cmd = pinned(withKey(data[os]));
     const box = h('div', { class: 'col gap-3 mt-3' });
     box.appendChild(h('div', { class: 'small text-2' }, t('install.hint.' + os)));

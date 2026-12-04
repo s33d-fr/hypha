@@ -453,6 +453,8 @@ async def install(p: Principal = Depends(viewer)):
     return ok({
         "url": url,
         "linux": f"curl -fsSL {url}/install/install.sh | sudo {linux_env} bash",
+        # install.sh reconnaît macOS (Apple Silicon et Intel) et pose le démon launchd.
+        "macos": f"curl -fsSL {url}/install/install.sh | sudo {linux_env} bash",
         # PowerShell 5.1 (Windows Server 2016/2019) ne propose pas TLS 1.2 par défaut : sans ce
         # préfixe, le premier téléchargement échoue avant même que install.ps1 ne s'exécute.
         "windows": (f"[Net.ServicePointManager]::SecurityProtocol = "

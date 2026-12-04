@@ -84,7 +84,7 @@ export async function renderFleet(root, ctx) {
   const search = searchInput({ placeholder: t('fleet.search_ph'), value: q, onInput: (v) => { q = v; ctx.setParams({ q: v || null }, { silent: true }); draw(); } });
   search.style.flex = '1 1 260px';
   root.appendChild(h('div', { class: 'querybar' }, search,
-    select([{ value: '', label: t('fleet.all_os') }, { value: 'linux', label: 'Linux' }, { value: 'windows', label: 'Windows' }], os, (v) => { os = v; ctx.setParams({ os: v || null }, { silent: true }); draw(); }, { style: { width: 'auto' } }),
+    select([{ value: '', label: t('fleet.all_os') }, { value: 'linux', label: 'Linux' }, { value: 'windows', label: 'Windows' }, { value: 'darwin', label: 'macOS' }], os, (v) => { os = v; ctx.setParams({ os: v || null }, { silent: true }); draw(); }, { style: { width: 'auto' } }),
     pills([{ key: 'all', label: t('fleet.only.all') }, { key: 'late', label: t('fleet.only.late') }, { key: 'updating', label: t('fleet.only.updating') }, { key: 'failed', label: t('fleet.only.failed') }], only, (k) => { only = k; ctx.setParams({ only: k === 'all' ? null : k }, { silent: true }); draw(); }),
     liveEl));
   root.appendChild(tilesEl);
@@ -196,7 +196,7 @@ export async function renderFleet(root, ctx) {
   }
 
   function upgradeAllDialog() {
-    const osSel = select([{ value: '', label: t('fleet.all_os') }, { value: 'linux', label: 'Linux' }, { value: 'windows', label: 'Windows' }], os);
+    const osSel = select([{ value: '', label: t('fleet.all_os') }, { value: 'linux', label: 'Linux' }, { value: 'windows', label: 'Windows' }, { value: 'darwin', label: 'macOS' }], os);
     const lateOnes = (o) => agents.filter((a) => (!o || String(a.os || '').toLowerCase() === o) && versionLag(a.version, latest) !== 'ok').length;
     const info = h('div', { class: 'small text-2' }, tn('fleet.all_count', lateOnes(os), { v: latest }));
     osSel.addEventListener('change', () => { info.textContent = tn('fleet.all_count', lateOnes(osSel.value), { v: latest }); });
