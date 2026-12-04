@@ -11,7 +11,7 @@ lead: HYPHA está alojado por S33D en su propia infraestructura, en Francia. Est
 
 ## 1. Quién trata tus datos
 
-**S33D**, una SARL francesa con un capital social de 1000 €, Registro Mercantil de Douai 131 908 329, 6 Résidence Beauséjour, 59310 Faumont, Francia. Contacto para cualquier pregunta sobre tus datos: [contact@s33d.fr](mailto:contact@s33d.fr).
+**S33D**, una SARL francesa con un capital social de 1000 €, Registro Mercantil de Douai 131 908 329, 6 Résidence Beauséjour, 59310 Faumont, Francia. Contacto para cualquier pregunta sobre tus datos: [contact@s33d.fr](mailto:contact@s33d.fr).
 
 S33D actúa en dos calidades:
 

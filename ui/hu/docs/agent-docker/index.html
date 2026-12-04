@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hu" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Az ügynök futtatása Docker-konténerben · HYPHA</title>
+<meta name="description" content="Futtasd a hypha-agent programot Docker-konténerben, amely a gazdagépet és a konténereit figyeli; kötetek, jogosultságok és naplófájlok.">
+<link rel="canonical" href="https://hypha.s33d.fr/hu/docs/agent-docker/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/agent-docker/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/agent-docker/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/agent-docker/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/agent-docker/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/agent-docker/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/agent-docker/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/agent-docker/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/agent-docker/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/agent-docker/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/agent-docker/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/agent-docker/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/agent-docker/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/agent-docker/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/agent-docker/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/agent-docker/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/agent-docker/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/agent-docker/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/agent-docker/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/agent-docker/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/agent-docker/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/agent-docker/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/agent-docker/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/agent-docker/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Az ügynök futtatása Docker-konténerben">
+<meta property="og:description" content="Futtasd a hypha-agent programot Docker-konténerben, amely a gazdagépet és a konténereit figyeli; kötetek, jogosultságok és naplófájlok.">
+<meta property="og:url" content="https://hypha.s33d.fr/hu/docs/agent-docker/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentáció", "item": "https://hypha.s33d.fr/hu/docs/"}, {"@type": "ListItem", "position": 2, "name": "Az ügynök futtatása Docker-konténerben", "item": "https://hypha.s33d.fr/hu/docs/agent-docker/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Ugrás a tartalomhoz</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/" class="hide-sm">GYIK</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HU</span><select data-langues aria-label="Nyelv"><option value="/docs/agent-docker/" lang="fr">Français</option><option value="/en/docs/agent-docker/" lang="en">English</option><option value="/es/docs/agent-docker/" lang="es">Español</option><option value="/de/docs/agent-docker/" lang="de">Deutsch</option><option value="/it/docs/agent-docker/" lang="it">Italiano</option><option value="/pt/docs/agent-docker/" lang="pt">Português</option><option value="/pl/docs/agent-docker/" lang="pl">Polski</option><option value="/el/docs/agent-docker/" lang="el">Ελληνικά</option><option value="/ar/docs/agent-docker/" lang="ar">العربية</option><option value="/zh/docs/agent-docker/" lang="zh">中文</option><option value="/nl/docs/agent-docker/" lang="nl">Nederlands</option><option value="/sv/docs/agent-docker/" lang="sv">Svenska</option><option value="/nb/docs/agent-docker/" lang="nb">Norsk</option><option value="/cs/docs/agent-docker/" lang="cs">Čeština</option><option value="/hu/docs/agent-docker/" lang="hu" selected>Magyar</option><option value="/ro/docs/agent-docker/" lang="ro">Română</option><option value="/sk/docs/agent-docker/" lang="sk">Slovenčina</option><option value="/hr/docs/agent-docker/" lang="hr">Hrvatski</option><option value="/sl/docs/agent-docker/" lang="sl">Slovenščina</option><option value="/tr/docs/agent-docker/" lang="tr">Türkçe</option><option value="/ja/docs/agent-docker/" lang="ja">日本語</option><option value="/ko/docs/agent-docker/" lang="ko">한국어</option></select></label><a class="btn" href="/">Bejelentkezés</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>A dokumentáció tartalomjegyzéke</summary><h2>Első lépések</h2><ul><li><a href="/hu/docs/">Áttekintés</a></li><li><a href="/hu/docs/getting-started/">Első lépések</a></li><li><a href="/hu/docs/videos/">Videók</a></li></ul><h2>Az ügynök telepítése</h2><ul><li><a href="/hu/docs/agent-linux/">Linux</a></li><li><a href="/hu/docs/agent-windows/">Windows</a></li><li><a href="/hu/docs/agent-docker/" aria-current="page">Docker</a></li><li><a href="/hu/docs/kubernetes/">Kubernetes</a></li><li><a href="/hu/docs/configuration/">Az ügynök konfigurációja</a></li><li><a href="/hu/docs/fleet/">Géppark és frissítések</a></li></ul><h2>Integrációk</h2><ul><li><a href="/hu/docs/integrations/">Rendszer, web és levelezés</a></li><li><a href="/hu/docs/databases/">Adatbázisok</a></li><li><a href="/hu/docs/snmp/">SNMP</a></li><li><a href="/hu/docs/cloud/">Felhők</a></li><li><a href="/hu/docs/virtualization/">Virtualizáció</a></li><li><a href="/hu/docs/generic-collection/">OpenMetrics, pluginek, syslog</a></li><li><a href="/hu/docs/syslog-devices/">Eszközök (syslog)</a></li><li><a href="/hu/docs/applications-and-services/">Alkalmazások és szolgáltatások</a></li><li><a href="/hu/docs/prometheus-software/">Prometheus-szoftverek</a></li><li><a href="/hu/docs/windows/">Windows</a></li><li><a href="/hu/docs/ai-and-gpu/">MI és GPU</a></li><li><a href="/hu/docs/ci-forges-and-business-apps/">CI, forge-ok és üzleti alkalmazások</a></li><li><a href="/hu/docs/self-hosted-apps/">Saját üzemeltetésű alkalmazások</a></li><li><a href="/hu/docs/network-storage-backups/">Hálózat, tárolás és mentések</a></li><li><a href="/hu/docs/boxes-and-defense/">Routerek és védelem</a></li></ul><h2>Megfigyelés</h2><ul><li><a href="/hu/docs/metrics/">Metrikák és irányítópultok</a></li><li><a href="/hu/docs/logs/">Naplók</a></li><li><a href="/hu/docs/traces/">Nyomkövetések és OpenTelemetry</a></li><li><a href="/hu/docs/synthetics/">Szintetikus tesztek</a></li></ul><h2>Riasztás és beavatkozás</h2><ul><li><a href="/hu/docs/monitors/">Monitorok</a></li><li><a href="/hu/docs/alerts-and-channels/">Riasztások és csatornák</a></li><li><a href="/hu/docs/downtimes/">Leállások</a></li><li><a href="/hu/docs/incidents/">Incidensek</a></li><li><a href="/hu/docs/slos/">SLO-k</a></li><li><a href="/hu/docs/status-pages/">Állapotoldalak</a></li><li><a href="/hu/docs/explain-and-repair/">Magyarázat és javítás</a></li><li><a href="/hu/docs/mobile-app/">Mobilalkalmazás</a></li></ul><h2>Adminisztráció</h2><ul><li><a href="/hu/docs/accounts-and-roles/">Fiókok és szerepek</a></li><li><a href="/hu/docs/plans-and-billing/">Csomagok és számlázás</a></li><li><a href="/hu/docs/api/">API</a></li><li><a href="/hu/docs/self-hosting/">Saját üzemeltetés</a></li><li><a href="/hu/docs/security/">Biztonság</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hu/docs/">Dokumentáció</a> › Az ügynök telepítése</div><h1>Az ügynök futtatása Docker-konténerben</h1><p class="lead">Az ügynök képfájlja azt a gazdagépet figyeli, amelyen fut, annak folyamatait, hálózatát és konténereit.</p><h2 id="futtat-s"><span id="run" aria-hidden="true"></span>Futtatás<a class="anchor" href="#futtat-s" aria-hidden="true">#</a></h2>
+<pre><code class="language-bash">docker run -d --name hypha-agent --restart unless-stopped --network host --pid host \
+  --cap-add SYS_PTRACE --security-opt apparmor=unconfined \
+  -v /proc:/host/proc:ro -v /sys:/host/sys:ro -v /:/host/root:ro \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -v hypha-agent:/var/lib/hypha \
+  -e HYPHA_API_KEY=hph_your_key -e HYPHA_URL=https://hypha.s33d.fr \
+  registre-vm.s33d.fr/hypha/agent-docker:0.4.21</code></pre>
+<p>A <strong>Beállítások › Ügynök telepítése</strong> oldal <strong>Docker</strong> lapja az éppen közzétett verzióval adja meg a parancsot.</p>
+<div class="table"><table><thead><tr><th>Kapcsoló</th><th>Miért</th></tr></thead><tbody><tr><td><code>--network host</code>, <code>--pid host</code></td><td>a gazdagép hálózatát és folyamatait látja, nem a konténerét</td></tr><tr><td><code>--cap-add SYS_PTRACE</code>, <code>apparmor=unconfined</code></td><td>minden kapcsolatot a folyamatához rendel</td></tr><tr><td><code>/proc</code>, <code>/sys</code>, <code>/</code> csak olvasható</td><td>a gazdagép rendszer- és lemezmetrikái</td></tr><tr><td><code>docker.sock</code> csak olvasható</td><td>konténerlista és konténermetrikák</td></tr><tr><td><code>hypha-agent</code> kötet</td><td>az ügynök azonosítója és a küldési puffer, újraindítások között megőrizve</td></tr></tbody></table></div>
+<h2 id="napl-f-jlok-kovetese"><span id="follow-log-files" aria-hidden="true"></span>Naplófájlok követése<a class="anchor" href="#napl-f-jlok-kovetese" aria-hidden="true">#</a></h2>
+<p>A képfájl nem olvassa a gazdagép systemd-naplóját: ahhoz telepítsd az ügynököt a gazdagépre (<a href="/hu/docs/agent-linux/">Linux</a>). Fájlok követéséhez csatold őket, majd csatolj egy konfigurációt, amely deklarálja őket:</p>
+<pre><code class="language-bash">-v /var/log/nginx:/host/log/nginx:ro \
+-v /etc/hypha/hypha.yaml:/etc/hypha/hypha.yaml:ro</code></pre>
+<pre><code class="language-yaml">logs:
+  enabled: true
+  journald: false
+  files:
+    - {path: /host/log/nginx/*.log, service: nginx, source: nginx}</code></pre>
+<p>A <code>-e</code> kapcsolóval átadott <code>HYPHA_API_KEY</code> és <code>HYPHA_URL</code> elsőbbséget élvez a fájllal szemben.</p>
+<h2 id="mi-v-ltozik-kontenerben"><span id="what-changes-in-a-container" aria-hidden="true"></span>Mi változik konténerben<a class="anchor" href="#mi-v-ltozik-kontenerben" aria-hidden="true">#</a></h2>
+<ul><li>A frissítések a képfájllal érkeznek (új verzió <code>docker pull</code> parancsa), soha nem magától az ügynöktől.</li><li>A gazdagép szolgáltatásain végzett távoli műveletek nem érhetők el: a képfájlban nincs <code>systemctl</code>.</li><li>A privát szintetikus tesztek, az SNMP, a leltár és az integrációk úgy működnek, mint egy gazdagépen; a beállításaikat az <code>/etc/hypha/conf.d/</code> mappába csatolod.</li></ul>
+<h2 id="opentelemetry-es-statsd-tov-bb-t"><span id="opentelemetry-and-statsd-relay" aria-hidden="true"></span>OpenTelemetry- és StatsD-továbbító<a class="anchor" href="#opentelemetry-es-statsd-tov-bb-t" aria-hidden="true">#</a></h2>
+<p>A <code>--network host</code> kapcsolóval a gazdagép alkalmazásai elérik az ügynök OTLP-továbbítóját a <code>127.0.0.1:4318</code> címen és a StatsD-t a <code>127.0.0.1:8125/udp</code> címen. Kapcsold be az <code>otlp.enabled: true</code> beállítást a csatolt konfigurációban. Lásd a <a href="/hu/docs/traces/">Nyomkövetések</a> oldalt.</p><p class="updated">Frissítve: 2026. november 19.</p><nav class="pager" aria-label="pages"><a href="/hu/docs/agent-windows/"><small>Előző</small>Windows</a><a href="/hu/docs/kubernetes/" style="text-align:right"><small>Következő</small>Kubernetes</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · A HYPHA az S33D terméke. A szolgáltatás Franciaországban fut, az S33D saját infrastruktúráján.</span><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/">GYIK</a><a href="/hu/legal-notice/">Jogi nyilatkozat</a><a href="/hu/terms/">Értékesítési feltételek</a><a href="/hu/privacy/">Adatvédelem</a><a href="#" data-s33d-cookies hidden>Sütik</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="M\u00e1sol\u00e1s",d="M\u00e1solva";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

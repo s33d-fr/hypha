@@ -54,4 +54,4 @@ As entradas são conservadas durante 13 meses.
 
 ## Perfil
 
-**Definições › Perfil**: a sua conta, o seu espaço de trabalho, o seu alojamento e as suas preferências de língua (francês ou inglês) e de tema (escuro ou claro), guardadas no navegador.
+**Definições › Perfil**: a sua conta, o seu espaço de trabalho, o seu alojamento e as suas preferências de língua (22 à escolha) e de tema (escuro ou claro), guardadas no navegador.

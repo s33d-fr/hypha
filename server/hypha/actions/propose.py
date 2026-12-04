@@ -48,6 +48,18 @@ LABELS = {
            "stop_service": "إيقاف {name} على {host}", "reason": "إصلاح يقترحه الذكاء الاصطناعي: {command}"},
     "zh": {"restart_service": "在 {host} 上重启 {name}", "start_service": "在 {host} 上启动 {name}",
            "stop_service": "在 {host} 上停止 {name}", "reason": "AI 建议的修复：{command}"},
+    "nl": {"restart_service": "{name} herstarten op {host}", "start_service": "{name} starten op {host}", "stop_service": "{name} stoppen op {host}", "reason": "Door de AI voorgestelde oplossing: {command}"},
+    "sv": {"restart_service": "Starta om {name} på {host}", "start_service": "Starta {name} på {host}", "stop_service": "Stoppa {name} på {host}", "reason": "Åtgärd föreslagen av AI: {command}"},
+    "nb": {"restart_service": "Start {name} på nytt på {host}", "start_service": "Start {name} på {host}", "stop_service": "Stopp {name} på {host}", "reason": "Utbedring foreslått av KI: {command}"},
+    "cs": {"restart_service": "Restartovat {name} na {host}", "start_service": "Spustit {name} na {host}", "stop_service": "Zastavit {name} na {host}", "reason": "Opravu navrhla AI: {command}"},
+    "hu": {"restart_service": "{name} újraindítása ezen: {host}", "start_service": "{name} elindítása ezen: {host}", "stop_service": "{name} leállítása ezen: {host}", "reason": "A mesterséges intelligencia javasolt javítása: {command}"},
+    "ro": {"restart_service": "Repornește {name} pe {host}", "start_service": "Pornește {name} pe {host}", "stop_service": "Oprește {name} pe {host}", "reason": "Remediere propusă de IA: {command}"},
+    "sk": {"restart_service": "Reštartovať {name} na {host}", "start_service": "Spustiť {name} na {host}", "stop_service": "Zastaviť {name} na {host}", "reason": "Opravu navrhla AI: {command}"},
+    "hr": {"restart_service": "Ponovno pokreni {name} na {host}", "start_service": "Pokreni {name} na {host}", "stop_service": "Zaustavi {name} na {host}", "reason": "Ispravak koji predlaže umjetna inteligencija: {command}"},
+    "sl": {"restart_service": "Znova zaženi {name} na {host}", "start_service": "Zaženi {name} na {host}", "stop_service": "Ustavi {name} na {host}", "reason": "Popravek, ki ga predlaga umetna inteligenca: {command}"},
+    "tr": {"restart_service": "{host} üzerinde {name} hizmetini yeniden başlat", "start_service": "{host} üzerinde {name} hizmetini başlat", "stop_service": "{host} üzerinde {name} hizmetini durdur", "reason": "Yapay zekânın önerdiği düzeltme: {command}"},
+    "ja": {"restart_service": "{host} の {name} を再起動", "start_service": "{host} の {name} を起動", "stop_service": "{host} の {name} を停止", "reason": "AI が提案する修正：{command}"},
+    "ko": {"restart_service": "{host}에서 {name} 다시 시작", "start_service": "{host}에서 {name} 시작", "stop_service": "{host}에서 {name} 중지", "reason": "AI가 제안한 해결 방법: {command}"},
 }
 
 
@@ -60,7 +72,19 @@ def _fold(text: str) -> str:
 FIX_TITLES |= {_fold(x) for x in (
     "corrección", "solución", "soluzione", "lösung", "correção", "correções", "solução",
     "poprawka", "naprawa", "rozwiązanie", "διόρθωση", "επιδιόρθωση", "λύση",
-    "الإصلاح", "الحل", "العلاج", "修复", "修复方法", "修复措施", "解决方案")}
+    "الإصلاح", "الحل", "العلاج", "修复", "修复方法", "修复措施", "解决方案",
+    "Oplossing",
+    "Åtgärd",
+    "Utbedring",
+    "Oprava",
+    "Javítás",
+    "Remediere",
+    "Oprava",
+    "Ispravak",
+    "Popravek",
+    "Düzeltme",
+    "修正方法",
+    "해결 방법")}
 
 
 def fix_section(markdown: str) -> str:

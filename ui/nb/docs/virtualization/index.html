@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nb" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypervisorer: vSphere, Proxmox VE, Hyper-V, KVM og VirtualBox · HYPHA</title>
+<meta name="description" content="Overvåk ESXi og vCenter, Proxmox VE, Hyper-V, KVM med libvirt og VirtualBox med HYPHA, skrivebeskyttet: verter, VM-er, datalagre, sikkerhetskopier, øyeblikksbilder.">
+<link rel="canonical" href="https://hypha.s33d.fr/nb/docs/virtualization/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/virtualisation/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/virtualization/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/virtualization/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/virtualization/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/virtualization/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/virtualization/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/virtualization/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/virtualization/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/virtualization/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/virtualization/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/virtualization/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/virtualization/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/virtualization/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/virtualization/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/virtualization/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/virtualization/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/virtualization/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/virtualization/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/virtualization/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/virtualization/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/virtualization/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/virtualization/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/virtualisation/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Hypervisorer: vSphere, Proxmox VE, Hyper-V, KVM og VirtualBox">
+<meta property="og:description" content="Overvåk ESXi og vCenter, Proxmox VE, Hyper-V, KVM med libvirt og VirtualBox med HYPHA, skrivebeskyttet: verter, VM-er, datalagre, sikkerhetskopier, øyeblikksbilder.">
+<meta property="og:url" content="https://hypha.s33d.fr/nb/docs/virtualization/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentasjon", "item": "https://hypha.s33d.fr/nb/docs/"}, {"@type": "ListItem", "position": 2, "name": "Hypervisorer: vSphere, Proxmox VE, Hyper-V, KVM og VirtualBox", "item": "https://hypha.s33d.fr/nb/docs/virtualization/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Gå til innholdet</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/nb/docs/" aria-current="page">Dokumentasjon</a><a href="/nb/pricing/">Priser</a><a href="/nb/faq/" class="hide-sm">Vanlige spørsmål</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">NB</span><select data-langues aria-label="Språk"><option value="/docs/virtualisation/" lang="fr">Français</option><option value="/en/docs/virtualization/" lang="en">English</option><option value="/es/docs/virtualization/" lang="es">Español</option><option value="/de/docs/virtualization/" lang="de">Deutsch</option><option value="/it/docs/virtualization/" lang="it">Italiano</option><option value="/pt/docs/virtualization/" lang="pt">Português</option><option value="/pl/docs/virtualization/" lang="pl">Polski</option><option value="/el/docs/virtualization/" lang="el">Ελληνικά</option><option value="/ar/docs/virtualization/" lang="ar">العربية</option><option value="/zh/docs/virtualization/" lang="zh">中文</option><option value="/nl/docs/virtualization/" lang="nl">Nederlands</option><option value="/sv/docs/virtualization/" lang="sv">Svenska</option><option value="/nb/docs/virtualization/" lang="nb" selected>Norsk</option><option value="/cs/docs/virtualization/" lang="cs">Čeština</option><option value="/hu/docs/virtualization/" lang="hu">Magyar</option><option value="/ro/docs/virtualization/" lang="ro">Română</option><option value="/sk/docs/virtualization/" lang="sk">Slovenčina</option><option value="/hr/docs/virtualization/" lang="hr">Hrvatski</option><option value="/sl/docs/virtualization/" lang="sl">Slovenščina</option><option value="/tr/docs/virtualization/" lang="tr">Türkçe</option><option value="/ja/docs/virtualization/" lang="ja">日本語</option><option value="/ko/docs/virtualization/" lang="ko">한국어</option></select></label><a class="btn" href="/">Logg på</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Innholdsfortegnelse for dokumentasjonen</summary><h2>Kom i gang</h2><ul><li><a href="/nb/docs/">Oversikt</a></li><li><a href="/nb/docs/getting-started/">Kom i gang</a></li><li><a href="/nb/docs/videos/">Videoer</a></li></ul><h2>Installer agenten</h2><ul><li><a href="/nb/docs/agent-linux/">Linux</a></li><li><a href="/nb/docs/agent-windows/">Windows</a></li><li><a href="/nb/docs/agent-docker/">Docker</a></li><li><a href="/nb/docs/kubernetes/">Kubernetes</a></li><li><a href="/nb/docs/configuration/">Agentkonfigurasjon</a></li><li><a href="/nb/docs/fleet/">Serverpark og oppdateringer</a></li></ul><h2>Integrasjoner</h2><ul><li><a href="/nb/docs/integrations/">System, web og e-post</a></li><li><a href="/nb/docs/databases/">Databaser</a></li><li><a href="/nb/docs/snmp/">SNMP</a></li><li><a href="/nb/docs/cloud/">Skyer</a></li><li><a href="/nb/docs/virtualization/" aria-current="page">Virtualisering</a></li><li><a href="/nb/docs/generic-collection/">OpenMetrics, plugins, syslog</a></li><li><a href="/nb/docs/syslog-devices/">Enheter (syslog)</a></li><li><a href="/nb/docs/applications-and-services/">Applikasjoner og tjenester</a></li><li><a href="/nb/docs/prometheus-software/">Prometheus-programvare</a></li><li><a href="/nb/docs/windows/">Windows</a></li><li><a href="/nb/docs/ai-and-gpu/">AI og GPU</a></li><li><a href="/nb/docs/ci-forges-and-business-apps/">CI, forger og forretningsapplikasjoner</a></li><li><a href="/nb/docs/self-hosted-apps/">Egendriftede apper</a></li><li><a href="/nb/docs/network-storage-backups/">Nettverk, lagring og sikkerhetskopier</a></li><li><a href="/nb/docs/boxes-and-defense/">Rutere og forsvar</a></li></ul><h2>Observer</h2><ul><li><a href="/nb/docs/metrics/">Metrikker og dashbord</a></li><li><a href="/nb/docs/logs/">Logger</a></li><li><a href="/nb/docs/traces/">Sporinger og OpenTelemetry</a></li><li><a href="/nb/docs/synthetics/">Syntetiske tester</a></li></ul><h2>Varsle og handle</h2><ul><li><a href="/nb/docs/monitors/">Overvåkere</a></li><li><a href="/nb/docs/alerts-and-channels/">Alarmer og kanaler</a></li><li><a href="/nb/docs/downtimes/">Nedetider</a></li><li><a href="/nb/docs/incidents/">Incidenter</a></li><li><a href="/nb/docs/slos/">SLO-er</a></li><li><a href="/nb/docs/status-pages/">Statussider</a></li><li><a href="/nb/docs/explain-and-repair/">Forklar og utbedre</a></li><li><a href="/nb/docs/mobile-app/">Mobilapp</a></li></ul><h2>Administrer</h2><ul><li><a href="/nb/docs/accounts-and-roles/">Kontoer og roller</a></li><li><a href="/nb/docs/plans-and-billing/">Abonnement og fakturering</a></li><li><a href="/nb/docs/api/">API</a></li><li><a href="/nb/docs/self-hosting/">Egendrift</a></li><li><a href="/nb/docs/security/">Sikkerhet</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/nb/docs/">Dokumentasjon</a> › Integrasjoner</div><h1>Hypervisorer: vSphere, Proxmox VE, Hyper-V, KVM og VirtualBox</h1><p class="lead">Tilstanden til hypervisorer og VM-ene deres, skrivebeskyttet, ved siden av agentene som er installert inne i VM-ene.</p><h2 id="vmware-vsphere-esxi-og-vcenter"><span id="vmware-vsphere-esxi-and-vcenter" aria-hidden="true"></span>VMware vSphere (ESXi og vCenter)<a class="anchor" href="#vmware-vsphere-esxi-og-vcenter" aria-hidden="true">#</a></h2>
+<p>Ingen agent installeres på en ESXi-vert: en agent i serverparken din spør vSphere-API-et med en konto som har rollen <strong>ReadOnly</strong>.</p>
+<pre><code class="language-yaml">integrations:
+  vsphere:
+    interval: 60s
+    targets:
+      - name: vcenter
+        url: https://vcenter.example/sdk
+        username: hypha@vsphere.local
+        password: &quot;…&quot;
+        thumbprint: &quot;AA:BB:…&quot;     # SHA-1 fingerprint of a self-signed certificate
+        # insecure: true          # avoid: accepts any certificate
+        tags: {site: paris}</code></pre>
+<p>Hva HYPHA samler inn:</p>
+<ul><li>ESXi-verter: tilstand, alarmer, vedlikeholdsmodus, CPU, minne, kjørende VM-er, oppetid (<code>vsphere.host.*</code>);</li><li>datalagre: tilgjengelighet og bruk (<code>vsphere.datastore.*</code>);</li><li>VM-er: strøm, tilstand, gjestens heartbeat, CPU, minne, alderen på det eldste øyeblikksbildet (<code>vsphere.vm.*</code>);</li><li>vSphere-hendelser.</li></ul>
+<p>ESXi-verter og VM-er blir ressurser under <strong>Infrastruktur</strong>. En VM som også kjører en HYPHA-agent, kobles til verten sin via serienummeret («VMware-…»): én linje, og siden viser hva vSphere sier om den.</p>
+<h2 id="proxmox-ve">Proxmox VE<a class="anchor" href="#proxmox-ve" aria-hidden="true">#</a></h2>
+<p>To måter å lese klyngen på:</p>
+<ul><li><strong>På en Proxmox-node</strong>: agenten bruker <code>pvesh</code> som root, uten konto, i en egen, begrenset systemd-enhet. Bare den første noden som er pålogget, leser klyngen: de andre agentene er stille, uten duplikater.</li><li><strong>Eksternt</strong>: API-et med et token som har rollen <strong>PVEAuditor</strong>.</li></ul>
+<pre><code class="language-yaml">integrations:
+  proxmox:
+    url: https://pve.example:8006
+    token_id: &quot;hypha@pve!readonly&quot;
+    token_secret: &quot;…&quot;
+    ca_file: /etc/hypha/pve-ca.pem</code></pre>
+<p>Kontroller: klyngens quorum, node frakoblet, lagring utilgjengelig, HA-gjest utenfor ønsket tilstand, siste sikkerhetskopi (vzdump) på hver node som feiler, fjernet så snart neste lykkes. Metrikker for noder, lagringer og gjester (VM-er og containere). Mislykkede oppgaver blir hendelser.</p>
+<h2 id="hyper-v">Hyper-V<a class="anchor" href="#hyper-v" aria-hidden="true">#</a></h2>
+<p>På Windows leser agenten <code>Get-VM</code> når Hyper-V-tjenesten er til stede; ingen innstilling trengs.</p>
+<ul><li>Kontrollen <code>hyperv.vm</code> per VM: kritisk tilstand (lagring utilgjengelig), pauset, stoppet mens automatisk start er «always», gjestens heartbeat tapt.</li><li>Kontrollen <code>hyperv.vm.replication</code>: replikeringshelse.</li><li>Metrikker: CPU, tildelt og etterspurt minne, vCPU-er, oppetid, antall sjekkpunkter og alderen på det eldste (en glemt AVHDX-fil vokser i det uendelige).</li></ul>
+<h2 id="kvm-og-libvirt"><span id="kvm-and-libvirt" aria-hidden="true"></span>KVM og libvirt<a class="anchor" href="#kvm-og-libvirt" aria-hidden="true">#</a></h2>
+<p>På verten, <code>virsh</code> skrivebeskyttet (<code>qemu:///system</code> som standard, settes med <code>uri</code>).</p>
+<ul><li>Domener: tilstand og årsak, CPU, vCPU-er, minne, disker, nettverk (<code>libvirt.domain.*</code>).</li><li>Kontroller: krasjet domene, pauset på grunn av I/O-feil (full pool, det klassiske tilfellet), stoppet mens autostart er på; lagringspool inaktiv eller utilgjengelig.</li><li>Pooler: bruk og ledig plass (<code>libvirt.pool.*</code>).</li></ul>
+<h2 id="virtualbox">VirtualBox<a class="anchor" href="#virtualbox" aria-hidden="true">#</a></h2>
+<p>Vertens agent samler inn VM-ene som er deklarert og kjører, og rapporterer en VM med autostart som er stoppet (<code>virtualbox.vm.running</code>). Innstillingen <code>user</code> følger én enkelt konto.</p>
+<p>Med <code>vm_metrics: true</code> (Linux) måles hver kjørende VM utenfra, uten at noe er installert inni: CPU (CPU-tiden til VM-prosessen i forhold til vCPU-ene), innkommende og utgående nettverk, disklesinger og diskskrivinger i byte og operasjoner (VirtualBoxs offentlige tellere, skrivebeskyttet), tilstand (<code>virtualbox.vm.*</code>, taggen <code>vm</code>). VBoxManage kjører i en forbigående systemd-enhet, under kontoen som eier VM-ene.</p>
+<p>Hostingleverandører: <code>resources: [&quot;s33d-vm-*&quot;]</code> publiserer VM-ene hvis navn samsvarer, som egne ressurser (<code>vm.cpu.usage</code>, <code>vm.net.rx</code>, <code>vm.net.tx</code>, <code>vm.disk.read</code>, <code>vm.disk.write</code>, <code>vm.disk.read_ops</code>, <code>vm.disk.write_ops</code>; kontrollen <code>vm.state</code>: pauset, fastlåst, brå stopp, avslutning fra gjesten). Hver VM havner da i HYPHA-området til kunden som leier den, under navnet kunden ga den, uten noe om hypervisoren: slik viser S33D Hosting VPS-ene sine til kundene.</p>
+<h2 id="overv-kermaler"><span id="monitor-templates" aria-hidden="true"></span>Overvåkermaler<a class="anchor" href="#overv-kermaler" aria-hidden="true">#</a></h2>
+<p>Familien <strong>Virtualisering</strong> i katalogen: vSphere-kobling feiler, ESXi-vert med feil, datalager utilgjengelig eller nesten fullt, vSphere-VM med feil, gammelt øyeblikksbilde; Proxmox utilgjengelig, quorum tapt, node frakoblet, lagring utilgjengelig eller nesten full, HA-gjest utenfor tilstanden, sikkerhetskopi som feiler; Hyper-V-VM med feil, gammelt sjekkpunkt, degradert replikering; KVM-VM med feil, pool inaktiv eller nesten full.</p><p class="updated">Oppdatert: 19. november 2026</p><nav class="pager" aria-label="pages"><a href="/nb/docs/cloud/"><small>Forrige</small>Skyer</a><a href="/nb/docs/generic-collection/" style="text-align:right"><small>Neste</small>OpenMetrics, plugins, syslog</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, et produkt fra S33D. Driftet tjeneste i Frankrike, på S33Ds egen infrastruktur.</span><a href="/nb/docs/" aria-current="page">Dokumentasjon</a><a href="/nb/pricing/">Priser</a><a href="/nb/faq/">Vanlige spørsmål</a><a href="/nb/legal-notice/">Juridisk informasjon</a><a href="/nb/terms/">Salgsvilkår</a><a href="/nb/privacy/">Personvern</a><a href="#" data-s33d-cookies hidden>Informasjonskapsler</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopier",d="Kopiert";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

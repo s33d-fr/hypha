@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>애플리케이션과 서비스: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph… · HYPHA</title>
+<meta name="description" content="PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS(권한 서버와 Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper, Ceph용 HYPHA 에이전트 전용 프로브의 설정, 권한, 메트릭, 점검이에요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/applications-and-services/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/applications-and-services/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/applications-and-services/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/applications-and-services/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/applications-and-services/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="애플리케이션과 서비스: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…">
+<meta property="og:description" content="PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS(권한 서버와 Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper, Ceph용 HYPHA 에이전트 전용 프로브의 설정, 권한, 메트릭, 점검이에요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "애플리케이션과 서비스: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…", "item": "https://hypha.s33d.fr/ko/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it">Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar">العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option><option value="/nl/docs/applications-and-services/" lang="nl">Nederlands</option><option value="/sv/docs/applications-and-services/" lang="sv">Svenska</option><option value="/nb/docs/applications-and-services/" lang="nb">Norsk</option><option value="/cs/docs/applications-and-services/" lang="cs">Čeština</option><option value="/hu/docs/applications-and-services/" lang="hu">Magyar</option><option value="/ro/docs/applications-and-services/" lang="ro">Română</option><option value="/sk/docs/applications-and-services/" lang="sk">Slovenčina</option><option value="/hr/docs/applications-and-services/" lang="hr">Hrvatski</option><option value="/sl/docs/applications-and-services/" lang="sl">Slovenščina</option><option value="/tr/docs/applications-and-services/" lang="tr">Türkçe</option><option value="/ja/docs/applications-and-services/" lang="ja">日本語</option><option value="/ko/docs/applications-and-services/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/" aria-current="page">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>애플리케이션과 서비스: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…</h1><p class="lead">각 소프트웨어는 고유 인터페이스(상태 페이지, 관리 소켓, 통계 명령, REST API)를 통해 읽기 전용으로 읽어요.</p><h2 id="principle">기본 원칙<a class="anchor" href="#principle" aria-hidden="true">#</a></h2>
+<p>이 프로브들은 다른 통합(<a href="/ko/docs/integrations/">시스템, 웹, 메일</a>)과 같은 규칙을 따라요. <code>auto</code> 모드에서는 소프트웨어가 평소 주소에서 응답하면 프로브가 저절로 켜져요. 계정, 키, 기본값이 없는 주소가 필요한 프로브는 그것을 설정해야 비로소 시작해요. 소프트웨어를 한 번 확인하고 나면, 응답이 멈출 때 <code>&lt;name&gt;.can_connect</code> 점검이 심각(critical) 상태가 돼요. 누적 카운터는 간격별 차이값으로 바뀌어요. 한 프로브의 대상을 여러 개 지정하려면 <code>instances</code>를 써요(<a href="/ko/docs/configuration/">설정</a>).</p>
+<p>각 프로브에는 <a href="/ko/docs/monitors/">모니터 템플릿</a>과 바로 쓸 수 있는 대시보드(<strong>대시보드 › 카탈로그</strong>)가 있어요.</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>에이전트는 풀 소켓에 FastCGI로 직접 접속해 상태 페이지를 읽어요. 웹 서버에서 따로 열어 둘 페이지는 없어요. 설정이 없으면 <code>/run/php/php*-fpm.sock</code>과 <code>/run/php-fpm/*.sock</code> 소켓을 모두 읽고, 소켓 하나를 풀 하나로 취급해요. 각 풀의 설정에 다음을 써요.</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>메트릭(<code>pool</code> 태그): 활성, 유휴, 전체 프로세스 수, 사용 중인 비율(<code>php_fpm.processes.usage</code>), 리슨 큐 크기(<code>php_fpm.listen_queue.size</code>), 수락된 요청과 느린 요청, <code>pm.max_children</code> 상한 도달(<code>php_fpm.processes.max_reached</code>). 점검은 <code>php_fpm.can_connect</code>와 <code>php_fpm.can_ping</code>이에요. 상태 페이지가 없는 풀은 &quot;inactive&quot;로 남고(<code>hypha-agent status</code>에 표시돼요), 경보는 울리지 않아요.</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>에이전트는 <code>/proc</code>에서 Gunicorn 마스터를 찾아내고(setproctitle이 설치되어 있으면 제목 <code>gunicorn: master [name]</code>, 아니면 명령줄의 <code>--name</code> 또는 WSGI 모듈), 워커 수를 사용 중인 것과 유휴인 것으로 나눠 세요(<code>gunicorn.worker_processes</code>, 태그는 <code>app</code>과 <code>state</code>). <code>gunicorn.is_running</code> 점검은 이미 확인한(또는 <code>apps</code>에 적은) 애플리케이션에 마스터나 워커가 남아 있지 않으면 심각 상태가 돼요.</p>
+<p>요청 정보는 에이전트가 받는 Gunicorn 고유의 StatsD에서 가져와요.</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>Gunicorn의 StatsD 메트릭: <code>gunicorn.requests</code>, <code>gunicorn.request.duration</code>, <code>gunicorn.request.status.&lt;code&gt;</code>, <code>gunicorn.workers</code>, <code>gunicorn.log.error</code>.</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code>(Varnish 6.5 이후 형식과 그 이전 형식 모두)를 읽고, 백엔드 상태는 <code>varnishadm backend.list -j</code>로 가져와요. 컨테이너 안의 Varnish나 이름이 있는 인스턴스라면 다음처럼 써요.</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>메트릭: 클라이언트 요청, 캐시 적중, 패스, 미스, 적중률(<code>varnish.cache_hit_rate</code>), 객체, 만료와 축출(<code>varnish.n_lru_nuked</code>), 버려진 세션, 워커 스레드, 연결, 백엔드별 요청과 실패, 사용 중인 스토리지와 남은 스토리지. 백엔드마다 <code>varnish.backend_healthy</code> 점검이 하나씩 있고, 프로브에 실패하면 심각 상태가 돼요. <code>varnishadm</code> 시크릿에 접근할 수 없으면 백엔드 상태는 읽지 않고, 나머지는 계속 수집해요.</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>Squid가 자체 포트로 제공하는 캐시 관리자 페이지(<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code>와 <code>info</code>)를 읽어요. 같은 머신에서는 기본 설정(<code>http_access allow localhost manager</code>)이면 충분해요. <code>cachemgr_passwd</code>를 설정했다면 <code>password</code>로 지정해요.</p>
+<p>메트릭: 클라이언트 요청, 적중, 오류, 클라이언트 및 서버와 주고받은 KiB, 적중률(<code>squid.cachemgr.client_http.hit_rate</code>), 중단된 요청, 클라이언트, 사용 중인 파일 디스크립터와 최댓값, 스토리지.</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p><code>mod_status</code> 페이지(<code>status.status-url = &quot;/server-status&quot;</code>)를 <code>?auto</code>로 읽어요. 호스트의 80번 포트는 보통 Apache나 nginx가 쓰고 있으므로, 주소를 지정해요.</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>메트릭: 요청 수와 바이트 수(합계와 초당), 활성 및 유휴 연결, 가동 시간.</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>Supervisor의 XML-RPC API를 <code>[unix_http_server]</code>의 Unix 소켓(<code>/run/supervisor.sock</code>, <code>/var/run/supervisor.sock</code> 등은 저절로 찾아요) 또는 <code>[inet_http_server]</code>(<code>url: http://127.0.0.1:9001/RPC2</code>, <code>username</code>, <code>password</code>)로 읽어요. <code>/tmp</code> 아래의 소켓은 에이전트에게 보이지 않아요(systemd 유닛의 <code>PrivateTmp</code> 때문이에요). <code>/run</code> 아래에 두세요.</p>
+<p>프로그램마다 <code>supervisord.process.status</code> 점검이 하나씩 있어요. RUNNING은 OK, STARTING은 UNKNOWN, STOPPED는 경고, FATAL, EXITED, BACKOFF는 심각 상태이고, Supervisor가 알려 주는 이유가 함께 표시돼요. 메트릭: 상태별 프로그램 수, 각 프로그램의 가동 시간.</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>Fluentd의 <code>monitor_agent</code> 플러그인을 써요.</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>플러그인별(<code>plugin_id</code>, <code>type</code>, <code>plugin_category</code> 태그)로 큐에 쌓인 청크와 바이트 수, 버퍼 여유 공간(<code>fluentd.buffer_available_buffer_space_ratios</code>), 재시도, 내보낸 레코드와 기록한 레코드 수, 롤백, 느린 플러시를 수집해요. 플러그인마다 이름(<code>@id</code>)을 붙이세요. 붙이지 않으면 Fluentd를 다시 시작할 때마다 식별자가 바뀌어요.</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>내장 웹 서버의 API를 API 키로 읽어요(<code>webserver=yes</code>, <code>api=yes</code>, <code>api-key=…</code>). 프로브는 두 가지예요. <code>powerdns</code>(권한 서버, 포트 8081)와 <code>powerdns_recursor</code>(포트 8082)예요.</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>권한 서버: UDP와 TCP 쿼리, 응답, 지연 시간, 패킷 캐시와 쿼리 캐시(적중률), SERVFAIL, 타임아웃, 손상된 패킷, 큐, 서명. Recursor: 질문, 나가는 쿼리, 지연 시간 구간별 응답, 캐시와 적중률, SERVFAIL, NXDOMAIN, 타임아웃, 동시 쿼리, 지연 시간. <code>powerdns.authoritative.security_status</code>와 <code>powerdns.recursor.security_status</code> 점검은 PowerDNS가 업그레이드를 권장하면 경고, 해당 버전에 취약점이 있으면 심각 상태가 돼요.</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>slapd의 <code>cn=Monitor</code> 데이터베이스를 읽어요. 연결, 유형별로 시작된 작업과 완료된 작업, 보낸 바이트 수와 엔트리 수, 스레드(<code>openldap.threads</code>, 태그는 <code>status</code>), 읽기 및 쓰기 대기자, 가동 시간을 수집해요. <code>monitor</code> 데이터베이스는 slapd에 선언하고, 에이전트 계정에 읽기 권한을 줘야 해요.</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>관리 포트의 상태(<code>KC_HEALTH_ENABLED=true</code>, <code>/health/ready</code>, 데이터베이스 포함)와 관리 API를 통한 세션 정보를 읽어요. 세션을 읽으려면 <code>master</code> 렐름에 &quot;Service accounts roles&quot;를 켠 기밀 클라이언트를 만들어요. 그 서비스 계정에는 읽을 각 렐름의 <code>&lt;realm&gt;-realm</code> 클라이언트가 가진 <code>view-realm</code>과 <code>view-users</code>를 부여해요.</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>메트릭: <code>keycloak.health.ready</code>, 렐름별 및 클라이언트별 활성 세션과 오프라인 세션, 렐름별 사용자 수. 점검은 <code>keycloak.can_connect</code>(DOWN이면 심각 상태이고 실패한 점검이 함께 표시돼요)와 <code>keycloak.admin_api</code>예요. Keycloak의 JVM 및 HTTP 메트릭은 Prometheus 형식(<code>/metrics</code>)으로만 공개돼요. <a href="/ko/docs/generic-collection/">OpenMetrics 리더</a>로 읽으세요.</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>REST API를 써요. 계정이 없어도 가용성(<code>/service/rest/v1/status</code>)과 쓰기 가능 여부(<code>nexus.writable</code>, 읽기 전용이면 심각 상태)를 확인해요. 역할에 <code>nx-metrics-all</code>과 <code>nx-blobstores-read</code>가 있는 계정을 쓰면 시스템 상태 점검(<code>nexus.health</code>, 실패한 점검 이름과 함께 경고), JVM 힙, 스레드, 클래스별 HTTP 요청과 응답, 지연 시간, 블롭 스토어의 크기와 남은 공간도 가져와요.</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0을 써요. 각 구성 요소(<code>harbor.component</code>, 계정 불필요)와 전체(<code>harbor.status</code>)의 상태, 버전, 읽기 전용 플래그를 가져와요. 관리자 계정을 쓰면 프로젝트, 리포지토리, 사용 중인 스토리지, 레지스트리 디스크(<code>harbor.disk.usage</code>)도 가져와요.</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p><code>127.0.0.1:2181</code>에 4글자 명령 <code>mntr</code>와 <code>ruok</code>를 실행해요. ZooKeeper 3.5부터는 이 명령들을 <code>4lw.commands.whitelist=mntr,ruok,srvr</code>에 나열해야 해요(공식 Docker 이미지에서는 <code>ZOO_4LW_COMMANDS_WHITELIST</code>). 메트릭: 지연 시간, 처리 대기 중인 요청, 연결, znode, 워치, 임시 노드, 데이터 크기, 파일 디스크립터, 팔로워와 동기화된 팔로워(리더에서), 패킷, 역할(<code>zookeeper.server_state</code>). 점검은 <code>zookeeper.can_connect</code>와 <code>zookeeper.ruok</code>예요.</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p><code>ceph status</code>와 <code>ceph df</code>를 JSON으로 실행해요. <code>ceph</code> 도구와 읽을 수 있는 키링이 있는 클러스터 노드에서 돌려요. auto 모드에서는 <code>/etc/ceph/ceph.conf</code>가 있을 때만 켜져요. 읽기 전용 클라이언트면 충분해요(<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>).</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>메트릭(<code>ceph_fsid</code> 태그): 모니터와 쿼럼, up 및 in 상태의 OSD, 상태별 배치 그룹과 active+clean 비율, 용량과 사용량, 처리량과 작업 수, 각 풀의 사용량과 남은 공간. <code>ceph.overall_status</code> 점검은 HEALTH_WARN이 경고, HEALTH_ERR이 심각 상태이고, 음소거되지 않은 상태 점검이 함께 표시돼요. 클러스터당 에이전트 하나면 충분해요.</p><p class="updated">업데이트: 2026년 11월 20일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/syslog-devices/"><small>이전</small>장비(syslog)</a><a href="/ko/docs/prometheus-software/" style="text-align:right"><small>다음</small>Prometheus 지원 소프트웨어</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

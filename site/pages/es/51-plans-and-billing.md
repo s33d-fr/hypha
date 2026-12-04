@@ -15,10 +15,10 @@ lead: La página Ajustes › Plan y facturación muestra tu plan, tus límites, 
 
 | Plan | Para | Precio sin IVA |
 |---|---|---|
-| Libre | autoalojamiento, sin límite | 0 € |
-| Découverte | servicio alojado, para probar o para una flota pequeña | 0 €, sin tarjeta de crédito |
-| Pro | servicio alojado, por consumo | 2 € por host al mes, 1,50 € con plan anual |
-| Entreprise | Pro con soporte garantizado y contrato RGPD | Pro + 250 € al mes |
+| Libre | autoalojamiento, sin límite | 0 € |
+| Découverte | servicio alojado, para probar o para una flota pequeña | 0 €, sin tarjeta de crédito |
+| Pro | servicio alojado, por consumo | 2 € por host al mes, 1,50 € con plan anual |
+| Entreprise | Pro con soporte garantizado y contrato RGPD | Pro + 250 € al mes |
 
 Cada plan se detalla en la página de [Precios](/es/pricing/) y las reglas contractuales en las [condiciones de venta](/es/terms/).
 
@@ -60,12 +60,12 @@ Retención en Découverte: registros y trazas visibles durante 3 días, métrica
 ## Cómo se factura Pro
 
 - **Hosts por consumo real**, contados por horas, no por el pico: un host presente medio mes cuenta como medio host-mes.
-- **Dispositivos de red y recursos en la nube**: 0,50 € sin IVA cada uno al mes, contados también por horas.
-- **Registros y trazas**: 10 GB de registros y 5 GB de trazas incluidos por host y mes, agrupados en todo el espacio de trabajo; por encima, 0,10 € sin IVA por GB recibido.
-- **Retención ampliada** (opción): 30 días (+0,05 € sin IVA por GB recibido) o 90 días (+0,15 € sin IVA por GB recibido), para los registros y trazas recibidos a partir del día de la elección.
-- **Pruebas ejecutadas desde S33D**: 50 pruebas incluidas; por encima, 1 € sin IVA por cada 10 000 ejecuciones.
+- **Dispositivos de red y recursos en la nube**: 0,50 € sin IVA cada uno al mes, contados también por horas.
+- **Registros y trazas**: 10 GB de registros y 5 GB de trazas incluidos por host y mes, agrupados en todo el espacio de trabajo; por encima, 0,10 € sin IVA por GB recibido.
+- **Retención ampliada** (opción): 30 días (+0,05 € sin IVA por GB recibido) o 90 días (+0,15 € sin IVA por GB recibido), para los registros y trazas recibidos a partir del día de la elección.
+- **Pruebas ejecutadas desde S33D**: 50 pruebas incluidas; por encima, 1 € sin IVA por cada 10 000 ejecuciones.
 - El periodo mensual va del día 1 al último día del mes. El consumo se envía a Stripe cada hora; la factura del mes recoge el total.
-- **Anual**: los hosts comprometidos se pagan por adelantado (18 € sin IVA por host y año); las horas que superan el compromiso siguen el precio mensual.
+- **Anual**: los hosts comprometidos se pagan por adelantado (18 € sin IVA por host y año); las horas que superan el compromiso siguen el precio mensual.
 
 ## IVA y facturas
 
@@ -81,5 +81,5 @@ Retención en Découverte: registros y trazas visibles durante 3 días, métrica
 
 ## Cambiar o parar
 
-- **Pasar a Entreprise**: se añade la cuota mensual de 250 € sin IVA, prorrateada en el mes en curso. **Volver a Pro** la elimina con un abono prorrateado.
+- **Pasar a Entreprise**: se añade la cuota mensual de 250 € sin IVA, prorrateada en el mes en curso. **Volver a Pro** la elimina con un abono prorrateado.
 - **Volver a Découverte**: la suscripción termina al final del periodo en curso (o del compromiso anual). El consumo del periodo se factura igualmente y después se aplican los límites de Découverte.

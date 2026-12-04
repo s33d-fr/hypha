@@ -165,8 +165,10 @@ def test_prompts():
     assert "## Korrektur" in de and '"Wahrscheinliche Ursache"' in de and "## Fix" not in de
     ar = system_prompt("ar")
     assert "## الإصلاح" in ar and "Modern Standard Arabic" in ar
-    xx = system_prompt("ja")
-    assert 'ISO 639 code is "ja"' in xx and "## Fix" in xx
+    ja = system_prompt("ja")
+    assert "## 修正方法" in ja and "Japanese" in ja and "## Fix" not in ja
+    xx = system_prompt("fi")   # langue hors des vingt-deux de l'interface : titres à traduire par le modèle
+    assert 'ISO 639 code is "fi"' in xx and "## Fix" in xx
     messages = build_messages("alert", "### Sujet\nx", "fr")
     assert [m["role"] for m in messages] == ["system", "user"]
     assert messages[1]["content"].startswith("Explique cette alerte.\n\n### Sujet")

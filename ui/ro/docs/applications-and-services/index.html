@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ro" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicații și servicii: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph… · HYPHA</title>
+<meta name="description" content="Sonde dedicate ale agentului HYPHA pentru PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (server autoritativ și Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper și Ceph: setări, permisiuni, metrici și verificări.">
+<link rel="canonical" href="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/applications-and-services/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/applications-and-services/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/applications-and-services/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/applications-and-services/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/applications-and-services/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Aplicații și servicii: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…">
+<meta property="og:description" content="Sonde dedicate ale agentului HYPHA pentru PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (server autoritativ și Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper și Ceph: setări, permisiuni, metrici și verificări.">
+<meta property="og:url" content="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentație", "item": "https://hypha.s33d.fr/ro/docs/"}, {"@type": "ListItem", "position": 2, "name": "Aplicații și servicii: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…", "item": "https://hypha.s33d.fr/ro/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Treci la conținut</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/pricing/">Prețuri</a><a href="/ro/faq/" class="hide-sm">Întrebări frecvente</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">RO</span><select data-langues aria-label="Limba"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it">Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar">العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option><option value="/nl/docs/applications-and-services/" lang="nl">Nederlands</option><option value="/sv/docs/applications-and-services/" lang="sv">Svenska</option><option value="/nb/docs/applications-and-services/" lang="nb">Norsk</option><option value="/cs/docs/applications-and-services/" lang="cs">Čeština</option><option value="/hu/docs/applications-and-services/" lang="hu">Magyar</option><option value="/ro/docs/applications-and-services/" lang="ro" selected>Română</option><option value="/sk/docs/applications-and-services/" lang="sk">Slovenčina</option><option value="/hr/docs/applications-and-services/" lang="hr">Hrvatski</option><option value="/sl/docs/applications-and-services/" lang="sl">Slovenščina</option><option value="/tr/docs/applications-and-services/" lang="tr">Türkçe</option><option value="/ja/docs/applications-and-services/" lang="ja">日本語</option><option value="/ko/docs/applications-and-services/" lang="ko">한국어</option></select></label><a class="btn" href="/">Conectează-te</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Cuprinsul documentației</summary><h2>Primii pași</h2><ul><li><a href="/ro/docs/">Prezentare generală</a></li><li><a href="/ro/docs/getting-started/">Primii pași</a></li><li><a href="/ro/docs/videos/">Videoclipuri</a></li></ul><h2>Instalarea agentului</h2><ul><li><a href="/ro/docs/agent-linux/">Linux</a></li><li><a href="/ro/docs/agent-windows/">Windows</a></li><li><a href="/ro/docs/agent-docker/">Docker</a></li><li><a href="/ro/docs/kubernetes/">Kubernetes</a></li><li><a href="/ro/docs/configuration/">Configurarea agentului</a></li><li><a href="/ro/docs/fleet/">Flotă și actualizări</a></li></ul><h2>Integrări</h2><ul><li><a href="/ro/docs/integrations/">Sistem, web și e-mail</a></li><li><a href="/ro/docs/databases/">Baze de date</a></li><li><a href="/ro/docs/snmp/">SNMP</a></li><li><a href="/ro/docs/cloud/">Cloud-uri</a></li><li><a href="/ro/docs/virtualization/">Virtualizare</a></li><li><a href="/ro/docs/generic-collection/">OpenMetrics, plugin-uri, syslog</a></li><li><a href="/ro/docs/syslog-devices/">Dispozitive (syslog)</a></li><li><a href="/ro/docs/applications-and-services/" aria-current="page">Aplicații și servicii</a></li><li><a href="/ro/docs/prometheus-software/">Software Prometheus</a></li><li><a href="/ro/docs/windows/">Windows</a></li><li><a href="/ro/docs/ai-and-gpu/">IA și GPU</a></li><li><a href="/ro/docs/ci-forges-and-business-apps/">CI, forge-uri și aplicații de business</a></li><li><a href="/ro/docs/self-hosted-apps/">Aplicații autogăzduite</a></li><li><a href="/ro/docs/network-storage-backups/">Rețea, stocare și copii de rezervă</a></li><li><a href="/ro/docs/boxes-and-defense/">Routere și apărare</a></li></ul><h2>Observare</h2><ul><li><a href="/ro/docs/metrics/">Metrici și panouri de control</a></li><li><a href="/ro/docs/logs/">Jurnale</a></li><li><a href="/ro/docs/traces/">Urme și OpenTelemetry</a></li><li><a href="/ro/docs/synthetics/">Teste sintetice</a></li></ul><h2>Alertare și acțiune</h2><ul><li><a href="/ro/docs/monitors/">Monitoare</a></li><li><a href="/ro/docs/alerts-and-channels/">Alerte și canale</a></li><li><a href="/ro/docs/downtimes/">Nefuncționare</a></li><li><a href="/ro/docs/incidents/">Incidente</a></li><li><a href="/ro/docs/slos/">SLO</a></li><li><a href="/ro/docs/status-pages/">Pagini de stare</a></li><li><a href="/ro/docs/explain-and-repair/">Explică și repară</a></li><li><a href="/ro/docs/mobile-app/">Aplicația mobilă</a></li></ul><h2>Administrare</h2><ul><li><a href="/ro/docs/accounts-and-roles/">Conturi și roluri</a></li><li><a href="/ro/docs/plans-and-billing/">Formule și facturare</a></li><li><a href="/ro/docs/api/">API</a></li><li><a href="/ro/docs/self-hosting/">Găzduire proprie</a></li><li><a href="/ro/docs/security/">Securitate</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ro/docs/">Documentație</a> › Integrări</div><h1>Aplicații și servicii: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…</h1><p class="lead">Fiecare software este citit prin interfața sa nativă (pagină de stare, socket de administrare, comandă de statistici, API REST), doar în citire.</p><h2 id="principiu"><span id="principle" aria-hidden="true"></span>Principiu<a class="anchor" href="#principiu" aria-hidden="true">#</a></h2>
+<p>Aceste sonde urmează regulile celorlalte integrări (<a href="/ro/docs/integrations/">Sistem, web și poștă</a>): în modul <code>auto</code>, o sondă al cărei software răspunde la adresa obișnuită se pornește singură; cele care au nevoie de un cont, de o cheie sau de o adresă fără valoare implicită pornesc abia după ce le primesc. Odată ce software-ul a fost văzut, verificarea sa <code>&lt;name&gt;.can_connect</code> devine critică dacă nu mai răspunde. Contoarele cumulative devin diferențe pe interval. Mai multe ținte ale aceleiași sonde se declară cu <code>instances</code> (<a href="/ro/docs/configuration/">Configurare</a>).</p>
+<p>Fiecare sondă are <a href="/ro/docs/monitors/">șabloanele sale de monitor</a> și un panou de control gata făcut (<strong>Panouri de control › Catalog</strong>).</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>Agentul vorbește FastCGI direct cu socketul pool-ului și citește pagina lui de stare: nu trebuie deschisă nicio pagină în serverul web. Fără setări, citește fiecare socket <code>/run/php/php*-fpm.sock</code> sau <code>/run/php-fpm/*.sock</code>, câte un pool pe socket. În configurația fiecărui pool:</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>Metrici (eticheta <code>pool</code>): procese active, inactive și totale, ponderea de ocupare (<code>php_fpm.processes.usage</code>), coada de ascultare (<code>php_fpm.listen_queue.size</code>), solicitări acceptate și lente, atingerea plafonului <code>pm.max_children</code> (<code>php_fpm.processes.max_reached</code>). Verificări: <code>php_fpm.can_connect</code> și <code>php_fpm.can_ping</code>. Un pool găsit fără pagină de stare rămâne „inactive” (<code>hypha-agent status</code> o spune), fără alertă.</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>Agentul recunoaște procesele master Gunicorn în <code>/proc</code> (titlul <code>gunicorn: master [name]</code> când setproctitle este instalat, altfel <code>--name</code> sau modulul WSGI din linia de comandă) și le numără workerii, ocupați sau liberi (<code>gunicorn.worker_processes</code>, etichetele <code>app</code> și <code>state</code>). Verificarea <code>gunicorn.is_running</code>: critică dacă o aplicație deja văzută (sau listată în <code>apps</code>) nu mai are master sau worker.</p>
+<p>Solicitările vin din StatsD-ul nativ al Gunicorn, primit de agent:</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>Metricile StatsD ale Gunicorn: <code>gunicorn.requests</code>, <code>gunicorn.request.duration</code>, <code>gunicorn.request.status.&lt;code&gt;</code>, <code>gunicorn.workers</code>, <code>gunicorn.log.error</code>.</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code> (formele Varnish 6.5 și ulterioare, precum și cele anterioare), iar starea backend-urilor prin <code>varnishadm backend.list -j</code>. Pentru un Varnish într-un container sau o instanță cu nume:</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>Metrici: solicitări ale clienților, accesări în cache, pass-uri și ratări, rata de accesare (<code>varnish.cache_hit_rate</code>), obiecte, expirări și evacuări (<code>varnish.n_lru_nuked</code>), sesiuni abandonate, fire worker, conexiuni, solicitări și eșecuri pe backend, spațiu de stocare folosit și liber. O verificare <code>varnish.backend_healthy</code> pe backend (critică atunci când acesta pică sondările). Fără acces la secretul <code>varnishadm</code>, starea backend-urilor nu este citită, iar restul continuă.</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>Paginile cache manager servite de Squid pe portul propriu (<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code> și <code>info</code>); configurația implicită (<code>http_access allow localhost manager</code>) ajunge de pe mașina însăși. Un <code>cachemgr_passwd</code> se dă ca <code>password</code>.</p>
+<p>Metrici: solicitări ale clienților, accesări, erori, KiB schimbați cu clienții și cu serverele, rata de accesare (<code>squid.cachemgr.client_http.hit_rate</code>), solicitări abandonate, clienți, descriptori de fișier folosiți și maximi, stocare.</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p>Pagina <code>mod_status</code> (<code>status.status-url = &quot;/server-status&quot;</code>), citită ca <code>?auto</code>. Cum portul 80 al gazdei aparține de obicei Apache sau nginx, adresa se indică explicit:</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>Metrici: solicitări și octeți (totaluri, pe secundă), conexiuni active și inactive, timp de funcționare.</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>API-ul XML-RPC al Supervisor, prin socketul Unix <code>[unix_http_server]</code> (găsit singur la <code>/run/supervisor.sock</code>, <code>/var/run/supervisor.sock</code>…) sau prin <code>[inet_http_server]</code> (<code>url: http://127.0.0.1:9001/RPC2</code>, <code>username</code>, <code>password</code>). Un socket sub <code>/tmp</code> este invizibil pentru agent (<code>PrivateTmp</code> din unitatea sa systemd): pune-l sub <code>/run</code>.</p>
+<p>O verificare <code>supervisord.process.status</code> pe program: RUNNING OK, STARTING UNKNOWN, STOPPED avertisment, FATAL, EXITED și BACKOFF critic, cu motivul dat de Supervisor. Metrici: programe pe stare, timpul de funcționare al fiecăruia.</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>Pluginul <code>monitor_agent</code> al Fluentd:</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>Pe plugin (etichetele <code>plugin_id</code>, <code>type</code>, <code>plugin_category</code>): chunk-uri și octeți în coadă, spațiu liber în buffer (<code>fluentd.buffer_available_buffer_space_ratios</code>), reîncercări, înregistrări emise și scrise, rollback-uri, flush-uri lente. Dă un nume fiecărui plugin (<code>@id</code>): fără el, identificatorul se schimbă la fiecare repornire a Fluentd.</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>API-ul serverului web încorporat, cu cheia API (<code>webserver=yes</code>, <code>api=yes</code>, <code>api-key=…</code>). Două sonde: <code>powerdns</code> (server autoritativ, portul 8081) și <code>powerdns_recursor</code> (portul 8082).</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>Server autoritativ: interogări UDP și TCP, răspunsuri, latență, cache-uri de pachete și de interogări (rata de accesare), SERVFAIL, expirări de timp, pachete corupte, coadă, semnături. Recursor: întrebări, interogări de ieșire, răspunsuri pe interval de latență, cache-uri și rata de accesare, SERVFAIL, NXDOMAIN, expirări de timp, interogări concurente, latență. Verificările <code>powerdns.authoritative.security_status</code> și <code>powerdns.recursor.security_status</code>: avertisment când PowerDNS recomandă o actualizare, critic când versiunea este vulnerabilă.</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>Baza de date <code>cn=Monitor</code> a slapd: conexiuni, operații inițiate și terminate pe tip, octeți și intrări trimise, fire (<code>openldap.threads</code>, eticheta <code>status</code>), cititori și scriitori în așteptare, timp de funcționare. Baza de date <code>monitor</code> trebuie declarată în slapd, cu drept de citire pentru contul agentului:</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>Starea pe portul de management (<code>KC_HEALTH_ENABLED=true</code>, <code>/health/ready</code>, baza de date inclusă) și sesiunile prin API-ul de administrare. Pentru sesiuni, un client confidențial al realm-ului <code>master</code> cu „Service accounts roles”, al cărui cont de serviciu deține <code>view-realm</code> și <code>view-users</code> ale clientului <code>&lt;realm&gt;-realm</code> din fiecare realm citit:</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>Metrici: <code>keycloak.health.ready</code>, sesiuni active și offline pe realm și pe client, utilizatori pe realm. Verificările <code>keycloak.can_connect</code> (DOWN: critic, cu verificările care eșuează) și <code>keycloak.admin_api</code>. Metricile JVM și HTTP ale Keycloak sunt publicate doar în formatul Prometheus (<code>/metrics</code>): citește-le cu <a href="/ro/docs/generic-collection/">cititorul OpenMetrics</a>.</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>API REST: disponibilitatea (<code>/service/rest/v1/status</code>) și posibilitatea de scriere (<code>nexus.writable</code>, critic când este doar în citire) fără cont; cu un cont al cărui rol deține <code>nx-metrics-all</code> și <code>nx-blobstores-read</code>: verificările de sănătate ale sistemului (<code>nexus.health</code>, avertisment cu numele verificărilor care eșuează), heap-ul JVM, fire, solicitări și răspunsuri HTTP pe clasă, latență, dimensiunea și spațiul liber al blob store-urilor.</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0: starea fiecărei componente (<code>harbor.component</code>, fără cont) și a întregului (<code>harbor.status</code>), versiunea și indicatorul de citire exclusivă; cu un cont de administrator: proiecte, depozite, stocare consumată, discul registry-ului (<code>harbor.disk.usage</code>).</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p>Comenzile de patru litere <code>mntr</code> și <code>ruok</code> pe <code>127.0.0.1:2181</code>. Începând cu ZooKeeper 3.5 trebuie listate în <code>4lw.commands.whitelist=mntr,ruok,srvr</code> (<code>ZOO_4LW_COMMANDS_WHITELIST</code> în imaginea Docker oficială). Metrici: latențe, solicitări în așteptare, conexiuni, znode-uri, watch-uri, ephemerals, dimensiunea datelor, descriptori de fișier, followeri și followeri sincronizați (pe leader), pachete, rol (<code>zookeeper.server_state</code>). Verificările <code>zookeeper.can_connect</code> și <code>zookeeper.ruok</code>.</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p><code>ceph status</code> și <code>ceph df</code> ca JSON, pe un nod al clusterului care are instrumentul <code>ceph</code> și un keyring lizibil; în modul auto, doar când există <code>/etc/ceph/ceph.conf</code>. Un client doar în citire ajunge (<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>):</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>Metrici (eticheta <code>ceph_fsid</code>): monitoare și cvorum, OSD-uri up și in, placement group-uri pe stare și ponderea active+clean, capacitate și utilizare, debit și operații, utilizarea și spațiul disponibil al fiecărui pool. Verificarea <code>ceph.overall_status</code>: HEALTH_WARN ca avertisment, HEALTH_ERR drept critic, cu verificările de sănătate nesilențiate. Un singur agent per cluster este suficient.</p><p class="updated">Actualizat: 20 noiembrie 2026</p><nav class="pager" aria-label="pages"><a href="/ro/docs/syslog-devices/"><small>Înapoi</small>Dispozitive (syslog)</a><a href="/ro/docs/prometheus-software/" style="text-align:right"><small>Înainte</small>Software Prometheus</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, un produs S33D. Serviciu găzduit în Franța, pe infrastructura proprie a S33D.</span><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/pricing/">Prețuri</a><a href="/ro/faq/">Întrebări frecvente</a><a href="/ro/legal-notice/">Mențiuni legale</a><a href="/ro/terms/">Condiții de vânzare</a><a href="/ro/privacy/">Confidențialitate</a><a href="#" data-s33d-cookies hidden>Cookie-uri</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copiaz\u0103",d="Copiat";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

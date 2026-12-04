@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="nl" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes monitoren · HYPHA</title>
+<meta name="description" content="Monitor een Kubernetes-cluster met HYPHA: een agent op elke node, API-uitlezing met een account met alleen leesrechten, controles en monitorsjablonen.">
+<link rel="canonical" href="https://hypha.s33d.fr/nl/docs/kubernetes/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/kubernetes/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/kubernetes/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/kubernetes/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/kubernetes/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/kubernetes/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/kubernetes/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/kubernetes/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/kubernetes/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/kubernetes/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/kubernetes/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/kubernetes/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/kubernetes/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/kubernetes/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/kubernetes/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/kubernetes/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/kubernetes/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/kubernetes/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/kubernetes/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/kubernetes/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/kubernetes/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/kubernetes/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/kubernetes/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/kubernetes/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Kubernetes monitoren">
+<meta property="og:description" content="Monitor een Kubernetes-cluster met HYPHA: een agent op elke node, API-uitlezing met een account met alleen leesrechten, controles en monitorsjablonen.">
+<meta property="og:url" content="https://hypha.s33d.fr/nl/docs/kubernetes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentatie", "item": "https://hypha.s33d.fr/nl/docs/"}, {"@type": "ListItem", "position": 2, "name": "Kubernetes monitoren", "item": "https://hypha.s33d.fr/nl/docs/kubernetes/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Naar de inhoud</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/nl/docs/" aria-current="page">Documentatie</a><a href="/nl/pricing/">Prijzen</a><a href="/nl/faq/" class="hide-sm">FAQ</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">NL</span><select data-langues aria-label="Taal"><option value="/docs/kubernetes/" lang="fr">Français</option><option value="/en/docs/kubernetes/" lang="en">English</option><option value="/es/docs/kubernetes/" lang="es">Español</option><option value="/de/docs/kubernetes/" lang="de">Deutsch</option><option value="/it/docs/kubernetes/" lang="it">Italiano</option><option value="/pt/docs/kubernetes/" lang="pt">Português</option><option value="/pl/docs/kubernetes/" lang="pl">Polski</option><option value="/el/docs/kubernetes/" lang="el">Ελληνικά</option><option value="/ar/docs/kubernetes/" lang="ar">العربية</option><option value="/zh/docs/kubernetes/" lang="zh">中文</option><option value="/nl/docs/kubernetes/" lang="nl" selected>Nederlands</option><option value="/sv/docs/kubernetes/" lang="sv">Svenska</option><option value="/nb/docs/kubernetes/" lang="nb">Norsk</option><option value="/cs/docs/kubernetes/" lang="cs">Čeština</option><option value="/hu/docs/kubernetes/" lang="hu">Magyar</option><option value="/ro/docs/kubernetes/" lang="ro">Română</option><option value="/sk/docs/kubernetes/" lang="sk">Slovenčina</option><option value="/hr/docs/kubernetes/" lang="hr">Hrvatski</option><option value="/sl/docs/kubernetes/" lang="sl">Slovenščina</option><option value="/tr/docs/kubernetes/" lang="tr">Türkçe</option><option value="/ja/docs/kubernetes/" lang="ja">日本語</option><option value="/ko/docs/kubernetes/" lang="ko">한국어</option></select></label><a class="btn" href="/">Aanmelden</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Inhoudsopgave van de documentatie</summary><h2>Aan de slag</h2><ul><li><a href="/nl/docs/">Overzicht</a></li><li><a href="/nl/docs/getting-started/">Aan de slag</a></li><li><a href="/nl/docs/videos/">Video’s</a></li></ul><h2>De agent installeren</h2><ul><li><a href="/nl/docs/agent-linux/">Linux</a></li><li><a href="/nl/docs/agent-windows/">Windows</a></li><li><a href="/nl/docs/agent-docker/">Docker</a></li><li><a href="/nl/docs/kubernetes/" aria-current="page">Kubernetes</a></li><li><a href="/nl/docs/configuration/">Agentconfiguratie</a></li><li><a href="/nl/docs/fleet/">Serverpark en updates</a></li></ul><h2>Integraties</h2><ul><li><a href="/nl/docs/integrations/">Systeem, web en mail</a></li><li><a href="/nl/docs/databases/">Databases</a></li><li><a href="/nl/docs/snmp/">SNMP</a></li><li><a href="/nl/docs/cloud/">Clouds</a></li><li><a href="/nl/docs/virtualization/">Virtualisatie</a></li><li><a href="/nl/docs/generic-collection/">OpenMetrics, plug-ins, syslog</a></li><li><a href="/nl/docs/syslog-devices/">Apparaten (syslog)</a></li><li><a href="/nl/docs/applications-and-services/">Applicaties en diensten</a></li><li><a href="/nl/docs/prometheus-software/">Prometheus-software</a></li><li><a href="/nl/docs/windows/">Windows</a></li><li><a href="/nl/docs/ai-and-gpu/">AI en GPU</a></li><li><a href="/nl/docs/ci-forges-and-business-apps/">CI, forges en bedrijfsapplicaties</a></li><li><a href="/nl/docs/self-hosted-apps/">Zelf gehoste apps</a></li><li><a href="/nl/docs/network-storage-backups/">Netwerk, opslag en back-ups</a></li><li><a href="/nl/docs/boxes-and-defense/">Routers en verdediging</a></li></ul><h2>Observeren</h2><ul><li><a href="/nl/docs/metrics/">Metrieken en dashboards</a></li><li><a href="/nl/docs/logs/">Logboeken</a></li><li><a href="/nl/docs/traces/">Traces en OpenTelemetry</a></li><li><a href="/nl/docs/synthetics/">Synthetische tests</a></li></ul><h2>Alarmeren en handelen</h2><ul><li><a href="/nl/docs/monitors/">Monitoren</a></li><li><a href="/nl/docs/alerts-and-channels/">Alarmen en kanalen</a></li><li><a href="/nl/docs/downtimes/">Downtimes</a></li><li><a href="/nl/docs/incidents/">Incidenten</a></li><li><a href="/nl/docs/slos/">SLO’s</a></li><li><a href="/nl/docs/status-pages/">Statuspagina’s</a></li><li><a href="/nl/docs/explain-and-repair/">Uitleggen en herstellen</a></li><li><a href="/nl/docs/mobile-app/">Mobiele app</a></li></ul><h2>Beheren</h2><ul><li><a href="/nl/docs/accounts-and-roles/">Accounts en rollen</a></li><li><a href="/nl/docs/plans-and-billing/">Abonnementen en facturering</a></li><li><a href="/nl/docs/api/">API</a></li><li><a href="/nl/docs/self-hosting/">Zelf hosten</a></li><li><a href="/nl/docs/security/">Beveiliging</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/nl/docs/">Documentatie</a> › De agent installeren</div><h1>Kubernetes monitoren</h1><p class="lead">Twee dingen om in te stellen: de agent op elke node voor het systeem, en één enkele agent die de cluster-API uitleest met een account met alleen leesrechten.</p><h2 id="de-nodes"><span id="the-nodes" aria-hidden="true"></span>De nodes<a class="anchor" href="#de-nodes" aria-hidden="true">#</a></h2>
+<p>Installeer de agent op elke node zoals op elke <a href="/nl/docs/agent-linux/">Linux</a>-server. Hij ziet het systeem, de processen, het netwerk en het journal van de node. HYPHA levert nog geen DaemonSet: installeren met een pakket of script, of met je gebruikelijke uitrolgereedschap (Ansible, cloud-init), is de bedoelde manier.</p>
+<h2 id="het-cluster"><span id="the-cluster" aria-hidden="true"></span>Het cluster<a class="anchor" href="#het-cluster" aria-hidden="true">#</a></h2>
+<p>Eén enkele agent per cluster leest de API uit: één op een control-plane-node, of op een machine die de API bereikt. Hij leest nodes, pods, deployments, statefulsets, daemonsets en waarschuwingsgebeurtenissen. Hij heeft geen metrics-server nodig en ook geen schrijfrechten.</p>
+<h3 id="1-het-account-met-alleen-leesrechten-maken"><span id="1-create-the-read-only-account" aria-hidden="true"></span>1. Het account met alleen leesrechten maken<a class="anchor" href="#1-het-account-met-alleen-leesrechten-maken" aria-hidden="true">#</a></h3>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Namespace
+metadata:
+  name: hypha
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hypha-lecture
+  namespace: hypha
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hypha-lecture
+rules:
+  - apiGroups: [&quot;&quot;]
+    resources: [nodes, pods, events, namespaces]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, statefulsets, daemonsets, replicasets]
+    verbs: [get, list, watch]
+  - nonResourceURLs: [/version, /healthz, /readyz, /livez]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hypha-lecture
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: hypha-lecture
+subjects:
+  - kind: ServiceAccount
+    name: hypha-lecture
+    namespace: hypha
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hypha-lecture-jeton
+  namespace: hypha
+  annotations:
+    kubernetes.io/service-account.name: hypha-lecture
+type: kubernetes.io/service-account-token</code></pre>
+<p>Deze rol geeft geen toegang tot secrets, configmaps, podlogboeken of <code>exec</code>. Controleer het:</p>
+<pre><code class="language-bash">kubectl auth can-i list pods -A --as=system:serviceaccount:hypha:hypha-lecture     # yes
+kubectl auth can-i get secrets -A --as=system:serviceaccount:hypha:hypha-lecture   # no</code></pre>
+<h3 id="2-het-token-aan-de-agent-geven"><span id="2-give-the-token-to-the-agent" aria-hidden="true"></span>2. Het token aan de agent geven<a class="anchor" href="#2-het-token-aan-de-agent-geven" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash">umask 077
+kubectl -n hypha get secret hypha-lecture-jeton -o jsonpath=&#x27;{.data.token}&#x27; | base64 -d | sudo tee /etc/hypha/kubernetes.token &gt;/dev/null</code></pre>
+<h3 id="3-het-cluster-declareren"><span id="3-declare-the-cluster" aria-hidden="true"></span>3. Het cluster declareren<a class="anchor" href="#3-het-cluster-declareren" aria-hidden="true">#</a></h3>
+<p><code>/etc/hypha/conf.d/20-kubernetes.yaml</code>:</p>
+<pre><code class="language-yaml">integrations:
+  kubernetes:
+    enabled: true
+    cluster: production            # kube_cluster tag
+    url: https://api.k8s.example:6443
+    token_file: /etc/hypha/kubernetes.token   # read again on every pass
+    ca_file: /etc/kubernetes/pki/ca.crt</code></pre>
+<p>Voer daarna <code>sudo hypha-agent check-config &amp;&amp; sudo systemctl restart hypha-agent</code> uit.</p>
+<p>In een pod waarvan het serviceaccount deze rol heeft, vindt de agent de API en het gekoppelde token zelf, zonder <code>url</code> of <code>token_file</code>.</p>
+<p>Meerdere clusters: een lijst <code>instances</code>, met per cluster één benoemd item (zie <a href="/nl/docs/configuration/#several-instances">Configuratie</a>).</p>
+<h2 id="wat-hypha-verzamelt"><span id="what-hypha-collects" aria-hidden="true"></span>Wat HYPHA verzamelt<a class="anchor" href="#wat-hypha-verzamelt" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Gegeven</th><th>Naam</th></tr></thead><tbody><tr><td>Nodes, gereed zijnde nodes</td><td><code>kubernetes.nodes</code>, <code>kubernetes.nodes.ready</code></td></tr><tr><td>Node gereed, druk, cordon (controle)</td><td><code>kubernetes.node</code></td></tr><tr><td>Draaiende, wachtende, mislukte, niet-plannbare pods</td><td><code>kubernetes.pods.running</code>, <code>.pending</code>, <code>.failed</code>, <code>.unschedulable</code></td></tr><tr><td>Herstarts van containers</td><td><code>kubernetes.containers.restarts</code></td></tr><tr><td>Workload beschikbaar (controle, pods in CrashLoopBackOff genoemd)</td><td><code>kubernetes.workload</code></td></tr><tr><td>Gewenste en beschikbare replica’s</td><td><code>kubernetes.workload.desired</code>, <code>.available</code></td></tr><tr><td>CPU- en geheugenaanvragen per node</td><td><code>kubernetes.node.cpu.requests_pct</code>, <code>kubernetes.node.mem.requests_pct</code></td></tr><tr><td>API bereikbaar</td><td><code>kubernetes.can_connect</code></td></tr></tbody></table></div>
+<p>Voeg op een kubeadm-node <code>/etc/kubernetes/pki/*.crt</code> toe aan de bewaakte certificaten (<code>integrations.x509.paths</code>): HYPHA waarschuwt je voordat ze na een jaar verlopen.</p>
+<h2 id="monitorsjablonen"><span id="monitor-templates" aria-hidden="true"></span>Monitorsjablonen<a class="anchor" href="#monitorsjablonen" aria-hidden="true">#</a></h2>
+<p>De familie <strong>Kubernetes</strong> van de catalogus: cluster onbereikbaar, node niet beschikbaar, gedegradeerde workload, herstartende containers, niet-plannbare pods.</p><p class="updated">Bijgewerkt: 19 november 2026</p><nav class="pager" aria-label="pages"><a href="/nl/docs/agent-docker/"><small>Vorige</small>Docker</a><a href="/nl/docs/configuration/" style="text-align:right"><small>Volgende</small>Agentconfiguratie</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, een product van S33D. Gehoste dienst in Frankrijk, op de eigen infrastructuur van S33D.</span><a href="/nl/docs/" aria-current="page">Documentatie</a><a href="/nl/pricing/">Prijzen</a><a href="/nl/faq/">FAQ</a><a href="/nl/legal-notice/">Juridische vermeldingen</a><a href="/nl/terms/">Verkoopvoorwaarden</a><a href="/nl/privacy/">Privacy</a><a href="#" data-s33d-cookies hidden>Cookies</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopi\u00ebren",d="Gekopieerd";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

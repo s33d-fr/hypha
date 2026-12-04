@@ -18,7 +18,7 @@ import (
 	"s33d.fr/hypha/agent/internal/model"
 )
 
-// serviceWatcher : unités systemd (Linux) ou services Windows.
+// serviceWatcher : unités systemd (Linux), services Windows ou démons launchd (macOS).
 type serviceWatcher interface {
 	collect(ctx context.Context, now time.Time, tags model.TagFunc) ([]model.Check, []model.Event, error)
 	// checkOne : contrôle d'une seule unité ou d'un seul service, à la demande.

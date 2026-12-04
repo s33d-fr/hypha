@@ -13,7 +13,7 @@ from . import template
 OK, WARN, ALERT, NODATA = "OK", "WARN", "ALERT", "NODATA"
 SEVERITY = {OK: 0, NODATA: 1, WARN: 2, ALERT: 3}
 # Contrôles que l'agent n'émet que pour signaler une panne (unité en échec, service arrêté).
-PROBLEM_ONLY_CHECKS = frozenset({"systemd.unit", "windows.service"})
+PROBLEM_ONLY_CHECKS = frozenset({"systemd.unit", "windows.service", "launchd.job"})
 EVENT_ALERT_TYPE = {OK: "success", WARN: "warning", ALERT: "error", NODATA: "warning"}
 DOWNTIME, DEPENDENCY, FLAPPING = "downtime", "dependency", "flapping"
 
@@ -157,7 +157,7 @@ class Plan:
 def recovered_groups(prev: dict[str, PrevState], measured: dict, alive_hosts: set[str]) -> list[str]:
     """Groupes hors OK qu'aucun check ne cite plus alors que leur hôte émet encore.
 
-    L'agent ne rapporte une unité systemd ou un service Windows qu'en échec, puis un seul cycle
+    L'agent ne rapporte une unité systemd, un service Windows ou un démon launchd qu'en échec, puis un seul cycle
     après : un hôte vivant qui ne cite plus le groupe l'a vu se rétablir. Sans cette règle,
     l'alerte reste figée sur le dernier état lu, puis s'efface sans retour à la normale notifié.
     """

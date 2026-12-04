@@ -36,3 +36,20 @@ grub2-tools.x86_64            1:2.06-92.el9             baseos
 		t.Fatal(rpmName("python3-libs-3.9.21-1.el9.x86_64"))
 	}
 }
+
+// Liste inventée au format de « plutil -extract RecommendedUpdates json ».
+func TestParseRecommendedUpdates(t *testing.T) {
+	out := []byte(`[{"Identifier":"Outils Essai 9.1","Display Name":"Outils Essai 9.1","Product Key":"000-00001","Display Version":"9.1"},` +
+		`{"Identifier":"MSU_UPDATE_ESSAI","Display Name":"Background Security Improvement (a)","Product Key":"000-00002","Display Version":"99.1 (a)"},` +
+		`{"Identifier":"","Display Name":"","Product Key":"000-00003"}]`)
+	l, err := parseRecommendedUpdates(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(l) != 2 || countSecurity(l) != 1 || l[0].Name != "Outils Essai 9.1" || l[0].Candidate != "9.1" || !l[1].Security {
+		t.Fatalf("%+v", l)
+	}
+	if _, err := parseRecommendedUpdates([]byte("pas du json")); err == nil {
+		t.Fatal("erreur attendue")
+	}
+}

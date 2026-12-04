@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baze podataka, predmemorije, redovi poruka i tražilice · HYPHA</title>
+<meta name="description" content="PostgreSQL i njegovi najskuplji upiti (DBM), MySQL i MariaDB, Redis i Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch i Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: postavke, dozvole i metrike.">
+<link rel="canonical" href="https://hypha.s33d.fr/hr/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/databases/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/databases/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/databases/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/databases/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/databases/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/databases/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/databases/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/databases/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/databases/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/databases/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/databases/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Baze podataka, predmemorije, redovi poruka i tražilice">
+<meta property="og:description" content="PostgreSQL i njegovi najskuplji upiti (DBM), MySQL i MariaDB, Redis i Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch i Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: postavke, dozvole i metrike.">
+<meta property="og:url" content="https://hypha.s33d.fr/hr/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentacija", "item": "https://hypha.s33d.fr/hr/docs/"}, {"@type": "ListItem", "position": 2, "name": "Baze podataka, predmemorije, redovi poruka i tražilice", "item": "https://hypha.s33d.fr/hr/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Preskoči na sadržaj</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hr/docs/" aria-current="page">Dokumentacija</a><a href="/hr/pricing/">Cjenik</a><a href="/hr/faq/" class="hide-sm">Česta pitanja</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HR</span><select data-langues aria-label="Jezik"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option><option value="/nl/docs/databases/" lang="nl">Nederlands</option><option value="/sv/docs/databases/" lang="sv">Svenska</option><option value="/nb/docs/databases/" lang="nb">Norsk</option><option value="/cs/docs/databases/" lang="cs">Čeština</option><option value="/hu/docs/databases/" lang="hu">Magyar</option><option value="/ro/docs/databases/" lang="ro">Română</option><option value="/sk/docs/databases/" lang="sk">Slovenčina</option><option value="/hr/docs/databases/" lang="hr" selected>Hrvatski</option><option value="/sl/docs/databases/" lang="sl">Slovenščina</option><option value="/tr/docs/databases/" lang="tr">Türkçe</option><option value="/ja/docs/databases/" lang="ja">日本語</option><option value="/ko/docs/databases/" lang="ko">한국어</option></select></label><a class="btn" href="/">Prijava</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Sadržaj dokumentacije</summary><h2>Početak rada</h2><ul><li><a href="/hr/docs/">Pregled</a></li><li><a href="/hr/docs/getting-started/">Početak rada</a></li><li><a href="/hr/docs/videos/">Videozapisi</a></li></ul><h2>Instalacija agenta</h2><ul><li><a href="/hr/docs/agent-linux/">Linux</a></li><li><a href="/hr/docs/agent-windows/">Windows</a></li><li><a href="/hr/docs/agent-docker/">Docker</a></li><li><a href="/hr/docs/kubernetes/">Kubernetes</a></li><li><a href="/hr/docs/configuration/">Konfiguracija agenta</a></li><li><a href="/hr/docs/fleet/">Flota i ažuriranja</a></li></ul><h2>Integracije</h2><ul><li><a href="/hr/docs/integrations/">Sustav, web i pošta</a></li><li><a href="/hr/docs/databases/" aria-current="page">Baze podataka</a></li><li><a href="/hr/docs/snmp/">SNMP</a></li><li><a href="/hr/docs/cloud/">Oblaci</a></li><li><a href="/hr/docs/virtualization/">Virtualizacija</a></li><li><a href="/hr/docs/generic-collection/">OpenMetrics, dodaci, syslog</a></li><li><a href="/hr/docs/syslog-devices/">Uređaji (syslog)</a></li><li><a href="/hr/docs/applications-and-services/">Aplikacije i servisi</a></li><li><a href="/hr/docs/prometheus-software/">Prometheus softver</a></li><li><a href="/hr/docs/windows/">Windows</a></li><li><a href="/hr/docs/ai-and-gpu/">AI i GPU</a></li><li><a href="/hr/docs/ci-forges-and-business-apps/">CI, forgeovi i poslovne aplikacije</a></li><li><a href="/hr/docs/self-hosted-apps/">Samostalno hostirane aplikacije</a></li><li><a href="/hr/docs/network-storage-backups/">Mreža, pohrana i sigurnosne kopije</a></li><li><a href="/hr/docs/boxes-and-defense/">Routeri i obrana</a></li></ul><h2>Promatranje</h2><ul><li><a href="/hr/docs/metrics/">Metrike i nadzorne ploče</a></li><li><a href="/hr/docs/logs/">Dnevnici</a></li><li><a href="/hr/docs/traces/">Tragovi i OpenTelemetry</a></li><li><a href="/hr/docs/synthetics/">Sintetički testovi</a></li></ul><h2>Alarmi i djelovanje</h2><ul><li><a href="/hr/docs/monitors/">Monitori</a></li><li><a href="/hr/docs/alerts-and-channels/">Alarmi i kanali</a></li><li><a href="/hr/docs/downtimes/">Vremena nedostupnosti</a></li><li><a href="/hr/docs/incidents/">Incidenti</a></li><li><a href="/hr/docs/slos/">SLO</a></li><li><a href="/hr/docs/status-pages/">Stranice statusa</a></li><li><a href="/hr/docs/explain-and-repair/">Objašnjenje i popravak</a></li><li><a href="/hr/docs/mobile-app/">Mobilna aplikacija</a></li></ul><h2>Administracija</h2><ul><li><a href="/hr/docs/accounts-and-roles/">Računi i uloge</a></li><li><a href="/hr/docs/plans-and-billing/">Paketi i naplata</a></li><li><a href="/hr/docs/api/">API</a></li><li><a href="/hr/docs/self-hosting/">Vlastiti hosting</a></li><li><a href="/hr/docs/security/">Sigurnost</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hr/docs/">Dokumentacija</a> › Integracije</div><h1>Baze podataka, predmemorije, redovi poruka i tražilice</h1><p class="lead">Svaka integracija čita softver nadzornim računom samo za čitanje ili, kad je moguće, preko lokalnog socketa.</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>Uključeno prema zadanim postavkama ako postoji socket <code>/var/run/postgresql/.s.PGSQL.5432</code>. Agent se preko tog socketa spaja kao sistemski korisnik <code>postgres</code> (autentifikacija <code>peer</code>, bez lozinke), u sesiji samo za čitanje.</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>Metrike: veze i njihov udio u maksimumu, potvrđene i poništene transakcije, pročitani i zapisani reci, veličine baza podataka, udio pogodaka predmemorije, zaključavanja, upiti koji čekaju, najdulji upit, sesije u stanju idle-in-transaction, background writer, uloga primary ili replica, kašnjenje replikacije (<code>postgresql.replication_delay</code>, <code>postgresql.replication.wal_lag_bytes</code>).</p>
+<h3 id="najskuplji-upiti-dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>Najskuplji upiti (DBM)<a class="anchor" href="#najskuplji-upiti-dbm" aria-hidden="true">#</a></h3>
+<p>Ako proširenje <code>pg_stat_statements</code> postoji u bazi <code>postgres</code>, agent svakih 5 minuta šalje 50 najskupljih upita (ukupno vrijeme) s normaliziranim tekstom koji vraća PostgreSQL. Stranica <strong>Baze podataka</strong> razvrstava ih po ukupnom vremenu, broju poziva ili prosječnom vremenu, s udjelom pogodaka predmemorije i trendom svakog upita.</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>Agent postojanje proširenja ponovno provjerava jednom na sat: nakon njegova stvaranja restartirajte <code>hypha-agent</code> da ga odmah vidite.</p>
+<h2 id="mysql-i-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL i MariaDB<a class="anchor" href="#mysql-i-mariadb" aria-hidden="true">#</a></h2>
+<p>Bez postavki agent se spaja kao <code>root</code> preko lokalnog socketa <code>/run/mysqld/mysqld.sock</code> (socket autentifikacija paketa Debian i Ubuntu). Inače, nadzorni račun:</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>Metrike: veze (trenutne, maksimalne, iskorišteni udio, odbijene, prekinute), upiti i spori upiti, naredbe po vrsti, dretve u radu, privremene tablice na disku, InnoDB buffer pool, čekanja na zaključavanje redaka, veličine baza podataka, kašnjenje i stanje replikacije (<code>mysql.replication</code>).</p>
+<h2 id="redis-i-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis i Valkey<a class="anchor" href="#redis-i-valkey" aria-hidden="true">#</a></h2>
+<p>Naredba <code>INFO</code>, prema zadanim postavkama na <code>127.0.0.1:6379</code>, ili Unix socket.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>Metrike: spojeni i blokirani klijenti, iskorištena memorija, ograničenje, fragmentacija, udio pogodaka predmemorije, ključevi, istekli i istisnuti ključevi, naredbe, propusnost mreže, replikacija i replike, trajnost na disku (<code>redis.persistence</code>).</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p>Naredba <code>stats</code> na <code>127.0.0.1:11211</code>: bajtovi i ograničenje, udio pogodaka get, istiskivanja, veze i odbijene veze, stavke, dretve.</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>URI veze, prema zadanim postavkama <code>mongodb://127.0.0.1:27017</code>. Kad je autentifikacija uključena, račun s ulogom <code>clusterMonitor</code>:</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>Metrike: trenutne i dostupne veze, operacije, redovi čitanja i pisanja, WiredTiger predmemorija, rezidentna memorija, veličine baza podataka, stanje i kašnjenje replica seta.</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>Upravljački API (<code>http://127.0.0.1:15672</code>), s računom s oznakom <code>monitoring</code> (bez računa: <code>guest</code>, kojeg RabbitMQ prihvaća samo s samog računala).</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrike: veze, kanali, potrošači, redovi, spremne i nepotvrđene poruke, stope objave, isporuke i potvrde, alarmi čvora (memorija, disk, deskriptori) preko provjere <code>rabbitmq.node</code>, poruke po redu.</p>
+<h2 id="opensearch-i-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch i Elasticsearch<a class="anchor" href="#opensearch-i-elasticsearch" aria-hidden="true">#</a></h2>
+<p>REST API lokalnog čvora: agent pronalazi adresu na kojoj sluša port 9200 ili koristi <code>url</code>.</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>Metrike: zdravlje klastera (<code>opensearch.cluster_health</code>), čvorovi, aktivni, inicijalizirani i nedodijeljeni shardovi, zadaci na čekanju, JVM heap i garbage collection, korištenje diska, dokumenti, indeksiranje i pretraživanje (stopa, latencija), odbijena pisanja i pretraživanja, aktivirani circuit breakeri.</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>Na Windowsu, preko brojača performansi, kad je SQL Server prisutan: <code>mssql.buffer_cache_hit_ratio</code>, <code>mssql.batch_requests_per_s</code>, <code>mssql.user_connections</code>.</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>Admin konzola (baza <code>pgbouncer</code>), s računom navedenim u <code>stats_users</code> datoteke <code>pgbouncer.ini</code>:</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>Metrike: aktivni i klijenti na čekanju, aktivne, neaktivne, korištene, testirane i prijavljujuće veze poslužitelja, najdulje čekanje (<code>pgbouncer.pools.maxwait</code>) po bazi podataka i korisniku; upiti, transakcije, primljeni i poslani bajtovi, prosječna vremena upita i transakcija po bazi podataka; veze i veličina pool-a po bazi podataka. Provjere <code>pgbouncer.can_connect</code> i <code>pgbouncer.database</code> (upozorenje za pauziranu ili onemogućenu bazu podataka).</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>Admin sučelje (port 6032), s računom <code>admin-stats_credentials</code> (čita samo tablice <code>stats</code>):</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>Metrike: aktivne transakcije, klijentske i poslužiteljske veze (otvorene, stvorene, prekinute), upiti i spori upiti, vrijeme obrade, memorija međuspremnika, predmemorija upita (udio pogodaka), odbijeni pristupi; po MySQL poslužitelju iza ProxySQL-a (oznake <code>hostgroup</code>, <code>backend</code>): korištene i slobodne veze, uspješne i neuspješne veze, upiti, bajtovi, latencija. Jedna provjera <code>proxysql.backend.status</code> po poslužitelju: ONLINE u redu, OFFLINE_SOFT upozorenje, SHUNNED i OFFLINE_HARD kritično.</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>HTTP sučelje (<code>http://127.0.0.1:8123</code>), tablice <code>system.metrics</code>, <code>system.events</code> i <code>system.asynchronous_metrics</code>. Dovoljan je račun samo za čitanje (<code>readonly = 1</code>); bez računa korisnik <code>default</code>. Identitet putuje u zaglavljima <code>X-ClickHouse-User</code> i <code>X-ClickHouse-Key</code>, nikad u URL-u.</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrike: upiti u tijeku, prebrojani i neuspjeli (SELECT i INSERT zasebno), prosječno trajanje, umetnuti i pročitani reci i bajtovi, odgođena i odbijena umetanja, spajanja i mutacije, veze po protokolu, praćena i rezidentna memorija, dijelovi po particiji (<code>clickhouse.part.max_per_partition</code>), replike samo za čitanje, kašnjenje i red replike, broj baza podataka, tablica i dijelova, vrijeme rada.</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>REST API čvora (<code>/_node/_local/_stats</code>, <code>/_system</code>, <code>/_active_tasks</code>). CouchDB 3 te stranice ograničava na administratora poslužitelja: sonda čeka taj račun.</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>Metrike: HTTP zahtjevi (uključujući skupne zahtjeve i čitanja pogleda), odgovori po klasi statusa, vrijeme odgovora (prosjek, p95, p99, maksimum), čitanja i pisanja dokumenata, otvorene baze podataka i datoteke, replikacije u tijeku, na čekanju i srušene (<code>couchdb.couch_replicator.jobs.crashed</code>), aktivni zadaci po vrsti, Erlang memorija i red izvođenja.</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>REST API klastera (port 8091), s računom „Read-Only Admin“:</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrike: RAM i disk klastera (ukupno, iskorišteno, kvote), aktivni čvorovi, uravnoteženost; po čvoru: CPU, memorija, operacije, stavke; po bucketu: operacije u sekundi, stavke, memorija, disk, iskorištena RAM kvota (<code>couchbase.by_bucket.quota_percent_used</code>). Jedna provjera <code>couchbase.node.health</code> po čvoru: kritično ako je izvan klastera ili nezdrav, upozorenje tijekom zagrijavanja.</p>
+<h2 id="predlo-ci-monitora"><span id="monitor-templates" aria-hidden="true"></span>Predlošci monitora<a class="anchor" href="#predlo-ci-monitora" aria-hidden="true">#</a></h2>
+<p>Obitelji <strong>Baze podataka</strong>, <strong>Redovi poruka</strong> i <strong>Pretraživanje</strong> kataloga: nedostupno, replikacija zaustavljena ili kasni, veze gotovo zasićene, Redis memorija gotovo puna, Redis trajnost ne uspijeva, rastući RabbitMQ red, alarm RabbitMQ čvora, degradirani OpenSearch klaster, zasićen JVM heap, disk na vodenoj granici, odbijena pisanja; PgBouncer klijenti na čekanju i predugo čekanje, MySQL poslužitelj koji ProxySQL isključuje, previše ClickHouse dijelova, ClickHouse replika samo za čitanje, neuspješna CouchDB replikacija, Couchbase čvor ne radi, Couchbase bucket gotovo pun.</p><p class="updated">Ažurirano: 20. studenoga 2026.</p><nav class="pager" aria-label="pages"><a href="/hr/docs/integrations/"><small>Prethodno</small>Sustav, web i pošta</a><a href="/hr/docs/snmp/" style="text-align:right"><small>Sljedeće</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, proizvod tvrtke S33D. Usluga se nalazi u Francuskoj, na vlastitoj infrastrukturi tvrtke S33D.</span><a href="/hr/docs/" aria-current="page">Dokumentacija</a><a href="/hr/pricing/">Cjenik</a><a href="/hr/faq/">Česta pitanja</a><a href="/hr/legal-notice/">Pravna napomena</a><a href="/hr/terms/">Uvjeti prodaje</a><a href="/hr/privacy/">Privatnost</a><a href="#" data-s33d-cookies hidden>Kolačići</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopiraj",d="Kopirano";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

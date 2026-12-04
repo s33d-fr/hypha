@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows：イベントログ、カウンター、WMI、Active Directory、DNS · HYPHA</title>
+<meta name="description" content="HYPHA で Windows と Windows Server を監視します。チャネル、レベル、ソース、イベント ID で絞り込んだイベントログ、任意のパフォーマンスカウンターと WMI クエリ、Active Directory ドメインコントローラー、Microsoft DNS サーバーを扱います。">
+<link rel="canonical" href="https://hypha.s33d.fr/ja/docs/windows/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/windows/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/windows/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/windows/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/windows/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/windows/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/windows/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/windows/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/windows/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/windows/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/windows/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/windows/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/windows/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/windows/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/windows/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/windows/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/windows/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/windows/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/windows/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/windows/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/windows/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/windows/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/windows/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/windows/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Windows：イベントログ、カウンター、WMI、Active Directory、DNS">
+<meta property="og:description" content="HYPHA で Windows と Windows Server を監視します。チャネル、レベル、ソース、イベント ID で絞り込んだイベントログ、任意のパフォーマンスカウンターと WMI クエリ、Active Directory ドメインコントローラー、Microsoft DNS サーバーを扱います。">
+<meta property="og:url" content="https://hypha.s33d.fr/ja/docs/windows/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ドキュメント", "item": "https://hypha.s33d.fr/ja/docs/"}, {"@type": "ListItem", "position": 2, "name": "Windows：イベントログ、カウンター、WMI、Active Directory、DNS", "item": "https://hypha.s33d.fr/ja/docs/windows/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">コンテンツへスキップ</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/" class="hide-sm">よくある質問</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">JA</span><select data-langues aria-label="言語"><option value="/docs/windows/" lang="fr">Français</option><option value="/en/docs/windows/" lang="en">English</option><option value="/es/docs/windows/" lang="es">Español</option><option value="/de/docs/windows/" lang="de">Deutsch</option><option value="/it/docs/windows/" lang="it">Italiano</option><option value="/pt/docs/windows/" lang="pt">Português</option><option value="/pl/docs/windows/" lang="pl">Polski</option><option value="/el/docs/windows/" lang="el">Ελληνικά</option><option value="/ar/docs/windows/" lang="ar">العربية</option><option value="/zh/docs/windows/" lang="zh">中文</option><option value="/nl/docs/windows/" lang="nl">Nederlands</option><option value="/sv/docs/windows/" lang="sv">Svenska</option><option value="/nb/docs/windows/" lang="nb">Norsk</option><option value="/cs/docs/windows/" lang="cs">Čeština</option><option value="/hu/docs/windows/" lang="hu">Magyar</option><option value="/ro/docs/windows/" lang="ro">Română</option><option value="/sk/docs/windows/" lang="sk">Slovenčina</option><option value="/hr/docs/windows/" lang="hr">Hrvatski</option><option value="/sl/docs/windows/" lang="sl">Slovenščina</option><option value="/tr/docs/windows/" lang="tr">Türkçe</option><option value="/ja/docs/windows/" lang="ja" selected>日本語</option><option value="/ko/docs/windows/" lang="ko">한국어</option></select></label><a class="btn" href="/">ログイン</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>ドキュメントの目次</summary><h2>はじめに</h2><ul><li><a href="/ja/docs/">概要</a></li><li><a href="/ja/docs/getting-started/">はじめに</a></li><li><a href="/ja/docs/videos/">動画</a></li></ul><h2>エージェントのインストール</h2><ul><li><a href="/ja/docs/agent-linux/">Linux</a></li><li><a href="/ja/docs/agent-windows/">Windows</a></li><li><a href="/ja/docs/agent-docker/">Docker</a></li><li><a href="/ja/docs/kubernetes/">Kubernetes</a></li><li><a href="/ja/docs/configuration/">エージェントの設定</a></li><li><a href="/ja/docs/fleet/">フリートと更新</a></li></ul><h2>インテグレーション</h2><ul><li><a href="/ja/docs/integrations/">システム、Web、メール</a></li><li><a href="/ja/docs/databases/">データベース</a></li><li><a href="/ja/docs/snmp/">SNMP</a></li><li><a href="/ja/docs/cloud/">クラウド</a></li><li><a href="/ja/docs/virtualization/">仮想化</a></li><li><a href="/ja/docs/generic-collection/">OpenMetrics、プラグイン、syslog</a></li><li><a href="/ja/docs/syslog-devices/">機器（syslog）</a></li><li><a href="/ja/docs/applications-and-services/">アプリケーションとサービス</a></li><li><a href="/ja/docs/prometheus-software/">Prometheus 対応ソフトウェア</a></li><li><a href="/ja/docs/windows/" aria-current="page">Windows</a></li><li><a href="/ja/docs/ai-and-gpu/">AI と GPU</a></li><li><a href="/ja/docs/ci-forges-and-business-apps/">CI、フォージ、業務アプリ</a></li><li><a href="/ja/docs/self-hosted-apps/">セルフホストアプリ</a></li><li><a href="/ja/docs/network-storage-backups/">ネットワーク、ストレージ、バックアップ</a></li><li><a href="/ja/docs/boxes-and-defense/">ルーターと防御</a></li></ul><h2>監視</h2><ul><li><a href="/ja/docs/metrics/">メトリクスとダッシュボード</a></li><li><a href="/ja/docs/logs/">ログ</a></li><li><a href="/ja/docs/traces/">トレースと OpenTelemetry</a></li><li><a href="/ja/docs/synthetics/">シンセティックテスト</a></li></ul><h2>アラートと対応</h2><ul><li><a href="/ja/docs/monitors/">モニター</a></li><li><a href="/ja/docs/alerts-and-channels/">アラートとチャネル</a></li><li><a href="/ja/docs/downtimes/">ダウンタイム</a></li><li><a href="/ja/docs/incidents/">インシデント</a></li><li><a href="/ja/docs/slos/">SLO</a></li><li><a href="/ja/docs/status-pages/">ステータスページ</a></li><li><a href="/ja/docs/explain-and-repair/">説明と修復</a></li><li><a href="/ja/docs/mobile-app/">モバイルアプリ</a></li></ul><h2>管理</h2><ul><li><a href="/ja/docs/accounts-and-roles/">アカウントとロール</a></li><li><a href="/ja/docs/plans-and-billing/">プランと請求</a></li><li><a href="/ja/docs/api/">API</a></li><li><a href="/ja/docs/self-hosting/">セルフホスト</a></li><li><a href="/ja/docs/security/">セキュリティ</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ja/docs/">ドキュメント</a> › インテグレーション</div><h1>Windows：イベントログ、カウンター、WMI、Active Directory、DNS</h1><p class="lead">選んだイベントログ、ソフトウェア固有のカウンターと WMI クラス、そして標準で監視される 2 つの Windows Server ロール（Active Directory と DNS）です。</p><p>Windows エージェント（<a href="/ja/docs/agent-windows/">インストール</a>）は、システムアカウントのサービスとして動作します。Security を含むすべてのログと、ホストのパフォーマンスカウンターを読み取れます。以下はすべて読み取り専用です。</p>
+<h2 id="event-logs">イベントログ<a class="anchor" href="#event-logs" aria-hidden="true">#</a></h2>
+<p>既定では、エージェントは <strong>System</strong> ログと <strong>Application</strong> ログを送信します。<code>logs.windows_eventlog</code> のリストには、チャネル名、またはフィルター付きのオブジェクトを指定できます。</p>
+<pre><code class="language-yaml">logs:
+  windows_eventlog:
+    - System
+    - channel: Application
+      exclude_providers: [&quot;Microsoft-Windows-Security-SPP&quot;]   # sources left out (glob patterns)
+    - channel: Security
+      event_ids: [4625, 4740, &quot;4720-4726&quot;, 4728, 4732, 4756]  # IDs or ranges
+      service: windows-security                                # instead of the source name
+      tags: {role: dc}
+    - channel: Microsoft-Windows-TaskScheduler/Operational
+      levels: [critical, error, warning]</code></pre>
+<div class="table"><table><thead><tr><th>設定</th><th>効果</th></tr></thead><tbody><tr><td><code>levels</code></td><td><code>critical</code>、<code>error</code>、<code>warning</code>、<code>information</code>、<code>verbose</code>、<code>audit_success</code>、<code>audit_failure</code>。空の場合はすべて</td></tr><tr><td><code>event_ids</code>、<code>exclude_event_ids</code></td><td>残す、または除外する ID（<code>4625</code>）や範囲（<code>4624-4634</code>）</td></tr><tr><td><code>local_event_ids</code></td><td>エージェントが自身のチェック（ホスト防御）のために読み取る ID。送信はされません。このリストを設定している場合は、<code>event_ids</code> にも追加してください</td></tr><tr><td><code>providers</code>、<code>exclude_providers</code></td><td>残す、または除外するソース（プロバイダー）。大文字と小文字は区別されず、<code>*</code> と <code>?</code> のパターンが使えます</td></tr><tr><td><code>service</code></td><td>このチャネルの行に付く HYPHA のサービス（既定はソース名）</td></tr><tr><td><code>tags</code></td><td>このチャネルの行に追加するタグ</td></tr></tbody></table></div>
+<p>リストに <code>Security</code> のエントリがない場合、エージェントは<a href="/ja/docs/boxes-and-defense/">ホスト防御</a>のために、そのチャネルのイベント 4624 と 4625 を既定で読み取ります。読み取りはホスト上だけで行われ、これらの行は送信されません。リストに <code>Security</code> のエントリがあれば、そのフィルターとともに優先されます。</p>
+<p>残したレベルと ID は、Windows に送る XPath クエリに組み込まれます。ドメインコントローラーの Security ログが丸ごと読み取られることはありません。フィルターで除外されたイベントは送信されませんが、読み取り位置は進みます。再起動後に同じイベントを読み直すことはありません。Security のイベントはレベル 0 にあります。<code>information</code> ではなく、<code>audit_success</code> と <code>audit_failure</code> で絞り込んでください。名前付きチャネル（<code>…/Operational</code>、<code>…/Admin</code>）も他のチャネルと同じように読み取れます。一覧は <code>wevtutil el</code> で確認できます。</p>
+<p>各行にはソース <code>eventlog</code> と、次の属性が付きます。<code>@eventlog.channel</code>、<code>.event_id</code>、<code>.provider</code>、<code>.record_id</code>、<code>.level</code>（0 から 5）、<code>.level_name</code>（上記の <code>levels</code> の名前）、<code>.audit</code>（<code>success</code> または <code>failure</code>）、<code>.task</code>、<code>.opcode</code>、<code>.keywords</code>、Windows が自身の言語で表示するラベル（<code>.level_text</code>、<code>.task_text</code>、<code>.opcode_text</code>、<code>.keywords_text</code>）、<code>.user_sid</code>、<code>.pid</code>、<code>.computer</code>、そしてイベントデータ（<code>@eventlog.data.TargetUserName</code> など）です。検索例：<code>source:eventlog @eventlog.event_id:4625</code>。</p>
+<p>メトリクス <code>windows.eventlog.events</code> は、収集したイベントをチャネル（<code>channel</code>）とステータス（<code>status</code>）ごとに数えます。モニターテンプレート（カタログの <strong>Windows</strong> ファミリー）：重大な Windows イベント、予期しないシャットダウン（6008）、ログオン失敗（4625、Security チャネルの追加が必要）、アカウントのロックアウト（4740）、ログごとのエラー。すぐに使えるダッシュボード：「Journaux d'événements Windows」。</p>
+<h2 id="performance-counters">パフォーマンスカウンター<a class="anchor" href="#performance-counters" aria-hidden="true">#</a></h2>
+<p>ソフトウェア固有のカウンターを、<code>integrations.perf_counters</code> で好きなように選べます。ソフトウェア 1 つにつき 1 セットで、まとめて読み取られます。</p>
+<pre><code class="language-yaml">integrations:
+  perf_counters:
+    - name: sql-locks                    # instance_name tag
+      namespace: sqlserver               # metric prefix (default: the name)
+      interval: 30s                      # 10 s to 1 h
+      timeout: 10s
+      max_series: 500
+      counters:
+        - path: &#x27;\SQLServer:Locks(_Total)\Lock Waits/sec&#x27;
+          metric: locks.waits            # → sqlserver.locks.waits
+          unit: operation_per_second
+        - path: &#x27;\PhysicalDisk(*)\Avg. Disk sec/Read&#x27;
+          instance_tag: disk             # one series per instance, tagged disk
+          exclude_instances: [_Total]</code></pre>
+<p>パスには、Windows の言語にかかわらず、オブジェクトとカウンターの<strong>英語名</strong>を使います（PowerShell は翻訳された名前を表示します）。英語名の一覧は <code>(Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib\009&#x27;).Counter</code> で取得できます。<code>(*)</code> はすべてのインスタンスを読み取ります（インスタンスごとに 1 系列で、<code>instances</code> と <code>exclude_instances</code> のグロブパターンで絞り込みます）。名前付きのインスタンス（<code>(_Total)</code>）は 1 系列になります。<code>metric</code> を省略すると、名前はカウンターから決まります。<code>% Processor Time</code> は <code>processor_time_pct</code>、<code>Lock Waits/sec</code> は <code>lock_waits_per_s</code> です。「/sec」のカウンターはすでにレートです。</p>
+<p>安全装置：<code>max_series</code> を超えた系列は破棄されます。<code>timeout</code> を超えた読み取りは中止され、その読み取りが戻るまで次の読み取りは始まりません。<code>perf_counters.can_collect</code> チェックは、ホストに存在しないカウンターがあるか系列が破棄されたときに警告、何も読み取れないときに重大になります。読み取りのメトリクス：<code>perf_counters.series</code>、<code>.series.dropped</code>、<code>.duration</code>。</p>
+<h2 id="wmi"><span id="wmi-queries" aria-hidden="true"></span>WMI クエリ<a class="anchor" href="#wmi" aria-hidden="true">#</a></h2>
+<p>カウンターでは分からないこと（状態、サイズ、ソフトウェア固有のクラス）には、<code>integrations.wmi</code> で読み取り専用の WQL クエリを実行します。</p>
+<pre><code class="language-yaml">integrations:
+  wmi:
+    - name: os
+      class: Win32_OperatingSystem
+      properties: [FreePhysicalMemory, NumberOfProcesses]
+    - name: physical-disks
+      wmi_namespace: root\Microsoft\Windows\Storage   # root\cimv2 by default
+      class: MSFT_PhysicalDisk
+      properties: [{property: HealthStatus, metric: health}]
+      tag_by: [FriendlyName]             # text properties turned into tags
+    - name: stopped-services
+      class: Win32_Service
+      properties: [ExitCode]
+      filter: &quot;StartMode = &#x27;Auto&#x27; AND State = &#x27;Stopped&#x27;&quot;
+      tag_by: [Name]
+      interval: 5m</code></pre>
+<p>各行の数値プロパティは、それぞれ <code>&lt;namespace&gt;.&lt;metric&gt;</code> の系列になります（既定ではプロパティ名で、<code>FreePhysicalMemory</code> は <code>free_physical_memory</code> になります）。<code>tag_by</code> で指定したプロパティがタグになります（<code>FriendlyName</code> は <code>friendly_name</code>）。WMI が文字列で返す 64 ビット整数は変換されます。数値でないプロパティは報告されます（<code>tag_by</code> に入れてください）。間隔は 15 秒から 1 時間（既定は 1 分）で、<code>timeout</code> と <code>max_series</code> の安全装置はカウンターと同じです。<code>wmi.can_query</code> チェックは、クエリが 1 行も返さないときに警告、失敗したときに重大になります。メトリクス：<code>wmi.rows</code>、<code>wmi.series</code>、<code>wmi.series.dropped</code>、<code>wmi.duration</code>。レートが必要なときは、パフォーマンスカウンターを使ってください。<code>Win32_PerfFormattedData_*</code> クラスをときどき読み取っても、平均値は当てになりません。</p>
+<p>複数の <code>conf.d</code> ファイルにある <code>perf_counters</code> と <code>wmi</code> のリストは、足し合わされます。モニターテンプレート（<strong>Collecte générique</strong> ファミリー）：読み取れないパフォーマンスカウンター、失敗する WMI クエリ。すぐに使えるダッシュボード：「Compteurs de performance et WMI」。</p>
+<h2 id="active-directory">Active Directory<a class="anchor" href="#active-directory" aria-hidden="true">#</a></h2>
+<p>ドメインコントローラー（NTDS サービスがあるマシン）では、エージェントが自動で有効になります。<code>integrations.active_directory: {enabled: auto}</code> です（無効にするには <code>false</code>）。</p>
+<ul><li><strong>30 秒ごと</strong>、カウンター：LDAP セッション、検索、書き込み、バインドとその所要時間（<code>active_directory.ldap.*</code>）、ディレクトリの読み取り、書き込み、検索（<code>.ds.*</code>）、受信と送信のレプリケーションと保留中の操作（<code>.dra.*</code>）、ATQ キュー、Kerberos と NTLM の認証（<code>.kerberos.*</code>、<code>.ntlm.authentications</code>）、Netlogon のセマフォ、NTLM 認証のボトルネック（<code>.netlogon.*</code>）。</li><li><strong>30 秒ごと</strong>、ロールのサービスのうち存在するものの <code>active_directory.service</code> チェック：NTDS、Netlogon、Kdc、ADWS、DFSR、IsmServ、W32Time、LanmanServer、DNS（無効化されたサービスは無視されます）。NTDS が停止しているか、そのカウンターが読み取れないときは、<code>active_directory.can_connect</code> が重大になります。</li><li><strong>5 分ごと</strong>、PowerShell 経由（ActiveDirectory モジュール、ADWS が提供）：受信レプリケーションのパートナー、パートナーとパーティションごとの <code>active_directory.replication</code> チェック（失敗で警告、24 時間成功がない、または一度も成功していないと重大）、最後の成功からの経過時間（<code>.replication.age</code>）、保持している FSMO ロール（<code>.fsmo_roles</code>、および <code>can_connect</code> のメッセージ）、<code>active_directory.sysvol</code> チェック（SYSVOL と NETLOGON の共有）。</li><li><strong>Directory Service</strong> ログと <strong>DFS Replication</strong> ログが収集に追加されます（除外するには <code>logs: false</code>。<code>logs.windows_eventlog</code> に同じチャネルのエントリがあれば、そのフィルターとともに優先されます）。</li></ul>
+<p>モニターテンプレート（<strong>Active Directory</strong> ファミリー）：ドメインコントローラーのダウン、ロールのサービスの停止、レプリケーションの失敗、SYSVOL または NETLOGON が共有されていない、LDAP バインドの遅延、Netlogon のボトルネック（NTLM）。すぐに使えるダッシュボード：「Active Directory」。ログオン失敗とアカウントのロックアウトを見るには、Security チャネルを追加してください（上記参照）。</p>
+<h2 id="microsoft-dns">Microsoft DNS<a class="anchor" href="#microsoft-dns" aria-hidden="true">#</a></h2>
+<p>Windows の DNS サーバー（DNS サービスがあるマシン）でも同じ考え方で、<code>integrations.windows_dns</code> を使います。</p>
+<pre><code class="language-yaml">integrations:
+  windows_dns:
+    exclude_zones: [&quot;*.in-addr.arpa&quot;]   # zones neither checked nor measured (glob patterns)
+    test_zone: example.com              # zone of the SOA question (default: the first primary zone)
+    address: 127.0.0.1:53               # the server&#x27;s address if it does not listen on loopback</code></pre>
+<ul><li><strong>30 秒ごと</strong>：受信したクエリ（UDP、TCP、破棄）、応答、再帰クエリとその失敗やタイムアウト、動的更新（<code>windows_dns.*</code>）。拒否された更新、失敗したセキュア更新、成功と失敗のゾーン転送は、2 回の読み取りの間で数えます。キャッシュとデータベースのメモリも収集します。</li><li><strong>30 秒ごと</strong>、エージェントがサーバーに実際の SOA クエリを送ります。サービスが停止している、応答しない、エラー（REFUSED、SERVFAIL など）を返す、または権威なしで応答するときは、<code>windows_dns.can_connect</code> が重大になります。応答時間は <code>windows_dns.response_time</code> です。</li><li><strong>5 分ごと</strong>、PowerShell 経由（DnsServer モジュール）：ゾーンごとの <code>windows_dns.zone</code> チェック（一時停止中、またはセカンダリゾーンの最後の転送が失敗したときは警告、シャットダウンまたは期限切れのときは重大）、プライマリゾーンのシリアル番号（<code>windows_dns.zone.serial</code>）、セカンダリゾーンの最後に成功した転送からの経過時間。</li><li><strong>DNS Server</strong> ログが収集に追加されます。レコードの変更は <code>Microsoft-Windows-DNSServer/Audit</code> チャネルにあります。残したい場合は <code>logs.windows_eventlog</code> に追加してください（動的更新が多いと大量になります）。</li></ul>
+<p>モニターテンプレート（<strong>DNS Microsoft</strong> ファミリー）：応答しない DNS サーバー、失敗するゾーン、再帰の失敗。すぐに使えるダッシュボード：「DNS Microsoft」。</p>
+<h2 id="wsus">WSUS<a class="anchor" href="#wsus" aria-hidden="true">#</a></h2>
+<p>このプローブは<strong>既定では無効</strong>です。WSUS サーバー自体で、明示的に決めたときだけ起動します（<code>integrations.wsus.enabled: true</code>）。WSUS の管理 API（PowerShell、<code>Microsoft.UpdateServices.Administration</code> アセンブリ、ロールのコンソールと一緒にインストールされます）を読み取り専用で読み取ります。承認、拒否、同期、クリーンアップは一切行いません。</p>
+<pre><code class="language-yaml">integrations:
+  wsus:
+    enabled: true
+    stale_days: 30          # computers with no report for this many days
+    sync_max_age: 48h       # last successful synchronisation older than this: warning</code></pre>
+<ul><li><strong>60 秒ごと</strong>：ロールのサービス（<code>WsusService</code>、IIS の <code>W3SVC</code>、内部データベース <code>MSSQL$MICROSOFT##WID</code>）。サービスごとに <code>wsus.service</code> チェックがあります。</li><li><strong>5 分ごと</strong>（障害が見られる間は毎分）：コンピューター（<code>wsus.computers</code>、<code>.needing_updates</code>、<code>.with_errors</code>、<code>.stale</code>）、更新プログラム（<code>wsus.updates.total</code>、<code>.approved</code>、<code>.declined</code>、<code>.expired</code>、<code>.not_approved</code>、<code>.critical_not_approved</code>、<code>.needing_files</code>、<code>.with_client_errors</code>、<code>.with_server_errors</code>）、同期（最後に成功してからの経過時間 <code>wsus.sync.age</code>、<code>wsus.sync.duration</code>、<code>wsus.sync.failed</code>）、SUSDB のサイズ（内部データベース）とコンテンツフォルダーの空き容量（<code>wsus.database.size</code>、<code>wsus.content.free</code>）。</li><li>チェック：<code>wsus.can_connect</code>（サービスの停止、または API の失敗：CRIT）、<code>wsus.sync</code>（最後の同期が失敗：WSUS のメッセージ付きで CRIT。成功した同期がない、<code>sync_max_age</code> より古い、またはキャンセルされた：WARN。実行中：OK）、<code>wsus.app_pool</code>（IIS の <code>WsusPool</code> プールが停止：CRIT）。</li></ul>
+<p>モニターテンプレート：<strong>WSUS injoignable</strong>、<strong>Synchronisation WSUS en échec</strong>、<strong>Service du rôle WSUS arrêté</strong>、<strong>Pool d'applications WsusPool arrêté</strong>、<strong>Ordinateurs en défaut dans WSUS</strong>、<strong>Place libre du contenu WSUS</strong>。すぐに使えるダッシュボード：<strong>WSUS</strong>。</p>
+<p>テスト用の WSUS サーバー（フランス語版の Windows Server 2025、内部データベースは WID）で検証し、HYPHA 上で次の状態を確認しました。一度も同期していない状態（WARN）、Microsoft Update との初回同期の実行中（OK）、WsusService と WsusPool プールの停止（CRIT、復旧すると OK）、存在しないプロキシが原因の同期失敗（WSUS のメッセージ付きで CRIT）。実際のサーバーではまだ確認できていないのは、同期の成功（テスト機では最初のカテゴリ同期に 1 時間以上かかりました）と、クライアントコンピューターからのレポートです。</p>
+<h2 id="compatibility">互換性<a class="anchor" href="#compatibility" aria-hidden="true">#</a></h2>
+<p>Windows Server 2016 以降が対象で、ログ、カウンター、WMI は Windows 10 と 11 でも使えます。フランス語版の Windows Server 2025 で動作を確認しました。ディレクトリ統合 DNS を持つドメインで唯一のドメインコントローラーとしての構成です。複数のコントローラー間のレプリケーションとセカンダリゾーンも読み取りますが、実際のサーバーではまだ確認できていません。</p><p class="updated">更新日：2026年11月21日</p><nav class="pager" aria-label="pages"><a href="/ja/docs/prometheus-software/"><small>前へ</small>Prometheus 対応ソフトウェア</a><a href="/ja/docs/ai-and-gpu/" style="text-align:right"><small>次へ</small>AI と GPU</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA は S33D のプロダクトです。サービスはフランス国内の、S33D 自社のインフラでホストされています。</span><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/">よくある質問</a><a href="/ja/legal-notice/">法的表示</a><a href="/ja/terms/">販売条件</a><a href="/ja/privacy/">プライバシー</a><a href="#" data-s33d-cookies hidden>クッキー</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u30b3\u30d4\u30fc",d="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

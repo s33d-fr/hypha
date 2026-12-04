@@ -99,7 +99,8 @@ def _match(value, regex, what: str) -> str:
     return value.strip()
 
 
-CHANNEL_LANGS = ("fr", "en", "es", "de", "it", "pt", "pl", "el", "ar", "zh")
+CHANNEL_LANGS = ("fr", "en", "es", "de", "it", "pt", "pl", "el", "ar", "zh",
+                 "nl", "sv", "nb", "cs", "hu", "ro", "sk", "hr", "sl", "tr", "ja", "ko")
 
 
 def validate_channel(kind: str, config) -> dict:

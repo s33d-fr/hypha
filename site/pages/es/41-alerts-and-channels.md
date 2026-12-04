@@ -50,7 +50,7 @@ Filtros: prioridad, estado, confirmado o no, retenido por una inactividad progra
 
 Cada envío dispone de 10 segundos para completarse y de dos reintentos. Los secretos de un canal (tokens, claves, cabeceras) no se vuelven a mostrar nunca.
 
-Las notificaciones por SMS, previstas para los planes Pro y Entreprise (0,10 € sin IVA cada una), todavía no están disponibles.
+Las notificaciones por SMS, previstas para los planes Pro y Entreprise (0,10 € sin IVA cada una), todavía no están disponibles.
 
 ### Canal GLPI
 

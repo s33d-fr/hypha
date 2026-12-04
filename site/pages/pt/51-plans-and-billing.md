@@ -15,10 +15,10 @@ lead: A página Definições › Fórmula e faturação mostra a sua fórmula, o
 
 | Fórmula | Para | Preço sem IVA |
 |---|---|---|
-| Libre | alojamento próprio, sem limite | 0 € |
-| Découverte | serviço alojado, para experimentar ou para uma pequena frota | 0 €, sem cartão de crédito |
-| Pro | serviço alojado, por consumo | 2 € por anfitrião por mês, 1,50 € numa fórmula anual |
-| Entreprise | Pro com suporte garantido e contrato RGPD | Pro + 250 € por mês |
+| Libre | alojamento próprio, sem limite | 0 € |
+| Découverte | serviço alojado, para experimentar ou para uma pequena frota | 0 €, sem cartão de crédito |
+| Pro | serviço alojado, por consumo | 2 € por anfitrião por mês, 1,50 € numa fórmula anual |
+| Entreprise | Pro com suporte garantido e contrato RGPD | Pro + 250 € por mês |
 
 Cada fórmula é detalhada na página [Preços](/pt/pricing/), e as regras contratuais nas [condições de venda](/pt/terms/).
 
@@ -60,12 +60,12 @@ Retenção na Découverte: registos e rastreios visíveis durante 3 dias, métri
 ## Como a Pro é faturada
 
 - **Anfitriões ao consumo real**, contados à hora, não ao pico: um anfitrião presente meio mês conta como meio anfitrião-mês.
-- **Dispositivos de rede e recursos cloud**: 0,50 € sem IVA cada por mês, contados também à hora.
-- **Registos e rastreios**: 10 GB de registos e 5 GB de rastreios incluídos por anfitrião por mês, em conjunto para todo o espaço de trabalho; para além disso, 0,10 € sem IVA por GB recebido.
-- **Retenção alargada** (opção): 30 dias (+0,05 € sem IVA por GB recebido) ou 90 dias (+0,15 € sem IVA por GB recebido), para os registos e rastreios recebidos a partir do dia da escolha.
-- **Testes executados a partir da S33D**: 50 testes incluídos; para além disso, 1 € sem IVA por 10 000 execuções.
+- **Dispositivos de rede e recursos cloud**: 0,50 € sem IVA cada por mês, contados também à hora.
+- **Registos e rastreios**: 10 GB de registos e 5 GB de rastreios incluídos por anfitrião por mês, em conjunto para todo o espaço de trabalho; para além disso, 0,10 € sem IVA por GB recebido.
+- **Retenção alargada** (opção): 30 dias (+0,05 € sem IVA por GB recebido) ou 90 dias (+0,15 € sem IVA por GB recebido), para os registos e rastreios recebidos a partir do dia da escolha.
+- **Testes executados a partir da S33D**: 50 testes incluídos; para além disso, 1 € sem IVA por 10 000 execuções.
 - O período mensal vai do dia 1 ao último dia do mês. O consumo é enviado à Stripe de hora a hora; a fatura do mês toma o total.
-- **Anual**: os anfitriões comprometidos são pagos antecipadamente (18 € sem IVA por anfitrião por ano); as horas para além do compromisso seguem o preço mensal.
+- **Anual**: os anfitriões comprometidos são pagos antecipadamente (18 € sem IVA por anfitrião por ano); as horas para além do compromisso seguem o preço mensal.
 
 ## IVA e faturas
 
@@ -81,5 +81,5 @@ Retenção na Découverte: registos e rastreios visíveis durante 3 dias, métri
 
 ## Alterar ou parar
 
-- **Passar para a Entreprise**: a mensalidade de 250 € sem IVA é acrescentada, proporcional ao mês em curso. **Voltar à Pro** retira-a com um crédito proporcional.
+- **Passar para a Entreprise**: a mensalidade de 250 € sem IVA é acrescentada, proporcional ao mês em curso. **Voltar à Pro** retira-a com um crédito proporcional.
 - **Voltar à Découverte**: a subscrição termina no fim do período em curso (ou do compromisso anual). O consumo do período continua a ser faturado e depois aplicam-se os limites da Découverte.

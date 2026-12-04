@@ -6,8 +6,8 @@ nav: Aplicación móvil
 section: Alertar y actuar
 order: 47
 updated: 2026-11-20
-description: Instala HYPHA como aplicación en Android, en iPhone (iOS 16.4 o posterior) o en un ordenador, activa las notificaciones push, recibe una alerta, lee la causa y confírmala desde la notificación.
-lead: Una aplicación de guardia sin tienda de aplicaciones. HYPHA se instala desde el navegador, suena en tu móvil, abre el problema con la explicación de su causa y se confirma con un toque.
+description: Instala HYPHA como aplicación en Android, en iPhone (iOS 16.4 o posterior) o en un ordenador, activa las notificaciones push, recibe una alerta, lee la causa y reconoce el problema desde la notificación.
+lead: Una aplicación de guardia sin tienda de aplicaciones. HYPHA se instala desde el navegador, suena en tu móvil, abre el problema con la explicación de su causa y se reconoce con un toque.
 ---
 ## Instalar HYPHA
 
@@ -55,7 +55,7 @@ Un administrador crea el canal en **Ajustes › Canales de notificación** › *
 - **Título**: estado, prioridad y monitor, por ejemplo «Alerta · P1 · Disco casi lleno»; un recordatorio, un escalado o un monitor oscilante lo indican en primer lugar.
 - **Texto**: el host y el mensaje del monitor (400 caracteres como máximo).
 - **Tocar la notificación** abre HYPHA en **Problemas**, en el espacio de trabajo del problema, con la **explicación de la causa** de la IA de S33D (cuando está activada para el espacio de trabajo).
-- **Confirmar** (Android y ordenadores) confirma el problema sin abrir la aplicación, con la sesión de tu navegador: no se incluye ningún token en la notificación. Necesitas como mínimo el rol de **miembro** en el espacio de trabajo. Si tu sesión ha caducado, la notificación lo indica: abre HYPHA, vuelve a iniciar sesión y confirma después. iPhone y iPad no muestran botones en estas notificaciones: tócala y confirma en **Problemas**.
+- **Reconocer** (Android y ordenadores) reconoce el problema sin abrir la aplicación, con la sesión de tu navegador: no se incluye ningún token en la notificación. Necesitas como mínimo el rol de **miembro** en el espacio de trabajo. Si tu sesión ha caducado, la notificación lo indica: abre HYPHA, vuelve a iniciar sesión y reconoce el problema después. iPhone y iPad no muestran botones en estas notificaciones: tócala y reconoce el problema en **Problemas**.
 - La vuelta a OK sustituye la notificación de alerta; un recordatorio hace sonar de nuevo el dispositivo.
 
 ## Privacidad y límites

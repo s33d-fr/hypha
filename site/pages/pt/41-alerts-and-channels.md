@@ -50,7 +50,7 @@ Filtros: prioridade, estado, confirmado ou não, retido por uma inatividade prog
 
 Cada envio tem 10 segundos para ter êxito e duas novas tentativas. Os segredos de um canal (tokens, chaves, cabeçalhos) nunca voltam a ser mostrados.
 
-As notificações por SMS, previstas para as fórmulas Pro e Entreprise (0,10 € sem IVA cada), ainda não estão abertas.
+As notificações por SMS, previstas para as fórmulas Pro e Entreprise (0,10 € sem IVA cada), ainda não estão abertas.
 
 ### Canal GLPI
 

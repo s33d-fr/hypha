@@ -58,7 +58,7 @@ type OSInfo struct {
 	Kernel         string `json:"kernel"`
 	InstalledAt    int64  `json:"installed_at,omitempty"`
 	LastBoot       int64  `json:"last_boot"`
-	RebootRequired bool   `json:"reboot_required"`
+	RebootRequired *bool  `json:"reboot_required,omitempty"` // absent si le système ne le dit pas (macOS)
 	Timezone       string `json:"timezone"`
 }
 

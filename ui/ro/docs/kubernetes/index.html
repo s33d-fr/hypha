@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ro" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitorizarea Kubernetes · HYPHA</title>
+<meta name="description" content="Monitorizează un cluster Kubernetes cu HYPHA: un agent pe fiecare nod, citirea API-ului cu un cont doar în citire, verificări și șabloane de monitoare.">
+<link rel="canonical" href="https://hypha.s33d.fr/ro/docs/kubernetes/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/kubernetes/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/kubernetes/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/kubernetes/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/kubernetes/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/kubernetes/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/kubernetes/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/kubernetes/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/kubernetes/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/kubernetes/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/kubernetes/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/kubernetes/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/kubernetes/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/kubernetes/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/kubernetes/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/kubernetes/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/kubernetes/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/kubernetes/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/kubernetes/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/kubernetes/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/kubernetes/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/kubernetes/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/kubernetes/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/kubernetes/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Monitorizarea Kubernetes">
+<meta property="og:description" content="Monitorizează un cluster Kubernetes cu HYPHA: un agent pe fiecare nod, citirea API-ului cu un cont doar în citire, verificări și șabloane de monitoare.">
+<meta property="og:url" content="https://hypha.s33d.fr/ro/docs/kubernetes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentație", "item": "https://hypha.s33d.fr/ro/docs/"}, {"@type": "ListItem", "position": 2, "name": "Monitorizarea Kubernetes", "item": "https://hypha.s33d.fr/ro/docs/kubernetes/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Treci la conținut</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/pricing/">Prețuri</a><a href="/ro/faq/" class="hide-sm">Întrebări frecvente</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">RO</span><select data-langues aria-label="Limba"><option value="/docs/kubernetes/" lang="fr">Français</option><option value="/en/docs/kubernetes/" lang="en">English</option><option value="/es/docs/kubernetes/" lang="es">Español</option><option value="/de/docs/kubernetes/" lang="de">Deutsch</option><option value="/it/docs/kubernetes/" lang="it">Italiano</option><option value="/pt/docs/kubernetes/" lang="pt">Português</option><option value="/pl/docs/kubernetes/" lang="pl">Polski</option><option value="/el/docs/kubernetes/" lang="el">Ελληνικά</option><option value="/ar/docs/kubernetes/" lang="ar">العربية</option><option value="/zh/docs/kubernetes/" lang="zh">中文</option><option value="/nl/docs/kubernetes/" lang="nl">Nederlands</option><option value="/sv/docs/kubernetes/" lang="sv">Svenska</option><option value="/nb/docs/kubernetes/" lang="nb">Norsk</option><option value="/cs/docs/kubernetes/" lang="cs">Čeština</option><option value="/hu/docs/kubernetes/" lang="hu">Magyar</option><option value="/ro/docs/kubernetes/" lang="ro" selected>Română</option><option value="/sk/docs/kubernetes/" lang="sk">Slovenčina</option><option value="/hr/docs/kubernetes/" lang="hr">Hrvatski</option><option value="/sl/docs/kubernetes/" lang="sl">Slovenščina</option><option value="/tr/docs/kubernetes/" lang="tr">Türkçe</option><option value="/ja/docs/kubernetes/" lang="ja">日本語</option><option value="/ko/docs/kubernetes/" lang="ko">한국어</option></select></label><a class="btn" href="/">Conectează-te</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Cuprinsul documentației</summary><h2>Primii pași</h2><ul><li><a href="/ro/docs/">Prezentare generală</a></li><li><a href="/ro/docs/getting-started/">Primii pași</a></li><li><a href="/ro/docs/videos/">Videoclipuri</a></li></ul><h2>Instalarea agentului</h2><ul><li><a href="/ro/docs/agent-linux/">Linux</a></li><li><a href="/ro/docs/agent-windows/">Windows</a></li><li><a href="/ro/docs/agent-docker/">Docker</a></li><li><a href="/ro/docs/kubernetes/" aria-current="page">Kubernetes</a></li><li><a href="/ro/docs/configuration/">Configurarea agentului</a></li><li><a href="/ro/docs/fleet/">Flotă și actualizări</a></li></ul><h2>Integrări</h2><ul><li><a href="/ro/docs/integrations/">Sistem, web și e-mail</a></li><li><a href="/ro/docs/databases/">Baze de date</a></li><li><a href="/ro/docs/snmp/">SNMP</a></li><li><a href="/ro/docs/cloud/">Cloud-uri</a></li><li><a href="/ro/docs/virtualization/">Virtualizare</a></li><li><a href="/ro/docs/generic-collection/">OpenMetrics, plugin-uri, syslog</a></li><li><a href="/ro/docs/syslog-devices/">Dispozitive (syslog)</a></li><li><a href="/ro/docs/applications-and-services/">Aplicații și servicii</a></li><li><a href="/ro/docs/prometheus-software/">Software Prometheus</a></li><li><a href="/ro/docs/windows/">Windows</a></li><li><a href="/ro/docs/ai-and-gpu/">IA și GPU</a></li><li><a href="/ro/docs/ci-forges-and-business-apps/">CI, forge-uri și aplicații de business</a></li><li><a href="/ro/docs/self-hosted-apps/">Aplicații autogăzduite</a></li><li><a href="/ro/docs/network-storage-backups/">Rețea, stocare și copii de rezervă</a></li><li><a href="/ro/docs/boxes-and-defense/">Routere și apărare</a></li></ul><h2>Observare</h2><ul><li><a href="/ro/docs/metrics/">Metrici și panouri de control</a></li><li><a href="/ro/docs/logs/">Jurnale</a></li><li><a href="/ro/docs/traces/">Urme și OpenTelemetry</a></li><li><a href="/ro/docs/synthetics/">Teste sintetice</a></li></ul><h2>Alertare și acțiune</h2><ul><li><a href="/ro/docs/monitors/">Monitoare</a></li><li><a href="/ro/docs/alerts-and-channels/">Alerte și canale</a></li><li><a href="/ro/docs/downtimes/">Nefuncționare</a></li><li><a href="/ro/docs/incidents/">Incidente</a></li><li><a href="/ro/docs/slos/">SLO</a></li><li><a href="/ro/docs/status-pages/">Pagini de stare</a></li><li><a href="/ro/docs/explain-and-repair/">Explică și repară</a></li><li><a href="/ro/docs/mobile-app/">Aplicația mobilă</a></li></ul><h2>Administrare</h2><ul><li><a href="/ro/docs/accounts-and-roles/">Conturi și roluri</a></li><li><a href="/ro/docs/plans-and-billing/">Formule și facturare</a></li><li><a href="/ro/docs/api/">API</a></li><li><a href="/ro/docs/self-hosting/">Găzduire proprie</a></li><li><a href="/ro/docs/security/">Securitate</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ro/docs/">Documentație</a> › Instalarea agentului</div><h1>Monitorizarea Kubernetes</h1><p class="lead">Două lucruri de configurat: agentul pe fiecare nod, pentru sistem, și un singur agent care citește API-ul clusterului cu un cont doar în citire.</p><h2 id="nodurile"><span id="the-nodes" aria-hidden="true"></span>Nodurile<a class="anchor" href="#nodurile" aria-hidden="true">#</a></h2>
+<p>Instalează agentul pe fiecare nod ca pe orice server <a href="/ro/docs/agent-linux/">Linux</a>. Vede sistemul, procesele, rețeaua și jurnalul nodului. HYPHA nu livrează încă un DaemonSet: instalarea prin pachet sau script ori cu unealta ta obișnuită de implementare (Ansible, cloud-init) este calea prevăzută.</p>
+<h2 id="clusterul"><span id="the-cluster" aria-hidden="true"></span>Clusterul<a class="anchor" href="#clusterul" aria-hidden="true">#</a></h2>
+<p>Un singur agent pe cluster citește API-ul: unul pe un nod din planul de control sau pe o mașină care ajunge la API. Citește nodurile, pod-urile, deployment-urile, statefulset-urile, daemonset-urile și evenimentele de avertizare. Nu are nevoie nici de metrics-server, nici de vreo permisiune de scriere.</p>
+<h3 id="1-creeaz-contul-doar-in-citire"><span id="1-create-the-read-only-account" aria-hidden="true"></span>1. Creează contul doar în citire<a class="anchor" href="#1-creeaz-contul-doar-in-citire" aria-hidden="true">#</a></h3>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Namespace
+metadata:
+  name: hypha
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hypha-lecture
+  namespace: hypha
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hypha-lecture
+rules:
+  - apiGroups: [&quot;&quot;]
+    resources: [nodes, pods, events, namespaces]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, statefulsets, daemonsets, replicasets]
+    verbs: [get, list, watch]
+  - nonResourceURLs: [/version, /healthz, /readyz, /livez]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hypha-lecture
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: hypha-lecture
+subjects:
+  - kind: ServiceAccount
+    name: hypha-lecture
+    namespace: hypha
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hypha-lecture-jeton
+  namespace: hypha
+  annotations:
+    kubernetes.io/service-account.name: hypha-lecture
+type: kubernetes.io/service-account-token</code></pre>
+<p>Acest rol nu dă acces la secrete, configmap-uri, jurnalele pod-urilor sau <code>exec</code>. Verifică:</p>
+<pre><code class="language-bash">kubectl auth can-i list pods -A --as=system:serviceaccount:hypha:hypha-lecture     # yes
+kubectl auth can-i get secrets -A --as=system:serviceaccount:hypha:hypha-lecture   # no</code></pre>
+<h3 id="2-d-tokenul-agentului"><span id="2-give-the-token-to-the-agent" aria-hidden="true"></span>2. Dă tokenul agentului<a class="anchor" href="#2-d-tokenul-agentului" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash">umask 077
+kubectl -n hypha get secret hypha-lecture-jeton -o jsonpath=&#x27;{.data.token}&#x27; | base64 -d | sudo tee /etc/hypha/kubernetes.token &gt;/dev/null</code></pre>
+<h3 id="3-declar-clusterul"><span id="3-declare-the-cluster" aria-hidden="true"></span>3. Declară clusterul<a class="anchor" href="#3-declar-clusterul" aria-hidden="true">#</a></h3>
+<p><code>/etc/hypha/conf.d/20-kubernetes.yaml</code>:</p>
+<pre><code class="language-yaml">integrations:
+  kubernetes:
+    enabled: true
+    cluster: production            # kube_cluster tag
+    url: https://api.k8s.example:6443
+    token_file: /etc/hypha/kubernetes.token   # read again on every pass
+    ca_file: /etc/kubernetes/pki/ca.crt</code></pre>
+<p>Apoi <code>sudo hypha-agent check-config &amp;&amp; sudo systemctl restart hypha-agent</code>.</p>
+<p>Într-un pod al cărui cont de serviciu deține acest rol, agentul găsește singur API-ul și tokenul montat, fără <code>url</code> sau <code>token_file</code>.</p>
+<p>Mai multe clustere: o listă <code>instances</code>, o intrare cu nume pentru fiecare cluster (vezi <a href="/ro/docs/configuration/#several-instances">Configurare</a>).</p>
+<h2 id="ce-colecteaz-hypha"><span id="what-hypha-collects" aria-hidden="true"></span>Ce colectează HYPHA<a class="anchor" href="#ce-colecteaz-hypha" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Date</th><th>Nume</th></tr></thead><tbody><tr><td>Noduri, noduri pregătite</td><td><code>kubernetes.nodes</code>, <code>kubernetes.nodes.ready</code></td></tr><tr><td>Nod pregătit, presiuni, cordon (verificare)</td><td><code>kubernetes.node</code></td></tr><tr><td>Pod-uri în execuție, în așteptare, eșuate, neprogramabile</td><td><code>kubernetes.pods.running</code>, <code>.pending</code>, <code>.failed</code>, <code>.unschedulable</code></td></tr><tr><td>Reporniri de containere</td><td><code>kubernetes.containers.restarts</code></td></tr><tr><td>Workload disponibil (verificare, pod-urile în CrashLoopBackOff sunt numite)</td><td><code>kubernetes.workload</code></td></tr><tr><td>Replici dorite și disponibile</td><td><code>kubernetes.workload.desired</code>, <code>.available</code></td></tr><tr><td>Cereri de CPU și memorie pe nod</td><td><code>kubernetes.node.cpu.requests_pct</code>, <code>kubernetes.node.mem.requests_pct</code></td></tr><tr><td>API accesibil</td><td><code>kubernetes.can_connect</code></td></tr></tbody></table></div>
+<p>Pe un nod kubeadm, adaugă <code>/etc/kubernetes/pki/*.crt</code> la certificatele urmărite (<code>integrations.x509.paths</code>): HYPHA te avertizează înainte de expirarea lor, după un an.</p>
+<h2 id="abloane-de-monitoare"><span id="monitor-templates" aria-hidden="true"></span>Șabloane de monitoare<a class="anchor" href="#abloane-de-monitoare" aria-hidden="true">#</a></h2>
+<p>Familia <strong>Kubernetes</strong> din catalog: cluster inaccesibil, nod indisponibil, workload degradat, containere care repornesc, pod-uri neprogramabile.</p><p class="updated">Actualizat: 19 noiembrie 2026</p><nav class="pager" aria-label="pages"><a href="/ro/docs/agent-docker/"><small>Înapoi</small>Docker</a><a href="/ro/docs/configuration/" style="text-align:right"><small>Înainte</small>Configurarea agentului</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, un produs S33D. Serviciu găzduit în Franța, pe infrastructura proprie a S33D.</span><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/pricing/">Prețuri</a><a href="/ro/faq/">Întrebări frecvente</a><a href="/ro/legal-notice/">Mențiuni legale</a><a href="/ro/terms/">Condiții de vânzare</a><a href="/ro/privacy/">Confidențialitate</a><a href="#" data-s33d-cookies hidden>Cookie-uri</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copiaz\u0103",d="Copiat";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

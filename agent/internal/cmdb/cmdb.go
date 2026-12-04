@@ -72,7 +72,10 @@ func (c *Collector) Once(ctx context.Context, force bool) {
 	inv, errs := Collect(ctx, c.cfg.Packages)
 	up := c.updates.Get(ctx, time.Hour)
 	inv.Updates = up.Updates()
-	inv.OS.RebootRequired = up.RebootRequired
+	if !up.RebootUnknown {
+		rr := up.RebootRequired
+		inv.OS.RebootRequired = &rr
+	}
 	for _, e := range errs {
 		c.log.Debug("inventaire partiel", "err", e)
 	}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="hr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referenca konfiguracije agenta · HYPHA</title>
+<meta name="description" content="Svi ključevi hypha.yaml i conf.d: ključ, poslužitelj, oznake, dnevnici, procesi, mreža, provjere, integracije, SNMP, radnje, ažuriranja.">
+<link rel="canonical" href="https://hypha.s33d.fr/hr/docs/configuration/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/configuration/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/configuration/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/configuration/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/configuration/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/configuration/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/configuration/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/configuration/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/configuration/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/configuration/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/configuration/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/configuration/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/configuration/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/configuration/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/configuration/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/configuration/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/configuration/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/configuration/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/configuration/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/configuration/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/configuration/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/configuration/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/configuration/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/configuration/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Referenca konfiguracije agenta">
+<meta property="og:description" content="Svi ključevi hypha.yaml i conf.d: ključ, poslužitelj, oznake, dnevnici, procesi, mreža, provjere, integracije, SNMP, radnje, ažuriranja.">
+<meta property="og:url" content="https://hypha.s33d.fr/hr/docs/configuration/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentacija", "item": "https://hypha.s33d.fr/hr/docs/"}, {"@type": "ListItem", "position": 2, "name": "Referenca konfiguracije agenta", "item": "https://hypha.s33d.fr/hr/docs/configuration/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Preskoči na sadržaj</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hr/docs/" aria-current="page">Dokumentacija</a><a href="/hr/pricing/">Cjenik</a><a href="/hr/faq/" class="hide-sm">Česta pitanja</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HR</span><select data-langues aria-label="Jezik"><option value="/docs/configuration/" lang="fr">Français</option><option value="/en/docs/configuration/" lang="en">English</option><option value="/es/docs/configuration/" lang="es">Español</option><option value="/de/docs/configuration/" lang="de">Deutsch</option><option value="/it/docs/configuration/" lang="it">Italiano</option><option value="/pt/docs/configuration/" lang="pt">Português</option><option value="/pl/docs/configuration/" lang="pl">Polski</option><option value="/el/docs/configuration/" lang="el">Ελληνικά</option><option value="/ar/docs/configuration/" lang="ar">العربية</option><option value="/zh/docs/configuration/" lang="zh">中文</option><option value="/nl/docs/configuration/" lang="nl">Nederlands</option><option value="/sv/docs/configuration/" lang="sv">Svenska</option><option value="/nb/docs/configuration/" lang="nb">Norsk</option><option value="/cs/docs/configuration/" lang="cs">Čeština</option><option value="/hu/docs/configuration/" lang="hu">Magyar</option><option value="/ro/docs/configuration/" lang="ro">Română</option><option value="/sk/docs/configuration/" lang="sk">Slovenčina</option><option value="/hr/docs/configuration/" lang="hr" selected>Hrvatski</option><option value="/sl/docs/configuration/" lang="sl">Slovenščina</option><option value="/tr/docs/configuration/" lang="tr">Türkçe</option><option value="/ja/docs/configuration/" lang="ja">日本語</option><option value="/ko/docs/configuration/" lang="ko">한국어</option></select></label><a class="btn" href="/">Prijava</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Sadržaj dokumentacije</summary><h2>Početak rada</h2><ul><li><a href="/hr/docs/">Pregled</a></li><li><a href="/hr/docs/getting-started/">Početak rada</a></li><li><a href="/hr/docs/videos/">Videozapisi</a></li></ul><h2>Instalacija agenta</h2><ul><li><a href="/hr/docs/agent-linux/">Linux</a></li><li><a href="/hr/docs/agent-windows/">Windows</a></li><li><a href="/hr/docs/agent-docker/">Docker</a></li><li><a href="/hr/docs/kubernetes/">Kubernetes</a></li><li><a href="/hr/docs/configuration/" aria-current="page">Konfiguracija agenta</a></li><li><a href="/hr/docs/fleet/">Flota i ažuriranja</a></li></ul><h2>Integracije</h2><ul><li><a href="/hr/docs/integrations/">Sustav, web i pošta</a></li><li><a href="/hr/docs/databases/">Baze podataka</a></li><li><a href="/hr/docs/snmp/">SNMP</a></li><li><a href="/hr/docs/cloud/">Oblaci</a></li><li><a href="/hr/docs/virtualization/">Virtualizacija</a></li><li><a href="/hr/docs/generic-collection/">OpenMetrics, dodaci, syslog</a></li><li><a href="/hr/docs/syslog-devices/">Uređaji (syslog)</a></li><li><a href="/hr/docs/applications-and-services/">Aplikacije i servisi</a></li><li><a href="/hr/docs/prometheus-software/">Prometheus softver</a></li><li><a href="/hr/docs/windows/">Windows</a></li><li><a href="/hr/docs/ai-and-gpu/">AI i GPU</a></li><li><a href="/hr/docs/ci-forges-and-business-apps/">CI, forgeovi i poslovne aplikacije</a></li><li><a href="/hr/docs/self-hosted-apps/">Samostalno hostirane aplikacije</a></li><li><a href="/hr/docs/network-storage-backups/">Mreža, pohrana i sigurnosne kopije</a></li><li><a href="/hr/docs/boxes-and-defense/">Routeri i obrana</a></li></ul><h2>Promatranje</h2><ul><li><a href="/hr/docs/metrics/">Metrike i nadzorne ploče</a></li><li><a href="/hr/docs/logs/">Dnevnici</a></li><li><a href="/hr/docs/traces/">Tragovi i OpenTelemetry</a></li><li><a href="/hr/docs/synthetics/">Sintetički testovi</a></li></ul><h2>Alarmi i djelovanje</h2><ul><li><a href="/hr/docs/monitors/">Monitori</a></li><li><a href="/hr/docs/alerts-and-channels/">Alarmi i kanali</a></li><li><a href="/hr/docs/downtimes/">Vremena nedostupnosti</a></li><li><a href="/hr/docs/incidents/">Incidenti</a></li><li><a href="/hr/docs/slos/">SLO</a></li><li><a href="/hr/docs/status-pages/">Stranice statusa</a></li><li><a href="/hr/docs/explain-and-repair/">Objašnjenje i popravak</a></li><li><a href="/hr/docs/mobile-app/">Mobilna aplikacija</a></li></ul><h2>Administracija</h2><ul><li><a href="/hr/docs/accounts-and-roles/">Računi i uloge</a></li><li><a href="/hr/docs/plans-and-billing/">Paketi i naplata</a></li><li><a href="/hr/docs/api/">API</a></li><li><a href="/hr/docs/self-hosting/">Vlastiti hosting</a></li><li><a href="/hr/docs/security/">Sigurnost</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hr/docs/">Dokumentacija</a> › Instalacija agenta</div><h1>Referenca konfiguracije agenta</h1><p class="lead">Jedna glavna datoteka, dodaci u conf.d i naredba koja sve provjerava prije restarta.</p><h2 id="gdje-se-nalazi-konfiguracija"><span id="where-the-configuration-lives" aria-hidden="true"></span>Gdje se nalazi konfiguracija<a class="anchor" href="#gdje-se-nalazi-konfiguracija" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Sustav</th><th>Glavna datoteka</th><th>Dodaci</th></tr></thead><tbody><tr><td>Linux</td><td><code>/etc/hypha/hypha.yaml</code> (600)</td><td><code>/etc/hypha/conf.d/*.yaml</code></td></tr><tr><td>Windows</td><td><code>C:\ProgramData\Hypha\hypha.yaml</code></td><td><code>C:\ProgramData\Hypha\conf.d\*.yaml</code></td></tr><tr><td>Docker</td><td><code>/etc/hypha/hypha.yaml</code> u spremniku</td><td>montirani <code>/etc/hypha/conf.d/</code></td></tr></tbody></table></div>
+<p>Pravila čitanja:</p>
+<ul><li>Datoteke <code>conf.d/*.yaml</code> čitaju se nakon glavne datoteke, abecednim redom, i spajaju se ključ po ključ: objekt se spaja, popis zamjenjuje popis, ključ koji nedostaje zadržava svoju vrijednost.</li><li>Varijable <code>HYPHA_API_KEY</code> i <code>HYPHA_URL</code> imaju prednost pred datotekama.</li><li>Nečitljiva ili nevaljana datoteka zaustavlja agenta: nikad napola pročitana konfiguracija. Nepoznat ključ samo je upozorenje.</li></ul>
+<p>Prije svakog restarta:</p>
+<pre><code class="language-bash">sudo hypha-agent check-config</code></pre>
+<p>Naredba prikazuje spojenu konfiguraciju sa skrivenim tajnama i za svaku pogrešku navodi izvornu datoteku.</p>
+<h2 id="op-i-klju-evi"><span id="general-keys" aria-hidden="true"></span>Opći ključevi<a class="anchor" href="#op-i-klju-evi" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Ključ</th><th>Zadano</th><th>Namjena</th></tr></thead><tbody><tr><td><code>api_key</code></td><td>(obvezan)</td><td>ključ za unos, <code>hph_</code> i 40 znakova</td></tr><tr><td><code>url</code></td><td><code>https://hypha.s33d.fr</code></td><td>poslužitelj za prihvat; vaša vlastita adresa pri vlastitom hostingu</td></tr><tr><td><code>hostname</code></td><td>naziv sustava</td><td>naziv hosta u HYPHA</td></tr><tr><td><code>tags</code></td><td><code>{}</code></td><td>oznake dodane svemu što agent šalje; ključevi <code>a-z 0-9 _ . - /</code></td></tr><tr><td><code>interval</code></td><td><code>15s</code></td><td>interval metrika i provjera (najmanje 1 s)</td></tr><tr><td><code>tls_skip_verify</code></td><td><code>false</code></td><td>provjeru certifikata isključite samo za vlastiti poslužitelj s internim certifikatom</td></tr><tr><td><code>proxy</code></td><td>(prazno)</td><td>HTTP proxy; prazno = varijable <code>HTTPS_PROXY</code> i <code>NO_PROXY</code></td></tr><tr><td><code>buffer.dir</code>, <code>buffer.max_mb</code></td><td><code>/var/lib/hypha/buffer</code>, <code>256</code></td><td>međuspremnik na disku za neuspjela slanja; najstariji iznad ograničenja se brišu</td></tr></tbody></table></div>
+<h2 id="dnevnici"><span id="logs" aria-hidden="true"></span>Dnevnici<a class="anchor" href="#dnevnici" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">logs:
+  enabled: true
+  journald: true                       # Linux: systemd journal
+  windows_eventlog: [System, Application]
+  files:
+    - {path: /var/log/nginx/*.log, service: nginx, source: nginx}
+    - {path: /srv/app/logs/*.json, service: shop}
+  exclude_patterns: [&quot;GET /health&quot;]    # regular expressions, lines never sent</code></pre>
+<p>JSON redak se dekodira: <code>message</code> ili <code>msg</code> postaje poruka, <code>level</code> ili <code>severity</code> status, ostalo ide u atribute. Poruka se skraćuje na 32 KiB. Za smanjenje količine na strani poslužitelja pogledajte i <a href="/hr/docs/logs/#exclusion-filters-and-sampling">filtre isključivanja</a>.</p>
+<h2 id="procesi-mre-a-spremnici"><span id="processes-network-containers" aria-hidden="true"></span>Procesi, mreža, spremnici<a class="anchor" href="#procesi-mre-a-spremnici" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">processes:
+  enabled: true
+  include: [&quot;^java&quot;, &quot;gunicorn&quot;]   # always collected, on top of the top 30 by CPU and by memory
+network:
+  enabled: true
+  # exclude_interfaces: [lo, &quot;docker*&quot;, &quot;veth*&quot;, &quot;br-*&quot;, &quot;virbr*&quot;, &quot;cali*&quot;, &quot;flannel*&quot;, &quot;cni*&quot;]
+containers:
+  enabled: auto                     # auto = if /var/run/docker.sock exists</code></pre>
+<h2 id="provjere"><span id="checks" aria-hidden="true"></span>Provjere<a class="anchor" href="#provjere" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">checks:
+  systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
+  windows_services: [W3SVC]         # followed; a stopped automatic service is reported
+  windows_services_exclude: [&quot;^Veeam&quot;]
+  windows_auto_services: auto       # auto, always, never
+  http:
+    - {name: site, url: &quot;https://example.com/&quot;, expect_status: 200, timeout: 5s}
+  tcp:
+    - {name: db, address: &quot;192.0.2.5:5432&quot;, timeout: 3s}
+  processes:
+    - {name: nginx}
+    - {name: gunicorn, match: contains, min: 2}
+    - {name: &quot;^php-fpm[0-9.]*$&quot;, match: regex, min: 1, max: 1}</code></pre>
+<p>HTTP i TCP provjere polaze s hosta: vide interne adrese. Za zakazane testove s poviješću i tvrdnjama pogledajte <a href="/hr/docs/synthetics/">sintetičke testove</a>.</p>
+<h2 id="integracije"><span id="integrations" aria-hidden="true"></span>Integracije<a class="anchor" href="#integracije" aria-hidden="true">#</a></h2>
+<p>Svaka se integracija uključuje sama kad se otkrije njezin softver (<code>enabled: auto</code>), ili se nameće (<code>true</code>) odnosno isključuje (<code>false</code>). Njezino se stanje vidi u <strong>Postavke › Agenti</strong>: ok, odsutna, onemogućena ili naišla pogreška. Svaka je opisana na stranicama <a href="/hr/docs/integrations/">Integracije</a>, <a href="/hr/docs/databases/">Baze podataka</a>, <a href="/hr/docs/snmp/">SNMP</a>, <a href="/hr/docs/cloud/">Oblaci</a>, <a href="/hr/docs/virtualization/">Virtualizacija</a>, <a href="/hr/docs/kubernetes/">Kubernetes</a>, <a href="/hr/docs/ai-and-gpu/">Umjetna inteligencija i GPU</a> i <a href="/hr/docs/generic-collection/">Generičko prikupljanje</a> (<code>integrations.openmetrics</code>, <code>integrations.plugins</code>: popisi koji se zbrajaju i preko datoteka <code>conf.d</code>).</p>
+<h3 id="vi-e-instanci"><span id="several-instances" aria-hidden="true"></span>Više instanci<a class="anchor" href="#vi-e-instanci" aria-hidden="true">#</a></h3>
+<p>Za čitanje više ciljeva jedne integracije (ovhcloud, mysql, redis, memcached, rabbitmq, mongodb, opensearch, kubernetes, libvirt, proxmox, aws, scaleway, azure, gcp, ollama, phpfpm, varnish, squid, lighttpd, supervisord, pgbouncer, proxysql, clickhouse, couchdb, couchbase, zookeeper, ceph, openldap, powerdns, powerdns_recursor, keycloak, nexus, harbor, fluentd, wazuh, suricata) zadajte popis <code>instances</code>. Svaki unos ima <code>name</code> (mala slova, znamenke, <code>-</code> i <code>_</code>), polazi od zadanih vrijednosti integracije i zbraja se preko datoteka <code>conf.d</code>. Njegovi podaci nose oznaku <code>instance_name</code>.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    instances:
+      - {name: sessions, address: &quot;127.0.0.1:6379&quot;}
+      - {name: queue, address: &quot;127.0.0.1:6380&quot;, password: &quot;…&quot;}</code></pre>
+<h2 id="metrike-aplikacija-i-tragovi"><span id="application-metrics-and-traces" aria-hidden="true"></span>Metrike aplikacija i tragovi<a class="anchor" href="#metrike-aplikacija-i-tragovi" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">statsd:
+  enabled: true
+  listen: 127.0.0.1:8125     # DogStatsD format: name:value|g|c|ms|h|s|#tag:value
+otlp:
+  enabled: false
+  listen: 127.0.0.1:4318     # OTLP/HTTP: the agent relays to HYPHA, adding the key</code></pre>
+<p>Slušanje izvan loopbacka izaziva upozorenje: otvara port prema mreži.</p>
+<p>Prijem syslog (<code>syslog:</code>, prema zadanim postavkama isključen) opisan je u <a href="/hr/docs/generic-collection/#syslog-reception">Generičkom prikupljanju</a>.</p>
+<h2 id="kontrolni-kanal-a-uriranja-radnje"><span id="control-channel-updates-actions" aria-hidden="true"></span>Kontrolni kanal, ažuriranja, radnje<a class="anchor" href="#kontrolni-kanal-a-uriranja-radnje" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">control:
+  enabled: true
+  interval: 30s            # the agent polls the server; no port open on the host
+auto_update: false         # follow the target version set in Settings › Agents
+actions:
+  enabled: false
+  allow: [restart_service, start_service, stop_service]   # also: run_script, update_agent
+  services: [&quot;*&quot;]
+  deny_services: [&quot;sshd*&quot;, &quot;ssh*&quot;, &quot;hypha-agent*&quot;, &quot;systemd-*&quot;]
+  scripts:
+    clear-cache: /etc/hypha/scripts/clear-cache.sh
+  timeout: 120s
+synthetics:
+  enabled: false           # private synthetic test location
+  max_concurrent: 4
+inventory:
+  enabled: true
+  interval: 6h
+  packages: true</code></pre>
+<p>Radnje su prema zadanim postavkama isključene. Servis samog agenta nikad se ne dira, bez obzira na popis. Imenovana skripta mora imati apsolutnu putanju, pripadati korisniku root i ne smije biti zapisiva ni za grupu ni za ostale; pokreće se bez argumenata, a njezin je izlaz ograničen na 64 KiB. Pogledajte <a href="/hr/docs/explain-and-repair/">Objašnjenje i popravak</a> i <a href="/hr/docs/fleet/">Flota i ažuriranja</a>.</p>
+<h2 id="snmp">SNMP<a class="anchor" href="#snmp" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+  traps: {enabled: false, listen: &quot;0.0.0.0:162&quot;, community: public}</code></pre>
+<p>Verzije, profili i postavke SNMPv3 nalaze se na stranici <a href="/hr/docs/snmp/">SNMP</a>. SNMP tajne ostaju u konfiguraciji agenta: nikad ne idu na poslužitelj.</p><p class="updated">Ažurirano: 20. studenoga 2026.</p><nav class="pager" aria-label="pages"><a href="/hr/docs/kubernetes/"><small>Prethodno</small>Kubernetes</a><a href="/hr/docs/fleet/" style="text-align:right"><small>Sljedeće</small>Flota i ažuriranja</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, proizvod tvrtke S33D. Usluga se nalazi u Francuskoj, na vlastitoj infrastrukturi tvrtke S33D.</span><a href="/hr/docs/" aria-current="page">Dokumentacija</a><a href="/hr/pricing/">Cjenik</a><a href="/hr/faq/">Česta pitanja</a><a href="/hr/legal-notice/">Pravna napomena</a><a href="/hr/terms/">Uvjeti prodaje</a><a href="/hr/privacy/">Privatnost</a><a href="#" data-s33d-cookies hidden>Kolačići</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopiraj",d="Kopirano";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

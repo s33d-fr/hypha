@@ -316,3 +316,11 @@ a.acc-pastille:hover { border-color: var(--azur-300); color: var(--azur-700) !im
 :root[lang="zh"] .acc { --titre: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; --corps: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; }
 [lang="ar"] .acc-titre, [lang="zh"] .acc-titre { letter-spacing: 0 !important; line-height: 1.25 !important; }
 [lang="ar"] .acc-surtitre, [lang="zh"] .acc-surtitre { letter-spacing: .02em; }
+:root[lang="ja"] .acc { --titre: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; --corps: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; }
+:root[lang="ko"] .acc { --titre: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; --corps: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+[lang="ja"] .acc-titre, [lang="ko"] .acc-titre { letter-spacing: 0 !important; line-height: 1.25 !important; }
+[lang="ja"] .acc-surtitre, [lang="ko"] .acc-surtitre { letter-spacing: .02em; }
+/* Japonais : titres coupés entre les groupes de mots, jamais au milieu d'un mot. */
+[lang="ja"] .acc-titre, [lang="ja"] .acc-section h2, [lang="ja"] .acc-bandeau h2, [lang="ja"] .acc-btn { word-break: auto-phrase; }
+/* Écran étroit : un libellé de bouton trop long pour la ligne passe à la ligne (hongrois, japonais…) au lieu de déborder. */
+@media (max-width: 520px) { .acc-btn { white-space: normal; text-align: center; line-height: 1.2; max-width: 100%; } }

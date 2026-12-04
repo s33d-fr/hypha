@@ -91,7 +91,10 @@ func TestParseSums(t *testing.T) {
 	if n, _ := AssetName("windows", "amd64"); n != "hypha-agent-windows-amd64.exe" {
 		t.Fatal(n)
 	}
-	if _, err := AssetName("darwin", "arm64"); err == nil {
+	if n, _ := AssetName("darwin", "arm64"); n != "hypha-agent-darwin-arm64" {
+		t.Fatal(n)
+	}
+	if _, err := AssetName("freebsd", "amd64"); err == nil {
 		t.Fatal("plateforme sans binaire acceptée")
 	}
 	if v := ParseVersionOutput("hypha-agent 0.4.0 (linux/amd64, go1.26)\n"); v != "0.4.0" {

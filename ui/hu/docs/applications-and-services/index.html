@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hu" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alkalmazások és szolgáltatások: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph… · HYPHA</title>
+<meta name="description" content="Dedikált HYPHA-ügynöksondák PHP-FPM-hez, Gunicornhoz, Varnishhez, Squidhez, Lighttpd-hez, Supervisorhoz, Fluentdhez, PowerDNS-hez (autoritatív szerver és Recursor), OpenLDAP-hoz, Keycloakhoz, Sonatype Nexushoz, Harborhoz, ZooKeeperhez és Cephhez: beállítások, jogosultságok, metrikák és ellenőrzések.">
+<link rel="canonical" href="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/applications-and-services/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/applications-and-services/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/applications-and-services/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/applications-and-services/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/applications-and-services/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Alkalmazások és szolgáltatások: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…">
+<meta property="og:description" content="Dedikált HYPHA-ügynöksondák PHP-FPM-hez, Gunicornhoz, Varnishhez, Squidhez, Lighttpd-hez, Supervisorhoz, Fluentdhez, PowerDNS-hez (autoritatív szerver és Recursor), OpenLDAP-hoz, Keycloakhoz, Sonatype Nexushoz, Harborhoz, ZooKeeperhez és Cephhez: beállítások, jogosultságok, metrikák és ellenőrzések.">
+<meta property="og:url" content="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentáció", "item": "https://hypha.s33d.fr/hu/docs/"}, {"@type": "ListItem", "position": 2, "name": "Alkalmazások és szolgáltatások: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…", "item": "https://hypha.s33d.fr/hu/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Ugrás a tartalomhoz</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/" class="hide-sm">GYIK</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HU</span><select data-langues aria-label="Nyelv"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it">Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar">العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option><option value="/nl/docs/applications-and-services/" lang="nl">Nederlands</option><option value="/sv/docs/applications-and-services/" lang="sv">Svenska</option><option value="/nb/docs/applications-and-services/" lang="nb">Norsk</option><option value="/cs/docs/applications-and-services/" lang="cs">Čeština</option><option value="/hu/docs/applications-and-services/" lang="hu" selected>Magyar</option><option value="/ro/docs/applications-and-services/" lang="ro">Română</option><option value="/sk/docs/applications-and-services/" lang="sk">Slovenčina</option><option value="/hr/docs/applications-and-services/" lang="hr">Hrvatski</option><option value="/sl/docs/applications-and-services/" lang="sl">Slovenščina</option><option value="/tr/docs/applications-and-services/" lang="tr">Türkçe</option><option value="/ja/docs/applications-and-services/" lang="ja">日本語</option><option value="/ko/docs/applications-and-services/" lang="ko">한국어</option></select></label><a class="btn" href="/">Bejelentkezés</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>A dokumentáció tartalomjegyzéke</summary><h2>Első lépések</h2><ul><li><a href="/hu/docs/">Áttekintés</a></li><li><a href="/hu/docs/getting-started/">Első lépések</a></li><li><a href="/hu/docs/videos/">Videók</a></li></ul><h2>Az ügynök telepítése</h2><ul><li><a href="/hu/docs/agent-linux/">Linux</a></li><li><a href="/hu/docs/agent-windows/">Windows</a></li><li><a href="/hu/docs/agent-docker/">Docker</a></li><li><a href="/hu/docs/kubernetes/">Kubernetes</a></li><li><a href="/hu/docs/configuration/">Az ügynök konfigurációja</a></li><li><a href="/hu/docs/fleet/">Géppark és frissítések</a></li></ul><h2>Integrációk</h2><ul><li><a href="/hu/docs/integrations/">Rendszer, web és levelezés</a></li><li><a href="/hu/docs/databases/">Adatbázisok</a></li><li><a href="/hu/docs/snmp/">SNMP</a></li><li><a href="/hu/docs/cloud/">Felhők</a></li><li><a href="/hu/docs/virtualization/">Virtualizáció</a></li><li><a href="/hu/docs/generic-collection/">OpenMetrics, pluginek, syslog</a></li><li><a href="/hu/docs/syslog-devices/">Eszközök (syslog)</a></li><li><a href="/hu/docs/applications-and-services/" aria-current="page">Alkalmazások és szolgáltatások</a></li><li><a href="/hu/docs/prometheus-software/">Prometheus-szoftverek</a></li><li><a href="/hu/docs/windows/">Windows</a></li><li><a href="/hu/docs/ai-and-gpu/">MI és GPU</a></li><li><a href="/hu/docs/ci-forges-and-business-apps/">CI, forge-ok és üzleti alkalmazások</a></li><li><a href="/hu/docs/self-hosted-apps/">Saját üzemeltetésű alkalmazások</a></li><li><a href="/hu/docs/network-storage-backups/">Hálózat, tárolás és mentések</a></li><li><a href="/hu/docs/boxes-and-defense/">Routerek és védelem</a></li></ul><h2>Megfigyelés</h2><ul><li><a href="/hu/docs/metrics/">Metrikák és irányítópultok</a></li><li><a href="/hu/docs/logs/">Naplók</a></li><li><a href="/hu/docs/traces/">Nyomkövetések és OpenTelemetry</a></li><li><a href="/hu/docs/synthetics/">Szintetikus tesztek</a></li></ul><h2>Riasztás és beavatkozás</h2><ul><li><a href="/hu/docs/monitors/">Monitorok</a></li><li><a href="/hu/docs/alerts-and-channels/">Riasztások és csatornák</a></li><li><a href="/hu/docs/downtimes/">Leállások</a></li><li><a href="/hu/docs/incidents/">Incidensek</a></li><li><a href="/hu/docs/slos/">SLO-k</a></li><li><a href="/hu/docs/status-pages/">Állapotoldalak</a></li><li><a href="/hu/docs/explain-and-repair/">Magyarázat és javítás</a></li><li><a href="/hu/docs/mobile-app/">Mobilalkalmazás</a></li></ul><h2>Adminisztráció</h2><ul><li><a href="/hu/docs/accounts-and-roles/">Fiókok és szerepek</a></li><li><a href="/hu/docs/plans-and-billing/">Csomagok és számlázás</a></li><li><a href="/hu/docs/api/">API</a></li><li><a href="/hu/docs/self-hosting/">Saját üzemeltetés</a></li><li><a href="/hu/docs/security/">Biztonság</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hu/docs/">Dokumentáció</a> › Integrációk</div><h1>Alkalmazások és szolgáltatások: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…</h1><p class="lead">Minden szoftvert a saját natív felületén keresztül olvasunk (állapotoldal, admin socket, statisztikaparancs, REST API), csak olvasási joggal.</p><h2 id="alapelv"><span id="principle" aria-hidden="true"></span>Alapelv<a class="anchor" href="#alapelv" aria-hidden="true">#</a></h2>
+<p>Ezek a sondák ugyanazokat a szabályokat követik, mint a többi integráció (<a href="/hu/docs/integrations/">Rendszer, web és levelezés</a>): <code>auto</code> módban az a sonda, amelynek a szoftvere a szokásos címén válaszol, magától bekapcsol; azok, amelyekhez fiók, kulcs vagy alapértelmezés nélküli cím kell, csak akkor indulnak el, ha megkapják. Miután a szoftvert egyszer láttuk, a <code>&lt;name&gt;.can_connect</code> ellenőrzése kritikus lesz, ha nem válaszol többé. A kumulatív számlálók intervallumonkénti különbségekké alakulnak. Egy sonda több célpontját az <code>instances</code> kulccsal adod meg (<a href="/hu/docs/configuration/">Konfiguráció</a>).</p>
+<p>Minden sondához tartoznak <a href="/hu/docs/monitors/">monitorsablonok</a> és egy kész irányítópult (<strong>Irányítópultok › Katalógus</strong>).</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>Az ügynök közvetlenül FastCGI-n beszél a pool socketjével, és kiolvassa az állapotoldalát: a webszerveren nem kell megnyitni semmilyen oldalt. Beállítások nélkül minden <code>/run/php/php*-fpm.sock</code> vagy <code>/run/php-fpm/*.sock</code> socketet beolvas, socketenként egy poolt. Az egyes poolok konfigurációjában:</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>Metrikák (<code>pool</code> címke): aktív, tétlen és összes folyamat, foglaltsági arány (<code>php_fpm.processes.usage</code>), figyelési sor (<code>php_fpm.listen_queue.size</code>), elfogadott és lassú kérések, a <code>pm.max_children</code> korlát elérése (<code>php_fpm.processes.max_reached</code>). Ellenőrzések: <code>php_fpm.can_connect</code> és <code>php_fpm.can_ping</code>. Az a pool, amelyhez nem találunk állapotoldalt, „inactive” marad (a <code>hypha-agent status</code> ezt jelzi), riasztás nélkül.</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>Az ügynök a <code>/proc</code>-ban ismeri fel a Gunicorn masterfolyamatokat (a címük <code>gunicorn: master [name]</code>, ha a setproctitle telepítve van, különben a parancssor <code>--name</code> kapcsolója vagy WSGI-modulja), és megszámolja a workereiket, foglaltként vagy tétlenként (<code>gunicorn.worker_processes</code>, <code>app</code> és <code>state</code> címke). Ellenőrzés: <code>gunicorn.is_running</code>, kritikus, ha egy már látott (vagy az <code>apps</code> között felsorolt) alkalmazásnak nincs masterje vagy nem maradt workere.</p>
+<p>A kéréseket a Gunicorn natív StatsD-je adja, az ügynök fogadja őket:</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>A Gunicorn StatsD-metrikái: <code>gunicorn.requests</code>, <code>gunicorn.request.duration</code>, <code>gunicorn.request.status.&lt;code&gt;</code>, <code>gunicorn.workers</code>, <code>gunicorn.log.error</code>.</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code> (a Varnish 6.5 és újabb, valamint a korábbi kimeneti formák), a backendek állapota pedig a <code>varnishadm backend.list -j</code> parancson át. Konténerben futó vagy elnevezett példányú Varnishhez:</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>Metrikák: klienskérések, cache-találatok, passzok és elvétések, találati arány (<code>varnish.cache_hit_rate</code>), objektumok, lejáratok és kiszorítások (<code>varnish.n_lru_nuked</code>), eldobott munkamenetek, workerszálak, kapcsolatok, kérések és hibák backendenként, használt és szabad tárhely. Backendenként egy <code>varnish.backend_healthy</code> ellenőrzés (kritikus, ha a backend megbukik a próbákon). Ha nincs hozzáférésed a <code>varnishadm</code> titkához, a backendek állapotát nem olvassuk, a többi megy tovább.</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>A Squid a saját portján kiszolgált cache manager oldalak (<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code> és <code>info</code>); magáról a gépről az alapértelmezett konfiguráció (<code>http_access allow localhost manager</code>) elég. A <code>cachemgr_passwd</code> értékét <code>password</code> néven add meg.</p>
+<p>Metrikák: klienskérések, találatok, hibák, a kliensekkel és a szerverekkel cserélt KiB, találati arány (<code>squid.cachemgr.client_http.hit_rate</code>), megszakított kérések, kliensek, használt és maximális fájlleírók, tárhely.</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p>A <code>mod_status</code> oldal (<code>status.status-url = &quot;/server-status&quot;</code>), <code>?auto</code> formában olvasva. Mivel a gazdagép 80-as portja általában az Apache-é vagy az nginxé, a címet meg kell adni:</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>Metrikák: kérések és bájtok (összesen, másodpercenként), aktív és tétlen kapcsolatok, üzemidő.</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>A Supervisor XML-RPC API-ja, a <code>[unix_http_server]</code> Unix socketjén át (magától megtalálja a <code>/run/supervisor.sock</code>, <code>/var/run/supervisor.sock</code>… helyen) vagy az <code>[inet_http_server]</code> szakaszon át (<code>url: http://127.0.0.1:9001/RPC2</code>, <code>username</code>, <code>password</code>). A <code>/tmp</code> alatti socketet az ügynök nem látja (a systemd-egység <code>PrivateTmp</code> beállítása miatt): tedd a <code>/run</code> alá.</p>
+<p>Programonként egy <code>supervisord.process.status</code> ellenőrzés: RUNNING OK, STARTING UNKNOWN, STOPPED figyelmeztetés, FATAL, EXITED és BACKOFF kritikus, az okkal, amelyet a Supervisor megad. Metrikák: programok állapotonként, mindegyik üzemideje.</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>A Fluentd <code>monitor_agent</code> pluginja:</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>Pluginenként (<code>plugin_id</code>, <code>type</code>, <code>plugin_category</code> címke): sorban álló chunkok és bájtok, szabad pufferterület (<code>fluentd.buffer_available_buffer_space_ratios</code>), újrapróbálkozások, kibocsátott és kiírt rekordok, visszagörgetések, lassú flushek. Nevezd el az összes plugint (<code>@id</code>): enélkül az azonosítója a Fluentd minden újraindításakor megváltozik.</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>A beépített webszerver API-ja, az API-kulccsal (<code>webserver=yes</code>, <code>api=yes</code>, <code>api-key=…</code>). Két sonda: <code>powerdns</code> (autoritatív szerver, 8081-es port) és <code>powerdns_recursor</code> (8082-es port).</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>Autoritatív szerver: UDP- és TCP-lekérdezések, válaszok, késleltetés, csomag- és lekérdezés-gyorsítótárak (találati arány), SERVFAIL, időtúllépések, sérült csomagok, sor, aláírások. Recursor: kérdések, kimenő lekérdezések, válaszok késleltetési sáv szerint, gyorsítótárak és találati arány, SERVFAIL, NXDOMAIN, időtúllépések, párhuzamos lekérdezések, késleltetés. Ellenőrzések: <code>powerdns.authoritative.security_status</code> és <code>powerdns.recursor.security_status</code>: figyelmeztetés, ha a PowerDNS frissítést javasol, kritikus, ha a verzió sebezhető.</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>A slapd <code>cn=Monitor</code> adatbázisa: kapcsolatok, megkezdett és befejezett műveletek típusonként, elküldött bájtok és bejegyzések, szálak (<code>openldap.threads</code>, <code>status</code> címke), olvasásra és írásra várakozók, üzemidő. A <code>monitor</code> adatbázist deklarálni kell a slapdban, olvasási joggal az ügynök fiókjának:</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>Az állapot a management porton (<code>KC_HEALTH_ENABLED=true</code>, <code>/health/ready</code>, az adatbázissal együtt), a munkamenetek pedig az admin API-n át érhetők el. A munkamenetekhez a <code>master</code> realm egy bizalmas kliensre van szükség „Service accounts roles” beállítással, amelynek szolgáltatásfiókja megkapja a <code>view-realm</code> és a <code>view-users</code> jogot minden beolvasott realm <code>&lt;realm&gt;-realm</code> kliensén:</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>Metrikák: <code>keycloak.health.ready</code>, aktív és offline munkamenetek realmenként és kliensenként, felhasználók realmenként. Ellenőrzések: <code>keycloak.can_connect</code> (DOWN: kritikus, a hibázó ellenőrzésekkel) és <code>keycloak.admin_api</code>. A Keycloak JVM- és HTTP-metrikái csak Prometheus formátumban érhetők el (<code>/metrics</code>): olvasd őket az <a href="/hu/docs/generic-collection/">OpenMetrics-olvasóval</a>.</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>REST API: a rendelkezésre állás (<code>/service/rest/v1/status</code>) és az írhatóság (<code>nexus.writable</code>, kritikus, ha csak olvasható) fiók nélkül is elérhető; olyan fiókkal, amelynek szerepe tartalmazza az <code>nx-metrics-all</code> és az <code>nx-blobstores-read</code> jogot: a rendszer egészségügyi ellenőrzései (<code>nexus.health</code>, figyelmeztetés a hibázó ellenőrzések nevével), JVM-heap, szálak, HTTP-kérések és -válaszok osztályonként, késleltetés, a blobtárolók mérete és szabad helye.</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0: minden komponens (<code>harbor.component</code>, fiók nélkül) és az egész (<code>harbor.status</code>) állapota, verzió és a csak olvasható jelző; rendszergazdai fiókkal: projektek, repók, felhasznált tárhely, a registry lemeze (<code>harbor.disk.usage</code>).</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p>Az <code>mntr</code> és <code>ruok</code> négybetűs parancsok a <code>127.0.0.1:2181</code> címen. A ZooKeeper 3.5 óta fel kell őket sorolni a <code>4lw.commands.whitelist=mntr,ruok,srvr</code> beállításban (a hivatalos Docker-képben <code>ZOO_4LW_COMMANDS_WHITELIST</code>). Metrikák: késleltetések, függő kérések, kapcsolatok, znode-ok, watchek, ephemeralok, adatméret, fájlleírók, followerek és szinkronban lévő followerek (a leaderen), csomagok, szerep (<code>zookeeper.server_state</code>). Ellenőrzések: <code>zookeeper.can_connect</code> és <code>zookeeper.ruok</code>.</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p>A <code>ceph status</code> és a <code>ceph df</code> JSON-ként, egy fürtcsomóponton, ahol megvan a <code>ceph</code> eszköz és egy olvasható keyring; auto módban csak akkor, ha létezik az <code>/etc/ceph/ceph.conf</code>. Elég egy csak olvasási jogú kliens (<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>):</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>Metrikák (<code>ceph_fsid</code> címke): monitorok és kvórum, up és in állapotú OSD-k, placement groupok állapotonként és az active+clean arány, kapacitás és használat, átbocsátás és műveletek, az egyes poolok használata és szabad helye. Ellenőrzés: <code>ceph.overall_status</code>: a HEALTH_WARN figyelmeztetésként, a HEALTH_ERR kritikusként jelenik meg, a nem némított egészségügyi ellenőrzésekkel. Fürtönként egy ügynök elég.</p><p class="updated">Frissítve: 2026. november 20.</p><nav class="pager" aria-label="pages"><a href="/hu/docs/syslog-devices/"><small>Előző</small>Eszközök (syslog)</a><a href="/hu/docs/prometheus-software/" style="text-align:right"><small>Következő</small>Prometheus-szoftverek</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · A HYPHA az S33D terméke. A szolgáltatás Franciaországban fut, az S33D saját infrastruktúráján.</span><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/">GYIK</a><a href="/hu/legal-notice/">Jogi nyilatkozat</a><a href="/hu/terms/">Értékesítési feltételek</a><a href="/hu/privacy/">Adatvédelem</a><a href="#" data-s33d-cookies hidden>Sütik</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="M\u00e1sol\u00e1s",d="M\u00e1solva";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

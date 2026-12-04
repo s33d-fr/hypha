@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplikacije i servisi: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph… · HYPHA</title>
+<meta name="description" content="Namjenske sonde HYPHA agenta za PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (autoritativni poslužitelj i Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper i Ceph: postavke, dopuštenja, metrike i provjere.">
+<link rel="canonical" href="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/applications-and-services/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/applications-and-services/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/applications-and-services/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/applications-and-services/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/applications-and-services/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Aplikacije i servisi: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…">
+<meta property="og:description" content="Namjenske sonde HYPHA agenta za PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (autoritativni poslužitelj i Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper i Ceph: postavke, dopuštenja, metrike i provjere.">
+<meta property="og:url" content="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentacija", "item": "https://hypha.s33d.fr/hr/docs/"}, {"@type": "ListItem", "position": 2, "name": "Aplikacije i servisi: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…", "item": "https://hypha.s33d.fr/hr/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Preskoči na sadržaj</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hr/docs/" aria-current="page">Dokumentacija</a><a href="/hr/pricing/">Cjenik</a><a href="/hr/faq/" class="hide-sm">Česta pitanja</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HR</span><select data-langues aria-label="Jezik"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it">Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar">العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option><option value="/nl/docs/applications-and-services/" lang="nl">Nederlands</option><option value="/sv/docs/applications-and-services/" lang="sv">Svenska</option><option value="/nb/docs/applications-and-services/" lang="nb">Norsk</option><option value="/cs/docs/applications-and-services/" lang="cs">Čeština</option><option value="/hu/docs/applications-and-services/" lang="hu">Magyar</option><option value="/ro/docs/applications-and-services/" lang="ro">Română</option><option value="/sk/docs/applications-and-services/" lang="sk">Slovenčina</option><option value="/hr/docs/applications-and-services/" lang="hr" selected>Hrvatski</option><option value="/sl/docs/applications-and-services/" lang="sl">Slovenščina</option><option value="/tr/docs/applications-and-services/" lang="tr">Türkçe</option><option value="/ja/docs/applications-and-services/" lang="ja">日本語</option><option value="/ko/docs/applications-and-services/" lang="ko">한국어</option></select></label><a class="btn" href="/">Prijava</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Sadržaj dokumentacije</summary><h2>Početak rada</h2><ul><li><a href="/hr/docs/">Pregled</a></li><li><a href="/hr/docs/getting-started/">Početak rada</a></li><li><a href="/hr/docs/videos/">Videozapisi</a></li></ul><h2>Instalacija agenta</h2><ul><li><a href="/hr/docs/agent-linux/">Linux</a></li><li><a href="/hr/docs/agent-windows/">Windows</a></li><li><a href="/hr/docs/agent-docker/">Docker</a></li><li><a href="/hr/docs/kubernetes/">Kubernetes</a></li><li><a href="/hr/docs/configuration/">Konfiguracija agenta</a></li><li><a href="/hr/docs/fleet/">Flota i ažuriranja</a></li></ul><h2>Integracije</h2><ul><li><a href="/hr/docs/integrations/">Sustav, web i pošta</a></li><li><a href="/hr/docs/databases/">Baze podataka</a></li><li><a href="/hr/docs/snmp/">SNMP</a></li><li><a href="/hr/docs/cloud/">Oblaci</a></li><li><a href="/hr/docs/virtualization/">Virtualizacija</a></li><li><a href="/hr/docs/generic-collection/">OpenMetrics, dodaci, syslog</a></li><li><a href="/hr/docs/syslog-devices/">Uređaji (syslog)</a></li><li><a href="/hr/docs/applications-and-services/" aria-current="page">Aplikacije i servisi</a></li><li><a href="/hr/docs/prometheus-software/">Prometheus softver</a></li><li><a href="/hr/docs/windows/">Windows</a></li><li><a href="/hr/docs/ai-and-gpu/">AI i GPU</a></li><li><a href="/hr/docs/ci-forges-and-business-apps/">CI, forgeovi i poslovne aplikacije</a></li><li><a href="/hr/docs/self-hosted-apps/">Samostalno hostirane aplikacije</a></li><li><a href="/hr/docs/network-storage-backups/">Mreža, pohrana i sigurnosne kopije</a></li><li><a href="/hr/docs/boxes-and-defense/">Routeri i obrana</a></li></ul><h2>Promatranje</h2><ul><li><a href="/hr/docs/metrics/">Metrike i nadzorne ploče</a></li><li><a href="/hr/docs/logs/">Dnevnici</a></li><li><a href="/hr/docs/traces/">Tragovi i OpenTelemetry</a></li><li><a href="/hr/docs/synthetics/">Sintetički testovi</a></li></ul><h2>Alarmi i djelovanje</h2><ul><li><a href="/hr/docs/monitors/">Monitori</a></li><li><a href="/hr/docs/alerts-and-channels/">Alarmi i kanali</a></li><li><a href="/hr/docs/downtimes/">Vremena nedostupnosti</a></li><li><a href="/hr/docs/incidents/">Incidenti</a></li><li><a href="/hr/docs/slos/">SLO</a></li><li><a href="/hr/docs/status-pages/">Stranice statusa</a></li><li><a href="/hr/docs/explain-and-repair/">Objašnjenje i popravak</a></li><li><a href="/hr/docs/mobile-app/">Mobilna aplikacija</a></li></ul><h2>Administracija</h2><ul><li><a href="/hr/docs/accounts-and-roles/">Računi i uloge</a></li><li><a href="/hr/docs/plans-and-billing/">Paketi i naplata</a></li><li><a href="/hr/docs/api/">API</a></li><li><a href="/hr/docs/self-hosting/">Vlastiti hosting</a></li><li><a href="/hr/docs/security/">Sigurnost</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hr/docs/">Dokumentacija</a> › Integracije</div><h1>Aplikacije i servisi: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…</h1><p class="lead">Svaki softver čita se kroz svoje izvorno sučelje (stranica statusa, administratorski socket, naredba za statistiku, REST API), samo za čitanje.</p><h2 id="na-elo"><span id="principle" aria-hidden="true"></span>Načelo<a class="anchor" href="#na-elo" aria-hidden="true">#</a></h2>
+<p>Te sonde slijede pravila drugih integracija (<a href="/hr/docs/integrations/">Sustav, web i pošta</a>): u načinu <code>auto</code> sonda čiji softver odgovara na uobičajenoj adresi uključuje se sama; one kojima treba račun, ključ ili adresa bez zadane vrijednosti pokreću se tek kad ih dobiju. Kad je softver jednom viđen, provjera <code>&lt;name&gt;.can_connect</code> postaje kritična ako prestane odgovarati. Kumulativni brojači postaju razlike po intervalu. Više ciljeva iste sonde deklarira se s <code>instances</code> (<a href="/hr/docs/configuration/">Konfiguracija</a>).</p>
+<p>Svaka sonda ima svoje <a href="/hr/docs/monitors/">predloške monitora</a> i gotovu nadzornu ploču (<strong>Nadzorne ploče › Katalog</strong>).</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>Agent govori FastCGI izravno sa socketom poola i čita njegovu stranicu statusa: nijednu stranicu ne treba otvarati na web poslužitelju. Bez postavki čita se svaki socket <code>/run/php/php*-fpm.sock</code> ili <code>/run/php-fpm/*.sock</code>, jedan pool po socketu. U konfiguraciji svakog poola:</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>Metrike (oznaka <code>pool</code>): aktivni, slobodni i ukupni procesi, udio zauzetosti (<code>php_fpm.processes.usage</code>), red slušanja (<code>php_fpm.listen_queue.size</code>), prihvaćeni i spori zahtjevi, dosegnuto ograničenje <code>pm.max_children</code> (<code>php_fpm.processes.max_reached</code>). Provjere <code>php_fpm.can_connect</code> i <code>php_fpm.can_ping</code>. Pool pronađen bez stranice statusa ostaje „neaktivan” (<code>hypha-agent status</code> to kaže), bez alarma.</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>Agent prepoznaje Gunicorn master procese u <code>/proc</code> (naslov <code>gunicorn: master [name]</code> ako je instaliran setproctitle, inače <code>--name</code> ili WSGI modul iz naredbenog retka) i broji njihove workere, zauzete ili slobodne (<code>gunicorn.worker_processes</code>, oznake <code>app</code> i <code>state</code>). Provjera <code>gunicorn.is_running</code>: kritična ako aplikacija koja je već viđena (ili navedena u <code>apps</code>) nema više master procesa ili workera.</p>
+<p>Zahtjevi dolaze iz izvornog StatsD-a Gunicorna, a prima ih agent:</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>StatsD metrike Gunicorna: <code>gunicorn.requests</code>, <code>gunicorn.request.duration</code>, <code>gunicorn.request.status.&lt;code&gt;</code>, <code>gunicorn.workers</code>, <code>gunicorn.log.error</code>.</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code> (oblici Varnisha 6.5 i novijih te stariji) i zdravlje backenda preko <code>varnishadm backend.list -j</code>. Za Varnish u spremniku ili imenovanu instancu:</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>Metrike: zahtjevi klijenata, pogoci predmemorije, prolazi i promašaji, udio pogodaka (<code>varnish.cache_hit_rate</code>), objekti, istjecanja i izbacivanja (<code>varnish.n_lru_nuked</code>), odbačene sesije, radne niti, veze, zahtjevi i neuspjesi po backendu, iskorištena i slobodna pohrana. Jedna provjera <code>varnish.backend_healthy</code> po backendu (kritična kad ne prolazi svoje sonde). Bez pristupa tajni <code>varnishadm</code> zdravlje backenda se ne čita, a ostalo se nastavlja.</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>Stranice upravitelja predmemorije koje Squid poslužuje na vlastitom portu (<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code> i <code>info</code>); zadana konfiguracija (<code>http_access allow localhost manager</code>) dovoljna je s samog stroja. <code>cachemgr_passwd</code> zadaje se kao <code>password</code>.</p>
+<p>Metrike: zahtjevi klijenata, pogoci, pogreške, KiB razmijenjeni s klijentima i poslužiteljima, udio pogodaka (<code>squid.cachemgr.client_http.hit_rate</code>), prekinuti zahtjevi, klijenti, iskorišteni i maksimalni deskriptori datoteka, pohrana.</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p>Stranica <code>mod_status</code> (<code>status.status-url = &quot;/server-status&quot;</code>), čita se kao <code>?auto</code>. Budući da port 80 hosta obično pripada Apacheu ili nginxu, adresa se zadaje izričito:</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>Metrike: zahtjevi i bajtovi (ukupno, po sekundi), aktivne i neaktivne veze, vrijeme rada.</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>XML-RPC API Supervisora, preko Unix socketa <code>[unix_http_server]</code> (pronalazi se sam na <code>/run/supervisor.sock</code>, <code>/var/run/supervisor.sock</code>…) ili preko <code>[inet_http_server]</code> (<code>url: http://127.0.0.1:9001/RPC2</code>, <code>username</code>, <code>password</code>). Socket pod <code>/tmp</code> agentu je nevidljiv (<code>PrivateTmp</code> njegove systemd jedinice): stavite ga pod <code>/run</code>.</p>
+<p>Jedna provjera <code>supervisord.process.status</code> po programu: RUNNING OK, STARTING UNKNOWN, STOPPED upozorenje, FATAL, EXITED i BACKOFF kritično, s razlogom koji navodi Supervisor. Metrike: programi po stanju, vrijeme rada svakog.</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>Dodatak <code>monitor_agent</code> za Fluentd:</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>Po dodatku (oznake <code>plugin_id</code>, <code>type</code>, <code>plugin_category</code>): komadi i bajtovi u redu, slobodan prostor međuspremnika (<code>fluentd.buffer_available_buffer_space_ratios</code>), ponovni pokušaji, emitirani i zapisani zapisi, povrati, spora pražnjenja. Imenujte svaki dodatak (<code>@id</code>): bez toga se njegov identifikator mijenja pri svakom ponovnom pokretanju Fluentda.</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>API ugrađenog web poslužitelja, s API ključem (<code>webserver=yes</code>, <code>api=yes</code>, <code>api-key=…</code>). Dvije sonde: <code>powerdns</code> (autoritativni poslužitelj, port 8081) i <code>powerdns_recursor</code> (port 8082).</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>Autoritativni poslužitelj: UDP i TCP upiti, odgovori, latencija, predmemorije paketa i upita (udio pogodaka), SERVFAIL, istek vremena, oštećeni paketi, red, potpisi. Recursor: pitanja, odlazni upiti, odgovori po razredu latencije, predmemorije i udio pogodaka, SERVFAIL, NXDOMAIN, istek vremena, istodobni upiti, latencija. Provjere <code>powerdns.authoritative.security_status</code> i <code>powerdns.recursor.security_status</code>: upozorenje kad PowerDNS preporučuje nadogradnju, kritično kad je verzija ranjiva.</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>Baza <code>cn=Monitor</code> poslužitelja slapd: veze, pokrenute i dovršene operacije po vrsti, poslani bajtovi i unosi, niti (<code>openldap.threads</code>, oznaka <code>status</code>), čekači za čitanje i pisanje, vrijeme rada. Baza <code>monitor</code> mora biti deklarirana u slapd-u s pravom čitanja za račun agenta:</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>Zdravlje na upravljačkom portu (<code>KC_HEALTH_ENABLED=true</code>, <code>/health/ready</code>, baza podataka uključena) i sesije preko administratorskog API-ja. Za sesije: povjerljivi klijent realma <code>master</code> s „Service accounts roles”, čiji servisni račun ima <code>view-realm</code> i <code>view-users</code> klijenta <code>&lt;realm&gt;-realm</code> svakog realma koji se čita:</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>Metrike: <code>keycloak.health.ready</code>, aktivne i offline sesije po realmu i po klijentu, korisnici po realmu. Provjere <code>keycloak.can_connect</code> (DOWN: kritično, s neuspjelim provjerama) i <code>keycloak.admin_api</code>. JVM i HTTP metrike Keycloaka objavljuju se samo u formatu Prometheus (<code>/metrics</code>): čitajte ih <a href="/hr/docs/generic-collection/">OpenMetrics čitačem</a>.</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>REST API: dostupnost (<code>/service/rest/v1/status</code>) i mogućnost pisanja (<code>nexus.writable</code>, kritično kad je samo za čitanje) bez računa; s računom čija uloga ima <code>nx-metrics-all</code> i <code>nx-blobstores-read</code>: provjere zdravlja sustava (<code>nexus.health</code>, upozorenje s nazivima neuspjelih provjera), JVM heap, niti, HTTP zahtjevi i odgovori po klasi, latencija, veličina i slobodan prostor blob storeova.</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0: zdravlje svake komponente (<code>harbor.component</code>, račun nije potreban) i cjeline (<code>harbor.status</code>), verzija i oznaka samo za čitanje; s administratorskim računom: projekti, repozitoriji, potrošena pohrana, disk registra (<code>harbor.disk.usage</code>).</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p>Naredbe od četiri slova <code>mntr</code> i <code>ruok</code> na <code>127.0.0.1:2181</code>. Od ZooKeepera 3.5 moraju biti navedene u <code>4lw.commands.whitelist=mntr,ruok,srvr</code> (<code>ZOO_4LW_COMMANDS_WHITELIST</code> u službenoj Docker slici). Metrike: latencije, neobrađeni zahtjevi, veze, znodeovi, watchevi, efemerni čvorovi, veličina podataka, deskriptori datoteka, followeri i sinkronizirani followeri (na leaderu), paketi, uloga (<code>zookeeper.server_state</code>). Provjere <code>zookeeper.can_connect</code> i <code>zookeeper.ruok</code>.</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p><code>ceph status</code> i <code>ceph df</code> kao JSON, na čvoru klastera s alatom <code>ceph</code> i čitljivim keyringom; u načinu auto samo kad postoji <code>/etc/ceph/ceph.conf</code>. Dovoljan je klijent samo za čitanje (<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>):</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>Metrike (oznaka <code>ceph_fsid</code>): monitori i kvorum, OSD-ovi up i in, placement grupe po stanju i udio active+clean, kapacitet i iskorištenost, propusnost i operacije, iskorištenost i slobodan prostor svakog poola. Provjera <code>ceph.overall_status</code>: HEALTH_WARN kao upozorenje, HEALTH_ERR kao kritično, s neutišanim provjerama zdravlja. Dovoljan je jedan agent po klasteru.</p><p class="updated">Ažurirano: 20. studenoga 2026.</p><nav class="pager" aria-label="pages"><a href="/hr/docs/syslog-devices/"><small>Prethodno</small>Uređaji (syslog)</a><a href="/hr/docs/prometheus-software/" style="text-align:right"><small>Sljedeće</small>Prometheus softver</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, proizvod tvrtke S33D. Usluga se nalazi u Francuskoj, na vlastitoj infrastrukturi tvrtke S33D.</span><a href="/hr/docs/" aria-current="page">Dokumentacija</a><a href="/hr/pricing/">Cjenik</a><a href="/hr/faq/">Česta pitanja</a><a href="/hr/legal-notice/">Pravna napomena</a><a href="/hr/terms/">Uvjeti prodaje</a><a href="/hr/privacy/">Privatnost</a><a href="#" data-s33d-cookies hidden>Kolačići</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopiraj",d="Kopirano";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

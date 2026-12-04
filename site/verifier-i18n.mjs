@@ -5,11 +5,13 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const lang = process.argv[2];
-if (!lang) { console.error('langue attendue (es, de, it, pt, ar, zh)'); process.exit(2); }
+if (!lang) { console.error('langue attendue (es, de, it, pt, pl, el, ar, zh, nl, sv, nb, cs, hu, ro, sk, hr, sl, tr, ja, ko)'); process.exit(2); }
 import { fileURLToPath } from 'node:url';
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'ui', 'assets', 'i18n');
 const FILES = ['', 'ops.', 'data.', 'billing.', 'push.'];
 const vars = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+// Exemples de syntaxe affichés tels quels, traduits par chaque langue (français compris) : pas des variables.
+const LITTERAUX = new Set(['metrics.syntax_hint', 'synth.vars.hint', 'synth.extract.hint']);
 let bad = 0;
 for (const f of FILES) {
   const load = async (l) => (await import(pathToFileURL(path.join(dir, `${f}${l}.js`)).href + '?' + Date.now())).default;
@@ -18,7 +20,7 @@ for (const f of FILES) {
   try { tr = await load(lang); } catch (e) { console.log(`${f}${lang}.js : ABSENT ou illisible (${e.message})`); bad++; continue; }
   const missing = Object.keys(en).filter((k) => !(k in tr));
   const extra = Object.keys(tr).filter((k) => !(k in en));
-  const varDiff = Object.keys(en).filter((k) => k in tr && vars(en[k]) !== vars(tr[k]));
+  const varDiff = Object.keys(en).filter((k) => k in tr && !LITTERAUX.has(k) && vars(en[k]) !== vars(tr[k]));
   const empty = Object.keys(tr).filter((k) => typeof tr[k] !== 'string' || (tr[k].trim() === '' && String(en[k]).trim() !== ''));
   const same = Object.keys(en).filter((k) => k in tr && tr[k] === en[k] && /[a-z]{4,}\s+[a-z]{3,}/i.test(en[k]));
   const n = missing.length + extra.length + varDiff.length + empty.length;

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="cs" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference konfigurace agenta · HYPHA</title>
+<meta name="description" content="Všechny klíče hypha.yaml a conf.d: klíč, server, štítky, záznamy, procesy, síť, kontroly, integrace, SNMP, akce, aktualizace.">
+<link rel="canonical" href="https://hypha.s33d.fr/cs/docs/configuration/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/configuration/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/configuration/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/configuration/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/configuration/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/configuration/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/configuration/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/configuration/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/configuration/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/configuration/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/configuration/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/configuration/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/configuration/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/configuration/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/configuration/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/configuration/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/configuration/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/configuration/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/configuration/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/configuration/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/configuration/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/configuration/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/configuration/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/configuration/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Reference konfigurace agenta">
+<meta property="og:description" content="Všechny klíče hypha.yaml a conf.d: klíč, server, štítky, záznamy, procesy, síť, kontroly, integrace, SNMP, akce, aktualizace.">
+<meta property="og:url" content="https://hypha.s33d.fr/cs/docs/configuration/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentace", "item": "https://hypha.s33d.fr/cs/docs/"}, {"@type": "ListItem", "position": 2, "name": "Reference konfigurace agenta", "item": "https://hypha.s33d.fr/cs/docs/configuration/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Přejít na obsah</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/cs/docs/" aria-current="page">Dokumentace</a><a href="/cs/pricing/">Ceník</a><a href="/cs/faq/" class="hide-sm">Časté dotazy</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">CS</span><select data-langues aria-label="Jazyk"><option value="/docs/configuration/" lang="fr">Français</option><option value="/en/docs/configuration/" lang="en">English</option><option value="/es/docs/configuration/" lang="es">Español</option><option value="/de/docs/configuration/" lang="de">Deutsch</option><option value="/it/docs/configuration/" lang="it">Italiano</option><option value="/pt/docs/configuration/" lang="pt">Português</option><option value="/pl/docs/configuration/" lang="pl">Polski</option><option value="/el/docs/configuration/" lang="el">Ελληνικά</option><option value="/ar/docs/configuration/" lang="ar">العربية</option><option value="/zh/docs/configuration/" lang="zh">中文</option><option value="/nl/docs/configuration/" lang="nl">Nederlands</option><option value="/sv/docs/configuration/" lang="sv">Svenska</option><option value="/nb/docs/configuration/" lang="nb">Norsk</option><option value="/cs/docs/configuration/" lang="cs" selected>Čeština</option><option value="/hu/docs/configuration/" lang="hu">Magyar</option><option value="/ro/docs/configuration/" lang="ro">Română</option><option value="/sk/docs/configuration/" lang="sk">Slovenčina</option><option value="/hr/docs/configuration/" lang="hr">Hrvatski</option><option value="/sl/docs/configuration/" lang="sl">Slovenščina</option><option value="/tr/docs/configuration/" lang="tr">Türkçe</option><option value="/ja/docs/configuration/" lang="ja">日本語</option><option value="/ko/docs/configuration/" lang="ko">한국어</option></select></label><a class="btn" href="/">Přihlásit se</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Obsah dokumentace</summary><h2>Začínáme</h2><ul><li><a href="/cs/docs/">Přehled</a></li><li><a href="/cs/docs/getting-started/">Začínáme</a></li><li><a href="/cs/docs/videos/">Videa</a></li></ul><h2>Instalace agenta</h2><ul><li><a href="/cs/docs/agent-linux/">Linux</a></li><li><a href="/cs/docs/agent-windows/">Windows</a></li><li><a href="/cs/docs/agent-docker/">Docker</a></li><li><a href="/cs/docs/kubernetes/">Kubernetes</a></li><li><a href="/cs/docs/configuration/" aria-current="page">Konfigurace agenta</a></li><li><a href="/cs/docs/fleet/">Flotila a aktualizace</a></li></ul><h2>Integrace</h2><ul><li><a href="/cs/docs/integrations/">Systém, web a pošta</a></li><li><a href="/cs/docs/databases/">Databáze</a></li><li><a href="/cs/docs/snmp/">SNMP</a></li><li><a href="/cs/docs/cloud/">Cloudy</a></li><li><a href="/cs/docs/virtualization/">Virtualizace</a></li><li><a href="/cs/docs/generic-collection/">OpenMetrics, pluginy, syslog</a></li><li><a href="/cs/docs/syslog-devices/">Zařízení (syslog)</a></li><li><a href="/cs/docs/applications-and-services/">Aplikace a služby</a></li><li><a href="/cs/docs/prometheus-software/">Software s Prometheus</a></li><li><a href="/cs/docs/windows/">Windows</a></li><li><a href="/cs/docs/ai-and-gpu/">AI a GPU</a></li><li><a href="/cs/docs/ci-forges-and-business-apps/">CI, forges a podnikové aplikace</a></li><li><a href="/cs/docs/self-hosted-apps/">Aplikace s vlastním hostováním</a></li><li><a href="/cs/docs/network-storage-backups/">Síť, úložiště a zálohy</a></li><li><a href="/cs/docs/boxes-and-defense/">Routery a obrana</a></li></ul><h2>Sledování</h2><ul><li><a href="/cs/docs/metrics/">Metriky a řídicí panely</a></li><li><a href="/cs/docs/logs/">Záznamy</a></li><li><a href="/cs/docs/traces/">Trasy a OpenTelemetry</a></li><li><a href="/cs/docs/synthetics/">Syntetické testy</a></li></ul><h2>Výstrahy a akce</h2><ul><li><a href="/cs/docs/monitors/">Monitory</a></li><li><a href="/cs/docs/alerts-and-channels/">Výstrahy a kanály</a></li><li><a href="/cs/docs/downtimes/">Výpadky</a></li><li><a href="/cs/docs/incidents/">Incidenty</a></li><li><a href="/cs/docs/slos/">SLO</a></li><li><a href="/cs/docs/status-pages/">Stavové stránky</a></li><li><a href="/cs/docs/explain-and-repair/">Vysvětlení a oprava</a></li><li><a href="/cs/docs/mobile-app/">Mobilní aplikace</a></li></ul><h2>Správa</h2><ul><li><a href="/cs/docs/accounts-and-roles/">Účty a role</a></li><li><a href="/cs/docs/plans-and-billing/">Tarify a fakturace</a></li><li><a href="/cs/docs/api/">API</a></li><li><a href="/cs/docs/self-hosting/">Vlastní hostování</a></li><li><a href="/cs/docs/security/">Bezpečnost</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/cs/docs/">Dokumentace</a> › Instalace agenta</div><h1>Reference konfigurace agenta</h1><p class="lead">Jeden hlavní soubor, doplňky v conf.d a příkaz, který před restartem zkontroluje vše.</p><h2 id="kde-konfigurace-le"><span id="where-the-configuration-lives" aria-hidden="true"></span>Kde konfigurace leží<a class="anchor" href="#kde-konfigurace-le" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Systém</th><th>Hlavní soubor</th><th>Doplňky</th></tr></thead><tbody><tr><td>Linux</td><td><code>/etc/hypha/hypha.yaml</code> (600)</td><td><code>/etc/hypha/conf.d/*.yaml</code></td></tr><tr><td>Windows</td><td><code>C:\ProgramData\Hypha\hypha.yaml</code></td><td><code>C:\ProgramData\Hypha\conf.d\*.yaml</code></td></tr><tr><td>Docker</td><td><code>/etc/hypha/hypha.yaml</code> v kontejneru</td><td>připojený <code>/etc/hypha/conf.d/</code></td></tr></tbody></table></div>
+<p>Pravidla čtení:</p>
+<ul><li>Soubory <code>conf.d/*.yaml</code> se čtou po hlavním souboru v abecedním pořadí a slučují se klíč po klíči: objekt se sloučí, seznam nahradí seznam, chybějící klíč si ponechá svou hodnotu.</li><li>Proměnné <code>HYPHA_API_KEY</code> a <code>HYPHA_URL</code> mají přednost před soubory.</li><li>Nečitelný nebo neplatný soubor agenta zastaví: nikdy nedojde k napůl přečtené konfiguraci. Neznámý klíč je pouze upozornění.</li></ul>
+<p>Před každým restartem:</p>
+<pre><code class="language-bash">sudo hypha-agent check-config</code></pre>
+<p>Příkaz zobrazí sloučenou konfiguraci s maskovanými tajnými údaji a u každé chyby uvede zdrojový soubor.</p>
+<h2 id="obecne-kl-e"><span id="general-keys" aria-hidden="true"></span>Obecné klíče<a class="anchor" href="#obecne-kl-e" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Klíč</th><th>Výchozí hodnota</th><th>Účel</th></tr></thead><tbody><tr><td><code>api_key</code></td><td>(povinný)</td><td>klíč pro příjem dat, <code>hph_</code> následované 40 znaky</td></tr><tr><td><code>url</code></td><td><code>https://hypha.s33d.fr</code></td><td>server pro příjem; při vlastním hostování vaše adresa</td></tr><tr><td><code>hostname</code></td><td>název systému</td><td>název hostitele v HYPHA</td></tr><tr><td><code>tags</code></td><td><code>{}</code></td><td>štítky přidané ke všemu, co agent odešle; klíče <code>a-z 0-9 _ . - /</code></td></tr><tr><td><code>interval</code></td><td><code>15s</code></td><td>interval metrik a kontrol (minimálně 1 s)</td></tr><tr><td><code>tls_skip_verify</code></td><td><code>false</code></td><td>kontrolu certifikátů vypněte jen u vlastního serveru s interním certifikátem</td></tr><tr><td><code>proxy</code></td><td>(prázdné)</td><td>proxy HTTP; prázdné = proměnné <code>HTTPS_PROXY</code> a <code>NO_PROXY</code></td></tr><tr><td><code>buffer.dir</code>, <code>buffer.max_mb</code></td><td><code>/var/lib/hypha/buffer</code>, <code>256</code></td><td>disková vyrovnávací paměť pro neúspěšná odeslání; nejstarší se nad limit zahodí</td></tr></tbody></table></div>
+<h2 id="z-znamy"><span id="logs" aria-hidden="true"></span>Záznamy<a class="anchor" href="#z-znamy" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">logs:
+  enabled: true
+  journald: true                       # Linux: systemd journal
+  windows_eventlog: [System, Application]
+  files:
+    - {path: /var/log/nginx/*.log, service: nginx, source: nginx}
+    - {path: /srv/app/logs/*.json, service: shop}
+  exclude_patterns: [&quot;GET /health&quot;]    # regular expressions, lines never sent</code></pre>
+<p>Řádek JSON se dekóduje: <code>message</code> nebo <code>msg</code> se stane zprávou, <code>level</code> nebo <code>severity</code> stavem, zbytek přejde do atributů. Zpráva se zkracuje na 32 KiB. Pro snížení objemu na straně serveru viz také <a href="/cs/docs/logs/#exclusion-filters-and-sampling">vylučovací filtry</a>.</p>
+<h2 id="procesy-s-kontejnery"><span id="processes-network-containers" aria-hidden="true"></span>Procesy, síť, kontejnery<a class="anchor" href="#procesy-s-kontejnery" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">processes:
+  enabled: true
+  include: [&quot;^java&quot;, &quot;gunicorn&quot;]   # always collected, on top of the top 30 by CPU and by memory
+network:
+  enabled: true
+  # exclude_interfaces: [lo, &quot;docker*&quot;, &quot;veth*&quot;, &quot;br-*&quot;, &quot;virbr*&quot;, &quot;cali*&quot;, &quot;flannel*&quot;, &quot;cni*&quot;]
+containers:
+  enabled: auto                     # auto = if /var/run/docker.sock exists</code></pre>
+<h2 id="kontroly"><span id="checks" aria-hidden="true"></span>Kontroly<a class="anchor" href="#kontroly" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">checks:
+  systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
+  windows_services: [W3SVC]         # followed; a stopped automatic service is reported
+  windows_services_exclude: [&quot;^Veeam&quot;]
+  windows_auto_services: auto       # auto, always, never
+  http:
+    - {name: site, url: &quot;https://example.com/&quot;, expect_status: 200, timeout: 5s}
+  tcp:
+    - {name: db, address: &quot;192.0.2.5:5432&quot;, timeout: 3s}
+  processes:
+    - {name: nginx}
+    - {name: gunicorn, match: contains, min: 2}
+    - {name: &quot;^php-fpm[0-9.]*$&quot;, match: regex, min: 1, max: 1}</code></pre>
+<p>Kontroly HTTP a TCP vycházejí z hostitele: vidí interní adresy. Pro plánované testy s historií a asercemi viz <a href="/cs/docs/synthetics/">syntetické testy</a>.</p>
+<h2 id="integrace"><span id="integrations" aria-hidden="true"></span>Integrace<a class="anchor" href="#integrace" aria-hidden="true">#</a></h2>
+<p>Každá integrace se zapne sama, když je zjištěn její software (<code>enabled: auto</code>), nebo je vynucena (<code>true</code>) či vypnuta (<code>false</code>). Její stav se zobrazuje v <strong>Nastavení › Agenti</strong>: ok, nepřítomná, vypnutá, nebo zjištěná chyba. Každá je popsána na stránkách <a href="/cs/docs/integrations/">Integrace</a>, <a href="/cs/docs/databases/">Databáze</a>, <a href="/cs/docs/snmp/">SNMP</a>, <a href="/cs/docs/cloud/">Cloudy</a>, <a href="/cs/docs/virtualization/">Virtualizace</a>, <a href="/cs/docs/kubernetes/">Kubernetes</a>, <a href="/cs/docs/ai-and-gpu/">AI a GPU</a> a <a href="/cs/docs/generic-collection/">Obecný sběr</a> (<code>integrations.openmetrics</code>, <code>integrations.plugins</code>: seznamy, které se navíc sčítají napříč soubory <code>conf.d</code>).</p>
+<h3 id="n-kolik-instanc"><span id="several-instances" aria-hidden="true"></span>Několik instancí<a class="anchor" href="#n-kolik-instanc" aria-hidden="true">#</a></h3>
+<p>Chcete-li číst několik cílů jedné integrace (ovhcloud, mysql, redis, memcached, rabbitmq, mongodb, opensearch, kubernetes, libvirt, proxmox, aws, scaleway, azure, gcp, ollama, phpfpm, varnish, squid, lighttpd, supervisord, pgbouncer, proxysql, clickhouse, couchdb, couchbase, zookeeper, ceph, openldap, powerdns, powerdns_recursor, keycloak, nexus, harbor, fluentd, wazuh, suricata), uveďte seznam <code>instances</code>. Každá položka má <code>name</code> (malá písmena, číslice, <code>-</code> a <code>_</code>), vychází z výchozích hodnot integrace a sčítá se napříč soubory <code>conf.d</code>. Její data nesou štítek <code>instance_name</code>.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    instances:
+      - {name: sessions, address: &quot;127.0.0.1:6379&quot;}
+      - {name: queue, address: &quot;127.0.0.1:6380&quot;, password: &quot;…&quot;}</code></pre>
+<h2 id="metriky-aplikac-a-trasy"><span id="application-metrics-and-traces" aria-hidden="true"></span>Metriky aplikací a trasy<a class="anchor" href="#metriky-aplikac-a-trasy" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">statsd:
+  enabled: true
+  listen: 127.0.0.1:8125     # DogStatsD format: name:value|g|c|ms|h|s|#tag:value
+otlp:
+  enabled: false
+  listen: 127.0.0.1:4318     # OTLP/HTTP: the agent relays to HYPHA, adding the key</code></pre>
+<p>Naslouchání mimo loopback vyvolá upozornění: otevírá port do sítě.</p>
+<p>Příjem syslogu (<code>syslog:</code>, ve výchozím stavu vypnutý) je popsán v části <a href="/cs/docs/generic-collection/#syslog-reception">Obecný sběr</a>.</p>
+<h2 id="dic-kan-l-aktualizace-akce"><span id="control-channel-updates-actions" aria-hidden="true"></span>Řídicí kanál, aktualizace, akce<a class="anchor" href="#dic-kan-l-aktualizace-akce" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">control:
+  enabled: true
+  interval: 30s            # the agent polls the server; no port open on the host
+auto_update: false         # follow the target version set in Settings › Agents
+actions:
+  enabled: false
+  allow: [restart_service, start_service, stop_service]   # also: run_script, update_agent
+  services: [&quot;*&quot;]
+  deny_services: [&quot;sshd*&quot;, &quot;ssh*&quot;, &quot;hypha-agent*&quot;, &quot;systemd-*&quot;]
+  scripts:
+    clear-cache: /etc/hypha/scripts/clear-cache.sh
+  timeout: 120s
+synthetics:
+  enabled: false           # private synthetic test location
+  max_concurrent: 4
+inventory:
+  enabled: true
+  interval: 6h
+  packages: true</code></pre>
+<p>Akce jsou ve výchozím stavu vypnuté. Vlastní služby agenta se nikdy nedotknou, ať seznam říká cokoli. Pojmenovaný skript musí mít absolutní cestu, patřit uživateli root a nesmí být zapisovatelný ani skupinou, ani ostatními; spouští se bez argumentů a jeho výstup je omezen na 64 KiB. Viz <a href="/cs/docs/explain-and-repair/">Vysvětlení a oprava</a> a <a href="/cs/docs/fleet/">Flotila a aktualizace</a>.</p>
+<h2 id="snmp">SNMP<a class="anchor" href="#snmp" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+  traps: {enabled: false, listen: &quot;0.0.0.0:162&quot;, community: public}</code></pre>
+<p>Verze, profily a nastavení SNMPv3 jsou na stránce <a href="/cs/docs/snmp/">SNMP</a>. Tajné údaje SNMP zůstávají v konfiguraci agenta: nikdy se neodesílají na server.</p><p class="updated">Aktualizováno: 20. listopadu 2026</p><nav class="pager" aria-label="pages"><a href="/cs/docs/kubernetes/"><small>Předchozí</small>Kubernetes</a><a href="/cs/docs/fleet/" style="text-align:right"><small>Další</small>Flotila a aktualizace</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, produkt společnosti S33D. Hostovaná služba ve Francii, na vlastní infrastruktuře S33D.</span><a href="/cs/docs/" aria-current="page">Dokumentace</a><a href="/cs/pricing/">Ceník</a><a href="/cs/faq/">Časté dotazy</a><a href="/cs/legal-notice/">Právní informace</a><a href="/cs/terms/">Obchodní podmínky</a><a href="/cs/privacy/">Ochrana soukromí</a><a href="#" data-s33d-cookies hidden>Cookies</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kop\u00edrovat",d="Zkop\u00edrov\u00e1no";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ lead: HYPHA est hébergé par S33D sur son infrastructure en propre, en France. 
 ---
 ## 1. Qui traite vos données
 
-**S33D**, SARL au capital de 1 000 €, RCS Douai 131 908 329, 6 Résidence Beauséjour, 59310 Faumont, France. Contact pour toute question sur vos données : [contact@s33d.fr](mailto:contact@s33d.fr).
+**S33D**, SARL au capital de 1 000 €, RCS Douai 131 908 329, 6 Résidence Beauséjour, 59310 Faumont, France. Contact pour toute question sur vos données : [contact@s33d.fr](mailto:contact@s33d.fr).
 
 S33D intervient à deux titres :
 

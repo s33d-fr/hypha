@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="nl" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referentie van de agentconfiguratie · HYPHA</title>
+<meta name="description" content="Alle sleutels van hypha.yaml en conf.d: sleutel, server, tags, logboeken, processen, netwerk, controles, integraties, SNMP, acties, updates.">
+<link rel="canonical" href="https://hypha.s33d.fr/nl/docs/configuration/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/configuration/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/configuration/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/configuration/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/configuration/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/configuration/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/configuration/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/configuration/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/configuration/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/configuration/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/configuration/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/configuration/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/configuration/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/configuration/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/configuration/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/configuration/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/configuration/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/configuration/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/configuration/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/configuration/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/configuration/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/configuration/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/configuration/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/configuration/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Referentie van de agentconfiguratie">
+<meta property="og:description" content="Alle sleutels van hypha.yaml en conf.d: sleutel, server, tags, logboeken, processen, netwerk, controles, integraties, SNMP, acties, updates.">
+<meta property="og:url" content="https://hypha.s33d.fr/nl/docs/configuration/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentatie", "item": "https://hypha.s33d.fr/nl/docs/"}, {"@type": "ListItem", "position": 2, "name": "Referentie van de agentconfiguratie", "item": "https://hypha.s33d.fr/nl/docs/configuration/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Naar de inhoud</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/nl/docs/" aria-current="page">Documentatie</a><a href="/nl/pricing/">Prijzen</a><a href="/nl/faq/" class="hide-sm">FAQ</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">NL</span><select data-langues aria-label="Taal"><option value="/docs/configuration/" lang="fr">Français</option><option value="/en/docs/configuration/" lang="en">English</option><option value="/es/docs/configuration/" lang="es">Español</option><option value="/de/docs/configuration/" lang="de">Deutsch</option><option value="/it/docs/configuration/" lang="it">Italiano</option><option value="/pt/docs/configuration/" lang="pt">Português</option><option value="/pl/docs/configuration/" lang="pl">Polski</option><option value="/el/docs/configuration/" lang="el">Ελληνικά</option><option value="/ar/docs/configuration/" lang="ar">العربية</option><option value="/zh/docs/configuration/" lang="zh">中文</option><option value="/nl/docs/configuration/" lang="nl" selected>Nederlands</option><option value="/sv/docs/configuration/" lang="sv">Svenska</option><option value="/nb/docs/configuration/" lang="nb">Norsk</option><option value="/cs/docs/configuration/" lang="cs">Čeština</option><option value="/hu/docs/configuration/" lang="hu">Magyar</option><option value="/ro/docs/configuration/" lang="ro">Română</option><option value="/sk/docs/configuration/" lang="sk">Slovenčina</option><option value="/hr/docs/configuration/" lang="hr">Hrvatski</option><option value="/sl/docs/configuration/" lang="sl">Slovenščina</option><option value="/tr/docs/configuration/" lang="tr">Türkçe</option><option value="/ja/docs/configuration/" lang="ja">日本語</option><option value="/ko/docs/configuration/" lang="ko">한국어</option></select></label><a class="btn" href="/">Aanmelden</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Inhoudsopgave van de documentatie</summary><h2>Aan de slag</h2><ul><li><a href="/nl/docs/">Overzicht</a></li><li><a href="/nl/docs/getting-started/">Aan de slag</a></li><li><a href="/nl/docs/videos/">Video’s</a></li></ul><h2>De agent installeren</h2><ul><li><a href="/nl/docs/agent-linux/">Linux</a></li><li><a href="/nl/docs/agent-windows/">Windows</a></li><li><a href="/nl/docs/agent-docker/">Docker</a></li><li><a href="/nl/docs/kubernetes/">Kubernetes</a></li><li><a href="/nl/docs/configuration/" aria-current="page">Agentconfiguratie</a></li><li><a href="/nl/docs/fleet/">Serverpark en updates</a></li></ul><h2>Integraties</h2><ul><li><a href="/nl/docs/integrations/">Systeem, web en mail</a></li><li><a href="/nl/docs/databases/">Databases</a></li><li><a href="/nl/docs/snmp/">SNMP</a></li><li><a href="/nl/docs/cloud/">Clouds</a></li><li><a href="/nl/docs/virtualization/">Virtualisatie</a></li><li><a href="/nl/docs/generic-collection/">OpenMetrics, plug-ins, syslog</a></li><li><a href="/nl/docs/syslog-devices/">Apparaten (syslog)</a></li><li><a href="/nl/docs/applications-and-services/">Applicaties en diensten</a></li><li><a href="/nl/docs/prometheus-software/">Prometheus-software</a></li><li><a href="/nl/docs/windows/">Windows</a></li><li><a href="/nl/docs/ai-and-gpu/">AI en GPU</a></li><li><a href="/nl/docs/ci-forges-and-business-apps/">CI, forges en bedrijfsapplicaties</a></li><li><a href="/nl/docs/self-hosted-apps/">Zelf gehoste apps</a></li><li><a href="/nl/docs/network-storage-backups/">Netwerk, opslag en back-ups</a></li><li><a href="/nl/docs/boxes-and-defense/">Routers en verdediging</a></li></ul><h2>Observeren</h2><ul><li><a href="/nl/docs/metrics/">Metrieken en dashboards</a></li><li><a href="/nl/docs/logs/">Logboeken</a></li><li><a href="/nl/docs/traces/">Traces en OpenTelemetry</a></li><li><a href="/nl/docs/synthetics/">Synthetische tests</a></li></ul><h2>Alarmeren en handelen</h2><ul><li><a href="/nl/docs/monitors/">Monitoren</a></li><li><a href="/nl/docs/alerts-and-channels/">Alarmen en kanalen</a></li><li><a href="/nl/docs/downtimes/">Downtimes</a></li><li><a href="/nl/docs/incidents/">Incidenten</a></li><li><a href="/nl/docs/slos/">SLO’s</a></li><li><a href="/nl/docs/status-pages/">Statuspagina’s</a></li><li><a href="/nl/docs/explain-and-repair/">Uitleggen en herstellen</a></li><li><a href="/nl/docs/mobile-app/">Mobiele app</a></li></ul><h2>Beheren</h2><ul><li><a href="/nl/docs/accounts-and-roles/">Accounts en rollen</a></li><li><a href="/nl/docs/plans-and-billing/">Abonnementen en facturering</a></li><li><a href="/nl/docs/api/">API</a></li><li><a href="/nl/docs/self-hosting/">Zelf hosten</a></li><li><a href="/nl/docs/security/">Beveiliging</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/nl/docs/">Documentatie</a> › De agent installeren</div><h1>Referentie van de agentconfiguratie</h1><p class="lead">Eén hoofdbestand, aanvullingen in conf.d en een opdracht die alles controleert vóór een herstart.</p><h2 id="waar-de-configuratie-staat"><span id="where-the-configuration-lives" aria-hidden="true"></span>Waar de configuratie staat<a class="anchor" href="#waar-de-configuratie-staat" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Systeem</th><th>Hoofdbestand</th><th>Aanvullingen</th></tr></thead><tbody><tr><td>Linux</td><td><code>/etc/hypha/hypha.yaml</code> (600)</td><td><code>/etc/hypha/conf.d/*.yaml</code></td></tr><tr><td>Windows</td><td><code>C:\ProgramData\Hypha\hypha.yaml</code></td><td><code>C:\ProgramData\Hypha\conf.d\*.yaml</code></td></tr><tr><td>Docker</td><td><code>/etc/hypha/hypha.yaml</code> in de container</td><td>gekoppelde <code>/etc/hypha/conf.d/</code></td></tr></tbody></table></div>
+<p>Leesregels:</p>
+<ul><li>De bestanden <code>conf.d/*.yaml</code> worden na het hoofdbestand gelezen, in alfabetische volgorde, en sleutel voor sleutel samengevoegd: een object wordt samengevoegd, een lijst vervangt de lijst, een ontbrekende sleutel behoudt zijn waarde.</li><li>De variabelen <code>HYPHA_API_KEY</code> en <code>HYPHA_URL</code> hebben voorrang op de bestanden.</li><li>Een onleesbaar of ongeldig bestand stopt de agent: nooit een half gelezen configuratie. Een onbekende sleutel is slechts een waarschuwing.</li></ul>
+<p>Vóór elke herstart:</p>
+<pre><code class="language-bash">sudo hypha-agent check-config</code></pre>
+<p>De opdracht toont de samengevoegde configuratie, met gemaskeerde geheimen, en noemt het bronbestand van elke fout.</p>
+<h2 id="algemene-sleutels"><span id="general-keys" aria-hidden="true"></span>Algemene sleutels<a class="anchor" href="#algemene-sleutels" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Sleutel</th><th>Standaard</th><th>Doel</th></tr></thead><tbody><tr><td><code>api_key</code></td><td>(vereist)</td><td>ingestiesleutel, <code>hph_</code> gevolgd door 40 tekens</td></tr><tr><td><code>url</code></td><td><code>https://hypha.s33d.fr</code></td><td>invoerserver; je eigen adres bij zelf hosten</td></tr><tr><td><code>hostname</code></td><td>systeemnaam</td><td>hostnaam in HYPHA</td></tr><tr><td><code>tags</code></td><td><code>{}</code></td><td>tags die worden toegevoegd aan alles wat de agent verstuurt; sleutels <code>a-z 0-9 _ . - /</code></td></tr><tr><td><code>interval</code></td><td><code>15s</code></td><td>interval van metrieken en controles (minimaal 1 s)</td></tr><tr><td><code>tls_skip_verify</code></td><td><code>false</code></td><td>schakel de certificaatcontrole alleen uit voor een zelf gehoste server met een intern certificaat</td></tr><tr><td><code>proxy</code></td><td>(leeg)</td><td>HTTP-proxy; leeg = variabelen <code>HTTPS_PROXY</code> en <code>NO_PROXY</code></td></tr><tr><td><code>buffer.dir</code>, <code>buffer.max_mb</code></td><td><code>/var/lib/hypha/buffer</code>, <code>256</code></td><td>buffer op schijf voor mislukte verzendingen; de oudste gaan weg boven de limiet</td></tr></tbody></table></div>
+<h2 id="logboeken"><span id="logs" aria-hidden="true"></span>Logboeken<a class="anchor" href="#logboeken" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">logs:
+  enabled: true
+  journald: true                       # Linux: systemd journal
+  windows_eventlog: [System, Application]
+  files:
+    - {path: /var/log/nginx/*.log, service: nginx, source: nginx}
+    - {path: /srv/app/logs/*.json, service: shop}
+  exclude_patterns: [&quot;GET /health&quot;]    # regular expressions, lines never sent</code></pre>
+<p>Een JSON-regel wordt gedecodeerd: <code>message</code> of <code>msg</code> wordt het bericht, <code>level</code> of <code>severity</code> de status, de rest komt in attributen. Een bericht wordt bij 32 KiB afgekapt. Om het volume aan de serverkant te verkleinen, zie ook de <a href="/nl/docs/logs/#exclusion-filters-and-sampling">uitsluitingsfilters</a>.</p>
+<h2 id="processen-netwerk-containers"><span id="processes-network-containers" aria-hidden="true"></span>Processen, netwerk, containers<a class="anchor" href="#processen-netwerk-containers" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">processes:
+  enabled: true
+  include: [&quot;^java&quot;, &quot;gunicorn&quot;]   # always collected, on top of the top 30 by CPU and by memory
+network:
+  enabled: true
+  # exclude_interfaces: [lo, &quot;docker*&quot;, &quot;veth*&quot;, &quot;br-*&quot;, &quot;virbr*&quot;, &quot;cali*&quot;, &quot;flannel*&quot;, &quot;cni*&quot;]
+containers:
+  enabled: auto                     # auto = if /var/run/docker.sock exists</code></pre>
+<h2 id="controles"><span id="checks" aria-hidden="true"></span>Controles<a class="anchor" href="#controles" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">checks:
+  systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
+  windows_services: [W3SVC]         # followed; a stopped automatic service is reported
+  windows_services_exclude: [&quot;^Veeam&quot;]
+  windows_auto_services: auto       # auto, always, never
+  http:
+    - {name: site, url: &quot;https://example.com/&quot;, expect_status: 200, timeout: 5s}
+  tcp:
+    - {name: db, address: &quot;192.0.2.5:5432&quot;, timeout: 3s}
+  processes:
+    - {name: nginx}
+    - {name: gunicorn, match: contains, min: 2}
+    - {name: &quot;^php-fpm[0-9.]*$&quot;, match: regex, min: 1, max: 1}</code></pre>
+<p>HTTP- en TCP-controles vertrekken vanaf de host: ze zien interne adressen. Voor geplande tests met geschiedenis en assertions, zie <a href="/nl/docs/synthetics/">synthetische tests</a>.</p>
+<h2 id="integraties"><span id="integrations" aria-hidden="true"></span>Integraties<a class="anchor" href="#integraties" aria-hidden="true">#</a></h2>
+<p>Elke integratie schakelt zichzelf in wanneer haar software wordt gedetecteerd (<code>enabled: auto</code>), of wordt geforceerd (<code>true</code>) of uitgeschakeld (<code>false</code>). Haar status staat in <strong>Instellingen › Agents</strong>: ok, afwezig, uitgeschakeld of de opgetreden fout. Elk daarvan wordt beschreven op de pagina’s <a href="/nl/docs/integrations/">Integraties</a>, <a href="/nl/docs/databases/">Databases</a>, <a href="/nl/docs/snmp/">SNMP</a>, <a href="/nl/docs/cloud/">Clouds</a>, <a href="/nl/docs/virtualization/">Virtualisatie</a>, <a href="/nl/docs/kubernetes/">Kubernetes</a>, <a href="/nl/docs/ai-and-gpu/">AI en GPU</a> en <a href="/nl/docs/generic-collection/">Generieke verzameling</a> (<code>integrations.openmetrics</code>, <code>integrations.plugins</code>: lijsten, die ook over de bestanden van <code>conf.d</code> heen worden opgeteld).</p>
+<h3 id="meerdere-instanties"><span id="several-instances" aria-hidden="true"></span>Meerdere instanties<a class="anchor" href="#meerdere-instanties" aria-hidden="true">#</a></h3>
+<p>Om meerdere doelen van één integratie uit te lezen (ovhcloud, mysql, redis, memcached, rabbitmq, mongodb, opensearch, kubernetes, libvirt, proxmox, aws, scaleway, azure, gcp, ollama, phpfpm, varnish, squid, lighttpd, supervisord, pgbouncer, proxysql, clickhouse, couchdb, couchbase, zookeeper, ceph, openldap, powerdns, powerdns_recursor, keycloak, nexus, harbor, fluentd, wazuh, suricata) geef je een lijst <code>instances</code> op. Elk item heeft een <code>name</code> (kleine letters, cijfers, <code>-</code> en <code>_</code>), vertrekt vanaf de standaardwaarden van de integratie en wordt over de bestanden van <code>conf.d</code> heen opgeteld. Zijn gegevens dragen de tag <code>instance_name</code>.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    instances:
+      - {name: sessions, address: &quot;127.0.0.1:6379&quot;}
+      - {name: queue, address: &quot;127.0.0.1:6380&quot;, password: &quot;…&quot;}</code></pre>
+<h2 id="applicatiemetrieken-en-traces"><span id="application-metrics-and-traces" aria-hidden="true"></span>Applicatiemetrieken en traces<a class="anchor" href="#applicatiemetrieken-en-traces" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">statsd:
+  enabled: true
+  listen: 127.0.0.1:8125     # DogStatsD format: name:value|g|c|ms|h|s|#tag:value
+otlp:
+  enabled: false
+  listen: 127.0.0.1:4318     # OTLP/HTTP: the agent relays to HYPHA, adding the key</code></pre>
+<p>Luisteren buiten de loopback geeft een waarschuwing: het opent de poort naar het netwerk.</p>
+<p>Het ontvangen van syslog (<code>syslog:</code>, standaard uit) wordt beschreven in <a href="/nl/docs/generic-collection/#syslog-reception">Generieke verzameling</a>.</p>
+<h2 id="controlekanaal-updates-acties"><span id="control-channel-updates-actions" aria-hidden="true"></span>Controlekanaal, updates, acties<a class="anchor" href="#controlekanaal-updates-acties" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">control:
+  enabled: true
+  interval: 30s            # the agent polls the server; no port open on the host
+auto_update: false         # follow the target version set in Settings › Agents
+actions:
+  enabled: false
+  allow: [restart_service, start_service, stop_service]   # also: run_script, update_agent
+  services: [&quot;*&quot;]
+  deny_services: [&quot;sshd*&quot;, &quot;ssh*&quot;, &quot;hypha-agent*&quot;, &quot;systemd-*&quot;]
+  scripts:
+    clear-cache: /etc/hypha/scripts/clear-cache.sh
+  timeout: 120s
+synthetics:
+  enabled: false           # private synthetic test location
+  max_concurrent: 4
+inventory:
+  enabled: true
+  interval: 6h
+  packages: true</code></pre>
+<p>Acties staan standaard uit. De eigen service van de agent wordt nooit aangeraakt, wat de lijst ook zegt. Een benoemd script moet een absoluut pad hebben, van root zijn en noch voor de groep noch voor anderen beschrijfbaar zijn; het draait zonder argumenten en zijn uitvoer is beperkt tot 64 KiB. Zie <a href="/nl/docs/explain-and-repair/">Uitleggen en herstellen</a> en <a href="/nl/docs/fleet/">Serverpark en updates</a>.</p>
+<h2 id="snmp">SNMP<a class="anchor" href="#snmp" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+  traps: {enabled: false, listen: &quot;0.0.0.0:162&quot;, community: public}</code></pre>
+<p>Versies, profielen en SNMPv3-instellingen staan op de pagina <a href="/nl/docs/snmp/">SNMP</a>. SNMP-geheimen blijven in de configuratie van de agent: ze gaan nooit naar de server.</p><p class="updated">Bijgewerkt: 20 november 2026</p><nav class="pager" aria-label="pages"><a href="/nl/docs/kubernetes/"><small>Vorige</small>Kubernetes</a><a href="/nl/docs/fleet/" style="text-align:right"><small>Volgende</small>Serverpark en updates</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, een product van S33D. Gehoste dienst in Frankrijk, op de eigen infrastructuur van S33D.</span><a href="/nl/docs/" aria-current="page">Documentatie</a><a href="/nl/pricing/">Prijzen</a><a href="/nl/faq/">FAQ</a><a href="/nl/legal-notice/">Juridische vermeldingen</a><a href="/nl/terms/">Verkoopvoorwaarden</a><a href="/nl/privacy/">Privacy</a><a href="#" data-s33d-cookies hidden>Cookies</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopi\u00ebren",d="Gekopieerd";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

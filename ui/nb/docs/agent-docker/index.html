@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nb" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kjør agenten i en Docker-container · HYPHA</title>
+<meta name="description" content="Kjør hypha-agent i en Docker-container som overvåker verten og containerne på den; volumer, rettigheter og loggfiler.">
+<link rel="canonical" href="https://hypha.s33d.fr/nb/docs/agent-docker/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/agent-docker/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/agent-docker/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/agent-docker/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/agent-docker/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/agent-docker/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/agent-docker/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/agent-docker/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/agent-docker/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/agent-docker/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/agent-docker/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/agent-docker/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/agent-docker/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/agent-docker/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/agent-docker/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/agent-docker/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/agent-docker/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/agent-docker/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/agent-docker/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/agent-docker/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/agent-docker/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/agent-docker/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/agent-docker/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/agent-docker/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Kjør agenten i en Docker-container">
+<meta property="og:description" content="Kjør hypha-agent i en Docker-container som overvåker verten og containerne på den; volumer, rettigheter og loggfiler.">
+<meta property="og:url" content="https://hypha.s33d.fr/nb/docs/agent-docker/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentasjon", "item": "https://hypha.s33d.fr/nb/docs/"}, {"@type": "ListItem", "position": 2, "name": "Kjør agenten i en Docker-container", "item": "https://hypha.s33d.fr/nb/docs/agent-docker/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Gå til innholdet</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/nb/docs/" aria-current="page">Dokumentasjon</a><a href="/nb/pricing/">Priser</a><a href="/nb/faq/" class="hide-sm">Vanlige spørsmål</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">NB</span><select data-langues aria-label="Språk"><option value="/docs/agent-docker/" lang="fr">Français</option><option value="/en/docs/agent-docker/" lang="en">English</option><option value="/es/docs/agent-docker/" lang="es">Español</option><option value="/de/docs/agent-docker/" lang="de">Deutsch</option><option value="/it/docs/agent-docker/" lang="it">Italiano</option><option value="/pt/docs/agent-docker/" lang="pt">Português</option><option value="/pl/docs/agent-docker/" lang="pl">Polski</option><option value="/el/docs/agent-docker/" lang="el">Ελληνικά</option><option value="/ar/docs/agent-docker/" lang="ar">العربية</option><option value="/zh/docs/agent-docker/" lang="zh">中文</option><option value="/nl/docs/agent-docker/" lang="nl">Nederlands</option><option value="/sv/docs/agent-docker/" lang="sv">Svenska</option><option value="/nb/docs/agent-docker/" lang="nb" selected>Norsk</option><option value="/cs/docs/agent-docker/" lang="cs">Čeština</option><option value="/hu/docs/agent-docker/" lang="hu">Magyar</option><option value="/ro/docs/agent-docker/" lang="ro">Română</option><option value="/sk/docs/agent-docker/" lang="sk">Slovenčina</option><option value="/hr/docs/agent-docker/" lang="hr">Hrvatski</option><option value="/sl/docs/agent-docker/" lang="sl">Slovenščina</option><option value="/tr/docs/agent-docker/" lang="tr">Türkçe</option><option value="/ja/docs/agent-docker/" lang="ja">日本語</option><option value="/ko/docs/agent-docker/" lang="ko">한국어</option></select></label><a class="btn" href="/">Logg på</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Innholdsfortegnelse for dokumentasjonen</summary><h2>Kom i gang</h2><ul><li><a href="/nb/docs/">Oversikt</a></li><li><a href="/nb/docs/getting-started/">Kom i gang</a></li><li><a href="/nb/docs/videos/">Videoer</a></li></ul><h2>Installer agenten</h2><ul><li><a href="/nb/docs/agent-linux/">Linux</a></li><li><a href="/nb/docs/agent-windows/">Windows</a></li><li><a href="/nb/docs/agent-docker/" aria-current="page">Docker</a></li><li><a href="/nb/docs/kubernetes/">Kubernetes</a></li><li><a href="/nb/docs/configuration/">Agentkonfigurasjon</a></li><li><a href="/nb/docs/fleet/">Serverpark og oppdateringer</a></li></ul><h2>Integrasjoner</h2><ul><li><a href="/nb/docs/integrations/">System, web og e-post</a></li><li><a href="/nb/docs/databases/">Databaser</a></li><li><a href="/nb/docs/snmp/">SNMP</a></li><li><a href="/nb/docs/cloud/">Skyer</a></li><li><a href="/nb/docs/virtualization/">Virtualisering</a></li><li><a href="/nb/docs/generic-collection/">OpenMetrics, plugins, syslog</a></li><li><a href="/nb/docs/syslog-devices/">Enheter (syslog)</a></li><li><a href="/nb/docs/applications-and-services/">Applikasjoner og tjenester</a></li><li><a href="/nb/docs/prometheus-software/">Prometheus-programvare</a></li><li><a href="/nb/docs/windows/">Windows</a></li><li><a href="/nb/docs/ai-and-gpu/">AI og GPU</a></li><li><a href="/nb/docs/ci-forges-and-business-apps/">CI, forger og forretningsapplikasjoner</a></li><li><a href="/nb/docs/self-hosted-apps/">Egendriftede apper</a></li><li><a href="/nb/docs/network-storage-backups/">Nettverk, lagring og sikkerhetskopier</a></li><li><a href="/nb/docs/boxes-and-defense/">Rutere og forsvar</a></li></ul><h2>Observer</h2><ul><li><a href="/nb/docs/metrics/">Metrikker og dashbord</a></li><li><a href="/nb/docs/logs/">Logger</a></li><li><a href="/nb/docs/traces/">Sporinger og OpenTelemetry</a></li><li><a href="/nb/docs/synthetics/">Syntetiske tester</a></li></ul><h2>Varsle og handle</h2><ul><li><a href="/nb/docs/monitors/">Overvåkere</a></li><li><a href="/nb/docs/alerts-and-channels/">Alarmer og kanaler</a></li><li><a href="/nb/docs/downtimes/">Nedetider</a></li><li><a href="/nb/docs/incidents/">Incidenter</a></li><li><a href="/nb/docs/slos/">SLO-er</a></li><li><a href="/nb/docs/status-pages/">Statussider</a></li><li><a href="/nb/docs/explain-and-repair/">Forklar og utbedre</a></li><li><a href="/nb/docs/mobile-app/">Mobilapp</a></li></ul><h2>Administrer</h2><ul><li><a href="/nb/docs/accounts-and-roles/">Kontoer og roller</a></li><li><a href="/nb/docs/plans-and-billing/">Abonnement og fakturering</a></li><li><a href="/nb/docs/api/">API</a></li><li><a href="/nb/docs/self-hosting/">Egendrift</a></li><li><a href="/nb/docs/security/">Sikkerhet</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/nb/docs/">Dokumentasjon</a> › Installer agenten</div><h1>Kjør agenten i en Docker-container</h1><p class="lead">Agentavbildningen overvåker verten den kjører på, prosessene, nettverket og containerne til verten.</p><h2 id="kj-r"><span id="run" aria-hidden="true"></span>Kjør<a class="anchor" href="#kj-r" aria-hidden="true">#</a></h2>
+<pre><code class="language-bash">docker run -d --name hypha-agent --restart unless-stopped --network host --pid host \
+  --cap-add SYS_PTRACE --security-opt apparmor=unconfined \
+  -v /proc:/host/proc:ro -v /sys:/host/sys:ro -v /:/host/root:ro \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -v hypha-agent:/var/lib/hypha \
+  -e HYPHA_API_KEY=hph_your_key -e HYPHA_URL=https://hypha.s33d.fr \
+  registre-vm.s33d.fr/hypha/agent-docker:0.4.21</code></pre>
+<p>Fanen <strong>Docker</strong> under <strong>Innstillinger › Installer agenten</strong> gir kommandoen med den gjeldende publiserte versjonen.</p>
+<div class="table"><table><thead><tr><th>Alternativ</th><th>Hvorfor</th></tr></thead><tbody><tr><td><code>--network host</code>, <code>--pid host</code></td><td>se vertens nettverk og prosesser, ikke containerens</td></tr><tr><td><code>--cap-add SYS_PTRACE</code>, <code>apparmor=unconfined</code></td><td>knytte hver tilkobling til prosessen sin</td></tr><tr><td><code>/proc</code>, <code>/sys</code>, <code>/</code> skrivebeskyttet</td><td>metrikker for vertens system og disker</td></tr><tr><td><code>docker.sock</code> skrivebeskyttet</td><td>containerliste og containermetrikker</td></tr><tr><td>volumet <code>hypha-agent</code></td><td>agentens identitet og sendebuffer, bevart mellom omstarter</td></tr></tbody></table></div>
+<h2 id="f-lg-loggfiler"><span id="follow-log-files" aria-hidden="true"></span>Følg loggfiler<a class="anchor" href="#f-lg-loggfiler" aria-hidden="true">#</a></h2>
+<p>Avbildningen leser ikke vertens systemd-journal: for det må du installere agenten på verten (<a href="/nb/docs/agent-linux/">Linux</a>). For å følge filer må du montere dem, og deretter montere en konfigurasjon som deklarerer dem:</p>
+<pre><code class="language-bash">-v /var/log/nginx:/host/log/nginx:ro \
+-v /etc/hypha/hypha.yaml:/etc/hypha/hypha.yaml:ro</code></pre>
+<pre><code class="language-yaml">logs:
+  enabled: true
+  journald: false
+  files:
+    - {path: /host/log/nginx/*.log, service: nginx, source: nginx}</code></pre>
+<p><code>HYPHA_API_KEY</code> og <code>HYPHA_URL</code> som sendes med <code>-e</code>, har forrang over filen.</p>
+<h2 id="hva-som-endres-i-en-container"><span id="what-changes-in-a-container" aria-hidden="true"></span>Hva som endres i en container<a class="anchor" href="#hva-som-endres-i-en-container" aria-hidden="true">#</a></h2>
+<ul><li>Oppdateringer kommer med avbildningen (<code>docker pull</code> av en ny versjon), aldri fra agenten selv.</li><li>Eksterne handlinger på vertens tjenester er ikke tilgjengelige: avbildningen har ingen <code>systemctl</code>.</li><li>Private syntetiske tester, SNMP, inventar og integrasjoner fungerer som på en vert; innstillingene deres monteres i <code>/etc/hypha/conf.d/</code>.</li></ul>
+<h2 id="opentelemetry-og-statsd-rele"><span id="opentelemetry-and-statsd-relay" aria-hidden="true"></span>OpenTelemetry- og StatsD-relé<a class="anchor" href="#opentelemetry-og-statsd-rele" aria-hidden="true">#</a></h2>
+<p>Med <code>--network host</code> når vertens applikasjoner agentens OTLP-relé på <code>127.0.0.1:4318</code> og StatsD på <code>127.0.0.1:8125/udp</code>. Aktiver <code>otlp.enabled: true</code> i den monterte konfigurasjonen. Se <a href="/nb/docs/traces/">Sporinger</a>.</p><p class="updated">Oppdatert: 19. november 2026</p><nav class="pager" aria-label="pages"><a href="/nb/docs/agent-windows/"><small>Forrige</small>Windows</a><a href="/nb/docs/kubernetes/" style="text-align:right"><small>Neste</small>Kubernetes</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, et produkt fra S33D. Driftet tjeneste i Frankrike, på S33Ds egen infrastruktur.</span><a href="/nb/docs/" aria-current="page">Dokumentasjon</a><a href="/nb/pricing/">Priser</a><a href="/nb/faq/">Vanlige spørsmål</a><a href="/nb/legal-notice/">Juridisk informasjon</a><a href="/nb/terms/">Salgsvilkår</a><a href="/nb/privacy/">Personvern</a><a href="#" data-s33d-cookies hidden>Informasjonskapsler</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopier",d="Kopiert";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

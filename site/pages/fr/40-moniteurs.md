@@ -5,7 +5,7 @@ title: Moniteurs et modèles
 nav: Moniteurs
 section: Alerter et agir
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: Les types de moniteurs HYPHA (métrique, hôte, contrôle, journaux, APM, synthétique, anomalie, prévision, écart, composite, variation, événement, processus, erreurs, SLO), leurs seuils, leurs options et le catalogue de modèles.
 lead: Un moniteur évalue des données chaque minute et change d'état. Partez d'un modèle du catalogue, il y en a plus de 90, ou écrivez le vôtre avec l'aperçu en direct.
 ---
@@ -28,7 +28,7 @@ Un moniteur groupé (`by {host}`) a un état par groupe. Chaque changement d'ét
 |---|---|
 | `metric` | une requête de métrique sur une fenêtre (moyenne, max, min, somme, dernière valeur) |
 | `host` | un hôte dont l'agent n'a rien envoyé depuis le délai fixé |
-| `service_check` | le pire état récent d'un contrôle (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | le pire état récent d'un contrôle (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | le nombre de lignes d'une recherche sur une fenêtre, groupé par champ ou par attribut |
 | `apm` | taux d'erreur, latence p95 ou débit d'un service |
 | `synthetic` | N échecs consécutifs d'un test synthétique |
@@ -74,7 +74,7 @@ Variables : `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, 
 | Famille | Exemples |
 |---|---|
 | Système | processeur ou mémoire saturés, attente disque, disque presque plein, disque plein dans 48 h, inodes, échange, charge anormale, hôte sans nouvelles, redémarrage requis |
-| Services | unité systemd en échec, service Windows arrêté, programme Supervisor en échec |
+| Services | unité systemd en échec, service Windows arrêté, démon launchd arrêté, programme Supervisor en échec |
 | Sécurité | certificat proche de la fin, mises à jour de sécurité en attente, attaque SSH par force brute, SSH injoignable, démon Wazuh arrêté, agents Wazuh déconnectés, Suricata silencieux, paquets perdus par Suricata, alertes Suricata de gravité 1 |
 | Applications | erreurs HTTP 5xx, latence p95, nouvelle erreur applicative |
 | Bases de données, Files de messages, Recherche | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

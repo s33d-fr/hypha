@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI와 GPU: Ollama, vLLM, LiteLLM, TGI, llama.cpp, NVIDIA GPU · HYPHA</title>
+<meta name="description" content="HYPHA로 AI 서버를 모니터링해요. Ollama, vLLM, LiteLLM, Text Generation Inference, llama.cpp, 그리고 nvidia-smi나 DCGM 익스포터를 통한 NVIDIA GPU를 다뤄요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/ia-et-gpu/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/ai-and-gpu/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/ia-et-gpu/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="AI와 GPU: Ollama, vLLM, LiteLLM, TGI, llama.cpp, NVIDIA GPU">
+<meta property="og:description" content="HYPHA로 AI 서버를 모니터링해요. Ollama, vLLM, LiteLLM, Text Generation Inference, llama.cpp, 그리고 nvidia-smi나 DCGM 익스포터를 통한 NVIDIA GPU를 다뤄요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/ai-and-gpu/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "AI와 GPU: Ollama, vLLM, LiteLLM, TGI, llama.cpp, NVIDIA GPU", "item": "https://hypha.s33d.fr/ko/docs/ai-and-gpu/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/ia-et-gpu/" lang="fr">Français</option><option value="/en/docs/ai-and-gpu/" lang="en">English</option><option value="/es/docs/ai-and-gpu/" lang="es">Español</option><option value="/de/docs/ai-and-gpu/" lang="de">Deutsch</option><option value="/it/docs/ai-and-gpu/" lang="it">Italiano</option><option value="/pt/docs/ai-and-gpu/" lang="pt">Português</option><option value="/pl/docs/ai-and-gpu/" lang="pl">Polski</option><option value="/el/docs/ai-and-gpu/" lang="el">Ελληνικά</option><option value="/ar/docs/ai-and-gpu/" lang="ar">العربية</option><option value="/zh/docs/ai-and-gpu/" lang="zh">中文</option><option value="/nl/docs/ai-and-gpu/" lang="nl">Nederlands</option><option value="/sv/docs/ai-and-gpu/" lang="sv">Svenska</option><option value="/nb/docs/ai-and-gpu/" lang="nb">Norsk</option><option value="/cs/docs/ai-and-gpu/" lang="cs">Čeština</option><option value="/hu/docs/ai-and-gpu/" lang="hu">Magyar</option><option value="/ro/docs/ai-and-gpu/" lang="ro">Română</option><option value="/sk/docs/ai-and-gpu/" lang="sk">Slovenčina</option><option value="/hr/docs/ai-and-gpu/" lang="hr">Hrvatski</option><option value="/sl/docs/ai-and-gpu/" lang="sl">Slovenščina</option><option value="/tr/docs/ai-and-gpu/" lang="tr">Türkçe</option><option value="/ja/docs/ai-and-gpu/" lang="ja">日本語</option><option value="/ko/docs/ai-and-gpu/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/" aria-current="page">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>AI와 GPU: Ollama, vLLM, LiteLLM, TGI, llama.cpp, NVIDIA GPU</h1><p class="lead">추론 큐, 지연 시간, 토큰, KV 캐시, 로드된 모델, GPU 상태를 에이전트가 읽기 전용으로 수집해요. 에이전트가 생성을 시작하는 일은 없어요.</p><h2 id="at-a-glance">한눈에 보기<a class="anchor" href="#at-a-glance" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>소프트웨어</th><th>수집 방식</th><th>활성화</th><th>네임스페이스</th></tr></thead><tbody><tr><td>Ollama</td><td>로컬 API(<code>/api/version</code>, <code>/api/tags</code>, <code>/api/ps</code>)</td><td><code>127.0.0.1:11434</code>에서 자동</td><td><code>ollama.*</code></td></tr><tr><td>vLLM</td><td>OpenMetrics 리더, <code>vllm</code> 프로필(포트 8000)</td><td>선언 필요</td><td><code>vllm.*</code></td></tr><tr><td>LiteLLM</td><td>OpenMetrics 리더, <code>litellm</code> 프로필(포트 4000)</td><td>선언 필요</td><td><code>litellm.*</code></td></tr><tr><td>Text Generation Inference</td><td>OpenMetrics 리더, <code>tgi</code> 프로필(포트 8080)</td><td>선언 필요</td><td><code>tgi.*</code></td></tr><tr><td>llama.cpp(<code>llama-server</code>)</td><td>OpenMetrics 리더, <code>llamacpp</code> 프로필(포트 8080)</td><td>선언 필요</td><td><code>llamacpp.*</code></td></tr><tr><td>NVIDIA GPU</td><td><code>nvidia-smi</code></td><td>기본으로 꺼짐</td><td><code>gpu.*</code></td></tr><tr><td>NVIDIA GPU(DCGM)</td><td>OpenMetrics 리더, <code>dcgm</code> 프로필(포트 9400)</td><td>선언 필요</td><td><code>gpu.*</code></td></tr></tbody></table></div>
+<p>이 통합들은 생성 요청을 전혀 보내지 않아요. 에이전트는 목록과 메트릭만 읽을 뿐이고, 모델을 로드하지도 않으며 비용이 발생하지도 않아요.</p>
+<h2 id="ollama">Ollama<a class="anchor" href="#ollama" aria-hidden="true">#</a></h2>
+<p>에이전트는 1분에 한 번 세 가지 API 경로를 읽어요. 버전, 설치된 모델(이 목록을 가져오는 데 걸린 시간이 응답 시간이에요), 메모리에 로드된 모델이에요.</p>
+<pre><code class="language-yaml">integrations:
+  ollama:
+    url: http://127.0.0.1:11434     # default; any other address turns the integration on
+    instances:                      # other Ollama servers, read from this agent
+      - {name: gpu-2, url: http://192.0.2.12:11434}</code></pre>
+<div class="table"><table><thead><tr><th>메트릭</th><th>의미</th></tr></thead><tbody><tr><td><code>ollama.models.installed</code>, <code>ollama.models.size</code></td><td>설치된 모델, 디스크 사용량 합계</td></tr><tr><td><code>ollama.model.size</code></td><td>각 모델의 크기(태그는 <code>ollama_model</code>, <code>ollama_family</code>, <code>ollama_parameters</code>, <code>ollama_quantization</code>)</td></tr><tr><td><code>ollama.models.loaded</code>, <code>ollama.loaded.size</code>, <code>ollama.loaded.vram</code></td><td>로드된 모델과 사용 중인 메모리</td></tr><tr><td><code>ollama.model.loaded.size</code>, <code>.vram</code>, <code>.vram_pct</code></td><td>로드된 모델별. 100 % 미만이면 모델 일부가 CPU에서 실행돼요</td></tr><tr><td><code>ollama.model.loaded.expires_in</code></td><td>언로드까지 남은 초(<code>keep_alive: -1</code>이면 없어요)</td></tr><tr><td><code>ollama.model.loaded.context_length</code></td><td>로드된 모델의 컨텍스트 길이</td></tr><tr><td><code>ollama.response_time</code></td><td>모델 목록을 가져오는 데 걸린 시간(초)</td></tr></tbody></table></div>
+<p><code>ollama.can_connect</code> 점검: 버전, 설치된 모델, 로드된 모델.</p>
+<h2 id="openmetrics"><span id="inference-servers-through-the-openmetrics-reader" aria-hidden="true"></span>OpenMetrics 리더를 통한 추론 서버<a class="anchor" href="#openmetrics" aria-hidden="true">#</a></h2>
+<p>vLLM, LiteLLM, TGI, llama.cpp는 메트릭을 Prometheus 형식으로 공개해요. 내장 프로필이 포트, 남길 패밀리, HYPHA에서의 이름, 남길 레이블을 정해 줘요.</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: vllm                          # http://127.0.0.1:8000/metrics
+    - profile: litellm
+      bearer_token_file: /etc/hypha/litellm.key
+    - profile: tgi
+      url: http://127.0.0.1:3000/metrics
+    - profile: llamacpp                      # llama-server started with --metrics</code></pre>
+<p>각 대상은 <code>openmetrics.can_connect</code> 점검을 공개하고 <code>instance_name</code> 태그(<code>name</code>을 설정하지 않으면 프로필 이름)가 붙어요. 리더의 동작(비율, 히스토그램, 시리즈 상한)은 <a href="/ko/docs/configuration/">설정</a>에서 설명해요.</p>
+<h3 id="vllm">vLLM<a class="anchor" href="#vllm" aria-hidden="true">#</a></h3>
+<ul><li><code>vllm.requests.running</code>, <code>vllm.requests.waiting</code>: 실행 중인 요청과 대기 중인 요청.</li><li><code>vllm.kv_cache.usage</code>: KV 캐시 사용량. 비율로 표시해요(1 = 가득 참).</li><li><code>vllm.tokens.prompt</code>, <code>vllm.tokens.generation</code>: 초당 토큰 수. <code>vllm.preemptions</code>, <code>vllm.requests.success</code>(태그 <code>finished_reason</code>).</li><li>지연 시간(초). <code>.avg</code>, <code>.p50</code>, <code>.p95</code>, <code>.p99</code>가 붙어요: <code>vllm.time_to_first_token</code>, <code>vllm.inter_token_latency</code>, <code>vllm.request.latency</code>, <code>vllm.request.queue_time</code>, <code>vllm.request.prefill_time</code>, <code>vllm.request.decode_time</code>.</li></ul>
+<p>남기는 레이블: <code>model_name</code>, <code>engine</code>, <code>finished_reason</code>. 이전 vLLM 버전의 이름(<code>gpu_cache_usage_perc</code>, <code>time_per_output_token_seconds</code>)도 같은 HYPHA 이름으로 읽혀요.</p>
+<h3 id="litellm">LiteLLM<a class="anchor" href="#litellm" aria-hidden="true">#</a></h3>
+<p>Prometheus 메트릭은 LiteLLM의 오픈 소스 에디션에 포함돼 있어요. 설정에서 콜백을 켜세요.</p>
+<pre><code class="language-yaml">litellm_settings:
+  callbacks: [&quot;prometheus&quot;]</code></pre>
+<p>버전 1.85부터 <code>/metrics</code>에는 키가 필요해요. <code>bearer_token_file</code>(에이전트만 읽을 수 있는 파일)로 에이전트에 키를 전달하거나, 메트릭을 별도 포트로 제공하세요.</p>
+<ul><li><code>litellm.requests</code>, <code>litellm.requests.failed</code>: 게이트웨이 요청과 실패(초당).</li><li><code>litellm.request.latency</code>, <code>litellm.llm_api.latency</code>, <code>litellm.time_to_first_token</code>(초)과 <code>litellm.overhead.latency</code>(밀리초), 그리고 그 백분위수.</li><li><code>litellm.tokens.input</code>, <code>.output</code>, <code>.total</code>, <code>litellm.spend</code>(LiteLLM이 추정한 지출, 초당).</li><li><code>litellm.deployment.state</code>(0은 정상, 1은 부분 장애, 2는 장애), <code>litellm.deployment.requests</code>, <code>.success</code>, <code>.failures</code>, <code>.cooled_down</code>.</li><li><code>litellm.requests.in_flight</code>, <code>litellm.remaining.requests</code>, <code>litellm.remaining.tokens</code>, <code>litellm.cache.hits</code>, <code>.misses</code>.</li></ul>
+<p>남기는 레이블: 요청된 모델, 모델, 모델 그룹, 프로바이더, 응답 코드, 오류 클래스. 사용자, 이메일 주소, IP 주소, 키의 해시는 보관하지 않아요.</p>
+<h3 id="text-generation-inference">Text Generation Inference<a class="anchor" href="#text-generation-inference" aria-hidden="true">#</a></h3>
+<ul><li><code>tgi.queue.size</code>, <code>tgi.batch.size</code>, <code>tgi.batch.max_tokens</code>: 큐와 현재 배치.</li><li><code>tgi.requests</code>, <code>tgi.requests.success</code>, <code>tgi.requests.failure</code>(태그 <code>err</code>).</li><li>소요 시간(초)과 백분위수: <code>tgi.request.duration</code>, <code>.queue_duration</code>, <code>.inference_duration</code>, <code>.time_per_token</code>. <code>tgi.request.generated_tokens</code>, <code>tgi.request.input_length</code>.</li></ul>
+<p>프로필은 TGI 문서의 이름을 따라요. Docker 이미지는 컨테이너 안에서 80번 포트로 수신 대기해요. 공개한 포트의 <code>url</code>을 설정하세요.</p>
+<h3 id="llama-cpp">llama.cpp<a class="anchor" href="#llama-cpp" aria-hidden="true">#</a></h3>
+<p><code>llama-server</code>를 <code>--metrics</code>와 함께 시작하세요.</p>
+<ul><li><code>llamacpp.requests.processing</code>, <code>llamacpp.requests.deferred</code>(빈 슬롯을 기다리는 요청).</li><li><code>llamacpp.tokens.prompt</code>, <code>.prompt_cached</code>, <code>.predicted</code>: 초당 토큰 수.</li><li><code>llamacpp.prompt.throughput</code>, <code>llamacpp.predicted.throughput</code>: 초당 토큰 수로 나타낸 평균 처리량.</li><li><code>llamacpp.decode.calls</code>, <code>llamacpp.decode.busy_slots</code>.</li></ul>
+<h2 id="nvidia-gpu"><span id="nvidia-gpus" aria-hidden="true"></span>NVIDIA GPU<a class="anchor" href="#nvidia-gpu" aria-hidden="true">#</a></h2>
+<h3 id="nvidia-smi"><span id="through-nvidia-smi" aria-hidden="true"></span>nvidia-smi 사용<a class="anchor" href="#nvidia-smi" aria-hidden="true">#</a></h3>
+<p>익스포터가 없으면 에이전트는 30초마다 <code>nvidia-smi</code>를 읽어요. 이 통합은 기본으로 꺼져 있어요.</p>
+<pre><code class="language-yaml">integrations:
+  nvidia_gpu:
+    enabled: auto          # on when nvidia-smi is present; true to force it
+    # path: /usr/bin/nvidia-smi
+    # processes: false     # without the list of compute processes</code></pre>
+<div class="table"><table><thead><tr><th>메트릭</th><th>의미</th></tr></thead><tbody><tr><td><code>gpu.count</code></td><td>GPU 수</td></tr><tr><td><code>gpu.utilization</code>, <code>gpu.memory.utilization</code></td><td>GPU와 메모리 컨트롤러 사용률(%)</td></tr><tr><td><code>gpu.memory.total</code>, <code>.used</code>, <code>.free</code>(바이트), <code>gpu.memory.usage</code>(%)</td><td>GPU 메모리</td></tr><tr><td><code>gpu.temperature</code>, <code>gpu.memory.temperature</code></td><td>온도(°C)</td></tr><tr><td><code>gpu.power.draw</code>, <code>gpu.power.limit</code>(W), <code>gpu.power.usage</code>(%)</td><td>전력</td></tr><tr><td><code>gpu.clock.sm</code>, <code>gpu.clock.mem</code>, <code>gpu.clock.sm.max</code></td><td>클록(MHz)</td></tr><tr><td><code>gpu.fan.speed</code>, <code>gpu.pstate</code></td><td>팬(%), 성능 상태(0 = P0)</td></tr><tr><td><code>gpu.ecc.corrected</code>, <code>gpu.ecc.uncorrected</code></td><td>드라이버를 로드한 이후의 ECC 오류</td></tr><tr><td><code>gpu.throttle.thermal</code></td><td>열 때문에 클록이 낮아졌으면 1</td></tr><tr><td><code>gpu.processes</code>, <code>gpu.process.memory</code></td><td>컴퓨트 프로세스와 프로그램별 메모리(<code>process_name</code>)</td></tr></tbody></table></div>
+<p>태그: <code>gpu</code>(인덱스), <code>gpu_uuid</code>, <code>gpu_name</code>. 점검: <code>gpu.can_query</code>(nvidia-smi가 응답하고, 드라이버가 로드돼 있고, 라이브러리와 일치함)와 GPU별 <code>gpu.health</code>(심각: 정정 불가능한 ECC 오류, 경고: 열로 인한 속도 저하).</p>
+<p>GPU가 제공하지 않는 값(<code>[N/A]</code>, Grace와 DGX Spark 머신의 통합 메모리, 팬 없음)은 보내지 않아요. 드라이버가 모르는 필드는 쿼리에서 빼고 읽기를 다시 시작해요.</p>
+<h3 id="dcgm"><span id="through-the-dcgm-exporter" aria-hidden="true"></span>DCGM 익스포터 사용<a class="anchor" href="#dcgm" aria-hidden="true">#</a></h3>
+<p><code>dcgm-exporter</code>(Kubernetes, 컴퓨트 클러스터)를 쓴다면 <code>dcgm</code> 프로필을 선언하세요.</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: dcgm        # http://127.0.0.1:9400/metrics</code></pre>
+<p>메트릭은 단위가 같으면 nvidia-smi와 같은 이름을 써요(<code>gpu.utilization</code>, <code>gpu.temperature</code>, <code>gpu.power.draw</code>, <code>gpu.clock.sm</code>, dcgm-exporter 4.9부터는 바이트 단위의 <code>gpu.memory.used</code>). 나머지는 고유한 이름을 유지해요: <code>gpu.fb.used_mib</code>, <code>gpu.fb.free_mib</code>(MiB, 4.8까지), <code>gpu.utilization_ratio</code>(비율, 4.9), <code>gpu.xid_error</code>, <code>gpu.pcie.replays</code>, <code>gpu.remapped_rows.*</code>, <code>gpu.engine.active</code>, <code>gpu.tensor.active</code>, <code>gpu.dram.active</code>. 태그: <code>gpu</code>, <code>uuid</code>, <code>modelname</code>, Kubernetes에서는 <code>pod</code>, <code>namespace</code>, <code>container</code>도 붙어요. 메모리 온도는 보관하지 않아요. 센서가 없는 GPU에서는 DCGM이 센티널 값을 보고하기 때문이에요.</p>
+<p>한 머신에서는 nvidia-smi와 DCGM 중 하나만 고르세요. 둘 다 쓰지는 마세요.</p>
+<h2 id="monitor-templates">모니터 템플릿<a class="anchor" href="#monitor-templates" aria-hidden="true">#</a></h2>
+<p>카탈로그의 <strong>IA et GPU</strong>(AI와 GPU) 패밀리: Ollama 도달 불가 또는 지연, 추론 서버 도달 불가(<code>instance_name</code>별), vLLM 또는 TGI 추론 큐, vLLM 첫 토큰까지의 시간, vLLM KV 캐시 포화, llama.cpp가 보류한 요청, LiteLLM 배포 다운, GPU 과열, GPU 포화, GPU 메모리 가득 참, GPU 결함, nvidia-smi 실패, GPU XID 오류.</p>
+<h2 id="ready-made-dashboards">바로 쓸 수 있는 대시보드<a class="anchor" href="#ready-made-dashboards" aria-hidden="true">#</a></h2>
+<p><strong>대시보드 › 카탈로그</strong>, <strong>IA et GPU</strong>(AI와 GPU) 패밀리: NVIDIA GPU, Ollama, vLLM, LiteLLM, Text Generation Inference, llama.cpp.</p><p class="updated">업데이트: 2026년 11월 20일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/windows/"><small>이전</small>Windows</a><a href="/ko/docs/ci-forges-and-business-apps/" style="text-align:right"><small>다음</small>CI, 포지, 업무 앱</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

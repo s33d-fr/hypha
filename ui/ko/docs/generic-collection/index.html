@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>범용 수집: OpenMetrics, 플러그인, syslog · HYPHA</title>
+<meta name="description" content="HYPHA 에이전트의 OpenMetrics 리더와 그 프로파일, 에이전트가 실행하는 플러그인(점검 스크립트와 프로그램), 네트워크 장비의 syslog 수신을 설명해요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/generic-collection/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/collecte-generique/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/generic-collection/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/generic-collection/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/generic-collection/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/generic-collection/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/generic-collection/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/generic-collection/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/generic-collection/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/generic-collection/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/generic-collection/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/generic-collection/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/generic-collection/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/generic-collection/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/generic-collection/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/generic-collection/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/generic-collection/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/generic-collection/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/generic-collection/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/generic-collection/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/generic-collection/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/generic-collection/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/generic-collection/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/collecte-generique/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="범용 수집: OpenMetrics, 플러그인, syslog">
+<meta property="og:description" content="HYPHA 에이전트의 OpenMetrics 리더와 그 프로파일, 에이전트가 실행하는 플러그인(점검 스크립트와 프로그램), 네트워크 장비의 syslog 수신을 설명해요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/generic-collection/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "범용 수집: OpenMetrics, 플러그인, syslog", "item": "https://hypha.s33d.fr/ko/docs/generic-collection/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/collecte-generique/" lang="fr">Français</option><option value="/en/docs/generic-collection/" lang="en">English</option><option value="/es/docs/generic-collection/" lang="es">Español</option><option value="/de/docs/generic-collection/" lang="de">Deutsch</option><option value="/it/docs/generic-collection/" lang="it">Italiano</option><option value="/pt/docs/generic-collection/" lang="pt">Português</option><option value="/pl/docs/generic-collection/" lang="pl">Polski</option><option value="/el/docs/generic-collection/" lang="el">Ελληνικά</option><option value="/ar/docs/generic-collection/" lang="ar">العربية</option><option value="/zh/docs/generic-collection/" lang="zh">中文</option><option value="/nl/docs/generic-collection/" lang="nl">Nederlands</option><option value="/sv/docs/generic-collection/" lang="sv">Svenska</option><option value="/nb/docs/generic-collection/" lang="nb">Norsk</option><option value="/cs/docs/generic-collection/" lang="cs">Čeština</option><option value="/hu/docs/generic-collection/" lang="hu">Magyar</option><option value="/ro/docs/generic-collection/" lang="ro">Română</option><option value="/sk/docs/generic-collection/" lang="sk">Slovenčina</option><option value="/hr/docs/generic-collection/" lang="hr">Hrvatski</option><option value="/sl/docs/generic-collection/" lang="sl">Slovenščina</option><option value="/tr/docs/generic-collection/" lang="tr">Türkçe</option><option value="/ja/docs/generic-collection/" lang="ja">日本語</option><option value="/ko/docs/generic-collection/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/" aria-current="page">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>범용 수집: OpenMetrics, 플러그인, syslog</h1><p class="lead">전용 통합이 없는 대상을 모니터링하는 세 가지 방법이에요. OpenMetrics 형식으로 메트릭을 게시하는 모든 소프트웨어, 점검 스크립트와 프로그램, syslog로 보내는 로그를 다뤄요.</p><h2 id="openmetrics"><span id="openmetrics-reader" aria-hidden="true"></span>OpenMetrics 리더<a class="anchor" href="#openmetrics" aria-hidden="true">#</a></h2>
+<p>에이전트는 Prometheus 노출 형식(텍스트 0.0.4) 또는 OpenMetrics 1.0(텍스트)으로 된 <code>/metrics</code> 페이지를 읽어요. 대상마다 항목 하나를 <code>integrations.openmetrics</code> 아래에 써요.</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: node_exporter              # http://127.0.0.1:9100/metrics by default
+    - name: myapp
+      url: https://app.example:8443/metrics
+      interval: 30s                       # 30 s by default, at least 10 s
+      timeout: 10s
+      namespace: myapp                    # prefix of the HYPHA metrics
+      metrics: [http_requests_total, &quot;job_*&quot;, &quot;re:queue_(depth|age)_.*&quot;]
+      exclude_metrics: [&quot;go_*&quot;]
+      rename: {http_requests_total: http.requests}
+      labels: [code, method]              # labels kept as tags; &quot;*&quot; = all
+      tags: {team: payments}
+      bearer_token_file: /etc/hypha/myapp.token   # read again at every scrape
+      ca_file: /etc/hypha/internal-ca.pem # also cert_file, key_file, insecure
+      max_series: 2000</code></pre>
+<p>여러 <code>conf.d</code> 파일의 목록은 합쳐져요. 애플리케이션마다 파일 하나씩 두세요. 그 밖의 헤더는 <code>headers</code>에 쓰고, <code>username</code>과 <code>password</code>로 기본 인증을 지정해요. 헤더 값과 비밀번호는 <code>hypha-agent check-config</code>에 표시되지 않아요.</p>
+<h3 id="how-metrics-are-translated">메트릭이 변환되는 방식<a class="anchor" href="#how-metrics-are-translated" aria-hidden="true">#</a></h3>
+<div class="table"><table><thead><tr><th>Prometheus 유형</th><th>HYPHA가 받는 것</th></tr></thead><tbody><tr><td>gauge, unknown</td><td>값 그대로</td></tr><tr><td>counter</td><td>초당 비율(<code>_bytes</code>는 <code>byte_per_second</code>). 처음 읽을 때와 리셋 뒤에는 아무것도 나오지 않아요</td></tr><tr><td>histogram</td><td><code>&lt;name&gt;.count</code>와 <code>&lt;name&gt;.sum</code>(비율), <code>&lt;name&gt;.avg</code>, <code>histogram_quantile</code>과 같은 방식으로 추정한 백분위수 <code>&lt;name&gt;.p50</code>, <code>.p95</code>, <code>.p99</code>. <code>histogram_buckets: true</code>로 버킷도 내보내요</td></tr><tr><td>summary</td><td><code>&lt;name&gt;.count</code>, <code>&lt;name&gt;.sum</code>, <code>&lt;name&gt;.avg</code>와 게시된 모든 분위수(<code>0.5</code> → <code>p50</code>, <code>0.999</code> → <code>p99_9</code>)</td></tr></tbody></table></div>
+<p>HYPHA에서의 이름은 <code>&lt;namespace&gt;.&lt;name&gt;</code>(카운터는 <code>_total</code> 접미사가 빠져요) 또는 <code>&lt;namespace&gt;.&lt;rename&gt;</code>이에요. <code>labels</code>에 없는 Prometheus 레이블은 버려지고, 그 레이블만 다른 시리즈는 <strong>합산</strong>돼요(예를 들어 <code>cpu</code> 레이블이 없는 <code>node_cpu_seconds_total</code>은 모든 코어의 시간이 돼요). 모든 시리즈에 <code>instance_name</code>과 <code>endpoint</code>가 붙어요.</p>
+<h3 id="cardinality-guard">카디널리티 보호<a class="anchor" href="#cardinality-guard" aria-hidden="true">#</a></h3>
+<p>한 대상에서 시리즈가 <code>max_series</code>(기본값 2,000)를 넘으면 에이전트는 알파벳 순서로 앞쪽 시리즈만 남기고 나머지는 버리고, 에이전트 상태와 로그에 이를 기록하고, <code>openmetrics.series.dropped</code>를 게시해요. 이 상태가 계속되면 “OpenMetrics 시리즈 한도 도달” 모니터 템플릿이 경고해요.</p>
+<h3 id="built-in-profiles">내장 프로파일<a class="anchor" href="#built-in-profiles" aria-hidden="true">#</a></h3>
+<p>프로파일은 포트, 경로, 선택한 메트릭, 그 이름, 유용한 레이블을 함께 제공해요. 항목에서 추가하는 내용(<code>metrics</code>, <code>rename</code>, <code>labels</code>, <code>tags</code>)은 프로파일을 보완해요.</p>
+<div class="table"><table><thead><tr><th>프로파일</th><th>포트</th><th>메트릭(네임스페이스)</th></tr></thead><tbody><tr><td><code>node_exporter</code></td><td>9100</td><td><code>node.load.1</code>, 모드별 <code>node.cpu.seconds</code>, <code>node.memory.*</code>, 마운트 지점별 <code>node.filesystem.*</code>, 장치별 <code>node.network.*</code>와 <code>node.disk.*</code>, <code>node.procs.*</code>, <code>node.filefd.*</code>, <code>node.hwmon.temperature</code>, <code>node.time.offset</code></td></tr><tr><td><code>prometheus</code></td><td>9090</td><td><code>prometheus.tsdb.head_series</code>, <code>.tsdb.samples_appended</code>, 코드별 <code>.http.requests</code>, <code>.http.request_duration.p95</code>, <code>.target.interval_length.p99</code>, <code>.rule.evaluation_failures</code>, <code>.notifications.dropped</code>, <code>.config.last_reload_successful</code>, <code>.process.resident_memory</code></td></tr></tbody></table></div>
+<p>프로파일 29개가 더 있어요(Consul, Vault, etcd, Traefik, JMX 익스포터를 통한 Kafka, GitLab, Argo CD 등). <a href="/ko/docs/prometheus-software/">Prometheus를 노출하는 소프트웨어</a>에서 설명해요.</p>
+<h3 id="agent-check-and-metrics">에이전트 점검과 메트릭<a class="anchor" href="#agent-check-and-metrics" aria-hidden="true">#</a></h3>
+<ul><li><code>openmetrics.can_connect</code>: 대상이 응답하지 않거나, 오류로 응답하거나, 읽을 수 없는 형식을 돌려주면 심각이 돼요(protobuf 형식은 읽지 못해요).</li><li>대상별 <code>openmetrics.series</code>, <code>openmetrics.series.dropped</code>, <code>openmetrics.scrape.duration</code>.</li></ul>
+<h2 id="plugins">플러그인<a class="anchor" href="#plugins" aria-hidden="true">#</a></h2>
+<p>플러그인은 점검용 프로그램이나 스크립트예요. 종료 코드(0은 OK, 1은 WARNING, 2는 CRITICAL, 3은 UNKNOWN), 한 줄의 텍스트, 그리고 <code>|</code> 뒤에 성능 데이터를 돌려줘요. 에이전트가 일정한 간격으로 이를 실행해서 점검과 메트릭으로 바꿔요.</p>
+<pre><code class="language-yaml">integrations:
+  plugins:
+    - name: root-disk
+      command: check_disk -w 20% -c 10% -p /
+      interval: 60s                        # at least 10 s
+      timeout: 30s                         # at most the interval
+    - name: local-http
+      command: [check_http, -H, 127.0.0.1, -u, /health]
+      user: nobody                         # account running the plugin (Linux)
+    - name: backup
+      command: [/usr/local/bin/check-backup.sh, --max-age, 26h]
+      interval: 15m
+      tags: {role: web}</code></pre>
+<ul><li>종료 코드 0, 1, 2, 3: <code>plugin.check</code> 점검이 OK, WARNING, CRITICAL, UNKNOWN이 돼요. <code>plugin</code> 태그(항목의 이름)가 붙고 플러그인의 텍스트가 함께 와요. 그 밖의 코드는 UNKNOWN, 타임아웃은 CRITICAL로 처리해요.</li><li>성능 데이터(<code>&#x27;label&#x27;=value[unit];warn;crit;min;max</code>): <code>perf_label</code> 태그가 붙은 <code>plugin.perfdata</code> 메트릭이 되고, 플러그인이 값을 주면 <code>plugin.perfdata.warn</code>, <code>.crit</code>, <code>.min</code>, <code>.max</code>도 붙어요. 변환되는 단위는 <code>s</code>, <code>ms</code>, <code>us</code>, <code>%</code>, <code>B</code>, <code>KB</code>, <code>MB</code>, <code>GB</code>, <code>TB</code>, <code>c</code>예요. <code>perfdata: false</code>로 하면 꺼져요.</li><li><code>plugin.duration</code>: 실행마다의 소요 시간.</li></ul>
+<p>다른 모니터링 도구용으로 이미 만든 플러그인도 이 규약을 따르면 그대로 실행돼요. 자주 쓰는 패키지는 <code>monitoring-plugins</code>(Debian, Ubuntu), <code>nagios-plugins-all</code>(EPEL), 공개된 <code>centreon-plugins</code> 저장소(Perl, <code>libjson-xs-perl</code> 필요)예요.</p>
+<h3 id="security">보안<a class="anchor" href="#security" aria-hidden="true">#</a></h3>
+<ul><li>명령은 호스트의 설정 파일<strong>에서만</strong> 가져와요. HYPHA 서버는 명령을 보내거나 바꿀 수 없어요.</li><li>Linux에서는 플러그인을 선언한 파일이나 실행 파일 자체가 root 소유가 아니거나 그룹 또는 모든 사용자가 쓸 수 있으면 에이전트가 아무것도 실행하지 않아요(UNKNOWN 점검으로 알려 줘요).</li><li>직접 실행이고 셸은 쓰지 않아요. <code>$</code>, <code>*</code>, <code>|</code>, <code>;</code>는 일반 문자로 취급돼요. 이름만 지정한 플러그인은 먼저 <code>/usr/lib/hypha/plugins</code>에서, 그다음 위 패키지가 설치하는 폴더(<code>/usr/lib/nagios/plugins</code>, <code>/usr/lib64/nagios/plugins</code>, <code>/usr/lib/monitoring-plugins</code>, <code>/usr/local/nagios/libexec</code>, <code>/usr/lib/centreon/plugins</code>)에서 찾고, <code>PATH</code>는 쓰지 않아요.</li><li>환경은 최소로 줄여요(시스템 <code>PATH</code>, <code>LANG=C</code>). 에이전트의 변수는 넘기지 않아요. 출력은 64 KiB까지이고, 타임아웃이 나면 플러그인과 그 자식 프로세스가 중지되며, 동시에 실행되는 플러그인은 최대 네 개예요.</li><li>Windows에서는 절대 경로가 필요해요. 에이전트의 설정 폴더는 권한으로 보호하세요(관리자만).</li></ul>
+<p>0.14.0 이전 에이전트는 이 항목들을 <code>integrations.nagios</code> 키로 읽었어요. 지금의 에이전트도 그 키를 읽고, 서버는 결과를 위의 이름으로 저장해요.</p>
+<h2 id="syslog"><span id="syslog-reception" aria-hidden="true"></span>Syslog 수신<a class="anchor" href="#syslog" aria-hidden="true">#</a></h2>
+<p>에이전트는 장비(방화벽, 스위치, 라우터, NAS, 프린터)와 서버의 로그를 받을 수 있어요. <strong>기본으로 꺼져 있어요.</strong></p>
+<pre><code class="language-yaml">syslog:
+  enabled: true
+  udp: 0.0.0.0:514                 # empty = no UDP
+  tcp: 0.0.0.0:514                 # empty = no TCP
+  allowed_sources: [192.0.2.0/24]  # empty = any source
+  max_connections: 64
+  rate_limit: 2000                 # lines per second, beyond that dropped and counted
+  parsers:
+    - {match: 192.0.2.10, parser: kv}
+  tags: {site: hq}</code></pre>
+<ul><li>형식: RFC 3164(BSD)와 RFC 5424, rsyslog의 ISO 8601 타임스탬프. TCP에서는 길이가 앞에 붙는 프레임(옥텟 카운팅, RFC 6587) 또는 줄바꿈으로 끝나는 프레임이에요. 어떤 형식에도 맞지 않는 줄은 텍스트를 모두 유지해요.</li><li>에이전트는 방화벽을 열지 않아요. 포트 허용은 직접 하고, 장비에서 오는 것만 허용하세요. 80번 포트는 거부돼요.</li><li>각 줄은 HYPHA 로그가 돼요. 소스는 <code>syslog</code>, 서비스는 애플리케이션 이름(없으면 <code>syslog</code>), 상태는 심각도에서 정해져요(0 <code>emergency</code> ~ 7 <code>debug</code>). 태그 <code>syslog_host</code>는 헤더의 호스트 이름이고, 없으면 보낸 쪽 주소예요. 속성: <code>syslog.facility</code>, <code>syslog.severity</code>, <code>syslog.hostname</code>, <code>syslog.appname</code>, <code>syslog.procid</code>, <code>syslog.msgid</code>, <code>syslog.timestamp</code>, <code>syslog.structured_data</code>, <code>network.client.ip</code>. 기록되는 시간은 수신 시간이에요(장비의 시계는 틀릴 수 있어요).</li><li>파싱 모델: <code>parsers</code>로 주소, 네트워크, 호스트 이름별로 서버가 도착할 때 적용할 모델을 지정해요(속성 <code>syslog.parser</code>). 기본으로 제공하는 <code>kv</code>는 <code>key=value</code> 쌍을 나눠요(<code>action=deny srcip=203.0.113.9</code>는 <code>@action</code>, <code>@srcip</code>가 돼요). 일반적인 파서(sshd, sudo, HTTP 액세스)도 함께 적용돼요.</li><li>메트릭: <code>syslog_host</code>별 <code>syslog.messages</code>(지난 24시간 안에 보인 송신처가 조용해지면 0), 이유별 <code>syslog.dropped</code>, <code>syslog.connections</code>. 점검 <code>syslog.can_receive</code>.</li></ul>
+<p>받은 로그도 다른 로그와 똑같이 검색해요. <code>source:syslog @syslog.hostname:fw01</code>, <code>source:syslog status:error</code>처럼요.</p>
+<p>방화벽과 라우터(Fortinet, Stormshield, pfSense, OPNsense, Palo Alto, Cisco ASA, SonicWall, WatchGuard, Check Point, MikroTik, Ubiquiti)용 모델은 <a href="/ko/docs/syslog-devices/">네트워크 및 보안 장비(syslog)</a>를 참고하세요.</p>
+<h2 id="monitor-templates-and-dashboards">모니터 템플릿과 대시보드<a class="anchor" href="#monitor-templates-and-dashboards" aria-hidden="true">#</a></h2>
+<p>모니터 카탈로그의 <strong>Collecte générique</strong> 계열: OpenMetrics 대상 접속 불가, 시리즈 한도 도달, 플러그인 경보, syslog 수신 실패, 조용해진 syslog 장비, 버려진 syslog 줄, syslog로 받은 심각한 오류.</p>
+<p><a href="/ko/docs/metrics/#ready-made-dashboard-catalogue">대시보드 카탈로그</a>에는 “Cibles OpenMetrics”, “node_exporter (système Linux)”, “Serveur Prometheus”, “Greffons”, “Journaux reçus par syslog”가 있어요.</p><p class="updated">업데이트: 2026년 11월 23일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/virtualization/"><small>이전</small>가상화</a><a href="/ko/docs/syslog-devices/" style="text-align:right"><small>다음</small>장비(syslog)</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

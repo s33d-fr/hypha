@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ro" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baze de date, cache-uri, cozi de mesaje și motoare de căutare · HYPHA</title>
+<meta name="description" content="PostgreSQL și cele mai costisitoare interogări ale lui (DBM), MySQL și MariaDB, Redis și Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch și Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: setări, permisiuni și metrici.">
+<link rel="canonical" href="https://hypha.s33d.fr/ro/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/databases/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/databases/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/databases/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/databases/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/databases/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/databases/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/databases/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/databases/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/databases/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/databases/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/databases/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Baze de date, cache-uri, cozi de mesaje și motoare de căutare">
+<meta property="og:description" content="PostgreSQL și cele mai costisitoare interogări ale lui (DBM), MySQL și MariaDB, Redis și Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch și Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: setări, permisiuni și metrici.">
+<meta property="og:url" content="https://hypha.s33d.fr/ro/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentație", "item": "https://hypha.s33d.fr/ro/docs/"}, {"@type": "ListItem", "position": 2, "name": "Baze de date, cache-uri, cozi de mesaje și motoare de căutare", "item": "https://hypha.s33d.fr/ro/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Treci la conținut</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/pricing/">Prețuri</a><a href="/ro/faq/" class="hide-sm">Întrebări frecvente</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">RO</span><select data-langues aria-label="Limba"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option><option value="/nl/docs/databases/" lang="nl">Nederlands</option><option value="/sv/docs/databases/" lang="sv">Svenska</option><option value="/nb/docs/databases/" lang="nb">Norsk</option><option value="/cs/docs/databases/" lang="cs">Čeština</option><option value="/hu/docs/databases/" lang="hu">Magyar</option><option value="/ro/docs/databases/" lang="ro" selected>Română</option><option value="/sk/docs/databases/" lang="sk">Slovenčina</option><option value="/hr/docs/databases/" lang="hr">Hrvatski</option><option value="/sl/docs/databases/" lang="sl">Slovenščina</option><option value="/tr/docs/databases/" lang="tr">Türkçe</option><option value="/ja/docs/databases/" lang="ja">日本語</option><option value="/ko/docs/databases/" lang="ko">한국어</option></select></label><a class="btn" href="/">Conectează-te</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Cuprinsul documentației</summary><h2>Primii pași</h2><ul><li><a href="/ro/docs/">Prezentare generală</a></li><li><a href="/ro/docs/getting-started/">Primii pași</a></li><li><a href="/ro/docs/videos/">Videoclipuri</a></li></ul><h2>Instalarea agentului</h2><ul><li><a href="/ro/docs/agent-linux/">Linux</a></li><li><a href="/ro/docs/agent-windows/">Windows</a></li><li><a href="/ro/docs/agent-docker/">Docker</a></li><li><a href="/ro/docs/kubernetes/">Kubernetes</a></li><li><a href="/ro/docs/configuration/">Configurarea agentului</a></li><li><a href="/ro/docs/fleet/">Flotă și actualizări</a></li></ul><h2>Integrări</h2><ul><li><a href="/ro/docs/integrations/">Sistem, web și e-mail</a></li><li><a href="/ro/docs/databases/" aria-current="page">Baze de date</a></li><li><a href="/ro/docs/snmp/">SNMP</a></li><li><a href="/ro/docs/cloud/">Cloud-uri</a></li><li><a href="/ro/docs/virtualization/">Virtualizare</a></li><li><a href="/ro/docs/generic-collection/">OpenMetrics, plugin-uri, syslog</a></li><li><a href="/ro/docs/syslog-devices/">Dispozitive (syslog)</a></li><li><a href="/ro/docs/applications-and-services/">Aplicații și servicii</a></li><li><a href="/ro/docs/prometheus-software/">Software Prometheus</a></li><li><a href="/ro/docs/windows/">Windows</a></li><li><a href="/ro/docs/ai-and-gpu/">IA și GPU</a></li><li><a href="/ro/docs/ci-forges-and-business-apps/">CI, forge-uri și aplicații de business</a></li><li><a href="/ro/docs/self-hosted-apps/">Aplicații autogăzduite</a></li><li><a href="/ro/docs/network-storage-backups/">Rețea, stocare și copii de rezervă</a></li><li><a href="/ro/docs/boxes-and-defense/">Routere și apărare</a></li></ul><h2>Observare</h2><ul><li><a href="/ro/docs/metrics/">Metrici și panouri de control</a></li><li><a href="/ro/docs/logs/">Jurnale</a></li><li><a href="/ro/docs/traces/">Urme și OpenTelemetry</a></li><li><a href="/ro/docs/synthetics/">Teste sintetice</a></li></ul><h2>Alertare și acțiune</h2><ul><li><a href="/ro/docs/monitors/">Monitoare</a></li><li><a href="/ro/docs/alerts-and-channels/">Alerte și canale</a></li><li><a href="/ro/docs/downtimes/">Nefuncționare</a></li><li><a href="/ro/docs/incidents/">Incidente</a></li><li><a href="/ro/docs/slos/">SLO</a></li><li><a href="/ro/docs/status-pages/">Pagini de stare</a></li><li><a href="/ro/docs/explain-and-repair/">Explică și repară</a></li><li><a href="/ro/docs/mobile-app/">Aplicația mobilă</a></li></ul><h2>Administrare</h2><ul><li><a href="/ro/docs/accounts-and-roles/">Conturi și roluri</a></li><li><a href="/ro/docs/plans-and-billing/">Formule și facturare</a></li><li><a href="/ro/docs/api/">API</a></li><li><a href="/ro/docs/self-hosting/">Găzduire proprie</a></li><li><a href="/ro/docs/security/">Securitate</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ro/docs/">Documentație</a> › Integrări</div><h1>Baze de date, cache-uri, cozi de mesaje și motoare de căutare</h1><p class="lead">Fiecare integrare citește software-ul cu un cont de monitorizare doar în citire sau, când se poate, prin socketul local.</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>Activă implicit dacă există socketul <code>/var/run/postgresql/.s.PGSQL.5432</code>. Agentul se conectează prin acest socket ca utilizator de sistem <code>postgres</code> (autentificare <code>peer</code>, fără parolă), într-o sesiune doar în citire.</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>Metrici: conexiuni și ponderea lor din maxim, tranzacții confirmate și anulate, rânduri citite și scrise, dimensiunile bazelor de date, rata de nimerire a cache-ului, blocări, interogări în așteptare, cea mai lungă interogare, sesiuni inactive în tranzacție, background writer, rol primar sau replică, întârziere de replicare (<code>postgresql.replication_delay</code>, <code>postgresql.replication.wal_lag_bytes</code>).</p>
+<h3 id="cele-mai-costisitoare-interog-ri-dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>Cele mai costisitoare interogări (DBM)<a class="anchor" href="#cele-mai-costisitoare-interog-ri-dbm" aria-hidden="true">#</a></h3>
+<p>Dacă extensia <code>pg_stat_statements</code> există în baza de date <code>postgres</code>, agentul trimite la fiecare 5 minute cele mai costisitoare 50 de interogări (după timpul total), cu textul normalizat returnat de PostgreSQL. Pagina <strong>Baze de date</strong> le ordonează după timp total, număr de apeluri sau timp mediu, cu rata de nimerire a cache-ului și tendința fiecărei interogări.</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>Agentul verifică din nou existența extensiei o dată pe oră: după ce o creezi, repornește <code>hypha-agent</code> ca să o vezi imediat.</p>
+<h2 id="mysql-i-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL și MariaDB<a class="anchor" href="#mysql-i-mariadb" aria-hidden="true">#</a></h2>
+<p>Fără setări, agentul se conectează ca <code>root</code> prin socketul local <code>/run/mysqld/mysqld.sock</code> (autentificarea prin socket a pachetelor Debian și Ubuntu). Altfel, cu un cont de monitorizare:</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>Metrici: conexiuni (curente, maxim, pondere folosită, refuzate, întrerupte), interogări și interogări lente, comenzi pe tip, fire în execuție, tabele temporare pe disc, buffer pool InnoDB, așteptări de blocări pe rânduri, dimensiunile bazelor de date, întârziere și stare de replicare (<code>mysql.replication</code>).</p>
+<h2 id="redis-i-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis și Valkey<a class="anchor" href="#redis-i-valkey" aria-hidden="true">#</a></h2>
+<p>Comanda <code>INFO</code>, implicit pe <code>127.0.0.1:6379</code>, sau un socket Unix.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>Metrici: clienți conectați și blocați, memorie folosită, limită, fragmentare, rata de nimerire a cache-ului, chei, chei expirate și evacuate, comenzi, debit de rețea, replicare și replici, persistență pe disc (<code>redis.persistence</code>).</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p>Comanda <code>stats</code> pe <code>127.0.0.1:11211</code>: octeți și limită, rata de nimerire la get, evacuări, conexiuni și conexiuni refuzate, elemente, fire.</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>Un URI de conexiune, implicit <code>mongodb://127.0.0.1:27017</code>. Cu autentificarea activă, un cont cu rolul <code>clusterMonitor</code>:</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>Metrici: conexiuni curente și disponibile, operații, cozi de citire și de scriere, cache WiredTiger, memorie rezidentă, dimensiunile bazelor de date, starea și întârzierea setului de replici.</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>API-ul de administrare (<code>http://127.0.0.1:15672</code>), cu un cont care deține eticheta <code>monitoring</code> (fără cont: <code>guest</code>, pe care RabbitMQ îl acceptă doar de pe mașina însăși).</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrici: conexiuni, canale, consumatori, cozi, mesaje gata de livrare și neconfirmate, rate de publicare, livrare și confirmare, alarme de nod (memorie, disc, descriptori) prin verificarea <code>rabbitmq.node</code>, mesaje pe coadă.</p>
+<h2 id="opensearch-i-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch și Elasticsearch<a class="anchor" href="#opensearch-i-elasticsearch" aria-hidden="true">#</a></h2>
+<p>API-ul REST al nodului local: agentul găsește adresa pe care ascultă portul 9200 sau folosește <code>url</code>.</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>Metrici: starea clusterului (<code>opensearch.cluster_health</code>), noduri, shard-uri active, în inițializare și neatribuite, sarcini în așteptare, heap JVM și garbage collection, utilizarea discului, documente, indexare și căutare (rată, latență), scrieri și căutări respinse, întrerupătoare de circuit declanșate.</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>Pe Windows, prin contoare de performanță, când SQL Server este prezent: <code>mssql.buffer_cache_hit_ratio</code>, <code>mssql.batch_requests_per_s</code>, <code>mssql.user_connections</code>.</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>Consola de administrare (baza de date <code>pgbouncer</code>), cu un cont listat în <code>stats_users</code> din <code>pgbouncer.ini</code>:</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>Metrici: clienți activi și în așteptare, conexiuni de server active, inactive, folosite, testate și în curs de autentificare, cea mai lungă așteptare (<code>pgbouncer.pools.maxwait</code>) pe bază de date și pe utilizator; interogări, tranzacții, octeți primiți și trimiși, timpi medii de interogare și de tranzacție pe bază de date; conexiuni și dimensiunea pool-ului pe bază de date. Verificări <code>pgbouncer.can_connect</code> și <code>pgbouncer.database</code> (avertisment pentru o bază de date în pauză sau dezactivată).</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>Interfața de administrare (portul 6032), cu contul <code>admin-stats_credentials</code> (citește doar tabelele <code>stats</code>):</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>Metrici: tranzacții active, conexiuni client și server (deschise, create, întrerupte), interogări și interogări lente, timp de procesare, memorie tampon, cache de interogări (rată de nimerire), accesuri refuzate; pe server MySQL din spatele ProxySQL (etichetele <code>hostgroup</code>, <code>backend</code>): conexiuni folosite și libere, conexiuni reușite și eșuate, interogări, octeți, latență. O verificare <code>proxysql.backend.status</code> pe server: ONLINE OK, OFFLINE_SOFT avertisment, SHUNNED și OFFLINE_HARD critic.</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>Interfața HTTP (<code>http://127.0.0.1:8123</code>), tabelele <code>system.metrics</code>, <code>system.events</code> și <code>system.asynchronous_metrics</code>. Un cont doar în citire este suficient (<code>readonly = 1</code>); fără cont, utilizatorul <code>default</code>. Identitatea circulă în antetele <code>X-ClickHouse-User</code> și <code>X-ClickHouse-Key</code>, niciodată în URL.</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrici: interogări în execuție, numărate și eșuate (SELECT și INSERT separat), durata medie, rânduri și octeți inserați și citiți, inserări întârziate și respinse, îmbinări și mutații, conexiuni pe protocol, memorie urmărită și rezidentă, părți pe partiție (<code>clickhouse.part.max_per_partition</code>), replici doar în citire, întârzierea și coada replicilor, numărul de baze de date, tabele și părți, timp de funcționare.</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>API-ul REST al nodului (<code>/_node/_local/_stats</code>, <code>/_system</code>, <code>/_active_tasks</code>). CouchDB 3 restrânge aceste pagini la un administrator al serverului: sonda așteaptă acest cont.</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>Metrici: cereri HTTP (inclusiv cereri în bloc și citiri de view-uri), răspunsuri pe clasă de stare, timp de răspuns (medie, p95, p99, maxim), citiri și scrieri de documente, baze de date și fișiere deschise, replicări în execuție, în așteptare și prăbușite (<code>couchdb.couch_replicator.jobs.crashed</code>), sarcini active pe tip, memorie Erlang și coada de execuție.</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>API-ul REST al clusterului (portul 8091), cu un cont „Read-Only Admin”:</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrici: RAM și disc ale clusterului (totaluri, folosite, cote), noduri active, echilibru; pe nod: CPU, memorie, operații, elemente; pe bucket: operații pe secundă, elemente, memorie, disc, cota de RAM folosită (<code>couchbase.by_bucket.quota_percent_used</code>). O verificare <code>couchbase.node.health</code> pe nod: critică dacă este în afara clusterului sau nesănătos, avertisment cât timp se încălzește.</p>
+<h2 id="abloane-de-monitoare"><span id="monitor-templates" aria-hidden="true"></span>Șabloane de monitoare<a class="anchor" href="#abloane-de-monitoare" aria-hidden="true">#</a></h2>
+<p>Familiile <strong>Baze de date</strong>, <strong>Cozi de mesaje</strong> și <strong>Căutare</strong> din catalog: inaccesibil, replicare oprită sau în întârziere, conexiuni aproape saturate, memorie Redis aproape plină, persistență Redis eșuată, coadă RabbitMQ în creștere, alarmă de nod RabbitMQ, cluster OpenSearch degradat, heap JVM saturat, disc la watermark, scrieri respinse; clienți PgBouncer în așteptare și așteptare prea lungă, server MySQL exclus de ProxySQL, prea multe părți ClickHouse, replică ClickHouse doar în citire, replicare CouchDB eșuată, nod Couchbase căzut, bucket Couchbase aproape plin.</p><p class="updated">Actualizat: 20 noiembrie 2026</p><nav class="pager" aria-label="pages"><a href="/ro/docs/integrations/"><small>Înapoi</small>Sistem, web și e-mail</a><a href="/ro/docs/snmp/" style="text-align:right"><small>Înainte</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, un produs S33D. Serviciu găzduit în Franța, pe infrastructura proprie a S33D.</span><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/pricing/">Prețuri</a><a href="/ro/faq/">Întrebări frecvente</a><a href="/ro/legal-notice/">Mențiuni legale</a><a href="/ro/terms/">Condiții de vânzare</a><a href="/ro/privacy/">Confidențialitate</a><a href="#" data-s33d-cookies hidden>Cookie-uri</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copiaz\u0103",d="Copiat";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

@@ -23,17 +23,17 @@ HYPHA couvre la supervision d'infrastructure, les journaux, les traces, les test
 
 ### En quelles langues ?
 
-L'interface, la documentation et les explications de pannes existent en français et en anglais.
+L'interface, la documentation et les explications de pannes existent en 22 langues.
 
 ## Prix et formules
 
 ### HYPHA est-il gratuit ?
 
-Oui de deux façons : la formule **Libre** (le logiciel sur votre serveur, sans limite) et la formule **Découverte** (hébergée par S33D, 5 hôtes, sans carte bancaire). La formule **Pro** coûte 2 € HT par hôte et par mois, ou 1,50 € en annuel. Voir les [tarifs](/tarifs/).
+Oui de deux façons : la formule **Libre** (le logiciel sur votre serveur, sans limite) et la formule **Découverte** (hébergée par S33D, 5 hôtes, sans carte bancaire). La formule **Pro** coûte 2 € HT par hôte et par mois, ou 1,50 € en annuel. Voir les [tarifs](/tarifs/).
 
 ### Comment les hôtes sont-ils comptés ?
 
-À l'usage réel, à l'heure, sur le mois, pas au pic. Un serveur allumé dix jours sur trente compte pour un tiers d'hôte-mois. Un équipement SNMP ou une ressource cloud lue par un connecteur coûte 0,50 € HT par mois en Pro.
+À l'usage réel, à l'heure, sur le mois, pas au pic. Un serveur allumé dix jours sur trente compte pour un tiers d'hôte-mois. Un équipement SNMP ou une ressource cloud lue par un connecteur coûte 0,50 € HT par mois en Pro.
 
 ### Que se passe-t-il quand j'atteins une limite de Découverte ?
 

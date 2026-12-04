@@ -50,7 +50,7 @@ Filtres : priorité, état, acquittés ou non, mis en attente par une maintenanc
 
 Chaque envoi a 10 secondes pour aboutir, et deux nouvelles tentatives. Les secrets d'un canal (jetons, clés, en-têtes) ne sont jamais réaffichés.
 
-Les notifications par SMS, prévues dans les formules Pro et Entreprise (0,10 € HT l'unité), ne sont pas encore ouvertes.
+Les notifications par SMS, prévues dans les formules Pro et Entreprise (0,10 € HT l'unité), ne sont pas encore ouvertes.
 
 ### Canal GLPI
 

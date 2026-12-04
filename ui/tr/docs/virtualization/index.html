@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipervizörler: vSphere, Proxmox VE, Hyper-V, KVM ve VirtualBox · HYPHA</title>
+<meta name="description" content="ESXi ve vCenter&#x27;ı, Proxmox VE&#x27;yi, Hyper-V&#x27;yi, libvirt&#x27;li KVM&#x27;yi ve VirtualBox&#x27;ı HYPHA ile salt okunur izleyin: ana makineler, VM&#x27;ler, veri depoları, yedeklemeler, anlık görüntüler.">
+<link rel="canonical" href="https://hypha.s33d.fr/tr/docs/virtualization/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/virtualisation/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/virtualization/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/virtualization/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/virtualization/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/virtualization/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/virtualization/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/virtualization/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/virtualization/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/virtualization/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/virtualization/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/virtualization/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/virtualization/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/virtualization/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/virtualization/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/virtualization/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/virtualization/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/virtualization/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/virtualization/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/virtualization/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/virtualization/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/virtualization/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/virtualization/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/virtualisation/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Hipervizörler: vSphere, Proxmox VE, Hyper-V, KVM ve VirtualBox">
+<meta property="og:description" content="ESXi ve vCenter&#x27;ı, Proxmox VE&#x27;yi, Hyper-V&#x27;yi, libvirt&#x27;li KVM&#x27;yi ve VirtualBox&#x27;ı HYPHA ile salt okunur izleyin: ana makineler, VM&#x27;ler, veri depoları, yedeklemeler, anlık görüntüler.">
+<meta property="og:url" content="https://hypha.s33d.fr/tr/docs/virtualization/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokümantasyon", "item": "https://hypha.s33d.fr/tr/docs/"}, {"@type": "ListItem", "position": 2, "name": "Hipervizörler: vSphere, Proxmox VE, Hyper-V, KVM ve VirtualBox", "item": "https://hypha.s33d.fr/tr/docs/virtualization/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">İçeriğe geç</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/" class="hide-sm">SSS</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">TR</span><select data-langues aria-label="Dil"><option value="/docs/virtualisation/" lang="fr">Français</option><option value="/en/docs/virtualization/" lang="en">English</option><option value="/es/docs/virtualization/" lang="es">Español</option><option value="/de/docs/virtualization/" lang="de">Deutsch</option><option value="/it/docs/virtualization/" lang="it">Italiano</option><option value="/pt/docs/virtualization/" lang="pt">Português</option><option value="/pl/docs/virtualization/" lang="pl">Polski</option><option value="/el/docs/virtualization/" lang="el">Ελληνικά</option><option value="/ar/docs/virtualization/" lang="ar">العربية</option><option value="/zh/docs/virtualization/" lang="zh">中文</option><option value="/nl/docs/virtualization/" lang="nl">Nederlands</option><option value="/sv/docs/virtualization/" lang="sv">Svenska</option><option value="/nb/docs/virtualization/" lang="nb">Norsk</option><option value="/cs/docs/virtualization/" lang="cs">Čeština</option><option value="/hu/docs/virtualization/" lang="hu">Magyar</option><option value="/ro/docs/virtualization/" lang="ro">Română</option><option value="/sk/docs/virtualization/" lang="sk">Slovenčina</option><option value="/hr/docs/virtualization/" lang="hr">Hrvatski</option><option value="/sl/docs/virtualization/" lang="sl">Slovenščina</option><option value="/tr/docs/virtualization/" lang="tr" selected>Türkçe</option><option value="/ja/docs/virtualization/" lang="ja">日本語</option><option value="/ko/docs/virtualization/" lang="ko">한국어</option></select></label><a class="btn" href="/">Giriş yapın</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Dokümantasyon içindekiler</summary><h2>Başlarken</h2><ul><li><a href="/tr/docs/">Genel bakış</a></li><li><a href="/tr/docs/getting-started/">Başlarken</a></li><li><a href="/tr/docs/videos/">Videolar</a></li></ul><h2>Ajanı kurun</h2><ul><li><a href="/tr/docs/agent-linux/">Linux</a></li><li><a href="/tr/docs/agent-windows/">Windows</a></li><li><a href="/tr/docs/agent-docker/">Docker</a></li><li><a href="/tr/docs/kubernetes/">Kubernetes</a></li><li><a href="/tr/docs/configuration/">Ajan yapılandırması</a></li><li><a href="/tr/docs/fleet/">Filo ve güncellemeler</a></li></ul><h2>Entegrasyonlar</h2><ul><li><a href="/tr/docs/integrations/">Sistem, web ve e-posta</a></li><li><a href="/tr/docs/databases/">Veritabanları</a></li><li><a href="/tr/docs/snmp/">SNMP</a></li><li><a href="/tr/docs/cloud/">Bulutlar</a></li><li><a href="/tr/docs/virtualization/" aria-current="page">Sanallaştırma</a></li><li><a href="/tr/docs/generic-collection/">OpenMetrics, eklentiler, syslog</a></li><li><a href="/tr/docs/syslog-devices/">Cihazlar (syslog)</a></li><li><a href="/tr/docs/applications-and-services/">Uygulamalar ve hizmetler</a></li><li><a href="/tr/docs/prometheus-software/">Prometheus yazılımları</a></li><li><a href="/tr/docs/windows/">Windows</a></li><li><a href="/tr/docs/ai-and-gpu/">Yapay zekâ ve GPU</a></li><li><a href="/tr/docs/ci-forges-and-business-apps/">CI, forge&#x27;lar ve iş uygulamaları</a></li><li><a href="/tr/docs/self-hosted-apps/">Kendi sunucunuzdaki uygulamalar</a></li><li><a href="/tr/docs/network-storage-backups/">Ağ, depolama ve yedeklemeler</a></li><li><a href="/tr/docs/boxes-and-defense/">Modemler ve savunma</a></li></ul><h2>Gözlemleyin</h2><ul><li><a href="/tr/docs/metrics/">Metrikler ve panolar</a></li><li><a href="/tr/docs/logs/">Günlükler</a></li><li><a href="/tr/docs/traces/">İzler ve OpenTelemetry</a></li><li><a href="/tr/docs/synthetics/">Sentetik testler</a></li></ul><h2>Uyarı ve müdahale</h2><ul><li><a href="/tr/docs/monitors/">İzleyiciler</a></li><li><a href="/tr/docs/alerts-and-channels/">Alarmlar ve kanallar</a></li><li><a href="/tr/docs/downtimes/">Kesinti süreleri</a></li><li><a href="/tr/docs/incidents/">Olaylar</a></li><li><a href="/tr/docs/slos/">SLO&#x27;lar</a></li><li><a href="/tr/docs/status-pages/">Durum sayfaları</a></li><li><a href="/tr/docs/explain-and-repair/">Açıklama ve onarım</a></li><li><a href="/tr/docs/mobile-app/">Mobil uygulama</a></li></ul><h2>Yönetim</h2><ul><li><a href="/tr/docs/accounts-and-roles/">Hesaplar ve roller</a></li><li><a href="/tr/docs/plans-and-billing/">Planlar ve faturalandırma</a></li><li><a href="/tr/docs/api/">API</a></li><li><a href="/tr/docs/self-hosting/">Kendi sunucunuzda barındırma</a></li><li><a href="/tr/docs/security/">Güvenlik</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/tr/docs/">Dokümantasyon</a> › Entegrasyonlar</div><h1>Hipervizörler: vSphere, Proxmox VE, Hyper-V, KVM ve VirtualBox</h1><p class="lead">Hipervizörlerin ve VM'lerinin durumu, salt okunur olarak; VM'lerin içine kurulu ajanların yanında.</p><h2 id="vmware-vsphere-esxi-ve-vcenter"><span id="vmware-vsphere-esxi-and-vcenter" aria-hidden="true"></span>VMware vSphere (ESXi ve vCenter)<a class="anchor" href="#vmware-vsphere-esxi-ve-vcenter" aria-hidden="true">#</a></h2>
+<p>Bir ESXi ana makinesine ajan kurulmaz: filonuzdaki bir ajan, <strong>ReadOnly</strong> rolüne sahip bir hesapla vSphere API'sini sorgular.</p>
+<pre><code class="language-yaml">integrations:
+  vsphere:
+    interval: 60s
+    targets:
+      - name: vcenter
+        url: https://vcenter.example/sdk
+        username: hypha@vsphere.local
+        password: &quot;…&quot;
+        thumbprint: &quot;AA:BB:…&quot;     # SHA-1 fingerprint of a self-signed certificate
+        # insecure: true          # avoid: accepts any certificate
+        tags: {site: paris}</code></pre>
+<p>HYPHA'nın topladıkları:</p>
+<ul><li>ESXi ana makineleri: durum, alarmlar, bakım kipi, CPU, bellek, çalışan VM'ler, çalışma süresi (<code>vsphere.host.*</code>);</li><li>veri depoları: erişilebilirlik ve kullanım (<code>vsphere.datastore.*</code>);</li><li>VM'ler: güç, durum, konuk heartbeat'i, CPU, bellek, en eski anlık görüntünün yaşı (<code>vsphere.vm.*</code>);</li><li>vSphere olayları.</li></ul>
+<p>ESXi ana makineleri ve VM'ler <strong>Altyapı</strong> bölümünde kaynak olur. Bir HYPHA ajanı da çalıştıran bir VM, ana makinesiyle seri numarası üzerinden (“VMware-…”) eşleştirilir: tek satır olur ve sayfası vSphere'in onun hakkında söylediklerini gösterir.</p>
+<h2 id="proxmox-ve">Proxmox VE<a class="anchor" href="#proxmox-ve" aria-hidden="true">#</a></h2>
+<p>Kümeyi okumanın iki yolu:</p>
+<ul><li><strong>Bir Proxmox düğümünde</strong>: ajan, hesapsız, ayrı ve sınırlandırılmış bir systemd biriminde root olarak <code>pvesh</code> kullanır. Kümeyi yalnızca çevrimiçi ilk düğüm okur: diğer ajanlar yinelenen veri üretmeden sessiz kalır.</li><li><strong>Uzaktan</strong>: <strong>PVEAuditor</strong> rolüne sahip bir belirteçle API.</li></ul>
+<pre><code class="language-yaml">integrations:
+  proxmox:
+    url: https://pve.example:8006
+    token_id: &quot;hypha@pve!readonly&quot;
+    token_secret: &quot;…&quot;
+    ca_file: /etc/hypha/pve-ca.pem</code></pre>
+<p>Kontroller: küme çoğunluğu (quorum), düğüm çevrimdışı, depolama kullanılamıyor, istenen durumun dışındaki HA konuğu, her düğümün son yedeklemesi (vzdump) başarısız; sonraki başarılı olur olmaz temizlenir. Düğümler, depolamalar ve konuklar (VM'ler ve kapsayıcılar) için metrikler. Başarısız görevler olay olur.</p>
+<h2 id="hyper-v">Hyper-V<a class="anchor" href="#hyper-v" aria-hidden="true">#</a></h2>
+<p>Windows'ta ajan, Hyper-V hizmeti mevcutsa <code>Get-VM</code> çıktısını okur; ayar gerekmez.</p>
+<ul><li>VM başına <code>hyperv.vm</code> kontrolü: kritik durum (depolamaya ulaşılamıyor), duraklatılmış, otomatik başlatması “always” iken durmuş, konuk heartbeat'i kaybolmuş.</li><li><code>hyperv.vm.replication</code> kontrolü: çoğaltma sağlığı.</li><li>Metrikler: CPU, atanan ve talep edilen bellek, vCPU'lar, çalışma süresi, denetim noktası sayısı ve en eskisinin yaşı (unutulmuş bir AVHDX dosyası durmadan büyür).</li></ul>
+<h2 id="kvm-ve-libvirt"><span id="kvm-and-libvirt" aria-hidden="true"></span>KVM ve libvirt<a class="anchor" href="#kvm-ve-libvirt" aria-hidden="true">#</a></h2>
+<p>Ana makinede, salt okunur <code>virsh</code> (varsayılan <code>qemu:///system</code>, <code>uri</code> ile ayarlanır).</p>
+<ul><li>Etki alanları: durum ve neden, CPU, vCPU'lar, bellek, diskler, ağ (<code>libvirt.domain.*</code>).</li><li>Kontroller: çökmüş etki alanı, G/Ç hatası nedeniyle duraklatılmış (dolu havuz, klasik durum), otomatik başlatma açıkken durmuş; depolama havuzu etkin değil veya erişilemiyor.</li><li>Havuzlar: kullanım ve boş alan (<code>libvirt.pool.*</code>).</li></ul>
+<h2 id="virtualbox">VirtualBox<a class="anchor" href="#virtualbox" aria-hidden="true">#</a></h2>
+<p>Ana makinenin ajanı, tanımlı ve çalışan VM'leri toplar ve durmuş bir otomatik başlatma VM'sini bildirir (<code>virtualbox.vm.running</code>). <code>user</code> ayarı yalnızca tek bir hesabı izler.</p>
+<p><code>vm_metrics: true</code> ile (Linux) çalışan her VM, içine hiçbir şey kurulmadan dışarıdan ölçülür: CPU (VM sürecinin CPU süresinin vCPU'lara oranı), gelen ve giden ağ, bayt ve işlem olarak disk okuma ve yazmaları (VirtualBox'ın genel sayaçları, salt okunur), durum (<code>virtualbox.vm.*</code>, <code>vm</code> etiketi). VBoxManage, VM'lerin sahibi olan hesabın altında geçici bir systemd biriminde çalışır.</p>
+<p>Barındırma sağlayıcıları: <code>resources: [&quot;s33d-vm-*&quot;]</code>, adı eşleşen VM'leri kendi başlarına birer kaynak olarak yayımlar (<code>vm.cpu.usage</code>, <code>vm.net.rx</code>, <code>vm.net.tx</code>, <code>vm.disk.read</code>, <code>vm.disk.write</code>, <code>vm.disk.read_ops</code>, <code>vm.disk.write_ops</code>; <code>vm.state</code> kontrolü: duraklatılmış, takılmış, ani durma, konuktan kapatma). Her VM, onu kiralayan müşterinin HYPHA alanına, müşterinin verdiği adla ve hipervizöre dair hiçbir şey olmadan düşer: S33D Hosting, VPS'lerini müşterilerine böyle gösterir.</p>
+<h2 id="i-zleyici-ablonlar"><span id="monitor-templates" aria-hidden="true"></span>İzleyici şablonları<a class="anchor" href="#i-zleyici-ablonlar" aria-hidden="true">#</a></h2>
+<p>Kataloğun <strong>Sanallaştırma</strong> ailesi: vSphere bağlayıcısı başarısız, arızalı ESXi ana makinesi, erişilemeyen veya neredeyse dolu veri deposu, arızalı vSphere VM'i, eski anlık görüntü; Proxmox erişilemiyor, çoğunluk (quorum) kaybı, düğüm çevrimdışı, depolama kullanılamıyor veya neredeyse dolu, durumunun dışındaki HA konuğu, başarısız yedekleme; arızalı Hyper-V VM'i, eski denetim noktası, bozulmuş çoğaltma; arızalı KVM VM'i, etkin olmayan veya neredeyse dolu havuz.</p><p class="updated">Güncellendi: 19 Kasım 2026</p><nav class="pager" aria-label="pages"><a href="/tr/docs/cloud/"><small>Önceki</small>Bulutlar</a><a href="/tr/docs/generic-collection/" style="text-align:right"><small>Sonraki</small>OpenMetrics, eklentiler, syslog</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, S33D’nin bir ürünüdür. Fransa’da, S33D’nin kendi altyapısında barındırılan hizmet.</span><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/">SSS</a><a href="/tr/legal-notice/">Yasal bilgiler</a><a href="/tr/terms/">Satış koşulları</a><a href="/tr/privacy/">Gizlilik</a><a href="#" data-s33d-cookies hidden>Çerezler</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopyala",d="Kopyaland\u0131";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

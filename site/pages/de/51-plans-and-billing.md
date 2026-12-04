@@ -15,10 +15,10 @@ lead: Die Seite Einstellungen › Tarif und Abrechnung zeigt Ihren Tarif, Ihre L
 
 | Tarif | Für | Preis zzgl. MwSt. |
 |---|---|---|
-| Libre | Selbst-Hosting, ohne Limit | 0 € |
-| Découverte | gehosteter Dienst, zum Ausprobieren oder für eine kleine Flotte | 0 €, ohne Kreditkarte |
-| Pro | gehosteter Dienst, nutzungsbasiert | 2 € pro Host und Monat, 1,50 € im Jahrestarif |
-| Entreprise | Pro mit garantiertem Support und einem DSGVO-Vertrag | Pro + 250 € pro Monat |
+| Libre | Selbst-Hosting, ohne Limit | 0 € |
+| Découverte | gehosteter Dienst, zum Ausprobieren oder für eine kleine Flotte | 0 €, ohne Kreditkarte |
+| Pro | gehosteter Dienst, nutzungsbasiert | 2 € pro Host und Monat, 1,50 € im Jahrestarif |
+| Entreprise | Pro mit garantiertem Support und einem DSGVO-Vertrag | Pro + 250 € pro Monat |
 
 Jeder Tarif ist auf der Seite [Preise](/de/pricing/) im Einzelnen beschrieben, die vertraglichen Regeln in den [Verkaufsbedingungen](/de/terms/).
 
@@ -60,12 +60,12 @@ Aufbewahrung bei Découverte: Logs und Traces 3 Tage sichtbar, Metriken 1 Tag in
 ## Wie Pro abgerechnet wird
 
 - **Hosts nach tatsächlicher Nutzung**, stundenweise gezählt, nicht nach Spitzenwert: Ein Host, der einen halben Monat vorhanden ist, zählt als halber Host-Monat.
-- **Netzwerkgeräte und Cloud-Ressourcen**: je 0,50 € zzgl. MwSt. pro Monat, ebenfalls stundenweise gezählt.
-- **Logs und Traces**: 10 GB Logs und 5 GB Traces pro Host und Monat inbegriffen, im Workspace zusammengefasst; darüber hinaus 0,10 € zzgl. MwSt. pro empfangenem GB.
-- **Verlängerte Aufbewahrung** (Option): 30 Tage (+0,05 € zzgl. MwSt. pro empfangenem GB) oder 90 Tage (+0,15 € zzgl. MwSt. pro empfangenem GB), für Logs und Traces, die ab dem Tag der Wahl empfangen werden.
-- **Von S33D aus ausgeführte Tests**: 50 Tests inbegriffen; darüber hinaus 1 € zzgl. MwSt. pro 10.000 Ausführungen.
+- **Netzwerkgeräte und Cloud-Ressourcen**: je 0,50 € zzgl. MwSt. pro Monat, ebenfalls stundenweise gezählt.
+- **Logs und Traces**: 10 GB Logs und 5 GB Traces pro Host und Monat inbegriffen, im Workspace zusammengefasst; darüber hinaus 0,10 € zzgl. MwSt. pro empfangenem GB.
+- **Verlängerte Aufbewahrung** (Option): 30 Tage (+0,05 € zzgl. MwSt. pro empfangenem GB) oder 90 Tage (+0,15 € zzgl. MwSt. pro empfangenem GB), für Logs und Traces, die ab dem Tag der Wahl empfangen werden.
+- **Von S33D aus ausgeführte Tests**: 50 Tests inbegriffen; darüber hinaus 1 € zzgl. MwSt. pro 10.000 Ausführungen.
 - Der monatliche Zeitraum läuft vom 1. bis zum letzten Tag des Monats. Der Verbrauch wird jede Stunde an Stripe gesendet; die Rechnung des Monats übernimmt die Summe.
-- **Jährlich**: gebundene Hosts werden im Voraus bezahlt (18 € zzgl. MwSt. pro Host und Jahr); Stunden über die Bindung hinaus folgen dem Monatspreis.
+- **Jährlich**: gebundene Hosts werden im Voraus bezahlt (18 € zzgl. MwSt. pro Host und Jahr); Stunden über die Bindung hinaus folgen dem Monatspreis.
 
 ## Umsatzsteuer und Rechnungen
 
@@ -81,5 +81,5 @@ Aufbewahrung bei Découverte: Logs und Traces 3 Tage sichtbar, Metriken 1 Tag in
 
 ## Wechseln oder beenden
 
-- **Zu Entreprise wechseln**: Die monatliche Gebühr von 250 € zzgl. MwSt. kommt hinzu, anteilig für den laufenden Monat. **Zurück zu Pro** entfernt sie mit anteiliger Gutschrift.
+- **Zu Entreprise wechseln**: Die monatliche Gebühr von 250 € zzgl. MwSt. kommt hinzu, anteilig für den laufenden Monat. **Zurück zu Pro** entfernt sie mit anteiliger Gutschrift.
 - **Zurück zu Découverte**: Das Abonnement endet am Ende des laufenden Zeitraums (oder der jährlichen Bindung). Der Verbrauch des Zeitraums wird weiterhin abgerechnet, danach gelten die Limits von Découverte.

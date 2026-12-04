@@ -17,7 +17,7 @@ A fórmula **Libre** (o software instalado pelo cliente nos seus próprios servi
 
 ## 2. Prestador
 
-O Serviço é prestado pela **S33D**, SARL francesa com um capital social de 1000 €, matriculada no Registo Comercial de Douai sob o número 131 908 329, número de IVA intracomunitário FR16131908329, com sede em 6 Résidence Beauséjour, 59310 Faumont, França. Contacto: [contact@s33d.fr](mailto:contact@s33d.fr). Consulte a [informação legal](/pt/legal-notice/).
+O Serviço é prestado pela **S33D**, SARL francesa com um capital social de 1000 €, matriculada no Registo Comercial de Douai sob o número 131 908 329, número de IVA intracomunitário FR16131908329, com sede em 6 Résidence Beauséjour, 59310 Faumont, França. Contacto: [contact@s33d.fr](mailto:contact@s33d.fr). Consulte a [informação legal](/pt/legal-notice/).
 
 ## 3. Clientes
 
@@ -38,8 +38,8 @@ As funcionalidades anunciadas como «em preparação» ou «em breve» na págin
 Os preços são indicados em euros **sem IVA**. É acrescentado o IVA francês à taxa aplicável (20 %). Um cliente profissional estabelecido noutro Estado-Membro da União Europeia, cujo número de IVA seja validado, é faturado sem IVA ao abrigo do mecanismo de autoliquidação.
 
 - **Découverte**: gratuita, sem meio de pagamento. É limitada (número de anfitriões e de dispositivos, volume diário de registos e rastreios, testes sintéticos, explicações de IA, páginas de estado, períodos de retenção) tal como indicado na página de Preços. O que exceda um limite é recusado e comunicado, nunca faturado.
-- **Pro**: 2 € sem IVA por anfitrião por mês, sem compromisso nem mínimo; 1,50 € sem IVA por anfitrião por mês numa fórmula anual (18 € sem IVA por anfitrião comprometido por ano). Os dispositivos de rede e os recursos cloud, o volume de registos e de rastreios para além do incluído, a retenção alargada, as execuções sintéticas para além dos testes incluídos e os SMS são faturados tal como indicado na página de Preços.
-- **Entreprise**: o preço Pro, acrescido de uma mensalidade de 250 € sem IVA.
+- **Pro**: 2 € sem IVA por anfitrião por mês, sem compromisso nem mínimo; 1,50 € sem IVA por anfitrião por mês numa fórmula anual (18 € sem IVA por anfitrião comprometido por ano). Os dispositivos de rede e os recursos cloud, o volume de registos e de rastreios para além do incluído, a retenção alargada, as execuções sintéticas para além dos testes incluídos e os SMS são faturados tal como indicado na página de Preços.
+- **Entreprise**: o preço Pro, acrescido de uma mensalidade de 250 € sem IVA.
 - **Descontos**: associações sem fins lucrativos, estabelecimentos de ensino e de investigação: −50 % nos anfitriões Pro, com comprovativo, aplicado pela S33D. Autarquias: preço Pro.
 
 ## 7. Cálculo do consumo
@@ -56,7 +56,7 @@ A subscrição faz-se em **Definições › Fórmula e faturação**. O pagament
 - **Anual**: o número de anfitriões comprometidos é pago antecipadamente por doze meses. Os anfitriões para além do compromisso são faturados todos os meses ao preço mensal.
 - As faturas são emitidas pela S33D e estão disponíveis no portal de pagamento (**Pagamento e faturas**).
 
-Se um pagamento falhar, a Stripe volta a apresentá-lo. Se todas as tentativas falharem, o espaço de trabalho volta aos limites da Découverte até ao pagamento; os montantes devidos continuam a ser exigíveis. Qualquer atraso de pagamento de um cliente profissional dá lugar a penalizações a uma taxa igual a três vezes a taxa de juro legal francesa e à indemnização fixa de 40 € por despesas de cobrança (artigo L.441-10 do Código Comercial francês).
+Se um pagamento falhar, a Stripe volta a apresentá-lo. Se todas as tentativas falharem, o espaço de trabalho volta aos limites da Découverte até ao pagamento; os montantes devidos continuam a ser exigíveis. Qualquer atraso de pagamento de um cliente profissional dá lugar a penalizações a uma taxa igual a três vezes a taxa de juro legal francesa e à indemnização fixa de 40 € por despesas de cobrança (artigo L.441-10 do Código Comercial francês).
 
 ## 9. Duração, alteração de fórmula e cancelamento
 

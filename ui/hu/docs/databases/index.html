@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hu" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adatbázisok, gyorsítótárak, üzenetsorok és keresőmotorok · HYPHA</title>
+<meta name="description" content="A PostgreSQL és a legdrágább lekérdezései (DBM), MySQL és MariaDB, Redis és Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch és Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: beállítások, jogosultságok és metrikák.">
+<link rel="canonical" href="https://hypha.s33d.fr/hu/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/databases/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/databases/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/databases/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/databases/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/databases/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/databases/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/databases/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/databases/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/databases/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/databases/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/databases/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Adatbázisok, gyorsítótárak, üzenetsorok és keresőmotorok">
+<meta property="og:description" content="A PostgreSQL és a legdrágább lekérdezései (DBM), MySQL és MariaDB, Redis és Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch és Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: beállítások, jogosultságok és metrikák.">
+<meta property="og:url" content="https://hypha.s33d.fr/hu/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentáció", "item": "https://hypha.s33d.fr/hu/docs/"}, {"@type": "ListItem", "position": 2, "name": "Adatbázisok, gyorsítótárak, üzenetsorok és keresőmotorok", "item": "https://hypha.s33d.fr/hu/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Ugrás a tartalomhoz</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/" class="hide-sm">GYIK</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HU</span><select data-langues aria-label="Nyelv"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option><option value="/nl/docs/databases/" lang="nl">Nederlands</option><option value="/sv/docs/databases/" lang="sv">Svenska</option><option value="/nb/docs/databases/" lang="nb">Norsk</option><option value="/cs/docs/databases/" lang="cs">Čeština</option><option value="/hu/docs/databases/" lang="hu" selected>Magyar</option><option value="/ro/docs/databases/" lang="ro">Română</option><option value="/sk/docs/databases/" lang="sk">Slovenčina</option><option value="/hr/docs/databases/" lang="hr">Hrvatski</option><option value="/sl/docs/databases/" lang="sl">Slovenščina</option><option value="/tr/docs/databases/" lang="tr">Türkçe</option><option value="/ja/docs/databases/" lang="ja">日本語</option><option value="/ko/docs/databases/" lang="ko">한국어</option></select></label><a class="btn" href="/">Bejelentkezés</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>A dokumentáció tartalomjegyzéke</summary><h2>Első lépések</h2><ul><li><a href="/hu/docs/">Áttekintés</a></li><li><a href="/hu/docs/getting-started/">Első lépések</a></li><li><a href="/hu/docs/videos/">Videók</a></li></ul><h2>Az ügynök telepítése</h2><ul><li><a href="/hu/docs/agent-linux/">Linux</a></li><li><a href="/hu/docs/agent-windows/">Windows</a></li><li><a href="/hu/docs/agent-docker/">Docker</a></li><li><a href="/hu/docs/kubernetes/">Kubernetes</a></li><li><a href="/hu/docs/configuration/">Az ügynök konfigurációja</a></li><li><a href="/hu/docs/fleet/">Géppark és frissítések</a></li></ul><h2>Integrációk</h2><ul><li><a href="/hu/docs/integrations/">Rendszer, web és levelezés</a></li><li><a href="/hu/docs/databases/" aria-current="page">Adatbázisok</a></li><li><a href="/hu/docs/snmp/">SNMP</a></li><li><a href="/hu/docs/cloud/">Felhők</a></li><li><a href="/hu/docs/virtualization/">Virtualizáció</a></li><li><a href="/hu/docs/generic-collection/">OpenMetrics, pluginek, syslog</a></li><li><a href="/hu/docs/syslog-devices/">Eszközök (syslog)</a></li><li><a href="/hu/docs/applications-and-services/">Alkalmazások és szolgáltatások</a></li><li><a href="/hu/docs/prometheus-software/">Prometheus-szoftverek</a></li><li><a href="/hu/docs/windows/">Windows</a></li><li><a href="/hu/docs/ai-and-gpu/">MI és GPU</a></li><li><a href="/hu/docs/ci-forges-and-business-apps/">CI, forge-ok és üzleti alkalmazások</a></li><li><a href="/hu/docs/self-hosted-apps/">Saját üzemeltetésű alkalmazások</a></li><li><a href="/hu/docs/network-storage-backups/">Hálózat, tárolás és mentések</a></li><li><a href="/hu/docs/boxes-and-defense/">Routerek és védelem</a></li></ul><h2>Megfigyelés</h2><ul><li><a href="/hu/docs/metrics/">Metrikák és irányítópultok</a></li><li><a href="/hu/docs/logs/">Naplók</a></li><li><a href="/hu/docs/traces/">Nyomkövetések és OpenTelemetry</a></li><li><a href="/hu/docs/synthetics/">Szintetikus tesztek</a></li></ul><h2>Riasztás és beavatkozás</h2><ul><li><a href="/hu/docs/monitors/">Monitorok</a></li><li><a href="/hu/docs/alerts-and-channels/">Riasztások és csatornák</a></li><li><a href="/hu/docs/downtimes/">Leállások</a></li><li><a href="/hu/docs/incidents/">Incidensek</a></li><li><a href="/hu/docs/slos/">SLO-k</a></li><li><a href="/hu/docs/status-pages/">Állapotoldalak</a></li><li><a href="/hu/docs/explain-and-repair/">Magyarázat és javítás</a></li><li><a href="/hu/docs/mobile-app/">Mobilalkalmazás</a></li></ul><h2>Adminisztráció</h2><ul><li><a href="/hu/docs/accounts-and-roles/">Fiókok és szerepek</a></li><li><a href="/hu/docs/plans-and-billing/">Csomagok és számlázás</a></li><li><a href="/hu/docs/api/">API</a></li><li><a href="/hu/docs/self-hosting/">Saját üzemeltetés</a></li><li><a href="/hu/docs/security/">Biztonság</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hu/docs/">Dokumentáció</a> › Integrációk</div><h1>Adatbázisok, gyorsítótárak, üzenetsorok és keresőmotorok</h1><p class="lead">Minden integráció csak olvasási jogú monitorozó fiókkal olvassa a szoftvert, vagy ha lehet, a helyi socketen keresztül.</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>Alapértelmezés szerint be van kapcsolva, ha létezik a <code>/var/run/postgresql/.s.PGSQL.5432</code> socket. Az ügynök ezen a socketen keresztül, a <code>postgres</code> rendszerfelhasználóként kapcsolódik (<code>peer</code> hitelesítés, jelszó nélkül), csak olvasási munkamenetben.</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>Metrikák: kapcsolatok és a maximumhoz mért arányuk, véglegesített és visszagörgetett tranzakciók, olvasott és írt sorok, adatbázisméretek, gyorsítótár-találati arány, zárak, várakozó lekérdezések, a leghosszabb lekérdezés, tranzakcióban tétlen munkamenetek, háttérírő, elsődleges vagy replika szerep, replikációs késés (<code>postgresql.replication_delay</code>, <code>postgresql.replication.wal_lag_bytes</code>).</p>
+<h3 id="a-legdr-g-bb-lekerdezesek-dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>A legdrágább lekérdezések (DBM)<a class="anchor" href="#a-legdr-g-bb-lekerdezesek-dbm" aria-hidden="true">#</a></h3>
+<p>Ha a <code>pg_stat_statements</code> bővítmény létezik a <code>postgres</code> adatbázisban, az ügynök 5 percenként elküldi az 50 legdrágább lekérdezést (teljes idő szerint), a PostgreSQL által visszaadott normalizált szöveggel. Az <strong>Adatbázisok</strong> oldal teljes idő, hívásszám vagy átlagos idő szerint rangsorolja őket, a gyorsítótár-találati aránnyal és az egyes lekérdezések trendjével.</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>Az ügynök óránként újra ellenőrzi a bővítmény meglétét: létrehozása után indítsd újra a <code>hypha-agent</code> programot, hogy azonnal lásd.</p>
+<h2 id="mysql-es-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL és MariaDB<a class="anchor" href="#mysql-es-mariadb" aria-hidden="true">#</a></h2>
+<p>Beállítások nélkül az ügynök <code>root</code> felhasználóként kapcsolódik a <code>/run/mysqld/mysqld.sock</code> helyi socketen keresztül (a Debian- és Ubuntu-csomagok socket-hitelesítése). Egyébként monitorozó fiókkal:</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>Metrikák: kapcsolatok (aktuális, maximum, felhasznált arány, elutasított, megszakított), lekérdezések és lassú lekérdezések, parancsok típusonként, futó szálak, lemezen lévő ideiglenes táblák, InnoDB-pufferkészlet, sorzárra várakozások, adatbázisméretek, replikációs késés és állapot (<code>mysql.replication</code>).</p>
+<h2 id="redis-es-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis és Valkey<a class="anchor" href="#redis-es-valkey" aria-hidden="true">#</a></h2>
+<p>Az <code>INFO</code> parancs, alapértelmezés szerint a <code>127.0.0.1:6379</code> címen, vagy egy Unix socketen.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>Metrikák: csatlakozott és blokkolt kliensek, használt memória, korlát, töredezettség, gyorsítótár-találati arány, kulcsok, lejárt és kiszorított kulcsok, parancsok, hálózati átbocsátás, replikáció és replikák, lemezre mentés (<code>redis.persistence</code>).</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p>A <code>stats</code> parancs a <code>127.0.0.1:11211</code> címen: bájtok és korlát, get-találati arány, kiszorítások, kapcsolatok és elutasított kapcsolatok, elemek, szálak.</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>Egy kapcsolati URI, alapértelmezés szerint <code>mongodb://127.0.0.1:27017</code>. Bekapcsolt hitelesítésnél egy <code>clusterMonitor</code> szerepű fiók:</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>Metrikák: aktuális és elérhető kapcsolatok, műveletek, olvasási és írási sorok, WiredTiger-gyorsítótár, rezidens memória, adatbázisméretek, replikahalmaz állapota és késése.</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>A kezelési API (<code>http://127.0.0.1:15672</code>), egy <code>monitoring</code> címkéjű fiókkal (fiók nélkül: <code>guest</code>, amelyet a RabbitMQ csak magáról a gépről fogad el).</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikák: kapcsolatok, csatornák, fogyasztók, sorok, kézbesítésre váró és nyugtázatlan üzenetek, közzétételi, kézbesítési és nyugtázási ráta, csomópont-riasztások (memória, lemez, leírók) a <code>rabbitmq.node</code> ellenőrzésen keresztül, üzenetek soronként.</p>
+<h2 id="opensearch-es-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch és Elasticsearch<a class="anchor" href="#opensearch-es-elasticsearch" aria-hidden="true">#</a></h2>
+<p>A helyi csomópont REST API-ja: az ügynök megkeresi azt a címet, amelyen a 9200-as port figyel, vagy az <code>url</code> értéket használja.</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>Metrikák: a fürt állapota (<code>opensearch.cluster_health</code>), csomópontok, aktív, inicializálódó és hozzá nem rendelt shardok, függő feladatok, JVM-heap és szemétgyűjtés, lemezhasználat, dokumentumok, indexelés és keresés (ráta, késleltetés), elutasított írások és keresések, kioldott megszakítók.</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>Windowson, teljesítményszámlálókon keresztül, ha az SQL Server jelen van: <code>mssql.buffer_cache_hit_ratio</code>, <code>mssql.batch_requests_per_s</code>, <code>mssql.user_connections</code>.</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>Admin konzol (<code>pgbouncer</code> adatbázis), a <code>pgbouncer.ini</code> <code>stats_users</code> listájában szereplő fiókkal:</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>Metrikák: aktív és várakozó kliensek, aktív, tétlen, használt, tesztelt és bejelentkező szerverkapcsolatok, a leghosszabb várakozás (<code>pgbouncer.pools.maxwait</code>) adatbázisonként és felhasználónként; lekérdezések, tranzakciók, fogadott és küldött bájtok, átlagos lekérdezési és tranzakciós idők adatbázisonként; kapcsolatok és poolméret adatbázisonként. Ellenőrzések: <code>pgbouncer.can_connect</code> és <code>pgbouncer.database</code> (figyelmeztetés felfüggesztett vagy letiltott adatbázisra).</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>Admin felület (6032-es port), az <code>admin-stats_credentials</code> fiókkal (csak a <code>stats</code> táblákat olvassa):</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>Metrikák: aktív tranzakciók, kliens- és szerverkapcsolatok (nyitott, létrehozott, megszakított), lekérdezések és lassú lekérdezések, feldolgozási idő, pufferemlékezet, lekérdezés-gyorsítótár (találati arány), megtagadott hozzáférések; a ProxySQL mögötti MySQL-szerverenként (<code>hostgroup</code>, <code>backend</code> címke): használt és szabad kapcsolatok, sikeres és sikertelen kapcsolatok, lekérdezések, bájtok, késleltetés. Szerverenként egy <code>proxysql.backend.status</code> ellenőrzés: ONLINE OK, OFFLINE_SOFT figyelmeztetés, SHUNNED és OFFLINE_HARD kritikus.</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>HTTP-felület (<code>http://127.0.0.1:8123</code>), a <code>system.metrics</code>, <code>system.events</code> és <code>system.asynchronous_metrics</code> táblák. Elég egy csak olvasási jogú fiók (<code>readonly = 1</code>); fiók nélkül a <code>default</code> felhasználó. Az azonosító az <code>X-ClickHouse-User</code> és az <code>X-ClickHouse-Key</code> fejlécben utazik, soha nem az URL-ben.</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikák: futó, számolt és sikertelen lekérdezések (a SELECT és az INSERT külön), átlagos időtartam, beszúrt és olvasott sorok és bájtok, késleltetett és elutasított beszúrások, összefésülések és mutációk, kapcsolatok protokollonként, követett és rezidens memória, partíciónkénti partok (<code>clickhouse.part.max_per_partition</code>), csak olvasható replikák, replikakésés és -sor, adatbázisok, táblák és partok száma, üzemidő.</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>Csomópont-REST API (<code>/_node/_local/_stats</code>, <code>/_system</code>, <code>/_active_tasks</code>). A CouchDB 3 ezeket az oldalakat a szerver rendszergazdájára korlátozza: a szonda erre a fiókra vár.</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>Metrikák: HTTP-kérések (a tömeges kérésekkel és a nézetolvasásokkal együtt), válaszok állapotosztályonként, válaszidő (átlag, p95, p99, maximum), dokumentumolvasások és -írások, nyitott adatbázisok és fájlok, futó, függő és összeomlott replikációk (<code>couchdb.couch_replicator.jobs.crashed</code>), aktív feladatok típusonként, Erlang-memória és futási sor.</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>Fürt-REST API (8091-es port), „Read-Only Admin” fiókkal:</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikák: a fürt RAM-ja és lemeze (összes, használt, kvóták), aktív csomópontok, egyensúly; csomópontonként: CPU, memória, műveletek, elemek; bucketenként: műveletek másodpercenként, elemek, memória, lemez, felhasznált RAM-kvóta (<code>couchbase.by_bucket.quota_percent_used</code>). Csomópontonként egy <code>couchbase.node.health</code> ellenőrzés: kritikus, ha a csomópont kilépett a fürtből vagy nem egészséges, figyelmeztetés bemelegítés közben.</p>
+<h2 id="monitorsablonok"><span id="monitor-templates" aria-hidden="true"></span>Monitorsablonok<a class="anchor" href="#monitorsablonok" aria-hidden="true">#</a></h2>
+<p>A katalógus <strong>Adatbázisok</strong>, <strong>Üzenetsorok</strong> és <strong>Keresés</strong> családja: elérhetetlen, leállt vagy késő replikáció, majdnem telített kapcsolatok, majdnem megtelt Redis-memória, hibázó Redis-mentés, növekvő RabbitMQ-sor, RabbitMQ-csomópont riasztása, leromlott OpenSearch-fürt, telített JVM-heap, lemez a watermarknál, elutasított írások; várakozó PgBouncer-kliensek és túl hosszú várakozás, a ProxySQL által kizárt MySQL-szerver, túl sok ClickHouse-part, csak olvasható ClickHouse-replika, hibázó CouchDB-replikáció, kiesett Couchbase-csomópont, majdnem megtelt Couchbase-bucket.</p><p class="updated">Frissítve: 2026. november 20.</p><nav class="pager" aria-label="pages"><a href="/hu/docs/integrations/"><small>Előző</small>Rendszer, web és levelezés</a><a href="/hu/docs/snmp/" style="text-align:right"><small>Következő</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · A HYPHA az S33D terméke. A szolgáltatás Franciaországban fut, az S33D saját infrastruktúráján.</span><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/">GYIK</a><a href="/hu/legal-notice/">Jogi nyilatkozat</a><a href="/hu/terms/">Értékesítési feltételek</a><a href="/hu/privacy/">Adatvédelem</a><a href="#" data-s33d-cookies hidden>Sütik</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="M\u00e1sol\u00e1s",d="M\u00e1solva";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

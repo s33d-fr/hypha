@@ -54,4 +54,4 @@ Wpisy są przechowywane przez 13 miesięcy.
 
 ## Profil
 
-**Ustawienia › Profil**: Twoje konto, Twoja przestrzeń robocza, jej hosting oraz Twoje preferencje języka (francuski lub angielski) i motywu (ciemny lub jasny), zapisywane w przeglądarce.
+**Ustawienia › Profil**: Twoje konto, Twoja przestrzeń robocza, jej hosting oraz Twoje preferencje języka (do wyboru 22) i motywu (ciemny lub jasny), zapisywane w przeglądarce.

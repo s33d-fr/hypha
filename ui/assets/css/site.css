@@ -43,8 +43,9 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 img, video { max-width: 100%; }
 :focus-visible { outline: 3px solid #4cb0ff; outline-offset: 3px; border-radius: 6px; }
 ::selection { background: rgba(47, 139, 255, .28); }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--azur-500); color: #04101f; padding: 10px 16px; border-radius: 999px; z-index: 10; font-weight: 600; }
-.skip:focus { left: 12px; }
+/* Caché au-dessus de la page, jamais sur le côté : de droite à gauche (arabe), un décalage latéral élargit la page. */
+.skip { position: absolute; inset-inline-start: 12px; top: 8px; transform: translateY(-200%); background: var(--azur-500); color: #04101f; padding: 10px 16px; border-radius: 999px; z-index: 10; font-weight: 600; }
+.skip:focus { transform: none; }
 
 /* En-tête : barre de nuit en verre */
 .top { position: sticky; top: 0; z-index: 5; background: rgba(5, 10, 20, .93); color: var(--texte-nuit);
@@ -201,6 +202,12 @@ a.card:hover { border-color: var(--accent); text-decoration: none; color: var(--
 :root[lang="ar"] { --font: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, sans-serif; --titre: var(--font); }
 :root[lang="zh"] { --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; --titre: var(--font); }
 [lang="ar"] .doc h1, [lang="ar"] .doc h2, [lang="zh"] .doc h1, [lang="zh"] .doc h2 { letter-spacing: 0; line-height: 1.3; }
+:root[lang="ja"] { --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; --titre: var(--font); }
+:root[lang="ko"] { --font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; --titre: var(--font); }
+[lang="ja"] .doc h1, [lang="ja"] .doc h2, [lang="ko"] .doc h1, [lang="ko"] .doc h2 { letter-spacing: 0; line-height: 1.3; }
+[lang="ja"] .doc h1, [lang="ja"] .doc h2, [lang="ja"] .doc h3 { word-break: auto-phrase; }
+:root[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ja"] body { line-break: strict; overflow-wrap: break-word; }
 [dir="rtl"] .top nav { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .top nav .lang-choix { margin-left: 0; margin-right: 6px; }
 [dir="rtl"] .doc ul, [dir="rtl"] .doc ol, [dir="rtl"] .plan ul { padding-left: 0; padding-right: 1.4em; }

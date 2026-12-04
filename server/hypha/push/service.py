@@ -49,6 +49,18 @@ STATE_TITLES = {
     "el": {"ALERT": "Ειδοποίηση", "WARN": "Προειδοποίηση", "NODATA": "Χωρίς δεδομένα", "OK": "Αποκαταστάθηκε"},
     "ar": {"ALERT": "تنبيه", "WARN": "تحذير", "NODATA": "لا توجد بيانات", "OK": "تمت الاستعادة"},
     "zh": {"ALERT": "告警", "WARN": "警告", "NODATA": "无数据", "OK": "已恢复"},
+    "nl": {"ALERT": "Alarm", "WARN": "Waarschuwing", "NODATA": "Geen gegevens", "OK": "Hersteld"},
+    "sv": {"ALERT": "Larm", "WARN": "Varning", "NODATA": "Inga data", "OK": "Återställd"},
+    "nb": {"ALERT": "Alarm", "WARN": "Advarsel", "NODATA": "Ingen data", "OK": "Gjenopprettet"},
+    "cs": {"ALERT": "Výstraha", "WARN": "Upozornění", "NODATA": "Bez dat", "OK": "Obnoveno"},
+    "hu": {"ALERT": "Riasztás", "WARN": "Figyelmeztetés", "NODATA": "Nincs adat", "OK": "Helyreállt"},
+    "ro": {"ALERT": "Alertă", "WARN": "Avertisment", "NODATA": "Fără date", "OK": "Restabilit"},
+    "sk": {"ALERT": "Výstraha", "WARN": "Upozornenie", "NODATA": "Bez údajov", "OK": "Obnovené"},
+    "hr": {"ALERT": "Alarm", "WARN": "Upozorenje", "NODATA": "Nema podataka", "OK": "Ponovno uspostavljeno"},
+    "sl": {"ALERT": "Alarm", "WARN": "Opozorilo", "NODATA": "Ni podatkov", "OK": "Ponovno vzpostavljeno"},
+    "tr": {"ALERT": "Alarm", "WARN": "Uyarı", "NODATA": "Veri yok", "OK": "Düzeldi"},
+    "ja": {"ALERT": "アラート", "WARN": "警告", "NODATA": "データなし", "OK": "復旧"},
+    "ko": {"ALERT": "경보", "WARN": "경고", "NODATA": "데이터 없음", "OK": "복구됨"},
 }
 KIND_PREFIX = {
     "fr": {"renotify": "Relance · ", "escalation": "Escalade · ", "flapping": "Instable · ", "reminder": "Toujours · ",
@@ -71,13 +83,37 @@ KIND_PREFIX = {
            "test": "اختبار · "},
     "zh": {"renotify": "再次提醒 · ", "escalation": "升级 · ", "flapping": "抖动 · ", "reminder": "仍在 · ",
            "test": "测试 · "},
+    "nl": {"renotify": "Herinnering · ", "escalation": "Escalatie · ", "flapping": "Instabiel · ", "reminder": "Nog steeds · ", "test": "Test · "},
+    "sv": {"renotify": "Påminnelse · ", "escalation": "Eskalering · ", "flapping": "Instabil · ", "reminder": "Fortfarande · ", "test": "Test · "},
+    "nb": {"renotify": "Påminnelse · ", "escalation": "Eskalering · ", "flapping": "Ustabil · ", "reminder": "Fortsatt · ", "test": "Test · "},
+    "cs": {"renotify": "Připomenutí · ", "escalation": "Eskalace · ", "flapping": "Nestabilní · ", "reminder": "Stále trvá · ", "test": "Zkouška · "},
+    "hu": {"renotify": "Ismételt értesítés · ", "escalation": "Eszkaláció · ", "flapping": "Ingadozó · ", "reminder": "Még mindig · ", "test": "Próba · "},
+    "ro": {"renotify": "Renotificare · ", "escalation": "Escaladare · ", "flapping": "Instabil · ", "reminder": "Încă activ · ", "test": "Test · "},
+    "sk": {"renotify": "Pripomenutie · ", "escalation": "Eskalácia · ", "flapping": "Nestabilné · ", "reminder": "Stále trvá · ", "test": "Skúška · "},
+    "hr": {"renotify": "Ponovljena obavijest · ", "escalation": "Eskalacija · ", "flapping": "Nestabilno · ", "reminder": "Još uvijek · ", "test": "Probno · "},
+    "sl": {"renotify": "Ponovno obvestilo · ", "escalation": "Stopnjevanje · ", "flapping": "Nestabilno · ", "reminder": "Še vedno · ", "test": "Preizkus · "},
+    "tr": {"renotify": "Hatırlatma · ", "escalation": "Yükseltme · ", "flapping": "Kararsız · ", "reminder": "Hâlâ sürüyor · ", "test": "Deneme · "},
+    "ja": {"renotify": "再通知 · ", "escalation": "エスカレーション · ", "flapping": "不安定 · ", "reminder": "継続中 · ", "test": "テスト · "},
+    "ko": {"renotify": "재알림 · ", "escalation": "에스컬레이션 · ", "flapping": "불안정 · ", "reminder": "계속 발생 · ", "test": "테스트 · "},
 }
 MONITOR_KINDS = ("alert", "renotify", "escalation", "flapping", "reminder")
 TEST_TITLE = {"fr": "HYPHA · notification d'essai", "en": "HYPHA · test notification",
               "es": "HYPHA · notificación de prueba", "de": "HYPHA · Testbenachrichtigung",
               "it": "HYPHA · notifica di prova", "pt": "HYPHA · notificação de teste",
               "pl": "HYPHA · powiadomienie testowe", "el": "HYPHA · δοκιμαστική ειδοποίηση",
-              "ar": "HYPHA · إشعار تجريبي", "zh": "HYPHA · 测试通知"}
+              "ar": "HYPHA · إشعار تجريبي", "zh": "HYPHA · 测试通知",
+              "nl": "HYPHA · testmelding",
+              "sv": "HYPHA · testavisering",
+              "nb": "HYPHA · testvarsel",
+              "cs": "HYPHA · zkušební oznámení",
+              "hu": "HYPHA · próbaértesítés",
+              "ro": "HYPHA · notificare de test",
+              "sk": "HYPHA · skúšobné oznámenie",
+              "hr": "HYPHA · probna obavijest",
+              "sl": "HYPHA · preizkusno obvestilo",
+              "tr": "HYPHA · deneme bildirimi",
+              "ja": "HYPHA · テスト通知",
+              "ko": "HYPHA · 테스트 알림"}
 
 
 class PushRefused(Exception):

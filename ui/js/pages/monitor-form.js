@@ -273,9 +273,9 @@ export async function render(root, ctx) {
       }).catch(() => {});
       check.addEventListener('change', () => {
         q.check = check.value.trim();
-        const sys = { 'systemd.unit': 'unit', 'windows.service': 'windows_service', 'snmp.interface.status': 'interface' };
+        const sys = { 'systemd.unit': 'unit', 'windows.service': 'windows_service', 'launchd.job': 'launchd_job', 'snmp.interface.status': 'interface' };
         const cur = (q.by || []).join(',');
-        if (sys[q.check] && (['host,unit', 'host,windows_service', 'host,interface'].includes(cur) || !cur)) { q.by = ['host', sys[q.check]]; by.value = q.by.join(', '); }
+        if (sys[q.check] && (['host,unit', 'host,windows_service', 'host,launchd_job', 'host,interface'].includes(cur) || !cur)) { q.by = ['host', sys[q.check]]; by.value = q.by.join(', '); }
         refreshPreview();
       });
       const tags = h('input', { class: 'input mono', value: tagsText(q.tags), placeholder: 'unit:nginx.service' });

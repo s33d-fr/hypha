@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pages publiques de HYPHA : documentation, vidéos, FAQ, tarifs, pages légales, en français et en anglais.
+"""Pages publiques de HYPHA : documentation, vidéos, FAQ, tarifs, pages légales, dans les 22 langues de l'interface.
 
     python3 site/build.py            # écrit les pages dans ui/ (docs/, en/, tarifs/…), sitemap.xml et robots.txt
 
@@ -21,12 +21,27 @@ SITE = "https://hypha.s33d.fr"
 # Lien du pied qui rouvre le bandeau de consentement (caché : js/consentement-boot.js ne le montre que sur
 # hypha.s33d.fr, un auto-hébergé n'a pas ce bandeau).
 COOKIES = {"fr": "Cookies", "en": "Cookies", "es": "Cookies", "de": "Cookies", "it": "Cookie", "pt": "Cookies",
-           "pl": "Pliki cookie", "el": "Cookies", "ar": "ملفات تعريف الارتباط", "zh": "Cookie"}
-LANGS = ("fr", "en", "es", "de", "it", "pt", "pl", "el", "ar", "zh")
+           "pl": "Pliki cookie", "el": "Cookies", "ar": "ملفات تعريف الارتباط", "zh": "Cookie",
+           "nl": "Cookies",
+           "sv": "Cookies",
+           "nb": "Informasjonskapsler",
+           "cs": "Cookies",
+           "hu": "Sütik",
+           "ro": "Cookie-uri",
+           "sk": "Cookies",
+           "hr": "Kolačići",
+           "sl": "Piškotki",
+           "tr": "Çerezler",
+           "ja": "クッキー",
+           "ko": "쿠키"}
+LANGS = ("fr", "en", "es", "de", "it", "pt", "pl", "el", "ar", "zh",
+         "nl", "sv", "nb", "cs", "hu", "ro", "sk", "hr", "sl", "tr", "ja", "ko")
 NOMS = {"fr": "Français", "en": "English", "es": "Español", "de": "Deutsch", "it": "Italiano", "pt": "Português",
-        "pl": "Polski", "el": "Ελληνικά", "ar": "العربية", "zh": "中文"}
+        "pl": "Polski", "el": "Ελληνικά", "ar": "العربية", "zh": "中文",
+        "nl": "Nederlands", "sv": "Svenska", "nb": "Norsk", "cs": "Čeština", "hu": "Magyar", "ro": "Română", "sk": "Slovenčina", "hr": "Hrvatski", "sl": "Slovenščina", "tr": "Türkçe", "ja": "日本語", "ko": "한국어"}
 LOCALES_OG = {"fr": "fr_FR", "en": "en_GB", "es": "es_ES", "de": "de_DE", "it": "it_IT", "pt": "pt_PT", "pl": "pl_PL",
-              "el": "el_GR", "ar": "ar_AR", "zh": "zh_CN"}
+              "el": "el_GR", "ar": "ar_AR", "zh": "zh_CN",
+              "nl": "nl_NL", "sv": "sv_SE", "nb": "nb_NO", "cs": "cs_CZ", "hu": "hu_HU", "ro": "ro_RO", "sk": "sk_SK", "hr": "hr_HR", "sl": "sl_SI", "tr": "tr_TR", "ja": "ja_JP", "ko": "ko_KR"}
 
 TXT = {
     "fr": {
@@ -58,6 +73,18 @@ TXT["pl"] = {"skip": "Przejdź do treści", "docs": "Dokumentacja", "pricing": "
 TXT["el"] = {"skip": "Μετάβαση στο περιεχόμενο", "docs": "Τεκμηρίωση", "pricing": "Τιμές", "faq": "Συχνές ερωτήσεις", "login": "Σύνδεση", "by": "από την S33D", "menu": "Περιεχόμενα της τεκμηρίωσης", "home": "Αρχική", "prev": "Προηγούμενη", "next": "Επόμενη", "updated": "Ενημέρωση: {d}", "foot_product": "HYPHA, ένα προϊόν της S33D. Φιλοξενείται στη Γαλλία, στη δική της υποδομή της S33D.", "legal": "Νομική σημείωση", "terms": "Όροι πώλησης", "privacy": "Απόρρητο", "copy": "Αντιγραφή", "copied": "Αντιγράφηκε", "transcript": "Τι δείχνει το βίντεο", "video_fallback": "Το πρόγραμμα περιήγησής σας δεν μπορεί να αναπαράγει αυτό το βίντεο.", "download": "Λήψη του βίντεο (MP4)", "langue": "Γλώσσα"}
 TXT["ar"] = {"skip": "الانتقال إلى المحتوى", "docs": "الوثائق", "pricing": "الأسعار", "faq": "الأسئلة الشائعة", "login": "تسجيل الدخول", "by": "من S33D", "menu": "فهرس الوثائق", "home": "الرئيسية", "prev": "السابق", "next": "التالي", "updated": "آخر تحديث: {d}", "foot_product": "HYPHA، منتج من S33D. مستضاف في فرنسا على البنية التحتية الخاصة بـ S33D.", "legal": "إشعار قانوني", "terms": "شروط البيع", "privacy": "الخصوصية", "copy": "نسخ", "copied": "تم النسخ", "transcript": "ما يعرضه الفيديو", "video_fallback": "لا يستطيع متصفحك تشغيل هذا الفيديو.", "download": "تنزيل الفيديو (MP4)", "langue": "اللغة"}
 TXT["zh"] = {"skip": "跳到内容", "docs": "文档", "pricing": "价格", "faq": "常见问题", "login": "登录", "by": "S33D 出品", "menu": "文档目录", "home": "首页", "prev": "上一页", "next": "下一页", "updated": "更新于：{d}", "foot_product": "HYPHA，S33D 的产品。托管于法国，运行在 S33D 自有的基础设施上。", "legal": "法律声明", "terms": "销售条款", "privacy": "隐私", "copy": "复制", "copied": "已复制", "transcript": "视频内容", "video_fallback": "您的浏览器无法播放此视频。", "download": "下载视频（MP4）", "langue": "语言"}
+TXT["nl"] = {"skip": "Naar de inhoud", "docs": "Documentatie", "pricing": "Prijzen", "faq": "FAQ", "login": "Aanmelden", "by": "door S33D", "menu": "Inhoudsopgave van de documentatie", "home": "Home", "prev": "Vorige", "next": "Volgende", "updated": "Bijgewerkt: {d}", "foot_product": "HYPHA, een product van S33D. Gehoste dienst in Frankrijk, op de eigen infrastructuur van S33D.", "legal": "Juridische vermeldingen", "terms": "Verkoopvoorwaarden", "privacy": "Privacy", "copy": "Kopiëren", "copied": "Gekopieerd", "transcript": "Wat de video laat zien", "video_fallback": "Je browser kan deze video niet afspelen.", "download": "Video downloaden (MP4)", "langue": "Taal"}
+TXT["sv"] = {"skip": "Gå till innehållet", "docs": "Dokumentation", "pricing": "Priser", "faq": "Vanliga frågor", "login": "Logga in", "by": "av S33D", "menu": "Innehåll i dokumentationen", "home": "Startsida", "prev": "Föregående", "next": "Nästa", "updated": "Uppdaterad: {d}", "foot_product": "HYPHA, en produkt från S33D. Hostad tjänst i Frankrike, på S33D:s egen infrastruktur.", "legal": "Juridisk information", "terms": "Försäljningsvillkor", "privacy": "Integritet", "copy": "Kopiera", "copied": "Kopierat", "transcript": "Vad videon visar", "video_fallback": "Din webbläsare kan inte spela upp den här videon.", "download": "Ladda ner videon (MP4)", "langue": "Språk"}
+TXT["nb"] = {"skip": "Gå til innholdet", "docs": "Dokumentasjon", "pricing": "Priser", "faq": "Vanlige spørsmål", "login": "Logg på", "by": "av S33D", "menu": "Innholdsfortegnelse for dokumentasjonen", "home": "Forside", "prev": "Forrige", "next": "Neste", "updated": "Oppdatert: {d}", "foot_product": "HYPHA, et produkt fra S33D. Driftet tjeneste i Frankrike, på S33Ds egen infrastruktur.", "legal": "Juridisk informasjon", "terms": "Salgsvilkår", "privacy": "Personvern", "copy": "Kopier", "copied": "Kopiert", "transcript": "Hva videoen viser", "video_fallback": "Nettleseren din kan ikke spille av denne videoen.", "download": "Last ned videoen (MP4)", "langue": "Språk"}
+TXT["cs"] = {"skip": "Přejít na obsah", "docs": "Dokumentace", "pricing": "Ceník", "faq": "Časté dotazy", "login": "Přihlásit se", "by": "od S33D", "menu": "Obsah dokumentace", "home": "Úvod", "prev": "Předchozí", "next": "Další", "updated": "Aktualizováno: {d}", "foot_product": "HYPHA, produkt společnosti S33D. Hostovaná služba ve Francii, na vlastní infrastruktuře S33D.", "legal": "Právní informace", "terms": "Obchodní podmínky", "privacy": "Ochrana soukromí", "copy": "Kopírovat", "copied": "Zkopírováno", "transcript": "Co video ukazuje", "video_fallback": "Váš prohlížeč toto video nepřehraje.", "download": "Stáhnout video (MP4)", "langue": "Jazyk"}
+TXT["hu"] = {"skip": "Ugrás a tartalomhoz", "docs": "Dokumentáció", "pricing": "Árak", "faq": "GYIK", "login": "Bejelentkezés", "by": "az S33D-től", "menu": "A dokumentáció tartalomjegyzéke", "home": "Kezdőlap", "prev": "Előző", "next": "Következő", "updated": "Frissítve: {d}", "foot_product": "A HYPHA az S33D terméke. A szolgáltatás Franciaországban fut, az S33D saját infrastruktúráján.", "legal": "Jogi nyilatkozat", "terms": "Értékesítési feltételek", "privacy": "Adatvédelem", "copy": "Másolás", "copied": "Másolva", "transcript": "Mit mutat a videó", "video_fallback": "A böngésződ nem tudja lejátszani ezt a videót.", "download": "Videó letöltése (MP4)", "langue": "Nyelv"}
+TXT["ro"] = {"skip": "Treci la conținut", "docs": "Documentație", "pricing": "Prețuri", "faq": "Întrebări frecvente", "login": "Conectează-te", "by": "de la S33D", "menu": "Cuprinsul documentației", "home": "Acasă", "prev": "Înapoi", "next": "Înainte", "updated": "Actualizat: {d}", "foot_product": "HYPHA, un produs S33D. Serviciu găzduit în Franța, pe infrastructura proprie a S33D.", "legal": "Mențiuni legale", "terms": "Condiții de vânzare", "privacy": "Confidențialitate", "copy": "Copiază", "copied": "Copiat", "transcript": "Ce arată videoclipul", "video_fallback": "Browserul tău nu poate reda acest videoclip.", "download": "Descarcă videoclipul (MP4)", "langue": "Limba"}
+TXT["sk"] = {"skip": "Prejsť na obsah", "docs": "Dokumentácia", "pricing": "Cenník", "faq": "Časté otázky", "login": "Prihlásiť sa", "by": "od S33D", "menu": "Obsah dokumentácie", "home": "Úvod", "prev": "Predchádzajúce", "next": "Ďalšie", "updated": "Aktualizované: {d}", "foot_product": "HYPHA, produkt spoločnosti S33D. Hostovaná služba vo Francúzsku, na vlastnej infraštruktúre S33D.", "legal": "Právne informácie", "terms": "Obchodné podmienky", "privacy": "Ochrana súkromia", "copy": "Kopírovať", "copied": "Skopírované", "transcript": "Čo video ukazuje", "video_fallback": "Váš prehliadač toto video neprehrá.", "download": "Stiahnuť video (MP4)", "langue": "Jazyk"}
+TXT["hr"] = {"skip": "Preskoči na sadržaj", "docs": "Dokumentacija", "pricing": "Cjenik", "faq": "Česta pitanja", "login": "Prijava", "by": "od S33D", "menu": "Sadržaj dokumentacije", "home": "Početna", "prev": "Prethodno", "next": "Sljedeće", "updated": "Ažurirano: {d}", "foot_product": "HYPHA, proizvod tvrtke S33D. Usluga se nalazi u Francuskoj, na vlastitoj infrastrukturi tvrtke S33D.", "legal": "Pravna napomena", "terms": "Uvjeti prodaje", "privacy": "Privatnost", "copy": "Kopiraj", "copied": "Kopirano", "transcript": "Što prikazuje video", "video_fallback": "Vaš preglednik ne može reproducirati ovaj video.", "download": "Preuzmi video (MP4)", "langue": "Jezik"}
+TXT["sl"] = {"skip": "Preskoči na vsebino", "docs": "Dokumentacija", "pricing": "Cenik", "faq": "Pogosta vprašanja", "login": "Prijava", "by": "avtor: S33D", "menu": "Kazalo dokumentacije", "home": "Domov", "prev": "Nazaj", "next": "Naprej", "updated": "Posodobljeno: {d}", "foot_product": "HYPHA, izdelek podjetja S33D. Storitev gostuje v Franciji, na lastni infrastrukturi podjetja S33D.", "legal": "Pravno obvestilo", "terms": "Pogoji prodaje", "privacy": "Zasebnost", "copy": "Kopiraj", "copied": "Kopirano", "transcript": "Kaj prikazuje video", "video_fallback": "Vaš brskalnik ne more predvajati tega videa.", "download": "Prenesi video (MP4)", "langue": "Jezik"}
+TXT["tr"] = {"skip": "İçeriğe geç", "docs": "Dokümantasyon", "pricing": "Fiyatlar", "faq": "SSS", "login": "Giriş yapın", "by": "S33D tarafından", "menu": "Dokümantasyon içindekiler", "home": "Ana sayfa", "prev": "Önceki", "next": "Sonraki", "updated": "Güncellendi: {d}", "foot_product": "HYPHA, S33D’nin bir ürünüdür. Fransa’da, S33D’nin kendi altyapısında barındırılan hizmet.", "legal": "Yasal bilgiler", "terms": "Satış koşulları", "privacy": "Gizlilik", "copy": "Kopyala", "copied": "Kopyalandı", "transcript": "Videonun gösterdikleri", "video_fallback": "Tarayıcınız bu videoyu oynatamıyor.", "download": "Videoyu indirin (MP4)", "langue": "Dil"}
+TXT["ja"] = {"skip": "コンテンツへスキップ", "docs": "ドキュメント", "pricing": "料金", "faq": "よくある質問", "login": "ログイン", "by": "S33D 提供", "menu": "ドキュメントの目次", "home": "ホーム", "prev": "前へ", "next": "次へ", "updated": "更新日：{d}", "foot_product": "HYPHA は S33D のプロダクトです。サービスはフランス国内の、S33D 自社のインフラでホストされています。", "legal": "法的表示", "terms": "販売条件", "privacy": "プライバシー", "copy": "コピー", "copied": "コピーしました", "transcript": "動画の内容", "video_fallback": "お使いのブラウザーではこの動画を再生できません。", "download": "動画をダウンロード（MP4）", "langue": "言語"}
+TXT["ko"] = {"skip": "본문으로 건너뛰기", "docs": "문서", "pricing": "요금", "faq": "자주 묻는 질문", "login": "로그인", "by": "S33D 제공", "menu": "문서 목차", "home": "홈", "prev": "이전", "next": "다음", "updated": "업데이트: {d}", "foot_product": "HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.", "legal": "법적 고지", "terms": "판매 조건", "privacy": "개인정보 처리", "copy": "복사", "copied": "복사됨", "transcript": "영상 내용", "video_fallback": "브라우저에서 이 영상을 재생할 수 없어요.", "download": "영상 다운로드(MP4)", "langue": "언어"}
 TXT["fr"]["langue"], TXT["en"]["langue"] = "Langue", "Language"
 
 SECTIONS = {
@@ -72,6 +99,18 @@ SECTIONS["pl"] = ["Pierwsze kroki", "Instalacja agenta", "Integracje", "Obserwac
 SECTIONS["el"] = ["Ξεκινήστε", "Εγκατάσταση του agent", "Ενσωματώσεις", "Παρατήρηση", "Ειδοποιήσεις και ενέργειες", "Διαχείριση"]
 SECTIONS["ar"] = ["البدء", "تثبيت الوكيل", "التكاملات", "المراقبة", "التنبيه والتصرف", "الإدارة"]
 SECTIONS["zh"] = ["入门", "安装 Agent", "集成", "观测", "告警与处置", "管理"]
+SECTIONS["nl"] = ["Aan de slag", "De agent installeren", "Integraties", "Observeren", "Alarmeren en handelen", "Beheren"]
+SECTIONS["sv"] = ["Kom igång", "Installera agenten", "Integrationer", "Observera", "Larma och agera", "Administrera"]
+SECTIONS["nb"] = ["Kom i gang", "Installer agenten", "Integrasjoner", "Observer", "Varsle og handle", "Administrer"]
+SECTIONS["cs"] = ["Začínáme", "Instalace agenta", "Integrace", "Sledování", "Výstrahy a akce", "Správa"]
+SECTIONS["hu"] = ["Első lépések", "Az ügynök telepítése", "Integrációk", "Megfigyelés", "Riasztás és beavatkozás", "Adminisztráció"]
+SECTIONS["ro"] = ["Primii pași", "Instalarea agentului", "Integrări", "Observare", "Alertare și acțiune", "Administrare"]
+SECTIONS["sk"] = ["Začíname", "Inštalácia agenta", "Integrácie", "Sledovanie", "Výstrahy a akcie", "Správa"]
+SECTIONS["hr"] = ["Početak rada", "Instalacija agenta", "Integracije", "Promatranje", "Alarmi i djelovanje", "Administracija"]
+SECTIONS["sl"] = ["Začetek", "Namestitev agenta", "Integracije", "Opazovanje", "Alarmi in ukrepanje", "Upravljanje"]
+SECTIONS["tr"] = ["Başlarken", "Ajanı kurun", "Entegrasyonlar", "Gözlemleyin", "Uyarı ve müdahale", "Yönetim"]
+SECTIONS["ja"] = ["はじめに", "エージェントのインストール", "インテグレーション", "監視", "アラートと対応", "管理"]
+SECTIONS["ko"] = ["시작하기", "에이전트 설치", "통합", "관찰", "알림 및 대응", "관리"]
 
 # Vidéos servies sous /media/videos/ ; durée en secondes (ISO 8601 dans les données structurées).
 VIDEOS = json.load(open(os.path.join(ICI, "videos", "videos.json"), encoding="utf-8"))
@@ -428,7 +467,8 @@ def fmt_date(iso, lang):
     return FORMATS_DATE.get(lang, "{d} {m} {y}").format(d=d, m=mois[m - 1], y=y)
 
 
-# Mois dans une date (génitif en polonais et en grec) et ordre jour / mois / année par langue.
+# Mois dans une date (génitif en polonais, grec, tchèque, slovaque et croate ; numéro seul en japonais) et ordre
+# jour / mois / année par langue (année d'abord en hongrois, japonais et coréen).
 MOIS = {
     "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -439,8 +479,21 @@ MOIS = {
     "pl": ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
     "el": ["Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου"],
     "ar": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+    "nl": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+    "sv": ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
+    "nb": ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"],
+    "cs": ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"],
+    "hu": ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"],
+    "ro": ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"],
+    "sk": ["januára", "februára", "marca", "apríla", "mája", "júna", "júla", "augusta", "septembra", "októbra", "novembra", "decembra"],
+    "hr": ["siječnja", "veljače", "ožujka", "travnja", "svibnja", "lipnja", "srpnja", "kolovoza", "rujna", "listopada", "studenoga", "prosinca"],
+    "sl": ["januar", "februar", "marec", "april", "maj", "junij", "julij", "avgust", "september", "oktober", "november", "december"],
+    "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+    "ja": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+    "ko": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
 }
-FORMATS_DATE = {"es": "{d} de {m} de {y}", "pt": "{d} de {m} de {y}", "de": "{d}. {m} {y}"}
+FORMATS_DATE = {"es": "{d} de {m} de {y}", "pt": "{d} de {m} de {y}", "de": "{d}. {m} {y}",
+                "nb": "{d}. {m} {y}", "cs": "{d}. {m} {y}", "hu": "{y}. {m} {d}.", "sk": "{d}. {m} {y}", "hr": "{d}. {m} {y}.", "sl": "{d}. {m} {y}", "ja": "{y}年{m}月{d}日", "ko": "{y}년 {m} {d}일"}
 
 
 def structured(p, ctx, special, url):
@@ -501,7 +554,7 @@ def main():
         write(p["path"], page_html(p, pages, by_id))
     # Plan du site : chaque page avec sa version dans l'autre langue. Les entrées de l'accueil
     # (ui/index.html, ui/en/index.html, ui/es/index.html…, écrites à la main) viennent en tête.
-    entrees = [("fr", "/")] + [(lg, f"/{lg}/") for lg in ("en", "es", "de", "it", "pt", "pl", "el", "ar", "zh")]
+    entrees = [("fr", "/")] + [(lg, f"/{lg}/") for lg in LANGS[1:]]
     accueil = "".join(f'<xhtml:link rel="alternate" hreflang="{lg}" href="{SITE}{u}"/>'
                       for lg, u in entrees + [("x-default", "/")])
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',

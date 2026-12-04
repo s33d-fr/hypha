@@ -173,6 +173,11 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 h1, h2, h3 { font-family: var(--titre); letter-spacing: -.015em; }
 [dir="rtl"] .sp-page { text-align: right; }
 
-/* Arabe et chinois : polices du système adaptées. */
+/* Arabe, chinois, japonais et coréen : polices du système adaptées. */
 :root[lang="ar"] { --font: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif; --titre: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif; }
 :root[lang="zh"] { --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; --titre: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; }
+:root[lang="ja"] { --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; --titre: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; }
+:root[lang="ko"] { --font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; --titre: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+:root[lang="ja"] h1, :root[lang="ja"] h2, :root[lang="ja"] h3, :root[lang="ko"] h1, :root[lang="ko"] h2, :root[lang="ko"] h3 { letter-spacing: 0; }
+:root[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ja"] body { line-break: strict; overflow-wrap: break-word; }

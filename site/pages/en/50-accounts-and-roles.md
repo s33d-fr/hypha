@@ -54,4 +54,4 @@ Entries are kept for 13 months.
 
 ## Profile
 
-**Settings › Profile**: your account, your workspace, its hosting, and your language (French or English) and theme (dark or light) preferences, stored in the browser.
+**Settings › Profile**: your account, your workspace, its hosting, and your language (22 to choose from) and theme (dark or light) preferences, stored in the browser.

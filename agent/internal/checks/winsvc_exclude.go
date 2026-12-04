@@ -24,6 +24,9 @@ var defaultAutoExclude = []string{
 	`^IntelAudioService$`, `^Intel\(R\) TPM Provisioning Service$`, `^dbupdate`, `^DoSvc$`,
 	`^CDPUserSvc_`, `^WpnUserService_`, `^OneSyncSvc_`, `^TabletInputService$`, `^wuauserv$`,
 	`^cbdhsvc_`, `^GISvc$`,
+	// Windows Server 2025 : évaluation d'inventaire et de compatibilité, démarrage
+	// automatique différé, s'arrête après son passage (faux CRIT au premier relevé)
+	`^InventorySvc$`,
 }
 
 // compileExcludes assemble les motifs par défaut et ceux de la conf (déjà validés par

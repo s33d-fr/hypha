@@ -54,4 +54,4 @@ Les entrées sont conservées 13 mois.
 
 ## Profil
 
-**Réglages › Profil** : votre compte, votre espace, son hébergement, et vos préférences de langue (français ou anglais) et de thème (sombre ou clair), mémorisées dans le navigateur.
+**Réglages › Profil** : votre compte, votre espace, son hébergement, et vos préférences de langue (22 au choix) et de thème (sombre ou clair), mémorisées dans le navigateur.

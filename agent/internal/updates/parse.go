@@ -2,6 +2,8 @@ package updates
 
 import (
 	"bufio"
+	"encoding/json"
+	"fmt"
 	"strings"
 
 	"s33d.fr/hypha/agent/internal/model"
@@ -95,4 +97,31 @@ func countSecurity(list []model.PendingUpdate) int {
 		}
 	}
 	return n
+}
+
+// parseRecommendedUpdates lit la clé RecommendedUpdates des préférences de softwareupdated
+// (« plutil -extract RecommendedUpdates json ») : nom affiché, version proposée, identifiant.
+// Une mise à jour est de sécurité si son nom ou son identifiant le dit (« Security », « sécurité » :
+// Rapid Security Response, Background Security Improvement) ; le catalogue ne le précise pas autrement.
+func parseRecommendedUpdates(out []byte) ([]model.PendingUpdate, error) {
+	var raw []map[string]any
+	if err := json.Unmarshal(out, &raw); err != nil {
+		return nil, fmt.Errorf("mises à jour recommandées illisibles : %w", err)
+	}
+	list := make([]model.PendingUpdate, 0, len(raw))
+	for _, u := range raw {
+		name, _ := u["Display Name"].(string)
+		ident, _ := u["Identifier"].(string)
+		version, _ := u["Display Version"].(string)
+		if name == "" {
+			name = ident
+		}
+		if name == "" {
+			continue
+		}
+		low := strings.ToLower(name + " " + ident)
+		sec := strings.Contains(low, "security") || strings.Contains(low, "sécurité")
+		list = append(list, model.PendingUpdate{Name: name, Candidate: version, Security: sec})
+	}
+	return list, nil
 }

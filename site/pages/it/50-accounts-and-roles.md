@@ -54,4 +54,4 @@ Le voci sono conservate per 13 mesi.
 
 ## Profilo
 
-**Impostazioni › Profilo**: il tuo account, il tuo workspace, il suo hosting e le tue preferenze di lingua (francese o inglese) e di tema (scuro o chiaro), memorizzate nel browser.
+**Impostazioni › Profilo**: il tuo account, il tuo workspace, il suo hosting e le tue preferenze di lingua (22 a scelta) e di tema (scuro o chiaro), memorizzate nel browser.

@@ -43,6 +43,13 @@ func Collect(ctx context.Context, nameOf func(int32) string) ([]model.Connection
 
 	groups := map[string]*model.Connection{}
 	for _, c := range conns {
+		// lsof (gopsutil sous macOS) écrit « * » pour toutes les adresses.
+		if c.Laddr.IP == "*" {
+			c.Laddr.IP = "0.0.0.0"
+			if c.Family == syscall.AF_INET6 {
+				c.Laddr.IP = "::"
+			}
+		}
 		proto := "tcp"
 		listening := listenTCP
 		if c.Type == syscall.SOCK_DGRAM {

@@ -23,17 +23,17 @@ O HYPHA cobre a monitorização de infraestruturas, os registos, os rastreios, o
 
 ### Em que línguas?
 
-A interface, a documentação e as explicações de avarias existem em francês e em inglês.
+A interface, a documentação e as explicações de avarias existem em 22 línguas.
 
 ## Preços e fórmulas
 
 ### O HYPHA é gratuito?
 
-Sim, de duas formas: a fórmula **Libre** (o software no seu servidor, sem limites) e a fórmula **Découverte** (alojada pela S33D, 5 anfitriões, sem cartão de crédito). A fórmula **Pro** custa 2 € sem IVA por anfitrião por mês, ou 1,50 € numa fórmula anual. Consulte os [preços](/pt/pricing/).
+Sim, de duas formas: a fórmula **Libre** (o software no seu servidor, sem limites) e a fórmula **Découverte** (alojada pela S33D, 5 anfitriões, sem cartão de crédito). A fórmula **Pro** custa 2 € sem IVA por anfitrião por mês, ou 1,50 € numa fórmula anual. Consulte os [preços](/pt/pricing/).
 
 ### Como são contados os anfitriões?
 
-Ao consumo real, à hora, ao longo do mês, não ao pico. Um servidor em funcionamento dez dias em trinta conta como um terço de anfitrião-mês. Um dispositivo SNMP ou um recurso cloud lido por um conector custa 0,50 € sem IVA por mês na Pro.
+Ao consumo real, à hora, ao longo do mês, não ao pico. Um servidor em funcionamento dez dias em trinta conta como um terço de anfitrião-mês. Um dispositivo SNMP ou um recurso cloud lido por um conector custa 0,50 € sem IVA por mês na Pro.
 
 ### O que acontece quando atinjo um limite da Découverte?
 

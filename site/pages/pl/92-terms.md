@@ -17,7 +17,7 @@ Formuła **Libre** (oprogramowanie instalowane przez klienta na własnych serwer
 
 ## 2. Usługodawca
 
-Usługę świadczy **S33D**, francuska spółka SARL z kapitałem zakładowym 1000 €, wpisana do rejestru handlowego w Douai pod numerem 131 908 329, numer VAT UE FR16131908329, z siedzibą pod adresem 6 Résidence Beauséjour, 59310 Faumont, Francja. Kontakt: [contact@s33d.fr](mailto:contact@s33d.fr). Zobacz [notę prawną](/pl/legal-notice/).
+Usługę świadczy **S33D**, francuska spółka SARL z kapitałem zakładowym 1000 €, wpisana do rejestru handlowego w Douai pod numerem 131 908 329, numer VAT UE FR16131908329, z siedzibą pod adresem 6 Résidence Beauséjour, 59310 Faumont, Francja. Kontakt: [contact@s33d.fr](mailto:contact@s33d.fr). Zobacz [notę prawną](/pl/legal-notice/).
 
 ## 3. Klienci
 
@@ -38,8 +38,8 @@ Funkcje zapowiedziane jako „w przygotowaniu” lub „wkrótce” na stronie C
 Ceny są podawane w euro **bez VAT**. Doliczany jest francuski VAT według obowiązującej stawki (20%). Klient będący firmą, mający siedzibę w innym państwie członkowskim Unii Europejskiej, którego numer VAT został zweryfikowany, jest fakturowany bez VAT w ramach mechanizmu odwrotnego obciążenia.
 
 - **Découverte**: bezpłatna, bez metody płatności. Jest ograniczona (liczba hostów i urządzeń, dzienny wolumen logów i śladów, testy syntetyczne, wyjaśnienia AI, strony statusu, okresy retencji) zgodnie ze stroną Cennik. To, co przekracza limit, jest odrzucane i zgłaszane, nigdy nie jest rozliczane.
-- **Pro**: 2 € netto za host miesięcznie, bez zobowiązania ani minimum; 1,50 € netto za host miesięcznie w planie rocznym (18 € netto za host objęty zobowiązaniem rocznie). Urządzenia sieciowe i zasoby chmurowe, wolumen logów i śladów ponad część wliczoną, wydłużona retencja, uruchomienia syntetyczne ponad testy wliczone oraz SMS-y są rozliczane zgodnie ze stroną Cennik.
-- **Entreprise**: cena Pro, powiększona o opłatę 250 € netto miesięcznie.
+- **Pro**: 2 € netto za host miesięcznie, bez zobowiązania ani minimum; 1,50 € netto za host miesięcznie w planie rocznym (18 € netto za host objęty zobowiązaniem rocznie). Urządzenia sieciowe i zasoby chmurowe, wolumen logów i śladów ponad część wliczoną, wydłużona retencja, uruchomienia syntetyczne ponad testy wliczone oraz SMS-y są rozliczane zgodnie ze stroną Cennik.
+- **Entreprise**: cena Pro, powiększona o opłatę 250 € netto miesięcznie.
 - **Zniżki**: organizacje non-profit, instytucje edukacyjne i badawcze: −50% na hosty Pro, na podstawie dowodu, stosowane przez S33D. Samorządy: cena Pro.
 
 ## 7. Obliczanie zużycia
@@ -56,7 +56,7 @@ Subskrypcja odbywa się w **Ustawienia › Formuła i rozliczenia**. Płatność
 - **Rocznie**: ustalona liczba hostów jest płatna z góry za dwanaście miesięcy. Hosty ponad zobowiązanie są rozliczane co miesiąc według ceny miesięcznej.
 - Faktury wystawia S33D i są one dostępne w portalu płatności (**Płatność i faktury**).
 
-Jeśli płatność się nie powiedzie, Stripe przedstawia ją ponownie. Jeśli wszystkie próby zawiodą, przestrzeń robocza wraca do limitów Découverte do czasu zapłaty; należne kwoty pozostają wymagalne. Każde opóźnienie w płatności przez klienta będącego firmą skutkuje karami w wysokości trzykrotności francuskiej stopy odsetek ustawowych oraz ryczałtem 40 € na koszty odzyskiwania należności (artykuł L.441-10 francuskiego Kodeksu handlowego).
+Jeśli płatność się nie powiedzie, Stripe przedstawia ją ponownie. Jeśli wszystkie próby zawiodą, przestrzeń robocza wraca do limitów Découverte do czasu zapłaty; należne kwoty pozostają wymagalne. Każde opóźnienie w płatności przez klienta będącego firmą skutkuje karami w wysokości trzykrotności francuskiej stopy odsetek ustawowych oraz ryczałtem 40 € na koszty odzyskiwania należności (artykuł L.441-10 francuskiego Kodeksu handlowego).
 
 ## 9. Czas trwania, zmiany formuły i rezygnacja
 

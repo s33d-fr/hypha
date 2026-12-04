@@ -50,7 +50,7 @@ Filtry: priorytet, stan, potwierdzone lub nie, wstrzymane przez okno serwisowe l
 
 Każda wysyłka ma 10 sekund na powodzenie i dwie ponowne próby. Sekrety kanału (tokeny, klucze, nagłówki) nigdy nie są pokazywane ponownie.
 
-Powiadomienia SMS, planowane dla formuł Pro i Entreprise (0,10 € netto za sztukę), nie są jeszcze otwarte.
+Powiadomienia SMS, planowane dla formuł Pro i Entreprise (0,10 € netto za sztukę), nie są jeszcze otwarte.
 
 ### Kanał GLPI
 

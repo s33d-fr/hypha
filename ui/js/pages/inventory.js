@@ -79,7 +79,8 @@ export async function render(root, ctx) {
     { key: 'mem_total', label: t('col.mem_total'), align: 'r', render: (r) => fmtBytes(r.mem_total) },
     { key: 'packages_count', label: t('inv.packages'), align: 'r', render: (r) => fmtInt(r.packages_count) },
     { key: 'updates_pending', label: t('inv.updates'), align: 'r', value: (r) => (r.updates_security || 0) * 1e6 + (r.updates_pending || 0), render: (r) => updatesCell(r.updates_pending, r.updates_security) },
-    { key: 'reboot_required', label: t('inv.reboot'), value: (r) => (r.reboot_required ? 1 : 0), render: (r) => (r.reboot_required ? h('span', { class: 'badge warn' }, t('inv.reboot_yes')) : h('span', { class: 'muted small' }, t('inv.reboot_no'))) },
+    // null : le système ne dit pas si un redémarrage est requis (macOS).
+    { key: 'reboot_required', label: t('inv.reboot'), value: (r) => (r.reboot_required == null ? -1 : r.reboot_required ? 1 : 0), render: (r) => (r.reboot_required == null ? h('span', { class: 'muted small' }, '—') : r.reboot_required ? h('span', { class: 'badge warn' }, t('inv.reboot_yes')) : h('span', { class: 'muted small' }, t('inv.reboot_no'))) },
     { key: 'ts', label: t('inv.collected'), align: 'r', value: (r) => Number(new Date(r.ts)) || r.ts, render: (r) => h('span', { title: fmtDateTime(r.ts) }, fmtRel(r.ts)) },
   ];
 
@@ -110,7 +111,7 @@ export async function render(root, ctx) {
       { label: 'packages', value: (r) => r.packages_count },
       { label: 'updates_pending', value: (r) => r.updates_pending },
       { label: 'updates_security', value: (r) => r.updates_security },
-      { label: 'reboot_required', value: (r) => (r.reboot_required ? 1 : 0) },
+      { label: 'reboot_required', value: (r) => (r.reboot_required == null ? '' : r.reboot_required ? 1 : 0) },
       { label: 'collected_at', value: (r) => (r.ts ? new Date(typeof r.ts === 'number' ? r.ts : Date.parse(r.ts)).toISOString() : '') },
     ], list);
     download('hypha-inventaire-' + stamp() + '.csv', csv, 'text/csv;charset=utf-8');

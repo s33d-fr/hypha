@@ -69,6 +69,18 @@ TITLES = {
     "el": ("Greek", ("Τι συμβαίνει", "Πιθανή αιτία", "Διόρθωση", "Αποφυγή επανάληψης")),
     "ar": ("Modern Standard Arabic", ("ما الذي يحدث", "السبب المحتمل", "الإصلاح", "منع التكرار")),
     "zh": ("Simplified Chinese", ("发生了什么", "可能原因", "修复", "防止再次发生")),
+    "nl": ("Dutch", ("Wat er gebeurt", "Waarschijnlijke oorzaak", "Oplossing", "Herhaling voorkomen")),
+    "sv": ("Swedish", ("Vad som händer", "Trolig orsak", "Åtgärd", "Förhindra upprepning")),
+    "nb": ("Norwegian Bokmål", ("Hva som skjer", "Sannsynlig årsak", "Utbedring", "Unngå gjentakelse")),
+    "cs": ("Czech", ("Co se děje", "Pravděpodobná příčina", "Oprava", "Jak předejít opakování")),
+    "hu": ("Hungarian", ("Mi történik", "Valószínű ok", "Javítás", "A megismétlődés megelőzése")),
+    "ro": ("Romanian", ("Ce se întâmplă", "Cauza probabilă", "Remediere", "Evitarea repetării")),
+    "sk": ("Slovak", ("Čo sa deje", "Pravdepodobná príčina", "Oprava", "Ako predísť opakovaniu")),
+    "hr": ("Croatian", ("Što se događa", "Vjerojatni uzrok", "Ispravak", "Sprječavanje ponavljanja")),
+    "sl": ("Slovenian", ("Kaj se dogaja", "Verjeten vzrok", "Popravek", "Preprečitev ponovitve")),
+    "tr": ("Turkish", ("Neler oluyor", "Olası neden", "Düzeltme", "Tekrarını önleme")),
+    "ja": ("Japanese", ("発生していること", "考えられる原因", "修正方法", "再発の防止")),
+    "ko": ("Korean", ("현재 상황", "추정 원인", "해결 방법", "재발 방지")),
 }
 EN_TITLES = "## What is happening\n## Probable cause\n## Fix\n## Preventing recurrence\n"
 

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データベース、キャッシュ、キュー、検索エンジン · HYPHA</title>
+<meta name="description" content="PostgreSQL とコストの高いクエリ（DBM）、MySQL と MariaDB、Redis と Valkey、Memcached、MongoDB、RabbitMQ、OpenSearch と Elasticsearch、PgBouncer、ProxySQL、ClickHouse、CouchDB、Couchbase、SQL Server の設定、権限、メトリクスです。">
+<link rel="canonical" href="https://hypha.s33d.fr/ja/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/databases/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/databases/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/databases/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/databases/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/databases/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/databases/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/databases/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/databases/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/databases/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/databases/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/databases/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="データベース、キャッシュ、キュー、検索エンジン">
+<meta property="og:description" content="PostgreSQL とコストの高いクエリ（DBM）、MySQL と MariaDB、Redis と Valkey、Memcached、MongoDB、RabbitMQ、OpenSearch と Elasticsearch、PgBouncer、ProxySQL、ClickHouse、CouchDB、Couchbase、SQL Server の設定、権限、メトリクスです。">
+<meta property="og:url" content="https://hypha.s33d.fr/ja/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ドキュメント", "item": "https://hypha.s33d.fr/ja/docs/"}, {"@type": "ListItem", "position": 2, "name": "データベース、キャッシュ、キュー、検索エンジン", "item": "https://hypha.s33d.fr/ja/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">コンテンツへスキップ</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/" class="hide-sm">よくある質問</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">JA</span><select data-langues aria-label="言語"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option><option value="/nl/docs/databases/" lang="nl">Nederlands</option><option value="/sv/docs/databases/" lang="sv">Svenska</option><option value="/nb/docs/databases/" lang="nb">Norsk</option><option value="/cs/docs/databases/" lang="cs">Čeština</option><option value="/hu/docs/databases/" lang="hu">Magyar</option><option value="/ro/docs/databases/" lang="ro">Română</option><option value="/sk/docs/databases/" lang="sk">Slovenčina</option><option value="/hr/docs/databases/" lang="hr">Hrvatski</option><option value="/sl/docs/databases/" lang="sl">Slovenščina</option><option value="/tr/docs/databases/" lang="tr">Türkçe</option><option value="/ja/docs/databases/" lang="ja" selected>日本語</option><option value="/ko/docs/databases/" lang="ko">한국어</option></select></label><a class="btn" href="/">ログイン</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>ドキュメントの目次</summary><h2>はじめに</h2><ul><li><a href="/ja/docs/">概要</a></li><li><a href="/ja/docs/getting-started/">はじめに</a></li><li><a href="/ja/docs/videos/">動画</a></li></ul><h2>エージェントのインストール</h2><ul><li><a href="/ja/docs/agent-linux/">Linux</a></li><li><a href="/ja/docs/agent-windows/">Windows</a></li><li><a href="/ja/docs/agent-docker/">Docker</a></li><li><a href="/ja/docs/kubernetes/">Kubernetes</a></li><li><a href="/ja/docs/configuration/">エージェントの設定</a></li><li><a href="/ja/docs/fleet/">フリートと更新</a></li></ul><h2>インテグレーション</h2><ul><li><a href="/ja/docs/integrations/">システム、Web、メール</a></li><li><a href="/ja/docs/databases/" aria-current="page">データベース</a></li><li><a href="/ja/docs/snmp/">SNMP</a></li><li><a href="/ja/docs/cloud/">クラウド</a></li><li><a href="/ja/docs/virtualization/">仮想化</a></li><li><a href="/ja/docs/generic-collection/">OpenMetrics、プラグイン、syslog</a></li><li><a href="/ja/docs/syslog-devices/">機器（syslog）</a></li><li><a href="/ja/docs/applications-and-services/">アプリケーションとサービス</a></li><li><a href="/ja/docs/prometheus-software/">Prometheus 対応ソフトウェア</a></li><li><a href="/ja/docs/windows/">Windows</a></li><li><a href="/ja/docs/ai-and-gpu/">AI と GPU</a></li><li><a href="/ja/docs/ci-forges-and-business-apps/">CI、フォージ、業務アプリ</a></li><li><a href="/ja/docs/self-hosted-apps/">セルフホストアプリ</a></li><li><a href="/ja/docs/network-storage-backups/">ネットワーク、ストレージ、バックアップ</a></li><li><a href="/ja/docs/boxes-and-defense/">ルーターと防御</a></li></ul><h2>監視</h2><ul><li><a href="/ja/docs/metrics/">メトリクスとダッシュボード</a></li><li><a href="/ja/docs/logs/">ログ</a></li><li><a href="/ja/docs/traces/">トレースと OpenTelemetry</a></li><li><a href="/ja/docs/synthetics/">シンセティックテスト</a></li></ul><h2>アラートと対応</h2><ul><li><a href="/ja/docs/monitors/">モニター</a></li><li><a href="/ja/docs/alerts-and-channels/">アラートとチャネル</a></li><li><a href="/ja/docs/downtimes/">ダウンタイム</a></li><li><a href="/ja/docs/incidents/">インシデント</a></li><li><a href="/ja/docs/slos/">SLO</a></li><li><a href="/ja/docs/status-pages/">ステータスページ</a></li><li><a href="/ja/docs/explain-and-repair/">説明と修復</a></li><li><a href="/ja/docs/mobile-app/">モバイルアプリ</a></li></ul><h2>管理</h2><ul><li><a href="/ja/docs/accounts-and-roles/">アカウントとロール</a></li><li><a href="/ja/docs/plans-and-billing/">プランと請求</a></li><li><a href="/ja/docs/api/">API</a></li><li><a href="/ja/docs/self-hosting/">セルフホスト</a></li><li><a href="/ja/docs/security/">セキュリティ</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ja/docs/">ドキュメント</a> › インテグレーション</div><h1>データベース、キャッシュ、キュー、検索エンジン</h1><p class="lead">各インテグレーションは、読み取り専用の監視用アカウントで、可能な場合はローカルソケット経由でソフトウェアを読み取ります。</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>ソケット <code>/var/run/postgresql/.s.PGSQL.5432</code> が存在すれば、既定で有効になります。エージェントはそのソケットを通じて、システムユーザー <code>postgres</code> として（<code>peer</code> 認証、パスワードなし）、読み取り専用のセッションで接続します。</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>メトリクス：接続数と最大値に対する割合、コミットとロールバックされたトランザクション、読み書きされた行、データベースのサイズ、キャッシュヒット率、ロック、待機中のクエリ、最長のクエリ、トランザクション内でアイドルのセッション、バックグラウンドライター、プライマリかレプリカかのロール、レプリケーションの遅延（<code>postgresql.replication_delay</code>、<code>postgresql.replication.wal_lag_bytes</code>）。</p>
+<h3 id="dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>コストの高いクエリ（DBM）<a class="anchor" href="#dbm" aria-hidden="true">#</a></h3>
+<p><code>postgres</code> データベースに拡張機能 <code>pg_stat_statements</code> があれば、エージェントは 5 分ごとに、コストの高い（合計時間の長い）上位 50 件のクエリを、PostgreSQL が返す正規化されたテキストのまま送信します。<strong>データベース</strong>ページでは、合計時間、呼び出し回数、平均時間の順に並べ替えられ、キャッシュヒット率と各クエリの傾向も表示されます。</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>エージェントは 1 時間に一度、拡張機能の有無を再確認します。作成した直後にすぐ反映させるには、<code>hypha-agent</code> を再起動してください。</p>
+<h2 id="mysql-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL と MariaDB<a class="anchor" href="#mysql-mariadb" aria-hidden="true">#</a></h2>
+<p>設定がなければ、エージェントはローカルソケット <code>/run/mysqld/mysqld.sock</code> を通じて <code>root</code> として接続します（Debian と Ubuntu のパッケージにおけるソケット認証）。それ以外の場合は、監視用アカウントを使います。</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>メトリクス：接続（現在、最大、使用割合、拒否、中断）、クエリとスロークエリ、種類別のコマンド、実行中のスレッド、ディスク上の一時テーブル、InnoDB バッファプール、行ロックの待機、データベースのサイズ、レプリケーションの遅延と状態（<code>mysql.replication</code>）。</p>
+<h2 id="redis-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis と Valkey<a class="anchor" href="#redis-valkey" aria-hidden="true">#</a></h2>
+<p><code>INFO</code> コマンドを、既定では <code>127.0.0.1:6379</code> または Unix ソケットに対して実行します。</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>メトリクス：接続中とブロック中のクライアント、使用メモリ、上限、断片化、キャッシュヒット率、キー、期限切れと追い出されたキー、コマンド、ネットワークスループット、レプリケーションとレプリカ、ディスクへの永続化（<code>redis.persistence</code>）。</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p><code>127.0.0.1:11211</code> に対する <code>stats</code> コマンド：バイト数と上限、get のヒット率、追い出し、接続と拒否された接続、アイテム、スレッド。</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>接続 URI を使います。既定は <code>mongodb://127.0.0.1:27017</code> です。認証が有効な場合は、<code>clusterMonitor</code> ロールを持つアカウントを使います。</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>メトリクス：現在の接続数と利用可能な接続数、操作、読み取りと書き込みのキュー、WiredTiger キャッシュ、常駐メモリ、データベースのサイズ、レプリカセットの状態と遅延。</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>管理 API（<code>http://127.0.0.1:15672</code>）を、<code>monitoring</code> タグを持つアカウントで読み取ります（アカウントがない場合は <code>guest</code> を使います。RabbitMQ は、マシン自身からの接続しか受け付けません）。</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>メトリクス：接続、チャネル、コンシューマー、キュー、準備完了と未確認のメッセージ、publish、deliver、ack のレート、<code>rabbitmq.node</code> チェックによるノードのアラーム（メモリ、ディスク、ディスクリプター）、キューごとのメッセージ数。</p>
+<h2 id="opensearch-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch と Elasticsearch<a class="anchor" href="#opensearch-elasticsearch" aria-hidden="true">#</a></h2>
+<p>ローカルノードの REST API を使います。エージェントは、ポート 9200 が待ち受けているアドレスを自分で見つけるか、<code>url</code> を使います。</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>メトリクス：クラスターの健全性（<code>opensearch.cluster_health</code>）、ノード、アクティブ、初期化中、未割り当てのシャード、保留中のタスク、JVM ヒープとガベージコレクション、ディスク使用量、ドキュメント、インデックス作成と検索（レートとレイテンシー）、拒否された書き込みと検索、作動したサーキットブレーカー。</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>Windows では、SQL Server がある場合にパフォーマンスカウンターを通じて収集します：<code>mssql.buffer_cache_hit_ratio</code>、<code>mssql.batch_requests_per_s</code>、<code>mssql.user_connections</code>。</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>管理コンソール（<code>pgbouncer</code> データベース）を、<code>pgbouncer.ini</code> の <code>stats_users</code> に登録したアカウントで読み取ります。</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>メトリクス：アクティブなクライアントと待機中のクライアント、アクティブ、アイドル、使用済み、テスト中、ログイン中のサーバー接続、データベースとユーザーごとの最長待機時間（<code>pgbouncer.pools.maxwait</code>）、クエリ、トランザクション、受信と送信のバイト数、データベースごとの平均クエリ時間と平均トランザクション時間、データベースごとの接続数とプールサイズ。チェック <code>pgbouncer.can_connect</code> と <code>pgbouncer.database</code>（一時停止または無効のデータベースは警告）。</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>管理インターフェース（ポート 6032）を、<code>admin-stats_credentials</code> のアカウントで読み取ります（読み取るのは <code>stats</code> テーブルだけです）。</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>メトリクス：アクティブなトランザクション、クライアントとサーバーの接続（オープン、作成、中断）、クエリとスロークエリ、処理時間、バッファメモリ、クエリキャッシュ（ヒット率）、拒否されたアクセス。ProxySQL の背後にある MySQL サーバーごと（タグ <code>hostgroup</code>、<code>backend</code>）：使用中と空きの接続、成功と失敗した接続、クエリ、バイト数、レイテンシー。サーバーごとに <code>proxysql.backend.status</code> チェックが 1 つあります。ONLINE は OK、OFFLINE_SOFT は警告、SHUNNED と OFFLINE_HARD は重大です。</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>HTTP インターフェース（<code>http://127.0.0.1:8123</code>）と、テーブル <code>system.metrics</code>、<code>system.events</code>、<code>system.asynchronous_metrics</code> を使います。読み取り専用のアカウントで十分です（<code>readonly = 1</code>）。アカウントがない場合は <code>default</code> ユーザーを使います。認証情報は URL ではなく、ヘッダー <code>X-ClickHouse-User</code> と <code>X-ClickHouse-Key</code> で送られます。</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>メトリクス：実行中、集計、失敗したクエリ（SELECT と INSERT は別集計）、平均実行時間、挿入と読み取りの行数とバイト数、遅延および拒否された挿入、マージとミューテーション、プロトコルごとの接続数、追跡中と常駐のメモリ、パーティションごとのパーツ数（<code>clickhouse.part.max_per_partition</code>）、読み取り専用のレプリカ、レプリカの遅延とキュー、データベース、テーブル、パーツの数、稼働時間。</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>ノードの REST API（<code>/_node/_local/_stats</code>、<code>/_system</code>、<code>/_active_tasks</code>）を使います。CouchDB 3 では、これらのページはサーバー管理者に限られます。プローブはそのアカウントを必要とします。</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>メトリクス：HTTP リクエスト（一括リクエストとビューの読み取りを含む）、ステータスクラスごとのレスポンス、レスポンス時間（平均、p95、p99、最大）、ドキュメントの読み書き、開いているデータベースとファイル、実行中、保留中、クラッシュしたレプリケーション（<code>couchdb.couch_replicator.jobs.crashed</code>）、種類ごとのアクティブなタスク、Erlang のメモリと実行キュー。</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>クラスターの REST API（ポート 8091）を、「Read-Only Admin」アカウントで読み取ります。</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>メトリクス：クラスターの RAM とディスク（合計、使用量、クォータ）、アクティブなノード、バランス。ノードごと：CPU、メモリ、操作、アイテム。バケットごと：1 秒あたりの操作、アイテム、メモリ、ディスク、使用済みの RAM クォータ（<code>couchbase.by_bucket.quota_percent_used</code>）。ノードごとに <code>couchbase.node.health</code> チェックが 1 つあります。クラスターから外れている、または異常な場合は重大、ウォームアップ中は警告です。</p>
+<h2 id="monitor-templates">モニターテンプレート<a class="anchor" href="#monitor-templates" aria-hidden="true">#</a></h2>
+<p>カタログの<strong>データベース</strong>、<strong>メッセージキュー</strong>、<strong>検索</strong>ファミリー：到達不能、レプリケーションの停止または遅延、接続がほぼ飽和、Redis のメモリがほぼ満杯、Redis の永続化の失敗、RabbitMQ のキューの増加、RabbitMQ のノードアラーム、OpenSearch クラスターの劣化、JVM ヒープの飽和、ディスクのウォーターマーク到達、書き込みの拒否。さらに、PgBouncer の待機クライアントと待機時間の超過、ProxySQL による MySQL サーバーの遮断、ClickHouse のパーツ過多、ClickHouse の読み取り専用レプリカ、CouchDB のレプリケーション失敗、Couchbase ノードのダウン、Couchbase バケットがほぼ満杯。</p><p class="updated">更新日：2026年11月20日</p><nav class="pager" aria-label="pages"><a href="/ja/docs/integrations/"><small>前へ</small>システム、Web、メール</a><a href="/ja/docs/snmp/" style="text-align:right"><small>次へ</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA は S33D のプロダクトです。サービスはフランス国内の、S33D 自社のインフラでホストされています。</span><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/">よくある質問</a><a href="/ja/legal-notice/">法的表示</a><a href="/ja/terms/">販売条件</a><a href="/ja/privacy/">プライバシー</a><a href="#" data-s33d-cookies hidden>クッキー</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u30b3\u30d4\u30fc",d="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

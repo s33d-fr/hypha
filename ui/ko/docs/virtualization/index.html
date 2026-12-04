@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하이퍼바이저: vSphere, Proxmox VE, Hyper-V, KVM, VirtualBox · HYPHA</title>
+<meta name="description" content="HYPHA로 ESXi와 vCenter, Proxmox VE, Hyper-V, libvirt를 쓰는 KVM, VirtualBox를 읽기 전용으로 모니터링해요. 호스트, VM, 데이터스토어, 백업, 스냅샷을 다뤄요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/virtualization/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/virtualisation/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/virtualization/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/virtualization/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/virtualization/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/virtualization/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/virtualization/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/virtualization/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/virtualization/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/virtualization/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/virtualization/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/virtualization/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/virtualization/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/virtualization/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/virtualization/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/virtualization/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/virtualization/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/virtualization/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/virtualization/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/virtualization/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/virtualization/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/virtualization/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/virtualization/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/virtualisation/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="하이퍼바이저: vSphere, Proxmox VE, Hyper-V, KVM, VirtualBox">
+<meta property="og:description" content="HYPHA로 ESXi와 vCenter, Proxmox VE, Hyper-V, libvirt를 쓰는 KVM, VirtualBox를 읽기 전용으로 모니터링해요. 호스트, VM, 데이터스토어, 백업, 스냅샷을 다뤄요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/virtualization/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "하이퍼바이저: vSphere, Proxmox VE, Hyper-V, KVM, VirtualBox", "item": "https://hypha.s33d.fr/ko/docs/virtualization/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/virtualisation/" lang="fr">Français</option><option value="/en/docs/virtualization/" lang="en">English</option><option value="/es/docs/virtualization/" lang="es">Español</option><option value="/de/docs/virtualization/" lang="de">Deutsch</option><option value="/it/docs/virtualization/" lang="it">Italiano</option><option value="/pt/docs/virtualization/" lang="pt">Português</option><option value="/pl/docs/virtualization/" lang="pl">Polski</option><option value="/el/docs/virtualization/" lang="el">Ελληνικά</option><option value="/ar/docs/virtualization/" lang="ar">العربية</option><option value="/zh/docs/virtualization/" lang="zh">中文</option><option value="/nl/docs/virtualization/" lang="nl">Nederlands</option><option value="/sv/docs/virtualization/" lang="sv">Svenska</option><option value="/nb/docs/virtualization/" lang="nb">Norsk</option><option value="/cs/docs/virtualization/" lang="cs">Čeština</option><option value="/hu/docs/virtualization/" lang="hu">Magyar</option><option value="/ro/docs/virtualization/" lang="ro">Română</option><option value="/sk/docs/virtualization/" lang="sk">Slovenčina</option><option value="/hr/docs/virtualization/" lang="hr">Hrvatski</option><option value="/sl/docs/virtualization/" lang="sl">Slovenščina</option><option value="/tr/docs/virtualization/" lang="tr">Türkçe</option><option value="/ja/docs/virtualization/" lang="ja">日本語</option><option value="/ko/docs/virtualization/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/" aria-current="page">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>하이퍼바이저: vSphere, Proxmox VE, Hyper-V, KVM, VirtualBox</h1><p class="lead">하이퍼바이저와 그 VM의 상태를 읽기 전용으로 확인해요. VM 안에 설치한 에이전트와 함께 쓸 수 있어요.</p><h2 id="vmware-vsphere-esxi-vcenter"><span id="vmware-vsphere-esxi-and-vcenter" aria-hidden="true"></span>VMware vSphere(ESXi와 vCenter)<a class="anchor" href="#vmware-vsphere-esxi-vcenter" aria-hidden="true">#</a></h2>
+<p>ESXi 호스트에는 에이전트를 설치하지 않아요. 플릿의 에이전트가 <strong>ReadOnly</strong> 역할이 있는 계정으로 vSphere API에 질의해요.</p>
+<pre><code class="language-yaml">integrations:
+  vsphere:
+    interval: 60s
+    targets:
+      - name: vcenter
+        url: https://vcenter.example/sdk
+        username: hypha@vsphere.local
+        password: &quot;…&quot;
+        thumbprint: &quot;AA:BB:…&quot;     # SHA-1 fingerprint of a self-signed certificate
+        # insecure: true          # avoid: accepts any certificate
+        tags: {site: paris}</code></pre>
+<p>HYPHA가 수집하는 항목:</p>
+<ul><li>ESXi 호스트: 상태, 알람, 유지보수 모드, CPU, 메모리, 실행 중인 VM, 가동 시간(<code>vsphere.host.*</code>).</li><li>데이터스토어: 접근 가능 여부와 사용량(<code>vsphere.datastore.*</code>).</li><li>VM: 전원, 상태, 게스트 하트비트, CPU, 메모리, 가장 오래된 스냅샷의 경과 시간(<code>vsphere.vm.*</code>).</li><li>vSphere 이벤트.</li></ul>
+<p>ESXi 호스트와 VM은 <strong>인프라</strong>의 리소스가 돼요. HYPHA 에이전트도 실행 중인 VM은 시리얼 번호(“VMware-…”)로 호스트와 맞춰져서 한 줄이 되고, 그 페이지에 vSphere가 말하는 상태도 함께 표시돼요.</p>
+<h2 id="proxmox-ve">Proxmox VE<a class="anchor" href="#proxmox-ve" aria-hidden="true">#</a></h2>
+<p>클러스터를 읽는 방법은 두 가지예요.</p>
+<ul><li><strong>Proxmox 노드에서</strong>: 에이전트가 계정 없이 root로 <code>pvesh</code>를 쓰고, 별도의 제한된 systemd 유닛에서 실행해요. 클러스터는 처음으로 온라인이 된 노드만 읽어요. 다른 에이전트는 조용히 있어서 중복이 생기지 않아요.</li><li><strong>원격으로</strong>: <strong>PVEAuditor</strong> 역할이 있는 토큰으로 API를 써요.</li></ul>
+<pre><code class="language-yaml">integrations:
+  proxmox:
+    url: https://pve.example:8006
+    token_id: &quot;hypha@pve!readonly&quot;
+    token_secret: &quot;…&quot;
+    ca_file: /etc/hypha/pve-ca.pem</code></pre>
+<p>점검: 클러스터 쿼럼, 노드 오프라인, 스토리지 사용 불가, 요청한 상태에서 벗어난 HA 게스트, 각 노드의 마지막 백업(vzdump) 실패(다음 백업이 성공하면 바로 해소돼요). 노드, 스토리지, 게스트(VM과 컨테이너)의 메트릭. 실패한 작업은 이벤트가 돼요.</p>
+<h2 id="hyper-v">Hyper-V<a class="anchor" href="#hyper-v" aria-hidden="true">#</a></h2>
+<p>Windows에서는 Hyper-V 서비스가 있으면 에이전트가 <code>Get-VM</code>을 읽어요. 설정은 필요 없어요.</p>
+<ul><li>VM별 <code>hyperv.vm</code> 점검: 심각한 상태(스토리지에 닿을 수 없음), 일시 중지, 자동 시작이 “always”인데 중지됨, 게스트 하트비트 끊김.</li><li><code>hyperv.vm.replication</code> 점검: 복제 상태.</li><li>메트릭: CPU, 할당된 메모리와 요구된 메모리, vCPU, 가동 시간, 체크포인트 수와 가장 오래된 체크포인트의 경과 시간(잊힌 AVHDX 파일은 끝없이 커져요).</li></ul>
+<h2 id="kvm-libvirt"><span id="kvm-and-libvirt" aria-hidden="true"></span>KVM과 libvirt<a class="anchor" href="#kvm-libvirt" aria-hidden="true">#</a></h2>
+<p>호스트에서 <code>virsh</code>를 읽기 전용으로 써요(기본값은 <code>qemu:///system</code>이고 <code>uri</code>로 지정해요).</p>
+<ul><li>도메인: 상태와 이유, CPU, vCPU, 메모리, 디스크, 네트워크(<code>libvirt.domain.*</code>).</li><li>점검: 충돌한 도메인, I/O 오류로 일시 중지됨(풀이 가득 찬 전형적인 경우), autostart가 켜져 있는데 중지됨, 스토리지 풀 비활성 또는 접근 불가.</li><li>풀: 사용량과 남은 공간(<code>libvirt.pool.*</code>).</li></ul>
+<h2 id="virtualbox">VirtualBox<a class="anchor" href="#virtualbox" aria-hidden="true">#</a></h2>
+<p>호스트의 에이전트는 선언된 VM과 실행 중인 VM을 수집하고, 중지된 자동 시작 VM을 보고해요(<code>virtualbox.vm.running</code>). 설정 <code>user</code>는 계정 하나만 따라가요.</p>
+<p><code>vm_metrics: true</code>(Linux)로 하면 실행 중인 각 VM을 안에 아무것도 설치하지 않고 바깥에서 측정해요. CPU(VM 프로세스의 CPU 시간을 vCPU 수에 대한 비율로 나타내요), 네트워크 수신과 송신, 디스크 읽기와 쓰기의 바이트와 작업 수(VirtualBox 공개 카운터, 읽기 전용), 상태(<code>virtualbox.vm.*</code>, 태그 <code>vm</code>)예요. VBoxManage는 VM을 소유한 계정으로, 일시적인 systemd 유닛에서 실행돼요.</p>
+<p>호스팅 사업자용: <code>resources: [&quot;s33d-vm-*&quot;]</code>로 하면 이름이 일치하는 VM이 독립된 리소스로 게시돼요(<code>vm.cpu.usage</code>, <code>vm.net.rx</code>, <code>vm.net.tx</code>, <code>vm.disk.read</code>, <code>vm.disk.write</code>, <code>vm.disk.read_ops</code>, <code>vm.disk.write_ops</code>. <code>vm.state</code> 점검: 일시 중지, 멈춤, 갑작스러운 중지, 게스트에서 종료). 그러면 각 VM은 그것을 임대한 고객의 HYPHA 공간에 고객이 붙인 이름으로 나타나고, 하이퍼바이저에 대한 정보는 담기지 않아요. S33D Hosting은 이렇게 고객에게 VPS를 보여 줘요.</p>
+<h2 id="monitor-templates">모니터 템플릿<a class="anchor" href="#monitor-templates" aria-hidden="true">#</a></h2>
+<p>카탈로그의 <strong>가상화</strong> 계열: vSphere 커넥터 실패, ESXi 호스트 결함, 데이터스토어 접근 불가 또는 가득 참 임박, vSphere VM 결함, 오래된 스냅샷. Proxmox 접속 불가, 쿼럼 상실, 노드 오프라인, 스토리지 사용 불가 또는 가득 참 임박, 상태에서 벗어난 HA 게스트, 백업 실패. Hyper-V VM 결함, 오래된 체크포인트, 복제 성능 저하. KVM VM 결함, 풀 비활성 또는 가득 참 임박.</p><p class="updated">업데이트: 2026년 11월 19일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/cloud/"><small>이전</small>클라우드</a><a href="/ko/docs/generic-collection/" style="text-align:right"><small>다음</small>OpenMetrics, 플러그인, syslog</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

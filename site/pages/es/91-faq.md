@@ -23,17 +23,17 @@ HYPHA cubre la monitorización de infraestructura, los registros, las trazas, la
 
 ### ¿En qué idiomas?
 
-La interfaz, la documentación y las explicaciones de caídas existen en francés e inglés.
+La interfaz, la documentación y las explicaciones de caídas existen en 22 idiomas.
 
 ## Precios y planes
 
 ### ¿HYPHA es gratis?
 
-Sí, de dos formas: el plan **Libre** (el software en tu servidor, sin límites) y el plan **Découverte** (alojado por S33D, 5 hosts, sin tarjeta de crédito). El plan **Pro** cuesta 2 € sin IVA por host al mes, o 1,50 € con plan anual. Consulta los [precios](/es/pricing/).
+Sí, de dos formas: el plan **Libre** (el software en tu servidor, sin límites) y el plan **Découverte** (alojado por S33D, 5 hosts, sin tarjeta de crédito). El plan **Pro** cuesta 2 € sin IVA por host al mes, o 1,50 € con plan anual. Consulta los [precios](/es/pricing/).
 
 ### ¿Cómo se cuentan los hosts?
 
-Por consumo real, por horas, a lo largo del mes, no por el pico. Un servidor que funciona diez días de treinta cuenta como un tercio de host-mes. Un dispositivo SNMP o un recurso en la nube leído por un conector cuesta 0,50 € sin IVA al mes en Pro.
+Por consumo real, por horas, a lo largo del mes, no por el pico. Un servidor que funciona diez días de treinta cuenta como un tercio de host-mes. Un dispositivo SNMP o un recurso en la nube leído por un conector cuesta 0,50 € sin IVA al mes en Pro.
 
 ### ¿Qué pasa cuando alcanzo un límite de Découverte?
 

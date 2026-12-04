@@ -54,4 +54,4 @@ Las entradas se conservan 13 meses.
 
 ## Perfil
 
-**Ajustes › Perfil**: tu cuenta, tu espacio de trabajo, su alojamiento y tus preferencias de idioma (francés o inglés) y de tema (oscuro o claro), guardadas en el navegador.
+**Ajustes › Perfil**: tu cuenta, tu espacio de trabajo, su alojamiento y tus preferencias de idioma (22 a elegir) y de tema (oscuro o claro), guardadas en el navegador.

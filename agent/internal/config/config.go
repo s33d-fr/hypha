@@ -115,7 +115,10 @@ type ContainersConfig struct {
 
 // ChecksConfig : contrôles de service.
 type ChecksConfig struct {
-	SystemdUnits    []string `yaml:"systemd_units"`
+	SystemdUnits []string `yaml:"systemd_units"`
+	// LaunchdJobs : démons launchd suivis (macOS) quel que soit leur état, en plus des démons
+	// tiers à KeepAlive arrêtés, signalés d'office.
+	LaunchdJobs     []string `yaml:"launchd_jobs"`
 	WindowsServices []string `yaml:"windows_services"`
 	// WindowsServicesExclude : motifs (expressions régulières, sans distinction de casse)
 	// de services automatiques à ne pas signaler quand ils sont arrêtés, en plus de la
@@ -296,10 +299,12 @@ func (t *Tristate) UnmarshalYAML(n *yaml.Node) error {
 }
 
 // DefaultExcludeInterfaces : interfaces virtuelles ignorées (contrat § 4), plus la
-// boucle locale de Windows.
+// boucle locale de Windows et les interfaces de service de macOS (boucle locale, tunnels
+// 6to4 et gif, AirDrop, Wi-Fi basse latence, Wi-Fi Aware, point d'accès, liens internes de la puce).
 var DefaultExcludeInterfaces = []string{
 	"lo", "docker*", "veth*", "br-*", "virbr*", "cali*", "flannel*", "cni*",
 	"Loopback Pseudo-Interface*",
+	"lo0", "gif*", "stf*", "awdl*", "llw*", "nan*", "ap1", "anpi*",
 }
 
 // Default rend la configuration par défaut : sûre (rien n'écoute hors de 127.0.0.1,

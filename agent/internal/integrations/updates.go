@@ -51,7 +51,9 @@ func (u *Updates) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	u.det.ok()
 	b.Gauge("system.updates.pending", "count", float64(r.Pending))
 	b.Gauge("system.updates.security", "count", float64(r.Security))
-	b.Gauge("system.reboot_required", "", b2f(r.RebootRequired))
+	if !r.RebootUnknown {
+		b.Gauge("system.reboot_required", "", b2f(r.RebootRequired))
+	}
 	checks := []model.Check{canConnect("updates", ts, true, fmt.Sprintf("%s : %d en attente dont %d de sécurité", r.Source, r.Pending, r.Security), tags())}
 	if runtime.GOOS == "windows" {
 		st, msg := model.CheckOK, "aucune mise à jour en attente"

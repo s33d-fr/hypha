@@ -40,7 +40,7 @@ Sous Windows, dans PowerShell lancé en administrateur :
 $env:HYPHA_API_KEY='hph_votre_cle'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-Le détail par système : [Linux](/docs/agent-linux/), [Windows](/docs/agent-windows/), [Docker](/docs/agent-docker/), [Kubernetes](/docs/kubernetes/).
+Le détail par système : [Linux](/docs/agent-linux/), [Windows](/docs/agent-windows/), [macOS](/docs/agent-macos/), [Docker](/docs/agent-docker/), [Kubernetes](/docs/kubernetes/).
 
 ## 3. Voir ses données
 

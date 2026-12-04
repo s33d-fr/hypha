@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installation de hypha-agent sous Linux (contrat HYPHA § 5).
+# Installation de hypha-agent sous Linux et macOS (contrat HYPHA § 5).
 #
 #   curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_… bash
 #   … | sudo bash -s -- --uninstall
@@ -35,8 +35,22 @@ SERVICE=hypha-agent.service
 die() { echo "hypha-agent : ERREUR : $*" >&2; echo "hypha-agent : échec de l'installation : $*"; exit 1; }
 info() { echo "hypha-agent : $*"; }
 
+# macOS : binaire hors de /usr (protégé par SIP), démon launchd, journal tourné par l'agent.
+# Tout ce qui sert sous macOS reste lisible par le bash 3.2 du système.
+case "$(uname -s)" in
+    Linux) PLAT=linux ;;
+    Darwin)
+        PLAT=darwin
+        BIN=/usr/local/bin/hypha-agent
+        LABEL=fr.s33d.hypha-agent
+        PLIST=/Library/LaunchDaemons/$LABEL.plist
+        AGENT_LOG=/var/log/hypha-agent.log
+        ;;
+    *) die "système non pris en charge : $(uname -s) (Linux et macOS ; Windows : install.ps1)" ;;
+esac
+
 [ "$(id -u)" -eq 0 ] || die "lancer en root (sudo)"
-command -v systemctl >/dev/null 2>&1 || die "systemd introuvable (systemctl absent)"
+[ "$PLAT" = darwin ] || command -v systemctl >/dev/null 2>&1 || die "systemd introuvable (systemctl absent)"
 
 # Un agent posé par paquet .deb/.rpm se met à jour par le gestionnaire de paquets :
 # le script ne doit pas écraser des fichiers qui appartiennent au paquet.
@@ -46,6 +60,13 @@ packaged() {
 }
 
 uninstall() {
+    if [ "$PLAT" = darwin ]; then
+        launchctl bootout "system/$LABEL" >/dev/null 2>&1 || true
+        rm -f "$PLIST" "$BIN"
+        info "conf ($CONF_DIR), données ($STATE_DIR) et journal ($AGENT_LOG) gardés ; pour tout effacer : rm -rf $CONF_DIR $STATE_DIR $AGENT_LOG*"
+        echo "hypha-agent désinstallé"
+        return
+    fi
     packaged && die "agent installé par paquet : le retirer par apt remove hypha-agent (ou dnf remove)"
     systemctl disable --now "$SERVICE" >/dev/null 2>&1 || true
     rm -f "$UNIT"
@@ -68,6 +89,10 @@ case "$(uname -m)" in
     aarch64 | arm64) ARCH=arm64 ;;
     *) die "architecture non prise en charge : $(uname -m) (amd64 et arm64 seulement)" ;;
 esac
+# Sous Rosetta, uname -m rend x86_64 sur un Mac Apple Silicon : le binaire natif est arm64.
+if [ "$PLAT" = darwin ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then
+    ARCH=arm64
+fi
 
 if [ -n "$PIN" ]; then
     [[ "$PIN" =~ ^sha256//[A-Za-z0-9+/]{43}=(\;sha256//[A-Za-z0-9+/]{43}=)*$ ]] ||
@@ -89,7 +114,9 @@ fetch() { # url destination
     fi
 }
 
-sha() { sha256sum "$1" | awk '{print $1}'; }
+sha() { # macOS n'a pas toujours sha256sum : shasum -a 256 en tient lieu
+    if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi | awk '{print $1}'
+}
 
 install -d -m 0755 "$CONF_DIR"
 # Compléments de conf (conf.d/*.yaml, fusionnés après hypha.yaml) : ils peuvent porter des
@@ -102,7 +129,7 @@ TMP="$(mktemp -d "$STATE_DIR/.install.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 
 # --- Binaire, vérifié par SHA256SUMS -----------------------------------------------------
-NAME="hypha-agent-linux-$ARCH"
+NAME="hypha-agent-$PLAT-$ARCH"
 fetch "$URL/install/$NAME" "$TMP/$NAME" || die "téléchargement impossible : $URL/install/$NAME"
 fetch "$URL/install/SHA256SUMS" "$TMP/SHA256SUMS" || die "téléchargement impossible : $URL/install/SHA256SUMS"
 expected="$(awk -v f="$NAME" '$2 == f || $2 == "*" f {print $1; exit}' "$TMP/SHA256SUMS")"
@@ -117,6 +144,7 @@ bin_changed=0
 if [ -f "$BIN" ] && [ "$(sha "$BIN")" = "$actual" ]; then
     info "binaire $VERSION déjà en place"
 else
+    install -d -m 0755 "$(dirname "$BIN")"
     install -m 0755 "$TMP/$NAME" "$BIN.new"
     mv -f "$BIN.new" "$BIN"
     bin_changed=1
@@ -170,7 +198,7 @@ interval: 15s
 buffer: {dir: $STATE_DIR/buffer, max_mb: 256}
 logs:
   enabled: true
-  journald: true
+  journald: $( [ "$PLAT" = darwin ] && echo false || echo true )
   files: []
   exclude_patterns: []
 processes: {enabled: true, include: []}
@@ -237,6 +265,89 @@ elif [ -n "$PIN" ] && ! grep -q '^tls_pin:' "$CONF"; then
 else
     chmod 0600 "$CONF"
     info "configuration existante gardée telle quelle : $CONF"
+fi
+
+# --- Démon launchd (macOS) ----------------------------------------------------------------
+if [ "$PLAT" = darwin ]; then
+    read -r -d '' PLIST_CONTENT <<EOF || true
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>$LABEL</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>$BIN</string>
+		<string>run</string>
+		<string>--config</string>
+		<string>$CONF</string>
+		<string>--log-file</string>
+		<string>$AGENT_LOG</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HYPHA_SERVICE</key>
+		<string>launchd</string>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>$STATE_DIR</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>Nice</key>
+	<integer>10</integer>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>SoftResourceLimits</key>
+	<dict>
+		<key>NumberOfFiles</key>
+		<integer>8192</integer>
+	</dict>
+	<key>StandardErrorPath</key>
+	<string>$AGENT_LOG.stderr</string>
+</dict>
+</plist>
+EOF
+    plist_changed=0
+    if [ ! -f "$PLIST" ] || ! printf '%s\n' "$PLIST_CONTENT" | cmp -s - "$PLIST"; then
+        printf '%s\n' "$PLIST_CONTENT" >"$PLIST"
+        chown root:wheel "$PLIST"
+        chmod 0644 "$PLIST"
+        plutil -lint "$PLIST" >/dev/null || die "plist refusée par plutil : $PLIST"
+        plist_changed=1
+        info "démon posé : $PLIST"
+    fi
+    check_conf "$BIN" "$CONF"
+    launchctl enable "system/$LABEL" 2>/dev/null || true
+    if ! launchctl print "system/$LABEL" >/dev/null 2>&1; then
+        launchctl bootstrap system "$PLIST" || die "launchctl bootstrap a échoué ($PLIST)"
+        info "démon chargé et démarré"
+    elif [ "$plist_changed" -eq 1 ]; then
+        launchctl bootout "system/$LABEL" >/dev/null 2>&1 || true
+        for _ in 1 2 3 4 5 6 7 8 9 10; do
+            launchctl print "system/$LABEL" >/dev/null 2>&1 || break
+            sleep 1
+        done
+        launchctl bootstrap system "$PLIST" || die "launchctl bootstrap a échoué ($PLIST)"
+        info "démon rechargé"
+    elif [ "$bin_changed" -eq 1 ] || [ "$conf_changed" -eq 1 ]; then
+        launchctl kickstart -k "system/$LABEL" || die "launchctl kickstart a échoué"
+        info "démon redémarré"
+    else
+        info "démon déjà actif, rien à redémarrer"
+    fi
+    # Un agent qui s'arrête juste après le démarrage (clé refusée, conf) doit se voir ici.
+    sleep 3
+    if ! launchctl print "system/$LABEL" 2>/dev/null | grep -q 'state = running'; then
+        tail -n 20 "$AGENT_LOG" "$AGENT_LOG.stderr" 2>/dev/null || true
+        die "le démon ne reste pas actif (journal ci-dessus)"
+    fi
+    echo "hypha-agent $VERSION actif"
+    exit 0
 fi
 
 # --- Unité systemd (même contenu que packaging/hypha-agent.service) ----------------------

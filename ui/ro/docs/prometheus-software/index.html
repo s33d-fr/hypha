@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ro" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software care expune Prometheus: Consul, Vault, Traefik, Kafka, GitLab, Argo CD… · HYPHA</title>
+<meta name="description" content="Monitorizează cu HYPHA software-ul care publică metrici Prometheus (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, ScyllaDB, Pulsar, Celery, n8n, Temporal, GitLab, SonarQube, Solr, WildFly, cert-manager, Velero, Argo CD, Linkerd, KEDA) și software Java prin exporterul Prometheus JMX (Tomcat, Kafka, ActiveMQ, Cassandra).">
+<link rel="canonical" href="https://hypha.s33d.fr/ro/docs/prometheus-software/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/prometheus-software/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/prometheus-software/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/prometheus-software/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/prometheus-software/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/prometheus-software/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/prometheus-software/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/prometheus-software/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/prometheus-software/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/prometheus-software/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/prometheus-software/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/prometheus-software/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/prometheus-software/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/prometheus-software/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/prometheus-software/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/prometheus-software/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/prometheus-software/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/prometheus-software/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/prometheus-software/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/prometheus-software/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/prometheus-software/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Software care expune Prometheus: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…">
+<meta property="og:description" content="Monitorizează cu HYPHA software-ul care publică metrici Prometheus (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, ScyllaDB, Pulsar, Celery, n8n, Temporal, GitLab, SonarQube, Solr, WildFly, cert-manager, Velero, Argo CD, Linkerd, KEDA) și software Java prin exporterul Prometheus JMX (Tomcat, Kafka, ActiveMQ, Cassandra).">
+<meta property="og:url" content="https://hypha.s33d.fr/ro/docs/prometheus-software/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Documentație", "item": "https://hypha.s33d.fr/ro/docs/"}, {"@type": "ListItem", "position": 2, "name": "Software care expune Prometheus: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…", "item": "https://hypha.s33d.fr/ro/docs/prometheus-software/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Treci la conținut</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/pricing/">Prețuri</a><a href="/ro/faq/" class="hide-sm">Întrebări frecvente</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">RO</span><select data-langues aria-label="Limba"><option value="/docs/logiciels-prometheus/" lang="fr">Français</option><option value="/en/docs/prometheus-software/" lang="en">English</option><option value="/es/docs/prometheus-software/" lang="es">Español</option><option value="/de/docs/prometheus-software/" lang="de">Deutsch</option><option value="/it/docs/prometheus-software/" lang="it">Italiano</option><option value="/pt/docs/prometheus-software/" lang="pt">Português</option><option value="/pl/docs/prometheus-software/" lang="pl">Polski</option><option value="/el/docs/prometheus-software/" lang="el">Ελληνικά</option><option value="/ar/docs/prometheus-software/" lang="ar">العربية</option><option value="/zh/docs/prometheus-software/" lang="zh">中文</option><option value="/nl/docs/prometheus-software/" lang="nl">Nederlands</option><option value="/sv/docs/prometheus-software/" lang="sv">Svenska</option><option value="/nb/docs/prometheus-software/" lang="nb">Norsk</option><option value="/cs/docs/prometheus-software/" lang="cs">Čeština</option><option value="/hu/docs/prometheus-software/" lang="hu">Magyar</option><option value="/ro/docs/prometheus-software/" lang="ro" selected>Română</option><option value="/sk/docs/prometheus-software/" lang="sk">Slovenčina</option><option value="/hr/docs/prometheus-software/" lang="hr">Hrvatski</option><option value="/sl/docs/prometheus-software/" lang="sl">Slovenščina</option><option value="/tr/docs/prometheus-software/" lang="tr">Türkçe</option><option value="/ja/docs/prometheus-software/" lang="ja">日本語</option><option value="/ko/docs/prometheus-software/" lang="ko">한국어</option></select></label><a class="btn" href="/">Conectează-te</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Cuprinsul documentației</summary><h2>Primii pași</h2><ul><li><a href="/ro/docs/">Prezentare generală</a></li><li><a href="/ro/docs/getting-started/">Primii pași</a></li><li><a href="/ro/docs/videos/">Videoclipuri</a></li></ul><h2>Instalarea agentului</h2><ul><li><a href="/ro/docs/agent-linux/">Linux</a></li><li><a href="/ro/docs/agent-windows/">Windows</a></li><li><a href="/ro/docs/agent-docker/">Docker</a></li><li><a href="/ro/docs/kubernetes/">Kubernetes</a></li><li><a href="/ro/docs/configuration/">Configurarea agentului</a></li><li><a href="/ro/docs/fleet/">Flotă și actualizări</a></li></ul><h2>Integrări</h2><ul><li><a href="/ro/docs/integrations/">Sistem, web și e-mail</a></li><li><a href="/ro/docs/databases/">Baze de date</a></li><li><a href="/ro/docs/snmp/">SNMP</a></li><li><a href="/ro/docs/cloud/">Cloud-uri</a></li><li><a href="/ro/docs/virtualization/">Virtualizare</a></li><li><a href="/ro/docs/generic-collection/">OpenMetrics, plugin-uri, syslog</a></li><li><a href="/ro/docs/syslog-devices/">Dispozitive (syslog)</a></li><li><a href="/ro/docs/applications-and-services/">Aplicații și servicii</a></li><li><a href="/ro/docs/prometheus-software/" aria-current="page">Software Prometheus</a></li><li><a href="/ro/docs/windows/">Windows</a></li><li><a href="/ro/docs/ai-and-gpu/">IA și GPU</a></li><li><a href="/ro/docs/ci-forges-and-business-apps/">CI, forge-uri și aplicații de business</a></li><li><a href="/ro/docs/self-hosted-apps/">Aplicații autogăzduite</a></li><li><a href="/ro/docs/network-storage-backups/">Rețea, stocare și copii de rezervă</a></li><li><a href="/ro/docs/boxes-and-defense/">Routere și apărare</a></li></ul><h2>Observare</h2><ul><li><a href="/ro/docs/metrics/">Metrici și panouri de control</a></li><li><a href="/ro/docs/logs/">Jurnale</a></li><li><a href="/ro/docs/traces/">Urme și OpenTelemetry</a></li><li><a href="/ro/docs/synthetics/">Teste sintetice</a></li></ul><h2>Alertare și acțiune</h2><ul><li><a href="/ro/docs/monitors/">Monitoare</a></li><li><a href="/ro/docs/alerts-and-channels/">Alerte și canale</a></li><li><a href="/ro/docs/downtimes/">Nefuncționare</a></li><li><a href="/ro/docs/incidents/">Incidente</a></li><li><a href="/ro/docs/slos/">SLO</a></li><li><a href="/ro/docs/status-pages/">Pagini de stare</a></li><li><a href="/ro/docs/explain-and-repair/">Explică și repară</a></li><li><a href="/ro/docs/mobile-app/">Aplicația mobilă</a></li></ul><h2>Administrare</h2><ul><li><a href="/ro/docs/accounts-and-roles/">Conturi și roluri</a></li><li><a href="/ro/docs/plans-and-billing/">Formule și facturare</a></li><li><a href="/ro/docs/api/">API</a></li><li><a href="/ro/docs/self-hosting/">Găzduire proprie</a></li><li><a href="/ro/docs/security/">Securitate</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ro/docs/">Documentație</a> › Integrări</div><h1>Software care expune Prometheus: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…</h1><p class="lead">Douăzeci și nouă de profiluri gata făcute pentru cititorul OpenMetrics al agentului, cu o singură linie de configurare per produs, nume de metrici curate, șabloane de monitor și un panou de control din catalog pentru fiecare.</p><h2 id="pe-scurt"><span id="at-a-glance" aria-hidden="true"></span>Pe scurt<a class="anchor" href="#pe-scurt" aria-hidden="true">#</a></h2>
+<p>Fiecare produs este citit de <a href="/ro/docs/generic-collection/">cititorul OpenMetrics</a> al agentului cu un <strong>profil</strong> care stabilește portul, calea, familiile păstrate, numele lor în HYPHA și etichetele păstrate. Profilurile au fost scrise pe baza expunerilor produselor reale, rulate în containere într-un mediu de test S33D (versiunile sunt în ultima coloană).</p>
+<div class="table"><table><thead><tr><th>Produs</th><th>Profil</th><th>Adresă implicită</th><th>Spațiu de nume</th><th>Testat pe</th></tr></thead><tbody><tr><td>HashiCorp Consul</td><td><code>consul</code></td><td><code>http://127.0.0.1:8500/v1/agent/metrics?format=prometheus</code></td><td><code>consul.*</code></td><td>Consul 2.1.0</td></tr><tr><td>HashiCorp Vault</td><td><code>vault</code></td><td><code>https://127.0.0.1:8200/v1/sys/metrics?format=prometheus</code></td><td><code>vault.*</code></td><td>Vault 2.2.2</td></tr><tr><td>etcd</td><td><code>etcd</code></td><td><code>http://127.0.0.1:2379/metrics</code></td><td><code>etcd.*</code></td><td>etcd 3.6.5</td></tr><tr><td>CoreDNS</td><td><code>coredns</code></td><td><code>http://127.0.0.1:9153/metrics</code></td><td><code>coredns.*</code></td><td>CoreDNS 1.12.4</td></tr><tr><td>Traefik Proxy</td><td><code>traefik</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>traefik.*</code></td><td>Traefik 3.7.19</td></tr><tr><td>Envoy Proxy</td><td><code>envoy</code></td><td><code>http://127.0.0.1:9901/stats/prometheus</code></td><td><code>envoy.*</code></td><td>Envoy 1.36.13</td></tr><tr><td>Kong Gateway</td><td><code>kong</code></td><td><code>http://127.0.0.1:8100/metrics</code></td><td><code>kong.*</code></td><td>Kong 3.9.4</td></tr><tr><td>CockroachDB</td><td><code>cockroachdb</code></td><td><code>https://127.0.0.1:8080/_status/vars</code></td><td><code>cockroachdb.*</code></td><td>CockroachDB 26.4.1</td></tr><tr><td>ScyllaDB</td><td><code>scylla</code></td><td><code>http://127.0.0.1:9180/metrics</code></td><td><code>scylla.*</code></td><td>ScyllaDB 2026.3.6</td></tr><tr><td>Apache Pulsar</td><td><code>pulsar</code></td><td><code>http://127.0.0.1:8080/metrics/</code></td><td><code>pulsar.*</code></td><td>Pulsar 5.0.1 (standalone)</td></tr><tr><td>Celery (prin Flower)</td><td><code>celery</code></td><td><code>http://127.0.0.1:5555/metrics</code></td><td><code>celery.*</code></td><td>Celery 5.7.0, Flower 2.2.0</td></tr><tr><td>n8n</td><td><code>n8n</code></td><td><code>http://127.0.0.1:5678/metrics</code></td><td><code>n8n.*</code></td><td>n8n 2.48.6</td></tr><tr><td>Temporal</td><td><code>temporal</code></td><td><code>http://127.0.0.1:9090/metrics</code></td><td><code>temporal.*</code></td><td>Temporal 1.32.2</td></tr><tr><td>GitLab (Rails, Puma)</td><td><code>gitlab</code></td><td><code>http://127.0.0.1:8080/-/metrics</code></td><td><code>gitlab.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Sidekiq)</td><td><code>gitlab_sidekiq</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>gitlab_sidekiq.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Gitaly)</td><td><code>gitaly</code></td><td><code>http://127.0.0.1:9236/metrics</code></td><td><code>gitaly.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>SonarQube</td><td><code>sonarqube</code></td><td><code>http://127.0.0.1:9000/api/monitoring/metrics</code></td><td><code>sonarqube.*</code></td><td>Community Build 26.11</td></tr><tr><td>Apache Solr</td><td><code>solr</code></td><td><code>http://127.0.0.1:8983/solr/admin/metrics?wt=prometheus</code></td><td><code>solr.*</code></td><td>Solr 10.1.0 și 9.11.0</td></tr><tr><td>WildFly</td><td><code>wildfly</code></td><td><code>http://127.0.0.1:9990/metrics</code></td><td><code>wildfly.*</code></td><td>WildFly 42.0.0</td></tr><tr><td>Apache Tomcat</td><td><code>tomcat</code></td><td><code>http://127.0.0.1:9404/metrics</code> (JMX exporter)</td><td><code>tomcat.*</code></td><td>Tomcat 11.0.29</td></tr><tr><td>Apache Kafka</td><td><code>kafka</code></td><td><code>http://127.0.0.1:9405/metrics</code> (JMX exporter)</td><td><code>kafka.*</code></td><td>Kafka 4.3.1 (KRaft)</td></tr><tr><td>Apache ActiveMQ Classic</td><td><code>activemq</code></td><td><code>http://127.0.0.1:9406/metrics</code> (JMX exporter)</td><td><code>activemq.*</code></td><td>ActiveMQ 6.2.0</td></tr><tr><td>Apache Cassandra</td><td><code>cassandra</code></td><td><code>http://127.0.0.1:9407/metrics</code> (JMX exporter)</td><td><code>cassandra.*</code></td><td>Cassandra 5.0.9</td></tr><tr><td>cert-manager</td><td><code>cert_manager</code></td><td><code>http://127.0.0.1:9402/metrics</code></td><td><code>cert_manager.*</code></td><td>cert-manager 1.21.3 (k3s 1.35)</td></tr><tr><td>Velero</td><td><code>velero</code></td><td><code>http://127.0.0.1:8085/metrics</code></td><td><code>velero.*</code></td><td>Velero 1.18.2 (k3s 1.35)</td></tr><tr><td>Argo CD (controler)</td><td><code>argocd</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>argocd.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Argo CD (depozite)</td><td><code>argocd_repo_server</code></td><td><code>http://127.0.0.1:8084/metrics</code></td><td><code>argocd_repo_server.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Linkerd (proxy)</td><td><code>linkerd</code></td><td><code>http://127.0.0.1:4191/metrics</code></td><td><code>linkerd.*</code></td><td>Linkerd edge-26.11.2 (k3s 1.35)</td></tr><tr><td>KEDA</td><td><code>keda</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>keda.*</code></td><td>KEDA 2.21.1 (k3s 1.35)</td></tr></tbody></table></div>
+<p>„Testat” înseamnă că produsul a rulat într-un container, agentul l-a citit și a produs numele descrise aici. Câteva familii documentate de producător, dar absente în timpul testului (apar abia după evenimentul lor), sunt păstrate și indicate mai jos.</p>
+<h2 id="declararea-unui-produs"><span id="declaring-a-product" aria-hidden="true"></span>Declararea unui produs<a class="anchor" href="#declararea-unui-produs" aria-hidden="true">#</a></h2>
+<p>O intrare per produs în <code>integrations.openmetrics</code>:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: consul                       # default address from the table above
+    - profile: traefik
+      url: http://127.0.0.1:8082            # no path: the profile&#x27;s path is added
+    - profile: vault
+      url: https://vault.lan:8200           # ?format=prometheus is added too
+      ca_file: /etc/hypha/vault-ca.pem
+      bearer_token_file: /etc/hypha/vault-metrics.token
+    - profile: kafka
+      name: kafka-1                         # two brokers on one machine: one name each
+    - profile: kafka
+      name: kafka-2
+      url: http://127.0.0.1:9415</code></pre>
+<ul><li><code>instance_name</code> este numele profilului sau <code>name</code>; fiecare serie poartă și <code>endpoint</code>.</li><li>Verificarea <code>openmetrics.can_connect</code> devine critică atunci când ținta nu mai răspunde; șablonul <strong>Software unreachable (OpenMetrics profile)</strong> o urmărește pentru un <code>instance_name</code> dat.</li><li>Contoarele devin rate pe secundă, histogramele și rezumatele dau <code>.count</code>, <code>.sum</code>, <code>.avg</code> și percentilele lor (<code>.p50</code>, <code>.p95</code>, <code>.p99</code>…).</li><li><code>metrics</code>, <code>rename</code>, <code>labels</code> și <code>tags</code> ale intrării completează profilul; <code>max_series</code> (2.000) plafonează seriile unei ținte.</li></ul>
+<h2 id="infrastructur"><span id="infrastructure" aria-hidden="true"></span>Infrastructură<a class="anchor" href="#infrastructur" aria-hidden="true">#</a></h2>
+<h3 id="hashicorp-consul">HashiCorp Consul<a class="anchor" href="#hashicorp-consul" aria-hidden="true">#</a></h3>
+<p>În configurația agentului Consul: <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code> (fără durată de retenție, răspunsul este gol). Cu ACL-uri, un token <code>agent:read</code> (<code>bearer_token_file</code>).</p>
+<ul><li><code>consul.server.is_leader</code>, <code>consul.autopilot.healthy</code>, <code>consul.autopilot.failure_tolerance</code>, <code>consul.members.servers</code>, <code>consul.members.clients</code>.</li><li>Catalog: <code>consul.catalog.nodes</code>, <code>.catalog.services</code>, <code>.catalog.service_instances</code>, <code>consul.kv.entries</code>.</li><li>Raft: <code>consul.raft.apply</code> (pe s), <code>consul.raft.commit_time</code> și <code>consul.raft.leader.last_contact</code> (rezumate în ms: <code>.p50</code>, <code>.p90</code>, <code>.p99</code>), <code>consul.raft.state.candidate</code> și <code>.state.leader</code> (alegeri).</li><li><code>consul.rpc.request</code>, <code>consul.rpc.request_error</code>, <code>consul.http.request</code> (ms, etichetele <code>method</code> și <code>path</code>), <code>consul.kvs.apply</code>, <code>consul.runtime.alloc</code>, <code>consul.runtime.goroutines</code>, <code>consul.agent.tls_cert_expiry</code>.</li></ul>
+<p>Consul nu publică starea verificărilor sale de sănătate în format Prometheus.</p>
+<h3 id="hashicorp-vault">HashiCorp Vault<a class="anchor" href="#hashicorp-vault" aria-hidden="true">#</a></h3>
+<p>În configurația Vault: <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code>. Nu este nevoie de token dacă listener-ul are <code>telemetry { unauthenticated_metrics_access = true }</code>; altfel, un token a cărui politică citește <code>sys/metrics</code> (<code>bearer_token_file</code>). Profilul țintește HTTPS, ca un Vault de producție.</p>
+<ul><li><code>vault.core.unsealed</code> (0 = sigilat), <code>vault.core.active</code>, <code>vault.core.performance_standby</code>, <code>vault.core.in_flight_requests</code>.</li><li>Durate în ms (<code>.count</code>, <code>.p50</code>, <code>.p90</code>, <code>.p99</code>): <code>vault.core.handle_request</code>, <code>.core.handle_login_request</code>, <code>.core.check_token</code>, <code>vault.barrier.get</code>, <code>vault.barrier.put</code>.</li><li><code>vault.expire.num_leases</code>, <code>vault.expire.num_irrevocable_leases</code>, <code>vault.token.count_by_ttl</code>, <code>vault.identity.entity_count</code>, <code>vault.runtime.alloc</code>, <code>vault.runtime.goroutines</code>.</li><li>Păstrate fără să fi fost văzute în timpul testului (mod dev): <code>vault.audit.log_request_failure</code>, <code>vault.audit.log_response_failure</code> (cu un dispozitiv de audit), <code>vault.raft.leader.last_contact</code> (stocare integrată).</li></ul>
+<h3 id="etcd">etcd<a class="anchor" href="#etcd" aria-hidden="true">#</a></h3>
+<p>Portul clientului 2379 sau adresa <code>--listen-metrics-urls</code> (<code>http://127.0.0.1:2381</code> cu kubeadm).</p>
+<ul><li><code>etcd.server.has_leader</code>, <code>etcd.server.is_leader</code>, <code>etcd.server.leader_changes</code>, <code>etcd.server.proposals.failed</code>, <code>.proposals.pending</code>, <code>.proposals.committed</code>, <code>.proposals.applied</code>, <code>etcd.server.slow_apply</code>, <code>etcd.server.heartbeat_failures</code>.</li><li>Baza de date: <code>etcd.db.size</code>, <code>etcd.db.size_in_use</code>, <code>etcd.server.quota_backend</code>, <code>etcd.mvcc.keys</code>, <code>etcd.mvcc.put</code>, <code>.range</code>, <code>.txn</code>, <code>.delete</code>.</li><li>Disc (histograme, s): <code>etcd.disk.wal_fsync.p99</code>, <code>etcd.disk.backend_commit.p99</code>. Rețea: <code>etcd.network.peer_round_trip</code>, <code>etcd.network.peer_sent_failures</code> (eticheta <code>to</code>, clustere cu mai mulți membri), <code>etcd.grpc.handled</code> după <code>grpc_code</code>.</li></ul>
+<h2 id="re-ea"><span id="network" aria-hidden="true"></span>Rețea<a class="anchor" href="#re-ea" aria-hidden="true">#</a></h2>
+<h3 id="coredns">CoreDNS<a class="anchor" href="#coredns" aria-hidden="true">#</a></h3>
+<p>Pluginul <code>prometheus :9153</code> în Corefile.</p>
+<ul><li><code>coredns.requests</code> (etichetele <code>server</code>, <code>zone</code>, <code>type</code>), <code>coredns.responses</code> (<code>rcode</code>), <code>coredns.request_duration</code> (s, <code>.p95</code>).</li><li>Cache: <code>coredns.cache.entries</code>, <code>.cache.hits</code>, <code>.cache.misses</code>. Redirecționare: <code>coredns.proxy.request_duration</code> (CoreDNS ≥ 1.11) sau <code>coredns.forward.*</code> (versiuni anterioare).</li><li><code>coredns.panics</code>, <code>coredns.reload.failed</code>, <code>coredns.process.resident_memory</code>.</li></ul>
+<h3 id="traefik-proxy">Traefik Proxy<a class="anchor" href="#traefik-proxy" aria-hidden="true">#</a></h3>
+<p><code>--metrics.prometheus=true</code>; punctul de intrare <code>traefik</code> (8080) servește metricile, sau cel stabilit prin <code>--metrics.prometheus.entryPoint</code>. Etichetele de router și de serviciu se obțin cu <code>addRoutersLabels</code> și <code>addServicesLabels</code>.</p>
+<ul><li><code>traefik.entrypoint.requests</code> (<code>code</code>, <code>entrypoint</code>), <code>traefik.entrypoint.request_duration</code> (s), <code>.requests_bytes</code>, <code>.responses_bytes</code>, <code>traefik.open_connections</code>.</li><li><code>traefik.service.requests</code>, <code>traefik.service.request_duration</code>, <code>traefik.service.server_up</code> (<code>service</code>, <code>url</code>; 0 = verificare de sănătate eșuată), <code>traefik.router.requests</code>.</li><li><code>traefik.config.reloads</code>, <code>traefik.config.last_reload_success</code>, <code>traefik.tls.certs_not_after</code> (marcaj de timp, eticheta <code>cn</code>).</li></ul>
+<h3 id="envoy-proxy">Envoy Proxy<a class="anchor" href="#envoy-proxy" aria-hidden="true">#</a></h3>
+<p>Interfața de administrare (<code>admin</code>, 9901), calea <code>/stats/prometheus</code>. Duratele sunt în milisecunde.</p>
+<ul><li><code>envoy.server.live</code>, <code>envoy.server.state</code>, <code>envoy.server.uptime</code>, <code>envoy.server.memory.allocated</code>, <code>envoy.server.total_connections</code>, <code>envoy.server.days_until_first_cert_expiring</code>.</li><li>Upstream (<code>envoy_cluster_name</code>): <code>envoy.cluster.upstream.rq_total</code>, <code>.rq_xx</code> (<code>envoy_response_code_class</code>: 2, 4, 5…), <code>.rq_time.p99</code>, <code>.cx_active</code>, <code>.cx_connect_fail</code>, <code>.rq_timeout</code>, <code>.rq_retry</code>, <code>envoy.cluster.membership.healthy</code> și <code>.total</code>.</li><li>Downstream (<code>envoy_http_conn_manager_prefix</code>): <code>envoy.http.downstream.rq_total</code>, <code>.rq_xx</code>, <code>.rq_time</code>, <code>.cx_active</code>; <code>envoy.listener.downstream.cx_active</code>.</li></ul>
+<h3 id="kong-gateway">Kong Gateway<a class="anchor" href="#kong-gateway" aria-hidden="true">#</a></h3>
+<p>Pluginul <code>prometheus</code> activat (global sau per serviciu; <code>status_code_metrics</code>, <code>latency_metrics</code>, <code>bandwidth_metrics</code>, <code>upstream_health_metrics</code> setate pe <code>true</code>), citit pe listener-ul de stare (<code>status_listen = 0.0.0.0:8100</code>) sau pe Admin API. Latențele sunt în milisecunde.</p>
+<ul><li><code>kong.http.requests</code> (<code>service</code>, <code>route</code>, <code>code</code>), <code>kong.request_latency</code>, <code>kong.upstream_latency</code>, <code>kong.kong_latency</code> (<code>.p95</code>), <code>kong.bandwidth</code> (<code>direction</code>).</li><li><code>kong.datastore.reachable</code>, <code>kong.upstream.target_health</code> (<code>upstream</code>, <code>target</code>, <code>state</code>), <code>kong.nginx.connections</code> (<code>state</code>), <code>kong.memory.shared_dict.used</code> și <code>.total</code>.</li></ul>
+<h2 id="baze-de-date"><span id="databases" aria-hidden="true"></span>Baze de date<a class="anchor" href="#baze-de-date" aria-hidden="true">#</a></h2>
+<h3 id="cockroachdb">CockroachDB<a class="anchor" href="#cockroachdb" aria-hidden="true">#</a></h3>
+<p><code>/_status/vars</code> pe portul HTTP (8080), prin HTTPS cu excepția cazului în care se folosește <code>--insecure</code> (<code>ca_file</code> indicând CA-ul clusterului), fără autentificare. Expunerea este mare (≈ 1,8 MB): <code>interval: 30s</code> este suficient. Latențele sunt în nanosecunde.</p>
+<ul><li><code>cockroachdb.liveness.live_nodes</code>, <code>cockroachdb.ranges.unavailable</code>, <code>.ranges.underreplicated</code>, <code>.ranges.overreplicated</code>, <code>cockroachdb.replicas.*</code>, <code>cockroachdb.capacity.total</code>, <code>.available</code>, <code>.used</code>.</li><li>SQL: <code>cockroachdb.sql.conns</code>, <code>.select</code>, <code>.insert</code>, <code>.update</code>, <code>.delete</code>, <code>.failure</code>, <code>.txn.commit</code>, <code>.txn.abort</code>, <code>cockroachdb.sql.service_latency.p99</code>, <code>.exec_latency</code>, <code>.txn_latency</code>.</li><li><code>cockroachdb.sys.cpu.combined_normalized</code>, <code>cockroachdb.sys.rss</code>, <code>cockroachdb.clock_offset.mean_nanos</code>, <code>cockroachdb.requests.slow.*</code>, <code>cockroachdb.storage.l0_sublevels</code>, <code>cockroachdb.admission.io_overload</code>. Etichetele <code>node_id</code> și <code>store</code>.</li></ul>
+<h3 id="scylladb">ScyllaDB<a class="anchor" href="#scylladb" aria-hidden="true">#</a></h3>
+<p><code>/metrics</code> pe portul 9180. Seriile sunt însumate pe toate nucleele (eticheta <code>shard</code> este eliminată); latențele coordonatorului sunt în microsecunde.</p>
+<ul><li><code>scylla.reactor.utilization</code> (%), <code>scylla.node.operation_mode</code> (3 = normal), <code>scylla.gossip.live</code>.</li><li><code>scylla.coordinator.read_latency</code> și <code>.write_latency</code> (<code>.p99</code>), <code>scylla.cql.requests_served</code>, <code>.connections</code>, <code>.reads</code>, <code>.inserts</code>, <code>.errors</code> (<code>type</code>).</li><li><code>scylla.database.reads</code>, <code>.writes</code>, <code>.reads_failed</code>, <code>.writes_failed</code>, <code>.writes_timedout</code>, <code>scylla.cache.row_hits</code>, <code>.row_misses</code>, <code>scylla.compaction.running</code>, <code>.pending</code>, <code>scylla.memory.allocated</code>, <code>.free</code>.</li></ul>
+<h2 id="cozi-de-mesaje"><span id="message-queues" aria-hidden="true"></span>Cozi de mesaje<a class="anchor" href="#cozi-de-mesaje" aria-hidden="true">#</a></h2>
+<h3 id="apache-pulsar">Apache Pulsar<a class="anchor" href="#apache-pulsar" aria-hidden="true">#</a></h3>
+<p><code>/metrics/</code> al broker-ului (port HTTP 8080). Agregate pe broker și pe spațiu de nume Pulsar: eticheta <code>topic</code> este eliminată, așa că un topic în plus nu înseamnă o serie în plus.</p>
+<ul><li><code>pulsar.broker.topics</code>, <code>.subscriptions</code>, <code>.producers</code>, <code>.consumers</code>, <code>.rate_in</code>, <code>.rate_out</code> (mesaje/s), <code>.throughput_in</code>, <code>.throughput_out</code> (octeți/s), <code>.msg_backlog</code>, <code>.storage_size</code>, <code>.publish_latency</code> (ms, <code>.p99</code>).</li><li>Pe spațiu de nume (<code>namespace</code>): <code>pulsar.namespace.topics</code>, <code>.msg_backlog</code>, <code>.rate_in</code>, <code>.rate_out</code>, <code>.storage_size</code>. JVM: <code>pulsar.jvm.memory.used</code> (<code>area</code>), <code>pulsar.jvm.gc.collection</code>.</li></ul>
+<h3 id="celery-prin-flower"><span id="celery-through-flower" aria-hidden="true"></span>Celery (prin Flower)<a class="anchor" href="#celery-prin-flower" aria-hidden="true">#</a></h3>
+<p>Flower publică metricile workerilor pe <code>/metrics</code> (5555). Workerii trebuie să-și trimită evenimentele (<code>celery worker -E</code> sau <code>worker_send_task_events = True</code>).</p>
+<ul><li><code>celery.worker.online</code> (<code>worker</code>), <code>celery.worker.executing_tasks</code>, <code>celery.worker.prefetched_tasks</code>.</li><li><code>celery.events</code> după <code>type</code> (<code>task-received</code>, <code>task-started</code>, <code>task-succeeded</code>, <code>task-failed</code>…) și <code>task</code>, <code>celery.task.runtime</code> (s, <code>.p95</code>), <code>celery.task.prefetch_time</code>.</li></ul>
+<h2 id="aplica-ii"><span id="applications" aria-hidden="true"></span>Aplicații<a class="anchor" href="#aplica-ii" aria-hidden="true">#</a></h2>
+<h3 id="n8n">n8n<a class="anchor" href="#n8n" aria-hidden="true">#</a></h3>
+<p><code>N8N_METRICS=true</code>. Execuțiile de workflow cu <code>N8N_METRICS_INCLUDE_MESSAGE_EVENT_BUS_METRICS=true</code>, pe workflow cu <code>N8N_METRICS_INCLUDE_WORKFLOW_ID_LABEL=true</code>.</p>
+<ul><li><code>n8n.workflows.active</code>, <code>n8n.workflow.started</code>, <code>.success</code>, <code>.failed</code> (pe s), <code>n8n.workflow.execution_duration</code> (<code>status</code>, <code>.p95</code>).</li><li>Modul cu coadă (<code>EXECUTIONS_MODE=queue</code>): <code>n8n.queue.jobs.waiting</code>, <code>.active</code>, <code>.completed</code>, <code>.failed</code> (păstrate, netestate: testul a rulat în modul obișnuit).</li><li><code>n8n.nodejs.eventloop_lag_p99</code>, <code>n8n.nodejs.heap_used</code>, <code>n8n.process.resident_memory</code>, <code>n8n.process.cpu_seconds</code>.</li></ul>
+<h3 id="temporal">Temporal<a class="anchor" href="#temporal" aria-hidden="true">#</a></h3>
+<p><code>global.metrics.prometheus.listenAddress</code> al serverului (9090 în chart-ul Helm, 8000 în exemplele Docker: ajustează <code>url</code>). Duratele sunt în secunde.</p>
+<ul><li><code>temporal.service.requests</code> și <code>.errors</code> (<code>service_name</code>, <code>namespace</code>, <code>error_type</code>), <code>temporal.service.latency</code> (<code>.p95</code>), <code>temporal.service.pending_requests</code>.</li><li><code>temporal.persistence.requests</code>, <code>.errors</code>, <code>.latency</code>.</li><li>Cozi de sarcini (<code>namespace</code>, <code>taskqueue</code>, <code>task_type</code>): <code>temporal.task_queue.backlog</code>, <code>.backlog_age</code> (s), <code>.poll_timeouts</code>.</li><li>Rezultatele workflow-urilor (<code>workflowtype</code>): <code>temporal.workflow.success</code>, <code>.failed</code>, <code>.timeout</code>, <code>.terminate</code>, <code>.cancel</code>, <code>.continued_as_new</code>, <code>.schedule_to_close_latency</code>. În timpul testului a fost văzut doar <code>terminate</code>; celelalte apar odată cu evenimentul lor.</li></ul>
+<h3 id="gitlab">GitLab<a class="anchor" href="#gitlab" aria-hidden="true">#</a></h3>
+<p>Trei profiluri pentru o instalare Omnibus, citite de agent pe mașina GitLab:</p>
+<ul><li><code>gitlab</code>: Rails și Puma, <code>/-/metrics</code> pe Puma (<code>127.0.0.1:8080</code>) sau în spatele nginx; adresa agentului trebuie să fie în <code>gitlab_rails[&#x27;monitoring_whitelist&#x27;]</code> (implicit 127.0.0.0/8).</li><li><code>gitlab_sidekiq</code>: <code>sidekiq[&#x27;metrics_enabled&#x27;] = true</code> (<code>127.0.0.1:8082</code>).</li><li><code>gitaly</code>: <code>gitaly[&#x27;configuration&#x27;][:prometheus_listen_addr]</code> (<code>127.0.0.1:9236</code>).</li></ul>
+<p>Metrici:</p>
+<ul><li><code>gitlab.http.requests</code> (<code>method</code>, <code>status</code>: 2xx… 5xx), <code>gitlab.http.request_duration</code>, <code>gitlab.transaction.duration</code>, <code>gitlab.sql.duration</code>, <code>gitlab.rails.queue_duration</code> (s).</li><li><code>gitlab.db.pool.busy</code>, <code>.waiting</code>, <code>.size</code>, <code>.dead</code> (<code>db_config_name</code>), <code>gitlab.redis.requests</code>, <code>.exceptions</code> (<code>storage</code>), <code>gitlab.sli.rails.requests</code>, <code>.errors</code>, <code>.apdex_total</code>, <code>.apdex_success</code>.</li><li><code>gitlab.puma.running</code>, <code>.queued_connections</code>, <code>.workers</code>, <code>gitlab.ruby.resident_memory</code>.</li><li><code>gitlab_sidekiq.jobs.completion</code> (<code>job_status</code>: <code>done</code>, <code>fail</code>), <code>gitlab_sidekiq.jobs.queue_duration</code>, <code>.jobs.running</code>, <code>.concurrency</code>.</li><li><code>gitaly.grpc.handled</code> (<code>grpc_code</code>), <code>gitaly.pack_objects.in_progress</code>, <code>.queued</code>, <code>gitaly.concurrency_limiting.queued</code>, <code>gitaly.commands.running</code>.</li></ul>
+<p>Testul a rulat cu setări reduse (Puma în mod single, 5 fire Sidekiq, Prometheus inclus dezactivat); profilul se aplică și configurației implicite.</p>
+<h3 id="sonarqube">SonarQube<a class="anchor" href="#sonarqube" aria-hidden="true">#</a></h3>
+<p><code>/api/monitoring/metrics</code> (SonarQube 9.3 și ulterioare), citit cu antetul codului de acces al sistemului (<code>sonar.web.systemPasscode</code>) sau cu un token de administrator:</p>
+<pre><code class="language-yaml">    - profile: sonarqube
+      headers:
+        X-Sonar-Passcode: &quot;the passcode&quot;   # configuration file in mode 600</code></pre>
+<ul><li><code>sonarqube.health.web</code>, <code>.health.compute_engine</code>, <code>.health.elasticsearch</code> (1 = funcționează).</li><li><code>sonarqube.compute_engine.pending_tasks</code>, <code>.compute_engine.task_duration</code>, <code>sonarqube.elasticsearch.disk_usage</code> (%), <code>.disk_free</code>, <code>.read_only_indices</code>, <code>sonarqube.db.latency</code> (s), <code>sonarqube.web.api_v1.request_duration</code>, <code>.api_v2.request_duration</code>, <code>sonarqube.web.uptime_minutes</code>.</li></ul>
+<h2 id="java">Java<a class="anchor" href="#java" aria-hidden="true">#</a></h2>
+<h3 id="exporterul-prometheus-jmx"><span id="the-prometheus-jmx-exporter" aria-hidden="true"></span>Exporterul Prometheus JMX<a class="anchor" href="#exporterul-prometheus-jmx" aria-hidden="true">#</a></h3>
+<p>Tomcat, Kafka, ActiveMQ și Cassandra nu publică metrici Prometheus: MBean-urile lor JMX sunt citite de <strong>exporterul Prometheus JMX</strong> oficial, încărcat ca javaagent în JVM. Descarcă <code>jmx_prometheus_javaagent-1.7.0.jar</code> din versiunile proiectului <code>prometheus/jmx_exporter</code> de pe GitHub (suma SHA-256 este publicată alături; Maven Central se oprește la 1.0.1), pune alături fișierul de reguli al produsului (mai jos), apoi adaugă în JVM:</p>
+<pre><code class="language-text">-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml</code></pre>
+<p><code>127.0.0.1:</code> înaintea portului ține exporterul pe loopback. Fiecare profil păstrează și metricile JVM publicate de exporter: <code>&lt;namespace&gt;.jvm.memory.used</code>, <code>.memory.committed</code>, <code>.memory.max</code> (<code>area</code>: <code>heap</code>, <code>nonheap</code>), <code>&lt;namespace&gt;.jvm.gc.collection</code> (<code>.count</code>, <code>.sum</code>), <code>.jvm.threads.current</code>, <code>.jvm.threads.deadlocked</code>, <code>.jvm.classes.loaded</code>, <code>&lt;namespace&gt;.process.cpu_seconds</code>, <code>.process.open_fds</code>, <code>&lt;namespace&gt;.jmx.scrape_error</code> (1 = MBean-uri ilizibile), <code>.jmx.scrape_duration</code>.</p>
+<p>Regulile restrâng MBean-urile citite (<code>includeObjectNames</code>): o citire completă a Kafka sau a Cassandra este costisitoare pentru JVM și produce mii de serii.</p>
+<h3 id="apache-tomcat">Apache Tomcat<a class="anchor" href="#apache-tomcat" aria-hidden="true">#</a></h3>
+<p>În <code>bin/setenv.sh</code>: <code>CATALINA_OPTS=&quot;$CATALINA_OPTS -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml&quot;</code>.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Tomcat (Prometheus JMX exporter, javaagent 1.x).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;Catalina:type=GlobalRequestProcessor,*&quot;
+  - &quot;Catalina:type=ThreadPool,*&quot;
+  - &quot;Catalina:type=Manager,*&quot;
+rules:
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(requestCount|errorCount|bytesReceived|bytesSent|processingTime):&#x27;
+    name: tomcat_requestprocessor_$2_total
+    labels:
+      connector: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;maxTime:&#x27;
+    name: tomcat_requestprocessor_maxtime
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=ThreadPool, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(currentThreadCount|currentThreadsBusy|maxThreads|connectionCount|maxConnections):&#x27;
+    name: tomcat_threadpool_$2
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(activeSessions|maxActiveSessions):&#x27;
+    name: tomcat_session_$3
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(rejectedSessions|expiredSessions|sessionCounter):&#x27;
+    name: tomcat_session_$3_total
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: COUNTER</code></pre>
+<ul><li>Pe conector (<code>connector</code>): <code>tomcat.requests</code>, <code>tomcat.errors</code>, <code>tomcat.bytes_received</code>, <code>.bytes_sent</code>, <code>tomcat.processing_time</code> (ms pe s), <code>tomcat.max_time</code>, <code>tomcat.threads.current</code>, <code>.busy</code>, <code>.max</code>, <code>tomcat.connections.current</code>, <code>.max</code>.</li><li>Pe aplicație (<code>context</code>): <code>tomcat.sessions.active</code>, <code>.max_active</code>, <code>.created</code>, <code>.expired</code>, <code>.rejected</code>.</li></ul>
+<h3 id="apache-kafka">Apache Kafka<a class="anchor" href="#apache-kafka" aria-hidden="true">#</a></h3>
+<p><code>KAFKA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9405:/opt/jmx/kafka.yml&quot;</code> înainte de pornirea broker-ului. Uneltele Kafka (<code>kafka-*.sh</code>) citesc și ele <code>KAFKA_OPTS</code>: rulează-le cu un <code>KAFKA_OPTS=</code> gol, altfel ocupă portul exporterului.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Kafka 3.x/4.x (KRaft or ZooKeeper), Prometheus JMX exporter 1.x.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;kafka.server:type=BrokerTopicMetrics,*&quot;
+  - &quot;kafka.server:type=ReplicaManager,*&quot;
+  - &quot;kafka.server:type=KafkaRequestHandlerPool,*&quot;
+  - &quot;kafka.controller:type=KafkaController,*&quot;
+  - &quot;kafka.controller:type=ControllerStats,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=TotalTimeMs,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=RequestsPerSec,*&quot;
+  - &quot;kafka.network:type=SocketServer,*&quot;
+  - &quot;kafka.log:type=LogFlushStats,*&quot;
+rules:
+  - pattern: &#x27;kafka.server&lt;type=BrokerTopicMetrics, name=(MessagesInPerSec|BytesInPerSec|BytesOutPerSec|BytesRejectedPerSec|FailedProduceRequestsPerSec|FailedFetchRequestsPerSec|TotalProduceRequestsPerSec|TotalFetchRequestsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_brokertopicmetrics_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|AtMinIsrPartitionCount|OfflineReplicaCount|PartitionCount|LeaderCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_server_replicamanager_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(IsrShrinksPerSec|IsrExpandsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_replicamanager_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=KafkaRequestHandlerPool, name=RequestHandlerAvgIdlePercent&gt;&lt;&gt;OneMinuteRate:&#x27;
+    name: kafka_server_requesthandler_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount|GlobalTopicCount|GlobalPartitionCount|PreferredReplicaImbalanceCount|ActiveBrokerCount|FencedBrokerCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_controller_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=ControllerStats, name=(UncleanLeaderElectionsPerSec|LeaderElectionRateAndTimeMs)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_controller_stats_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=TotalTimeMs, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit)&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: kafka_network_request_totaltimems_$2
+    labels:
+      request: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=RequestsPerSec, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit), version=(\d+)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_network_requests_total
+    labels:
+      request: &quot;$1&quot;
+      version: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=SocketServer, name=NetworkProcessorAvgIdlePercent&gt;&lt;&gt;Value:&#x27;
+    name: kafka_network_processor_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;Count:&#x27;
+    name: kafka_log_flushes_total
+    type: COUNTER
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;99thPercentile:&#x27;
+    name: kafka_log_flush_time_ms_p99
+    type: GAUGE</code></pre>
+<ul><li>Broker (toate topicurile): <code>kafka.broker.messages_in</code>, <code>.bytes_in</code>, <code>.bytes_out</code>, <code>.bytes_rejected</code>, <code>.produce.requests</code>, <code>.produce.failed</code>, <code>.fetch.requests</code>, <code>.fetch.failed</code>.</li><li>Replicare: <code>kafka.replication.under_replicated_partitions</code>, <code>.under_min_isr_partitions</code>, <code>.offline_replicas</code>, <code>.partitions</code>, <code>.leaders</code>, <code>.isr_shrinks</code>, <code>.isr_expands</code>.</li><li>Controller: <code>kafka.controller.active</code> (1 pe controller-ul activ), <code>.offline_partitions</code>, <code>.topics</code>, <code>.partitions</code>, <code>.active_brokers</code>, <code>.fenced_brokers</code>, <code>.unclean_leader_elections</code>.</li><li>Solicitări (<code>request</code>: Produce, FetchConsumer, FetchFollower, Metadata, OffsetCommit): <code>kafka.request.count</code>, <code>kafka.request.total_time.mean</code> și <code>.p99</code> (ms). Inactivitate: <code>kafka.network.processor_avg_idle</code>, <code>kafka.request_handler.avg_idle</code> (fracție, 1 = inactiv). <code>kafka.log.flushes</code>, <code>kafka.log.flush_time.p99</code>.</li></ul>
+<p>Întârzierea consumatorilor se citește la consumatori, nu în broker.</p>
+<h3 id="apache-activemq-classic">Apache ActiveMQ Classic<a class="anchor" href="#apache-activemq-classic" aria-hidden="true">#</a></h3>
+<p><code>ACTIVEMQ_OPTS</code> (în <code>bin/setenv</code> sau în mediu): valoarea înlocuiește pe cea a scriptului, așa că păstrează setările de memorie și de autentificare, de exemplu <code>-Xms64M -Xmx1G -Djava.util.logging.config.file=logging.properties -Djava.security.auth.login.config=$ACTIVEMQ_CONF/login.config -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9406:/opt/jmx/activemq.yml</code>. Comenzile <code>activemq producer</code>, <code>consumer</code>… citesc și ele <code>ACTIVEMQ_OPTS</code>: dă-le o valoare fără javaagent.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache ActiveMQ Classic 5.x/6.x (Prometheus JMX exporter 1.x). The internal
+# advisory destinations (ActiveMQ.Advisory.*) are left out.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.activemq:type=Broker,brokerName=*&quot;
+  - &quot;org.apache.activemq:type=Broker,brokerName=*,destinationType=*,destinationName=*&quot;
+rules:
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(QueueSize|ConsumerCount|ProducerCount|InFlightCount|MemoryPercentUsage|AverageEnqueueTime):&#x27;
+    name: activemq_destination_$4
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(EnqueueCount|DequeueCount|ExpiredCount|DispatchCount):&#x27;
+    name: activemq_destination_$4_total
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(MemoryPercentUsage|StorePercentUsage|TempPercentUsage|CurrentConnectionsCount|TotalConsumerCount|TotalProducerCount|TotalMessageCount):&#x27;
+    name: activemq_broker_$2
+    labels:
+      broker: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(TotalEnqueueCount|TotalDequeueCount):&#x27;
+    name: activemq_broker_$2_total
+    labels:
+      broker: &quot;$1&quot;
+    type: COUNTER</code></pre>
+<ul><li>Broker (<code>broker</code>): <code>activemq.broker.memory_usage</code>, <code>.store_usage</code>, <code>.temp_usage</code> (% din limite; la 100 % producătorii sunt blocați), <code>.connections</code>, <code>.consumers</code>, <code>.producers</code>, <code>.messages</code>, <code>.enqueued</code>, <code>.dequeued</code>.</li><li>Cozi și topicuri (<code>destination</code>, <code>destination_type</code>), fără destinațiile consultative <code>ActiveMQ.Advisory.*</code>: <code>activemq.destination.size</code>, <code>.consumers</code>, <code>.producers</code>, <code>.in_flight</code>, <code>.memory_usage</code>, <code>.average_enqueue_time</code>, <code>.enqueued</code>, <code>.dequeued</code>, <code>.dispatched</code>, <code>.expired</code>.</li></ul>
+<h3 id="apache-cassandra">Apache Cassandra<a class="anchor" href="#apache-cassandra" aria-hidden="true">#</a></h3>
+<p><code>JVM_EXTRA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9407:/opt/jmx/cassandra.yml&quot;</code> (citit de <code>cassandra-env.sh</code>). Latențele solicitărilor clienților sunt în microsecunde.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Cassandra 4.x/5.x (Prometheus JMX exporter 1.x). Client request
+# latencies in microseconds (Cassandra timers).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.cassandra.metrics:type=ClientRequest,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Storage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Compaction,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=ThreadPools,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=DroppedMessage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Client,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Cache,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=CommitLog,*&quot;
+rules:
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_requests_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: cassandra_clientrequest_latency_$2
+    labels:
+      scope: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=(Timeouts|Unavailables|Failures)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_$2_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Load|TotalHintsInProgress)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Exceptions|TotalHints)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(CompletedTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(BytesCompacted)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(ActiveTasks|PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_threadpools_$3
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(TotalBlockedTasks)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_threadpools_$3_total
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=DroppedMessage, scope=(\w+), name=Dropped&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_droppedmessage_dropped_total
+    labels:
+      message_type: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Client, name=(connectedNativeClients)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_client_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Cache, scope=(KeyCache|RowCache|CounterCache), name=(HitRate|Size|Capacity)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_cache_$2
+    labels:
+      cache: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=CommitLog, name=(PendingTasks|TotalCommitLogSize)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_commitlog_$1
+    type: GAUGE</code></pre>
+<ul><li>Solicitări ale clienților (<code>scope</code>: Read, Write, CASRead, CASWrite, RangeSlice): <code>cassandra.client_request.count</code>, <code>.latency.mean</code>, <code>.latency.p99</code>, <code>.timeouts</code>, <code>.unavailables</code>, <code>.failures</code>.</li><li><code>cassandra.storage.load</code>, <code>.exceptions</code>, <code>.hints</code>, <code>cassandra.compaction.pending_tasks</code>, <code>.completed_tasks</code>, <code>.bytes_compacted</code>, <code>cassandra.thread_pools.pending_tasks</code>, <code>.active_tasks</code>, <code>.blocked_tasks</code> (<code>pool</code>), <code>cassandra.dropped_messages</code>, <code>cassandra.client.connected_native_clients</code>, <code>cassandra.cache.hit_rate</code> (<code>cache</code>), <code>cassandra.commitlog.pending_tasks</code>.</li></ul>
+<h3 id="apache-solr-metrici-native"><span id="apache-solr-native-metrics" aria-hidden="true"></span>Apache Solr (metrici native)<a class="anchor" href="#apache-solr-metrici-native" aria-hidden="true">#</a></h3>
+<p>Solr 9 și 10 își publică metricile în format Prometheus la <code>/solr/admin/metrics?wt=prometheus</code>, fără exporter (Solr 10 nu mai are MBean-uri JMX de citit). Solr 10 folosește nume OpenTelemetry, Solr 9 nume <code>solr_metrics_*</code>: ambele seturi sunt păstrate.</p>
+<ul><li>Solr 10 (<code>core</code>, <code>category</code>): <code>solr.core.requests</code>, <code>solr.core.request_errors</code>, <code>solr.core.request_time</code> (ms, <code>.p95</code>), <code>solr.core.num_docs</code>, <code>solr.core.index_size_mb</code>, <code>solr.core.segments</code>, <code>solr.core.cache.lookups</code> (<code>result</code>: hit, miss), <code>solr.core.update.docs_pending</code>, <code>solr.cores</code>, <code>solr.disk_space_mb</code>, <code>solr.jvm.memory.used</code> (<code>jvm_memory_type</code>), <code>solr.jvm.gc.duration</code>, <code>solr.jvm.threads</code>.</li><li>Solr 9: <code>solr.metrics.core.requests</code> (<code>type</code>: requests, errors, timeouts…), <code>solr.metrics.core.request_time</code> (ms, rezumat), <code>solr.metrics.core.index_size</code>, <code>solr.metrics.core.searcher_documents</code>, <code>solr.metrics.jetty.responses</code> (<code>status</code>), <code>solr.metrics.node.cores</code>.</li></ul>
+<h3 id="wildfly-metrici-native"><span id="wildfly-native-metrics" aria-hidden="true"></span>WildFly (metrici native)<a class="anchor" href="#wildfly-metrici-native" aria-hidden="true">#</a></h3>
+<p>WildFly își publică metricile pe <code>/metrics</code> al interfeței de management (9990, subsistemul <code>metrics</code>), fără exporter. Statisticile Undertow, ale datasource-urilor și ale tranzacțiilor cu <code>-Dwildfly.statistics-enabled=true</code> (sau <code>statistics-enabled</code> pe subsistem). Exporterul JMX ca javaagent nu pornește pe WildFly 42 (conflict cu JBoss LogManager): endpoint-ul nativ este calea de urmat.</p>
+<ul><li>Undertow (<code>http_listener</code>, <code>https_listener</code>): <code>wildfly.undertow.requests</code>, <code>.errors</code>, <code>.max_processing_time</code> (s).</li><li>Datasource-uri (<code>data_source</code>): <code>wildfly.datasource.pool.active</code>, <code>.available</code>, <code>.in_use</code>, <code>.idle</code>, <code>.max_used</code>, <code>.wait_count</code>, <code>.timed_out</code>, <code>.average_get_time</code> (ms).</li><li>Tranzacții: <code>wildfly.transactions.started</code>, <code>.committed</code>, <code>.aborted</code>, <code>.timed_out</code>, <code>.application_rollbacks</code>, <code>.resource_rollbacks</code>, <code>.inflight</code>.</li><li><code>wildfly.jvm.memory.heap_used</code>, <code>.heap_max</code>, <code>.nonheap_used</code>, <code>wildfly.jvm.threads</code>, <code>wildfly.jvm.gc.collections</code>, <code>wildfly.process.cpu_load</code>, <code>wildfly.ee.hung_threads</code>.</li></ul>
+<h2 id="kubernetes">Kubernetes<a class="anchor" href="#kubernetes" aria-hidden="true">#</a></h2>
+<p>Aceste produse rulează în interiorul clusterului: declară-le în agentul care citește deja clusterul (vezi <a href="/ro/docs/kubernetes/">Kubernetes</a>), cu adresa serviciului lor, de exemplu:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: cert_manager
+      url: http://cert-manager.cert-manager.svc:9402
+    - profile: velero
+      url: http://velero.velero.svc:8085
+    - profile: argocd
+      url: http://argocd-metrics.argocd.svc:8082
+    - profile: argocd_repo_server
+      url: http://argocd-repo-server.argocd.svc:8084
+    - profile: keda
+      url: http://keda-operator.keda.svc:8080</code></pre>
+<p>Au fost testate într-un cluster k3s 1.35 de unică folosință (k3d), citite prin redirecționare de port.</p>
+<h3 id="cert-manager">cert-manager<a class="anchor" href="#cert-manager" aria-hidden="true">#</a></h3>
+<p>Chart Helm cu <code>prometheus.enabled=true</code> (serviciu pe 9402).</p>
+<ul><li><code>cert_manager.certificate.ready</code> (<code>condition</code>: True, False, Unknown; <code>namespace</code>, <code>name</code>, <code>issuer_name</code>), <code>cert_manager.clusterissuer.ready</code>, <code>cert_manager.issuer.ready</code>.</li><li><code>cert_manager.certificate.expiration_timestamp</code> și <code>.renewal_timestamp</code>: marcaje de timp Unix (secunde), <code>cert_manager.clock_time</code> (ceasul cert-manager), <code>cert_manager.controller.sync_calls</code> (<code>controller</code>).</li></ul>
+<p>Expirarea este publicată ca marcaj de timp: HYPHA o afișează ca atare, iar șablonul <strong>cert-manager certificate not ready</strong> alertează când emiterea sau reînnoirea eșuează.</p>
+<h3 id="velero">Velero<a class="anchor" href="#velero" aria-hidden="true">#</a></h3>
+<p>Serverul Velero, <code>/metrics</code> pe 8085 (<code>metrics.enabled</code> în chart).</p>
+<ul><li><code>velero.backup.attempts</code>, <code>.success</code>, <code>.failure</code>, <code>.partial_failure</code>, <code>.validation_failure</code> (pe s), <code>velero.backup.last_status</code> (<code>schedule</code>; 1 = reușit, 0 = eșuat), <code>velero.backups</code>, <code>velero.backup.items_errors</code>.</li><li><code>velero.backup_location.available</code> (<code>backup_location_name</code>; 0 = stocare inaccesibilă), <code>velero.restore.success</code>, <code>.failed</code>, <code>.partial_failure</code>.</li><li><code>velero.backup.last_successful_timestamp</code> (marcajul de timp al ultimei copii de rezervă reușite): păstrată, nevăzută în timpul testului, în care copia a eșuat din lipsă de stocare.</li></ul>
+<h3 id="argo-cd">Argo CD<a class="anchor" href="#argo-cd" aria-hidden="true">#</a></h3>
+<ul><li><code>argocd</code>: controlerul de aplicații, 8082 (serviciul <code>argocd-metrics</code>). <code>argocd.app.info</code> este 1 pe aplicație, iar etichetele sale poartă starea: <code>name</code>, <code>health_status</code> (Healthy, Progressing, Degraded, Missing…), <code>sync_status</code> (Synced, OutOfSync, Unknown). <code>argocd.app.syncs</code> (<code>phase</code>), <code>argocd.app.reconcile</code> (s), <code>argocd.app.orphaned_resources</code>, <code>argocd.cluster.connection_status</code>, <code>.api_resource_objects</code>, <code>.cache_age</code>.</li><li><code>argocd_repo_server</code>: serverul de depozite, 8084. <code>argocd_repo_server.git.requests</code> (<code>request_type</code>: fetch, ls-remote), <code>.git.request_duration</code>, <code>.pending_requests</code>.</li></ul>
+<h3 id="linkerd">Linkerd<a class="anchor" href="#linkerd" aria-hidden="true">#</a></h3>
+<p>Proxy-ul fiecărui pod inclus în mesh publică metricile pe <code>:4191/metrics</code>. Pentru întregul mesh, mai bine țintește Prometheus-ul <code>linkerd-viz</code> (<code>/federate?match[]={job=&quot;linkerd-proxy&quot;}</code>), care returnează aceleași nume cu etichetele <code>namespace</code> și <code>deployment</code> (netestat: testul a citit un singur proxy).</p>
+<ul><li><code>linkerd.requests</code> (<code>direction</code>: inbound, outbound), <code>linkerd.responses</code> (<code>classification</code>: success, failure; <code>status_code</code>), <code>linkerd.response_latency</code> (ms, <code>.p95</code>).</li><li><code>linkerd.tcp.open_connections</code>, <code>.opens</code>, <code>.closes</code>, <code>linkerd.inbound.authz_allowed</code> și <code>.authz_denied</code>, <code>linkerd.identity.cert_expiration_timestamp</code>, <code>linkerd.identity.cert_refreshes</code> (<code>result</code>).</li></ul>
+<h3 id="keda">KEDA<a class="anchor" href="#keda" aria-hidden="true">#</a></h3>
+<p>Operatorul KEDA, <code>/metrics</code> pe 8080 (<code>prometheus.operator.enabled=true</code> în chart).</p>
+<ul><li><code>keda.scaler.errors</code> (<code>namespace</code>, <code>scaledobject</code>, <code>scaler</code>), <code>keda.scaled_object.errors</code>, <code>keda.scaler.active</code>, <code>keda.scaler.metrics_value</code>, <code>keda.scaler.metrics_latency</code> (s), <code>keda.scale_loop_latency</code> (s), <code>keda.scaled_object.paused</code>, <code>keda.resources.registered</code>, <code>keda.triggers.registered</code>.</li></ul>
+<h2 id="abloane-de-monitor"><span id="monitor-templates" aria-hidden="true"></span>Șabloane de monitor<a class="anchor" href="#abloane-de-monitor" aria-hidden="true">#</a></h2>
+<p>În <strong>Monitoare › Monitor nou › Dintr-un șablon</strong>:</p>
+<ul><li><strong>Colectare generică</strong>: software inaccesibil (după <code>instance_name</code>), citire JMX eșuată.</li><li><strong>Infrastructură</strong>: cluster Consul nesănătos, Vault sigilat, etcd fără lider, disc etcd prea lent.</li><li><strong>Rețea</strong>: răspunsuri SERVFAIL CoreDNS, server upstream Traefik căzut, erori 5xx upstream Envoy, Kong nu își poate atinge baza de date, țintă upstream Kong nesănătoasă.</li><li><strong>Baze de date</strong>: intervale CockroachDB indisponibile sau subreplicate, expirări de timp și replici indisponibile Cassandra, compactări Cassandra rămase în urmă, ScyllaDB saturat, scrieri ScyllaDB eșuate.</li><li><strong>Cozi de mesaje</strong>: partiții Kafka subreplicate sau offline, memorie sau stocare saturată a broker-ului ActiveMQ, coadă ActiveMQ care se aglomerează, backlog Pulsar, worker Celery offline, sarcini Celery eșuate.</li><li><strong>Aplicații</strong>: coadă de sarcini Temporal îmbătrânită, erori de persistență Temporal, workflow-uri n8n eșuate, erori 5xx GitLab, solicitări în așteptare în Puma, joburi Sidekiq eșuate, componentă SonarQube căzută, disc Elasticsearch al SonarQube.</li><li><strong>Web</strong>: erori Tomcat, erori WildFly și tranzacții cu depășire de timp; <strong>Căutare</strong>: erori de solicitări Solr.</li><li><strong>Kubernetes</strong>: certificat cert-manager nepregătit, ultima copie Velero eșuată, stocare Velero inaccesibilă, aplicație Argo CD degradată sau desincronizată, răspunsuri eșuate în mesh-ul Linkerd, scalere KEDA în eroare.</li></ul>
+<h2 id="panouri-de-control-gata-f-cute"><span id="ready-dashboards" aria-hidden="true"></span>Panouri de control gata făcute<a class="anchor" href="#panouri-de-control-gata-f-cute" aria-hidden="true">#</a></h2>
+<p><strong>Panouri de control › Catalog</strong>: un panou de control per produs (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, n8n, Temporal, Celery, Tomcat, Kafka, ActiveMQ, Cassandra, Solr, WildFly, Pulsar, ScyllaDB, SonarQube, GitLab, cert-manager, Velero, Argo CD, Linkerd, KEDA), instalat dintr-un clic, apoi editabil ca orice panou de control.</p><p class="updated">Actualizat: 20 noiembrie 2026</p><nav class="pager" aria-label="pages"><a href="/ro/docs/applications-and-services/"><small>Înapoi</small>Aplicații și servicii</a><a href="/ro/docs/windows/" style="text-align:right"><small>Înainte</small>Windows</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, un produs S33D. Serviciu găzduit în Franța, pe infrastructura proprie a S33D.</span><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/pricing/">Prețuri</a><a href="/ro/faq/">Întrebări frecvente</a><a href="/ro/legal-notice/">Mențiuni legale</a><a href="/ro/terms/">Condiții de vânzare</a><a href="/ro/privacy/">Confidențialitate</a><a href="#" data-s33d-cookies hidden>Cookie-uri</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Copiaz\u0103",d="Copiat";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

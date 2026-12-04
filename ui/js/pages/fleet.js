@@ -20,7 +20,7 @@ function upd(a) { return a.update_status && typeof a.update_status === 'object' 
 // Mise à jour bloquée par l'antivirus (code posé par l'agent) : remède et page de la documentation.
 const BLOCKED = 'blocked_by_security_software';
 function blocked(a) { return upd(a).code === BLOCKED; }
-function avDocUrl() { return getLang() === 'fr' ? '/docs/flotte/#antivirus-et-mise-a-jour-automatique' : '/en/docs/fleet/#antivirus-and-automatic-updates'; }
+function avDocUrl() { return getLang() === 'fr' ? '/docs/flotte/#antivirus-et-mise-a-jour-automatique' : `/${getLang()}/docs/fleet/#antivirus-and-automatic-updates`; }
 function pending(a) { return !!a.target_version && cmpVersion(a.version, a.target_version) !== 0; }
 function busy(a) { return BUSY.includes(upd(a).state) || (pending(a) && upd(a).state !== 'failed'); }
 

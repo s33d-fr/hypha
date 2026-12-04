@@ -27,7 +27,7 @@ from .common import ok
 log = logging.getLogger("hypha.provider")
 router = APIRouter()
 
-LANGS = "^(fr|en|es|de|it|pt|pl|el|ar|zh)$"
+LANGS = "^(fr|en|es|de|it|pt|pl|el|ar|zh|nl|sv|nb|cs|hu|ro|sk|hr|sl|tr|ja|ko)$"
 RESOURCE_RE = r"^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$"
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 

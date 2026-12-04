@@ -17,7 +17,7 @@ La formula **Libre** (il software installato dal cliente sui propri server) non 
 
 ## 2. Fornitore
 
-Il Servizio è fornito da **S33D**, SARL francese con capitale sociale di 1.000 €, iscritta al Registro delle imprese di Douai con il numero 131 908 329, partita IVA UE FR16131908329, con sede legale in 6 Résidence Beauséjour, 59310 Faumont, Francia. Contatto: [contact@s33d.fr](mailto:contact@s33d.fr). Vedi le [note legali](/it/legal-notice/).
+Il Servizio è fornito da **S33D**, SARL francese con capitale sociale di 1.000 €, iscritta al Registro delle imprese di Douai con il numero 131 908 329, partita IVA UE FR16131908329, con sede legale in 6 Résidence Beauséjour, 59310 Faumont, Francia. Contatto: [contact@s33d.fr](mailto:contact@s33d.fr). Vedi le [note legali](/it/legal-notice/).
 
 ## 3. Clienti
 
@@ -38,8 +38,8 @@ Le funzionalità annunciate come «in preparazione» o «in arrivo» nella pagin
 I prezzi sono indicati in euro **IVA esclusa**. Si aggiunge l’IVA francese all’aliquota applicabile (20%). Un cliente professionale stabilito in un altro Stato membro dell’Unione europea, il cui numero di partita IVA sia convalidato, viene fatturato senza IVA con il meccanismo dell’inversione contabile (reverse charge).
 
 - **Découverte**: gratuita, senza metodo di pagamento. È limitata (numero di host e dispositivi, volume giornaliero di log e tracce, test sintetici, spiegazioni IA, pagine di stato, periodi di retention) come indicato nella pagina Prezzi. Ciò che supera un limite viene rifiutato e segnalato, mai fatturato.
-- **Pro**: 2 € IVA esclusa per host al mese, senza impegno né minimo; 1,50 € IVA esclusa per host al mese con formula annuale (18 € IVA esclusa per host impegnato all’anno). Dispositivi di rete e risorse cloud, volume di log e tracce oltre la quota inclusa, retention estesa, esecuzioni sintetiche oltre i test inclusi e SMS sono fatturati come indicato nella pagina Prezzi.
-- **Entreprise**: il prezzo Pro, più un canone di 250 € IVA esclusa al mese.
+- **Pro**: 2 € IVA esclusa per host al mese, senza impegno né minimo; 1,50 € IVA esclusa per host al mese con formula annuale (18 € IVA esclusa per host impegnato all’anno). Dispositivi di rete e risorse cloud, volume di log e tracce oltre la quota inclusa, retention estesa, esecuzioni sintetiche oltre i test inclusi e SMS sono fatturati come indicato nella pagina Prezzi.
+- **Entreprise**: il prezzo Pro, più un canone di 250 € IVA esclusa al mese.
 - **Sconti**: organizzazioni non profit, istituti di istruzione e ricerca: −50% sugli host Pro, con documentazione, applicato da S33D. Enti locali: prezzo Pro.
 
 ## 7. Calcolo dei consumi
@@ -56,7 +56,7 @@ La sottoscrizione avviene in **Impostazioni › Formula e fatturazione**. Il pag
 - **Annuale**: il numero impegnato di host è pagato in anticipo per dodici mesi. Gli host oltre l’impegno sono fatturati ogni mese al prezzo mensile.
 - Le fatture sono emesse da S33D e disponibili nel portale di pagamento (**Pagamento e fatture**).
 
-In caso di mancato pagamento, Stripe lo ripresenta. Se tutti i tentativi falliscono, il workspace torna ai limiti di Découverte fino al pagamento; gli importi dovuti restano esigibili. Qualsiasi ritardo di pagamento di un cliente professionale comporta penali pari a tre volte il tasso d’interesse legale francese e l’indennità forfettaria di recupero di 40 € (articolo L.441-10 del Codice di commercio francese).
+In caso di mancato pagamento, Stripe lo ripresenta. Se tutti i tentativi falliscono, il workspace torna ai limiti di Découverte fino al pagamento; gli importi dovuti restano esigibili. Qualsiasi ritardo di pagamento di un cliente professionale comporta penali pari a tre volte il tasso d’interesse legale francese e l’indennità forfettaria di recupero di 40 € (articolo L.441-10 del Codice di commercio francese).
 
 ## 9. Durata, cambi di formula e disdetta
 

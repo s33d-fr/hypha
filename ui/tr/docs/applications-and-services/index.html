@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uygulamalar ve hizmetler: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph… · HYPHA</title>
+<meta name="description" content="PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (yetkili sunucu ve Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper ve Ceph için HYPHA ajanının özel probları: ayarlar, izinler, metrikler ve kontroller.">
+<link rel="canonical" href="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/applications-and-services/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/applications-and-services/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/applications-and-services/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/applications-and-services/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/applications-and-services/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Uygulamalar ve hizmetler: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…">
+<meta property="og:description" content="PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (yetkili sunucu ve Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper ve Ceph için HYPHA ajanının özel probları: ayarlar, izinler, metrikler ve kontroller.">
+<meta property="og:url" content="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokümantasyon", "item": "https://hypha.s33d.fr/tr/docs/"}, {"@type": "ListItem", "position": 2, "name": "Uygulamalar ve hizmetler: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…", "item": "https://hypha.s33d.fr/tr/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">İçeriğe geç</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/" class="hide-sm">SSS</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">TR</span><select data-langues aria-label="Dil"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it">Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar">العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option><option value="/nl/docs/applications-and-services/" lang="nl">Nederlands</option><option value="/sv/docs/applications-and-services/" lang="sv">Svenska</option><option value="/nb/docs/applications-and-services/" lang="nb">Norsk</option><option value="/cs/docs/applications-and-services/" lang="cs">Čeština</option><option value="/hu/docs/applications-and-services/" lang="hu">Magyar</option><option value="/ro/docs/applications-and-services/" lang="ro">Română</option><option value="/sk/docs/applications-and-services/" lang="sk">Slovenčina</option><option value="/hr/docs/applications-and-services/" lang="hr">Hrvatski</option><option value="/sl/docs/applications-and-services/" lang="sl">Slovenščina</option><option value="/tr/docs/applications-and-services/" lang="tr" selected>Türkçe</option><option value="/ja/docs/applications-and-services/" lang="ja">日本語</option><option value="/ko/docs/applications-and-services/" lang="ko">한국어</option></select></label><a class="btn" href="/">Giriş yapın</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Dokümantasyon içindekiler</summary><h2>Başlarken</h2><ul><li><a href="/tr/docs/">Genel bakış</a></li><li><a href="/tr/docs/getting-started/">Başlarken</a></li><li><a href="/tr/docs/videos/">Videolar</a></li></ul><h2>Ajanı kurun</h2><ul><li><a href="/tr/docs/agent-linux/">Linux</a></li><li><a href="/tr/docs/agent-windows/">Windows</a></li><li><a href="/tr/docs/agent-docker/">Docker</a></li><li><a href="/tr/docs/kubernetes/">Kubernetes</a></li><li><a href="/tr/docs/configuration/">Ajan yapılandırması</a></li><li><a href="/tr/docs/fleet/">Filo ve güncellemeler</a></li></ul><h2>Entegrasyonlar</h2><ul><li><a href="/tr/docs/integrations/">Sistem, web ve e-posta</a></li><li><a href="/tr/docs/databases/">Veritabanları</a></li><li><a href="/tr/docs/snmp/">SNMP</a></li><li><a href="/tr/docs/cloud/">Bulutlar</a></li><li><a href="/tr/docs/virtualization/">Sanallaştırma</a></li><li><a href="/tr/docs/generic-collection/">OpenMetrics, eklentiler, syslog</a></li><li><a href="/tr/docs/syslog-devices/">Cihazlar (syslog)</a></li><li><a href="/tr/docs/applications-and-services/" aria-current="page">Uygulamalar ve hizmetler</a></li><li><a href="/tr/docs/prometheus-software/">Prometheus yazılımları</a></li><li><a href="/tr/docs/windows/">Windows</a></li><li><a href="/tr/docs/ai-and-gpu/">Yapay zekâ ve GPU</a></li><li><a href="/tr/docs/ci-forges-and-business-apps/">CI, forge&#x27;lar ve iş uygulamaları</a></li><li><a href="/tr/docs/self-hosted-apps/">Kendi sunucunuzdaki uygulamalar</a></li><li><a href="/tr/docs/network-storage-backups/">Ağ, depolama ve yedeklemeler</a></li><li><a href="/tr/docs/boxes-and-defense/">Modemler ve savunma</a></li></ul><h2>Gözlemleyin</h2><ul><li><a href="/tr/docs/metrics/">Metrikler ve panolar</a></li><li><a href="/tr/docs/logs/">Günlükler</a></li><li><a href="/tr/docs/traces/">İzler ve OpenTelemetry</a></li><li><a href="/tr/docs/synthetics/">Sentetik testler</a></li></ul><h2>Uyarı ve müdahale</h2><ul><li><a href="/tr/docs/monitors/">İzleyiciler</a></li><li><a href="/tr/docs/alerts-and-channels/">Alarmlar ve kanallar</a></li><li><a href="/tr/docs/downtimes/">Kesinti süreleri</a></li><li><a href="/tr/docs/incidents/">Olaylar</a></li><li><a href="/tr/docs/slos/">SLO&#x27;lar</a></li><li><a href="/tr/docs/status-pages/">Durum sayfaları</a></li><li><a href="/tr/docs/explain-and-repair/">Açıklama ve onarım</a></li><li><a href="/tr/docs/mobile-app/">Mobil uygulama</a></li></ul><h2>Yönetim</h2><ul><li><a href="/tr/docs/accounts-and-roles/">Hesaplar ve roller</a></li><li><a href="/tr/docs/plans-and-billing/">Planlar ve faturalandırma</a></li><li><a href="/tr/docs/api/">API</a></li><li><a href="/tr/docs/self-hosting/">Kendi sunucunuzda barındırma</a></li><li><a href="/tr/docs/security/">Güvenlik</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/tr/docs/">Dokümantasyon</a> › Entegrasyonlar</div><h1>Uygulamalar ve hizmetler: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…</h1><p class="lead">Her yazılım kendi yerel arayüzü (durum sayfası, yönetim soketi, istatistik komutu, REST API) üzerinden, salt okunur olarak okunur.</p><h2 id="i-lke"><span id="principle" aria-hidden="true"></span>İlke<a class="anchor" href="#i-lke" aria-hidden="true">#</a></h2>
+<p>Bu problar diğer entegrasyonların kurallarını izler (<a href="/tr/docs/integrations/">Sistem, web ve e-posta</a>): <code>auto</code> modunda, yazılımı olağan adresinde yanıt veren bir prob kendiliğinden açılır; hesap, anahtar veya varsayılanı olmayan bir adres gerektirenler ise ancak bunlar verildiğinde başlar. Yazılım bir kez görüldükten sonra, yanıt vermeyi bırakırsa <code>&lt;name&gt;.can_connect</code> kontrolü kritik olur. Birikimli sayaçlar aralık başına farklara dönüştürülür. Bir probun birden fazla hedefi <code>instances</code> ile tanımlanır (<a href="/tr/docs/configuration/">Yapılandırma</a>).</p>
+<p>Her probun kendi <a href="/tr/docs/monitors/">izleyici şablonları</a> ve hazır panosu vardır (<strong>Panolar › Katalog</strong>).</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>Ajan havuzun soketiyle doğrudan FastCGI konuşur ve durum sayfasını okur: web sunucusunda açılacak bir sayfa yoktur. Ayar yapılmazsa her <code>/run/php/php*-fpm.sock</code> veya <code>/run/php-fpm/*.sock</code> soketi okunur; her soket için bir havuz. Her havuzun yapılandırmasında:</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>Metrikler (<code>pool</code> etiketi): etkin, boşta ve toplam süreçler, meşgul oran (<code>php_fpm.processes.usage</code>), dinleme kuyruğu (<code>php_fpm.listen_queue.size</code>), kabul edilen ve yavaş istekler, ulaşılan <code>pm.max_children</code> sınırı (<code>php_fpm.processes.max_reached</code>). <code>php_fpm.can_connect</code> ve <code>php_fpm.can_ping</code> kontrolleri. Durum sayfası olmayan bir havuz, alarm vermeden “etkin değil” olarak kalır (<code>hypha-agent status</code> bunu belirtir).</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>Ajan, <code>/proc</code> içindeki Gunicorn ana süreçlerini tanır (setproctitle kuruluysa <code>gunicorn: master [name]</code> başlığı, değilse <code>--name</code> veya komut satırındaki WSGI modülü) ve çalışanlarını, meşgul veya boşta olarak sayar (<code>gunicorn.worker_processes</code>, <code>app</code> ve <code>state</code> etiketleri). <code>gunicorn.is_running</code> kontrolü: daha önce görülmüş (veya <code>apps</code> içinde listelenmiş) bir uygulamanın ana süreci ya da hiç çalışanı kalmadıysa kritik.</p>
+<p>İstekler, ajanın aldığı Gunicorn'un yerel StatsD'sinden gelir:</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>Gunicorn'un StatsD metrikleri: <code>gunicorn.requests</code>, <code>gunicorn.request.duration</code>, <code>gunicorn.request.status.&lt;code&gt;</code>, <code>gunicorn.workers</code>, <code>gunicorn.log.error</code>.</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code> (Varnish 6.5 ve sonrasının biçimleri ile daha eskileri) ve <code>varnishadm backend.list -j</code> üzerinden arka uç sağlığı. Bir kapsayıcıdaki Varnish veya adlandırılmış bir örnek için:</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>Metrikler: istemci istekleri, önbellek isabetleri, pass'ler ve ıskalamalar, isabet oranı (<code>varnish.cache_hit_rate</code>), nesneler, süre aşımları ve çıkarmalar (<code>varnish.n_lru_nuked</code>), bırakılan oturumlar, çalışan iş parçacıkları, bağlantılar, arka uç başına istekler ve hatalar, kullanılan ve boş depolama. Arka uç başına bir <code>varnish.backend_healthy</code> kontrolü (problarında başarısız olduğunda kritik). <code>varnishadm</code> sırrına erişim yoksa arka uç sağlığı okunmaz, geri kalanı sürer.</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>Squid'in kendi portunda sunduğu önbellek yöneticisi sayfaları (<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code> ve <code>info</code>); makinenin kendisinden erişim için varsayılan yapılandırma (<code>http_access allow localhost manager</code>) yeterlidir. Bir <code>cachemgr_passwd</code> varsa <code>password</code> olarak verilir.</p>
+<p>Metrikler: istemci istekleri, isabetler, hatalar, istemcilerle ve sunucularla değiş tokuş edilen KiB, isabet oranı (<code>squid.cachemgr.client_http.hit_rate</code>), iptal edilen istekler, istemciler, kullanılan ve azami dosya tanıtıcıları, depolama.</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p><code>mod_status</code> sayfası (<code>status.status-url = &quot;/server-status&quot;</code>), <code>?auto</code> olarak okunur. Ana makinenin 80 numaralı portu genellikle Apache veya nginx'e ait olduğundan adres verilir:</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>Metrikler: istekler ve baytlar (toplam, saniye başına), etkin ve boştaki bağlantılar, çalışma süresi.</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>Supervisor'ın XML-RPC API'si; <code>[unix_http_server]</code> Unix soketi (<code>/run/supervisor.sock</code>, <code>/var/run/supervisor.sock</code>… konumlarında kendiliğinden bulunur) veya <code>[inet_http_server]</code> (<code>url: http://127.0.0.1:9001/RPC2</code>, <code>username</code>, <code>password</code>) üzerinden. <code>/tmp</code> altındaki bir soket ajan için görünmezdir (systemd biriminin <code>PrivateTmp</code> ayarı): onu <code>/run</code> altına koyun.</p>
+<p>Program başına bir <code>supervisord.process.status</code> kontrolü: RUNNING OK, STARTING UNKNOWN, STOPPED uyarı, FATAL, EXITED ve BACKOFF kritik; nedeni Supervisor bildirir. Metrikler: duruma göre programlar, her birinin çalışma süresi.</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>Fluentd'in <code>monitor_agent</code> eklentisi:</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>Eklenti başına (<code>plugin_id</code>, <code>type</code>, <code>plugin_category</code> etiketleri): kuyruktaki chunk'lar ve baytlar, boş arabellek alanı (<code>fluentd.buffer_available_buffer_space_ratios</code>), yeniden denemeler, yayımlanan ve yazılan kayıtlar, geri almalar, yavaş boşaltmalar. Her eklentiye bir ad verin (<code>@id</code>): olmazsa tanımlayıcısı Fluentd'in her yeniden başlatılmasında değişir.</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>Yerleşik web sunucusunun API'si, API anahtarıyla (<code>webserver=yes</code>, <code>api=yes</code>, <code>api-key=…</code>). İki prob: <code>powerdns</code> (yetkili sunucu, 8081 portu) ve <code>powerdns_recursor</code> (8082 portu).</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>Yetkili sunucu: UDP ve TCP sorguları, yanıtlar, gecikme, paket ve sorgu önbellekleri (isabet oranı), SERVFAIL, zaman aşımları, bozuk paketler, kuyruk, imzalar. Recursor: sorular, giden sorgular, gecikme aralığına göre yanıtlar, önbellekler ve isabet oranı, SERVFAIL, NXDOMAIN, zaman aşımları, eşzamanlı sorgular, gecikme. <code>powerdns.authoritative.security_status</code> ve <code>powerdns.recursor.security_status</code> kontrolleri: PowerDNS bir yükseltme önerdiğinde uyarı, sürüm savunmasız olduğunda kritik.</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>slapd'in <code>cn=Monitor</code> veritabanı: bağlantılar, türe göre başlatılan ve tamamlanan işlemler, gönderilen bayt ve girdiler, iş parçacıkları (<code>openldap.threads</code>, <code>status</code> etiketi), okuma ve yazma bekleyenleri, çalışma süresi. <code>monitor</code> veritabanı slapd'de, ajanın hesabına okuma erişimi verilerek tanımlanmalıdır:</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>Yönetim portunda sağlık (<code>KC_HEALTH_ENABLED=true</code>, <code>/health/ready</code>, veritabanı dahil) ve yönetici API'si üzerinden oturumlar. Oturumlar için, <code>master</code> realm'inde “Service accounts roles” etkin bir gizli (confidential) istemci gerekir; hizmet hesabı, okunan her realm'in <code>&lt;realm&gt;-realm</code> istemcisinde <code>view-realm</code> ve <code>view-users</code> rollerine sahip olmalıdır:</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>Metrikler: <code>keycloak.health.ready</code>, realm ve istemci başına etkin ve çevrimdışı oturumlar, realm başına kullanıcılar. <code>keycloak.can_connect</code> (DOWN: kritik, başarısız kontrollerle birlikte) ve <code>keycloak.admin_api</code> kontrolleri. Keycloak'ın JVM ve HTTP metrikleri yalnızca Prometheus biçiminde (<code>/metrics</code>) yayımlanır: bunları <a href="/tr/docs/generic-collection/">OpenMetrics okuyucusuyla</a> okuyun.</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>REST API: hesap olmadan erişilebilirlik (<code>/service/rest/v1/status</code>) ve yazılabilirlik (<code>nexus.writable</code>, salt okunur olduğunda kritik); rolünde <code>nx-metrics-all</code> ve <code>nx-blobstores-read</code> bulunan bir hesapla: sistem sağlık kontrolleri (<code>nexus.health</code>, başarısız kontrollerin adlarıyla uyarı), JVM heap'i, iş parçacıkları, sınıf başına HTTP istekleri ve yanıtları, gecikme, blob store'ların boyutu ve boş alanı.</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0: her bileşenin (<code>harbor.component</code>, hesap gerekmez) ve bütünün (<code>harbor.status</code>) sağlığı, sürüm ve salt okunur bayrağı; bir yönetici hesabıyla: projeler, depolar, tüketilen depolama, kayıt defteri diski (<code>harbor.disk.usage</code>).</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p><code>127.0.0.1:2181</code> üzerinde dört harfli <code>mntr</code> ve <code>ruok</code> komutları. ZooKeeper 3.5'ten itibaren bunların <code>4lw.commands.whitelist=mntr,ruok,srvr</code> içinde listelenmesi gerekir (resmî Docker imajında <code>ZOO_4LW_COMMANDS_WHITELIST</code>). Metrikler: gecikmeler, bekleyen istekler, bağlantılar, znode'lar, watch'lar, ephemeral'lar, veri boyutu, dosya tanıtıcıları, takipçiler ve senkronize takipçiler (lider üzerinde), paketler, rol (<code>zookeeper.server_state</code>). <code>zookeeper.can_connect</code> ve <code>zookeeper.ruok</code> kontrolleri.</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p>JSON olarak <code>ceph status</code> ve <code>ceph df</code>; <code>ceph</code> aracının ve okunabilir bir keyring'in bulunduğu bir küme düğümünde. Auto modunda yalnızca <code>/etc/ceph/ceph.conf</code> varsa. Salt okunur bir istemci yeterlidir (<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>):</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>Metrikler (<code>ceph_fsid</code> etiketi): izleyiciler (monitor) ve çoğunluk (quorum), çalışan ve kümeye dahil OSD'ler, duruma göre placement group'lar ve active+clean oranı, kapasite ve kullanım, verim ve işlemler, her havuzun kullanımı ve boş alanı. <code>ceph.overall_status</code> kontrolü: HEALTH_WARN uyarı, HEALTH_ERR kritik olarak, sessize alınmamış sağlık kontrolleriyle birlikte. Küme başına bir ajan yeterlidir.</p><p class="updated">Güncellendi: 20 Kasım 2026</p><nav class="pager" aria-label="pages"><a href="/tr/docs/syslog-devices/"><small>Önceki</small>Cihazlar (syslog)</a><a href="/tr/docs/prometheus-software/" style="text-align:right"><small>Sonraki</small>Prometheus yazılımları</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, S33D’nin bir ürünüdür. Fransa’da, S33D’nin kendi altyapısında barındırılan hizmet.</span><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/">SSS</a><a href="/tr/legal-notice/">Yasal bilgiler</a><a href="/tr/terms/">Satış koşulları</a><a href="/tr/privacy/">Gizlilik</a><a href="#" data-s33d-cookies hidden>Çerezler</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopyala",d="Kopyaland\u0131";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

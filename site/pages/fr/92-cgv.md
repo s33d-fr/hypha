@@ -15,7 +15,7 @@ La formule **Libre** (le logiciel installé par le client sur ses propres serveu
 
 ## 2. Prestataire
 
-Le Service est fourni par **S33D**, SARL au capital de 1 000 €, immatriculée au RCS de Douai sous le numéro 131 908 329, TVA intracommunautaire FR16131908329, dont le siège est situé 6 Résidence Beauséjour, 59310 Faumont, France. Contact : [contact@s33d.fr](mailto:contact@s33d.fr). Voir les [mentions légales](/mentions-legales/).
+Le Service est fourni par **S33D**, SARL au capital de 1 000 €, immatriculée au RCS de Douai sous le numéro 131 908 329, TVA intracommunautaire FR16131908329, dont le siège est situé 6 Résidence Beauséjour, 59310 Faumont, France. Contact : [contact@s33d.fr](mailto:contact@s33d.fr). Voir les [mentions légales](/mentions-legales/).
 
 ## 3. Clients
 
@@ -36,8 +36,8 @@ Les fonctions annoncées « en préparation » ou « à venir » sur la page Tar
 Les prix sont indiqués en euros **hors taxes**. La TVA française au taux en vigueur (20 %) s'y ajoute. Le client professionnel établi dans un autre État membre de l'Union européenne, dont le numéro de TVA est validé, est facturé hors taxes en autoliquidation.
 
 - **Découverte** : gratuite, sans moyen de paiement. Elle est limitée (nombre d'hôtes et d'équipements, volume quotidien de journaux et de traces, tests synthétiques, explications par l'IA, pages de statut, durées de conservation) selon la page Tarifs. Ce qui dépasse une limite est refusé et signalé, jamais facturé.
-- **Pro** : 2 € HT par hôte et par mois, sans engagement ni minimum ; 1,50 € HT par hôte et par mois en annuel (18 € HT par hôte engagé et par an). Les équipements réseau et ressources cloud, le volume de journaux et de traces au-delà de l'inclus, la conservation longue, les exécutions synthétiques au-delà des tests inclus et les SMS sont facturés selon la page Tarifs.
-- **Entreprise** : le prix de Pro, plus un forfait de 250 € HT par mois.
+- **Pro** : 2 € HT par hôte et par mois, sans engagement ni minimum ; 1,50 € HT par hôte et par mois en annuel (18 € HT par hôte engagé et par an). Les équipements réseau et ressources cloud, le volume de journaux et de traces au-delà de l'inclus, la conservation longue, les exécutions synthétiques au-delà des tests inclus et les SMS sont facturés selon la page Tarifs.
+- **Entreprise** : le prix de Pro, plus un forfait de 250 € HT par mois.
 - **Remises** : associations, établissements d'enseignement et de recherche : −50 % sur les hôtes de Pro, sur justificatif, remise posée par S33D. Collectivités : prix Pro.
 
 ## 7. Calcul de la consommation
@@ -54,7 +54,7 @@ La souscription se fait depuis **Réglages › Formule et facturation**. Le paie
 - **Annuel** : le nombre d'hôtes engagé est payé d'avance pour douze mois. Les hôtes au-delà de l'engagement sont facturés chaque mois au tarif mensuel.
 - Les factures sont émises par S33D et disponibles dans le portail de paiement (**Paiement et factures**).
 
-En cas d'échec de paiement, Stripe présente de nouveau le paiement. Si toutes les tentatives échouent, l'espace est ramené aux limites de Découverte jusqu'au paiement ; les sommes dues restent exigibles. Tout retard de paiement d'un client professionnel entraîne des pénalités au taux d'intérêt légal multiplié par trois et l'indemnité forfaitaire de 40 € pour frais de recouvrement (article L.441-10 du Code de commerce).
+En cas d'échec de paiement, Stripe présente de nouveau le paiement. Si toutes les tentatives échouent, l'espace est ramené aux limites de Découverte jusqu'au paiement ; les sommes dues restent exigibles. Tout retard de paiement d'un client professionnel entraîne des pénalités au taux d'intérêt légal multiplié par trois et l'indemnité forfaitaire de 40 € pour frais de recouvrement (article L.441-10 du Code de commerce).
 
 ## 9. Durée, changement de formule et résiliation
 

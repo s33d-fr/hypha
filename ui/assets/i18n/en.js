@@ -729,7 +729,7 @@ export default {
   'monitors.f.check': 'Check',
   'monitors.f.check_hint': 'systemd.unit, windows.service, http, tcp, hypha.agent.up…',
   'monitors.f.check_tags': 'Check tags',
-  'monitors.f.check_by_hint': 'One alert per combination of these keys: unit for systemd, windows_service for Windows.',
+  'monitors.f.check_by_hint': 'One alert per combination of these keys: unit for systemd, windows_service for Windows, launchd_job for macOS.',
   'monitors.f.log_query': 'Log query',
   'monitors.f.log_query_hint': 'Same syntax as the Logs page. The monitor counts lines.',
   'monitors.f.test': 'Synthetic test',

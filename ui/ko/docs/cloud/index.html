@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS, Azure, Google Cloud, OVHcloud, Scaleway 연동 · HYPHA</title>
+<meta name="description" content="HYPHA의 읽기 전용 클라우드 커넥터예요. AWS EC2 인스턴스, EBS 볼륨, CloudWatch 알람, Azure VM과 Resource Health, Compute Engine, OVHcloud 서버, Scaleway Instances와 Elastic Metal을 다뤄요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/cloud/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/cloud/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/cloud/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/cloud/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/cloud/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/cloud/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/cloud/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/cloud/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/cloud/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/cloud/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/cloud/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/cloud/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/cloud/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/cloud/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/cloud/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/cloud/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/cloud/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/cloud/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/cloud/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/cloud/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/cloud/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/cloud/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/cloud/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/cloud/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="AWS, Azure, Google Cloud, OVHcloud, Scaleway 연동">
+<meta property="og:description" content="HYPHA의 읽기 전용 클라우드 커넥터예요. AWS EC2 인스턴스, EBS 볼륨, CloudWatch 알람, Azure VM과 Resource Health, Compute Engine, OVHcloud 서버, Scaleway Instances와 Elastic Metal을 다뤄요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/cloud/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "AWS, Azure, Google Cloud, OVHcloud, Scaleway 연동", "item": "https://hypha.s33d.fr/ko/docs/cloud/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/cloud/" lang="fr">Français</option><option value="/en/docs/cloud/" lang="en">English</option><option value="/es/docs/cloud/" lang="es">Español</option><option value="/de/docs/cloud/" lang="de">Deutsch</option><option value="/it/docs/cloud/" lang="it">Italiano</option><option value="/pt/docs/cloud/" lang="pt">Português</option><option value="/pl/docs/cloud/" lang="pl">Polski</option><option value="/el/docs/cloud/" lang="el">Ελληνικά</option><option value="/ar/docs/cloud/" lang="ar">العربية</option><option value="/zh/docs/cloud/" lang="zh">中文</option><option value="/nl/docs/cloud/" lang="nl">Nederlands</option><option value="/sv/docs/cloud/" lang="sv">Svenska</option><option value="/nb/docs/cloud/" lang="nb">Norsk</option><option value="/cs/docs/cloud/" lang="cs">Čeština</option><option value="/hu/docs/cloud/" lang="hu">Magyar</option><option value="/ro/docs/cloud/" lang="ro">Română</option><option value="/sk/docs/cloud/" lang="sk">Slovenčina</option><option value="/hr/docs/cloud/" lang="hr">Hrvatski</option><option value="/sl/docs/cloud/" lang="sl">Slovenščina</option><option value="/tr/docs/cloud/" lang="tr">Türkçe</option><option value="/ja/docs/cloud/" lang="ja">日本語</option><option value="/ko/docs/cloud/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/" aria-current="page">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>AWS, Azure, Google Cloud, OVHcloud, Scaleway 연동</h1><p class="lead">에이전트가 읽기 전용 계정으로 공급자의 API를 읽어요. 인스턴스는 내 호스트와 나란히 HYPHA의 리소스가 돼요.</p><h2 id="how-it-works">동작 방식<a class="anchor" href="#how-it-works" aria-hidden="true">#</a></h2>
+<ul><li>커넥터는 내가 고른 에이전트에서 실행돼요. 필요한 것은 공급자 API로 나가는 접속뿐이에요.</li><li>자격 증명을 설정하면 바로 켜져요. 자격 증명은 root 전용(600) <code>conf.d</code> 파일에 보관하세요.</li><li>각 인스턴스나 서버는 <strong>클라우드 리소스</strong>가 돼요. 에이전트가 없는 호스트이고, 질의하는 에이전트에 연결되며, 공급자 쪽 상태와 점검을 가져요.</li><li>인스턴스 안에서도 HYPHA 에이전트가 실행 중이면 HYPHA가 둘을 맞춰 보고(같은 시리얼 번호 또는 같은 공인 주소) 한 줄로 표시해요. 그러면 호스트 페이지에 “커넥터로 확인됨”이라고 나와요.</li><li>계정이나 프로젝트가 여럿이면 <code>instances</code> 목록을 써요(<a href="/ko/docs/configuration/#several-instances">설정</a> 참고).</li><li>각 커넥터는 <code>&lt;name&gt;.can_connect</code>를 게시해요. 모니터 카탈로그에는 공급자별 “커넥터 실패” 템플릿이 있어요.</li></ul>
+<h2 id="aws">AWS<a class="anchor" href="#aws" aria-hidden="true">#</a></h2>
+<p>EC2, EBS, CloudWatch 알람, 계정 ID를 읽기 전용 IAM 정책으로 읽어요.</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [{
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Action&quot;: [&quot;ec2:DescribeInstances&quot;, &quot;ec2:DescribeInstanceStatus&quot;, &quot;ec2:DescribeVolumes&quot;,
+               &quot;cloudwatch:DescribeAlarms&quot;, &quot;sts:GetCallerIdentity&quot;],
+    &quot;Resource&quot;: &quot;*&quot;
+  }]
+}</code></pre>
+<pre><code class="language-yaml">integrations:
+  aws:
+    access_key_id: AKIA…
+    secret_access_key: &quot;…&quot;
+    regions: [eu-west-3, eu-central-1]
+    interval: 5m
+    metrics: false</code></pre>
+<ul><li>인스턴스: 상태, 유형, 주소, EC2 상태 점검과 예정된 이벤트(<code>aws.ec2.status</code>).</li><li>오류 상태의 EBS 볼륨(<code>aws.ebs.volume</code>), 알람 상태의 CloudWatch 알람(<code>aws.cloudwatch.alarm</code>).</li><li><code>metrics: true</code>로 하면 <code>cloudwatch:GetMetricData</code>로 인스턴스 CPU가 추가돼요(정책에 추가하세요). 이 호출은 AWS가 내 계정에 요금을 부과하므로 기본으로 꺼져 있어요.</li></ul>
+<h2 id="azure">Azure<a class="anchor" href="#azure" aria-hidden="true">#</a></h2>
+<p>모니터링할 각 구독에서 <strong>읽기 권한자(Reader)</strong> 역할을 가진 서비스 주체를 써요.</p>
+<pre><code class="language-bash">az ad sp create-for-rbac --name hypha-lecture --role Reader --scopes /subscriptions/&lt;subscription-id&gt;</code></pre>
+<pre><code class="language-yaml">integrations:
+  azure:
+    tenant_id: &quot;…&quot;
+    client_id: &quot;…&quot;
+    client_secret: &quot;…&quot;
+    subscriptions: [&quot;&lt;subscription-id&gt;&quot;]</code></pre>
+<ul><li>VM: 크기, 시스템, 전원 상태, 주소(인터페이스와 공인 IP).</li><li>Azure가 보는 상태(Resource Health): <code>azure.vm.health</code> 점검. 소유자가 할당 취소한 VM은 장애가 아니에요.</li><li>발생한 Azure Monitor 경보: 구독마다 점검이 하나 있고, 활성 경보가 없어지면 곧바로 초록색으로 돌아가요.</li></ul>
+<h2 id="google-cloud">Google Cloud<a class="anchor" href="#google-cloud" aria-hidden="true">#</a></h2>
+<p><strong>Compute Viewer</strong> 역할(<code>roles/compute.viewer</code>)을 가진 서비스 계정과 그 JSON 키를 별도 파일로 써요.</p>
+<pre><code class="language-yaml">integrations:
+  gcp:
+    credentials_file: /etc/hypha/gcp-readonly.json   # 600, root
+    projects: [my-project]</code></pre>
+<p>프로젝트의 모든 영역에 있는 인스턴스: 상태, 유형, 주소(<code>gcp.instance.status</code>). Google이 복구 중인 인스턴스(<code>REPAIRING</code>)는 심각이 돼요.</p>
+<h2 id="ovhcloud">OVHcloud<a class="anchor" href="#ovhcloud" aria-hidden="true">#</a></h2>
+<p>OVHcloud API 애플리케이션과 읽기만 허용한 “consumer” 키를 써요. <code>/dedicated/server*</code>, <code>/ip*</code>, <code>/domain*</code>에 대한 <code>GET</code> 권한이에요.</p>
+<pre><code class="language-yaml">integrations:
+  ovhcloud:
+    endpoint: https://eu.api.ovh.com/1.0
+    application_key: &quot;…&quot;
+    application_secret: &quot;…&quot;
+    consumer_key: &quot;…&quot;
+    interval: 15m</code></pre>
+<p>머신의 에이전트가 볼 수 없는 것:</p>
+<ul><li>OVHcloud가 보는 각 전용 서버의 상태(<code>ovh.dedicated_server.state</code>).</li><li>스팸(<code>ovh.ip.spam</code>)이나 해킹(<code>ovh.ip.antihack</code>)으로 차단된 IP 주소.</li><li>진행 중인 DDoS 방어(<code>ovh.ip.mitigation</code>).</li><li>서비스와 도메인의 만료(<code>ovh.service.renewal</code>, <code>ovh.service.days_left</code>). 6시간마다 읽어요.</li><li>내 서버에 대한 OVHcloud의 작업과 태스크. 이벤트로 다뤄요.</li></ul>
+<p><code>GET</code> 요청만 나가고, 200 ms 간격을 두며, 두 번의 조회 사이에는 최소 5분을 둬요.</p>
+<h2 id="scaleway">Scaleway<a class="anchor" href="#scaleway" aria-hidden="true">#</a></h2>
+<p><code>InstancesReadOnly</code>와 <code>ElasticMetalReadOnly</code>를 가진 IAM 멤버의 API 키를 써요.</p>
+<pre><code class="language-yaml">integrations:
+  scaleway:
+    secret_key: &quot;…&quot;
+    zones: [fr-par-1, fr-par-2, nl-ams-1]</code></pre>
+<p>영역마다 인스턴스(상태, 잠금, 예정된 유지보수)와 Elastic Metal 서버(상태, Scaleway의 ping에 대한 응답)를 읽어요.</p>
+<h2 id="what-it-costs">비용<a class="anchor" href="#what-it-costs" aria-hidden="true">#</a></h2>
+<ul><li>공급자 쪽: EC2, STS, Azure Resource Manager, Compute Engine 읽기는 요금이 부과되지 않아요. AWS에서 <code>DescribeAlarms</code>는 CloudWatch의 월 무료 요청량 안에 들어가고, <code>metrics: true</code>는 요금이 부과돼요. 공급자의 약관을 확인하세요.</li><li>HYPHA 쪽: 커넥터가 읽은 리소스 하나하나가 장치 한 대로 계산돼요. <a href="/ko/pricing/">요금</a>을 참고하세요.</li></ul><p class="updated">업데이트: 2026년 11월 19일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/snmp/"><small>이전</small>SNMP</a><a href="/ko/docs/virtualization/" style="text-align:right"><small>다음</small>가상화</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

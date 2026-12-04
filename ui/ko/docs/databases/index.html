@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터베이스, 캐시, 큐, 검색 엔진 · HYPHA</title>
+<meta name="description" content="PostgreSQL과 비용이 큰 쿼리(DBM), MySQL과 MariaDB, Redis와 Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch와 Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server의 설정, 권한, 메트릭이에요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/databases/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/databases/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/databases/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/databases/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/databases/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/databases/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/databases/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/databases/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/databases/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/databases/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/databases/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="데이터베이스, 캐시, 큐, 검색 엔진">
+<meta property="og:description" content="PostgreSQL과 비용이 큰 쿼리(DBM), MySQL과 MariaDB, Redis와 Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch와 Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server의 설정, 권한, 메트릭이에요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "데이터베이스, 캐시, 큐, 검색 엔진", "item": "https://hypha.s33d.fr/ko/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option><option value="/nl/docs/databases/" lang="nl">Nederlands</option><option value="/sv/docs/databases/" lang="sv">Svenska</option><option value="/nb/docs/databases/" lang="nb">Norsk</option><option value="/cs/docs/databases/" lang="cs">Čeština</option><option value="/hu/docs/databases/" lang="hu">Magyar</option><option value="/ro/docs/databases/" lang="ro">Română</option><option value="/sk/docs/databases/" lang="sk">Slovenčina</option><option value="/hr/docs/databases/" lang="hr">Hrvatski</option><option value="/sl/docs/databases/" lang="sl">Slovenščina</option><option value="/tr/docs/databases/" lang="tr">Türkçe</option><option value="/ja/docs/databases/" lang="ja">日本語</option><option value="/ko/docs/databases/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/" aria-current="page">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>데이터베이스, 캐시, 큐, 검색 엔진</h1><p class="lead">각 통합은 읽기 전용 모니터링 계정으로, 가능하면 로컬 소켓을 통해 소프트웨어를 읽어요.</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>소켓 <code>/var/run/postgresql/.s.PGSQL.5432</code>가 있으면 기본으로 켜져요. 에이전트는 그 소켓을 통해 시스템 사용자 <code>postgres</code>로(<code>peer</code> 인증, 비밀번호 없음) 읽기 전용 세션으로 접속해요.</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>메트릭: 연결 수와 최대치 대비 비율, 커밋되고 롤백된 트랜잭션, 읽고 쓴 행, 데이터베이스 크기, 캐시 적중률, 락, 대기 중인 쿼리, 가장 오래 걸리는 쿼리, 트랜잭션 안에서 유휴 상태인 세션, 백그라운드 라이터, 프라이머리 또는 레플리카 역할, 복제 지연(<code>postgresql.replication_delay</code>, <code>postgresql.replication.wal_lag_bytes</code>).</p>
+<h3 id="dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>비용이 큰 쿼리(DBM)<a class="anchor" href="#dbm" aria-hidden="true">#</a></h3>
+<p><code>postgres</code> 데이터베이스에 <code>pg_stat_statements</code> 확장이 있으면 에이전트는 5분마다 비용이 큰(총 시간이 긴) 쿼리 상위 50개를 PostgreSQL이 돌려주는 정규화된 텍스트 그대로 보내요. <strong>데이터베이스</strong> 페이지에서는 총 시간, 호출 수, 평균 시간 순으로 정렬해 볼 수 있고, 캐시 적중률과 각 쿼리의 추세도 함께 보여 줘요.</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>에이전트는 확장이 있는지 한 시간에 한 번 다시 확인해요. 만든 직후 바로 보려면 <code>hypha-agent</code>를 다시 시작하세요.</p>
+<h2 id="mysql-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL과 MariaDB<a class="anchor" href="#mysql-mariadb" aria-hidden="true">#</a></h2>
+<p>설정이 없으면 에이전트는 로컬 소켓 <code>/run/mysqld/mysqld.sock</code>을 통해 <code>root</code>로 접속해요(Debian과 Ubuntu 패키지의 소켓 인증). 그렇지 않으면 모니터링 계정을 써요.</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>메트릭: 연결(현재, 최대, 사용 비율, 거부, 중단), 쿼리와 슬로 쿼리, 유형별 명령, 실행 중인 스레드, 디스크의 임시 테이블, InnoDB 버퍼 풀, 행 락 대기, 데이터베이스 크기, 복제 지연과 상태(<code>mysql.replication</code>).</p>
+<h2 id="redis-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis와 Valkey<a class="anchor" href="#redis-valkey" aria-hidden="true">#</a></h2>
+<p><code>INFO</code> 명령을 기본으로 <code>127.0.0.1:6379</code> 또는 Unix 소켓에 실행해요.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>메트릭: 연결된 클라이언트와 막힌 클라이언트, 사용 메모리, 한도, 단편화, 캐시 적중률, 키, 만료되고 축출된 키, 명령, 네트워크 처리량, 복제와 레플리카, 디스크에 대한 영속성(<code>redis.persistence</code>).</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p><code>127.0.0.1:11211</code>에 <code>stats</code> 명령을 실행해요. 바이트와 한도, get 적중률, 축출, 연결과 거부된 연결, 아이템, 스레드를 봐요.</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>연결 URI를 써요. 기본값은 <code>mongodb://127.0.0.1:27017</code>이에요. 인증이 켜져 있으면 <code>clusterMonitor</code> 역할이 있는 계정을 써요.</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>메트릭: 현재 연결 수와 사용 가능한 연결 수, 작업, 읽기와 쓰기 큐, WiredTiger 캐시, 상주 메모리, 데이터베이스 크기, 레플리카 세트 상태와 지연.</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>관리 API(<code>http://127.0.0.1:15672</code>)를 <code>monitoring</code> 태그가 있는 계정으로 읽어요(계정이 없으면 <code>guest</code>를 쓰는데, RabbitMQ는 머신 자신에서 온 접속만 받아요).</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>메트릭: 연결, 채널, 컨슈머, 큐, 준비된 메시지와 확인되지 않은 메시지, publish, deliver, ack 비율, <code>rabbitmq.node</code> 점검을 통한 노드 알람(메모리, 디스크, 디스크립터), 큐별 메시지.</p>
+<h2 id="opensearch-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch와 Elasticsearch<a class="anchor" href="#opensearch-elasticsearch" aria-hidden="true">#</a></h2>
+<p>로컬 노드의 REST API를 써요. 에이전트는 9200 포트가 수신 대기하는 주소를 스스로 찾거나 <code>url</code>을 써요.</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>메트릭: 클러스터 상태(<code>opensearch.cluster_health</code>), 노드, 활성, 초기화 중, 할당되지 않은 샤드, 대기 중인 작업, JVM 힙과 가비지 컬렉션, 디스크 사용량, 문서, 인덱싱과 검색(비율과 지연 시간), 거부된 쓰기와 검색, 작동한 서킷 브레이커.</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>Windows에서는 SQL Server가 있을 때 성능 카운터로 수집해요: <code>mssql.buffer_cache_hit_ratio</code>, <code>mssql.batch_requests_per_s</code>, <code>mssql.user_connections</code>.</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>관리 콘솔(<code>pgbouncer</code> 데이터베이스)을 <code>pgbouncer.ini</code>의 <code>stats_users</code>에 등록한 계정으로 읽어요.</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>메트릭: 활성 클라이언트와 대기 클라이언트, 활성, 유휴, 사용됨, 테스트 중, 로그인 중인 서버 연결, 데이터베이스와 사용자별 최장 대기 시간(<code>pgbouncer.pools.maxwait</code>), 쿼리, 트랜잭션, 받은 바이트와 보낸 바이트, 데이터베이스별 평균 쿼리 시간과 평균 트랜잭션 시간, 데이터베이스별 연결 수와 풀 크기. 점검 <code>pgbouncer.can_connect</code>와 <code>pgbouncer.database</code>(일시 중지되었거나 비활성화된 데이터베이스는 경고).</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>관리 인터페이스(포트 6032)를 <code>admin-stats_credentials</code> 계정으로 읽어요(<code>stats</code> 테이블만 읽어요).</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>메트릭: 활성 트랜잭션, 클라이언트와 서버 연결(열림, 생성, 중단), 쿼리와 슬로 쿼리, 처리 시간, 버퍼 메모리, 쿼리 캐시(적중률), 거부된 접근. ProxySQL 뒤에 있는 MySQL 서버별(태그 <code>hostgroup</code>, <code>backend</code>): 사용 중인 연결과 남은 연결, 성공하거나 실패한 연결, 쿼리, 바이트, 지연 시간. 서버마다 <code>proxysql.backend.status</code> 점검이 하나씩 있어요. ONLINE은 OK, OFFLINE_SOFT는 경고, SHUNNED와 OFFLINE_HARD는 심각이에요.</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>HTTP 인터페이스(<code>http://127.0.0.1:8123</code>)와 테이블 <code>system.metrics</code>, <code>system.events</code>, <code>system.asynchronous_metrics</code>를 써요. 읽기 전용 계정이면 충분해요(<code>readonly = 1</code>). 계정이 없으면 <code>default</code> 사용자를 써요. 인증 정보는 URL이 아니라 <code>X-ClickHouse-User</code>와 <code>X-ClickHouse-Key</code> 헤더로 전달돼요.</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>메트릭: 실행 중이거나 집계되거나 실패한 쿼리(SELECT와 INSERT는 따로), 평균 소요 시간, 삽입하고 읽은 행과 바이트, 지연되거나 거부된 삽입, 머지와 뮤테이션, 프로토콜별 연결 수, 추적 중인 메모리와 상주 메모리, 파티션별 파트 수(<code>clickhouse.part.max_per_partition</code>), 읽기 전용 레플리카, 레플리카 지연과 큐, 데이터베이스, 테이블, 파트 수, 가동 시간.</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>노드의 REST API(<code>/_node/_local/_stats</code>, <code>/_system</code>, <code>/_active_tasks</code>)를 써요. CouchDB 3에서는 이 페이지들이 서버 관리자에게만 허용돼요. 프로브는 그 계정을 기다려요.</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>메트릭: HTTP 요청(대량 요청과 뷰 읽기 포함), 상태 클래스별 응답, 응답 시간(평균, p95, p99, 최대), 문서 읽기와 쓰기, 열린 데이터베이스와 파일, 실행 중, 대기 중, 충돌한 복제(<code>couchdb.couch_replicator.jobs.crashed</code>), 유형별 활성 작업, Erlang 메모리와 실행 큐.</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>클러스터 REST API(포트 8091)를 “Read-Only Admin” 계정으로 읽어요.</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>메트릭: 클러스터 RAM과 디스크(합계, 사용량, 쿼터), 활성 노드, 균형. 노드별: CPU, 메모리, 작업, 아이템. 버킷별: 초당 작업, 아이템, 메모리, 디스크, 사용한 RAM 쿼터(<code>couchbase.by_bucket.quota_percent_used</code>). 노드마다 <code>couchbase.node.health</code> 점검이 하나씩 있어요. 클러스터에서 빠졌거나 비정상이면 심각, 워밍업 중이면 경고예요.</p>
+<h2 id="monitor-templates">모니터 템플릿<a class="anchor" href="#monitor-templates" aria-hidden="true">#</a></h2>
+<p>카탈로그의 <strong>데이터베이스</strong>, <strong>메시지 큐</strong>, <strong>검색</strong> 계열: 접속 불가, 복제 중단 또는 지연, 연결 포화 임박, Redis 메모리 가득 참 임박, Redis 영속성 실패, RabbitMQ 큐 증가, RabbitMQ 노드 알람, OpenSearch 클러스터 성능 저하, JVM 힙 포화, 디스크 워터마크 도달, 쓰기 거부. 그리고 PgBouncer 대기 클라이언트와 대기 시간 초과, ProxySQL이 차단한 MySQL 서버, ClickHouse 파트 과다, ClickHouse 읽기 전용 레플리카, CouchDB 복제 실패, Couchbase 노드 다운, Couchbase 버킷 가득 참 임박.</p><p class="updated">업데이트: 2026년 11월 20일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/integrations/"><small>이전</small>시스템, 웹, 메일</a><a href="/ko/docs/snmp/" style="text-align:right"><small>다음</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

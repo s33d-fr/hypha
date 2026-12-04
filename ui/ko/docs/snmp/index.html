@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNMP로 네트워크 장비 모니터링하기 · HYPHA</title>
+<meta name="description" content="HYPHA 에이전트로 SNMP v1, v2c, v3를 통해 스위치, 라우터, NAS, 프린터, UPS를 모니터링해요. 장비에는 아무것도 설치하지 않아요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/snmp/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/snmp/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/snmp/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/snmp/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/snmp/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/snmp/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/snmp/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/snmp/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/snmp/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/snmp/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/snmp/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/snmp/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/snmp/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/snmp/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/snmp/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/snmp/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/snmp/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/snmp/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/snmp/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/snmp/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/snmp/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/snmp/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/snmp/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/snmp/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="SNMP로 네트워크 장비 모니터링하기">
+<meta property="og:description" content="HYPHA 에이전트로 SNMP v1, v2c, v3를 통해 스위치, 라우터, NAS, 프린터, UPS를 모니터링해요. 장비에는 아무것도 설치하지 않아요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/snmp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "SNMP로 네트워크 장비 모니터링하기", "item": "https://hypha.s33d.fr/ko/docs/snmp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/snmp/" lang="fr">Français</option><option value="/en/docs/snmp/" lang="en">English</option><option value="/es/docs/snmp/" lang="es">Español</option><option value="/de/docs/snmp/" lang="de">Deutsch</option><option value="/it/docs/snmp/" lang="it">Italiano</option><option value="/pt/docs/snmp/" lang="pt">Português</option><option value="/pl/docs/snmp/" lang="pl">Polski</option><option value="/el/docs/snmp/" lang="el">Ελληνικά</option><option value="/ar/docs/snmp/" lang="ar">العربية</option><option value="/zh/docs/snmp/" lang="zh">中文</option><option value="/nl/docs/snmp/" lang="nl">Nederlands</option><option value="/sv/docs/snmp/" lang="sv">Svenska</option><option value="/nb/docs/snmp/" lang="nb">Norsk</option><option value="/cs/docs/snmp/" lang="cs">Čeština</option><option value="/hu/docs/snmp/" lang="hu">Magyar</option><option value="/ro/docs/snmp/" lang="ro">Română</option><option value="/sk/docs/snmp/" lang="sk">Slovenčina</option><option value="/hr/docs/snmp/" lang="hr">Hrvatski</option><option value="/sl/docs/snmp/" lang="sl">Slovenščina</option><option value="/tr/docs/snmp/" lang="tr">Türkçe</option><option value="/ja/docs/snmp/" lang="ja">日本語</option><option value="/ko/docs/snmp/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/" aria-current="page">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>SNMP로 네트워크 장비 모니터링하기</h1><p class="lead">에이전트가 네트워크 안의 장비에 질의해서 완전한 호스트로 게시해요. SNMP 비밀 값은 에이전트 밖으로 나가지 않아요.</p><h2 id="declare-a-device">장비 선언하기<a class="anchor" href="#declare-a-device" aria-hidden="true">#</a></h2>
+<p>장비에 닿는 에이전트의 설정에 써요. <code>conf.d/20-snmp.yaml</code> 파일(모드 600)이 좋아요.</p>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    # SNMP v2c
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+    # SNMP v3, authentication and encryption
+    - name: backup-nas
+      address: 192.0.2.20
+      version: 3
+      user: hypha
+      level: authPriv
+      auth_protocol: sha        # md5, sha, sha224, sha256, sha384, sha512
+      auth_key: &quot;…&quot;             # 8 characters at least
+      priv_protocol: aes        # des, aes, aes192, aes256, aes192c, aes256c
+      priv_key: &quot;…&quot;
+      profile: auto</code></pre>
+<p>장비별 그 밖의 설정: <code>port</code>(161), <code>timeout</code>(5초), <code>retries</code>, <code>context</code>, <code>interfaces_exclude</code>(패턴), <code>interface_down</code>.</p>
+<p>권장 사항:</p>
+<ul><li><code>authPriv</code>를 쓰는 SNMPv3를 고르고, 에이전트 주소로만 제한한 읽기 전용 계정을 쓰세요.</li><li>SNMP를 켜기 전에 장비의 <code>public</code> 커뮤니티를 끄세요.</li><li><code>sudo hypha-agent check-config</code>로 확인한 다음 에이전트를 다시 시작하세요.</li></ul>
+<h2 id="profiles">프로파일<a class="anchor" href="#profiles" aria-hidden="true">#</a></h2>
+<p><code>profile: auto</code>는 <code>sysObjectID</code>를 읽고 프로파일을 골라요.</p>
+<div class="table"><table><thead><tr><th>프로파일</th><th>추가되는 항목</th></tr></thead><tbody><tr><td><code>generic</code></td><td>MIB-II, IF-MIB, HOST-RESOURCES-MIB: 인터페이스, CPU, 메모리, 스토리지</td></tr><tr><td><code>mikrotik</code></td><td>RouterOS의 CPU, 온도, 팬, 전원 공급 장치</td></tr><tr><td><code>synology</code></td><td>디스크, 볼륨, RAID 상태</td></tr><tr><td>ASUSTOR(자동 감지)</td><td>온도, 팬, 디스크 상태와 온도, 볼륨 상태와 사용량. 점검 <code>snmp.disk.health</code>와 <code>snmp.volume.health</code></td></tr><tr><td><code>printer</code></td><td>프린터 상태와 소모품 잔량</td></tr><tr><td><code>ups</code></td><td>UPS-MIB: 배터리 충전량, 사용 가능 시간, 출력 부하</td></tr></tbody></table></div>
+<h2 id="metrics-and-checks">메트릭과 점검<a class="anchor" href="#metrics-and-checks" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>메트릭</th><th>단위</th></tr></thead><tbody><tr><td><code>snmp.ifBandwidthIn</code>, <code>.ifBandwidthOut</code></td><td>초당 바이트</td></tr><tr><td><code>snmp.ifBandwidthInUsage</code>, <code>.OutUsage</code></td><td>인터페이스 속도 대비 퍼센트</td></tr><tr><td><code>snmp.ifInErrors</code>, <code>.ifOutErrors</code>, <code>.ifInDiscards</code>, <code>.ifOutDiscards</code></td><td>초당 패킷</td></tr><tr><td><code>snmp.ifOperStatus</code>, <code>snmp.ifAdminStatus</code></td><td>상태</td></tr><tr><td><code>snmp.cpu.usage</code>, <code>snmp.memory.usage</code>, <code>snmp.storage.usage</code></td><td>퍼센트</td></tr><tr><td><code>snmp.temperature</code>, <code>snmp.fan.speed</code>, <code>snmp.psu.status</code></td><td>도, RPM, 상태</td></tr><tr><td><code>snmp.ups.battery.charge</code>, <code>.runtime</code>, <code>.load</code></td><td>퍼센트, 초</td></tr><tr><td><code>snmp.sysUpTimeInstance</code>, <code>snmp.poll.duration</code></td><td>초, 밀리초</td></tr></tbody></table></div>
+<p>점검:</p>
+<ul><li><code>snmp.can_poll</code>: 장비가 응답하지 않으면 심각이 돼요.</li><li><code>snmp.interface.status</code>: 관리상 켜져 있는데 다운된 인터페이스에서 심각이 돼요. <code>interface_down: seen</code>(기본값)에서는 이미 켜진 적이 있는 인터페이스만 대상이에요. 비어 있는 스위치 포트는 OK로 남아요. <code>always</code>로 하면 켜져 있는 모든 인터페이스에 이 규칙을 적용해요.</li></ul>
+<h2 id="traps">트랩<a class="anchor" href="#traps" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  traps: {enabled: true, listen: &quot;0.0.0.0:162&quot;, community: readonly}</code></pre>
+<p>받은 v1 또는 v2c 트랩은 각각 이벤트(<code>source:snmp type:snmp_trap</code>)가 돼요. 분당 최대 60개예요. “이벤트” 모니터로 이 이벤트에 경보를 걸 수 있어요.</p>
+<h2 id="in-the-interface">화면에서<a class="anchor" href="#in-the-interface" aria-hidden="true">#</a></h2>
+<ul><li><strong>인프라</strong>에서는 유형(서버 또는 네트워크 장비)으로 거를 수 있어요. 장비 페이지에는 장비의 ID와 인터페이스 표가 나와요. 이름, 별칭, 상태, 속도, 처리량, 오류를 작은 그래프와 함께 볼 수 있어요.</li><li><strong>설정 › 장비</strong>에는 감지된 장비, 그 장비에 질의하는 에이전트, 마지막 접속이 나열돼요.</li><li>네트워크 맵에서는 장비가 노드로 표시돼요.</li></ul>
+<p>카탈로그 템플릿(<strong>네트워크</strong> 계열): 네트워크 인터페이스 다운, 장비 접속 불가.</p><p class="updated">업데이트: 2026년 11월 19일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/databases/"><small>이전</small>데이터베이스</a><a href="/ko/docs/cloud/" style="text-align:right"><small>다음</small>클라우드</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

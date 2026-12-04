@@ -98,7 +98,7 @@ func ParseSums(data []byte) (map[string]string, error) {
 // AssetName rend le nom du binaire publié pour une plateforme (contrat § 5).
 func AssetName(goos, goarch string) (string, error) {
 	switch goos + "/" + goarch {
-	case "linux/amd64", "linux/arm64":
+	case "linux/amd64", "linux/arm64", "darwin/amd64", "darwin/arm64":
 		return "hypha-agent-" + goos + "-" + goarch, nil
 	case "windows/amd64":
 		return "hypha-agent-windows-amd64.exe", nil

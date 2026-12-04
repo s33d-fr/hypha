@@ -63,7 +63,7 @@ class SubscriptionIn(BaseModel):
     endpoint: str = Field(min_length=10, max_length=1000)
     keys: Keys
     label: str = Field("", max_length=100)
-    lang: str = Field("fr", pattern="^(fr|en|es|de|it|pt|pl|el|ar|zh)$")
+    lang: str = Field("fr", pattern="^(fr|en|es|de|it|pt|pl|el|ar|zh|nl|sv|nb|cs|hu|ro|sk|hr|sl|tr|ja|ko)$")
 
 
 @router.post("/push/subscriptions")
@@ -140,7 +140,19 @@ async def test_device(sub_id: int, p: Principal = Depends(any_user)):
             "pl": "Jeśli to widzisz, alerty HYPHA będą docierać na to urządzenie.",
             "el": "Αν διαβάζετε αυτό, οι ειδοποιήσεις του HYPHA θα φτάνουν σε αυτή τη συσκευή.",
             "ar": "إذا كنت تقرأ هذه الرسالة، فستصل تنبيهات HYPHA إلى هذا الجهاز.",
-            "zh": "如果您能看到这条消息，HYPHA 的告警将发送到此设备。"}
+            "zh": "如果您能看到这条消息，HYPHA 的告警将发送到此设备。",
+            "nl": "Als je dit leest, komen de alarmen van HYPHA aan op dit apparaat.",
+            "sv": "Om du läser detta kommer HYPHA:s larm fram till den här enheten.",
+            "nb": "Hvis du leser dette, kommer alarmene fra HYPHA fram til denne enheten.",
+            "cs": "Pokud tohle čtete, výstrahy z HYPHA budou chodit na toto zařízení.",
+            "hu": "Ha ezt olvasod, a HYPHA riasztásai ezen az eszközön fognak megérkezni.",
+            "ro": "Dacă citești asta, alertele HYPHA vor ajunge pe acest dispozitiv.",
+            "sk": "Ak toto čítate, výstrahy z HYPHA budú prichádzať na toto zariadenie.",
+            "hr": "Ako ovo čitate, alarmi iz HYPHA stizat će na ovaj uređaj.",
+            "sl": "Če to berete, bodo alarmi HYPHA prihajali na to napravo.",
+            "tr": "Bunu okuyorsanız HYPHA alarmları bu cihaza ulaşacak demektir.",
+            "ja": "これが読めていれば、HYPHA のアラートはこのデバイスに届きます。",
+            "ko": "이 글이 보이면 HYPHA 경보가 이 기기로 도착할 거예요."}
     notice = notify.Notice({"id": 0, "kind": "push", "name": "", "config": {}}, {"id": 0, "name": "", "type": "test"},
                            "*", "OK", None, None, text.get(lang, text["fr"]), s.public_url, kind="test")
     async with notify.make_client() as client:

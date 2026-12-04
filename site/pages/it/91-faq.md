@@ -23,17 +23,17 @@ HYPHA copre monitoraggio dell’infrastruttura, log, tracce, test sintetici, avv
 
 ### In quali lingue?
 
-L’interfaccia, la documentazione e le spiegazioni dei guasti esistono in francese e in inglese.
+L’interfaccia, la documentazione e le spiegazioni dei guasti esistono in 22 lingue.
 
 ## Prezzi e formule
 
 ### HYPHA è gratuito?
 
-Sì, in due modi: la formula **Libre** (il software sul tuo server, senza limiti) e la formula **Découverte** (ospitata da S33D, 5 host, senza carta di credito). La formula **Pro** costa 2 € IVA esclusa per host al mese, o 1,50 € con formula annuale. Vedi i [prezzi](/it/pricing/).
+Sì, in due modi: la formula **Libre** (il software sul tuo server, senza limiti) e la formula **Découverte** (ospitata da S33D, 5 host, senza carta di credito). La formula **Pro** costa 2 € IVA esclusa per host al mese, o 1,50 € con formula annuale. Vedi i [prezzi](/it/pricing/).
 
 ### Come vengono contati gli host?
 
-Sul consumo effettivo, a ore, nel mese, non sul picco. Un server attivo dieci giorni su trenta conta come un terzo di host-mese. Un dispositivo SNMP o una risorsa cloud letta da un connettore costa 0,50 € IVA esclusa al mese su Pro.
+Sul consumo effettivo, a ore, nel mese, non sul picco. Un server attivo dieci giorni su trenta conta come un terzo di host-mese. Un dispositivo SNMP o una risorsa cloud letta da un connettore costa 0,50 € IVA esclusa al mese su Pro.
 
 ### Cosa succede quando raggiungo un limite di Découverte?
 

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="sv" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nätverksenheter via SNMP · HYPHA</title>
+<meta name="description" content="Övervaka switchar, routrar, NAS, skrivare och UPS via SNMP v1, v2c och v3 från en HYPHA-agent, utan att installera något på enheten.">
+<link rel="canonical" href="https://hypha.s33d.fr/sv/docs/snmp/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/snmp/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/snmp/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/snmp/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/snmp/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/snmp/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/snmp/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/snmp/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/snmp/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/snmp/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/snmp/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/snmp/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/snmp/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/snmp/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/snmp/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/snmp/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/snmp/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/snmp/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/snmp/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/snmp/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/snmp/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/snmp/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/snmp/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/snmp/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Nätverksenheter via SNMP">
+<meta property="og:description" content="Övervaka switchar, routrar, NAS, skrivare och UPS via SNMP v1, v2c och v3 från en HYPHA-agent, utan att installera något på enheten.">
+<meta property="og:url" content="https://hypha.s33d.fr/sv/docs/snmp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentation", "item": "https://hypha.s33d.fr/sv/docs/"}, {"@type": "ListItem", "position": 2, "name": "Nätverksenheter via SNMP", "item": "https://hypha.s33d.fr/sv/docs/snmp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Gå till innehållet</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/sv/docs/" aria-current="page">Dokumentation</a><a href="/sv/pricing/">Priser</a><a href="/sv/faq/" class="hide-sm">Vanliga frågor</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">SV</span><select data-langues aria-label="Språk"><option value="/docs/snmp/" lang="fr">Français</option><option value="/en/docs/snmp/" lang="en">English</option><option value="/es/docs/snmp/" lang="es">Español</option><option value="/de/docs/snmp/" lang="de">Deutsch</option><option value="/it/docs/snmp/" lang="it">Italiano</option><option value="/pt/docs/snmp/" lang="pt">Português</option><option value="/pl/docs/snmp/" lang="pl">Polski</option><option value="/el/docs/snmp/" lang="el">Ελληνικά</option><option value="/ar/docs/snmp/" lang="ar">العربية</option><option value="/zh/docs/snmp/" lang="zh">中文</option><option value="/nl/docs/snmp/" lang="nl">Nederlands</option><option value="/sv/docs/snmp/" lang="sv" selected>Svenska</option><option value="/nb/docs/snmp/" lang="nb">Norsk</option><option value="/cs/docs/snmp/" lang="cs">Čeština</option><option value="/hu/docs/snmp/" lang="hu">Magyar</option><option value="/ro/docs/snmp/" lang="ro">Română</option><option value="/sk/docs/snmp/" lang="sk">Slovenčina</option><option value="/hr/docs/snmp/" lang="hr">Hrvatski</option><option value="/sl/docs/snmp/" lang="sl">Slovenščina</option><option value="/tr/docs/snmp/" lang="tr">Türkçe</option><option value="/ja/docs/snmp/" lang="ja">日本語</option><option value="/ko/docs/snmp/" lang="ko">한국어</option></select></label><a class="btn" href="/">Logga in</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Innehåll i dokumentationen</summary><h2>Kom igång</h2><ul><li><a href="/sv/docs/">Översikt</a></li><li><a href="/sv/docs/getting-started/">Kom igång</a></li><li><a href="/sv/docs/videos/">Videor</a></li></ul><h2>Installera agenten</h2><ul><li><a href="/sv/docs/agent-linux/">Linux</a></li><li><a href="/sv/docs/agent-windows/">Windows</a></li><li><a href="/sv/docs/agent-docker/">Docker</a></li><li><a href="/sv/docs/kubernetes/">Kubernetes</a></li><li><a href="/sv/docs/configuration/">Agentkonfiguration</a></li><li><a href="/sv/docs/fleet/">Serverpark och uppdateringar</a></li></ul><h2>Integrationer</h2><ul><li><a href="/sv/docs/integrations/">System, webb och e-post</a></li><li><a href="/sv/docs/databases/">Databaser</a></li><li><a href="/sv/docs/snmp/" aria-current="page">SNMP</a></li><li><a href="/sv/docs/cloud/">Moln</a></li><li><a href="/sv/docs/virtualization/">Virtualisering</a></li><li><a href="/sv/docs/generic-collection/">OpenMetrics, plugin, syslog</a></li><li><a href="/sv/docs/syslog-devices/">Enheter (syslog)</a></li><li><a href="/sv/docs/applications-and-services/">Applikationer och tjänster</a></li><li><a href="/sv/docs/prometheus-software/">Prometheus-programvara</a></li><li><a href="/sv/docs/windows/">Windows</a></li><li><a href="/sv/docs/ai-and-gpu/">AI och GPU</a></li><li><a href="/sv/docs/ci-forges-and-business-apps/">CI, forger och affärsapplikationer</a></li><li><a href="/sv/docs/self-hosted-apps/">Egendriftade appar</a></li><li><a href="/sv/docs/network-storage-backups/">Nätverk, lagring och säkerhetskopior</a></li><li><a href="/sv/docs/boxes-and-defense/">Routrar och försvar</a></li></ul><h2>Observera</h2><ul><li><a href="/sv/docs/metrics/">Mätvärden och instrumentpaneler</a></li><li><a href="/sv/docs/logs/">Loggar</a></li><li><a href="/sv/docs/traces/">Spårningar och OpenTelemetry</a></li><li><a href="/sv/docs/synthetics/">Syntetiska tester</a></li></ul><h2>Larma och agera</h2><ul><li><a href="/sv/docs/monitors/">Övervakare</a></li><li><a href="/sv/docs/alerts-and-channels/">Larm och kanaler</a></li><li><a href="/sv/docs/downtimes/">Driftstopp</a></li><li><a href="/sv/docs/incidents/">Incidenter</a></li><li><a href="/sv/docs/slos/">SLO</a></li><li><a href="/sv/docs/status-pages/">Statussidor</a></li><li><a href="/sv/docs/explain-and-repair/">Förklara och reparera</a></li><li><a href="/sv/docs/mobile-app/">Mobilapp</a></li></ul><h2>Administrera</h2><ul><li><a href="/sv/docs/accounts-and-roles/">Konton och roller</a></li><li><a href="/sv/docs/plans-and-billing/">Planer och fakturering</a></li><li><a href="/sv/docs/api/">API</a></li><li><a href="/sv/docs/self-hosting/">Egen drift</a></li><li><a href="/sv/docs/security/">Säkerhet</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/sv/docs/">Dokumentation</a> › Integrationer</div><h1>Nätverksenheter via SNMP</h1><p class="lead">En agent frågar enheterna i sitt nätverk och publicerar dem som fullvärdiga värdar. SNMP-hemligheter lämnar aldrig agenten.</p><h2 id="deklarera-en-enhet"><span id="declare-a-device" aria-hidden="true"></span>Deklarera en enhet<a class="anchor" href="#deklarera-en-enhet" aria-hidden="true">#</a></h2>
+<p>I konfigurationen för en agent som når enheten, helst en fil <code>conf.d/20-snmp.yaml</code> (läge 600):</p>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    # SNMP v2c
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+    # SNMP v3, authentication and encryption
+    - name: backup-nas
+      address: 192.0.2.20
+      version: 3
+      user: hypha
+      level: authPriv
+      auth_protocol: sha        # md5, sha, sha224, sha256, sha384, sha512
+      auth_key: &quot;…&quot;             # 8 characters at least
+      priv_protocol: aes        # des, aes, aes192, aes256, aes192c, aes256c
+      priv_key: &quot;…&quot;
+      profile: auto</code></pre>
+<p>Övriga inställningar per enhet: <code>port</code> (161), <code>timeout</code> (5 s), <code>retries</code>, <code>context</code>, <code>interfaces_exclude</code> (mönster), <code>interface_down</code>.</p>
+<p>Råd:</p>
+<ul><li>föredra SNMPv3 med <code>authPriv</code>, med ett skrivskyddat konto begränsat till agentens adress;</li><li>stäng av enhetens community <code>public</code> innan du slår på SNMP;</li><li>kontrollera med <code>sudo hypha-agent check-config</code> och starta sedan om agenten.</li></ul>
+<h2 id="profiler"><span id="profiles" aria-hidden="true"></span>Profiler<a class="anchor" href="#profiler" aria-hidden="true">#</a></h2>
+<p><code>profile: auto</code> läser <code>sysObjectID</code> och väljer profil:</p>
+<div class="table"><table><thead><tr><th>Profil</th><th>Vad den lägger till</th></tr></thead><tbody><tr><td><code>generic</code></td><td>MIB-II, IF-MIB, HOST-RESOURCES-MIB: gränssnitt, CPU, minne, lagring</td></tr><tr><td><code>mikrotik</code></td><td>CPU, temperaturer, fläktar och nätaggregat i RouterOS</td></tr><tr><td><code>synology</code></td><td>tillstånd för diskar, volymer och RAID</td></tr><tr><td>ASUSTOR (upptäcks)</td><td>temperaturer, fläktar, tillstånd och temperatur för diskar, tillstånd och användning för volymer; kontrollerna <code>snmp.disk.health</code> och <code>snmp.volume.health</code></td></tr><tr><td><code>printer</code></td><td>skrivarens tillstånd och nivåer för förbrukningsmaterial</td></tr><tr><td><code>ups</code></td><td>UPS-MIB: batteriladdning, drifttid, utgångsbelastning</td></tr></tbody></table></div>
+<h2 id="matvarden-och-kontroller"><span id="metrics-and-checks" aria-hidden="true"></span>Mätvärden och kontroller<a class="anchor" href="#matvarden-och-kontroller" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Mätvärde</th><th>Enhet</th></tr></thead><tbody><tr><td><code>snmp.ifBandwidthIn</code>, <code>.ifBandwidthOut</code></td><td>byte per sekund</td></tr><tr><td><code>snmp.ifBandwidthInUsage</code>, <code>.OutUsage</code></td><td>procent av gränssnittets hastighet</td></tr><tr><td><code>snmp.ifInErrors</code>, <code>.ifOutErrors</code>, <code>.ifInDiscards</code>, <code>.ifOutDiscards</code></td><td>paket per sekund</td></tr><tr><td><code>snmp.ifOperStatus</code>, <code>snmp.ifAdminStatus</code></td><td>tillstånd</td></tr><tr><td><code>snmp.cpu.usage</code>, <code>snmp.memory.usage</code>, <code>snmp.storage.usage</code></td><td>procent</td></tr><tr><td><code>snmp.temperature</code>, <code>snmp.fan.speed</code>, <code>snmp.psu.status</code></td><td>grader, varv per minut, tillstånd</td></tr><tr><td><code>snmp.ups.battery.charge</code>, <code>.runtime</code>, <code>.load</code></td><td>procent, sekunder</td></tr><tr><td><code>snmp.sysUpTimeInstance</code>, <code>snmp.poll.duration</code></td><td>sekunder, millisekunder</td></tr></tbody></table></div>
+<p>Kontroller:</p>
+<ul><li><code>snmp.can_poll</code>: kritisk när enheten slutar svara;</li><li><code>snmp.interface.status</code>: kritisk för ett gränssnitt som är administrativt uppe men nere. Med <code>interface_down: seen</code> (standard) räknas bara ett gränssnitt som redan setts uppe: en ledig switchport förblir OK. <code>always</code> tillämpar regeln på varje gränssnitt som är uppe.</li></ul>
+<h2 id="traps">Traps<a class="anchor" href="#traps" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  traps: {enabled: true, listen: &quot;0.0.0.0:162&quot;, community: readonly}</code></pre>
+<p>Varje mottagen v1- eller v2c-trap blir en händelse (<code>source:snmp type:snmp_trap</code>), högst 60 per minut. En övervakare av typen ”händelse” kan larma på dem.</p>
+<h2 id="i-granssnittet"><span id="in-the-interface" aria-hidden="true"></span>I gränssnittet<a class="anchor" href="#i-granssnittet" aria-hidden="true">#</a></h2>
+<ul><li><strong>Infrastruktur</strong> filtrerar efter typ (servrar eller nätverksenheter). En enhets sida visar dess identitet och dess gränssnitt som en tabell: namn, alias, tillstånd, hastighet, genomströmning, fel, med små diagram.</li><li><strong>Inställningar › Enheter</strong> listar de enheter som setts, agenten som frågar dem och deras senaste kontakt.</li><li>Nätverkskartan visar enheter som noder.</li></ul>
+<p>Mallar i katalogen (familjen <strong>Nätverk</strong>): nätverksgränssnitt nere, enhet onåbar.</p><p class="updated">Uppdaterad: 19 november 2026</p><nav class="pager" aria-label="pages"><a href="/sv/docs/databases/"><small>Föregående</small>Databaser</a><a href="/sv/docs/cloud/" style="text-align:right"><small>Nästa</small>Moln</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, en produkt från S33D. Hostad tjänst i Frankrike, på S33D:s egen infrastruktur.</span><a href="/sv/docs/" aria-current="page">Dokumentation</a><a href="/sv/pricing/">Priser</a><a href="/sv/faq/">Vanliga frågor</a><a href="/sv/legal-notice/">Juridisk information</a><a href="/sv/terms/">Försäljningsvillkor</a><a href="/sv/privacy/">Integritet</a><a href="#" data-s33d-cookies hidden>Cookies</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopiera",d="Kopierat";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

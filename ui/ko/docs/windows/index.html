@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows: 이벤트 로그, 카운터, WMI, Active Directory, DNS · HYPHA</title>
+<meta name="description" content="HYPHA로 Windows와 Windows Server를 모니터링해요. 채널, 수준, 소스, 이벤트 ID로 거른 이벤트 로그, 원하는 성능 카운터와 WMI 쿼리, Active Directory 도메인 컨트롤러, Microsoft DNS 서버를 다뤄요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/windows/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/windows/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/windows/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/windows/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/windows/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/windows/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/windows/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/windows/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/windows/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/windows/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/windows/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/windows/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/windows/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/windows/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/windows/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/windows/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/windows/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/windows/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/windows/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/windows/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/windows/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/windows/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/windows/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/windows/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Windows: 이벤트 로그, 카운터, WMI, Active Directory, DNS">
+<meta property="og:description" content="HYPHA로 Windows와 Windows Server를 모니터링해요. 채널, 수준, 소스, 이벤트 ID로 거른 이벤트 로그, 원하는 성능 카운터와 WMI 쿼리, Active Directory 도메인 컨트롤러, Microsoft DNS 서버를 다뤄요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/windows/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "Windows: 이벤트 로그, 카운터, WMI, Active Directory, DNS", "item": "https://hypha.s33d.fr/ko/docs/windows/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/windows/" lang="fr">Français</option><option value="/en/docs/windows/" lang="en">English</option><option value="/es/docs/windows/" lang="es">Español</option><option value="/de/docs/windows/" lang="de">Deutsch</option><option value="/it/docs/windows/" lang="it">Italiano</option><option value="/pt/docs/windows/" lang="pt">Português</option><option value="/pl/docs/windows/" lang="pl">Polski</option><option value="/el/docs/windows/" lang="el">Ελληνικά</option><option value="/ar/docs/windows/" lang="ar">العربية</option><option value="/zh/docs/windows/" lang="zh">中文</option><option value="/nl/docs/windows/" lang="nl">Nederlands</option><option value="/sv/docs/windows/" lang="sv">Svenska</option><option value="/nb/docs/windows/" lang="nb">Norsk</option><option value="/cs/docs/windows/" lang="cs">Čeština</option><option value="/hu/docs/windows/" lang="hu">Magyar</option><option value="/ro/docs/windows/" lang="ro">Română</option><option value="/sk/docs/windows/" lang="sk">Slovenčina</option><option value="/hr/docs/windows/" lang="hr">Hrvatski</option><option value="/sl/docs/windows/" lang="sl">Slovenščina</option><option value="/tr/docs/windows/" lang="tr">Türkçe</option><option value="/ja/docs/windows/" lang="ja">日本語</option><option value="/ko/docs/windows/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/" aria-current="page">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>Windows: 이벤트 로그, 카운터, WMI, Active Directory, DNS</h1><p class="lead">직접 고른 이벤트 로그, 소프트웨어별 카운터와 WMI 클래스, 그리고 기본으로 감시되는 두 가지 Windows Server 역할(Active Directory와 DNS)이에요.</p><p>Windows 에이전트(<a href="/ko/docs/agent-windows/">설치</a>)는 시스템 계정의 서비스로 실행돼요. Security를 포함한 모든 로그와 호스트의 성능 카운터를 읽을 수 있어요. 아래 내용은 모두 읽기 전용이에요.</p>
+<h2 id="event-logs">이벤트 로그<a class="anchor" href="#event-logs" aria-hidden="true">#</a></h2>
+<p>기본적으로 에이전트는 <strong>System</strong> 로그와 <strong>Application</strong> 로그를 보내요. <code>logs.windows_eventlog</code> 목록에는 채널 이름이나 필터가 있는 객체를 넣을 수 있어요.</p>
+<pre><code class="language-yaml">logs:
+  windows_eventlog:
+    - System
+    - channel: Application
+      exclude_providers: [&quot;Microsoft-Windows-Security-SPP&quot;]   # sources left out (glob patterns)
+    - channel: Security
+      event_ids: [4625, 4740, &quot;4720-4726&quot;, 4728, 4732, 4756]  # IDs or ranges
+      service: windows-security                                # instead of the source name
+      tags: {role: dc}
+    - channel: Microsoft-Windows-TaskScheduler/Operational
+      levels: [critical, error, warning]</code></pre>
+<div class="table"><table><thead><tr><th>설정</th><th>효과</th></tr></thead><tbody><tr><td><code>levels</code></td><td><code>critical</code>, <code>error</code>, <code>warning</code>, <code>information</code>, <code>verbose</code>, <code>audit_success</code>, <code>audit_failure</code>. 비어 있으면 전부</td></tr><tr><td><code>event_ids</code>, <code>exclude_event_ids</code></td><td>남기거나 제외할 ID(<code>4625</code>) 또는 범위(<code>4624-4634</code>)</td></tr><tr><td><code>local_event_ids</code></td><td>에이전트가 자체 점검(호스트 방어)을 위해 읽는 ID. 전송되지는 않아요. 이 목록을 설정했다면 <code>event_ids</code>에도 함께 넣으세요</td></tr><tr><td><code>providers</code>, <code>exclude_providers</code></td><td>남기거나 제외할 소스(프로바이더). 대소문자를 구분하지 않고 <code>*</code>와 <code>?</code> 패턴을 쓸 수 있어요</td></tr><tr><td><code>service</code></td><td>이 채널의 줄에 붙는 HYPHA 서비스(기본값은 소스 이름)</td></tr><tr><td><code>tags</code></td><td>이 채널의 줄에 추가하는 태그</td></tr></tbody></table></div>
+<p>목록에 <code>Security</code> 항목이 없으면 에이전트는 <a href="/ko/docs/boxes-and-defense/">호스트 방어</a>를 위해 그 채널의 이벤트 4624와 4625를 기본으로 읽어요. 읽기는 호스트에서만 이뤄지고, 이 줄들은 전송되지 않아요. 목록에 <code>Security</code> 항목이 있으면 그 필터와 함께 우선 적용돼요.</p>
+<p>남긴 수준과 ID는 Windows에 보내는 XPath 쿼리에 들어가요. 도메인 컨트롤러의 Security 로그를 통째로 읽지는 않아요. 필터로 제외된 이벤트는 전송되지 않지만 읽기 위치는 앞으로 나아가요. 다시 시작한 뒤에 같은 이벤트를 다시 읽지 않아요. Security 이벤트는 수준 0에 있어요. <code>information</code>이 아니라 <code>audit_success</code>와 <code>audit_failure</code>로 거르세요. 이름이 있는 채널(<code>…/Operational</code>, <code>…/Admin</code>)도 다른 채널처럼 읽혀요. 목록은 <code>wevtutil el</code>로 볼 수 있어요.</p>
+<p>각 줄에는 <code>eventlog</code> 소스와 다음 속성이 붙어요. <code>@eventlog.channel</code>, <code>.event_id</code>, <code>.provider</code>, <code>.record_id</code>, <code>.level</code>(0에서 5), <code>.level_name</code>(위 <code>levels</code>의 이름), <code>.audit</code>(<code>success</code> 또는 <code>failure</code>), <code>.task</code>, <code>.opcode</code>, <code>.keywords</code>, Windows가 자기 언어로 표시하는 레이블(<code>.level_text</code>, <code>.task_text</code>, <code>.opcode_text</code>, <code>.keywords_text</code>), <code>.user_sid</code>, <code>.pid</code>, <code>.computer</code>, 그리고 이벤트 데이터(<code>@eventlog.data.TargetUserName</code> 등)예요. 검색 예: <code>source:eventlog @eventlog.event_id:4625</code>.</p>
+<p><code>windows.eventlog.events</code> 메트릭은 수집한 이벤트를 채널(<code>channel</code>)과 상태(<code>status</code>)별로 세요. 모니터 템플릿(카탈로그의 <strong>Windows</strong> 패밀리): 심각한 Windows 이벤트, 예기치 않은 종료(6008), 로그온 실패(4625, Security 채널을 추가해야 해요), 잠긴 계정(4740), 로그별 오류. 바로 쓸 수 있는 대시보드: &quot;Journaux d'événements Windows&quot;.</p>
+<h2 id="performance-counters">성능 카운터<a class="anchor" href="#performance-counters" aria-hidden="true">#</a></h2>
+<p>소프트웨어별 카운터를 <code>integrations.perf_counters</code>에서 원하는 대로 고를 수 있어요. 소프트웨어 하나에 한 세트이고, 함께 읽혀요.</p>
+<pre><code class="language-yaml">integrations:
+  perf_counters:
+    - name: sql-locks                    # instance_name tag
+      namespace: sqlserver               # metric prefix (default: the name)
+      interval: 30s                      # 10 s to 1 h
+      timeout: 10s
+      max_series: 500
+      counters:
+        - path: &#x27;\SQLServer:Locks(_Total)\Lock Waits/sec&#x27;
+          metric: locks.waits            # → sqlserver.locks.waits
+          unit: operation_per_second
+        - path: &#x27;\PhysicalDisk(*)\Avg. Disk sec/Read&#x27;
+          instance_tag: disk             # one series per instance, tagged disk
+          exclude_instances: [_Total]</code></pre>
+<p>경로에는 Windows의 언어와 상관없이 개체와 카운터의 <strong>영어 이름</strong>을 써요(PowerShell은 번역된 이름을 보여 줘요). 영어 이름 목록은 <code>(Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib\009&#x27;).Counter</code>로 가져올 수 있어요. <code>(*)</code>는 모든 인스턴스를 읽어요(인스턴스마다 시리즈 하나이고, <code>instances</code>와 <code>exclude_instances</code>의 글로브 패턴으로 걸러요). 이름이 있는 인스턴스(<code>(_Total)</code>)는 시리즈 하나가 돼요. <code>metric</code>을 생략하면 이름은 카운터에서 정해져요. <code>% Processor Time</code>은 <code>processor_time_pct</code>, <code>Lock Waits/sec</code>는 <code>lock_waits_per_s</code>예요. &quot;/sec&quot; 카운터는 이미 비율이에요.</p>
+<p>안전장치: <code>max_series</code>를 넘는 시리즈는 버려져요. <code>timeout</code>을 넘는 읽기는 중단되고, 그 읽기가 돌아올 때까지 다른 읽기는 시작되지 않아요. <code>perf_counters.can_collect</code> 점검은 호스트에 없는 카운터가 있거나 시리즈가 버려지면 경고, 아무것도 읽을 수 없으면 심각 상태가 돼요. 읽기 메트릭: <code>perf_counters.series</code>, <code>.series.dropped</code>, <code>.duration</code>.</p>
+<h2 id="wmi"><span id="wmi-queries" aria-hidden="true"></span>WMI 쿼리<a class="anchor" href="#wmi" aria-hidden="true">#</a></h2>
+<p>카운터로는 알 수 없는 것(상태, 크기, 소프트웨어별 클래스)은 <code>integrations.wmi</code>로 읽기 전용 WQL 쿼리를 실행해요.</p>
+<pre><code class="language-yaml">integrations:
+  wmi:
+    - name: os
+      class: Win32_OperatingSystem
+      properties: [FreePhysicalMemory, NumberOfProcesses]
+    - name: physical-disks
+      wmi_namespace: root\Microsoft\Windows\Storage   # root\cimv2 by default
+      class: MSFT_PhysicalDisk
+      properties: [{property: HealthStatus, metric: health}]
+      tag_by: [FriendlyName]             # text properties turned into tags
+    - name: stopped-services
+      class: Win32_Service
+      properties: [ExitCode]
+      filter: &quot;StartMode = &#x27;Auto&#x27; AND State = &#x27;Stopped&#x27;&quot;
+      tag_by: [Name]
+      interval: 5m</code></pre>
+<p>각 행의 숫자 속성은 <code>&lt;namespace&gt;.&lt;metric&gt;</code> 시리즈가 돼요(기본값은 속성 이름이고, <code>FreePhysicalMemory</code>는 <code>free_physical_memory</code>가 돼요). <code>tag_by</code>로 지정한 속성이 태그가 돼요(<code>FriendlyName</code>은 <code>friendly_name</code>). WMI가 텍스트로 돌려주는 64비트 정수는 변환돼요. 숫자가 아닌 속성은 보고돼요(<code>tag_by</code>에 넣으세요). 간격은 15초에서 1시간(기본값 1분)이고, <code>timeout</code>과 <code>max_series</code> 안전장치는 카운터와 같아요. <code>wmi.can_query</code> 점검은 쿼리가 행을 하나도 돌려주지 않으면 경고, 실패하면 심각 상태가 돼요. 메트릭: <code>wmi.rows</code>, <code>wmi.series</code>, <code>wmi.series.dropped</code>, <code>wmi.duration</code>. 비율이 필요하면 성능 카운터를 쓰세요. <code>Win32_PerfFormattedData_*</code> 클래스를 가끔 읽으면 평균값을 믿을 수 없어요.</p>
+<p>여러 <code>conf.d</code> 파일에 있는 <code>perf_counters</code>와 <code>wmi</code> 목록은 합쳐져요. 모니터 템플릿(<strong>Collecte générique</strong> 패밀리): 읽을 수 없는 성능 카운터, 실패하는 WMI 쿼리. 바로 쓸 수 있는 대시보드: &quot;Compteurs de performance et WMI&quot;.</p>
+<h2 id="active-directory">Active Directory<a class="anchor" href="#active-directory" aria-hidden="true">#</a></h2>
+<p>도메인 컨트롤러(NTDS 서비스가 있는 머신)에서는 에이전트가 저절로 켜져요. <code>integrations.active_directory: {enabled: auto}</code>예요(끄려면 <code>false</code>).</p>
+<ul><li><strong>30초마다</strong>, 카운터: LDAP 세션, 검색, 쓰기, 바인드와 그 소요 시간(<code>active_directory.ldap.*</code>), 디렉터리 읽기, 쓰기, 검색(<code>.ds.*</code>), 인바운드 및 아웃바운드 복제와 대기 중인 작업(<code>.dra.*</code>), ATQ 큐, Kerberos와 NTLM 인증(<code>.kerberos.*</code>, <code>.ntlm.authentications</code>), Netlogon 세마포어, NTLM 인증 병목(<code>.netlogon.*</code>).</li><li><strong>30초마다</strong>, 역할의 서비스 중 있는 것의 <code>active_directory.service</code> 점검: NTDS, Netlogon, Kdc, ADWS, DFSR, IsmServ, W32Time, LanmanServer, DNS(비활성화된 서비스는 무시돼요). NTDS가 중지됐거나 그 카운터를 읽을 수 없으면 <code>active_directory.can_connect</code>가 심각 상태가 돼요.</li><li><strong>5분마다</strong>, PowerShell 사용(ActiveDirectory 모듈, ADWS가 제공): 인바운드 복제 파트너, 파트너와 파티션별 <code>active_directory.replication</code> 점검(실패하면 경고, 24시간 동안 성공이 없거나 한 번도 성공하지 못했으면 심각 상태), 마지막 성공 이후 경과 시간(<code>.replication.age</code>), 보유 중인 FSMO 역할(<code>.fsmo_roles</code>, 그리고 <code>can_connect</code> 메시지), <code>active_directory.sysvol</code> 점검(SYSVOL과 NETLOGON 공유).</li><li><strong>Directory Service</strong> 로그와 <strong>DFS Replication</strong> 로그가 수집에 추가돼요(제외하려면 <code>logs: false</code>. <code>logs.windows_eventlog</code>에 같은 채널의 항목이 있으면 그 필터와 함께 우선 적용돼요).</li></ul>
+<p>모니터 템플릿(<strong>Active Directory</strong> 패밀리): 도메인 컨트롤러 다운, 역할 서비스 중지, 복제 실패, SYSVOL 또는 NETLOGON 미공유, 느린 LDAP 바인드, Netlogon 병목(NTLM). 바로 쓸 수 있는 대시보드: &quot;Active Directory&quot;. 로그온 실패와 잠긴 계정을 보려면 Security 채널을 추가하세요(위 내용 참고).</p>
+<h2 id="microsoft-dns">Microsoft DNS<a class="anchor" href="#microsoft-dns" aria-hidden="true">#</a></h2>
+<p>Windows DNS 서버(DNS 서비스가 있는 머신)에서도 같은 원리로 <code>integrations.windows_dns</code>를 써요.</p>
+<pre><code class="language-yaml">integrations:
+  windows_dns:
+    exclude_zones: [&quot;*.in-addr.arpa&quot;]   # zones neither checked nor measured (glob patterns)
+    test_zone: example.com              # zone of the SOA question (default: the first primary zone)
+    address: 127.0.0.1:53               # the server&#x27;s address if it does not listen on loopback</code></pre>
+<ul><li><strong>30초마다</strong>: 받은 쿼리(UDP, TCP, 버려진 것), 응답, 재귀 쿼리와 그 실패 및 타임아웃, 동적 업데이트(<code>windows_dns.*</code>). 거부된 업데이트, 실패한 보안 업데이트, 성공 및 실패한 영역 전송은 두 번의 읽기 사이에서 세요. 캐시와 데이터베이스 메모리도 수집해요.</li><li><strong>30초마다</strong> 에이전트가 서버에 실제 SOA 질의를 보내요. 서비스가 중지됐거나, 응답하지 않거나, 오류(REFUSED, SERVFAIL 등)로 응답하거나, 권한 없이 응답하면 <code>windows_dns.can_connect</code>가 심각 상태가 돼요. 응답 시간은 <code>windows_dns.response_time</code>이에요.</li><li><strong>5분마다</strong>, PowerShell 사용(DnsServer 모듈): 영역별 <code>windows_dns.zone</code> 점검(일시 중지됐거나 보조 영역의 마지막 전송이 실패했으면 경고, 종료됐거나 만료됐으면 심각 상태), 기본 영역의 일련 번호(<code>windows_dns.zone.serial</code>), 보조 영역의 마지막 성공한 전송 이후 경과 시간.</li><li><strong>DNS Server</strong> 로그가 수집에 추가돼요. 레코드 변경은 <code>Microsoft-Windows-DNSServer/Audit</code> 채널에 있어요. 남기고 싶다면 <code>logs.windows_eventlog</code>에 추가하세요(동적 업데이트가 많으면 양이 커져요).</li></ul>
+<p>모니터 템플릿(<strong>DNS Microsoft</strong> 패밀리): 응답하지 않는 DNS 서버, 실패하는 영역, 재귀 실패. 바로 쓸 수 있는 대시보드: &quot;DNS Microsoft&quot;.</p>
+<h2 id="wsus">WSUS<a class="anchor" href="#wsus" aria-hidden="true">#</a></h2>
+<p>이 프로브는 <strong>기본으로 꺼져</strong> 있어요. WSUS 서버 자체에서 명시적으로 결정했을 때만 시작해요(<code>integrations.wsus.enabled: true</code>). WSUS 관리 API(PowerShell, <code>Microsoft.UpdateServices.Administration</code> 어셈블리, 역할 콘솔과 함께 설치돼요)를 읽기 전용으로 읽어요. 승인, 거부, 동기화, 정리는 아무것도 하지 않아요.</p>
+<pre><code class="language-yaml">integrations:
+  wsus:
+    enabled: true
+    stale_days: 30          # computers with no report for this many days
+    sync_max_age: 48h       # last successful synchronisation older than this: warning</code></pre>
+<ul><li><strong>60초마다</strong>: 역할 서비스(<code>WsusService</code>, IIS <code>W3SVC</code>, 내부 데이터베이스 <code>MSSQL$MICROSOFT##WID</code>). 서비스마다 <code>wsus.service</code> 점검이 있어요.</li><li><strong>5분마다</strong>(장애가 보이는 동안은 매분): 컴퓨터(<code>wsus.computers</code>, <code>.needing_updates</code>, <code>.with_errors</code>, <code>.stale</code>), 업데이트(<code>wsus.updates.total</code>, <code>.approved</code>, <code>.declined</code>, <code>.expired</code>, <code>.not_approved</code>, <code>.critical_not_approved</code>, <code>.needing_files</code>, <code>.with_client_errors</code>, <code>.with_server_errors</code>), 동기화(마지막 성공 이후 경과 시간 <code>wsus.sync.age</code>, <code>wsus.sync.duration</code>, <code>wsus.sync.failed</code>), SUSDB 크기(내부 데이터베이스)와 콘텐츠 폴더의 여유 공간(<code>wsus.database.size</code>, <code>wsus.content.free</code>).</li><li>점검: <code>wsus.can_connect</code>(서비스 중지 또는 API 실패: CRIT), <code>wsus.sync</code>(마지막 동기화 실패: WSUS 메시지와 함께 CRIT. 성공한 동기화가 없거나, <code>sync_max_age</code>보다 오래됐거나, 취소됨: WARN. 실행 중: OK), <code>wsus.app_pool</code>(IIS <code>WsusPool</code> 풀 중지: CRIT).</li></ul>
+<p>모니터 템플릿: <strong>WSUS injoignable</strong>, <strong>Synchronisation WSUS en échec</strong>, <strong>Service du rôle WSUS arrêté</strong>, <strong>Pool d'applications WsusPool arrêté</strong>, <strong>Ordinateurs en défaut dans WSUS</strong>, <strong>Place libre du contenu WSUS</strong>. 바로 쓸 수 있는 대시보드: <strong>WSUS</strong>.</p>
+<p>테스트용 WSUS 서버(프랑스어 Windows Server 2025, 내부 데이터베이스는 WID)에서 검증했고, HYPHA에서 다음 상태를 확인했어요. 한 번도 동기화하지 않은 상태(WARN), Microsoft Update와의 첫 동기화 실행 중(OK), WsusService와 WsusPool 풀 중지(CRIT, 복구되면 OK), 존재하지 않는 프록시 때문에 생긴 동기화 실패(WSUS 메시지와 함께 CRIT). 실제 서버에서는 아직 확인하지 못한 것이 동기화 성공(테스트 머신에서는 첫 범주 동기화에 1시간 넘게 걸렸어요)과 클라이언트 컴퓨터의 보고예요.</p>
+<h2 id="compatibility">호환성<a class="anchor" href="#compatibility" aria-hidden="true">#</a></h2>
+<p>Windows Server 2016 이상이 대상이고, 로그, 카운터, WMI는 Windows 10과 11에서도 쓸 수 있어요. 프랑스어 Windows Server 2025에서 동작을 확인했어요. 디렉터리 통합 DNS가 있는 도메인의 유일한 도메인 컨트롤러 구성이에요. 여러 컨트롤러 간 복제와 보조 영역도 읽지만, 실제 서버에서는 아직 확인하지 못했어요.</p><p class="updated">업데이트: 2026년 11월 21일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/prometheus-software/"><small>이전</small>Prometheus 지원 소프트웨어</a><a href="/ko/docs/ai-and-gpu/" style="text-align:right"><small>다음</small>AI와 GPU</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="sk" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitorovanie Kubernetes · HYPHA</title>
+<meta name="description" content="Monitorujte cluster Kubernetes pomocou HYPHA: agent na každom uzle, čítanie API s účtom len na čítanie, kontroly a šablóny monitorov.">
+<link rel="canonical" href="https://hypha.s33d.fr/sk/docs/kubernetes/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/kubernetes/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/kubernetes/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/kubernetes/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/kubernetes/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/kubernetes/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/kubernetes/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/kubernetes/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/kubernetes/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/kubernetes/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/kubernetes/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/kubernetes/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/kubernetes/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/kubernetes/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/kubernetes/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/kubernetes/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/kubernetes/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/kubernetes/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/kubernetes/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/kubernetes/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/kubernetes/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/kubernetes/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/kubernetes/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/kubernetes/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Monitorovanie Kubernetes">
+<meta property="og:description" content="Monitorujte cluster Kubernetes pomocou HYPHA: agent na každom uzle, čítanie API s účtom len na čítanie, kontroly a šablóny monitorov.">
+<meta property="og:url" content="https://hypha.s33d.fr/sk/docs/kubernetes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentácia", "item": "https://hypha.s33d.fr/sk/docs/"}, {"@type": "ListItem", "position": 2, "name": "Monitorovanie Kubernetes", "item": "https://hypha.s33d.fr/sk/docs/kubernetes/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Prejsť na obsah</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/sk/docs/" aria-current="page">Dokumentácia</a><a href="/sk/pricing/">Cenník</a><a href="/sk/faq/" class="hide-sm">Časté otázky</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">SK</span><select data-langues aria-label="Jazyk"><option value="/docs/kubernetes/" lang="fr">Français</option><option value="/en/docs/kubernetes/" lang="en">English</option><option value="/es/docs/kubernetes/" lang="es">Español</option><option value="/de/docs/kubernetes/" lang="de">Deutsch</option><option value="/it/docs/kubernetes/" lang="it">Italiano</option><option value="/pt/docs/kubernetes/" lang="pt">Português</option><option value="/pl/docs/kubernetes/" lang="pl">Polski</option><option value="/el/docs/kubernetes/" lang="el">Ελληνικά</option><option value="/ar/docs/kubernetes/" lang="ar">العربية</option><option value="/zh/docs/kubernetes/" lang="zh">中文</option><option value="/nl/docs/kubernetes/" lang="nl">Nederlands</option><option value="/sv/docs/kubernetes/" lang="sv">Svenska</option><option value="/nb/docs/kubernetes/" lang="nb">Norsk</option><option value="/cs/docs/kubernetes/" lang="cs">Čeština</option><option value="/hu/docs/kubernetes/" lang="hu">Magyar</option><option value="/ro/docs/kubernetes/" lang="ro">Română</option><option value="/sk/docs/kubernetes/" lang="sk" selected>Slovenčina</option><option value="/hr/docs/kubernetes/" lang="hr">Hrvatski</option><option value="/sl/docs/kubernetes/" lang="sl">Slovenščina</option><option value="/tr/docs/kubernetes/" lang="tr">Türkçe</option><option value="/ja/docs/kubernetes/" lang="ja">日本語</option><option value="/ko/docs/kubernetes/" lang="ko">한국어</option></select></label><a class="btn" href="/">Prihlásiť sa</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Obsah dokumentácie</summary><h2>Začíname</h2><ul><li><a href="/sk/docs/">Prehľad</a></li><li><a href="/sk/docs/getting-started/">Začíname</a></li><li><a href="/sk/docs/videos/">Videá</a></li></ul><h2>Inštalácia agenta</h2><ul><li><a href="/sk/docs/agent-linux/">Linux</a></li><li><a href="/sk/docs/agent-windows/">Windows</a></li><li><a href="/sk/docs/agent-docker/">Docker</a></li><li><a href="/sk/docs/kubernetes/" aria-current="page">Kubernetes</a></li><li><a href="/sk/docs/configuration/">Konfigurácia agenta</a></li><li><a href="/sk/docs/fleet/">Flotila a aktualizácie</a></li></ul><h2>Integrácie</h2><ul><li><a href="/sk/docs/integrations/">Systém, web a pošta</a></li><li><a href="/sk/docs/databases/">Databázy</a></li><li><a href="/sk/docs/snmp/">SNMP</a></li><li><a href="/sk/docs/cloud/">Cloudy</a></li><li><a href="/sk/docs/virtualization/">Virtualizácia</a></li><li><a href="/sk/docs/generic-collection/">OpenMetrics, pluginy, syslog</a></li><li><a href="/sk/docs/syslog-devices/">Zariadenia (syslog)</a></li><li><a href="/sk/docs/applications-and-services/">Aplikácie a služby</a></li><li><a href="/sk/docs/prometheus-software/">Softvér s Prometheus</a></li><li><a href="/sk/docs/windows/">Windows</a></li><li><a href="/sk/docs/ai-and-gpu/">AI a GPU</a></li><li><a href="/sk/docs/ci-forges-and-business-apps/">CI, forges a podnikové aplikácie</a></li><li><a href="/sk/docs/self-hosted-apps/">Aplikácie s vlastným hostovaním</a></li><li><a href="/sk/docs/network-storage-backups/">Sieť, úložisko a zálohy</a></li><li><a href="/sk/docs/boxes-and-defense/">Routery a obrana</a></li></ul><h2>Sledovanie</h2><ul><li><a href="/sk/docs/metrics/">Metriky a prístrojové panely</a></li><li><a href="/sk/docs/logs/">Záznamy</a></li><li><a href="/sk/docs/traces/">Trasy a OpenTelemetry</a></li><li><a href="/sk/docs/synthetics/">Syntetické testy</a></li></ul><h2>Výstrahy a akcie</h2><ul><li><a href="/sk/docs/monitors/">Monitory</a></li><li><a href="/sk/docs/alerts-and-channels/">Výstrahy a kanály</a></li><li><a href="/sk/docs/downtimes/">Výpadky</a></li><li><a href="/sk/docs/incidents/">Incidenty</a></li><li><a href="/sk/docs/slos/">SLO</a></li><li><a href="/sk/docs/status-pages/">Stavové stránky</a></li><li><a href="/sk/docs/explain-and-repair/">Vysvetlenie a oprava</a></li><li><a href="/sk/docs/mobile-app/">Mobilná aplikácia</a></li></ul><h2>Správa</h2><ul><li><a href="/sk/docs/accounts-and-roles/">Účty a roly</a></li><li><a href="/sk/docs/plans-and-billing/">Plány a fakturácia</a></li><li><a href="/sk/docs/api/">API</a></li><li><a href="/sk/docs/self-hosting/">Vlastné hostovanie</a></li><li><a href="/sk/docs/security/">Bezpečnosť</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/sk/docs/">Dokumentácia</a> › Inštalácia agenta</div><h1>Monitorovanie Kubernetes</h1><p class="lead">Dve veci na nastavenie: agent na každom uzle pre systém a jeden agent, ktorý číta API clustra s účtom len na čítanie.</p><h2 id="uzly"><span id="the-nodes" aria-hidden="true"></span>Uzly<a class="anchor" href="#uzly" aria-hidden="true">#</a></h2>
+<p>Nainštalujte agenta na každý uzol rovnako ako na ktorýkoľvek server s <a href="/sk/docs/agent-linux/">Linuxom</a>. Vidí systém uzla, procesy, sieť a žurnál. HYPHA zatiaľ nedodáva DaemonSet: zamýšľaným spôsobom je inštalácia balíčkom alebo skriptom, prípadne vaším obvyklým nástrojom na nasadenie (Ansible, cloud-init).</p>
+<h2 id="cluster"><span id="the-cluster" aria-hidden="true"></span>Cluster<a class="anchor" href="#cluster" aria-hidden="true">#</a></h2>
+<p>API číta jediný agent na cluster: jeden na uzle control plane alebo na počítači, ktorý na API dosiahne. Číta uzly, pody, deploymenty, statefulsety, daemonsety a udalosti typu upozornenie. Nepotrebuje ani metrics-server, ani žiadne oprávnenie na zápis.</p>
+<h3 id="1-vytvorenie-tu-len-na-tanie"><span id="1-create-the-read-only-account" aria-hidden="true"></span>1. Vytvorenie účtu len na čítanie<a class="anchor" href="#1-vytvorenie-tu-len-na-tanie" aria-hidden="true">#</a></h3>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Namespace
+metadata:
+  name: hypha
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hypha-lecture
+  namespace: hypha
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hypha-lecture
+rules:
+  - apiGroups: [&quot;&quot;]
+    resources: [nodes, pods, events, namespaces]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, statefulsets, daemonsets, replicasets]
+    verbs: [get, list, watch]
+  - nonResourceURLs: [/version, /healthz, /readyz, /livez]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hypha-lecture
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: hypha-lecture
+subjects:
+  - kind: ServiceAccount
+    name: hypha-lecture
+    namespace: hypha
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hypha-lecture-jeton
+  namespace: hypha
+  annotations:
+    kubernetes.io/service-account.name: hypha-lecture
+type: kubernetes.io/service-account-token</code></pre>
+<p>Táto rola nedáva prístup k secretom, configmapám, záznamom podov ani k <code>exec</code>. Overte to:</p>
+<pre><code class="language-bash">kubectl auth can-i list pods -A --as=system:serviceaccount:hypha:hypha-lecture     # yes
+kubectl auth can-i get secrets -A --as=system:serviceaccount:hypha:hypha-lecture   # no</code></pre>
+<h3 id="2-odovzdanie-tokenu-agentovi"><span id="2-give-the-token-to-the-agent" aria-hidden="true"></span>2. Odovzdanie tokenu agentovi<a class="anchor" href="#2-odovzdanie-tokenu-agentovi" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash">umask 077
+kubectl -n hypha get secret hypha-lecture-jeton -o jsonpath=&#x27;{.data.token}&#x27; | base64 -d | sudo tee /etc/hypha/kubernetes.token &gt;/dev/null</code></pre>
+<h3 id="3-deklar-cia-clustra"><span id="3-declare-the-cluster" aria-hidden="true"></span>3. Deklarácia clustra<a class="anchor" href="#3-deklar-cia-clustra" aria-hidden="true">#</a></h3>
+<p><code>/etc/hypha/conf.d/20-kubernetes.yaml</code>:</p>
+<pre><code class="language-yaml">integrations:
+  kubernetes:
+    enabled: true
+    cluster: production            # kube_cluster tag
+    url: https://api.k8s.example:6443
+    token_file: /etc/hypha/kubernetes.token   # read again on every pass
+    ca_file: /etc/kubernetes/pki/ca.crt</code></pre>
+<p>Potom <code>sudo hypha-agent check-config &amp;&amp; sudo systemctl restart hypha-agent</code>.</p>
+<p>V pode, ktorého účet služby má túto rolu, agent nájde API aj pripojený token sám, bez <code>url</code> alebo <code>token_file</code>.</p>
+<p>Viac clusterov: zoznam <code>instances</code>, jedna pomenovaná položka na cluster (pozrite <a href="/sk/docs/configuration/#several-instances">Konfigurácia</a>).</p>
+<h2 id="o-hypha-zbiera"><span id="what-hypha-collects" aria-hidden="true"></span>Čo HYPHA zbiera<a class="anchor" href="#o-hypha-zbiera" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Údaje</th><th>Názov</th></tr></thead><tbody><tr><td>Uzly, pripravené uzly</td><td><code>kubernetes.nodes</code>, <code>kubernetes.nodes.ready</code></td></tr><tr><td>Uzol pripravený, preťaženia, cordon (kontrola)</td><td><code>kubernetes.node</code></td></tr><tr><td>Bežiace, čakajúce, zlyhané a neplánovateľné pody</td><td><code>kubernetes.pods.running</code>, <code>.pending</code>, <code>.failed</code>, <code>.unschedulable</code></td></tr><tr><td>Reštarty kontajnerov</td><td><code>kubernetes.containers.restarts</code></td></tr><tr><td>Dostupnosť workloadu (kontrola, pody v CrashLoopBackOff menovite)</td><td><code>kubernetes.workload</code></td></tr><tr><td>Požadované a dostupné repliky</td><td><code>kubernetes.workload.desired</code>, <code>.available</code></td></tr><tr><td>Požiadavky na CPU a pamäť na uzol</td><td><code>kubernetes.node.cpu.requests_pct</code>, <code>kubernetes.node.mem.requests_pct</code></td></tr><tr><td>API dosiahnuteľné</td><td><code>kubernetes.can_connect</code></td></tr></tbody></table></div>
+<p>Na uzle kubeadm pridajte <code>/etc/kubernetes/pki/*.crt</code> do sledovaných certifikátov (<code>integrations.x509.paths</code>): HYPHA vás upozorní pred ich ročným vypršaním.</p>
+<h2 id="abl-ny-monitorov"><span id="monitor-templates" aria-hidden="true"></span>Šablóny monitorov<a class="anchor" href="#abl-ny-monitorov" aria-hidden="true">#</a></h2>
+<p>Rodina <strong>Kubernetes</strong> v katalógu: cluster nedostupný, uzol nedostupný, zhoršený workload, reštartujúce sa kontajnery, neplánovateľné pody.</p><p class="updated">Aktualizované: 19. novembra 2026</p><nav class="pager" aria-label="pages"><a href="/sk/docs/agent-docker/"><small>Predchádzajúce</small>Docker</a><a href="/sk/docs/configuration/" style="text-align:right"><small>Ďalšie</small>Konfigurácia agenta</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, produkt spoločnosti S33D. Hostovaná služba vo Francúzsku, na vlastnej infraštruktúre S33D.</span><a href="/sk/docs/" aria-current="page">Dokumentácia</a><a href="/sk/pricing/">Cenník</a><a href="/sk/faq/">Časté otázky</a><a href="/sk/legal-notice/">Právne informácie</a><a href="/sk/terms/">Obchodné podmienky</a><a href="/sk/privacy/">Ochrana súkromia</a><a href="#" data-s33d-cookies hidden>Cookies</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kop\u00edrova\u0165",d="Skop\u00edrovan\u00e9";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

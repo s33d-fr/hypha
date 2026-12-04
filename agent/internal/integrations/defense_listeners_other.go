@@ -59,7 +59,7 @@ func (p *otherListen) sockets(ctx context.Context) ([]listenSock, error) {
 		default:
 			continue
 		}
-		ip := net.ParseIP(c.Laddr.IP)
+		ip := listenIP(c.Laddr.IP, c.Family)
 		if ip == nil {
 			continue
 		}
@@ -87,4 +87,17 @@ func (p *otherListen) name(ctx context.Context, pid int32) string {
 	}
 	p.names[pid] = n
 	return n
+}
+
+// listenIP : sous macOS, gopsutil lit lsof, qui écrit « * » pour toutes les adresses (*:22) ;
+// sans cette conversion, les ports ouverts sur toutes les adresses, les plus exposés, échappaient
+// au relevé (0.17.6).
+func listenIP(addr string, family uint32) net.IP {
+	if addr == "*" {
+		if family == syscall.AF_INET6 {
+			return net.IPv6unspecified
+		}
+		return net.IPv4zero
+	}
+	return net.ParseIP(addr)
 }

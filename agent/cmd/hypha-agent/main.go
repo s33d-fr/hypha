@@ -106,14 +106,16 @@ func usage(w io.Writer) {
 	fmt.Fprintf(w, `hypha-agent %s : agent de collecte HYPHA
 
 Commandes :
-  run [--config F] [--dry-run] [--once] [--debug]
+  run [--config F] [--dry-run] [--once] [--debug] [--log-file F]
                      collecte au premier plan ; --dry-run affiche les corps JSON au lieu
-                     de les envoyer (et n'écrit rien sur disque) ; --once fait un seul cycle
+                     de les envoyer (et n'écrit rien sur disque) ; --once fait un seul cycle ;
+                     --log-file écrit le journal dans F (tourné à 10 Mo) au lieu de stderr
   status [--config F]        état de l'agent installé
   check-config [--config F]  vérifie la configuration
   version                    version de l'agent
   install | uninstall | start | stop
-                     service Windows « Hypha Agent » (sous Linux : systemctl)
+                     service Windows « Hypha Agent » (sous Linux : systemctl ;
+                     sous macOS : launchctl, démon fr.s33d.hypha-agent)
   apply-update               pose une mise à jour préparée et vérifiée (lancée par l'unité systemd)
   exposition [liste]         ports de l'hôte et ouvertures des box, hors référence marqués « + »
   exposition accepter [portée…]
@@ -159,6 +161,7 @@ func cmdRun(args []string) int {
 	dry := fs.Bool("dry-run", false, "afficher les corps JSON au lieu de les envoyer")
 	once := fs.Bool("once", false, "un seul cycle de collecte, puis sortie")
 	debug := fs.Bool("debug", false, "journal détaillé")
+	logFile := fs.String("log-file", "", "journal dans ce fichier, tourné à 10 Mo (service launchd de macOS)")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -166,7 +169,19 @@ func cmdRun(args []string) int {
 	if !ok {
 		return 1
 	}
-	logger := agentlog.New(os.Stderr, *debug)
+	var logOut io.Writer = os.Stderr
+	if *logFile != "" {
+		// launchd n'ouvre qu'une fois le fichier de sortie d'un démon et newsyslog ne sait pas le
+		// tronquer en place : l'agent tourne lui-même son journal.
+		rf, err := agentlog.OpenRotating(*logFile, 10<<20)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "journal %s : %v\n", *logFile, err)
+			return 1
+		}
+		defer rf.Close()
+		logOut = rf
+	}
+	logger := agentlog.New(logOut, *debug)
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	a, err := agent.New(cfg, agent.Options{Version: version, DryRun: *dry, Once: *once, Logger: logger, Out: os.Stdout})
@@ -289,8 +304,8 @@ func cmdCheckConfig(args []string) int {
 	fmt.Printf("Tampon disque  : %s (%d Mo au plus)\n", cfg.Buffer.Dir, cfg.Buffer.MaxMB)
 	fmt.Printf("Journaux       : actifs=%v journald=%v eventlog=%v fichiers=%d exclusions=%d\n",
 		cfg.Logs.Enabled, cfg.Logs.Journald, config.EventlogNames(cfg.Logs.WindowsEventlog), len(cfg.Logs.Files), len(cfg.Logs.ExcludePatterns))
-	fmt.Printf("Contrôles      : systemd=%d services Windows=%d http=%d tcp=%d\n",
-		len(cfg.Checks.SystemdUnits), len(cfg.Checks.WindowsServices), len(cfg.Checks.HTTP), len(cfg.Checks.TCP))
+	fmt.Printf("Contrôles      : systemd=%d services Windows=%d launchd=%d http=%d tcp=%d\n",
+		len(cfg.Checks.SystemdUnits), len(cfg.Checks.WindowsServices), len(cfg.Checks.LaunchdJobs), len(cfg.Checks.HTTP), len(cfg.Checks.TCP))
 	fmt.Printf("StatsD         : %v %s ; OTLP : %v %s\n", cfg.StatsD.Enabled, cfg.StatsD.Listen, cfg.OTLP.Enabled, cfg.OTLP.Listen)
 	fmt.Printf("Conteneurs     : %s ; processus : %v ; réseau : %v\n", cfg.Containers.Enabled, cfg.Processes.Enabled, cfg.Network.Enabled)
 	var om, ng []string

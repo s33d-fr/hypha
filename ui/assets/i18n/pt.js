@@ -45,7 +45,7 @@ export default {
   'public.s.free.l': 'servidores monitorizados gratuitamente pela S33D',
   'public.s.port.v': '0',
   'public.s.port.l': 'portas abertas pelo agente nos seus servidores',
-  'public.s.pro.v': '2 €',
+  'public.s.pro.v': '2 €',
   'public.s.pro.l': 's/ IVA por servidor e por mês, no plano Pro',
   'public.demo_alt': 'Ecrã Problemas do HYPHA: o alerta «unidade systemd falhada» em web-01 é explicado, com a sua causa e as provas, e o botão que reinicia shop-worker.service.',
   'public.demo_cap': 'Espaço de demonstração, dados fictícios',

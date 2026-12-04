@@ -23,7 +23,7 @@ HYPHA covers infrastructure monitoring, logs, traces, synthetic tests, alerts, i
 
 ### In which languages?
 
-The interface, the documentation and outage explanations exist in French and English.
+The interface, the documentation and outage explanations exist in 22 languages.
 
 ## Prices and plans
 

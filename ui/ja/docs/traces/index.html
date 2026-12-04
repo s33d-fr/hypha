@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トレース、OpenTelemetry、エラー、RUM · HYPHA</title>
+<meta name="description" content="OpenTelemetry のトレース、メトリクス、ログを HYPHA に送信します。APM、サービスマップ、エラートラッキング、リアルユーザーモニタリング（RUM）を扱います。">
+<link rel="canonical" href="https://hypha.s33d.fr/ja/docs/traces/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/traces/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/traces/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/traces/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/traces/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/traces/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/traces/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/traces/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/traces/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/traces/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/traces/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/traces/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/traces/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/traces/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/traces/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/traces/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/traces/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/traces/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/traces/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/traces/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/traces/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/traces/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/traces/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/traces/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="トレース、OpenTelemetry、エラー、RUM">
+<meta property="og:description" content="OpenTelemetry のトレース、メトリクス、ログを HYPHA に送信します。APM、サービスマップ、エラートラッキング、リアルユーザーモニタリング（RUM）を扱います。">
+<meta property="og:url" content="https://hypha.s33d.fr/ja/docs/traces/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<meta property="og:image" content="https://hypha.s33d.fr/media/videos/3-traces-en.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ドキュメント", "item": "https://hypha.s33d.fr/ja/docs/"}, {"@type": "ListItem", "position": 2, "name": "トレース、OpenTelemetry、エラー、RUM", "item": "https://hypha.s33d.fr/ja/docs/traces/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Traces: from the service to the request", "description": "APM: services, their throughput, errors and latency. The shop-api service: operations and resources. A checkout trace as a waterfall: PostgreSQL, Redis and the stock service. The service map, drawn from the traces.", "thumbnailUrl": "https://hypha.s33d.fr/media/videos/3-traces-en.jpg", "contentUrl": "https://hypha.s33d.fr/media/videos/3-traces-en.mp4", "uploadDate": "2026-11-19", "duration": "PT33S", "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">コンテンツへスキップ</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/" class="hide-sm">よくある質問</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">JA</span><select data-langues aria-label="言語"><option value="/docs/traces/" lang="fr">Français</option><option value="/en/docs/traces/" lang="en">English</option><option value="/es/docs/traces/" lang="es">Español</option><option value="/de/docs/traces/" lang="de">Deutsch</option><option value="/it/docs/traces/" lang="it">Italiano</option><option value="/pt/docs/traces/" lang="pt">Português</option><option value="/pl/docs/traces/" lang="pl">Polski</option><option value="/el/docs/traces/" lang="el">Ελληνικά</option><option value="/ar/docs/traces/" lang="ar">العربية</option><option value="/zh/docs/traces/" lang="zh">中文</option><option value="/nl/docs/traces/" lang="nl">Nederlands</option><option value="/sv/docs/traces/" lang="sv">Svenska</option><option value="/nb/docs/traces/" lang="nb">Norsk</option><option value="/cs/docs/traces/" lang="cs">Čeština</option><option value="/hu/docs/traces/" lang="hu">Magyar</option><option value="/ro/docs/traces/" lang="ro">Română</option><option value="/sk/docs/traces/" lang="sk">Slovenčina</option><option value="/hr/docs/traces/" lang="hr">Hrvatski</option><option value="/sl/docs/traces/" lang="sl">Slovenščina</option><option value="/tr/docs/traces/" lang="tr">Türkçe</option><option value="/ja/docs/traces/" lang="ja" selected>日本語</option><option value="/ko/docs/traces/" lang="ko">한국어</option></select></label><a class="btn" href="/">ログイン</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>ドキュメントの目次</summary><h2>はじめに</h2><ul><li><a href="/ja/docs/">概要</a></li><li><a href="/ja/docs/getting-started/">はじめに</a></li><li><a href="/ja/docs/videos/">動画</a></li></ul><h2>エージェントのインストール</h2><ul><li><a href="/ja/docs/agent-linux/">Linux</a></li><li><a href="/ja/docs/agent-windows/">Windows</a></li><li><a href="/ja/docs/agent-docker/">Docker</a></li><li><a href="/ja/docs/kubernetes/">Kubernetes</a></li><li><a href="/ja/docs/configuration/">エージェントの設定</a></li><li><a href="/ja/docs/fleet/">フリートと更新</a></li></ul><h2>インテグレーション</h2><ul><li><a href="/ja/docs/integrations/">システム、Web、メール</a></li><li><a href="/ja/docs/databases/">データベース</a></li><li><a href="/ja/docs/snmp/">SNMP</a></li><li><a href="/ja/docs/cloud/">クラウド</a></li><li><a href="/ja/docs/virtualization/">仮想化</a></li><li><a href="/ja/docs/generic-collection/">OpenMetrics、プラグイン、syslog</a></li><li><a href="/ja/docs/syslog-devices/">機器（syslog）</a></li><li><a href="/ja/docs/applications-and-services/">アプリケーションとサービス</a></li><li><a href="/ja/docs/prometheus-software/">Prometheus 対応ソフトウェア</a></li><li><a href="/ja/docs/windows/">Windows</a></li><li><a href="/ja/docs/ai-and-gpu/">AI と GPU</a></li><li><a href="/ja/docs/ci-forges-and-business-apps/">CI、フォージ、業務アプリ</a></li><li><a href="/ja/docs/self-hosted-apps/">セルフホストアプリ</a></li><li><a href="/ja/docs/network-storage-backups/">ネットワーク、ストレージ、バックアップ</a></li><li><a href="/ja/docs/boxes-and-defense/">ルーターと防御</a></li></ul><h2>監視</h2><ul><li><a href="/ja/docs/metrics/">メトリクスとダッシュボード</a></li><li><a href="/ja/docs/logs/">ログ</a></li><li><a href="/ja/docs/traces/" aria-current="page">トレースと OpenTelemetry</a></li><li><a href="/ja/docs/synthetics/">シンセティックテスト</a></li></ul><h2>アラートと対応</h2><ul><li><a href="/ja/docs/monitors/">モニター</a></li><li><a href="/ja/docs/alerts-and-channels/">アラートとチャネル</a></li><li><a href="/ja/docs/downtimes/">ダウンタイム</a></li><li><a href="/ja/docs/incidents/">インシデント</a></li><li><a href="/ja/docs/slos/">SLO</a></li><li><a href="/ja/docs/status-pages/">ステータスページ</a></li><li><a href="/ja/docs/explain-and-repair/">説明と修復</a></li><li><a href="/ja/docs/mobile-app/">モバイルアプリ</a></li></ul><h2>管理</h2><ul><li><a href="/ja/docs/accounts-and-roles/">アカウントとロール</a></li><li><a href="/ja/docs/plans-and-billing/">プランと請求</a></li><li><a href="/ja/docs/api/">API</a></li><li><a href="/ja/docs/self-hosting/">セルフホスト</a></li><li><a href="/ja/docs/security/">セキュリティ</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ja/docs/">ドキュメント</a> › 監視</div><h1>トレース、OpenTelemetry、エラー、RUM</h1><p class="lead">HYPHA は OpenTelemetry に対応しています。アプリケーションは、トレースを直接、またはホストのエージェント経由で送信し、HYPHA はそこからサービス、レイテンシー、エラー、依存関係マップを導き出します。</p><h2 id="opentelemetry"><span id="send-opentelemetry-data" aria-hidden="true"></span>OpenTelemetry データを送信する<a class="anchor" href="#opentelemetry" aria-hidden="true">#</a></h2>
+<p>HYPHA は、HTTP 上の OTLP を、protobuf または JSON で受信します。</p>
+<div class="table"><table><thead><tr><th>シグナル</th><th>アドレス</th></tr></thead><tbody><tr><td>トレース</td><td><code>https://hypha.s33d.fr/v1/traces</code></td></tr><tr><td>メトリクス</td><td><code>https://hypha.s33d.fr/v1/metrics</code></td></tr><tr><td>ログ</td><td><code>https://hypha.s33d.fr/v1/logs</code></td></tr></tbody></table></div>
+<p>取り込みキーは、<code>X-Hypha-Api-Key</code> ヘッダー、または <code>Authorization: Bearer &lt;key&gt;</code> に指定します。</p>
+<h3 id="through-the-agent-recommended">エージェント経由（推奨）<a class="anchor" href="#through-the-agent-recommended" aria-hidden="true">#</a></h3>
+<p>エージェントのリレーを有効にします。アプリケーションはループバックに送信し、エージェントがキーを付与し、サーバーに到達できないときは再送します。</p>
+<pre><code class="language-yaml">otlp:
+  enabled: true
+  listen: 127.0.0.1:4318</code></pre>
+<pre><code class="language-bash">export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
+export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+export OTEL_SERVICE_NAME=shop-api
+export OTEL_RESOURCE_ATTRIBUTES=deployment.environment=prod,service.version=2.14.0</code></pre>
+<h3 id="directly">直接送信する<a class="anchor" href="#directly" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash">export OTEL_EXPORTER_OTLP_ENDPOINT=https://hypha.s33d.fr
+export OTEL_EXPORTER_OTLP_HEADERS=&quot;X-Hypha-Api-Key=hph_your_key&quot;</code></pre>
+<h3 id="hypha"><span id="what-hypha-keeps" aria-hidden="true"></span>HYPHA が保持するもの<a class="anchor" href="#hypha" aria-hidden="true">#</a></h3>
+<ul><li><code>service.name</code> がサービスを決めます。<code>host.name</code> によって、トレースは同じ名前のホストに紐付けられます。</li><li>スパンのリソースは、<code>http.route</code> から取得し、なければ <code>url.path</code>、それもなければ <code>db.statement</code>（200 文字）を使います。</li><li>OTLP のステータスが error のスパンは、エラーとして扱われます。</li><li>OTLP メトリクス：ゲージと合計値はポイントになります（累積の合計値はレートになります）。ヒストグラムからは、<code>.count</code>、<code>.sum</code>、<code>.avg</code> と、近似の分位数 <code>.p50</code>、<code>.p95</code>、<code>.p99</code> が得られます。</li></ul>
+<h2 id="apm">APM<a class="anchor" href="#apm" aria-hidden="true">#</a></h2>
+<figure class="video" id="video-3-traces"><video controls preload="none" playsinline poster="/media/videos/3-traces-en.jpg" width="1280" height="720"><source src="/media/videos/3-traces-en.mp4" type="video/mp4"><source src="/media/videos/3-traces-en.webm" type="video/webm">お使いのブラウザーではこの動画を再生できません。 <a href="/media/videos/3-traces-en.mp4">動画をダウンロード（MP4）</a></video><figcaption><strong>Traces: from the service to the request</strong> · 33 s</figcaption><details><summary>動画の内容</summary><ol><li>APM: services, their throughput, errors and latency.</li><li>The shop-api service: operations and resources.</li><li>A checkout trace as a waterfall: PostgreSQL, Redis and the stock service.</li><li>The service map, drawn from the traces.</li></ol></details></figure>
+<ul><li><strong>サービス</strong>：各サービスのスループット、エラー率、p50、p95、p99 のレイテンシー。</li><li><strong>サービスページ</strong>：オペレーション、リソース、グラフ、重ねて表示されるデプロイ、関連するログとモニター。</li><li><strong>トレース</strong>：サービス、オペレーション、ステータス、最小の所要時間で絞り込みます。トレースは、スパン、属性、イベント、関連するログとともに、ウォーターフォールで表示されます。</li><li><strong>サービスマップ</strong>：スパンから描かれる依存関係（別のサービスを呼ぶサービス、データベース、外部サービス）を、状態ごとに色分けして表示します。</li><li><strong>サービスカタログ</strong>：各サービスのチーム、ティア、リンク（ランブック、リポジトリ、ドキュメント、チャット）、モニター、SLO、エラー。ランブックへのリンクは、そのモニターの通知に表示されます。</li></ul>
+<p>モニターテンプレート：サービスの HTTP 5xx エラー、p95 レイテンシー、新しいアプリケーションエラー。</p>
+<h2 id="error-tracking">エラートラッキング<a class="anchor" href="#error-tracking" aria-hidden="true">#</a></h2>
+<p><strong>エラー</strong>ページでは、似たエラーが課題（issue）にまとめられます。</p>
+<ul><li><code>exception</code> イベント（<code>exception.type</code>、<code>exception.message</code>、<code>exception.stacktrace</code>）を持つエラースパン。</li><li>スタックトレース（Python、Java、Go、Node）、または <code>error.kind</code> と <code>error.stack</code> を持つエラーのログ行。</li><li>RUM が報告した JavaScript エラー。</li></ul>
+<p>課題のフィンガープリントは、発生元、サービス、種類、スタックの最初の 5 フレームから作られ、行番号や値は含みません。各課題には、そのスタック、ヒストグラム、最新の発生が、対応するトレースまたはログ行とともに表示されます。解決済みの課題が再発すると、再び開かれ、「regressed」（再発）の印が付きます。ボタンは、<strong>解決</strong>、<strong>無視</strong>、<strong>説明</strong>です。</p>
+<h2 id="rum"><span id="rum-real-user-monitoring" aria-hidden="true"></span>RUM：リアルユーザーモニタリング<a class="anchor" href="#rum" aria-hidden="true">#</a></h2>
+<p><strong>RUM</strong> ページでアプリケーションを作成し、そのスクリプトをページに追加します。</p>
+<pre><code class="language-html">&lt;script src=&quot;https://hypha.s33d.fr/rum/hypha-rum.js&quot; data-token=&quot;client_token&quot; data-service=&quot;shop-web&quot; defer&gt;&lt;/script&gt;</code></pre>
+<p>任意の属性：<code>data-env</code>、<code>data-version</code>、<code>data-sample</code>（追跡するセッションの割合、0 〜 1）、<code>data-full-url</code>（<code>true</code> にすると、クエリを含む完全なアドレスを保持します）。</p>
+<p>依存関係のないこのスクリプトは、ページビューとその読み込み時間、LCP、CLS、INP のウェブバイタル、JavaScript エラー、1 秒より遅いリソースを収集します。Cookie は設定しません。セッションはタブ内（<code>sessionStorage</code>）に保持され、30 分間操作がないと失効します。RUM ページには、ビュー、セッション、エラー、ウェブバイタルの 75 パーセンタイル、最も遅いページが表示されます。</p>
+<p>クライアントトークンで開けるのは、RUM イベントの送信だけです。公開ページに載せても構いません。ただし、別のサイトからデータを送り込まれないよう、アプリケーションの<strong>許可するオリジン</strong>を宣言してください（インストールタブ、1 行に 1 つ、<code>https://www.example.com</code>）。宣言すると、それ以外のオリジンからの送信は拒否されます。ホスティング版では、各アプリケーションが受け取るイベントは 1 日あたり最大 500 万件です。</p><p class="updated">更新日：2026年11月19日</p><nav class="pager" aria-label="pages"><a href="/ja/docs/logs/"><small>前へ</small>ログ</a><a href="/ja/docs/synthetics/" style="text-align:right"><small>次へ</small>シンセティックテスト</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA は S33D のプロダクトです。サービスはフランス国内の、S33D 自社のインフラでホストされています。</span><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/">よくある質問</a><a href="/ja/legal-notice/">法的表示</a><a href="/ja/terms/">販売条件</a><a href="/ja/privacy/">プライバシー</a><a href="#" data-s33d-cookies hidden>クッキー</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u30b3\u30d4\u30fc",d="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

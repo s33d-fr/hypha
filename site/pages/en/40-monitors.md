@@ -5,7 +5,7 @@ title: Monitors and templates
 nav: Monitors
 section: Alert and act
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: HYPHA monitor types (metric, host, check, logs, APM, synthetic, anomaly, forecast, outlier, composite, change, event, process, errors, SLO), their thresholds, options and the template catalogue.
 lead: A monitor evaluates data every minute and changes state. Start from a catalogue template, there are more than 90, or write your own with a live preview.
 ---
@@ -28,7 +28,7 @@ A grouped monitor (`by {host}`) has one state per group. Each state change is re
 |---|---|
 | `metric` | a metric query over a window (average, max, min, sum, last value) |
 | `host` | a host whose agent has sent nothing for the set delay |
-| `service_check` | the worst recent state of a check (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | the worst recent state of a check (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | the number of lines of a search over a window, grouped by field or attribute |
 | `apm` | error rate, p95 latency or throughput of a service |
 | `synthetic` | N consecutive failures of a synthetic test |
@@ -74,7 +74,7 @@ Variables: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Family | Examples |
 |---|---|
 | System | CPU or memory saturated, disk I/O wait, disk almost full, disk full within 48 h, inodes, swap, abnormal load, host not reporting, reboot required |
-| Services | systemd unit failed, Windows service stopped, Supervisor program failed |
+| Services | systemd unit failed, Windows service stopped, launchd daemon stopped, Supervisor program failed |
 | Security | certificate close to expiry, pending security updates, SSH brute-force attack, SSH unreachable, Wazuh daemon stopped, Wazuh agents disconnected, Suricata silent, packets dropped by Suricata, Suricata severity-1 alerts |
 | Applications | HTTP 5xx errors, p95 latency, new application error |
 | Databases, Message queues, Search | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

@@ -15,10 +15,10 @@ lead: Strona Ustawienia › Formuła i rozliczenia pokazuje Twoją formułę, li
 
 | Formuła | Dla kogo | Cena netto (bez VAT) |
 |---|---|---|
-| Libre | własny hosting, bez limitu | 0 € |
-| Découverte | usługa hostowana, do wypróbowania lub dla małej floty | 0 €, bez karty kredytowej |
-| Pro | usługa hostowana, według zużycia | 2 € za host miesięcznie, 1,50 € przy planie rocznym |
-| Entreprise | Pro z gwarantowanym wsparciem i umową RODO | Pro + 250 € miesięcznie |
+| Libre | własny hosting, bez limitu | 0 € |
+| Découverte | usługa hostowana, do wypróbowania lub dla małej floty | 0 €, bez karty kredytowej |
+| Pro | usługa hostowana, według zużycia | 2 € za host miesięcznie, 1,50 € przy planie rocznym |
+| Entreprise | Pro z gwarantowanym wsparciem i umową RODO | Pro + 250 € miesięcznie |
 
 Każda formuła jest opisana szczegółowo na stronie [Cennik](/pl/pricing/), a zasady umowne w [warunkach sprzedaży](/pl/terms/).
 
@@ -60,12 +60,12 @@ Retencja w Découverte: logi i ślady widoczne przez 3 dni, metryki 1 dzień w p
 ## Jak rozliczane jest Pro
 
 - **Hosty według rzeczywistego zużycia**, liczone godzinowo, a nie według szczytu: host obecny przez pół miesiąca liczy się jako pół hosto-miesiąca.
-- **Urządzenia sieciowe i zasoby chmurowe**: 0,50 € netto za sztukę miesięcznie, również liczone godzinowo.
-- **Logi i ślady**: 10 GB logów i 5 GB śladów wliczone na host miesięcznie, łącznie w przestrzeni roboczej; powyżej 0,10 € netto za GB odebrany.
-- **Wydłużona retencja** (opcja): 30 dni (+0,05 € netto za GB odebrany) lub 90 dni (+0,15 € netto za GB odebrany), dla logów i śladów odebranych od dnia wyboru.
-- **Testy uruchamiane z S33D**: 50 testów wliczonych; powyżej 1 € netto za 10 000 uruchomień.
+- **Urządzenia sieciowe i zasoby chmurowe**: 0,50 € netto za sztukę miesięcznie, również liczone godzinowo.
+- **Logi i ślady**: 10 GB logów i 5 GB śladów wliczone na host miesięcznie, łącznie w przestrzeni roboczej; powyżej 0,10 € netto za GB odebrany.
+- **Wydłużona retencja** (opcja): 30 dni (+0,05 € netto za GB odebrany) lub 90 dni (+0,15 € netto za GB odebrany), dla logów i śladów odebranych od dnia wyboru.
+- **Testy uruchamiane z S33D**: 50 testów wliczonych; powyżej 1 € netto za 10 000 uruchomień.
 - Okres miesięczny biegnie od 1. do ostatniego dnia miesiąca. Zużycie jest wysyłane do Stripe co godzinę; faktura za miesiąc przyjmuje sumę.
-- **Rocznie**: hosty objęte zobowiązaniem są płatne z góry (18 € netto za host rocznie); godziny ponad zobowiązanie podlegają cenie miesięcznej.
+- **Rocznie**: hosty objęte zobowiązaniem są płatne z góry (18 € netto za host rocznie); godziny ponad zobowiązanie podlegają cenie miesięcznej.
 
 ## VAT i faktury
 
@@ -81,5 +81,5 @@ Retencja w Découverte: logi i ślady widoczne przez 3 dni, metryki 1 dzień w p
 
 ## Zmiana lub rezygnacja
 
-- **Przejście na Entreprise**: miesięczna opłata 250 € netto jest dodawana, proporcjonalnie za bieżący miesiąc. **Powrót do Pro** usuwa ją z proporcjonalnym uznaniem.
+- **Przejście na Entreprise**: miesięczna opłata 250 € netto jest dodawana, proporcjonalnie za bieżący miesiąc. **Powrót do Pro** usuwa ją z proporcjonalnym uznaniem.
 - **Powrót do Découverte**: subskrypcja kończy się z końcem bieżącego okresu (lub rocznego zobowiązania). Zużycie za okres jest nadal rozliczane, a następnie obowiązują limity Découverte.

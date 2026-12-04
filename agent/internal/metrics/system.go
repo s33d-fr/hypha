@@ -35,7 +35,7 @@ var excludedFstypes = map[string]bool{
 	"tmpfs": true, "devtmpfs": true, "overlay": true, "squashfs": true, "proc": true, "sysfs": true,
 	"cgroup": true, "cgroup2": true, "devpts": true, "mqueue": true, "debugfs": true, "tracefs": true,
 	"securityfs": true, "pstore": true, "bpf": true, "configfs": true, "fusectl": true, "hugetlbfs": true,
-	"autofs": true, "binfmt_misc": true, "rpc_pipefs": true, "nsfs": true, "efivarfs": true, "ramfs": true,
+	"autofs": true, "devfs": true, "binfmt_misc": true, "rpc_pipefs": true, "nsfs": true, "efivarfs": true, "ramfs": true,
 	"selinuxfs": true, "nfsd": true, "fuse.lxcfs": true, "fuse.gvfsd-fuse": true, "fuse.portal": true,
 	// Supports optiques (ISO, CD, DVD) : pleins par construction, jamais une alerte de place.
 	"iso9660": true, "udf": true, "UDF": true, "CDFS": true, "cdfs": true,
@@ -43,6 +43,9 @@ var excludedFstypes = map[string]bool{
 
 // Montages ignorés (contrat § 4).
 var excludedMountPrefixes = []string{"/snap/", "/run/", "/sys/", "/proc/", "/dev/"}
+
+// Montages ignorés à l'identique (volumes système de macOS, posés par system_darwin.go).
+var excludedMountsExact = map[string]bool{}
 
 // États TCP rendus, toujours tous (une série à zéro reste lisible sur un graphique).
 var tcpStates = []string{
@@ -330,6 +333,9 @@ func (s *System) excludedMount(p disk.PartitionStat) bool {
 		return true
 	}
 	m := p.Mountpoint
+	if excludedMountsExact[m] {
+		return true
+	}
 	for _, pre := range excludedMountPrefixes {
 		if strings.HasPrefix(m, pre) || m == strings.TrimSuffix(pre, "/") {
 			return true
@@ -399,11 +405,11 @@ func humanBytes(n uint64) string {
 	return fmt.Sprintf("%.1f %cio", float64(n)/float64(div), "KMGTPE"[exp])
 }
 
-// NormalizeTCPState ramène les noms d'états de Windows et de Linux à une seule forme
-// (FIN_WAIT_1 → FIN_WAIT1, SYN_RECEIVED → SYN_RECV, CLOSED → CLOSE).
+// NormalizeTCPState ramène les noms d'états de Windows, de Linux et de macOS à une seule
+// forme (FIN_WAIT_1 → FIN_WAIT1, SYN_RECEIVED et SYN_RCVD → SYN_RECV, CLOSED → CLOSE).
 func NormalizeTCPState(s string) string {
 	switch s {
-	case "SYN_RECEIVED", "NEW_SYN_RECV":
+	case "SYN_RECEIVED", "NEW_SYN_RECV", "SYN_RCVD":
 		return "SYN_RECV"
 	case "FIN_WAIT_1":
 		return "FIN_WAIT1"

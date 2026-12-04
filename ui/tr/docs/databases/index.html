@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veritabanları, önbellekler, kuyruklar ve arama motorları · HYPHA</title>
+<meta name="description" content="PostgreSQL ve en maliyetli sorguları (DBM), MySQL ve MariaDB, Redis ve Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch ve Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: ayarlar, izinler ve metrikler.">
+<link rel="canonical" href="https://hypha.s33d.fr/tr/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/databases/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/databases/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/databases/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/databases/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/databases/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/databases/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/databases/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/databases/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/databases/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/databases/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/databases/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Veritabanları, önbellekler, kuyruklar ve arama motorları">
+<meta property="og:description" content="PostgreSQL ve en maliyetli sorguları (DBM), MySQL ve MariaDB, Redis ve Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch ve Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: ayarlar, izinler ve metrikler.">
+<meta property="og:url" content="https://hypha.s33d.fr/tr/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokümantasyon", "item": "https://hypha.s33d.fr/tr/docs/"}, {"@type": "ListItem", "position": 2, "name": "Veritabanları, önbellekler, kuyruklar ve arama motorları", "item": "https://hypha.s33d.fr/tr/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">İçeriğe geç</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/" class="hide-sm">SSS</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">TR</span><select data-langues aria-label="Dil"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option><option value="/nl/docs/databases/" lang="nl">Nederlands</option><option value="/sv/docs/databases/" lang="sv">Svenska</option><option value="/nb/docs/databases/" lang="nb">Norsk</option><option value="/cs/docs/databases/" lang="cs">Čeština</option><option value="/hu/docs/databases/" lang="hu">Magyar</option><option value="/ro/docs/databases/" lang="ro">Română</option><option value="/sk/docs/databases/" lang="sk">Slovenčina</option><option value="/hr/docs/databases/" lang="hr">Hrvatski</option><option value="/sl/docs/databases/" lang="sl">Slovenščina</option><option value="/tr/docs/databases/" lang="tr" selected>Türkçe</option><option value="/ja/docs/databases/" lang="ja">日本語</option><option value="/ko/docs/databases/" lang="ko">한국어</option></select></label><a class="btn" href="/">Giriş yapın</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Dokümantasyon içindekiler</summary><h2>Başlarken</h2><ul><li><a href="/tr/docs/">Genel bakış</a></li><li><a href="/tr/docs/getting-started/">Başlarken</a></li><li><a href="/tr/docs/videos/">Videolar</a></li></ul><h2>Ajanı kurun</h2><ul><li><a href="/tr/docs/agent-linux/">Linux</a></li><li><a href="/tr/docs/agent-windows/">Windows</a></li><li><a href="/tr/docs/agent-docker/">Docker</a></li><li><a href="/tr/docs/kubernetes/">Kubernetes</a></li><li><a href="/tr/docs/configuration/">Ajan yapılandırması</a></li><li><a href="/tr/docs/fleet/">Filo ve güncellemeler</a></li></ul><h2>Entegrasyonlar</h2><ul><li><a href="/tr/docs/integrations/">Sistem, web ve e-posta</a></li><li><a href="/tr/docs/databases/" aria-current="page">Veritabanları</a></li><li><a href="/tr/docs/snmp/">SNMP</a></li><li><a href="/tr/docs/cloud/">Bulutlar</a></li><li><a href="/tr/docs/virtualization/">Sanallaştırma</a></li><li><a href="/tr/docs/generic-collection/">OpenMetrics, eklentiler, syslog</a></li><li><a href="/tr/docs/syslog-devices/">Cihazlar (syslog)</a></li><li><a href="/tr/docs/applications-and-services/">Uygulamalar ve hizmetler</a></li><li><a href="/tr/docs/prometheus-software/">Prometheus yazılımları</a></li><li><a href="/tr/docs/windows/">Windows</a></li><li><a href="/tr/docs/ai-and-gpu/">Yapay zekâ ve GPU</a></li><li><a href="/tr/docs/ci-forges-and-business-apps/">CI, forge&#x27;lar ve iş uygulamaları</a></li><li><a href="/tr/docs/self-hosted-apps/">Kendi sunucunuzdaki uygulamalar</a></li><li><a href="/tr/docs/network-storage-backups/">Ağ, depolama ve yedeklemeler</a></li><li><a href="/tr/docs/boxes-and-defense/">Modemler ve savunma</a></li></ul><h2>Gözlemleyin</h2><ul><li><a href="/tr/docs/metrics/">Metrikler ve panolar</a></li><li><a href="/tr/docs/logs/">Günlükler</a></li><li><a href="/tr/docs/traces/">İzler ve OpenTelemetry</a></li><li><a href="/tr/docs/synthetics/">Sentetik testler</a></li></ul><h2>Uyarı ve müdahale</h2><ul><li><a href="/tr/docs/monitors/">İzleyiciler</a></li><li><a href="/tr/docs/alerts-and-channels/">Alarmlar ve kanallar</a></li><li><a href="/tr/docs/downtimes/">Kesinti süreleri</a></li><li><a href="/tr/docs/incidents/">Olaylar</a></li><li><a href="/tr/docs/slos/">SLO&#x27;lar</a></li><li><a href="/tr/docs/status-pages/">Durum sayfaları</a></li><li><a href="/tr/docs/explain-and-repair/">Açıklama ve onarım</a></li><li><a href="/tr/docs/mobile-app/">Mobil uygulama</a></li></ul><h2>Yönetim</h2><ul><li><a href="/tr/docs/accounts-and-roles/">Hesaplar ve roller</a></li><li><a href="/tr/docs/plans-and-billing/">Planlar ve faturalandırma</a></li><li><a href="/tr/docs/api/">API</a></li><li><a href="/tr/docs/self-hosting/">Kendi sunucunuzda barındırma</a></li><li><a href="/tr/docs/security/">Güvenlik</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/tr/docs/">Dokümantasyon</a> › Entegrasyonlar</div><h1>Veritabanları, önbellekler, kuyruklar ve arama motorları</h1><p class="lead">Her entegrasyon yazılımı salt okunur bir izleme hesabıyla veya mümkünse yerel soket üzerinden okur.</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p><code>/var/run/postgresql/.s.PGSQL.5432</code> soketi varsa varsayılan olarak açıktır. Ajan bu sokete <code>postgres</code> sistem kullanıcısı olarak (<code>peer</code> kimlik doğrulaması, parolasız), salt okunur bir oturumda bağlanır.</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>Metrikler: bağlantılar ve azami sayıdaki payları, onaylanan ve geri alınan işlemler, okunan ve yazılan satırlar, veritabanı boyutları, önbellek isabet oranı, kilitler, bekleyen sorgular, en uzun sorgu, işlem içinde boşta bekleyen oturumlar, background writer, birincil veya yineleme rolü, çoğaltma gecikmesi (<code>postgresql.replication_delay</code>, <code>postgresql.replication.wal_lag_bytes</code>).</p>
+<h3 id="en-maliyetli-sorgular-dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>En maliyetli sorgular (DBM)<a class="anchor" href="#en-maliyetli-sorgular-dbm" aria-hidden="true">#</a></h3>
+<p><code>pg_stat_statements</code> uzantısı <code>postgres</code> veritabanında varsa ajan, en maliyetli 50 sorguyu (toplam süre) her 5 dakikada bir, PostgreSQL'in döndürdüğü normalleştirilmiş metinle gönderir. <strong>Veritabanları</strong> sayfası bunları toplam süreye, çağrı sayısına veya ortalama süreye göre sıralar; önbellek isabet oranını ve her sorgunun eğilimini gösterir.</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>Ajan uzantıyı saatte bir yeniden kontrol eder: oluşturduktan sonra hemen görmek için <code>hypha-agent</code> hizmetini yeniden başlatın.</p>
+<h2 id="mysql-ve-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL ve MariaDB<a class="anchor" href="#mysql-ve-mariadb" aria-hidden="true">#</a></h2>
+<p>Ayar yapılmadığında ajan, yerel <code>/run/mysqld/mysqld.sock</code> soketi üzerinden <code>root</code> olarak bağlanır (Debian ve Ubuntu paketlerinin soket kimlik doğrulaması). Aksi halde bir izleme hesabı:</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>Metrikler: bağlantılar (mevcut, azami, kullanılan pay, reddedilen, yarıda kesilen), sorgular ve yavaş sorgular, türe göre komutlar, çalışan iş parçacıkları, diskteki geçici tablolar, InnoDB buffer pool, satır kilidi beklemeleri, veritabanı boyutları, çoğaltma gecikmesi ve durumu (<code>mysql.replication</code>).</p>
+<h2 id="redis-ve-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis ve Valkey<a class="anchor" href="#redis-ve-valkey" aria-hidden="true">#</a></h2>
+<p><code>INFO</code> komutu, varsayılan olarak <code>127.0.0.1:6379</code> üzerinde veya bir Unix soketi üzerinden.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>Metrikler: bağlı ve engellenmiş istemciler, kullanılan bellek, sınır, parçalanma, önbellek isabet oranı, anahtarlar, süresi dolan ve tahliye edilen anahtarlar, komutlar, ağ verimi, çoğaltma ve yinelemeler, diske kalıcılık (<code>redis.persistence</code>).</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p><code>127.0.0.1:11211</code> üzerindeki <code>stats</code> komutu: bayt ve sınır, get isabet oranı, tahliyeler, bağlantılar ve reddedilen bağlantılar, öğeler, iş parçacıkları.</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>Bir bağlantı URI'si, varsayılan olarak <code>mongodb://127.0.0.1:27017</code>. Kimlik doğrulama açıksa <code>clusterMonitor</code> rolüne sahip bir hesapla:</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>Metrikler: mevcut ve kullanılabilir bağlantılar, işlemler, okuma ve yazma kuyrukları, WiredTiger önbelleği, kalıcı bellek, veritabanı boyutları, replica set durumu ve gecikmesi.</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>Yönetim API'si (<code>http://127.0.0.1:15672</code>), <code>monitoring</code> etiketine sahip bir hesapla (hesap yoksa: yalnızca makinenin kendisinden kabul edilen <code>guest</code>).</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikler: bağlantılar, kanallar, tüketiciler, kuyruklar, hazır ve onaylanmamış iletiler, yayımlama, teslim ve ack oranları, <code>rabbitmq.node</code> kontrolü üzerinden düğüm alarmları (bellek, disk, tanımlayıcılar), kuyruk başına iletiler.</p>
+<h2 id="opensearch-ve-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch ve Elasticsearch<a class="anchor" href="#opensearch-ve-elasticsearch" aria-hidden="true">#</a></h2>
+<p>Yerel düğümün REST API'si: ajan, 9200 numaralı bağlantı noktasının dinlediği adresi bulur veya <code>url</code> kullanır.</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>Metrikler: küme sağlığı (<code>opensearch.cluster_health</code>), düğümler, etkin, başlatılan ve atanmamış parçalar (shard), bekleyen görevler, JVM yığını ve çöp toplama, disk kullanımı, belgeler, dizinleme ve arama (oran, gecikme), reddedilen yazma ve aramalar, devreye giren devre kesiciler (circuit breaker).</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>Windows'ta, SQL Server mevcutsa performans sayaçları üzerinden: <code>mssql.buffer_cache_hit_ratio</code>, <code>mssql.batch_requests_per_s</code>, <code>mssql.user_connections</code>.</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>Yönetim konsolu (<code>pgbouncer</code> veritabanı), <code>pgbouncer.ini</code> dosyasındaki <code>stats_users</code> içinde listelenen bir hesapla:</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>Metrikler: etkin ve bekleyen istemciler, etkin, boşta, kullanılan, test edilen ve oturum açan sunucu bağlantıları, veritabanı ve kullanıcı başına en uzun bekleme (<code>pgbouncer.pools.maxwait</code>); sorgular, işlemler, alınan ve gönderilen bayt, veritabanı başına ortalama sorgu ve işlem süreleri; veritabanı başına bağlantılar ve havuz boyutu. <code>pgbouncer.can_connect</code> ve <code>pgbouncer.database</code> kontrolleri (duraklatılmış veya devre dışı bir veritabanı için uyarı).</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>Yönetim arayüzü (6032 bağlantı noktası), <code>admin-stats_credentials</code> hesabıyla (yalnızca <code>stats</code> tablolarını okur):</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>Metrikler: etkin işlemler, istemci ve sunucu bağlantıları (açık, oluşturulan, yarıda kesilen), sorgular ve yavaş sorgular, işleme süresi, arabellek belleği, sorgu önbelleği (isabet oranı), reddedilen erişimler; ProxySQL'in arkasındaki her MySQL sunucusu için (<code>hostgroup</code>, <code>backend</code> etiketleri): kullanılan ve boş bağlantılar, başarılı ve başarısız bağlantılar, sorgular, bayt, gecikme. Sunucu başına bir <code>proxysql.backend.status</code> kontrolü: ONLINE OK, OFFLINE_SOFT uyarı, SHUNNED ve OFFLINE_HARD kritik.</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>HTTP arayüzü (<code>http://127.0.0.1:8123</code>), <code>system.metrics</code>, <code>system.events</code> ve <code>system.asynchronous_metrics</code> tabloları. Salt okunur bir hesap yeterlidir (<code>readonly = 1</code>); hesap yoksa <code>default</code> kullanıcısı. Kimlik bilgisi URL'de değil, <code>X-ClickHouse-User</code> ve <code>X-ClickHouse-Key</code> başlıklarında taşınır.</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikler: çalışan, sayılan ve başarısız sorgular (SELECT ve INSERT ayrı), ortalama süre, eklenen ve okunan satır ve bayt, geciken ve reddedilen eklemeler, birleştirmeler ve mutasyonlar, protokol başına bağlantılar, izlenen ve kalıcı bellek, bölüm başına parça sayısı (<code>clickhouse.part.max_per_partition</code>), salt okunur yinelemeler, yineleme gecikmesi ve kuyruğu, veritabanı, tablo ve parça sayısı, çalışma süresi.</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>Düğüm REST API'si (<code>/_node/_local/_stats</code>, <code>/_system</code>, <code>/_active_tasks</code>). CouchDB 3 bu sayfaları bir sunucu yöneticisine kısıtlar: prob bu hesabı bekler.</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>Metrikler: HTTP istekleri (toplu istekler ve görünüm okumaları dahil), durum sınıfına göre yanıtlar, yanıt süresi (ortalama, p95, p99, azami), belge okuma ve yazmaları, açık veritabanları ve dosyalar, çalışan, bekleyen ve çöken çoğaltmalar (<code>couchdb.couch_replicator.jobs.crashed</code>), türe göre etkin görevler, Erlang belleği ve çalıştırma kuyruğu.</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>Küme REST API'si (8091 bağlantı noktası), “Read-Only Admin” hesabıyla:</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikler: kümenin RAM'i ve diski (toplamlar, kullanılan, kotalar), etkin düğümler, dengeleme; düğüm başına: CPU, bellek, işlemler, öğeler; bucket başına: saniyedeki işlemler, öğeler, bellek, disk, kullanılan RAM kotası (<code>couchbase.by_bucket.quota_percent_used</code>). Düğüm başına bir <code>couchbase.node.health</code> kontrolü: kümenin dışındaysa veya sağlıksızsa kritik, ısınırken uyarı.</p>
+<h2 id="i-zleyici-ablonlar"><span id="monitor-templates" aria-hidden="true"></span>İzleyici şablonları<a class="anchor" href="#i-zleyici-ablonlar" aria-hidden="true">#</a></h2>
+<p>Kataloğun <strong>Veritabanları</strong>, <strong>İleti kuyrukları</strong> ve <strong>Arama</strong> aileleri: erişilemez, çoğaltma durmuş veya gecikmiş, bağlantılar neredeyse doygun, Redis belleği neredeyse dolu, Redis kalıcılığı başarısız, büyüyen RabbitMQ kuyruğu, RabbitMQ düğüm alarmı, bozulmuş OpenSearch kümesi, doygun JVM yığını, disk eşik düzeyinde, reddedilen yazmalar; bekleyen PgBouncer istemcileri ve çok uzun bekleme, ProxySQL tarafından dışlanan MySQL sunucusu, çok fazla ClickHouse parçası, salt okunur ClickHouse yinelemesi, başarısız CouchDB çoğaltması, çöken Couchbase düğümü, neredeyse dolu Couchbase bucket'ı.</p><p class="updated">Güncellendi: 20 Kasım 2026</p><nav class="pager" aria-label="pages"><a href="/tr/docs/integrations/"><small>Önceki</small>Sistem, web ve e-posta</a><a href="/tr/docs/snmp/" style="text-align:right"><small>Sonraki</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, S33D’nin bir ürünüdür. Fransa’da, S33D’nin kendi altyapısında barındırılan hizmet.</span><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/">SSS</a><a href="/tr/legal-notice/">Yasal bilgiler</a><a href="/tr/terms/">Satış koşulları</a><a href="/tr/privacy/">Gizlilik</a><a href="#" data-s33d-cookies hidden>Çerezler</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopyala",d="Kopyaland\u0131";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

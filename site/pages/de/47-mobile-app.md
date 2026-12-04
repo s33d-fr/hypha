@@ -6,8 +6,8 @@ nav: Mobile App
 section: Alarmieren und handeln
 order: 47
 updated: 2026-11-20
-description: HYPHA als App auf Android, auf dem iPhone (iOS 16.4 oder neuer) oder auf einem Computer installieren, Push-Benachrichtigungen aktivieren, einen Alarm erhalten, die Ursache lesen und aus der Benachrichtigung heraus quittieren.
-lead: Eine Bereitschafts-App ohne App Store. HYPHA wird aus dem Browser installiert, klingelt auf Ihrem Smartphone, öffnet das Problem mit der Erklärung seiner Ursache und wird mit einem Tippen quittiert.
+description: HYPHA als App auf Android, auf dem iPhone (iOS 16.4 oder neuer) oder auf einem Computer installieren, Push-Benachrichtigungen aktivieren, einen Alarm erhalten, die Ursache lesen und aus der Benachrichtigung heraus bestätigen.
+lead: Eine Bereitschafts-App ohne App Store. HYPHA wird aus dem Browser installiert, klingelt auf Ihrem Smartphone, öffnet das Problem mit der Erklärung seiner Ursache und wird mit einem Tippen bestätigt.
 ---
 ## HYPHA installieren
 
@@ -55,7 +55,7 @@ Ein Administrator legt den Kanal unter **Einstellungen › Benachrichtigungskan�
 - **Titel**: Zustand, Priorität und Monitor, zum Beispiel „Alarm · P1 · Datenträger fast voll“; eine Erinnerung, eine Eskalation oder ein flatternder Monitor weisen zuerst darauf hin.
 - **Text**: der Host und die Nachricht des Monitors (höchstens 400 Zeichen).
 - **Tippen auf die Benachrichtigung** öffnet HYPHA auf **Probleme**, im Workspace des Problems, mit der **Erklärung der Ursache** durch die KI von S33D (sofern sie für den Workspace aktiv ist).
-- **Quittieren** (Android und Computer) quittiert das Problem, ohne die App zu öffnen, mit der Sitzung Ihres Browsers: In die Benachrichtigung wird kein Token gelegt. Sie benötigen mindestens die Rolle **Mitglied** im Workspace. Ist Ihre Sitzung abgelaufen, sagt die Benachrichtigung es: Öffnen Sie HYPHA, melden Sie sich erneut an und quittieren Sie dann. iPhone und iPad zeigen bei diesen Benachrichtigungen keine Schaltflächen: Tippen Sie darauf und quittieren Sie dann unter **Probleme**.
+- **Bestätigen** (Android und Computer) bestätigt das Problem, ohne die App zu öffnen, mit der Sitzung Ihres Browsers: In die Benachrichtigung wird kein Token gelegt. Sie benötigen mindestens die Rolle **Mitglied** im Workspace. Ist Ihre Sitzung abgelaufen, sagt die Benachrichtigung es: Öffnen Sie HYPHA, melden Sie sich erneut an und bestätigen Sie dann. iPhone und iPad zeigen bei diesen Benachrichtigungen keine Schaltflächen: Tippen Sie darauf und bestätigen Sie dann unter **Probleme**.
 - Die Rückkehr zu OK ersetzt die Alarmbenachrichtigung; eine Erinnerung lässt das Gerät erneut klingeln.
 
 ## Datenschutz und Grenzen

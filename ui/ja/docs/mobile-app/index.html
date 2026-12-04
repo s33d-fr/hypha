@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマートフォンで使う HYPHA：インストール型アプリとプッシュ通知 · HYPHA</title>
+<meta name="description" content="HYPHA を Android、iPhone（iOS 16.4 以降）、パソコンにアプリとしてインストールし、プッシュ通知を有効にして、アラートを受け取り、原因を読み、通知から確認済みにする方法を説明します。">
+<link rel="canonical" href="https://hypha.s33d.fr/ja/docs/mobile-app/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/application-mobile/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/mobile-app/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/mobile-app/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/mobile-app/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/mobile-app/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/mobile-app/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/mobile-app/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/mobile-app/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/mobile-app/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/mobile-app/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/mobile-app/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/mobile-app/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/mobile-app/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/mobile-app/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/mobile-app/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/mobile-app/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/mobile-app/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/mobile-app/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/mobile-app/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/mobile-app/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/mobile-app/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/mobile-app/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/application-mobile/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="スマートフォンで使う HYPHA：インストール型アプリとプッシュ通知">
+<meta property="og:description" content="HYPHA を Android、iPhone（iOS 16.4 以降）、パソコンにアプリとしてインストールし、プッシュ通知を有効にして、アラートを受け取り、原因を読み、通知から確認済みにする方法を説明します。">
+<meta property="og:url" content="https://hypha.s33d.fr/ja/docs/mobile-app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ドキュメント", "item": "https://hypha.s33d.fr/ja/docs/"}, {"@type": "ListItem", "position": 2, "name": "スマートフォンで使う HYPHA：インストール型アプリとプッシュ通知", "item": "https://hypha.s33d.fr/ja/docs/mobile-app/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">コンテンツへスキップ</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/" class="hide-sm">よくある質問</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">JA</span><select data-langues aria-label="言語"><option value="/docs/application-mobile/" lang="fr">Français</option><option value="/en/docs/mobile-app/" lang="en">English</option><option value="/es/docs/mobile-app/" lang="es">Español</option><option value="/de/docs/mobile-app/" lang="de">Deutsch</option><option value="/it/docs/mobile-app/" lang="it">Italiano</option><option value="/pt/docs/mobile-app/" lang="pt">Português</option><option value="/pl/docs/mobile-app/" lang="pl">Polski</option><option value="/el/docs/mobile-app/" lang="el">Ελληνικά</option><option value="/ar/docs/mobile-app/" lang="ar">العربية</option><option value="/zh/docs/mobile-app/" lang="zh">中文</option><option value="/nl/docs/mobile-app/" lang="nl">Nederlands</option><option value="/sv/docs/mobile-app/" lang="sv">Svenska</option><option value="/nb/docs/mobile-app/" lang="nb">Norsk</option><option value="/cs/docs/mobile-app/" lang="cs">Čeština</option><option value="/hu/docs/mobile-app/" lang="hu">Magyar</option><option value="/ro/docs/mobile-app/" lang="ro">Română</option><option value="/sk/docs/mobile-app/" lang="sk">Slovenčina</option><option value="/hr/docs/mobile-app/" lang="hr">Hrvatski</option><option value="/sl/docs/mobile-app/" lang="sl">Slovenščina</option><option value="/tr/docs/mobile-app/" lang="tr">Türkçe</option><option value="/ja/docs/mobile-app/" lang="ja" selected>日本語</option><option value="/ko/docs/mobile-app/" lang="ko">한국어</option></select></label><a class="btn" href="/">ログイン</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>ドキュメントの目次</summary><h2>はじめに</h2><ul><li><a href="/ja/docs/">概要</a></li><li><a href="/ja/docs/getting-started/">はじめに</a></li><li><a href="/ja/docs/videos/">動画</a></li></ul><h2>エージェントのインストール</h2><ul><li><a href="/ja/docs/agent-linux/">Linux</a></li><li><a href="/ja/docs/agent-windows/">Windows</a></li><li><a href="/ja/docs/agent-docker/">Docker</a></li><li><a href="/ja/docs/kubernetes/">Kubernetes</a></li><li><a href="/ja/docs/configuration/">エージェントの設定</a></li><li><a href="/ja/docs/fleet/">フリートと更新</a></li></ul><h2>インテグレーション</h2><ul><li><a href="/ja/docs/integrations/">システム、Web、メール</a></li><li><a href="/ja/docs/databases/">データベース</a></li><li><a href="/ja/docs/snmp/">SNMP</a></li><li><a href="/ja/docs/cloud/">クラウド</a></li><li><a href="/ja/docs/virtualization/">仮想化</a></li><li><a href="/ja/docs/generic-collection/">OpenMetrics、プラグイン、syslog</a></li><li><a href="/ja/docs/syslog-devices/">機器（syslog）</a></li><li><a href="/ja/docs/applications-and-services/">アプリケーションとサービス</a></li><li><a href="/ja/docs/prometheus-software/">Prometheus 対応ソフトウェア</a></li><li><a href="/ja/docs/windows/">Windows</a></li><li><a href="/ja/docs/ai-and-gpu/">AI と GPU</a></li><li><a href="/ja/docs/ci-forges-and-business-apps/">CI、フォージ、業務アプリ</a></li><li><a href="/ja/docs/self-hosted-apps/">セルフホストアプリ</a></li><li><a href="/ja/docs/network-storage-backups/">ネットワーク、ストレージ、バックアップ</a></li><li><a href="/ja/docs/boxes-and-defense/">ルーターと防御</a></li></ul><h2>監視</h2><ul><li><a href="/ja/docs/metrics/">メトリクスとダッシュボード</a></li><li><a href="/ja/docs/logs/">ログ</a></li><li><a href="/ja/docs/traces/">トレースと OpenTelemetry</a></li><li><a href="/ja/docs/synthetics/">シンセティックテスト</a></li></ul><h2>アラートと対応</h2><ul><li><a href="/ja/docs/monitors/">モニター</a></li><li><a href="/ja/docs/alerts-and-channels/">アラートとチャネル</a></li><li><a href="/ja/docs/downtimes/">ダウンタイム</a></li><li><a href="/ja/docs/incidents/">インシデント</a></li><li><a href="/ja/docs/slos/">SLO</a></li><li><a href="/ja/docs/status-pages/">ステータスページ</a></li><li><a href="/ja/docs/explain-and-repair/">説明と修復</a></li><li><a href="/ja/docs/mobile-app/" aria-current="page">モバイルアプリ</a></li></ul><h2>管理</h2><ul><li><a href="/ja/docs/accounts-and-roles/">アカウントとロール</a></li><li><a href="/ja/docs/plans-and-billing/">プランと請求</a></li><li><a href="/ja/docs/api/">API</a></li><li><a href="/ja/docs/self-hosting/">セルフホスト</a></li><li><a href="/ja/docs/security/">セキュリティ</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ja/docs/">ドキュメント</a> › アラートと対応</div><h1>スマートフォンで使う HYPHA：インストール型アプリとプッシュ通知</h1><p class="lead">アプリストアを使わないオンコール用アプリです。HYPHA はブラウザーからインストールでき、スマートフォンで着信音が鳴り、原因の説明付きで問題を開き、ワンタップで確認済みにできます。</p><h2 id="hypha"><span id="install-hypha" aria-hidden="true"></span>HYPHA をインストールする<a class="anchor" href="#hypha" aria-hidden="true">#</a></h2>
+<p>HYPHA のインターフェースはアプリとしてインストールできます。ホーム画面にアイコンが置かれ、専用のウィンドウで動作し、<strong>問題</strong>を直接開きます。問題とインシデントへのショートカットも使えます（Android とパソコンではアイコンを長押しします）。アプリストアは一切経由しません。</p>
+<h3 id="android">Android<a class="anchor" href="#android" aria-hidden="true">#</a></h3>
+<ol><li>Chrome（または Edge、Samsung Internet）で https://hypha.s33d.fr を開き、ログインします。</li><li>メニュー <strong>⋮</strong> › <strong>アプリをインストール</strong>（バージョンによっては <strong>ホーム画面に追加</strong>）を選びます。ブラウザーが対応している場合は、<strong>設定 › プロフィール</strong>の <strong>HYPHA をインストール</strong>ボタンでも同じ操作ができます。</li><li>アイコンから HYPHA を開きます。</li></ol>
+<h3 id="iphone-ipad-ios-16-4"><span id="iphone-and-ipad-ios-16-4-or-later" aria-hidden="true"></span>iPhone と iPad（iOS 16.4 以降）<a class="anchor" href="#iphone-ipad-ios-16-4" aria-hidden="true">#</a></h3>
+<p>iPhone と iPad では、通知が動作するのはホーム画面に追加したアプリだけで、Safari のタブでは動作しません。</p>
+<ol><li><strong>Safari</strong> で https://hypha.s33d.fr を開きます。</li><li><strong>共有</strong>ボタン › <strong>ホーム画面に追加</strong> › <strong>追加</strong>を選びます。</li><li>新しいアイコンから HYPHA を開き、ログインしてから、通知を有効にします（下記）。</li></ol>
+<h3 id="computer">パソコン<a class="anchor" href="#computer" aria-hidden="true">#</a></h3>
+<p>Chrome または Edge では、アドレスバーの右端にインストールアイコンが表示されます（またはメニュー › <strong>HYPHA をインストール</strong>）。パソコン版の Firefox と Safari は、インストールしなくても、タブのままプッシュ通知を受け取れます。</p>
+<h2 id="enable-notifications-on-a-device">デバイスで通知を有効にする<a class="anchor" href="#enable-notifications-on-a-device" aria-hidden="true">#</a></h2>
+<p><strong>設定 › プロフィール</strong>の<strong>このデバイスのプッシュ通知</strong>ブロックで操作します。</p>
+<ol><li><strong>このデバイスで通知を有効にする</strong>：ブラウザーが許可を求めるので、許可します。</li><li><strong>テストを送信</strong>：数秒以内に「HYPHA · テスト通知」が届きます。</li></ol>
+<p><strong>自分のデバイス</strong>には、アカウントに登録されたデバイスが表示されます（最後に送信できた日時、最後のエラー）。<strong>削除</strong>を押すと、そのデバイスの登録が解除されます。1 人あたり最大 10 台です。デバイスはワークスペースではなく個人に属します。その人を指定しているすべてのワークスペースのチャネルを受け取ります。HYPHA から<strong>ログアウト</strong>すると、そのデバイスの登録が解除されるので、共有のデバイスにあなたのアラートが届き続けることはありません。</p>
+<p>通知を一度拒否すると、ブラウザーは再び確認しません。サイトの設定（アドレスバーの鍵アイコン、またはスマートフォンの設定 › 通知）で許可してから、プロフィールに戻ってください。</p>
+<h2 id="the-push-notifications-channel">「プッシュ通知」チャネル<a class="anchor" href="#the-push-notifications-channel" aria-hidden="true">#</a></h2>
+<p>管理者が、<strong>設定 › 通知チャネル</strong> › <strong>新しいチャネル</strong>で、種類を<strong>プッシュ通知</strong>にしてチャネルを作成します。</p>
+<ul><li><strong>ワークスペースの全メンバー</strong>、または<strong>選択したメンバー</strong>。</li><li>受信者は、それぞれ有効にしたデバイスで受け取ります。ワークスペースから外されたメンバーには、それ以降何も届きません。</li><li>他のチャネルと同じように、モニター（またはエスカレーション）にチャネルを関連付けます。<strong>テストを送信</strong>すると、テストが何台のデバイスに送られたかが表示されます。</li></ul>
+<h2 id="the-notification">通知<a class="anchor" href="#the-notification" aria-hidden="true">#</a></h2>
+<ul><li><strong>タイトル</strong>：状態、優先度、モニター。たとえば「アラート · P1 · ディスク残量わずか」です。リマインダー、エスカレーション、フラッピング中のモニターは、その旨が先頭に表示されます。</li><li><strong>本文</strong>：ホストとモニターのメッセージ（最大 400 文字）。</li><li><strong>通知をタップ</strong>すると、HYPHA が<strong>問題</strong>で開きます。問題のワークスペースで、S33D の AI による<strong>原因の説明</strong>が表示されます（そのワークスペースで有効な場合）。</li><li><strong>確認済みにする</strong>（Android とパソコン）は、アプリを開かずに、ブラウザーのセッションで問題を確認済みにします。通知にトークンは含まれません。ワークスペースで少なくとも<strong>メンバー</strong>のロールが必要です。セッションの有効期限が切れている場合は、通知でその旨が表示されます。HYPHA を開き、もう一度ログインしてから確認済みにしてください。iPhone と iPad では、この通知にボタンは表示されません。通知をタップし、<strong>問題</strong>で確認済みにしてください。</li><li>OK に戻ると、アラートの通知が置き換えられます。リマインダーは、デバイスをもう一度鳴らします。</li></ul>
+<h2 id="privacy-and-limits">プライバシーと制限<a class="anchor" href="#privacy-and-limits" aria-hidden="true">#</a></h2>
+<ul><li>メッセージは、送信前にデバイス向けに暗号化されます（RFC 8291）。ブラウザーのプッシュサービス（Chrome と Android は Google、そして Apple、Mozilla、Microsoft）は、内容を読めないまま配信します。</li><li>デバイスがオフラインの間、プッシュサービスはメッセージを 24 時間保持します。その間にアラートと復旧の両方が起きた場合は、最新の状態だけが配信されます。</li><li>Android で確実にオンコールを受けるには、バッテリー節約機能でブラウザーが制限されないようにする必要があります（設定 › アプリ › Chrome › バッテリー › 制限なし）。</li><li>ネットワークがない場合、アプリは「HYPHA はオフラインです」ページを表示します。デバイスにデータは保存されず、インターフェースのファイルだけが残り、HYPHA の更新のたびに入れ替わります。</li></ul>
+<h2 id="self-hosted">セルフホスト<a class="anchor" href="#self-hosted" aria-hidden="true">#</a></h2>
+<p>プッシュ通知には、サーバー固有の VAPID キーが必要です。</p>
+<pre><code class="language-bash">docker compose exec api python -m hypha vapid-key</code></pre>
+<p>表示された行（<code>HYPHA_VAPID_PRIVATE_KEY=…</code>）を <code>.env</code> ファイルに追加し、<code>docker compose up -d</code> を実行します。このキーを変更すると、すべてのユーザーがデバイスで通知をもう一度有効にする必要があります。<code>HYPHA_VAPID_SUBJECT</code>（任意）は、運営者の連絡先（<code>mailto:</code> または <code>https:</code>）をプッシュサービスに伝えます。既定では HYPHA の公開アドレスです。</p>
+<p>インターフェースは、デバイスが信頼する証明書を使った HTTPS で提供する必要があります（自己署名証明書では Service Worker が使えません）。また、サーバーがブラウザーのプッシュサービス（<code>fcm.googleapis.com</code>、<code>web.push.apple.com</code>、<code>updates.push.services.mozilla.com</code>、<code>*.notify.windows.com</code>）に HTTPS で接続できる必要があります。</p><p class="updated">更新日：2026年11月20日</p><nav class="pager" aria-label="pages"><a href="/ja/docs/explain-and-repair/"><small>前へ</small>説明と修復</a><a href="/ja/docs/accounts-and-roles/" style="text-align:right"><small>次へ</small>アカウントとロール</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA は S33D のプロダクトです。サービスはフランス国内の、S33D 自社のインフラでホストされています。</span><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/">よくある質問</a><a href="/ja/legal-notice/">法的表示</a><a href="/ja/terms/">販売条件</a><a href="/ja/privacy/">プライバシー</a><a href="#" data-s33d-cookies hidden>クッキー</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u30b3\u30d4\u30fc",d="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

@@ -45,7 +45,7 @@ export default {
   'public.s.free.l': 'خوادم تراقبها S33D مجانًا',
   'public.s.port.v': '0',
   'public.s.port.l': 'منافذ يفتحها الوكيل على خوادمك',
-  'public.s.pro.v': '2 €',
+  'public.s.pro.v': '2 €',
   'public.s.pro.l': 'دون ضريبة القيمة المضافة لكل خادم شهريًا، في خطة Pro',
   'public.demo_alt': 'شاشة المشكلات في HYPHA: تنبيه «فشل وحدة systemd» على web-01 مشروح بسببه وأدلته، مع الزر الذي يعيد تشغيل shop-worker.service.',
   'public.demo_cap': 'مساحة تجريبية، بيانات وهمية',

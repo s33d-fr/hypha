@@ -33,6 +33,18 @@ const LANGS = [
   { code: 'el', label: 'Ελληνικά', locale: 'el-GR' },
   { code: 'ar', label: 'العربية', locale: 'ar-u-nu-latn', dir: 'rtl' },
   { code: 'zh', label: '中文', locale: 'zh-CN' },
+  { code: 'nl', label: 'Nederlands', locale: 'nl-NL' },
+  { code: 'sv', label: 'Svenska', locale: 'sv-SE' },
+  { code: 'nb', label: 'Norsk', locale: 'nb-NO' },
+  { code: 'cs', label: 'Čeština', locale: 'cs-CZ' },
+  { code: 'hu', label: 'Magyar', locale: 'hu-HU' },
+  { code: 'ro', label: 'Română', locale: 'ro-RO' },
+  { code: 'sk', label: 'Slovenčina', locale: 'sk-SK' },
+  { code: 'hr', label: 'Hrvatski', locale: 'hr-HR' },
+  { code: 'sl', label: 'Slovenščina', locale: 'sl-SI' },
+  { code: 'tr', label: 'Türkçe', locale: 'tr-TR' },
+  { code: 'ja', label: '日本語', locale: 'ja-JP' },
+  { code: 'ko', label: '한국어', locale: 'ko-KR' },
 ];
 const BY_CODE = Object.fromEntries(LANGS.map((l) => [l.code, l]));
 const PARTS = ['', 'ops.', 'data.', 'billing.', 'push.'];

@@ -15,10 +15,10 @@ lead: La page Réglages › Formule et facturation montre votre formule, vos lim
 
 | Formule | Pour qui | Prix HT |
 |---|---|---|
-| Libre | auto-hébergement, sans limite | 0 € |
-| Découverte | service hébergé, pour essayer ou pour un petit parc | 0 €, sans carte bancaire |
-| Pro | service hébergé, à l'usage | 2 € par hôte et par mois, 1,50 € en annuel |
-| Entreprise | Pro avec support garanti et contrat RGPD | Pro + 250 € par mois |
+| Libre | auto-hébergement, sans limite | 0 € |
+| Découverte | service hébergé, pour essayer ou pour un petit parc | 0 €, sans carte bancaire |
+| Pro | service hébergé, à l'usage | 2 € par hôte et par mois, 1,50 € en annuel |
+| Entreprise | Pro avec support garanti et contrat RGPD | Pro + 250 € par mois |
 
 Le détail de chaque formule est sur la page [Tarifs](/tarifs/), les règles contractuelles dans les [conditions de vente](/cgv/).
 
@@ -79,12 +79,12 @@ Un plafond atteint refuse les envois de ce signal jusqu'à minuit UTC (réponse 
 ## Comment Pro est facturé
 
 - **Hôtes à l'usage réel**, comptés à l'heure, pas au pic : un hôte présent la moitié du mois compte pour un demi-hôte-mois.
-- **Équipements réseau et ressources cloud** : 0,50 € HT pièce et par mois, à l'heure de même.
-- **Journaux et traces** : 10 Go de journaux et 5 Go de traces inclus par hôte et par mois, mis en commun sur l'espace ; au-delà, 0,10 € HT par Go reçu.
-- **Conservation longue** (option) : 30 jours (+0,05 € HT par Go reçu) ou 90 jours (+0,15 € HT par Go reçu), pour les journaux et traces reçus à partir du choix.
-- **Tests lancés depuis S33D** : 50 tests inclus ; au-delà, 1 € HT les 10 000 exécutions.
+- **Équipements réseau et ressources cloud** : 0,50 € HT pièce et par mois, à l'heure de même.
+- **Journaux et traces** : 10 Go de journaux et 5 Go de traces inclus par hôte et par mois, mis en commun sur l'espace ; au-delà, 0,10 € HT par Go reçu.
+- **Conservation longue** (option) : 30 jours (+0,05 € HT par Go reçu) ou 90 jours (+0,15 € HT par Go reçu), pour les journaux et traces reçus à partir du choix.
+- **Tests lancés depuis S33D** : 50 tests inclus ; au-delà, 1 € HT les 10 000 exécutions.
 - La période mensuelle va du 1er au dernier jour du mois. La consommation est transmise à Stripe chaque heure ; la facture du mois reprend le cumul.
-- **Annuel** : les hôtes engagés sont payés d'avance (18 € HT par hôte et par an) ; les heures au-delà de l'engagement suivent le tarif mensuel.
+- **Annuel** : les hôtes engagés sont payés d'avance (18 € HT par hôte et par an) ; les heures au-delà de l'engagement suivent le tarif mensuel.
 
 ## TVA et factures
 
@@ -100,5 +100,5 @@ Un plafond atteint refuse les envois de ce signal jusqu'à minuit UTC (réponse 
 
 ## Changer ou arrêter
 
-- **Passer en Entreprise** : le forfait de 250 € HT par mois s'ajoute au prorata du mois en cours. **Revenir à Pro** le retire avec un avoir au prorata.
+- **Passer en Entreprise** : le forfait de 250 € HT par mois s'ajoute au prorata du mois en cours. **Revenir à Pro** le retire avec un avoir au prorata.
 - **Revenir à Découverte** : l'abonnement s'arrête à la fin de la période en cours (ou de l'engagement annuel). La consommation de la période reste facturée, puis les limites de Découverte s'appliquent.

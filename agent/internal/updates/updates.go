@@ -21,8 +21,11 @@ type Result struct {
 	Security       int
 	List           []model.PendingUpdate
 	RebootRequired bool
-	Err            error
-	At             time.Time
+	// RebootUnknown : le système ne dit pas si un redémarrage est requis (macOS) ; RebootRequired
+	// ne vaut alors rien et n'est ni publié ni inventorié.
+	RebootUnknown bool
+	Err           error
+	At            time.Time
 }
 
 // Checker garde le dernier relevé.

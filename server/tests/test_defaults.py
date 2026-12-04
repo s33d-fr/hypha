@@ -75,4 +75,4 @@ def test_provision_org_channel_monitors_once():
 
 
 def test_problem_only_checks():
-    assert ev.PROBLEM_ONLY_CHECKS == {"systemd.unit", "windows.service"}
+    assert ev.PROBLEM_ONLY_CHECKS == {"systemd.unit", "windows.service", "launchd.job"}

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="hr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Softver koji izlaže Prometheus: Consul, Vault, Traefik, Kafka, GitLab, Argo CD… · HYPHA</title>
+<meta name="description" content="Pomoću HYPHA-e nadzirite softver koji objavljuje Prometheus metrike (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, ScyllaDB, Pulsar, Celery, n8n, Temporal, GitLab, SonarQube, Solr, WildFly, cert-manager, Velero, Argo CD, Linkerd, KEDA) i Java softver preko Prometheus JMX exportera (Tomcat, Kafka, ActiveMQ, Cassandra).">
+<link rel="canonical" href="https://hypha.s33d.fr/hr/docs/prometheus-software/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/prometheus-software/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/prometheus-software/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/prometheus-software/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/prometheus-software/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/prometheus-software/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/prometheus-software/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/prometheus-software/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/prometheus-software/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/prometheus-software/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/prometheus-software/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/prometheus-software/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/prometheus-software/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/prometheus-software/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/prometheus-software/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/prometheus-software/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/prometheus-software/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/prometheus-software/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/prometheus-software/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/prometheus-software/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/prometheus-software/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Softver koji izlaže Prometheus: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…">
+<meta property="og:description" content="Pomoću HYPHA-e nadzirite softver koji objavljuje Prometheus metrike (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, ScyllaDB, Pulsar, Celery, n8n, Temporal, GitLab, SonarQube, Solr, WildFly, cert-manager, Velero, Argo CD, Linkerd, KEDA) i Java softver preko Prometheus JMX exportera (Tomcat, Kafka, ActiveMQ, Cassandra).">
+<meta property="og:url" content="https://hypha.s33d.fr/hr/docs/prometheus-software/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentacija", "item": "https://hypha.s33d.fr/hr/docs/"}, {"@type": "ListItem", "position": 2, "name": "Softver koji izlaže Prometheus: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…", "item": "https://hypha.s33d.fr/hr/docs/prometheus-software/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Preskoči na sadržaj</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hr/docs/" aria-current="page">Dokumentacija</a><a href="/hr/pricing/">Cjenik</a><a href="/hr/faq/" class="hide-sm">Česta pitanja</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HR</span><select data-langues aria-label="Jezik"><option value="/docs/logiciels-prometheus/" lang="fr">Français</option><option value="/en/docs/prometheus-software/" lang="en">English</option><option value="/es/docs/prometheus-software/" lang="es">Español</option><option value="/de/docs/prometheus-software/" lang="de">Deutsch</option><option value="/it/docs/prometheus-software/" lang="it">Italiano</option><option value="/pt/docs/prometheus-software/" lang="pt">Português</option><option value="/pl/docs/prometheus-software/" lang="pl">Polski</option><option value="/el/docs/prometheus-software/" lang="el">Ελληνικά</option><option value="/ar/docs/prometheus-software/" lang="ar">العربية</option><option value="/zh/docs/prometheus-software/" lang="zh">中文</option><option value="/nl/docs/prometheus-software/" lang="nl">Nederlands</option><option value="/sv/docs/prometheus-software/" lang="sv">Svenska</option><option value="/nb/docs/prometheus-software/" lang="nb">Norsk</option><option value="/cs/docs/prometheus-software/" lang="cs">Čeština</option><option value="/hu/docs/prometheus-software/" lang="hu">Magyar</option><option value="/ro/docs/prometheus-software/" lang="ro">Română</option><option value="/sk/docs/prometheus-software/" lang="sk">Slovenčina</option><option value="/hr/docs/prometheus-software/" lang="hr" selected>Hrvatski</option><option value="/sl/docs/prometheus-software/" lang="sl">Slovenščina</option><option value="/tr/docs/prometheus-software/" lang="tr">Türkçe</option><option value="/ja/docs/prometheus-software/" lang="ja">日本語</option><option value="/ko/docs/prometheus-software/" lang="ko">한국어</option></select></label><a class="btn" href="/">Prijava</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Sadržaj dokumentacije</summary><h2>Početak rada</h2><ul><li><a href="/hr/docs/">Pregled</a></li><li><a href="/hr/docs/getting-started/">Početak rada</a></li><li><a href="/hr/docs/videos/">Videozapisi</a></li></ul><h2>Instalacija agenta</h2><ul><li><a href="/hr/docs/agent-linux/">Linux</a></li><li><a href="/hr/docs/agent-windows/">Windows</a></li><li><a href="/hr/docs/agent-docker/">Docker</a></li><li><a href="/hr/docs/kubernetes/">Kubernetes</a></li><li><a href="/hr/docs/configuration/">Konfiguracija agenta</a></li><li><a href="/hr/docs/fleet/">Flota i ažuriranja</a></li></ul><h2>Integracije</h2><ul><li><a href="/hr/docs/integrations/">Sustav, web i pošta</a></li><li><a href="/hr/docs/databases/">Baze podataka</a></li><li><a href="/hr/docs/snmp/">SNMP</a></li><li><a href="/hr/docs/cloud/">Oblaci</a></li><li><a href="/hr/docs/virtualization/">Virtualizacija</a></li><li><a href="/hr/docs/generic-collection/">OpenMetrics, dodaci, syslog</a></li><li><a href="/hr/docs/syslog-devices/">Uređaji (syslog)</a></li><li><a href="/hr/docs/applications-and-services/">Aplikacije i servisi</a></li><li><a href="/hr/docs/prometheus-software/" aria-current="page">Prometheus softver</a></li><li><a href="/hr/docs/windows/">Windows</a></li><li><a href="/hr/docs/ai-and-gpu/">AI i GPU</a></li><li><a href="/hr/docs/ci-forges-and-business-apps/">CI, forgeovi i poslovne aplikacije</a></li><li><a href="/hr/docs/self-hosted-apps/">Samostalno hostirane aplikacije</a></li><li><a href="/hr/docs/network-storage-backups/">Mreža, pohrana i sigurnosne kopije</a></li><li><a href="/hr/docs/boxes-and-defense/">Routeri i obrana</a></li></ul><h2>Promatranje</h2><ul><li><a href="/hr/docs/metrics/">Metrike i nadzorne ploče</a></li><li><a href="/hr/docs/logs/">Dnevnici</a></li><li><a href="/hr/docs/traces/">Tragovi i OpenTelemetry</a></li><li><a href="/hr/docs/synthetics/">Sintetički testovi</a></li></ul><h2>Alarmi i djelovanje</h2><ul><li><a href="/hr/docs/monitors/">Monitori</a></li><li><a href="/hr/docs/alerts-and-channels/">Alarmi i kanali</a></li><li><a href="/hr/docs/downtimes/">Vremena nedostupnosti</a></li><li><a href="/hr/docs/incidents/">Incidenti</a></li><li><a href="/hr/docs/slos/">SLO</a></li><li><a href="/hr/docs/status-pages/">Stranice statusa</a></li><li><a href="/hr/docs/explain-and-repair/">Objašnjenje i popravak</a></li><li><a href="/hr/docs/mobile-app/">Mobilna aplikacija</a></li></ul><h2>Administracija</h2><ul><li><a href="/hr/docs/accounts-and-roles/">Računi i uloge</a></li><li><a href="/hr/docs/plans-and-billing/">Paketi i naplata</a></li><li><a href="/hr/docs/api/">API</a></li><li><a href="/hr/docs/self-hosting/">Vlastiti hosting</a></li><li><a href="/hr/docs/security/">Sigurnost</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hr/docs/">Dokumentacija</a> › Integracije</div><h1>Softver koji izlaže Prometheus: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…</h1><p class="lead">Dvadeset i devet gotovih profila za OpenMetrics čitač agenta: jedan redak konfiguracije po proizvodu, čisti nazivi metrika, predlošci monitora i nadzorna ploča u katalogu za svaki.</p><h2 id="ukratko"><span id="at-a-glance" aria-hidden="true"></span>Ukratko<a class="anchor" href="#ukratko" aria-hidden="true">#</a></h2>
+<p>Svaki proizvod čita <a href="/hr/docs/generic-collection/">OpenMetrics čitač</a> agenta s <strong>profilom</strong> koji određuje port, putanju, zadržane obitelji, njihove HYPHA nazive i zadržane naljepnice. Profili su pisani prema izlazu pravih proizvoda, pokrenutih u spremnicima u S33D testnom okruženju (verzije u zadnjem stupcu).</p>
+<div class="table"><table><thead><tr><th>Proizvod</th><th>Profil</th><th>Zadana adresa</th><th>Imenski prostor</th><th>Testirano na</th></tr></thead><tbody><tr><td>HashiCorp Consul</td><td><code>consul</code></td><td><code>http://127.0.0.1:8500/v1/agent/metrics?format=prometheus</code></td><td><code>consul.*</code></td><td>Consul 2.1.0</td></tr><tr><td>HashiCorp Vault</td><td><code>vault</code></td><td><code>https://127.0.0.1:8200/v1/sys/metrics?format=prometheus</code></td><td><code>vault.*</code></td><td>Vault 2.2.2</td></tr><tr><td>etcd</td><td><code>etcd</code></td><td><code>http://127.0.0.1:2379/metrics</code></td><td><code>etcd.*</code></td><td>etcd 3.6.5</td></tr><tr><td>CoreDNS</td><td><code>coredns</code></td><td><code>http://127.0.0.1:9153/metrics</code></td><td><code>coredns.*</code></td><td>CoreDNS 1.12.4</td></tr><tr><td>Traefik Proxy</td><td><code>traefik</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>traefik.*</code></td><td>Traefik 3.7.19</td></tr><tr><td>Envoy Proxy</td><td><code>envoy</code></td><td><code>http://127.0.0.1:9901/stats/prometheus</code></td><td><code>envoy.*</code></td><td>Envoy 1.36.13</td></tr><tr><td>Kong Gateway</td><td><code>kong</code></td><td><code>http://127.0.0.1:8100/metrics</code></td><td><code>kong.*</code></td><td>Kong 3.9.4</td></tr><tr><td>CockroachDB</td><td><code>cockroachdb</code></td><td><code>https://127.0.0.1:8080/_status/vars</code></td><td><code>cockroachdb.*</code></td><td>CockroachDB 26.4.1</td></tr><tr><td>ScyllaDB</td><td><code>scylla</code></td><td><code>http://127.0.0.1:9180/metrics</code></td><td><code>scylla.*</code></td><td>ScyllaDB 2026.3.6</td></tr><tr><td>Apache Pulsar</td><td><code>pulsar</code></td><td><code>http://127.0.0.1:8080/metrics/</code></td><td><code>pulsar.*</code></td><td>Pulsar 5.0.1 (samostalno)</td></tr><tr><td>Celery (preko Flowera)</td><td><code>celery</code></td><td><code>http://127.0.0.1:5555/metrics</code></td><td><code>celery.*</code></td><td>Celery 5.7.0, Flower 2.2.0</td></tr><tr><td>n8n</td><td><code>n8n</code></td><td><code>http://127.0.0.1:5678/metrics</code></td><td><code>n8n.*</code></td><td>n8n 2.48.6</td></tr><tr><td>Temporal</td><td><code>temporal</code></td><td><code>http://127.0.0.1:9090/metrics</code></td><td><code>temporal.*</code></td><td>Temporal 1.32.2</td></tr><tr><td>GitLab (Rails, Puma)</td><td><code>gitlab</code></td><td><code>http://127.0.0.1:8080/-/metrics</code></td><td><code>gitlab.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Sidekiq)</td><td><code>gitlab_sidekiq</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>gitlab_sidekiq.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Gitaly)</td><td><code>gitaly</code></td><td><code>http://127.0.0.1:9236/metrics</code></td><td><code>gitaly.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>SonarQube</td><td><code>sonarqube</code></td><td><code>http://127.0.0.1:9000/api/monitoring/metrics</code></td><td><code>sonarqube.*</code></td><td>Community Build 26.11</td></tr><tr><td>Apache Solr</td><td><code>solr</code></td><td><code>http://127.0.0.1:8983/solr/admin/metrics?wt=prometheus</code></td><td><code>solr.*</code></td><td>Solr 10.1.0 i 9.11.0</td></tr><tr><td>WildFly</td><td><code>wildfly</code></td><td><code>http://127.0.0.1:9990/metrics</code></td><td><code>wildfly.*</code></td><td>WildFly 42.0.0</td></tr><tr><td>Apache Tomcat</td><td><code>tomcat</code></td><td><code>http://127.0.0.1:9404/metrics</code> (JMX exporter)</td><td><code>tomcat.*</code></td><td>Tomcat 11.0.29</td></tr><tr><td>Apache Kafka</td><td><code>kafka</code></td><td><code>http://127.0.0.1:9405/metrics</code> (JMX exporter)</td><td><code>kafka.*</code></td><td>Kafka 4.3.1 (KRaft)</td></tr><tr><td>Apache ActiveMQ Classic</td><td><code>activemq</code></td><td><code>http://127.0.0.1:9406/metrics</code> (JMX exporter)</td><td><code>activemq.*</code></td><td>ActiveMQ 6.2.0</td></tr><tr><td>Apache Cassandra</td><td><code>cassandra</code></td><td><code>http://127.0.0.1:9407/metrics</code> (JMX exporter)</td><td><code>cassandra.*</code></td><td>Cassandra 5.0.9</td></tr><tr><td>cert-manager</td><td><code>cert_manager</code></td><td><code>http://127.0.0.1:9402/metrics</code></td><td><code>cert_manager.*</code></td><td>cert-manager 1.21.3 (k3s 1.35)</td></tr><tr><td>Velero</td><td><code>velero</code></td><td><code>http://127.0.0.1:8085/metrics</code></td><td><code>velero.*</code></td><td>Velero 1.18.2 (k3s 1.35)</td></tr><tr><td>Argo CD (kontroler)</td><td><code>argocd</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>argocd.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Argo CD (repozitoriji)</td><td><code>argocd_repo_server</code></td><td><code>http://127.0.0.1:8084/metrics</code></td><td><code>argocd_repo_server.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Linkerd (proxy)</td><td><code>linkerd</code></td><td><code>http://127.0.0.1:4191/metrics</code></td><td><code>linkerd.*</code></td><td>Linkerd edge-26.11.2 (k3s 1.35)</td></tr><tr><td>KEDA</td><td><code>keda</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>keda.*</code></td><td>KEDA 2.21.1 (k3s 1.35)</td></tr></tbody></table></div>
+<p>„Testirano” znači da je proizvod radio u spremniku, da ga je agent pročitao i proizveo ovdje opisane nazive. Nekoliko obitelji koje proizvođač dokumentira, a nedostajale su tijekom testa (pojavljuju se tek nakon svog događaja), zadržano je i označeno niže.</p>
+<h2 id="deklariranje-proizvoda"><span id="declaring-a-product" aria-hidden="true"></span>Deklariranje proizvoda<a class="anchor" href="#deklariranje-proizvoda" aria-hidden="true">#</a></h2>
+<p>Jedan unos po proizvodu u <code>integrations.openmetrics</code>:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: consul                       # default address from the table above
+    - profile: traefik
+      url: http://127.0.0.1:8082            # no path: the profile&#x27;s path is added
+    - profile: vault
+      url: https://vault.lan:8200           # ?format=prometheus is added too
+      ca_file: /etc/hypha/vault-ca.pem
+      bearer_token_file: /etc/hypha/vault-metrics.token
+    - profile: kafka
+      name: kafka-1                         # two brokers on one machine: one name each
+    - profile: kafka
+      name: kafka-2
+      url: http://127.0.0.1:9415</code></pre>
+<ul><li><code>instance_name</code> je naziv profila ili <code>name</code>; svaka serija nosi i <code>endpoint</code>.</li><li>Provjera <code>openmetrics.can_connect</code> postaje kritična kad cilj prestane odgovarati; predložak <strong>Softver nedostupan (OpenMetrics profil)</strong> nadzire je za zadani <code>instance_name</code>.</li><li>Brojači postaju stope po sekundi, histogrami i sažeci daju <code>.count</code>, <code>.sum</code>, <code>.avg</code> i svoje percentile (<code>.p50</code>, <code>.p95</code>, <code>.p99</code>…).</li><li><code>metrics</code>, <code>rename</code>, <code>labels</code> i <code>tags</code> unosa proširuju profil; <code>max_series</code> (2.000) ograničava serije cilja.</li></ul>
+<h2 id="infrastruktura"><span id="infrastructure" aria-hidden="true"></span>Infrastruktura<a class="anchor" href="#infrastruktura" aria-hidden="true">#</a></h2>
+<h3 id="hashicorp-consul">HashiCorp Consul<a class="anchor" href="#hashicorp-consul" aria-hidden="true">#</a></h3>
+<p>U konfiguraciji Consul agenta: <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code> (bez vremena zadržavanja odgovor je prazan). S ACL-ovima token <code>agent:read</code> (<code>bearer_token_file</code>).</p>
+<ul><li><code>consul.server.is_leader</code>, <code>consul.autopilot.healthy</code>, <code>consul.autopilot.failure_tolerance</code>, <code>consul.members.servers</code>, <code>consul.members.clients</code>.</li><li>Katalog: <code>consul.catalog.nodes</code>, <code>.catalog.services</code>, <code>.catalog.service_instances</code>, <code>consul.kv.entries</code>.</li><li>Raft: <code>consul.raft.apply</code> (po s), <code>consul.raft.commit_time</code> i <code>consul.raft.leader.last_contact</code> (sažeci u ms: <code>.p50</code>, <code>.p90</code>, <code>.p99</code>), <code>consul.raft.state.candidate</code> i <code>.state.leader</code> (izbori).</li><li><code>consul.rpc.request</code>, <code>consul.rpc.request_error</code>, <code>consul.http.request</code> (ms, naljepnice <code>method</code> i <code>path</code>), <code>consul.kvs.apply</code>, <code>consul.runtime.alloc</code>, <code>consul.runtime.goroutines</code>, <code>consul.agent.tls_cert_expiry</code>.</li></ul>
+<p>Consul status svojih provjera zdravlja ne objavljuje u formatu Prometheus.</p>
+<h3 id="hashicorp-vault">HashiCorp Vault<a class="anchor" href="#hashicorp-vault" aria-hidden="true">#</a></h3>
+<p>U konfiguraciji Vaulta: <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code>. Token nije potreban ako listener ima <code>telemetry { unauthenticated_metrics_access = true }</code>, inače token čija politika čita <code>sys/metrics</code> (<code>bearer_token_file</code>). Profil cilja HTTPS, kao produkcijski Vault.</p>
+<ul><li><code>vault.core.unsealed</code> (0 = zapečaćen), <code>vault.core.active</code>, <code>vault.core.performance_standby</code>, <code>vault.core.in_flight_requests</code>.</li><li>Trajanja u ms (<code>.count</code>, <code>.p50</code>, <code>.p90</code>, <code>.p99</code>): <code>vault.core.handle_request</code>, <code>.core.handle_login_request</code>, <code>.core.check_token</code>, <code>vault.barrier.get</code>, <code>vault.barrier.put</code>.</li><li><code>vault.expire.num_leases</code>, <code>vault.expire.num_irrevocable_leases</code>, <code>vault.token.count_by_ttl</code>, <code>vault.identity.entity_count</code>, <code>vault.runtime.alloc</code>, <code>vault.runtime.goroutines</code>.</li><li>Zadržano, a nevideno tijekom testa (dev način): <code>vault.audit.log_request_failure</code>, <code>vault.audit.log_response_failure</code> (s uređajem za reviziju), <code>vault.raft.leader.last_contact</code> (integrirana pohrana).</li></ul>
+<h3 id="etcd">etcd<a class="anchor" href="#etcd" aria-hidden="true">#</a></h3>
+<p>Klijentski port 2379 ili adresa <code>--listen-metrics-urls</code> (<code>http://127.0.0.1:2381</code> s kubeadmom).</p>
+<ul><li><code>etcd.server.has_leader</code>, <code>etcd.server.is_leader</code>, <code>etcd.server.leader_changes</code>, <code>etcd.server.proposals.failed</code>, <code>.proposals.pending</code>, <code>.proposals.committed</code>, <code>.proposals.applied</code>, <code>etcd.server.slow_apply</code>, <code>etcd.server.heartbeat_failures</code>.</li><li>Baza: <code>etcd.db.size</code>, <code>etcd.db.size_in_use</code>, <code>etcd.server.quota_backend</code>, <code>etcd.mvcc.keys</code>, <code>etcd.mvcc.put</code>, <code>.range</code>, <code>.txn</code>, <code>.delete</code>.</li><li>Disk (histogrami, s): <code>etcd.disk.wal_fsync.p99</code>, <code>etcd.disk.backend_commit.p99</code>. Mreža: <code>etcd.network.peer_round_trip</code>, <code>etcd.network.peer_sent_failures</code> (naljepnica <code>to</code>, klasteri s više članova), <code>etcd.grpc.handled</code> po <code>grpc_code</code>.</li></ul>
+<h2 id="mre-a"><span id="network" aria-hidden="true"></span>Mreža<a class="anchor" href="#mre-a" aria-hidden="true">#</a></h2>
+<h3 id="coredns">CoreDNS<a class="anchor" href="#coredns" aria-hidden="true">#</a></h3>
+<p>Dodatak <code>prometheus :9153</code> u Corefileu.</p>
+<ul><li><code>coredns.requests</code> (naljepnice <code>server</code>, <code>zone</code>, <code>type</code>), <code>coredns.responses</code> (<code>rcode</code>), <code>coredns.request_duration</code> (s, <code>.p95</code>).</li><li>Predmemorija: <code>coredns.cache.entries</code>, <code>.cache.hits</code>, <code>.cache.misses</code>. Prosljeđivanje: <code>coredns.proxy.request_duration</code> (CoreDNS ≥ 1.11) ili <code>coredns.forward.*</code> (starije verzije).</li><li><code>coredns.panics</code>, <code>coredns.reload.failed</code>, <code>coredns.process.resident_memory</code>.</li></ul>
+<h3 id="traefik-proxy">Traefik Proxy<a class="anchor" href="#traefik-proxy" aria-hidden="true">#</a></h3>
+<p><code>--metrics.prometheus=true</code>; ulazna točka <code>traefik</code> (8080) poslužuje metrike, ili ona zadana s <code>--metrics.prometheus.entryPoint</code>. Naljepnice routera i servisa s <code>addRoutersLabels</code> i <code>addServicesLabels</code>.</p>
+<ul><li><code>traefik.entrypoint.requests</code> (<code>code</code>, <code>entrypoint</code>), <code>traefik.entrypoint.request_duration</code> (s), <code>.requests_bytes</code>, <code>.responses_bytes</code>, <code>traefik.open_connections</code>.</li><li><code>traefik.service.requests</code>, <code>traefik.service.request_duration</code>, <code>traefik.service.server_up</code> (<code>service</code>, <code>url</code>; 0 = provjera zdravlja ne prolazi), <code>traefik.router.requests</code>.</li><li><code>traefik.config.reloads</code>, <code>traefik.config.last_reload_success</code>, <code>traefik.tls.certs_not_after</code> (vremenska oznaka, naljepnica <code>cn</code>).</li></ul>
+<h3 id="envoy-proxy">Envoy Proxy<a class="anchor" href="#envoy-proxy" aria-hidden="true">#</a></h3>
+<p>Administracijsko sučelje (<code>admin</code>, 9901), putanja <code>/stats/prometheus</code>. Trajanja u milisekundama.</p>
+<ul><li><code>envoy.server.live</code>, <code>envoy.server.state</code>, <code>envoy.server.uptime</code>, <code>envoy.server.memory.allocated</code>, <code>envoy.server.total_connections</code>, <code>envoy.server.days_until_first_cert_expiring</code>.</li><li>Upstream (<code>envoy_cluster_name</code>): <code>envoy.cluster.upstream.rq_total</code>, <code>.rq_xx</code> (<code>envoy_response_code_class</code>: 2, 4, 5…), <code>.rq_time.p99</code>, <code>.cx_active</code>, <code>.cx_connect_fail</code>, <code>.rq_timeout</code>, <code>.rq_retry</code>, <code>envoy.cluster.membership.healthy</code> i <code>.total</code>.</li><li>Downstream (<code>envoy_http_conn_manager_prefix</code>): <code>envoy.http.downstream.rq_total</code>, <code>.rq_xx</code>, <code>.rq_time</code>, <code>.cx_active</code>; <code>envoy.listener.downstream.cx_active</code>.</li></ul>
+<h3 id="kong-gateway">Kong Gateway<a class="anchor" href="#kong-gateway" aria-hidden="true">#</a></h3>
+<p>Dodatak <code>prometheus</code> uključen (globalno ili po servisu; <code>status_code_metrics</code>, <code>latency_metrics</code>, <code>bandwidth_metrics</code>, <code>upstream_health_metrics</code> postavljeni na <code>true</code>), čita se na status listeneru (<code>status_listen = 0.0.0.0:8100</code>) ili u Admin API-ju. Latencije u milisekundama.</p>
+<ul><li><code>kong.http.requests</code> (<code>service</code>, <code>route</code>, <code>code</code>), <code>kong.request_latency</code>, <code>kong.upstream_latency</code>, <code>kong.kong_latency</code> (<code>.p95</code>), <code>kong.bandwidth</code> (<code>direction</code>).</li><li><code>kong.datastore.reachable</code>, <code>kong.upstream.target_health</code> (<code>upstream</code>, <code>target</code>, <code>state</code>), <code>kong.nginx.connections</code> (<code>state</code>), <code>kong.memory.shared_dict.used</code> i <code>.total</code>.</li></ul>
+<h2 id="baze-podataka"><span id="databases" aria-hidden="true"></span>Baze podataka<a class="anchor" href="#baze-podataka" aria-hidden="true">#</a></h2>
+<h3 id="cockroachdb">CockroachDB<a class="anchor" href="#cockroachdb" aria-hidden="true">#</a></h3>
+<p><code>/_status/vars</code> na HTTP portu (8080), preko HTTPS-a osim uz <code>--insecure</code> (<code>ca_file</code> pokazuje na CA klastera), bez autentifikacije. Izlaz je velik (≈ 1,8 MB): dovoljan je <code>interval: 30s</code>. Latencije u nanosekundama.</p>
+<ul><li><code>cockroachdb.liveness.live_nodes</code>, <code>cockroachdb.ranges.unavailable</code>, <code>.ranges.underreplicated</code>, <code>.ranges.overreplicated</code>, <code>cockroachdb.replicas.*</code>, <code>cockroachdb.capacity.total</code>, <code>.available</code>, <code>.used</code>.</li><li>SQL: <code>cockroachdb.sql.conns</code>, <code>.select</code>, <code>.insert</code>, <code>.update</code>, <code>.delete</code>, <code>.failure</code>, <code>.txn.commit</code>, <code>.txn.abort</code>, <code>cockroachdb.sql.service_latency.p99</code>, <code>.exec_latency</code>, <code>.txn_latency</code>.</li><li><code>cockroachdb.sys.cpu.combined_normalized</code>, <code>cockroachdb.sys.rss</code>, <code>cockroachdb.clock_offset.mean_nanos</code>, <code>cockroachdb.requests.slow.*</code>, <code>cockroachdb.storage.l0_sublevels</code>, <code>cockroachdb.admission.io_overload</code>. Naljepnice <code>node_id</code> i <code>store</code>.</li></ul>
+<h3 id="scylladb">ScyllaDB<a class="anchor" href="#scylladb" aria-hidden="true">#</a></h3>
+<p><code>/metrics</code> na portu 9180. Serije se zbrajaju po svim jezgrama (naljepnica <code>shard</code> se izostavlja); latencije koordinatora u mikrosekundama.</p>
+<ul><li><code>scylla.reactor.utilization</code> (%), <code>scylla.node.operation_mode</code> (3 = normalno), <code>scylla.gossip.live</code>.</li><li><code>scylla.coordinator.read_latency</code> i <code>.write_latency</code> (<code>.p99</code>), <code>scylla.cql.requests_served</code>, <code>.connections</code>, <code>.reads</code>, <code>.inserts</code>, <code>.errors</code> (<code>type</code>).</li><li><code>scylla.database.reads</code>, <code>.writes</code>, <code>.reads_failed</code>, <code>.writes_failed</code>, <code>.writes_timedout</code>, <code>scylla.cache.row_hits</code>, <code>.row_misses</code>, <code>scylla.compaction.running</code>, <code>.pending</code>, <code>scylla.memory.allocated</code>, <code>.free</code>.</li></ul>
+<h2 id="redovi-poruka"><span id="message-queues" aria-hidden="true"></span>Redovi poruka<a class="anchor" href="#redovi-poruka" aria-hidden="true">#</a></h2>
+<h3 id="apache-pulsar">Apache Pulsar<a class="anchor" href="#apache-pulsar" aria-hidden="true">#</a></h3>
+<p><code>/metrics/</code> brokera (HTTP port 8080). Agregati brokera i po Pulsar imenskom prostoru: naljepnica <code>topic</code> se izostavlja, pa jedan dodatni topic ne znači jednu dodatnu seriju.</p>
+<ul><li><code>pulsar.broker.topics</code>, <code>.subscriptions</code>, <code>.producers</code>, <code>.consumers</code>, <code>.rate_in</code>, <code>.rate_out</code> (poruke/s), <code>.throughput_in</code>, <code>.throughput_out</code> (bajtovi/s), <code>.msg_backlog</code>, <code>.storage_size</code>, <code>.publish_latency</code> (ms, <code>.p99</code>).</li><li>Po imenskom prostoru (<code>namespace</code>): <code>pulsar.namespace.topics</code>, <code>.msg_backlog</code>, <code>.rate_in</code>, <code>.rate_out</code>, <code>.storage_size</code>. JVM: <code>pulsar.jvm.memory.used</code> (<code>area</code>), <code>pulsar.jvm.gc.collection</code>.</li></ul>
+<h3 id="celery-preko-flowera"><span id="celery-through-flower" aria-hidden="true"></span>Celery (preko Flowera)<a class="anchor" href="#celery-preko-flowera" aria-hidden="true">#</a></h3>
+<p>Flower objavljuje metrike workera na <code>/metrics</code> (5555). Workeri moraju slati svoje događaje (<code>celery worker -E</code> ili <code>worker_send_task_events = True</code>).</p>
+<ul><li><code>celery.worker.online</code> (<code>worker</code>), <code>celery.worker.executing_tasks</code>, <code>celery.worker.prefetched_tasks</code>.</li><li><code>celery.events</code> po <code>type</code> (<code>task-received</code>, <code>task-started</code>, <code>task-succeeded</code>, <code>task-failed</code>…) i <code>task</code>, <code>celery.task.runtime</code> (s, <code>.p95</code>), <code>celery.task.prefetch_time</code>.</li></ul>
+<h2 id="aplikacije"><span id="applications" aria-hidden="true"></span>Aplikacije<a class="anchor" href="#aplikacije" aria-hidden="true">#</a></h2>
+<h3 id="n8n">n8n<a class="anchor" href="#n8n" aria-hidden="true">#</a></h3>
+<p><code>N8N_METRICS=true</code>. Izvršavanja workflowa s <code>N8N_METRICS_INCLUDE_MESSAGE_EVENT_BUS_METRICS=true</code>, po workflowu s <code>N8N_METRICS_INCLUDE_WORKFLOW_ID_LABEL=true</code>.</p>
+<ul><li><code>n8n.workflows.active</code>, <code>n8n.workflow.started</code>, <code>.success</code>, <code>.failed</code> (po s), <code>n8n.workflow.execution_duration</code> (<code>status</code>, <code>.p95</code>).</li><li>Način reda (<code>EXECUTIONS_MODE=queue</code>): <code>n8n.queue.jobs.waiting</code>, <code>.active</code>, <code>.completed</code>, <code>.failed</code> (zadržano, netestirano: test je radio u običnom načinu).</li><li><code>n8n.nodejs.eventloop_lag_p99</code>, <code>n8n.nodejs.heap_used</code>, <code>n8n.process.resident_memory</code>, <code>n8n.process.cpu_seconds</code>.</li></ul>
+<h3 id="temporal">Temporal<a class="anchor" href="#temporal" aria-hidden="true">#</a></h3>
+<p><code>global.metrics.prometheus.listenAddress</code> poslužitelja (9090 u Helm chartu, 8000 u Docker primjerima: prilagodite <code>url</code>). Trajanja u sekundama.</p>
+<ul><li><code>temporal.service.requests</code> i <code>.errors</code> (<code>service_name</code>, <code>namespace</code>, <code>error_type</code>), <code>temporal.service.latency</code> (<code>.p95</code>), <code>temporal.service.pending_requests</code>.</li><li><code>temporal.persistence.requests</code>, <code>.errors</code>, <code>.latency</code>.</li><li>Redovi zadataka (<code>namespace</code>, <code>taskqueue</code>, <code>task_type</code>): <code>temporal.task_queue.backlog</code>, <code>.backlog_age</code> (s), <code>.poll_timeouts</code>.</li><li>Ishodi workflowa (<code>workflowtype</code>): <code>temporal.workflow.success</code>, <code>.failed</code>, <code>.timeout</code>, <code>.terminate</code>, <code>.cancel</code>, <code>.continued_as_new</code>, <code>.schedule_to_close_latency</code>. Tijekom testa viđen je samo <code>terminate</code>; ostali se pojavljuju sa svojim događajem.</li></ul>
+<h3 id="gitlab">GitLab<a class="anchor" href="#gitlab" aria-hidden="true">#</a></h3>
+<p>Tri profila za Omnibus instalaciju, koje agent čita na GitLab stroju:</p>
+<ul><li><code>gitlab</code>: Rails i Puma, <code>/-/metrics</code> na Pumi (<code>127.0.0.1:8080</code>) ili iza nginxa; adresa agenta mora biti u <code>gitlab_rails[&#x27;monitoring_whitelist&#x27;]</code> (prema zadanim postavkama 127.0.0.0/8).</li><li><code>gitlab_sidekiq</code>: <code>sidekiq[&#x27;metrics_enabled&#x27;] = true</code> (<code>127.0.0.1:8082</code>).</li><li><code>gitaly</code>: <code>gitaly[&#x27;configuration&#x27;][:prometheus_listen_addr]</code> (<code>127.0.0.1:9236</code>).</li></ul>
+<p>Metrike:</p>
+<ul><li><code>gitlab.http.requests</code> (<code>method</code>, <code>status</code>: 2xx… 5xx), <code>gitlab.http.request_duration</code>, <code>gitlab.transaction.duration</code>, <code>gitlab.sql.duration</code>, <code>gitlab.rails.queue_duration</code> (s).</li><li><code>gitlab.db.pool.busy</code>, <code>.waiting</code>, <code>.size</code>, <code>.dead</code> (<code>db_config_name</code>), <code>gitlab.redis.requests</code>, <code>.exceptions</code> (<code>storage</code>), <code>gitlab.sli.rails.requests</code>, <code>.errors</code>, <code>.apdex_total</code>, <code>.apdex_success</code>.</li><li><code>gitlab.puma.running</code>, <code>.queued_connections</code>, <code>.workers</code>, <code>gitlab.ruby.resident_memory</code>.</li><li><code>gitlab_sidekiq.jobs.completion</code> (<code>job_status</code>: <code>done</code>, <code>fail</code>), <code>gitlab_sidekiq.jobs.queue_duration</code>, <code>.jobs.running</code>, <code>.concurrency</code>.</li><li><code>gitaly.grpc.handled</code> (<code>grpc_code</code>), <code>gitaly.pack_objects.in_progress</code>, <code>.queued</code>, <code>gitaly.concurrency_limiting.queued</code>, <code>gitaly.commands.running</code>.</li></ul>
+<p>Test je radio sa smanjenim postavkama (Puma u single načinu, 5 Sidekiq niti, ugrađeni Prometheus isključen); profil vrijedi i za zadanu konfiguraciju.</p>
+<h3 id="sonarqube">SonarQube<a class="anchor" href="#sonarqube" aria-hidden="true">#</a></h3>
+<p><code>/api/monitoring/metrics</code> (SonarQube 9.3 i noviji), čita se sa zaglavljem sistemske zaporke (<code>sonar.web.systemPasscode</code>) ili administratorskim tokenom:</p>
+<pre><code class="language-yaml">    - profile: sonarqube
+      headers:
+        X-Sonar-Passcode: &quot;the passcode&quot;   # configuration file in mode 600</code></pre>
+<ul><li><code>sonarqube.health.web</code>, <code>.health.compute_engine</code>, <code>.health.elasticsearch</code> (1 = radi).</li><li><code>sonarqube.compute_engine.pending_tasks</code>, <code>.compute_engine.task_duration</code>, <code>sonarqube.elasticsearch.disk_usage</code> (%), <code>.disk_free</code>, <code>.read_only_indices</code>, <code>sonarqube.db.latency</code> (s), <code>sonarqube.web.api_v1.request_duration</code>, <code>.api_v2.request_duration</code>, <code>sonarqube.web.uptime_minutes</code>.</li></ul>
+<h2 id="java">Java<a class="anchor" href="#java" aria-hidden="true">#</a></h2>
+<h3 id="prometheus-jmx-exporter"><span id="the-prometheus-jmx-exporter" aria-hidden="true"></span>Prometheus JMX exporter<a class="anchor" href="#prometheus-jmx-exporter" aria-hidden="true">#</a></h3>
+<p>Tomcat, Kafka, ActiveMQ i Cassandra ne objavljuju Prometheus metrike: njihove JMX MBeanove čita službeni <strong>Prometheus JMX exporter</strong>, učitan kao javaagent u JVM. Preuzmite <code>jmx_prometheus_javaagent-1.7.0.jar</code> iz izdanja projekta <code>prometheus/jmx_exporter</code> na GitHubu (SHA-256 zbroj objavljen je uz njega; Maven Central staje na 1.0.1), uz njega stavite datoteku pravila proizvoda (niže), zatim JVM-u dodajte:</p>
+<pre><code class="language-text">-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml</code></pre>
+<p><code>127.0.0.1:</code> ispred porta drži exporter na loopbacku. Svaki profil zadržava i JVM metrike koje exporter objavljuje: <code>&lt;namespace&gt;.jvm.memory.used</code>, <code>.memory.committed</code>, <code>.memory.max</code> (<code>area</code>: <code>heap</code>, <code>nonheap</code>), <code>&lt;namespace&gt;.jvm.gc.collection</code> (<code>.count</code>, <code>.sum</code>), <code>.jvm.threads.current</code>, <code>.jvm.threads.deadlocked</code>, <code>.jvm.classes.loaded</code>, <code>&lt;namespace&gt;.process.cpu_seconds</code>, <code>.process.open_fds</code>, <code>&lt;namespace&gt;.jmx.scrape_error</code> (1 = nečitljivi MBeanovi), <code>.jmx.scrape_duration</code>.</p>
+<p>Pravila ograničavaju čitane MBeanove (<code>includeObjectNames</code>): potpuno čitanje Kafke ili Cassandre skupo je za JVM i daje tisuće serija.</p>
+<h3 id="apache-tomcat">Apache Tomcat<a class="anchor" href="#apache-tomcat" aria-hidden="true">#</a></h3>
+<p>U <code>bin/setenv.sh</code>: <code>CATALINA_OPTS=&quot;$CATALINA_OPTS -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml&quot;</code>.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Tomcat (Prometheus JMX exporter, javaagent 1.x).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;Catalina:type=GlobalRequestProcessor,*&quot;
+  - &quot;Catalina:type=ThreadPool,*&quot;
+  - &quot;Catalina:type=Manager,*&quot;
+rules:
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(requestCount|errorCount|bytesReceived|bytesSent|processingTime):&#x27;
+    name: tomcat_requestprocessor_$2_total
+    labels:
+      connector: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;maxTime:&#x27;
+    name: tomcat_requestprocessor_maxtime
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=ThreadPool, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(currentThreadCount|currentThreadsBusy|maxThreads|connectionCount|maxConnections):&#x27;
+    name: tomcat_threadpool_$2
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(activeSessions|maxActiveSessions):&#x27;
+    name: tomcat_session_$3
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(rejectedSessions|expiredSessions|sessionCounter):&#x27;
+    name: tomcat_session_$3_total
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: COUNTER</code></pre>
+<ul><li>Po konektoru (<code>connector</code>): <code>tomcat.requests</code>, <code>tomcat.errors</code>, <code>tomcat.bytes_received</code>, <code>.bytes_sent</code>, <code>tomcat.processing_time</code> (ms po s), <code>tomcat.max_time</code>, <code>tomcat.threads.current</code>, <code>.busy</code>, <code>.max</code>, <code>tomcat.connections.current</code>, <code>.max</code>.</li><li>Po aplikaciji (<code>context</code>): <code>tomcat.sessions.active</code>, <code>.max_active</code>, <code>.created</code>, <code>.expired</code>, <code>.rejected</code>.</li></ul>
+<h3 id="apache-kafka">Apache Kafka<a class="anchor" href="#apache-kafka" aria-hidden="true">#</a></h3>
+<p><code>KAFKA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9405:/opt/jmx/kafka.yml&quot;</code> prije pokretanja brokera. Kafkini alati (<code>kafka-*.sh</code>) također čitaju <code>KAFKA_OPTS</code>: pokrećite ih s praznim <code>KAFKA_OPTS=</code>, inače zauzmu port exportera.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Kafka 3.x/4.x (KRaft or ZooKeeper), Prometheus JMX exporter 1.x.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;kafka.server:type=BrokerTopicMetrics,*&quot;
+  - &quot;kafka.server:type=ReplicaManager,*&quot;
+  - &quot;kafka.server:type=KafkaRequestHandlerPool,*&quot;
+  - &quot;kafka.controller:type=KafkaController,*&quot;
+  - &quot;kafka.controller:type=ControllerStats,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=TotalTimeMs,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=RequestsPerSec,*&quot;
+  - &quot;kafka.network:type=SocketServer,*&quot;
+  - &quot;kafka.log:type=LogFlushStats,*&quot;
+rules:
+  - pattern: &#x27;kafka.server&lt;type=BrokerTopicMetrics, name=(MessagesInPerSec|BytesInPerSec|BytesOutPerSec|BytesRejectedPerSec|FailedProduceRequestsPerSec|FailedFetchRequestsPerSec|TotalProduceRequestsPerSec|TotalFetchRequestsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_brokertopicmetrics_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|AtMinIsrPartitionCount|OfflineReplicaCount|PartitionCount|LeaderCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_server_replicamanager_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(IsrShrinksPerSec|IsrExpandsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_replicamanager_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=KafkaRequestHandlerPool, name=RequestHandlerAvgIdlePercent&gt;&lt;&gt;OneMinuteRate:&#x27;
+    name: kafka_server_requesthandler_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount|GlobalTopicCount|GlobalPartitionCount|PreferredReplicaImbalanceCount|ActiveBrokerCount|FencedBrokerCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_controller_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=ControllerStats, name=(UncleanLeaderElectionsPerSec|LeaderElectionRateAndTimeMs)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_controller_stats_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=TotalTimeMs, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit)&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: kafka_network_request_totaltimems_$2
+    labels:
+      request: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=RequestsPerSec, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit), version=(\d+)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_network_requests_total
+    labels:
+      request: &quot;$1&quot;
+      version: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=SocketServer, name=NetworkProcessorAvgIdlePercent&gt;&lt;&gt;Value:&#x27;
+    name: kafka_network_processor_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;Count:&#x27;
+    name: kafka_log_flushes_total
+    type: COUNTER
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;99thPercentile:&#x27;
+    name: kafka_log_flush_time_ms_p99
+    type: GAUGE</code></pre>
+<ul><li>Broker (sve teme): <code>kafka.broker.messages_in</code>, <code>.bytes_in</code>, <code>.bytes_out</code>, <code>.bytes_rejected</code>, <code>.produce.requests</code>, <code>.produce.failed</code>, <code>.fetch.requests</code>, <code>.fetch.failed</code>.</li><li>Replikacija: <code>kafka.replication.under_replicated_partitions</code>, <code>.under_min_isr_partitions</code>, <code>.offline_replicas</code>, <code>.partitions</code>, <code>.leaders</code>, <code>.isr_shrinks</code>, <code>.isr_expands</code>.</li><li>Kontroler: <code>kafka.controller.active</code> (1 na aktivnom kontroleru), <code>.offline_partitions</code>, <code>.topics</code>, <code>.partitions</code>, <code>.active_brokers</code>, <code>.fenced_brokers</code>, <code>.unclean_leader_elections</code>.</li><li>Zahtjevi (<code>request</code>: Produce, FetchConsumer, FetchFollower, Metadata, OffsetCommit): <code>kafka.request.count</code>, <code>kafka.request.total_time.mean</code> i <code>.p99</code> (ms). Mirovanje: <code>kafka.network.processor_avg_idle</code>, <code>kafka.request_handler.avg_idle</code> (razlomak, 1 = u mirovanju). <code>kafka.log.flushes</code>, <code>kafka.log.flush_time.p99</code>.</li></ul>
+<p>Zaostajanje potrošača čita se kod potrošača, ne u brokeru.</p>
+<h3 id="apache-activemq-classic">Apache ActiveMQ Classic<a class="anchor" href="#apache-activemq-classic" aria-hidden="true">#</a></h3>
+<p><code>ACTIVEMQ_OPTS</code> (u <code>bin/setenv</code> ili okruženju): vrijednost zamjenjuje vrijednost skripte, pa zadržite postavke memorije i prijave, na primjer <code>-Xms64M -Xmx1G -Djava.util.logging.config.file=logging.properties -Djava.security.auth.login.config=$ACTIVEMQ_CONF/login.config -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9406:/opt/jmx/activemq.yml</code>. Naredbe <code>activemq producer</code>, <code>consumer</code>… također čitaju <code>ACTIVEMQ_OPTS</code>: dajte im vrijednost bez javaagenta.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache ActiveMQ Classic 5.x/6.x (Prometheus JMX exporter 1.x). The internal
+# advisory destinations (ActiveMQ.Advisory.*) are left out.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.activemq:type=Broker,brokerName=*&quot;
+  - &quot;org.apache.activemq:type=Broker,brokerName=*,destinationType=*,destinationName=*&quot;
+rules:
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(QueueSize|ConsumerCount|ProducerCount|InFlightCount|MemoryPercentUsage|AverageEnqueueTime):&#x27;
+    name: activemq_destination_$4
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(EnqueueCount|DequeueCount|ExpiredCount|DispatchCount):&#x27;
+    name: activemq_destination_$4_total
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(MemoryPercentUsage|StorePercentUsage|TempPercentUsage|CurrentConnectionsCount|TotalConsumerCount|TotalProducerCount|TotalMessageCount):&#x27;
+    name: activemq_broker_$2
+    labels:
+      broker: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(TotalEnqueueCount|TotalDequeueCount):&#x27;
+    name: activemq_broker_$2_total
+    labels:
+      broker: &quot;$1&quot;
+    type: COUNTER</code></pre>
+<ul><li>Broker (<code>broker</code>): <code>activemq.broker.memory_usage</code>, <code>.store_usage</code>, <code>.temp_usage</code> (% ograničenja; pri 100 % producenti su blokirani), <code>.connections</code>, <code>.consumers</code>, <code>.producers</code>, <code>.messages</code>, <code>.enqueued</code>, <code>.dequeued</code>.</li><li>Redovi i teme (<code>destination</code>, <code>destination_type</code>), bez savjetodavnih odredišta <code>ActiveMQ.Advisory.*</code>: <code>activemq.destination.size</code>, <code>.consumers</code>, <code>.producers</code>, <code>.in_flight</code>, <code>.memory_usage</code>, <code>.average_enqueue_time</code>, <code>.enqueued</code>, <code>.dequeued</code>, <code>.dispatched</code>, <code>.expired</code>.</li></ul>
+<h3 id="apache-cassandra">Apache Cassandra<a class="anchor" href="#apache-cassandra" aria-hidden="true">#</a></h3>
+<p><code>JVM_EXTRA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9407:/opt/jmx/cassandra.yml&quot;</code> (čita ga <code>cassandra-env.sh</code>). Latencije klijentskih zahtjeva u mikrosekundama.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Cassandra 4.x/5.x (Prometheus JMX exporter 1.x). Client request
+# latencies in microseconds (Cassandra timers).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.cassandra.metrics:type=ClientRequest,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Storage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Compaction,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=ThreadPools,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=DroppedMessage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Client,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Cache,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=CommitLog,*&quot;
+rules:
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_requests_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: cassandra_clientrequest_latency_$2
+    labels:
+      scope: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=(Timeouts|Unavailables|Failures)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_$2_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Load|TotalHintsInProgress)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Exceptions|TotalHints)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(CompletedTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(BytesCompacted)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(ActiveTasks|PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_threadpools_$3
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(TotalBlockedTasks)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_threadpools_$3_total
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=DroppedMessage, scope=(\w+), name=Dropped&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_droppedmessage_dropped_total
+    labels:
+      message_type: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Client, name=(connectedNativeClients)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_client_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Cache, scope=(KeyCache|RowCache|CounterCache), name=(HitRate|Size|Capacity)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_cache_$2
+    labels:
+      cache: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=CommitLog, name=(PendingTasks|TotalCommitLogSize)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_commitlog_$1
+    type: GAUGE</code></pre>
+<ul><li>Klijentski zahtjevi (<code>scope</code>: Read, Write, CASRead, CASWrite, RangeSlice): <code>cassandra.client_request.count</code>, <code>.latency.mean</code>, <code>.latency.p99</code>, <code>.timeouts</code>, <code>.unavailables</code>, <code>.failures</code>.</li><li><code>cassandra.storage.load</code>, <code>.exceptions</code>, <code>.hints</code>, <code>cassandra.compaction.pending_tasks</code>, <code>.completed_tasks</code>, <code>.bytes_compacted</code>, <code>cassandra.thread_pools.pending_tasks</code>, <code>.active_tasks</code>, <code>.blocked_tasks</code> (<code>pool</code>), <code>cassandra.dropped_messages</code>, <code>cassandra.client.connected_native_clients</code>, <code>cassandra.cache.hit_rate</code> (<code>cache</code>), <code>cassandra.commitlog.pending_tasks</code>.</li></ul>
+<h3 id="apache-solr-izvorne-metrike"><span id="apache-solr-native-metrics" aria-hidden="true"></span>Apache Solr (izvorne metrike)<a class="anchor" href="#apache-solr-izvorne-metrike" aria-hidden="true">#</a></h3>
+<p>Solr 9 i 10 objavljuju svoje metrike u formatu Prometheus na <code>/solr/admin/metrics?wt=prometheus</code>, bez exportera (Solr 10 nema više JMX MBeanova za čitanje). Solr 10 koristi OpenTelemetry nazive, Solr 9 nazive <code>solr_metrics_*</code>: zadržana su oba skupa.</p>
+<ul><li>Solr 10 (<code>core</code>, <code>category</code>): <code>solr.core.requests</code>, <code>solr.core.request_errors</code>, <code>solr.core.request_time</code> (ms, <code>.p95</code>), <code>solr.core.num_docs</code>, <code>solr.core.index_size_mb</code>, <code>solr.core.segments</code>, <code>solr.core.cache.lookups</code> (<code>result</code>: hit, miss), <code>solr.core.update.docs_pending</code>, <code>solr.cores</code>, <code>solr.disk_space_mb</code>, <code>solr.jvm.memory.used</code> (<code>jvm_memory_type</code>), <code>solr.jvm.gc.duration</code>, <code>solr.jvm.threads</code>.</li><li>Solr 9: <code>solr.metrics.core.requests</code> (<code>type</code>: requests, errors, timeouts…), <code>solr.metrics.core.request_time</code> (ms, sažetak), <code>solr.metrics.core.index_size</code>, <code>solr.metrics.core.searcher_documents</code>, <code>solr.metrics.jetty.responses</code> (<code>status</code>), <code>solr.metrics.node.cores</code>.</li></ul>
+<h3 id="wildfly-izvorne-metrike"><span id="wildfly-native-metrics" aria-hidden="true"></span>WildFly (izvorne metrike)<a class="anchor" href="#wildfly-izvorne-metrike" aria-hidden="true">#</a></h3>
+<p>WildFly objavljuje svoje metrike na <code>/metrics</code> upravljačkog sučelja (9990, podsustav <code>metrics</code>), bez exportera. Statistika Undertowa, datasourcea i transakcija s <code>-Dwildfly.statistics-enabled=true</code> (ili <code>statistics-enabled</code> po podsustavu). JMX exporter kao javaagent ne pokreće se na WildFlyju 42 (sukob s JBoss LogManagerom): izvorna krajnja točka je pravi put.</p>
+<ul><li>Undertow (<code>http_listener</code>, <code>https_listener</code>): <code>wildfly.undertow.requests</code>, <code>.errors</code>, <code>.max_processing_time</code> (s).</li><li>Datasourceovi (<code>data_source</code>): <code>wildfly.datasource.pool.active</code>, <code>.available</code>, <code>.in_use</code>, <code>.idle</code>, <code>.max_used</code>, <code>.wait_count</code>, <code>.timed_out</code>, <code>.average_get_time</code> (ms).</li><li>Transakcije: <code>wildfly.transactions.started</code>, <code>.committed</code>, <code>.aborted</code>, <code>.timed_out</code>, <code>.application_rollbacks</code>, <code>.resource_rollbacks</code>, <code>.inflight</code>.</li><li><code>wildfly.jvm.memory.heap_used</code>, <code>.heap_max</code>, <code>.nonheap_used</code>, <code>wildfly.jvm.threads</code>, <code>wildfly.jvm.gc.collections</code>, <code>wildfly.process.cpu_load</code>, <code>wildfly.ee.hung_threads</code>.</li></ul>
+<h2 id="kubernetes">Kubernetes<a class="anchor" href="#kubernetes" aria-hidden="true">#</a></h2>
+<p>Ti proizvodi rade unutar klastera: deklarirajte ih u agentu koji već čita klaster (vidi <a href="/hr/docs/kubernetes/">Kubernetes</a>), s adresom njihova servisa, na primjer:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: cert_manager
+      url: http://cert-manager.cert-manager.svc:9402
+    - profile: velero
+      url: http://velero.velero.svc:8085
+    - profile: argocd
+      url: http://argocd-metrics.argocd.svc:8082
+    - profile: argocd_repo_server
+      url: http://argocd-repo-server.argocd.svc:8084
+    - profile: keda
+      url: http://keda-operator.keda.svc:8080</code></pre>
+<p>Testirani su u jednokratnom k3s 1.35 klasteru (k3d), čitani preko port forwardinga.</p>
+<h3 id="cert-manager">cert-manager<a class="anchor" href="#cert-manager" aria-hidden="true">#</a></h3>
+<p>Helm chart s <code>prometheus.enabled=true</code> (servis na 9402).</p>
+<ul><li><code>cert_manager.certificate.ready</code> (<code>condition</code>: True, False, Unknown; <code>namespace</code>, <code>name</code>, <code>issuer_name</code>), <code>cert_manager.clusterissuer.ready</code>, <code>cert_manager.issuer.ready</code>.</li><li><code>cert_manager.certificate.expiration_timestamp</code> i <code>.renewal_timestamp</code>: Unix vremenske oznake (sekunde), <code>cert_manager.clock_time</code> (sat cert-managera), <code>cert_manager.controller.sync_calls</code> (<code>controller</code>).</li></ul>
+<p>Istek se objavljuje kao vremenska oznaka: HYPHA ga prikazuje onakvim kakav jest, a predložak <strong>Certifikat cert-managera nije spreman</strong> javlja alarm kad izdavanje ili obnova ne uspije.</p>
+<h3 id="velero">Velero<a class="anchor" href="#velero" aria-hidden="true">#</a></h3>
+<p>Velero poslužitelj, <code>/metrics</code> na 8085 (<code>metrics.enabled</code> u chartu).</p>
+<ul><li><code>velero.backup.attempts</code>, <code>.success</code>, <code>.failure</code>, <code>.partial_failure</code>, <code>.validation_failure</code> (po s), <code>velero.backup.last_status</code> (<code>schedule</code>; 1 = uspjelo, 0 = nije uspjelo), <code>velero.backups</code>, <code>velero.backup.items_errors</code>.</li><li><code>velero.backup_location.available</code> (<code>backup_location_name</code>; 0 = pohrana nedostupna), <code>velero.restore.success</code>, <code>.failed</code>, <code>.partial_failure</code>.</li><li><code>velero.backup.last_successful_timestamp</code> (vremenska oznaka zadnje uspješne sigurnosne kopije): zadržano, nevideno tijekom testa, u kojem sigurnosna kopija nije uspjela zbog nedostatka pohrane.</li></ul>
+<h3 id="argo-cd">Argo CD<a class="anchor" href="#argo-cd" aria-hidden="true">#</a></h3>
+<ul><li><code>argocd</code>: kontroler aplikacija, 8082 (servis <code>argocd-metrics</code>). <code>argocd.app.info</code> je 1 po aplikaciji, a njezine naljepnice nose stanje: <code>name</code>, <code>health_status</code> (Healthy, Progressing, Degraded, Missing…), <code>sync_status</code> (Synced, OutOfSync, Unknown). <code>argocd.app.syncs</code> (<code>phase</code>), <code>argocd.app.reconcile</code> (s), <code>argocd.app.orphaned_resources</code>, <code>argocd.cluster.connection_status</code>, <code>.api_resource_objects</code>, <code>.cache_age</code>.</li><li><code>argocd_repo_server</code>: poslužitelj repozitorija, 8084. <code>argocd_repo_server.git.requests</code> (<code>request_type</code>: fetch, ls-remote), <code>.git.request_duration</code>, <code>.pending_requests</code>.</li></ul>
+<h3 id="linkerd">Linkerd<a class="anchor" href="#linkerd" aria-hidden="true">#</a></h3>
+<p>Proxy svakog poda u meshu objavljuje svoje metrike na <code>:4191/metrics</code>. Za cijeli mesh radije ciljajte Prometheus iz <code>linkerd-viz</code> (<code>/federate?match[]={job=&quot;linkerd-proxy&quot;}</code>), koji vraća ista imena s naljepnicama <code>namespace</code> i <code>deployment</code> (netestirano: test je čitao jedan proxy).</p>
+<ul><li><code>linkerd.requests</code> (<code>direction</code>: inbound, outbound), <code>linkerd.responses</code> (<code>classification</code>: success, failure; <code>status_code</code>), <code>linkerd.response_latency</code> (ms, <code>.p95</code>).</li><li><code>linkerd.tcp.open_connections</code>, <code>.opens</code>, <code>.closes</code>, <code>linkerd.inbound.authz_allowed</code> i <code>.authz_denied</code>, <code>linkerd.identity.cert_expiration_timestamp</code>, <code>linkerd.identity.cert_refreshes</code> (<code>result</code>).</li></ul>
+<h3 id="keda">KEDA<a class="anchor" href="#keda" aria-hidden="true">#</a></h3>
+<p>KEDA operator, <code>/metrics</code> na 8080 (<code>prometheus.operator.enabled=true</code> u chartu).</p>
+<ul><li><code>keda.scaler.errors</code> (<code>namespace</code>, <code>scaledobject</code>, <code>scaler</code>), <code>keda.scaled_object.errors</code>, <code>keda.scaler.active</code>, <code>keda.scaler.metrics_value</code>, <code>keda.scaler.metrics_latency</code> (s), <code>keda.scale_loop_latency</code> (s), <code>keda.scaled_object.paused</code>, <code>keda.resources.registered</code>, <code>keda.triggers.registered</code>.</li></ul>
+<h2 id="predlo-ci-monitora"><span id="monitor-templates" aria-hidden="true"></span>Predlošci monitora<a class="anchor" href="#predlo-ci-monitora" aria-hidden="true">#</a></h2>
+<p>U <strong>Monitori › Novi monitor › Iz predloška</strong>:</p>
+<ul><li><strong>Generičko prikupljanje</strong>: softver nedostupan (po <code>instance_name</code>), JMX čitanje ne uspijeva.</li><li><strong>Infrastruktura</strong>: Consul klaster neispravan, Vault zapečaćen, etcd bez lidera, etcd disk presporo.</li><li><strong>Mreža</strong>: SERVFAIL odgovori CoreDNS-a, Traefik upstream poslužitelj ne radi, 5xx pogreške Envoy upstreama, Kong ne može doseći svoju bazu, neispravan Kong upstream cilj.</li><li><strong>Baze podataka</strong>: nedostupni ili nedovoljno replicirani CockroachDB rasponi, Cassandra istek vremena i nedostupne replike, Cassandra kompakcije kasne, ScyllaDB zasićen, ScyllaDB pisanja ne uspijevaju.</li><li><strong>Redovi poruka</strong>: nedovoljno replicirane ili offline Kafka particije, memorija ili pohrana ActiveMQ brokera zasićena, ActiveMQ red se nakuplja, Pulsar backlog, Celery worker offline, Celery zadaci ne uspijevaju.</li><li><strong>Aplikacije</strong>: Temporal red zadataka stari, Temporal pogreške perzistencije, n8n workflowi ne uspijevaju, GitLab 5xx pogreške, zahtjevi na čekanju u Pumi, Sidekiq poslovi ne uspijevaju, SonarQube komponenta ne radi, SonarQube Elasticsearch disk.</li><li><strong>Web</strong>: Tomcat pogreške, WildFly pogreške i transakcije s isteklim vremenom; <strong>Pretraživanje</strong>: Solr pogreške zahtjeva.</li><li><strong>Kubernetes</strong>: certifikat cert-managera nije spreman, zadnja Velero sigurnosna kopija nije uspjela, Velero pohrana nedostupna, Argo CD aplikacija degradirana ili nesinkronizirana, neuspjeli odgovori u Linkerd meshu, KEDA scaleri u pogrešci.</li></ul>
+<h2 id="gotove-nadzorne-plo-e"><span id="ready-dashboards" aria-hidden="true"></span>Gotove nadzorne ploče<a class="anchor" href="#gotove-nadzorne-plo-e" aria-hidden="true">#</a></h2>
+<p><strong>Nadzorne ploče › Katalog</strong>: jedna nadzorna ploča po proizvodu (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, n8n, Temporal, Celery, Tomcat, Kafka, ActiveMQ, Cassandra, Solr, WildFly, Pulsar, ScyllaDB, SonarQube, GitLab, cert-manager, Velero, Argo CD, Linkerd, KEDA), instalirana jednim klikom, zatim uređiva kao svaka nadzorna ploča.</p><p class="updated">Ažurirano: 20. studenoga 2026.</p><nav class="pager" aria-label="pages"><a href="/hr/docs/applications-and-services/"><small>Prethodno</small>Aplikacije i servisi</a><a href="/hr/docs/windows/" style="text-align:right"><small>Sljedeće</small>Windows</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, proizvod tvrtke S33D. Usluga se nalazi u Francuskoj, na vlastitoj infrastrukturi tvrtke S33D.</span><a href="/hr/docs/" aria-current="page">Dokumentacija</a><a href="/hr/pricing/">Cjenik</a><a href="/hr/faq/">Česta pitanja</a><a href="/hr/legal-notice/">Pravna napomena</a><a href="/hr/terms/">Uvjeti prodaje</a><a href="/hr/privacy/">Privatnost</a><a href="#" data-s33d-cookies hidden>Kolačići</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopiraj",d="Kopirano";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

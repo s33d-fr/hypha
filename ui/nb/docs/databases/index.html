@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="nb" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databaser, cacher, køer og søkemotorer · HYPHA</title>
+<meta name="description" content="PostgreSQL og de dyreste spørringene (DBM), MySQL og MariaDB, Redis og Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch og Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: innstillinger, tillatelser og metrikker.">
+<link rel="canonical" href="https://hypha.s33d.fr/nb/docs/databases/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/databases/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/databases/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/databases/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/databases/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/databases/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/databases/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/databases/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/databases/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/databases/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/databases/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/databases/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/databases/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/databases/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/databases/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/databases/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/databases/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/databases/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/databases/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/databases/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/databases/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/databases/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/bases-de-donnees/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Databaser, cacher, køer og søkemotorer">
+<meta property="og:description" content="PostgreSQL og de dyreste spørringene (DBM), MySQL og MariaDB, Redis og Valkey, Memcached, MongoDB, RabbitMQ, OpenSearch og Elasticsearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase, SQL Server: innstillinger, tillatelser og metrikker.">
+<meta property="og:url" content="https://hypha.s33d.fr/nb/docs/databases/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentasjon", "item": "https://hypha.s33d.fr/nb/docs/"}, {"@type": "ListItem", "position": 2, "name": "Databaser, cacher, køer og søkemotorer", "item": "https://hypha.s33d.fr/nb/docs/databases/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Gå til innholdet</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/nb/docs/" aria-current="page">Dokumentasjon</a><a href="/nb/pricing/">Priser</a><a href="/nb/faq/" class="hide-sm">Vanlige spørsmål</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">NB</span><select data-langues aria-label="Språk"><option value="/docs/bases-de-donnees/" lang="fr">Français</option><option value="/en/docs/databases/" lang="en">English</option><option value="/es/docs/databases/" lang="es">Español</option><option value="/de/docs/databases/" lang="de">Deutsch</option><option value="/it/docs/databases/" lang="it">Italiano</option><option value="/pt/docs/databases/" lang="pt">Português</option><option value="/pl/docs/databases/" lang="pl">Polski</option><option value="/el/docs/databases/" lang="el">Ελληνικά</option><option value="/ar/docs/databases/" lang="ar">العربية</option><option value="/zh/docs/databases/" lang="zh">中文</option><option value="/nl/docs/databases/" lang="nl">Nederlands</option><option value="/sv/docs/databases/" lang="sv">Svenska</option><option value="/nb/docs/databases/" lang="nb" selected>Norsk</option><option value="/cs/docs/databases/" lang="cs">Čeština</option><option value="/hu/docs/databases/" lang="hu">Magyar</option><option value="/ro/docs/databases/" lang="ro">Română</option><option value="/sk/docs/databases/" lang="sk">Slovenčina</option><option value="/hr/docs/databases/" lang="hr">Hrvatski</option><option value="/sl/docs/databases/" lang="sl">Slovenščina</option><option value="/tr/docs/databases/" lang="tr">Türkçe</option><option value="/ja/docs/databases/" lang="ja">日本語</option><option value="/ko/docs/databases/" lang="ko">한국어</option></select></label><a class="btn" href="/">Logg på</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Innholdsfortegnelse for dokumentasjonen</summary><h2>Kom i gang</h2><ul><li><a href="/nb/docs/">Oversikt</a></li><li><a href="/nb/docs/getting-started/">Kom i gang</a></li><li><a href="/nb/docs/videos/">Videoer</a></li></ul><h2>Installer agenten</h2><ul><li><a href="/nb/docs/agent-linux/">Linux</a></li><li><a href="/nb/docs/agent-windows/">Windows</a></li><li><a href="/nb/docs/agent-docker/">Docker</a></li><li><a href="/nb/docs/kubernetes/">Kubernetes</a></li><li><a href="/nb/docs/configuration/">Agentkonfigurasjon</a></li><li><a href="/nb/docs/fleet/">Serverpark og oppdateringer</a></li></ul><h2>Integrasjoner</h2><ul><li><a href="/nb/docs/integrations/">System, web og e-post</a></li><li><a href="/nb/docs/databases/" aria-current="page">Databaser</a></li><li><a href="/nb/docs/snmp/">SNMP</a></li><li><a href="/nb/docs/cloud/">Skyer</a></li><li><a href="/nb/docs/virtualization/">Virtualisering</a></li><li><a href="/nb/docs/generic-collection/">OpenMetrics, plugins, syslog</a></li><li><a href="/nb/docs/syslog-devices/">Enheter (syslog)</a></li><li><a href="/nb/docs/applications-and-services/">Applikasjoner og tjenester</a></li><li><a href="/nb/docs/prometheus-software/">Prometheus-programvare</a></li><li><a href="/nb/docs/windows/">Windows</a></li><li><a href="/nb/docs/ai-and-gpu/">AI og GPU</a></li><li><a href="/nb/docs/ci-forges-and-business-apps/">CI, forger og forretningsapplikasjoner</a></li><li><a href="/nb/docs/self-hosted-apps/">Egendriftede apper</a></li><li><a href="/nb/docs/network-storage-backups/">Nettverk, lagring og sikkerhetskopier</a></li><li><a href="/nb/docs/boxes-and-defense/">Rutere og forsvar</a></li></ul><h2>Observer</h2><ul><li><a href="/nb/docs/metrics/">Metrikker og dashbord</a></li><li><a href="/nb/docs/logs/">Logger</a></li><li><a href="/nb/docs/traces/">Sporinger og OpenTelemetry</a></li><li><a href="/nb/docs/synthetics/">Syntetiske tester</a></li></ul><h2>Varsle og handle</h2><ul><li><a href="/nb/docs/monitors/">Overvåkere</a></li><li><a href="/nb/docs/alerts-and-channels/">Alarmer og kanaler</a></li><li><a href="/nb/docs/downtimes/">Nedetider</a></li><li><a href="/nb/docs/incidents/">Incidenter</a></li><li><a href="/nb/docs/slos/">SLO-er</a></li><li><a href="/nb/docs/status-pages/">Statussider</a></li><li><a href="/nb/docs/explain-and-repair/">Forklar og utbedre</a></li><li><a href="/nb/docs/mobile-app/">Mobilapp</a></li></ul><h2>Administrer</h2><ul><li><a href="/nb/docs/accounts-and-roles/">Kontoer og roller</a></li><li><a href="/nb/docs/plans-and-billing/">Abonnement og fakturering</a></li><li><a href="/nb/docs/api/">API</a></li><li><a href="/nb/docs/self-hosting/">Egendrift</a></li><li><a href="/nb/docs/security/">Sikkerhet</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/nb/docs/">Dokumentasjon</a> › Integrasjoner</div><h1>Databaser, cacher, køer og søkemotorer</h1><p class="lead">Hver integrasjon leser programvaren med en skrivebeskyttet overvåkingskonto, eller via den lokale socketen når det er mulig.</p><h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true">#</a></h2>
+<p>På som standard hvis socketen <code>/var/run/postgresql/.s.PGSQL.5432</code> finnes. Agenten kobler til via den socketen som systembrukeren <code>postgres</code> (<code>peer</code>-autentisering, uten passord), i en skrivebeskyttet økt.</p>
+<pre><code class="language-yaml">integrations:
+  postgres:
+    enabled: auto
+    # or a monitoring account holding the pg_monitor role:
+    # dsn: postgres://hypha:password@127.0.0.1:5432/postgres?sslmode=disable
+    dbm: auto</code></pre>
+<p>Metrikker: tilkoblinger og andelen av maksimum, bekreftede og tilbakerullede transaksjoner, rader lest og skrevet, databasestørrelser, treffrate i cachen, låser, ventende spørringer, lengste spørring, økter som er inaktive i en transaksjon, background writer, rollen som primær eller replika, replikeringsforsinkelse (<code>postgresql.replication_delay</code>, <code>postgresql.replication.wal_lag_bytes</code>).</p>
+<h3 id="de-dyreste-sp-rringene-dbm"><span id="most-expensive-queries-dbm" aria-hidden="true"></span>De dyreste spørringene (DBM)<a class="anchor" href="#de-dyreste-sp-rringene-dbm" aria-hidden="true">#</a></h3>
+<p>Hvis utvidelsen <code>pg_stat_statements</code> finnes i databasen <code>postgres</code>, sender agenten de 50 dyreste spørringene (total tid) hvert 5. minutt, med den normaliserte teksten PostgreSQL returnerer. Siden <strong>Databaser</strong> rangerer dem etter total tid, antall kall eller gjennomsnittlig tid, med treffraten i cachen og trenden for hver spørring.</p>
+<pre><code class="language-sql">-- postgresql.conf: shared_preload_libraries = &#x27;pg_stat_statements&#x27; (restart needed if missing)
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code></pre>
+<p>Agenten sjekker etter utvidelsen på nytt én gang i timen: etter at du har opprettet den, start <code>hypha-agent</code> på nytt for å se den med en gang.</p>
+<h2 id="mysql-og-mariadb"><span id="mysql-and-mariadb" aria-hidden="true"></span>MySQL og MariaDB<a class="anchor" href="#mysql-og-mariadb" aria-hidden="true">#</a></h2>
+<p>Uten innstillinger kobler agenten til som <code>root</code> via den lokale socketen <code>/run/mysqld/mysqld.sock</code> (socket-autentisering i Debian- og Ubuntu-pakkene). Ellers en overvåkingskonto:</p>
+<pre><code class="language-sql">CREATE USER &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27; IDENTIFIED BY &#x27;…&#x27;;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO &#x27;hypha&#x27;@&#x27;127.0.0.1&#x27;;</code></pre>
+<pre><code class="language-yaml">integrations:
+  mysql:
+    dsn: &quot;hypha:password@tcp(127.0.0.1:3306)/&quot;</code></pre>
+<p>Metrikker: tilkoblinger (nåværende, maksimum, andel brukt, avslåtte, avbrutte), spørringer og trege spørringer, kommandoer etter type, kjørende tråder, midlertidige tabeller på disk, InnoDB buffer pool, ventetid på radlåser, databasestørrelser, replikeringsforsinkelse og tilstand (<code>mysql.replication</code>).</p>
+<h2 id="redis-og-valkey"><span id="redis-and-valkey" aria-hidden="true"></span>Redis og Valkey<a class="anchor" href="#redis-og-valkey" aria-hidden="true">#</a></h2>
+<p>Kommandoen <code>INFO</code>, på <code>127.0.0.1:6379</code> som standard, eller en Unix-socket.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    address: 127.0.0.1:6379
+    # username: hypha   # Redis 6+ ACL
+    # password: &quot;…&quot;</code></pre>
+<p>Metrikker: tilkoblede og blokkerte klienter, brukt minne, grense, fragmentering, treffrate i cachen, nøkler, utløpte og fjernede nøkler, kommandoer, nettverksgjennomstrømning, replikering og replikaer, lagring til disk (<code>redis.persistence</code>).</p>
+<h2 id="memcached">Memcached<a class="anchor" href="#memcached" aria-hidden="true">#</a></h2>
+<p>Kommandoen <code>stats</code> på <code>127.0.0.1:11211</code>: byte og grense, treffrate for get, fjerninger, tilkoblinger og avslåtte tilkoblinger, elementer, tråder.</p>
+<h2 id="mongodb">MongoDB<a class="anchor" href="#mongodb" aria-hidden="true">#</a></h2>
+<p>En tilkoblings-URI, <code>mongodb://127.0.0.1:27017</code> som standard. Med autentisering på kreves en konto med rollen <code>clusterMonitor</code>:</p>
+<pre><code class="language-yaml">integrations:
+  mongodb:
+    uri: &quot;mongodb://hypha:password@127.0.0.1:27017/?authSource=admin&quot;</code></pre>
+<p>Metrikker: nåværende og tilgjengelige tilkoblinger, operasjoner, lese- og skrivekøer, WiredTiger-cache, resident minne, databasestørrelser, tilstand og forsinkelse for replikasettet.</p>
+<h2 id="rabbitmq">RabbitMQ<a class="anchor" href="#rabbitmq" aria-hidden="true">#</a></h2>
+<p>Administrasjons-API-et (<code>http://127.0.0.1:15672</code>), med en konto som har taggen <code>monitoring</code> (uten konto: <code>guest</code>, som RabbitMQ bare godtar fra selve maskinen).</p>
+<pre><code class="language-yaml">integrations:
+  rabbitmq:
+    url: http://127.0.0.1:15672
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikker: tilkoblinger, kanaler, forbrukere, køer, klare og ubekreftede meldinger, rater for publisering, levering og ack, nodealarmer (minne, disk, deskriptorer) via kontrollen <code>rabbitmq.node</code>, meldinger per kø.</p>
+<h2 id="opensearch-og-elasticsearch"><span id="opensearch-and-elasticsearch" aria-hidden="true"></span>OpenSearch og Elasticsearch<a class="anchor" href="#opensearch-og-elasticsearch" aria-hidden="true">#</a></h2>
+<p>REST-API-et til den lokale noden: agenten finner adressen port 9200 lytter på, eller bruker <code>url</code>.</p>
+<pre><code class="language-yaml">integrations:
+  opensearch:
+    url: https://127.0.0.1:9200
+    username: hypha
+    password: &quot;…&quot;
+    insecure: false     # true only for a self-signed certificate</code></pre>
+<p>Metrikker: klyngehelse (<code>opensearch.cluster_health</code>), noder, aktive, initialiserende og ikke-tildelte shards, ventende oppgaver, JVM-heap og søppelrydding, diskbruk, dokumenter, indeksering og søk (rate, ventetid), avviste skrivinger og søk, utløste sikringer (circuit breakers).</p>
+<h2 id="sql-server">SQL Server<a class="anchor" href="#sql-server" aria-hidden="true">#</a></h2>
+<p>På Windows, via ytelsestellere, når SQL Server er til stede: <code>mssql.buffer_cache_hit_ratio</code>, <code>mssql.batch_requests_per_s</code>, <code>mssql.user_connections</code>.</p>
+<h2 id="pgbouncer">PgBouncer<a class="anchor" href="#pgbouncer" aria-hidden="true">#</a></h2>
+<p>Administrasjonskonsoll (databasen <code>pgbouncer</code>), med en konto oppført i <code>stats_users</code> i <code>pgbouncer.ini</code>:</p>
+<pre><code class="language-yaml">integrations:
+  pgbouncer:
+    dsn: postgres://hypha:password@127.0.0.1:6432/pgbouncer?sslmode=disable</code></pre>
+<p>Metrikker: aktive og ventende klienter, aktive, inaktive, brukte, testede og påloggende servertilkoblinger, lengste ventetid (<code>pgbouncer.pools.maxwait</code>) per database og bruker; spørringer, transaksjoner, byte mottatt og sendt, gjennomsnittlig spørrings- og transaksjonstid per database; tilkoblinger og bassengstørrelse per database. Kontrollene <code>pgbouncer.can_connect</code> og <code>pgbouncer.database</code> (advarsel for en pauset eller deaktivert database).</p>
+<h2 id="proxysql">ProxySQL<a class="anchor" href="#proxysql" aria-hidden="true">#</a></h2>
+<p>Administrasjonsgrensesnitt (port 6032), med kontoen <code>admin-stats_credentials</code> (leser bare tabellene <code>stats</code>):</p>
+<pre><code class="language-yaml">integrations:
+  proxysql:
+    dsn: &quot;stats:password@tcp(127.0.0.1:6032)/&quot;</code></pre>
+<p>Metrikker: aktive transaksjoner, klient- og servertilkoblinger (åpne, opprettede, avbrutte), spørringer og trege spørringer, behandlingstid, bufferminne, spørringscache (treffrate), nektede tilganger; per MySQL-server bak ProxySQL (taggene <code>hostgroup</code>, <code>backend</code>): brukte og ledige tilkoblinger, vellykkede og mislykkede tilkoblinger, spørringer, byte, ventetid. Én kontroll <code>proxysql.backend.status</code> per server: ONLINE OK, OFFLINE_SOFT advarsel, SHUNNED og OFFLINE_HARD kritisk.</p>
+<h2 id="clickhouse">ClickHouse<a class="anchor" href="#clickhouse" aria-hidden="true">#</a></h2>
+<p>HTTP-grensesnitt (<code>http://127.0.0.1:8123</code>), tabellene <code>system.metrics</code>, <code>system.events</code> og <code>system.asynchronous_metrics</code>. En skrivebeskyttet konto er nok (<code>readonly = 1</code>); uten konto brukes brukeren <code>default</code>. Identiteten sendes i hodene <code>X-ClickHouse-User</code> og <code>X-ClickHouse-Key</code>, aldri i URL-en.</p>
+<pre><code class="language-yaml">integrations:
+  clickhouse:
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikker: kjørende, telte og mislykkede spørringer (SELECT og INSERT hver for seg), gjennomsnittlig varighet, rader og byte satt inn og lest, forsinkede og avviste innsettinger, sammenslåinger og mutasjoner, tilkoblinger per protokoll, sporet og resident minne, deler per partisjon (<code>clickhouse.part.max_per_partition</code>), skrivebeskyttede replikaer, replikaforsinkelse og -kø, antall databaser, tabeller og deler, oppetid.</p>
+<h2 id="couchdb">CouchDB<a class="anchor" href="#couchdb" aria-hidden="true">#</a></h2>
+<p>REST-API-et til noden (<code>/_node/_local/_stats</code>, <code>/_system</code>, <code>/_active_tasks</code>). CouchDB 3 begrenser disse sidene til en serveradministrator: proben venter på den kontoen.</p>
+<pre><code class="language-yaml">integrations:
+  couchdb:
+    url: http://127.0.0.1:5984
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<p>Metrikker: HTTP-forespørsler (inkludert bulk-forespørsler og visningslesinger), svar per statusklasse, responstid (gjennomsnitt, p95, p99, maks), dokumentlesinger og -skrivinger, åpne databaser og filer, kjørende, ventende og krasjede replikeringer (<code>couchdb.couch_replicator.jobs.crashed</code>), aktive oppgaver per type, Erlang-minne og kjørekø.</p>
+<h2 id="couchbase">Couchbase<a class="anchor" href="#couchbase" aria-hidden="true">#</a></h2>
+<p>Klyngens REST-API (port 8091), med en «Read-Only Admin»-konto:</p>
+<pre><code class="language-yaml">integrations:
+  couchbase:
+    url: http://127.0.0.1:8091
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<p>Metrikker: klyngens RAM og disk (totaler, brukt, kvoter), aktive noder, balanse; per node: CPU, minne, operasjoner, elementer; per bucket: operasjoner per sekund, elementer, minne, disk, brukt RAM-kvote (<code>couchbase.by_bucket.quota_percent_used</code>). Én kontroll <code>couchbase.node.health</code> per node: kritisk hvis den er utenfor klyngen eller usunn, advarsel mens den varmer opp.</p>
+<h2 id="overv-kermaler"><span id="monitor-templates" aria-hidden="true"></span>Overvåkermaler<a class="anchor" href="#overv-kermaler" aria-hidden="true">#</a></h2>
+<p>Familiene <strong>Databaser</strong>, <strong>Meldingskøer</strong> og <strong>Søk</strong> i katalogen: utilgjengelig, replikering stoppet eller forsinket, tilkoblinger nesten mettet, Redis-minne nesten fullt, Redis-lagring som feiler, voksende RabbitMQ-kø, RabbitMQ-nodealarm, degradert OpenSearch-klynge, mettet JVM-heap, disk ved vannstandsgrensen, avviste skrivinger; PgBouncer-klienter som venter og ventetid som er for lang, MySQL-server utestengt av ProxySQL, for mange ClickHouse-deler, skrivebeskyttet ClickHouse-replika, CouchDB-replikering som feiler, Couchbase-node nede, Couchbase-bucket nesten full.</p><p class="updated">Oppdatert: 20. november 2026</p><nav class="pager" aria-label="pages"><a href="/nb/docs/integrations/"><small>Forrige</small>System, web og e-post</a><a href="/nb/docs/snmp/" style="text-align:right"><small>Neste</small>SNMP</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, et produkt fra S33D. Driftet tjeneste i Frankrike, på S33Ds egen infrastruktur.</span><a href="/nb/docs/" aria-current="page">Dokumentasjon</a><a href="/nb/pricing/">Priser</a><a href="/nb/faq/">Vanlige spørsmål</a><a href="/nb/legal-notice/">Juridisk informasjon</a><a href="/nb/terms/">Salgsvilkår</a><a href="/nb/privacy/">Personvern</a><a href="#" data-s33d-cookies hidden>Informasjonskapsler</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopier",d="Kopiert";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux에 에이전트 설치하기 · HYPHA</title>
+<meta name="description" content="hypha-agent를 Linux에 명령 하나로, 또는 .deb와 .rpm 패키지로 설치하고, 확인하고, 업데이트하고, 제거하는 방법이에요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/agent-linux/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/agent-linux/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/agent-linux/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/agent-linux/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/agent-linux/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/agent-linux/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/agent-linux/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/agent-linux/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/agent-linux/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/agent-linux/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/agent-linux/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/agent-linux/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/agent-linux/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/agent-linux/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/agent-linux/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/agent-linux/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/agent-linux/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/agent-linux/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/agent-linux/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/agent-linux/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/agent-linux/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/agent-linux/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/agent-linux/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/agent-linux/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Linux에 에이전트 설치하기">
+<meta property="og:description" content="hypha-agent를 Linux에 명령 하나로, 또는 .deb와 .rpm 패키지로 설치하고, 확인하고, 업데이트하고, 제거하는 방법이에요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/agent-linux/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "Linux에 에이전트 설치하기", "item": "https://hypha.s33d.fr/ko/docs/agent-linux/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/agent-linux/" lang="fr">Français</option><option value="/en/docs/agent-linux/" lang="en">English</option><option value="/es/docs/agent-linux/" lang="es">Español</option><option value="/de/docs/agent-linux/" lang="de">Deutsch</option><option value="/it/docs/agent-linux/" lang="it">Italiano</option><option value="/pt/docs/agent-linux/" lang="pt">Português</option><option value="/pl/docs/agent-linux/" lang="pl">Polski</option><option value="/el/docs/agent-linux/" lang="el">Ελληνικά</option><option value="/ar/docs/agent-linux/" lang="ar">العربية</option><option value="/zh/docs/agent-linux/" lang="zh">中文</option><option value="/nl/docs/agent-linux/" lang="nl">Nederlands</option><option value="/sv/docs/agent-linux/" lang="sv">Svenska</option><option value="/nb/docs/agent-linux/" lang="nb">Norsk</option><option value="/cs/docs/agent-linux/" lang="cs">Čeština</option><option value="/hu/docs/agent-linux/" lang="hu">Magyar</option><option value="/ro/docs/agent-linux/" lang="ro">Română</option><option value="/sk/docs/agent-linux/" lang="sk">Slovenčina</option><option value="/hr/docs/agent-linux/" lang="hr">Hrvatski</option><option value="/sl/docs/agent-linux/" lang="sl">Slovenščina</option><option value="/tr/docs/agent-linux/" lang="tr">Türkçe</option><option value="/ja/docs/agent-linux/" lang="ja">日本語</option><option value="/ko/docs/agent-linux/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/" aria-current="page">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 에이전트 설치</div><h1>Linux에 에이전트 설치하기</h1><p class="lead">의존성이 없는 단일 바이너리로, amd64와 arm64를 지원해요. systemd 서비스로 실행되고 코어 하나의 1%도 쓰지 않아요.</p><h2 id="requirements">요구 사항<a class="anchor" href="#requirements" aria-hidden="true">#</a></h2>
+<ul><li>systemd를 쓰는 배포판이고 amd64 또는 arm64일 것(Debian, Ubuntu, Red Hat, Rocky, Alma, Fedora, 64비트 Raspberry Pi OS 등).</li><li><code>hypha.s33d.fr</code>로 나가는 HTTPS 접속이 가능할 것. 직접 접속해도 프록시를 거쳐도 돼요. 에이전트는 호스트의 포트를 열지 않아요.</li><li>수집 키: <strong>설정 › API 키</strong>, 또는 <strong>에이전트 설치</strong> 페이지의 <strong>키를 만들어 넣기</strong> 버튼으로 만들 수 있어요.</li></ul>
+<h2 id="install-in-one-command">명령 하나로 설치하기<a class="anchor" href="#install-in-one-command" aria-hidden="true">#</a></h2>
+<pre><code class="language-bash">curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash</code></pre>
+<p>스크립트는 아키텍처에 맞는 바이너리를 내려받아 SHA-256 합계를 확인하고, <code>/etc/hypha/hypha.yaml</code>(모드 600)을 쓴 다음, <code>hypha-agent.service</code> 유닛을 설치하고 시작해요. 질문은 하나도 하지 않아요. 다시 실행해도 되고, 같은 버전이면 서비스를 다시 시작하지 않아요.</p>
+<p>사용할 수 있는 변수:</p>
+<div class="table"><table><thead><tr><th>변수</th><th>용도</th></tr></thead><tbody><tr><td><code>HYPHA_API_KEY</code></td><td>수집 키. 처음 설치할 때 필수예요</td></tr><tr><td><code>HYPHA_URL</code></td><td>대상 서버. 기본값은 <code>https://hypha.s33d.fr</code>이고, 자체 호스팅이면 내 주소를 지정해요</td></tr><tr><td><code>HYPHA_TAGS</code></td><td>에이전트가 보내는 모든 데이터에 붙는 태그: <code>env:prod,role:web</code> 또는 <code>{&quot;env&quot;:&quot;prod&quot;}</code></td></tr><tr><td><code>HYPHA_HOSTNAME</code></td><td>HYPHA에서 쓰는 호스트 이름(기본값은 시스템 이름)</td></tr><tr><td><code>HYPHA_FORCE_CONF</code></td><td><code>1</code>이면 기존 설정의 <code>api_key</code>와 <code>url</code>을 다시 써요</td></tr><tr><td><code>HYPHA_TLS_PIN</code></td><td>자체 서명 인증서나 사내 인증 기관 인증서를 쓰는 자체 호스팅 서버용: 공개 키의 <code>sha256//…</code> 지문이고 <strong>설정 › 에이전트 설치</strong>에 표시돼요. 내려받을 때 이 값을 확인하고, 설정에도 저장돼요(<code>tls_pin</code>)</td></tr></tbody></table></div>
+<p><code>HYPHA_TAGS</code>와 <code>HYPHA_HOSTNAME</code>은 파일을 새로 만들 때만 적용돼요. 기존 설정은 다시 쓰지 않아요. 예외는 <code>HYPHA_FORCE_CONF=1</code>일 때의 <code>api_key</code>와 <code>url</code>이에요.</p>
+<h2 id="install-from-a-package">패키지로 설치하기<a class="anchor" href="#install-from-a-package" aria-hidden="true">#</a></h2>
+<p><code>.deb</code>와 <code>.rpm</code> 패키지는 바이너리와 같은 곳인 <a href="https://hypha.s33d.fr/install/SHA256SUMS">hypha.s33d.fr/install/</a>에 게시돼 있어요.</p>
+<pre><code class="language-bash"># Debian, Ubuntu (replace 0.4.21 with the version in version.txt)
+curl -fsSLO https://hypha.s33d.fr/install/hypha-agent_0.4.21_amd64.deb
+sudo apt install ./hypha-agent_0.4.21_amd64.deb
+
+# Red Hat, Rocky, Alma, Fedora
+sudo dnf install https://hypha.s33d.fr/install/hypha-agent-0.4.21-1.x86_64.rpm</code></pre>
+<p>패키지에는 설정 예시가 들어 있어요. <code>/etc/hypha/hypha.yaml</code>에 <code>api_key</code>를 지정한 다음 실행해요.</p>
+<pre><code class="language-bash">sudo systemctl start hypha-agent</code></pre>
+<p>패키지로 설치한 에이전트는 패키지 관리자가 업데이트해요. 이때 설치 스크립트는 교체를 거부해요.</p>
+<h2 id="check">확인하기<a class="anchor" href="#check" aria-hidden="true">#</a></h2>
+<pre><code class="language-bash">sudo hypha-agent status          # collector state and last send
+sudo hypha-agent check-config    # merged configuration, secrets masked, errors with their file
+systemctl status hypha-agent
+journalctl -u hypha-agent -n 50</code></pre>
+<p>호스트는 1분 안에 <strong>인프라</strong>에 나타나요. <strong>설정 › 에이전트</strong>에서 버전, 수집기별 상태, 마지막 오류를 볼 수 있어요.</p>
+<h2 id="what-the-agent-collects-by-default">기본으로 수집하는 항목<a class="anchor" href="#what-the-agent-collects-by-default" aria-hidden="true">#</a></h2>
+<ul><li>15초마다 시스템 메트릭: CPU, 메모리, 스왑, 디스크, I/O, 네트워크, 부하, 프로세스.</li><li>systemd 저널(<code>journalctl</code>). 마지막으로 전송에 성공한 지점부터 이어서 읽어요.</li><li>1분마다 프로세스와 네트워크 연결의 스냅샷.</li><li><code>/var/run/docker.sock</code>이 있으면 Docker 컨테이너.</li><li>하드웨어와 소프트웨어 인벤토리. 시작할 때 한 번, 그 뒤로 6시간마다예요.</li><li>실패한 systemd 유닛과 늦은 타이머, 대기 중인 업데이트, 시계, 인증서, 센서, SMART 디스크(도구가 있을 때).</li><li>감지된 소프트웨어: PostgreSQL, MySQL, Redis, nginx, HAProxy, Postfix와 그 밖의 <a href="/ko/docs/integrations/">통합</a>.</li></ul>
+<p>모든 설정은 <code>/etc/hypha/hypha.yaml</code>과 <code>/etc/hypha/conf.d/*.yaml</code>에서 해요. <a href="/ko/docs/configuration/">설정 레퍼런스</a>를 참고하세요.</p>
+<h2 id="privileges-and-footprint">권한과 자원 사용량<a class="anchor" href="#privileges-and-footprint" aria-hidden="true">#</a></h2>
+<ul><li>에이전트는 모든 로그와 각 프로세스의 <code>/proc</code>을 읽으려고 <code>root</code>로 실행돼요.</li><li>systemd 유닛이 보호를 강화해요. <code>/usr</code>, <code>/boot</code>, <code>/etc</code>는 읽기 전용, <code>/home</code>도 읽기 전용, <code>/tmp</code>는 전용이고 권한 상승은 안 돼요. 쓰는 곳은 <code>/var/lib/hypha</code> 아래뿐이에요.</li><li>낮은 우선순위(<code>Nice=10</code>, 유휴 I/O 클래스)로 실행되고, 폭주에 대비해 코어 하나의 25%, 메모리 256 MB로 제한해요.</li><li>서버에 연결할 수 없으면 전송할 데이터가 디스크 버퍼(기본 256 MB)에 쌓였다가 다시 전송돼요.</li></ul>
+<h2 id="update">업데이트<a class="anchor" href="#update" aria-hidden="true">#</a></h2>
+<ul><li>스크립트: 설치 명령을 다시 실행해요. 새 버전일 때만 서비스가 다시 시작돼요.</li><li>자동: <code>auto_update: true</code>로 두면 에이전트가 <strong>설정 › 에이전트</strong>에서 지정한 목표 버전을 따르고, 바이너리마다 서명을 확인해요. <a href="/ko/docs/fleet/">플릿과 업데이트</a>를 참고하세요.</li><li>패키지: 새 패키지를 내려받은 뒤 <code>apt upgrade</code> 또는 <code>dnf upgrade</code>를 실행해요.</li></ul>
+<h2 id="uninstall">제거하기<a class="anchor" href="#uninstall" aria-hidden="true">#</a></h2>
+<pre><code class="language-bash">curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo bash -s -- --uninstall</code></pre>
+<p>설정(<code>/etc/hypha</code>)과 상태(<code>/var/lib/hypha</code>)는 남아 있어요. 전부 지우려면 <code>sudo rm -rf /etc/hypha /var/lib/hypha</code>를 실행하세요. 패키지로 설치한 에이전트는 <code>apt remove hypha-agent</code> 또는 <code>dnf remove hypha-agent</code>로 제거해요.</p><p class="updated">업데이트: 2026년 11월 19일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/videos/"><small>이전</small>동영상</a><a href="/ko/docs/agent-windows/" style="text-align:right"><small>다음</small>Windows</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

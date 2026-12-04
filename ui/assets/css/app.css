@@ -239,6 +239,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .topbar .crumbs a { color: var(--muted); }
 .topbar .crumbs .sep { color: var(--muted); }
 .topbar .crumbs .cur { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Espace unique : un bloc, pour que le nom trop long finisse par des points de suspension au lieu d'être coupé net. */
+.topbar > .tag.topbar-org { display: block; line-height: 18px; }
 .content { flex: 1 1 auto; overflow: auto; padding: var(--sp-4); min-height: 0; }
 .content.flush { padding: 0; }
 .page-head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
@@ -732,7 +734,25 @@ button.tag:hover { border-color: var(--accent); color: var(--text); }
   .sidebar .nav-label, .sidebar .brand-name, .sidebar .nav-section, .sidebar .nav-sub { display: none !important; }
   .topbar { padding: 0 var(--sp-2); }
   .topbar .crumbs { display: none; }
+  /* L'avatar reste à l'écran : thème et documentation passent par son menu, la plage et l'espace se tronquent. */
+  .topbar .topbar-extra { display: none; }
+  .topbar > .row, .topbar .timepicker, .topbar > .topbar-org { flex: 0 1 auto; min-width: 0; }
+  .topbar .timepicker, .topbar .timepicker > .dropdown { display: flex; min-width: 0; }
+  .topbar .timepicker .btn, .topbar > .topbar-org > .btn { min-width: 0; max-width: 100%; }
+  .topbar .timepicker .btn > span, .topbar > .topbar-org > .btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .btn > svg { flex: 0 0 auto; }
+  .topbar > .topbar-user { flex: 0 0 auto; margin-inline-start: auto; }
+  .topbar > .topbar-user > .btn { padding: 0 3px; }
+  .topbar > .row > :not(.timepicker) { flex-shrink: 0; }
+  /* Le sélecteur de temps est au bord de départ : son menu s'ouvre vers l'intérieur de l'écran. */
+  .topbar .timepicker .menu { left: 0; right: auto; }
+  [dir="rtl"] .topbar .timepicker .menu { left: auto; right: 0; }
   .content { padding: var(--sp-3); }
+}
+@media (max-width: 480px) {
+  .topbar .timepicker .btn > span, .topbar .timepicker .btn > svg:last-child { display: none; }
+  .topbar > .row, .topbar > .row > * { flex-shrink: 0; }
+  .topbar > .topbar-org > .btn > svg:first-child { display: none; }
 }
 
 /* ── Expliquer (IA) ─────────────────────────────────────────────────────── */
@@ -793,3 +813,10 @@ h1, h2, .page-title, .drawer-head h2, .login-card h2 { font-family: var(--titre)
 /* ── Écritures sans glyphes dans Satoshi / General Sans : polices du système adaptées ── */
 :root[lang="ar"] { --font: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif; --titre: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif; }
 :root[lang="zh"] { --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; --titre: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif; }
+/* Japonais et coréen (polices du système, rien chargé chez un tiers) ; coréen coupé entre les mots, japonais en coupure stricte. */
+:root[lang="ja"] { --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; --titre: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; }
+:root[lang="ko"] { --font: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; --titre: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+:root[lang="ja"] h1, :root[lang="ja"] h2, :root[lang="ja"] .page-title, :root[lang="ko"] h1, :root[lang="ko"] h2, :root[lang="ko"] .page-title { letter-spacing: 0; }
+:root[lang="ja"] h1, :root[lang="ja"] h2, :root[lang="ja"] .page-title { word-break: auto-phrase; }
+:root[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ja"] body { line-break: strict; overflow-wrap: break-word; }

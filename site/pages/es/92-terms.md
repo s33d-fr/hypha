@@ -17,7 +17,7 @@ El plan **Libre** (el software instalado por el cliente en sus propios servidore
 
 ## 2. Proveedor
 
-El Servicio lo presta **S33D**, una SARL francesa con un capital social de 1000 €, inscrita en el Registro Mercantil de Douai con el número 131 908 329, número de IVA intracomunitario FR16131908329, cuyo domicilio social está en 6 Résidence Beauséjour, 59310 Faumont, Francia. Contacto: [contact@s33d.fr](mailto:contact@s33d.fr). Consulta el [aviso legal](/es/legal-notice/).
+El Servicio lo presta **S33D**, una SARL francesa con un capital social de 1000 €, inscrita en el Registro Mercantil de Douai con el número 131 908 329, número de IVA intracomunitario FR16131908329, cuyo domicilio social está en 6 Résidence Beauséjour, 59310 Faumont, Francia. Contacto: [contact@s33d.fr](mailto:contact@s33d.fr). Consulta el [aviso legal](/es/legal-notice/).
 
 ## 3. Clientes
 
@@ -38,8 +38,8 @@ Las funcionalidades anunciadas como «en preparación» o «próximamente» en l
 Los precios se indican en euros **sin IVA**. Se añade el IVA francés al tipo aplicable (20 %). A un cliente empresarial establecido en otro Estado miembro de la Unión Europea, cuyo número de IVA esté validado, se le factura sin IVA mediante el mecanismo de inversión del sujeto pasivo.
 
 - **Découverte**: gratis, sin método de pago. Está limitado (número de hosts y dispositivos, volumen diario de registros y trazas, pruebas sintéticas, explicaciones de IA, páginas de estado, periodos de retención) según se indica en la página de Precios. Lo que supera un límite se rechaza y se notifica, nunca se factura.
-- **Pro**: 2 € sin IVA por host al mes, sin compromiso ni mínimo; 1,50 € sin IVA por host al mes con plan anual (18 € sin IVA por host comprometido al año). Los dispositivos de red y los recursos en la nube, el volumen de registros y trazas por encima de lo incluido, la retención ampliada, las ejecuciones sintéticas por encima de las pruebas incluidas y los SMS se facturan según se indica en la página de Precios.
-- **Entreprise**: el precio de Pro, más una cuota de 250 € sin IVA al mes.
+- **Pro**: 2 € sin IVA por host al mes, sin compromiso ni mínimo; 1,50 € sin IVA por host al mes con plan anual (18 € sin IVA por host comprometido al año). Los dispositivos de red y los recursos en la nube, el volumen de registros y trazas por encima de lo incluido, la retención ampliada, las ejecuciones sintéticas por encima de las pruebas incluidas y los SMS se facturan según se indica en la página de Precios.
+- **Entreprise**: el precio de Pro, más una cuota de 250 € sin IVA al mes.
 - **Descuentos**: organizaciones sin ánimo de lucro e instituciones de educación e investigación: −50 % en los hosts de Pro, con justificante, aplicado por S33D. Administraciones locales: precio de Pro.
 
 ## 7. Cálculo del consumo
@@ -56,7 +56,7 @@ La suscripción se realiza en **Ajustes › Plan y facturación**. El pago lo pr
 - **Anual**: el número de hosts comprometido se paga por adelantado por doce meses. Los hosts que superan el compromiso se facturan cada mes al precio mensual.
 - Las facturas las emite S33D y están disponibles en el portal de pago (**Pago y facturas**).
 
-Si un pago falla, Stripe lo presenta de nuevo. Si todos los intentos fracasan, el espacio de trabajo vuelve a los límites de Découverte hasta que se pague; los importes adeudados siguen siendo exigibles. Todo retraso en el pago de un cliente empresarial genera penalizaciones equivalentes a tres veces el tipo de interés legal francés y la indemnización fija de 40 € por gastos de cobro (artículo L.441-10 del Código de Comercio francés).
+Si un pago falla, Stripe lo presenta de nuevo. Si todos los intentos fracasan, el espacio de trabajo vuelve a los límites de Découverte hasta que se pague; los importes adeudados siguen siendo exigibles. Todo retraso en el pago de un cliente empresarial genera penalizaciones equivalentes a tres veces el tipo de interés legal francés y la indemnización fija de 40 € por gastos de cobro (artículo L.441-10 del Código de Comercio francés).
 
 ## 9. Duración, cambios de plan y cancelación
 

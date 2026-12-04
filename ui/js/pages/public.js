@@ -3,8 +3,7 @@
 import { h, icon, mount } from '../dom.js';
 import { t, getLang, setLang, languages } from '../i18n.js';
 
-// Documentation, tarifs, FAQ et pages légales existent en français et en anglais ; les autres langues
-// renvoient vers l'anglais.
+// Documentation, tarifs, FAQ et pages légales existent dans les 22 langues de l'interface (site/build.py).
 import { post } from '../api.js';
 
 const POINTS = [
@@ -26,7 +25,11 @@ const SITE_PAGES = {
   fr: { docs: '/docs/', pricing: '/tarifs/', faq: '/faq/', legal: '/mentions-legales/', terms: '/cgv/', privacy: '/confidentialite/', self: '/docs/auto-hebergement/', videos: '/docs/videos/', install: '/docs/agent-linux/' },
   en: { docs: '/en/docs/', pricing: '/en/pricing/', faq: '/en/faq/', legal: '/en/legal-notice/', terms: '/en/terms/', privacy: '/en/privacy/', self: '/en/docs/self-hosting/', videos: '/en/docs/videos/', install: '/en/docs/agent-linux/' },
 };
-export function sitePage(key) { return (SITE_PAGES[getLang()] || SITE_PAGES.en)[key]; }
+// Autres langues : mêmes chemins que l'anglais, sous /<langue>/ (site/build.py garde les adresses anglaises).
+export function sitePage(key) {
+  const lg = getLang();
+  return SITE_PAGES[lg] ? SITE_PAGES[lg][key] : SITE_PAGES.en[key].replace(/^\/en\//, `/${lg}/`);
+}
 
 const SOURCE = 'https://github.com/s33d-fr/hypha';
 const BASE = 'https://hypha.s33d.fr';
@@ -159,6 +162,7 @@ function installCard() {
       h('a', { class: 'acc-pastille', href: '/install/hypha-agent-linux-amd64', download: '' }, icon('download', 14), 'Linux x86_64'),
       h('a', { class: 'acc-pastille', href: '/install/hypha-agent-linux-arm64', download: '' }, icon('download', 14), 'Linux ARM64'),
       h('a', { class: 'acc-pastille', href: '/install/hypha-agent-windows-amd64.exe', download: '' }, icon('download', 14), 'Windows x64'),
+      h('a', { class: 'acc-pastille', href: '/install/hypha-agent-darwin-arm64', download: '' }, icon('download', 14), 'macOS Apple Silicon'),
       v ? h('a', { class: 'acc-pastille', href: `/install/hypha-agent_${v}_amd64.deb`, download: '' }, icon('package', 14), '.deb') : null,
       v ? h('a', { class: 'acc-pastille', href: `/install/hypha-agent-${v}-1.x86_64.rpm`, download: '' }, icon('package', 14), '.rpm') : null,
       h('a', { class: 'acc-pastille', href: '/install/SHA256SUMS' }, icon('shield', 14), t('public.inst.sums')),

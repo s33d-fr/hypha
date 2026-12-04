@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sv" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referens för agentens konfiguration · HYPHA</title>
+<meta name="description" content="Alla nycklar i hypha.yaml och conf.d: nyckel, server, taggar, loggar, processer, nätverk, kontroller, integrationer, SNMP, åtgärder, uppdateringar.">
+<link rel="canonical" href="https://hypha.s33d.fr/sv/docs/configuration/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/configuration/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/configuration/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/configuration/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/configuration/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/configuration/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/configuration/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/configuration/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/configuration/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/configuration/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/configuration/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/configuration/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/configuration/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/configuration/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/configuration/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/configuration/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/configuration/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/configuration/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/configuration/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/configuration/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/configuration/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/configuration/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/configuration/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/configuration/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Referens för agentens konfiguration">
+<meta property="og:description" content="Alla nycklar i hypha.yaml och conf.d: nyckel, server, taggar, loggar, processer, nätverk, kontroller, integrationer, SNMP, åtgärder, uppdateringar.">
+<meta property="og:url" content="https://hypha.s33d.fr/sv/docs/configuration/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentation", "item": "https://hypha.s33d.fr/sv/docs/"}, {"@type": "ListItem", "position": 2, "name": "Referens för agentens konfiguration", "item": "https://hypha.s33d.fr/sv/docs/configuration/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Gå till innehållet</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/sv/docs/" aria-current="page">Dokumentation</a><a href="/sv/pricing/">Priser</a><a href="/sv/faq/" class="hide-sm">Vanliga frågor</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">SV</span><select data-langues aria-label="Språk"><option value="/docs/configuration/" lang="fr">Français</option><option value="/en/docs/configuration/" lang="en">English</option><option value="/es/docs/configuration/" lang="es">Español</option><option value="/de/docs/configuration/" lang="de">Deutsch</option><option value="/it/docs/configuration/" lang="it">Italiano</option><option value="/pt/docs/configuration/" lang="pt">Português</option><option value="/pl/docs/configuration/" lang="pl">Polski</option><option value="/el/docs/configuration/" lang="el">Ελληνικά</option><option value="/ar/docs/configuration/" lang="ar">العربية</option><option value="/zh/docs/configuration/" lang="zh">中文</option><option value="/nl/docs/configuration/" lang="nl">Nederlands</option><option value="/sv/docs/configuration/" lang="sv" selected>Svenska</option><option value="/nb/docs/configuration/" lang="nb">Norsk</option><option value="/cs/docs/configuration/" lang="cs">Čeština</option><option value="/hu/docs/configuration/" lang="hu">Magyar</option><option value="/ro/docs/configuration/" lang="ro">Română</option><option value="/sk/docs/configuration/" lang="sk">Slovenčina</option><option value="/hr/docs/configuration/" lang="hr">Hrvatski</option><option value="/sl/docs/configuration/" lang="sl">Slovenščina</option><option value="/tr/docs/configuration/" lang="tr">Türkçe</option><option value="/ja/docs/configuration/" lang="ja">日本語</option><option value="/ko/docs/configuration/" lang="ko">한국어</option></select></label><a class="btn" href="/">Logga in</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Innehåll i dokumentationen</summary><h2>Kom igång</h2><ul><li><a href="/sv/docs/">Översikt</a></li><li><a href="/sv/docs/getting-started/">Kom igång</a></li><li><a href="/sv/docs/videos/">Videor</a></li></ul><h2>Installera agenten</h2><ul><li><a href="/sv/docs/agent-linux/">Linux</a></li><li><a href="/sv/docs/agent-windows/">Windows</a></li><li><a href="/sv/docs/agent-docker/">Docker</a></li><li><a href="/sv/docs/kubernetes/">Kubernetes</a></li><li><a href="/sv/docs/configuration/" aria-current="page">Agentkonfiguration</a></li><li><a href="/sv/docs/fleet/">Serverpark och uppdateringar</a></li></ul><h2>Integrationer</h2><ul><li><a href="/sv/docs/integrations/">System, webb och e-post</a></li><li><a href="/sv/docs/databases/">Databaser</a></li><li><a href="/sv/docs/snmp/">SNMP</a></li><li><a href="/sv/docs/cloud/">Moln</a></li><li><a href="/sv/docs/virtualization/">Virtualisering</a></li><li><a href="/sv/docs/generic-collection/">OpenMetrics, plugin, syslog</a></li><li><a href="/sv/docs/syslog-devices/">Enheter (syslog)</a></li><li><a href="/sv/docs/applications-and-services/">Applikationer och tjänster</a></li><li><a href="/sv/docs/prometheus-software/">Prometheus-programvara</a></li><li><a href="/sv/docs/windows/">Windows</a></li><li><a href="/sv/docs/ai-and-gpu/">AI och GPU</a></li><li><a href="/sv/docs/ci-forges-and-business-apps/">CI, forger och affärsapplikationer</a></li><li><a href="/sv/docs/self-hosted-apps/">Egendriftade appar</a></li><li><a href="/sv/docs/network-storage-backups/">Nätverk, lagring och säkerhetskopior</a></li><li><a href="/sv/docs/boxes-and-defense/">Routrar och försvar</a></li></ul><h2>Observera</h2><ul><li><a href="/sv/docs/metrics/">Mätvärden och instrumentpaneler</a></li><li><a href="/sv/docs/logs/">Loggar</a></li><li><a href="/sv/docs/traces/">Spårningar och OpenTelemetry</a></li><li><a href="/sv/docs/synthetics/">Syntetiska tester</a></li></ul><h2>Larma och agera</h2><ul><li><a href="/sv/docs/monitors/">Övervakare</a></li><li><a href="/sv/docs/alerts-and-channels/">Larm och kanaler</a></li><li><a href="/sv/docs/downtimes/">Driftstopp</a></li><li><a href="/sv/docs/incidents/">Incidenter</a></li><li><a href="/sv/docs/slos/">SLO</a></li><li><a href="/sv/docs/status-pages/">Statussidor</a></li><li><a href="/sv/docs/explain-and-repair/">Förklara och reparera</a></li><li><a href="/sv/docs/mobile-app/">Mobilapp</a></li></ul><h2>Administrera</h2><ul><li><a href="/sv/docs/accounts-and-roles/">Konton och roller</a></li><li><a href="/sv/docs/plans-and-billing/">Planer och fakturering</a></li><li><a href="/sv/docs/api/">API</a></li><li><a href="/sv/docs/self-hosting/">Egen drift</a></li><li><a href="/sv/docs/security/">Säkerhet</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/sv/docs/">Dokumentation</a> › Installera agenten</div><h1>Referens för agentens konfiguration</h1><p class="lead">En huvudfil, tillägg i conf.d och ett kommando som kontrollerar allt före en omstart.</p><h2 id="var-konfigurationen-finns"><span id="where-the-configuration-lives" aria-hidden="true"></span>Var konfigurationen finns<a class="anchor" href="#var-konfigurationen-finns" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>System</th><th>Huvudfil</th><th>Tillägg</th></tr></thead><tbody><tr><td>Linux</td><td><code>/etc/hypha/hypha.yaml</code> (600)</td><td><code>/etc/hypha/conf.d/*.yaml</code></td></tr><tr><td>Windows</td><td><code>C:\ProgramData\Hypha\hypha.yaml</code></td><td><code>C:\ProgramData\Hypha\conf.d\*.yaml</code></td></tr><tr><td>Docker</td><td><code>/etc/hypha/hypha.yaml</code> i containern</td><td>monterad <code>/etc/hypha/conf.d/</code></td></tr></tbody></table></div>
+<p>Läsregler:</p>
+<ul><li>Filerna <code>conf.d/*.yaml</code> läses efter huvudfilen, i alfabetisk ordning, och slås ihop nyckel för nyckel: ett objekt slås ihop, en lista ersätter listan, en saknad nyckel behåller sitt värde.</li><li>Variablerna <code>HYPHA_API_KEY</code> och <code>HYPHA_URL</code> har företräde framför filerna.</li><li>En oläsbar eller ogiltig fil stoppar agenten: aldrig en halvläst konfiguration. En okänd nyckel ger bara en varning.</li></ul>
+<p>Före varje omstart:</p>
+<pre><code class="language-bash">sudo hypha-agent check-config</code></pre>
+<p>Kommandot visar den hopslagna konfigurationen, med maskerade hemligheter, och anger källfilen för varje fel.</p>
+<h2 id="allmanna-nycklar"><span id="general-keys" aria-hidden="true"></span>Allmänna nycklar<a class="anchor" href="#allmanna-nycklar" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Nyckel</th><th>Standard</th><th>Syfte</th></tr></thead><tbody><tr><td><code>api_key</code></td><td>(krävs)</td><td>inmatningsnyckel, <code>hph_</code> följt av 40 tecken</td></tr><tr><td><code>url</code></td><td><code>https://hypha.s33d.fr</code></td><td>inmatningsserver; din egen adress vid egen drift</td></tr><tr><td><code>hostname</code></td><td>systemets namn</td><td>värdnamn i HYPHA</td></tr><tr><td><code>tags</code></td><td><code>{}</code></td><td>taggar som läggs till på allt agenten skickar; nycklar <code>a-z 0-9 _ . - /</code></td></tr><tr><td><code>interval</code></td><td><code>15s</code></td><td>intervall för mätvärden och kontroller (minst 1 s)</td></tr><tr><td><code>tls_skip_verify</code></td><td><code>false</code></td><td>stäng bara av certifikatkontrollen för en egendriftad server med ett internt certifikat</td></tr><tr><td><code>proxy</code></td><td>(tom)</td><td>HTTP-proxy; tom = variablerna <code>HTTPS_PROXY</code> och <code>NO_PROXY</code></td></tr><tr><td><code>buffer.dir</code>, <code>buffer.max_mb</code></td><td><code>/var/lib/hypha/buffer</code>, <code>256</code></td><td>buffert på disk för misslyckade sändningar; de äldsta försvinner när gränsen överskrids</td></tr></tbody></table></div>
+<h2 id="loggar"><span id="logs" aria-hidden="true"></span>Loggar<a class="anchor" href="#loggar" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">logs:
+  enabled: true
+  journald: true                       # Linux: systemd journal
+  windows_eventlog: [System, Application]
+  files:
+    - {path: /var/log/nginx/*.log, service: nginx, source: nginx}
+    - {path: /srv/app/logs/*.json, service: shop}
+  exclude_patterns: [&quot;GET /health&quot;]    # regular expressions, lines never sent</code></pre>
+<p>En JSON-rad avkodas: <code>message</code> eller <code>msg</code> blir meddelandet, <code>level</code> eller <code>severity</code> blir statusen, resten hamnar i attribut. Ett meddelande kapas vid 32 KiB. För att minska volymen på serversidan, se även <a href="/sv/docs/logs/#exclusion-filters-and-sampling">exkluderingsfiltren</a>.</p>
+<h2 id="processer-natverk-containrar"><span id="processes-network-containers" aria-hidden="true"></span>Processer, nätverk, containrar<a class="anchor" href="#processer-natverk-containrar" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">processes:
+  enabled: true
+  include: [&quot;^java&quot;, &quot;gunicorn&quot;]   # always collected, on top of the top 30 by CPU and by memory
+network:
+  enabled: true
+  # exclude_interfaces: [lo, &quot;docker*&quot;, &quot;veth*&quot;, &quot;br-*&quot;, &quot;virbr*&quot;, &quot;cali*&quot;, &quot;flannel*&quot;, &quot;cni*&quot;]
+containers:
+  enabled: auto                     # auto = if /var/run/docker.sock exists</code></pre>
+<h2 id="kontroller"><span id="checks" aria-hidden="true"></span>Kontroller<a class="anchor" href="#kontroller" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">checks:
+  systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
+  windows_services: [W3SVC]         # followed; a stopped automatic service is reported
+  windows_services_exclude: [&quot;^Veeam&quot;]
+  windows_auto_services: auto       # auto, always, never
+  http:
+    - {name: site, url: &quot;https://example.com/&quot;, expect_status: 200, timeout: 5s}
+  tcp:
+    - {name: db, address: &quot;192.0.2.5:5432&quot;, timeout: 3s}
+  processes:
+    - {name: nginx}
+    - {name: gunicorn, match: contains, min: 2}
+    - {name: &quot;^php-fpm[0-9.]*$&quot;, match: regex, min: 1, max: 1}</code></pre>
+<p>HTTP- och TCP-kontroller utgår från värden: de ser interna adresser. För schemalagda tester med historik och villkor, se <a href="/sv/docs/synthetics/">syntetiska tester</a>.</p>
+<h2 id="integrationer"><span id="integrations" aria-hidden="true"></span>Integrationer<a class="anchor" href="#integrationer" aria-hidden="true">#</a></h2>
+<p>Varje integration slår på sig själv när dess programvara upptäcks (<code>enabled: auto</code>), eller tvingas på (<code>true</code>) eller stängs av (<code>false</code>). Dess tillstånd visas i <strong>Inställningar › Agenter</strong>: ok, saknas, avstängd eller det fel som uppstod. Var och en beskrivs på sidorna <a href="/sv/docs/integrations/">Integrationer</a>, <a href="/sv/docs/databases/">Databaser</a>, <a href="/sv/docs/snmp/">SNMP</a>, <a href="/sv/docs/cloud/">Moln</a>, <a href="/sv/docs/virtualization/">Virtualisering</a>, <a href="/sv/docs/kubernetes/">Kubernetes</a>, <a href="/sv/docs/ai-and-gpu/">AI och GPU</a> och <a href="/sv/docs/generic-collection/">Generisk insamling</a> (<code>integrations.openmetrics</code>, <code>integrations.plugins</code>: listor, som också läggs ihop över filerna i <code>conf.d</code>).</p>
+<h3 id="flera-instanser"><span id="several-instances" aria-hidden="true"></span>Flera instanser<a class="anchor" href="#flera-instanser" aria-hidden="true">#</a></h3>
+<p>För att läsa av flera mål för en integration (ovhcloud, mysql, redis, memcached, rabbitmq, mongodb, opensearch, kubernetes, libvirt, proxmox, aws, scaleway, azure, gcp, ollama, phpfpm, varnish, squid, lighttpd, supervisord, pgbouncer, proxysql, clickhouse, couchdb, couchbase, zookeeper, ceph, openldap, powerdns, powerdns_recursor, keycloak, nexus, harbor, fluentd, wazuh, suricata) anger du en lista <code>instances</code>. Varje post har ett <code>name</code> (små bokstäver, siffror, <code>-</code> och <code>_</code>), utgår från integrationens standardvärden och läggs ihop över filerna i <code>conf.d</code>. Dess data bär taggen <code>instance_name</code>.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    instances:
+      - {name: sessions, address: &quot;127.0.0.1:6379&quot;}
+      - {name: queue, address: &quot;127.0.0.1:6380&quot;, password: &quot;…&quot;}</code></pre>
+<h2 id="applikationsmatvarden-och-sp-rningar"><span id="application-metrics-and-traces" aria-hidden="true"></span>Applikationsmätvärden och spårningar<a class="anchor" href="#applikationsmatvarden-och-sp-rningar" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">statsd:
+  enabled: true
+  listen: 127.0.0.1:8125     # DogStatsD format: name:value|g|c|ms|h|s|#tag:value
+otlp:
+  enabled: false
+  listen: 127.0.0.1:4318     # OTLP/HTTP: the agent relays to HYPHA, adding the key</code></pre>
+<p>Att lyssna utanför loopback ger en varning: det öppnar porten mot nätverket.</p>
+<p>Mottagning av syslog (<code>syslog:</code>, avstängd som standard) beskrivs i <a href="/sv/docs/generic-collection/#syslog-reception">Generisk insamling</a>.</p>
+<h2 id="kontrollkanal-uppdateringar-tgarder"><span id="control-channel-updates-actions" aria-hidden="true"></span>Kontrollkanal, uppdateringar, åtgärder<a class="anchor" href="#kontrollkanal-uppdateringar-tgarder" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">control:
+  enabled: true
+  interval: 30s            # the agent polls the server; no port open on the host
+auto_update: false         # follow the target version set in Settings › Agents
+actions:
+  enabled: false
+  allow: [restart_service, start_service, stop_service]   # also: run_script, update_agent
+  services: [&quot;*&quot;]
+  deny_services: [&quot;sshd*&quot;, &quot;ssh*&quot;, &quot;hypha-agent*&quot;, &quot;systemd-*&quot;]
+  scripts:
+    clear-cache: /etc/hypha/scripts/clear-cache.sh
+  timeout: 120s
+synthetics:
+  enabled: false           # private synthetic test location
+  max_concurrent: 4
+inventory:
+  enabled: true
+  interval: 6h
+  packages: true</code></pre>
+<p>Åtgärder är avstängda som standard. Agentens egen tjänst rörs aldrig, oavsett listan. Ett namngivet skript måste ha en absolut sökväg, ägas av root och varken vara skrivbart för gruppen eller för andra; det körs utan argument och dess utdata är begränsad till 64 KiB. Se <a href="/sv/docs/explain-and-repair/">Förklara och åtgärda</a> och <a href="/sv/docs/fleet/">Serverpark och uppdateringar</a>.</p>
+<h2 id="snmp">SNMP<a class="anchor" href="#snmp" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+  traps: {enabled: false, listen: &quot;0.0.0.0:162&quot;, community: public}</code></pre>
+<p>Versioner, profiler och SNMPv3-inställningar finns på sidan <a href="/sv/docs/snmp/">SNMP</a>. SNMP-hemligheter stannar i agentens konfiguration: de går aldrig till servern.</p><p class="updated">Uppdaterad: 20 november 2026</p><nav class="pager" aria-label="pages"><a href="/sv/docs/kubernetes/"><small>Föregående</small>Kubernetes</a><a href="/sv/docs/fleet/" style="text-align:right"><small>Nästa</small>Serverpark och uppdateringar</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, en produkt från S33D. Hostad tjänst i Frankrike, på S33D:s egen infrastruktur.</span><a href="/sv/docs/" aria-current="page">Dokumentation</a><a href="/sv/pricing/">Priser</a><a href="/sv/faq/">Vanliga frågor</a><a href="/sv/legal-notice/">Juridisk information</a><a href="/sv/terms/">Försäljningsvillkor</a><a href="/sv/privacy/">Integritet</a><a href="#" data-s33d-cookies hidden>Cookies</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopiera",d="Kopierat";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

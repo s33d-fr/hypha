@@ -20,7 +20,7 @@ Prices exclude VAT. French VAT at 20% is added (€2 excl. VAT = €2.40 incl. V
 
 ## Every plan includes
 
-Outage explanations in French and English, one-click repair, users, alerts (email, webhooks, Slack, Teams and the other channels) and an unlimited number of synthetic tests run by your own agents, SNMP, cloud connectors, mail monitoring, dashboards and status pages.
+Outage explanations in 22 languages, one-click repair, users, alerts (email, webhooks, Slack, Teams and the other channels) and an unlimited number of synthetic tests run by your own agents, SNMP, cloud connectors, mail monitoring, dashboards and status pages.
 
 ## The details
 

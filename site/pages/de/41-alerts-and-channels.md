@@ -50,7 +50,7 @@ Filter: Priorität, Zustand, quittiert oder nicht, durch ein Wartungsfenster ode
 
 Jedes Senden hat 10 Sekunden Zeit zum Gelingen und zwei Wiederholungen. Die Secrets eines Kanals (Tokens, Schlüssel, Header) werden nie wieder angezeigt.
 
-SMS-Benachrichtigungen, die für die Tarife Pro und Entreprise geplant sind (0,10 € zzgl. MwSt. pro SMS), sind noch nicht freigeschaltet.
+SMS-Benachrichtigungen, die für die Tarife Pro und Entreprise geplant sind (0,10 € zzgl. MwSt. pro SMS), sind noch nicht freigeschaltet.
 
 ### GLPI-Kanal
 

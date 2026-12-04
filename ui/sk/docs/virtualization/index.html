@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sk" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypervízory: vSphere, Proxmox VE, Hyper-V, KVM a VirtualBox · HYPHA</title>
+<meta name="description" content="Monitorujte pomocou HYPHA len na čítanie ESXi a vCenter, Proxmox VE, Hyper-V, KVM s libvirt a VirtualBox: hostiteľov, virtuálne stroje, datastory, zálohy, snímky.">
+<link rel="canonical" href="https://hypha.s33d.fr/sk/docs/virtualization/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/virtualisation/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/virtualization/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/virtualization/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/virtualization/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/virtualization/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/virtualization/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/virtualization/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/virtualization/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/virtualization/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/virtualization/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/virtualization/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/virtualization/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/virtualization/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/virtualization/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/virtualization/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/virtualization/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/virtualization/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/virtualization/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/virtualization/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/virtualization/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/virtualization/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/virtualization/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/virtualisation/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Hypervízory: vSphere, Proxmox VE, Hyper-V, KVM a VirtualBox">
+<meta property="og:description" content="Monitorujte pomocou HYPHA len na čítanie ESXi a vCenter, Proxmox VE, Hyper-V, KVM s libvirt a VirtualBox: hostiteľov, virtuálne stroje, datastory, zálohy, snímky.">
+<meta property="og:url" content="https://hypha.s33d.fr/sk/docs/virtualization/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentácia", "item": "https://hypha.s33d.fr/sk/docs/"}, {"@type": "ListItem", "position": 2, "name": "Hypervízory: vSphere, Proxmox VE, Hyper-V, KVM a VirtualBox", "item": "https://hypha.s33d.fr/sk/docs/virtualization/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Prejsť na obsah</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/sk/docs/" aria-current="page">Dokumentácia</a><a href="/sk/pricing/">Cenník</a><a href="/sk/faq/" class="hide-sm">Časté otázky</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">SK</span><select data-langues aria-label="Jazyk"><option value="/docs/virtualisation/" lang="fr">Français</option><option value="/en/docs/virtualization/" lang="en">English</option><option value="/es/docs/virtualization/" lang="es">Español</option><option value="/de/docs/virtualization/" lang="de">Deutsch</option><option value="/it/docs/virtualization/" lang="it">Italiano</option><option value="/pt/docs/virtualization/" lang="pt">Português</option><option value="/pl/docs/virtualization/" lang="pl">Polski</option><option value="/el/docs/virtualization/" lang="el">Ελληνικά</option><option value="/ar/docs/virtualization/" lang="ar">العربية</option><option value="/zh/docs/virtualization/" lang="zh">中文</option><option value="/nl/docs/virtualization/" lang="nl">Nederlands</option><option value="/sv/docs/virtualization/" lang="sv">Svenska</option><option value="/nb/docs/virtualization/" lang="nb">Norsk</option><option value="/cs/docs/virtualization/" lang="cs">Čeština</option><option value="/hu/docs/virtualization/" lang="hu">Magyar</option><option value="/ro/docs/virtualization/" lang="ro">Română</option><option value="/sk/docs/virtualization/" lang="sk" selected>Slovenčina</option><option value="/hr/docs/virtualization/" lang="hr">Hrvatski</option><option value="/sl/docs/virtualization/" lang="sl">Slovenščina</option><option value="/tr/docs/virtualization/" lang="tr">Türkçe</option><option value="/ja/docs/virtualization/" lang="ja">日本語</option><option value="/ko/docs/virtualization/" lang="ko">한국어</option></select></label><a class="btn" href="/">Prihlásiť sa</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Obsah dokumentácie</summary><h2>Začíname</h2><ul><li><a href="/sk/docs/">Prehľad</a></li><li><a href="/sk/docs/getting-started/">Začíname</a></li><li><a href="/sk/docs/videos/">Videá</a></li></ul><h2>Inštalácia agenta</h2><ul><li><a href="/sk/docs/agent-linux/">Linux</a></li><li><a href="/sk/docs/agent-windows/">Windows</a></li><li><a href="/sk/docs/agent-docker/">Docker</a></li><li><a href="/sk/docs/kubernetes/">Kubernetes</a></li><li><a href="/sk/docs/configuration/">Konfigurácia agenta</a></li><li><a href="/sk/docs/fleet/">Flotila a aktualizácie</a></li></ul><h2>Integrácie</h2><ul><li><a href="/sk/docs/integrations/">Systém, web a pošta</a></li><li><a href="/sk/docs/databases/">Databázy</a></li><li><a href="/sk/docs/snmp/">SNMP</a></li><li><a href="/sk/docs/cloud/">Cloudy</a></li><li><a href="/sk/docs/virtualization/" aria-current="page">Virtualizácia</a></li><li><a href="/sk/docs/generic-collection/">OpenMetrics, pluginy, syslog</a></li><li><a href="/sk/docs/syslog-devices/">Zariadenia (syslog)</a></li><li><a href="/sk/docs/applications-and-services/">Aplikácie a služby</a></li><li><a href="/sk/docs/prometheus-software/">Softvér s Prometheus</a></li><li><a href="/sk/docs/windows/">Windows</a></li><li><a href="/sk/docs/ai-and-gpu/">AI a GPU</a></li><li><a href="/sk/docs/ci-forges-and-business-apps/">CI, forges a podnikové aplikácie</a></li><li><a href="/sk/docs/self-hosted-apps/">Aplikácie s vlastným hostovaním</a></li><li><a href="/sk/docs/network-storage-backups/">Sieť, úložisko a zálohy</a></li><li><a href="/sk/docs/boxes-and-defense/">Routery a obrana</a></li></ul><h2>Sledovanie</h2><ul><li><a href="/sk/docs/metrics/">Metriky a prístrojové panely</a></li><li><a href="/sk/docs/logs/">Záznamy</a></li><li><a href="/sk/docs/traces/">Trasy a OpenTelemetry</a></li><li><a href="/sk/docs/synthetics/">Syntetické testy</a></li></ul><h2>Výstrahy a akcie</h2><ul><li><a href="/sk/docs/monitors/">Monitory</a></li><li><a href="/sk/docs/alerts-and-channels/">Výstrahy a kanály</a></li><li><a href="/sk/docs/downtimes/">Výpadky</a></li><li><a href="/sk/docs/incidents/">Incidenty</a></li><li><a href="/sk/docs/slos/">SLO</a></li><li><a href="/sk/docs/status-pages/">Stavové stránky</a></li><li><a href="/sk/docs/explain-and-repair/">Vysvetlenie a oprava</a></li><li><a href="/sk/docs/mobile-app/">Mobilná aplikácia</a></li></ul><h2>Správa</h2><ul><li><a href="/sk/docs/accounts-and-roles/">Účty a roly</a></li><li><a href="/sk/docs/plans-and-billing/">Plány a fakturácia</a></li><li><a href="/sk/docs/api/">API</a></li><li><a href="/sk/docs/self-hosting/">Vlastné hostovanie</a></li><li><a href="/sk/docs/security/">Bezpečnosť</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/sk/docs/">Dokumentácia</a> › Integrácie</div><h1>Hypervízory: vSphere, Proxmox VE, Hyper-V, KVM a VirtualBox</h1><p class="lead">Stav hypervízorov a ich virtuálnych strojov, len na čítanie, popri agentoch nainštalovaných vnútri virtuálnych strojov.</p><h2 id="vmware-vsphere-esxi-a-vcenter"><span id="vmware-vsphere-esxi-and-vcenter" aria-hidden="true"></span>VMware vSphere (ESXi a vCenter)<a class="anchor" href="#vmware-vsphere-esxi-a-vcenter" aria-hidden="true">#</a></h2>
+<p>Na hostiteľa ESXi sa nedáva žiadny agent: agent z vašej flotily sa dopytuje API vSphere s účtom s rolou <strong>ReadOnly</strong>.</p>
+<pre><code class="language-yaml">integrations:
+  vsphere:
+    interval: 60s
+    targets:
+      - name: vcenter
+        url: https://vcenter.example/sdk
+        username: hypha@vsphere.local
+        password: &quot;…&quot;
+        thumbprint: &quot;AA:BB:…&quot;     # SHA-1 fingerprint of a self-signed certificate
+        # insecure: true          # avoid: accepts any certificate
+        tags: {site: paris}</code></pre>
+<p>Čo HYPHA zbiera:</p>
+<ul><li>hostitelia ESXi: stav, alarmy, režim údržby, CPU, pamäť, bežiace virtuálne stroje, doba behu (<code>vsphere.host.*</code>);</li><li>datastory: dostupnosť a využitie (<code>vsphere.datastore.*</code>);</li><li>virtuálne stroje: napájanie, stav, heartbeat hosťa, CPU, pamäť, vek najstaršej snímky (<code>vsphere.vm.*</code>);</li><li>udalosti vSphere.</li></ul>
+<p>Hostitelia ESXi a virtuálne stroje sa stanú zdrojmi v časti <strong>Infraštruktúra</strong>. Virtuálny stroj, na ktorom beží aj agent HYPHA, sa spáruje so svojím hostiteľom podľa sériového čísla („VMware-…“): jeden riadok a jeho stránka ukazuje, čo o ňom hovorí vSphere.</p>
+<h2 id="proxmox-ve">Proxmox VE<a class="anchor" href="#proxmox-ve" aria-hidden="true">#</a></h2>
+<p>Dva spôsoby čítania clustra:</p>
+<ul><li><strong>Na uzle Proxmox</strong>: agent používa <code>pvesh</code> ako root, bez účtu, v samostatnej, obmedzenej jednotke systemd. Cluster číta len prvý online uzol: ostatní agenti mlčia, bez duplicít.</li><li><strong>Na diaľku</strong>: API s tokenom s rolou <strong>PVEAuditor</strong>.</li></ul>
+<pre><code class="language-yaml">integrations:
+  proxmox:
+    url: https://pve.example:8006
+    token_id: &quot;hypha@pve!readonly&quot;
+    token_secret: &quot;…&quot;
+    ca_file: /etc/hypha/pve-ca.pem</code></pre>
+<p>Kontroly: kvórum clustra, uzol offline, úložisko nedostupné, hosť HA mimo požadovaný stav, posledná záloha (vzdump) každého uzla zlyháva, zrušené, hneď ako ďalšia uspeje. Metriky uzlov, úložísk a hostí (virtuálne stroje a kontajnery). Neúspešné úlohy sa stanú udalosťami.</p>
+<h2 id="hyper-v">Hyper-V<a class="anchor" href="#hyper-v" aria-hidden="true">#</a></h2>
+<p>Vo Windowse agent číta <code>Get-VM</code>, ak je prítomná služba Hyper-V; žiadne nastavenie nie je potrebné.</p>
+<ul><li>Kontrola <code>hyperv.vm</code> pre každý virtuálny stroj: kritický stav (nedostupné úložisko), pozastavený, zastavený pri automatickom spustení „vždy“, stratený heartbeat hosťa.</li><li>Kontrola <code>hyperv.vm.replication</code>: zdravie replikácie.</li><li>Metriky: CPU, pridelená a požadovaná pamäť, vCPU, doba behu, počet kontrolných bodov a vek najstaršieho (zabudnutý súbor AVHDX rastie donekonečna).</li></ul>
+<h2 id="kvm-a-libvirt"><span id="kvm-and-libvirt" aria-hidden="true"></span>KVM a libvirt<a class="anchor" href="#kvm-a-libvirt" aria-hidden="true">#</a></h2>
+<p>Na hostiteľovi <code>virsh</code> len na čítanie (predvolene <code>qemu:///system</code>, nastavuje sa cez <code>uri</code>).</p>
+<ul><li>Domény: stav a dôvod, CPU, vCPU, pamäť, disky, sieť (<code>libvirt.domain.*</code>).</li><li>Kontroly: zrútená doména, pozastavená kvôli chybe I/O (plný pool, klasický prípad), zastavená pri zapnutom autoštarte; neaktívny alebo nedostupný úložný pool.</li><li>Pooly: využitie a voľné miesto (<code>libvirt.pool.*</code>).</li></ul>
+<h2 id="virtualbox">VirtualBox<a class="anchor" href="#virtualbox" aria-hidden="true">#</a></h2>
+<p>Agent hostiteľa zbiera deklarované a bežiace virtuálne stroje a hlási stroj s autoštartom, ktorý je zastavený (<code>virtualbox.vm.running</code>). Nastavenie <code>user</code> sleduje jediný účet.</p>
+<p>S <code>vm_metrics: true</code> (Linux) sa každý bežiaci virtuálny stroj meria zvonka, bez inštalácie čohokoľvek vnútri: CPU (procesorový čas procesu stroja vzhľadom na jeho vCPU), prichádzajúca a odchádzajúca sieť, čítania a zápisy disku v bajtoch a operáciách (verejné počítadlá VirtualBoxu, len na čítanie), stav (<code>virtualbox.vm.*</code>, štítok <code>vm</code>). VBoxManage beží v prechodnej jednotke systemd pod účtom, ktorý virtuálne stroje vlastní.</p>
+<p>Poskytovatelia hostingu: <code>resources: [&quot;s33d-vm-*&quot;]</code> publikuje virtuálne stroje, ktorých názov zodpovedá, ako vlastné zdroje (<code>vm.cpu.usage</code>, <code>vm.net.rx</code>, <code>vm.net.tx</code>, <code>vm.disk.read</code>, <code>vm.disk.write</code>, <code>vm.disk.read_ops</code>, <code>vm.disk.write_ops</code>; kontrola <code>vm.state</code>: pozastavený, zaseknutý, náhle zastavenie, vypnutie z hosťa). Každý virtuálny stroj potom skončí v priestore HYPHA zákazníka, ktorý si ho prenajíma, pod názvom, ktorý mu zákazník dal, a bez čohokoľvek o hypervízore: takto S33D Hosting ukazuje svoje servery VPS zákazníkom.</p>
+<h2 id="abl-ny-monitorov"><span id="monitor-templates" aria-hidden="true"></span>Šablóny monitorov<a class="anchor" href="#abl-ny-monitorov" aria-hidden="true">#</a></h2>
+<p>Rodina <strong>Virtualizácia</strong> v katalógu: konektor vSphere zlyháva, hostiteľ ESXi chybný, datastore nedostupný alebo takmer plný, virtuálny stroj vSphere chybný, stará snímka; Proxmox nedostupný, kvórum stratené, uzol offline, úložisko nedostupné alebo takmer plné, hosť HA mimo svojho stavu, záloha zlyháva; virtuálny stroj Hyper-V chybný, starý kontrolný bod, zhoršená replikácia; virtuálny stroj KVM chybný, pool neaktívny alebo takmer plný.</p><p class="updated">Aktualizované: 19. novembra 2026</p><nav class="pager" aria-label="pages"><a href="/sk/docs/cloud/"><small>Predchádzajúce</small>Cloudy</a><a href="/sk/docs/generic-collection/" style="text-align:right"><small>Ďalšie</small>OpenMetrics, pluginy, syslog</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, produkt spoločnosti S33D. Hostovaná služba vo Francúzsku, na vlastnej infraštruktúre S33D.</span><a href="/sk/docs/" aria-current="page">Dokumentácia</a><a href="/sk/pricing/">Cenník</a><a href="/sk/faq/">Časté otázky</a><a href="/sk/legal-notice/">Právne informácie</a><a href="/sk/terms/">Obchodné podmienky</a><a href="/sk/privacy/">Ochrana súkromia</a><a href="#" data-s33d-cookies hidden>Cookies</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kop\u00edrova\u0165",d="Skop\u00edrovan\u00e9";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

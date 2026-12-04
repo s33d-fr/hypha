@@ -50,7 +50,7 @@ Filtri: priorità, stato, preso in carico o no, trattenuto da una manutenzione o
 
 Ogni invio ha 10 secondi per riuscire e due tentativi aggiuntivi. I segreti di un canale (token, chiavi, header) non vengono mai più mostrati.
 
-Le notifiche SMS, previste per le formule Pro ed Entreprise (0,10 € IVA esclusa ciascuna), non sono ancora aperte.
+Le notifiche SMS, previste per le formule Pro ed Entreprise (0,10 € IVA esclusa ciascuna), non sono ancora aperte.
 
 ### Canale GLPI
 

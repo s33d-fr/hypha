@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="sk" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplikácie a služby: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph… · HYPHA</title>
+<meta name="description" content="Špecializované sondy agenta HYPHA pre PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (autoritatívny server aj Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper a Ceph: nastavenia, oprávnenia, metriky a kontroly.">
+<link rel="canonical" href="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/applications-and-services/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/applications-and-services/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/applications-and-services/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/applications-and-services/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/applications-and-services/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Aplikácie a služby: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…">
+<meta property="og:description" content="Špecializované sondy agenta HYPHA pre PHP-FPM, Gunicorn, Varnish, Squid, Lighttpd, Supervisor, Fluentd, PowerDNS (autoritatívny server aj Recursor), OpenLDAP, Keycloak, Sonatype Nexus, Harbor, ZooKeeper a Ceph: nastavenia, oprávnenia, metriky a kontroly.">
+<meta property="og:url" content="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentácia", "item": "https://hypha.s33d.fr/sk/docs/"}, {"@type": "ListItem", "position": 2, "name": "Aplikácie a služby: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…", "item": "https://hypha.s33d.fr/sk/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Prejsť na obsah</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/sk/docs/" aria-current="page">Dokumentácia</a><a href="/sk/pricing/">Cenník</a><a href="/sk/faq/" class="hide-sm">Časté otázky</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">SK</span><select data-langues aria-label="Jazyk"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it">Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar">العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option><option value="/nl/docs/applications-and-services/" lang="nl">Nederlands</option><option value="/sv/docs/applications-and-services/" lang="sv">Svenska</option><option value="/nb/docs/applications-and-services/" lang="nb">Norsk</option><option value="/cs/docs/applications-and-services/" lang="cs">Čeština</option><option value="/hu/docs/applications-and-services/" lang="hu">Magyar</option><option value="/ro/docs/applications-and-services/" lang="ro">Română</option><option value="/sk/docs/applications-and-services/" lang="sk" selected>Slovenčina</option><option value="/hr/docs/applications-and-services/" lang="hr">Hrvatski</option><option value="/sl/docs/applications-and-services/" lang="sl">Slovenščina</option><option value="/tr/docs/applications-and-services/" lang="tr">Türkçe</option><option value="/ja/docs/applications-and-services/" lang="ja">日本語</option><option value="/ko/docs/applications-and-services/" lang="ko">한국어</option></select></label><a class="btn" href="/">Prihlásiť sa</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Obsah dokumentácie</summary><h2>Začíname</h2><ul><li><a href="/sk/docs/">Prehľad</a></li><li><a href="/sk/docs/getting-started/">Začíname</a></li><li><a href="/sk/docs/videos/">Videá</a></li></ul><h2>Inštalácia agenta</h2><ul><li><a href="/sk/docs/agent-linux/">Linux</a></li><li><a href="/sk/docs/agent-windows/">Windows</a></li><li><a href="/sk/docs/agent-docker/">Docker</a></li><li><a href="/sk/docs/kubernetes/">Kubernetes</a></li><li><a href="/sk/docs/configuration/">Konfigurácia agenta</a></li><li><a href="/sk/docs/fleet/">Flotila a aktualizácie</a></li></ul><h2>Integrácie</h2><ul><li><a href="/sk/docs/integrations/">Systém, web a pošta</a></li><li><a href="/sk/docs/databases/">Databázy</a></li><li><a href="/sk/docs/snmp/">SNMP</a></li><li><a href="/sk/docs/cloud/">Cloudy</a></li><li><a href="/sk/docs/virtualization/">Virtualizácia</a></li><li><a href="/sk/docs/generic-collection/">OpenMetrics, pluginy, syslog</a></li><li><a href="/sk/docs/syslog-devices/">Zariadenia (syslog)</a></li><li><a href="/sk/docs/applications-and-services/" aria-current="page">Aplikácie a služby</a></li><li><a href="/sk/docs/prometheus-software/">Softvér s Prometheus</a></li><li><a href="/sk/docs/windows/">Windows</a></li><li><a href="/sk/docs/ai-and-gpu/">AI a GPU</a></li><li><a href="/sk/docs/ci-forges-and-business-apps/">CI, forges a podnikové aplikácie</a></li><li><a href="/sk/docs/self-hosted-apps/">Aplikácie s vlastným hostovaním</a></li><li><a href="/sk/docs/network-storage-backups/">Sieť, úložisko a zálohy</a></li><li><a href="/sk/docs/boxes-and-defense/">Routery a obrana</a></li></ul><h2>Sledovanie</h2><ul><li><a href="/sk/docs/metrics/">Metriky a prístrojové panely</a></li><li><a href="/sk/docs/logs/">Záznamy</a></li><li><a href="/sk/docs/traces/">Trasy a OpenTelemetry</a></li><li><a href="/sk/docs/synthetics/">Syntetické testy</a></li></ul><h2>Výstrahy a akcie</h2><ul><li><a href="/sk/docs/monitors/">Monitory</a></li><li><a href="/sk/docs/alerts-and-channels/">Výstrahy a kanály</a></li><li><a href="/sk/docs/downtimes/">Výpadky</a></li><li><a href="/sk/docs/incidents/">Incidenty</a></li><li><a href="/sk/docs/slos/">SLO</a></li><li><a href="/sk/docs/status-pages/">Stavové stránky</a></li><li><a href="/sk/docs/explain-and-repair/">Vysvetlenie a oprava</a></li><li><a href="/sk/docs/mobile-app/">Mobilná aplikácia</a></li></ul><h2>Správa</h2><ul><li><a href="/sk/docs/accounts-and-roles/">Účty a roly</a></li><li><a href="/sk/docs/plans-and-billing/">Plány a fakturácia</a></li><li><a href="/sk/docs/api/">API</a></li><li><a href="/sk/docs/self-hosting/">Vlastné hostovanie</a></li><li><a href="/sk/docs/security/">Bezpečnosť</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/sk/docs/">Dokumentácia</a> › Integrácie</div><h1>Aplikácie a služby: PHP-FPM, Varnish, Squid, Gunicorn, PowerDNS, OpenLDAP, Keycloak, Nexus, Harbor, Ceph…</h1><p class="lead">Každý softvér sa číta cez svoje natívne rozhranie (stavová stránka, administrátorský socket, príkaz so štatistikami, REST API), iba na čítanie.</p><h2 id="princ-p"><span id="principle" aria-hidden="true"></span>Princíp<a class="anchor" href="#princ-p" aria-hidden="true">#</a></h2>
+<p>Tieto sondy sa riadia pravidlami ostatných integrácií (<a href="/sk/docs/integrations/">Systém, web a pošta</a>): v režime <code>auto</code> sa sonda, ktorej softvér odpovedá na zvyčajnej adrese, zapne sama. Sondy, ktoré potrebujú účet, kľúč alebo adresu bez predvolenej hodnoty, sa spustia až potom, čo ich dostanú. Keď bol softvér zaznamenaný, kontrola <code>&lt;name&gt;.can_connect</code> prejde do kritického stavu, ak prestane odpovedať. Kumulatívne počítadlá sa prevádzajú na rozdiely za interval. Viac cieľov jednej sondy sa deklaruje pomocou <code>instances</code> (<a href="/sk/docs/configuration/">Konfigurácia</a>).</p>
+<p>Každá sonda má svoje <a href="/sk/docs/monitors/">šablóny monitorov</a> a hotový prístrojový panel (<strong>Prístrojové panely › Katalóg</strong>).</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>Agent hovorí FastCGI priamo so socketom poolu a číta jeho stavovú stránku, takže vo webovom serveri netreba otvárať žiadnu stránku. Bez nastavení sa číta každý socket <code>/run/php/php*-fpm.sock</code> alebo <code>/run/php-fpm/*.sock</code>, jeden pool na socket. V konfigurácii každého poolu:</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>Metriky (štítok <code>pool</code>): aktívne, nečinné a celkové procesy, podiel vyťažených (<code>php_fpm.processes.usage</code>), dĺžka fronty počúvania (<code>php_fpm.listen_queue.size</code>), prijaté a pomalé požiadavky, dosiahnutie limitu <code>pm.max_children</code> (<code>php_fpm.processes.max_reached</code>). Kontroly <code>php_fpm.can_connect</code> a <code>php_fpm.can_ping</code>. Pool nájdený bez stavovej stránky zostane „neaktívny“ (hlási to <code>hypha-agent status</code>), bez výstrahy.</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>Agent rozpozná hlavné procesy Gunicornu v <code>/proc</code> (názov <code>gunicorn: master [name]</code>, ak je nainštalovaný setproctitle, inak <code>--name</code> alebo modul WSGI z príkazového riadka) a spočíta ich workery, vyťažené alebo nečinné (<code>gunicorn.worker_processes</code>, štítky <code>app</code> a <code>state</code>). Kontrola <code>gunicorn.is_running</code>: kritická, ak aplikácia, ktorá už bola zaznamenaná (alebo je uvedená v <code>apps</code>), nemá žiadny hlavný proces alebo už nemá žiadny worker.</p>
+<p>Požiadavky pochádzajú z natívneho StatsD Gunicornu, ktorý agent prijíma:</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>Metriky StatsD Gunicornu: <code>gunicorn.requests</code>, <code>gunicorn.request.duration</code>, <code>gunicorn.request.status.&lt;code&gt;</code>, <code>gunicorn.workers</code>, <code>gunicorn.log.error</code>.</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code> (tvary Varnishu 6.5 a novších aj starších) a stav backendov cez <code>varnishadm backend.list -j</code>. Pre Varnish v kontajneri alebo pomenovanú inštanciu:</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>Metriky: požiadavky klientov, zásahy vyrovnávacej pamäte, prechody (pass) a minutia, pomer zásahov (<code>varnish.cache_hit_rate</code>), objekty, vypršania a vytlačenia (<code>varnish.n_lru_nuked</code>), zahodené relácie, pracovné vlákna, spojenia, požiadavky a zlyhania podľa backendu, využité a voľné úložisko. Jedna kontrola <code>varnish.backend_healthy</code> na backend (kritická, keď neprechádza svojimi sondami). Bez prístupu k tajomstvu <code>varnishadm</code> sa stav backendov nečíta a zvyšok pokračuje.</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>Stránky správcu vyrovnávacej pamäte, ktoré Squid poskytuje na vlastnom porte (<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code> a <code>info</code>). Predvolená konfigurácia (<code>http_access allow localhost manager</code>) stačí priamo z daného stroja. <code>cachemgr_passwd</code> sa zadáva ako <code>password</code>.</p>
+<p>Metriky: požiadavky klientov, zásahy, chyby, KiB vymenené s klientmi a servermi, pomer zásahov (<code>squid.cachemgr.client_http.hit_rate</code>), prerušené požiadavky, klienti, využité a maximálne deskriptory súborov, úložisko.</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p>Stránka <code>mod_status</code> (<code>status.status-url = &quot;/server-status&quot;</code>), čítaná ako <code>?auto</code>. Keďže port 80 hostiteľa zvyčajne patrí Apachu alebo nginxu, adresa sa zadáva:</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>Metriky: požiadavky a bajty (súčty, za sekundu), aktívne a nečinné spojenia, čas behu.</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>API XML-RPC Supervisoru cez unixový socket <code>[unix_http_server]</code> (nájdený sám na <code>/run/supervisor.sock</code>, <code>/var/run/supervisor.sock</code>…) alebo cez <code>[inet_http_server]</code> (<code>url: http://127.0.0.1:9001/RPC2</code>, <code>username</code>, <code>password</code>). Socket pod <code>/tmp</code> agent nevidí (<code>PrivateTmp</code> jeho jednotky systemd), preto ho umiestnite pod <code>/run</code>.</p>
+<p>Jedna kontrola <code>supervisord.process.status</code> na program: RUNNING OK, STARTING UNKNOWN, STOPPED upozornenie, FATAL, EXITED a BACKOFF kritická, s dôvodom, ktorý uvádza Supervisor. Metriky: programy podľa stavu, čas behu každého z nich.</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>Plugin <code>monitor_agent</code> Fluentdu:</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>Na každý plugin (štítky <code>plugin_id</code>, <code>type</code>, <code>plugin_category</code>): zaradené bloky (chunks) a bajty vo fronte, voľné miesto v buffri (<code>fluentd.buffer_available_buffer_space_ratios</code>), opakovania, odoslané a zapísané záznamy, rollbacky, pomalé vyprázdnenia buffra. Každý plugin pomenujte (<code>@id</code>), inak sa jeho identifikátor mení pri každom reštarte Fluentdu.</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>API vstavaného webového servera s kľúčom API (<code>webserver=yes</code>, <code>api=yes</code>, <code>api-key=…</code>). Dve sondy: <code>powerdns</code> (autoritatívny server, port 8081) a <code>powerdns_recursor</code> (port 8082).</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>Autoritatívny server: dopyty UDP a TCP, odpovede, latencia, vyrovnávacie pamäte paketov a dopytov (pomer zásahov), SERVFAIL, vypršania časového limitu, poškodené pakety, fronta, podpisy. Recursor: otázky, odchádzajúce dopyty, odpovede podľa pásma latencie, vyrovnávacie pamäte a pomer zásahov, SERVFAIL, NXDOMAIN, vypršania časového limitu, súbežné dopyty, latencia. Kontroly <code>powerdns.authoritative.security_status</code> a <code>powerdns.recursor.security_status</code>: upozornenie, keď PowerDNS odporúča aktualizáciu, kritická, keď je verzia zraniteľná.</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>Databáza <code>cn=Monitor</code> démona slapd: spojenia, začaté a dokončené operácie podľa typu, odoslané bajty a položky, vlákna (<code>openldap.threads</code>, štítok <code>status</code>), čakajúce na čítanie a zápis, čas behu. Databáza <code>monitor</code> musí byť v slapd deklarovaná s prístupom na čítanie pre účet agenta:</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>Stav zdravia na porte správy (<code>KC_HEALTH_ENABLED=true</code>, <code>/health/ready</code>, vrátane databázy) a relácie cez administrátorské API. Pre relácie je potrebný dôverný klient (confidential client) realmu <code>master</code> s „Service accounts roles“, ktorého servisný účet má <code>view-realm</code> a <code>view-users</code> klienta <code>&lt;realm&gt;-realm</code> každého čítaného realmu:</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>Metriky: <code>keycloak.health.ready</code>, aktívne a offline relácie podľa realmu a klienta, používatelia podľa realmu. Kontroly <code>keycloak.can_connect</code> (DOWN: kritická, s uvedením zlyhávajúcich kontrol) a <code>keycloak.admin_api</code>. Metriky JVM a HTTP Keycloaku sa publikujú iba vo formáte Prometheus (<code>/metrics</code>): čítajte ich <a href="/sk/docs/generic-collection/">čítačkou OpenMetrics</a>.</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>REST API: dostupnosť (<code>/service/rest/v1/status</code>) a zapisovateľnosť (<code>nexus.writable</code>, kritická, ak je iba na čítanie) bez účtu. S účtom, ktorého rola má <code>nx-metrics-all</code> a <code>nx-blobstores-read</code>: kontroly zdravia systému (<code>nexus.health</code>, upozornenie s menami zlyhávajúcich kontrol), halda JVM, vlákna, požiadavky a odpovede HTTP podľa triedy, latencia, veľkosť a voľné miesto úložísk blobov.</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0: stav každého komponentu (<code>harbor.component</code>, bez účtu) aj celku (<code>harbor.status</code>), verzia a príznak iba na čítanie. S účtom správcu: projekty, repozitáre, spotrebované úložisko, disk registra (<code>harbor.disk.usage</code>).</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p>Štvorpísmenové príkazy <code>mntr</code> a <code>ruok</code> na <code>127.0.0.1:2181</code>. Od ZooKeeperu 3.5 musia byť uvedené v <code>4lw.commands.whitelist=mntr,ruok,srvr</code> (<code>ZOO_4LW_COMMANDS_WHITELIST</code> v oficiálnom obraze Dockeru). Metriky: latencie, nevybavené požiadavky, spojenia, znody, watche, efemérne znody, veľkosť údajov, deskriptory súborov, followeri a synchronizovaní followeri (na leaderovi), pakety, rola (<code>zookeeper.server_state</code>). Kontroly <code>zookeeper.can_connect</code> a <code>zookeeper.ruok</code>.</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p><code>ceph status</code> a <code>ceph df</code> ako JSON, na uzle clustra s nástrojom <code>ceph</code> a čitateľným zväzkom kľúčov. V režime auto iba vtedy, keď existuje <code>/etc/ceph/ceph.conf</code>. Stačí klient iba na čítanie (<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>):</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>Metriky (štítok <code>ceph_fsid</code>): monitory a kvórum, OSD up a in, placement groups podľa stavu a podiel active+clean, kapacita a využitie, priepustnosť a operácie, využitie a dostupné miesto každého poolu. Kontrola <code>ceph.overall_status</code>: HEALTH_WARN ako upozornenie, HEALTH_ERR ako kritická, s nestlmenými kontrolami zdravia. Stačí jeden agent na cluster.</p><p class="updated">Aktualizované: 20. novembra 2026</p><nav class="pager" aria-label="pages"><a href="/sk/docs/syslog-devices/"><small>Predchádzajúce</small>Zariadenia (syslog)</a><a href="/sk/docs/prometheus-software/" style="text-align:right"><small>Ďalšie</small>Softvér s Prometheus</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, produkt spoločnosti S33D. Hostovaná služba vo Francúzsku, na vlastnej infraštruktúre S33D.</span><a href="/sk/docs/" aria-current="page">Dokumentácia</a><a href="/sk/pricing/">Cenník</a><a href="/sk/faq/">Časté otázky</a><a href="/sk/legal-notice/">Právne informácie</a><a href="/sk/terms/">Obchodné podmienky</a><a href="/sk/privacy/">Ochrana súkromia</a><a href="#" data-s33d-cookies hidden>Cookies</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kop\u00edrova\u0165",d="Skop\u00edrovan\u00e9";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

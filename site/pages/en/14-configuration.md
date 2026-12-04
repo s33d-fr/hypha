@@ -5,7 +5,7 @@ title: Agent configuration reference
 nav: Agent configuration
 section: Install the agent
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: Every key of hypha.yaml and conf.d: key, server, tags, logs, processes, network, checks, integrations, SNMP, actions, updates.
 lead: One main file, additions in conf.d, and a command that checks it all before a restart.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

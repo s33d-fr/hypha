@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNMP によるネットワーク機器の監視 · HYPHA</title>
+<meta name="description" content="HYPHA エージェントから SNMP v1、v2c、v3 で、スイッチ、ルーター、NAS、プリンター、UPS を監視します。機器には何もインストールしません。">
+<link rel="canonical" href="https://hypha.s33d.fr/ja/docs/snmp/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/snmp/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/snmp/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/snmp/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/snmp/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/snmp/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/snmp/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/snmp/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/snmp/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/snmp/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/snmp/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/snmp/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/snmp/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/snmp/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/snmp/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/snmp/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/snmp/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/snmp/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/snmp/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/snmp/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/snmp/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/snmp/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/snmp/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/snmp/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="SNMP によるネットワーク機器の監視">
+<meta property="og:description" content="HYPHA エージェントから SNMP v1、v2c、v3 で、スイッチ、ルーター、NAS、プリンター、UPS を監視します。機器には何もインストールしません。">
+<meta property="og:url" content="https://hypha.s33d.fr/ja/docs/snmp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ドキュメント", "item": "https://hypha.s33d.fr/ja/docs/"}, {"@type": "ListItem", "position": 2, "name": "SNMP によるネットワーク機器の監視", "item": "https://hypha.s33d.fr/ja/docs/snmp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">コンテンツへスキップ</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/" class="hide-sm">よくある質問</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">JA</span><select data-langues aria-label="言語"><option value="/docs/snmp/" lang="fr">Français</option><option value="/en/docs/snmp/" lang="en">English</option><option value="/es/docs/snmp/" lang="es">Español</option><option value="/de/docs/snmp/" lang="de">Deutsch</option><option value="/it/docs/snmp/" lang="it">Italiano</option><option value="/pt/docs/snmp/" lang="pt">Português</option><option value="/pl/docs/snmp/" lang="pl">Polski</option><option value="/el/docs/snmp/" lang="el">Ελληνικά</option><option value="/ar/docs/snmp/" lang="ar">العربية</option><option value="/zh/docs/snmp/" lang="zh">中文</option><option value="/nl/docs/snmp/" lang="nl">Nederlands</option><option value="/sv/docs/snmp/" lang="sv">Svenska</option><option value="/nb/docs/snmp/" lang="nb">Norsk</option><option value="/cs/docs/snmp/" lang="cs">Čeština</option><option value="/hu/docs/snmp/" lang="hu">Magyar</option><option value="/ro/docs/snmp/" lang="ro">Română</option><option value="/sk/docs/snmp/" lang="sk">Slovenčina</option><option value="/hr/docs/snmp/" lang="hr">Hrvatski</option><option value="/sl/docs/snmp/" lang="sl">Slovenščina</option><option value="/tr/docs/snmp/" lang="tr">Türkçe</option><option value="/ja/docs/snmp/" lang="ja" selected>日本語</option><option value="/ko/docs/snmp/" lang="ko">한국어</option></select></label><a class="btn" href="/">ログイン</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>ドキュメントの目次</summary><h2>はじめに</h2><ul><li><a href="/ja/docs/">概要</a></li><li><a href="/ja/docs/getting-started/">はじめに</a></li><li><a href="/ja/docs/videos/">動画</a></li></ul><h2>エージェントのインストール</h2><ul><li><a href="/ja/docs/agent-linux/">Linux</a></li><li><a href="/ja/docs/agent-windows/">Windows</a></li><li><a href="/ja/docs/agent-docker/">Docker</a></li><li><a href="/ja/docs/kubernetes/">Kubernetes</a></li><li><a href="/ja/docs/configuration/">エージェントの設定</a></li><li><a href="/ja/docs/fleet/">フリートと更新</a></li></ul><h2>インテグレーション</h2><ul><li><a href="/ja/docs/integrations/">システム、Web、メール</a></li><li><a href="/ja/docs/databases/">データベース</a></li><li><a href="/ja/docs/snmp/" aria-current="page">SNMP</a></li><li><a href="/ja/docs/cloud/">クラウド</a></li><li><a href="/ja/docs/virtualization/">仮想化</a></li><li><a href="/ja/docs/generic-collection/">OpenMetrics、プラグイン、syslog</a></li><li><a href="/ja/docs/syslog-devices/">機器（syslog）</a></li><li><a href="/ja/docs/applications-and-services/">アプリケーションとサービス</a></li><li><a href="/ja/docs/prometheus-software/">Prometheus 対応ソフトウェア</a></li><li><a href="/ja/docs/windows/">Windows</a></li><li><a href="/ja/docs/ai-and-gpu/">AI と GPU</a></li><li><a href="/ja/docs/ci-forges-and-business-apps/">CI、フォージ、業務アプリ</a></li><li><a href="/ja/docs/self-hosted-apps/">セルフホストアプリ</a></li><li><a href="/ja/docs/network-storage-backups/">ネットワーク、ストレージ、バックアップ</a></li><li><a href="/ja/docs/boxes-and-defense/">ルーターと防御</a></li></ul><h2>監視</h2><ul><li><a href="/ja/docs/metrics/">メトリクスとダッシュボード</a></li><li><a href="/ja/docs/logs/">ログ</a></li><li><a href="/ja/docs/traces/">トレースと OpenTelemetry</a></li><li><a href="/ja/docs/synthetics/">シンセティックテスト</a></li></ul><h2>アラートと対応</h2><ul><li><a href="/ja/docs/monitors/">モニター</a></li><li><a href="/ja/docs/alerts-and-channels/">アラートとチャネル</a></li><li><a href="/ja/docs/downtimes/">ダウンタイム</a></li><li><a href="/ja/docs/incidents/">インシデント</a></li><li><a href="/ja/docs/slos/">SLO</a></li><li><a href="/ja/docs/status-pages/">ステータスページ</a></li><li><a href="/ja/docs/explain-and-repair/">説明と修復</a></li><li><a href="/ja/docs/mobile-app/">モバイルアプリ</a></li></ul><h2>管理</h2><ul><li><a href="/ja/docs/accounts-and-roles/">アカウントとロール</a></li><li><a href="/ja/docs/plans-and-billing/">プランと請求</a></li><li><a href="/ja/docs/api/">API</a></li><li><a href="/ja/docs/self-hosting/">セルフホスト</a></li><li><a href="/ja/docs/security/">セキュリティ</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ja/docs/">ドキュメント</a> › インテグレーション</div><h1>SNMP によるネットワーク機器の監視</h1><p class="lead">エージェントがネットワーク内の機器に問い合わせ、完全なホストとして公開します。SNMP のシークレットがエージェントの外に出ることはありません。</p><h2 id="declare-a-device">機器を宣言する<a class="anchor" href="#declare-a-device" aria-hidden="true">#</a></h2>
+<p>機器に到達できるエージェントの設定に書きます。<code>conf.d/20-snmp.yaml</code> ファイル（パーミッション 600）にするのが望ましいです。</p>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    # SNMP v2c
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+    # SNMP v3, authentication and encryption
+    - name: backup-nas
+      address: 192.0.2.20
+      version: 3
+      user: hypha
+      level: authPriv
+      auth_protocol: sha        # md5, sha, sha224, sha256, sha384, sha512
+      auth_key: &quot;…&quot;             # 8 characters at least
+      priv_protocol: aes        # des, aes, aes192, aes256, aes192c, aes256c
+      priv_key: &quot;…&quot;
+      profile: auto</code></pre>
+<p>機器ごとのその他の設定：<code>port</code>（161）、<code>timeout</code>（5 秒）、<code>retries</code>、<code>context</code>、<code>interfaces_exclude</code>（パターン）、<code>interface_down</code>。</p>
+<p>おすすめの設定：</p>
+<ul><li><code>authPriv</code> を使う SNMPv3 を選び、エージェントのアドレスだけに限定した読み取り専用アカウントを使います。</li><li>SNMP を有効にする前に、機器の <code>public</code> コミュニティを無効にします。</li><li><code>sudo hypha-agent check-config</code> で確認してから、エージェントを再起動します。</li></ul>
+<h2 id="profiles">プロファイル<a class="anchor" href="#profiles" aria-hidden="true">#</a></h2>
+<p><code>profile: auto</code> は <code>sysObjectID</code> を読み取って、プロファイルを選びます。</p>
+<div class="table"><table><thead><tr><th>プロファイル</th><th>追加されるもの</th></tr></thead><tbody><tr><td><code>generic</code></td><td>MIB-II、IF-MIB、HOST-RESOURCES-MIB：インターフェース、CPU、メモリ、ストレージ</td></tr><tr><td><code>mikrotik</code></td><td>RouterOS の CPU、温度、ファン、電源</td></tr><tr><td><code>synology</code></td><td>ディスク、ボリューム、RAID の状態</td></tr><tr><td>ASUSTOR（自動検出）</td><td>温度、ファン、ディスクの状態と温度、ボリュームの状態と使用量。チェック <code>snmp.disk.health</code> と <code>snmp.volume.health</code></td></tr><tr><td><code>printer</code></td><td>プリンターの状態と消耗品の残量</td></tr><tr><td><code>ups</code></td><td>UPS-MIB：バッテリー残量、稼働可能時間、出力負荷</td></tr></tbody></table></div>
+<h2 id="metrics-and-checks">メトリクスとチェック<a class="anchor" href="#metrics-and-checks" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>メトリクス</th><th>単位</th></tr></thead><tbody><tr><td><code>snmp.ifBandwidthIn</code>、<code>.ifBandwidthOut</code></td><td>バイト/秒</td></tr><tr><td><code>snmp.ifBandwidthInUsage</code>、<code>.OutUsage</code></td><td>インターフェース速度に対するパーセント</td></tr><tr><td><code>snmp.ifInErrors</code>、<code>.ifOutErrors</code>、<code>.ifInDiscards</code>、<code>.ifOutDiscards</code></td><td>パケット/秒</td></tr><tr><td><code>snmp.ifOperStatus</code>、<code>snmp.ifAdminStatus</code></td><td>状態</td></tr><tr><td><code>snmp.cpu.usage</code>、<code>snmp.memory.usage</code>、<code>snmp.storage.usage</code></td><td>パーセント</td></tr><tr><td><code>snmp.temperature</code>、<code>snmp.fan.speed</code>、<code>snmp.psu.status</code></td><td>度、RPM、状態</td></tr><tr><td><code>snmp.ups.battery.charge</code>、<code>.runtime</code>、<code>.load</code></td><td>パーセント、秒</td></tr><tr><td><code>snmp.sysUpTimeInstance</code>、<code>snmp.poll.duration</code></td><td>秒、ミリ秒</td></tr></tbody></table></div>
+<p>チェック：</p>
+<ul><li><code>snmp.can_poll</code>：機器が応答しなくなると重大になります。</li><li><code>snmp.interface.status</code>：管理上は有効なのにダウンしているインターフェースで重大になります。<code>interface_down: seen</code>（既定）では、すでに稼働が確認されたインターフェースだけが対象です。未使用のスイッチポートは OK のままです。<code>always</code> にすると、有効なすべてのインターフェースにこのルールを適用します。</li></ul>
+<h2 id="traps">トラップ<a class="anchor" href="#traps" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  traps: {enabled: true, listen: &quot;0.0.0.0:162&quot;, community: readonly}</code></pre>
+<p>受信した v1 または v2c のトラップは、それぞれイベント（<code>source:snmp type:snmp_trap</code>）になります。上限は 1 分あたり 60 件です。「イベント」モニターで、これらに対してアラートを出せます。</p>
+<h2 id="in-the-interface">画面での操作<a class="anchor" href="#in-the-interface" aria-hidden="true">#</a></h2>
+<ul><li><strong>インフラストラクチャ</strong>では、種類（サーバーまたはネットワーク機器）で絞り込めます。機器のページには、機器の ID と、インターフェースの表が表示されます。名前、エイリアス、状態、速度、スループット、エラーを、小さなグラフとともに確認できます。</li><li><strong>設定 › 機器</strong>には、検出された機器、その機器に問い合わせているエージェント、最終接続が一覧表示されます。</li><li>ネットワークマップでは、機器がノードとして表示されます。</li></ul>
+<p>カタログのテンプレート（<strong>ネットワーク</strong>ファミリー）：ネットワークインターフェースのダウン、機器に到達不能。</p><p class="updated">更新日：2026年11月19日</p><nav class="pager" aria-label="pages"><a href="/ja/docs/databases/"><small>前へ</small>データベース</a><a href="/ja/docs/cloud/" style="text-align:right"><small>次へ</small>クラウド</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA は S33D のプロダクトです。サービスはフランス国内の、S33D 自社のインフラでホストされています。</span><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/">よくある質問</a><a href="/ja/legal-notice/">法的表示</a><a href="/ja/terms/">販売条件</a><a href="/ja/privacy/">プライバシー</a><a href="#" data-s33d-cookies hidden>クッキー</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u30b3\u30d4\u30fc",d="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

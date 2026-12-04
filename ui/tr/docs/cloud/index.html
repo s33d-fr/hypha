@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS, Azure, Google Cloud, OVHcloud ve Scaleway · HYPHA</title>
+<meta name="description" content="HYPHA salt okunur bulut bağlayıcıları: AWS EC2 örnekleri, EBS birimleri ve CloudWatch alarmları, Azure VM&#x27;leri ve Resource Health, Compute Engine, OVHcloud sunucuları, Scaleway Instances ve Elastic Metal.">
+<link rel="canonical" href="https://hypha.s33d.fr/tr/docs/cloud/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/cloud/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/cloud/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/cloud/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/cloud/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/cloud/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/cloud/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/cloud/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/cloud/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/cloud/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/cloud/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/cloud/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/cloud/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/cloud/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/cloud/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/cloud/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/cloud/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/cloud/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/cloud/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/cloud/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/cloud/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/cloud/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/cloud/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/cloud/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="AWS, Azure, Google Cloud, OVHcloud ve Scaleway">
+<meta property="og:description" content="HYPHA salt okunur bulut bağlayıcıları: AWS EC2 örnekleri, EBS birimleri ve CloudWatch alarmları, Azure VM&#x27;leri ve Resource Health, Compute Engine, OVHcloud sunucuları, Scaleway Instances ve Elastic Metal.">
+<meta property="og:url" content="https://hypha.s33d.fr/tr/docs/cloud/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokümantasyon", "item": "https://hypha.s33d.fr/tr/docs/"}, {"@type": "ListItem", "position": 2, "name": "AWS, Azure, Google Cloud, OVHcloud ve Scaleway", "item": "https://hypha.s33d.fr/tr/docs/cloud/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">İçeriğe geç</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/" class="hide-sm">SSS</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">TR</span><select data-langues aria-label="Dil"><option value="/docs/cloud/" lang="fr">Français</option><option value="/en/docs/cloud/" lang="en">English</option><option value="/es/docs/cloud/" lang="es">Español</option><option value="/de/docs/cloud/" lang="de">Deutsch</option><option value="/it/docs/cloud/" lang="it">Italiano</option><option value="/pt/docs/cloud/" lang="pt">Português</option><option value="/pl/docs/cloud/" lang="pl">Polski</option><option value="/el/docs/cloud/" lang="el">Ελληνικά</option><option value="/ar/docs/cloud/" lang="ar">العربية</option><option value="/zh/docs/cloud/" lang="zh">中文</option><option value="/nl/docs/cloud/" lang="nl">Nederlands</option><option value="/sv/docs/cloud/" lang="sv">Svenska</option><option value="/nb/docs/cloud/" lang="nb">Norsk</option><option value="/cs/docs/cloud/" lang="cs">Čeština</option><option value="/hu/docs/cloud/" lang="hu">Magyar</option><option value="/ro/docs/cloud/" lang="ro">Română</option><option value="/sk/docs/cloud/" lang="sk">Slovenčina</option><option value="/hr/docs/cloud/" lang="hr">Hrvatski</option><option value="/sl/docs/cloud/" lang="sl">Slovenščina</option><option value="/tr/docs/cloud/" lang="tr" selected>Türkçe</option><option value="/ja/docs/cloud/" lang="ja">日本語</option><option value="/ko/docs/cloud/" lang="ko">한국어</option></select></label><a class="btn" href="/">Giriş yapın</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Dokümantasyon içindekiler</summary><h2>Başlarken</h2><ul><li><a href="/tr/docs/">Genel bakış</a></li><li><a href="/tr/docs/getting-started/">Başlarken</a></li><li><a href="/tr/docs/videos/">Videolar</a></li></ul><h2>Ajanı kurun</h2><ul><li><a href="/tr/docs/agent-linux/">Linux</a></li><li><a href="/tr/docs/agent-windows/">Windows</a></li><li><a href="/tr/docs/agent-docker/">Docker</a></li><li><a href="/tr/docs/kubernetes/">Kubernetes</a></li><li><a href="/tr/docs/configuration/">Ajan yapılandırması</a></li><li><a href="/tr/docs/fleet/">Filo ve güncellemeler</a></li></ul><h2>Entegrasyonlar</h2><ul><li><a href="/tr/docs/integrations/">Sistem, web ve e-posta</a></li><li><a href="/tr/docs/databases/">Veritabanları</a></li><li><a href="/tr/docs/snmp/">SNMP</a></li><li><a href="/tr/docs/cloud/" aria-current="page">Bulutlar</a></li><li><a href="/tr/docs/virtualization/">Sanallaştırma</a></li><li><a href="/tr/docs/generic-collection/">OpenMetrics, eklentiler, syslog</a></li><li><a href="/tr/docs/syslog-devices/">Cihazlar (syslog)</a></li><li><a href="/tr/docs/applications-and-services/">Uygulamalar ve hizmetler</a></li><li><a href="/tr/docs/prometheus-software/">Prometheus yazılımları</a></li><li><a href="/tr/docs/windows/">Windows</a></li><li><a href="/tr/docs/ai-and-gpu/">Yapay zekâ ve GPU</a></li><li><a href="/tr/docs/ci-forges-and-business-apps/">CI, forge&#x27;lar ve iş uygulamaları</a></li><li><a href="/tr/docs/self-hosted-apps/">Kendi sunucunuzdaki uygulamalar</a></li><li><a href="/tr/docs/network-storage-backups/">Ağ, depolama ve yedeklemeler</a></li><li><a href="/tr/docs/boxes-and-defense/">Modemler ve savunma</a></li></ul><h2>Gözlemleyin</h2><ul><li><a href="/tr/docs/metrics/">Metrikler ve panolar</a></li><li><a href="/tr/docs/logs/">Günlükler</a></li><li><a href="/tr/docs/traces/">İzler ve OpenTelemetry</a></li><li><a href="/tr/docs/synthetics/">Sentetik testler</a></li></ul><h2>Uyarı ve müdahale</h2><ul><li><a href="/tr/docs/monitors/">İzleyiciler</a></li><li><a href="/tr/docs/alerts-and-channels/">Alarmlar ve kanallar</a></li><li><a href="/tr/docs/downtimes/">Kesinti süreleri</a></li><li><a href="/tr/docs/incidents/">Olaylar</a></li><li><a href="/tr/docs/slos/">SLO&#x27;lar</a></li><li><a href="/tr/docs/status-pages/">Durum sayfaları</a></li><li><a href="/tr/docs/explain-and-repair/">Açıklama ve onarım</a></li><li><a href="/tr/docs/mobile-app/">Mobil uygulama</a></li></ul><h2>Yönetim</h2><ul><li><a href="/tr/docs/accounts-and-roles/">Hesaplar ve roller</a></li><li><a href="/tr/docs/plans-and-billing/">Planlar ve faturalandırma</a></li><li><a href="/tr/docs/api/">API</a></li><li><a href="/tr/docs/self-hosting/">Kendi sunucunuzda barındırma</a></li><li><a href="/tr/docs/security/">Güvenlik</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/tr/docs/">Dokümantasyon</a> › Entegrasyonlar</div><h1>AWS, Azure, Google Cloud, OVHcloud ve Scaleway</h1><p class="lead">Bir ajan, sağlayıcının API'sini salt okunur bir hesapla okur. Örnekler HYPHA'da ana makinelerinizin yanında kaynak olur.</p><h2 id="nas-l-cal-r"><span id="how-it-works" aria-hidden="true"></span>Nasıl çalışır<a class="anchor" href="#nas-l-cal-r" aria-hidden="true">#</a></h2>
+<ul><li>Bağlayıcı, seçtiğiniz bir ajanda çalışır: yalnızca sağlayıcının API'sine giden erişime ihtiyaç duyar.</li><li>Kimlik bilgileri ayarlanır ayarlanmaz açılır. Bunları root'a ayrılmış (600) bir <code>conf.d</code> dosyasında tutun.</li><li>Her örnek veya sunucu bir <strong>bulut kaynağı</strong> olur: ajanı olmayan, onu sorgulayan ajana bağlı, sağlayıcıdaki durumu ve kontrolleriyle bir ana makine.</li><li>Örneğin içinde bir HYPHA ajanı da çalışıyorsa HYPHA ikisini eşleştirir (aynı seri numarası veya aynı genel adres) ve tek bir satır gösterir. Ana makine sayfası bu durumda “Bağlayıcılar tarafından görüldü” bilgisini gösterir.</li><li>Birden çok hesap veya proje: bir <code>instances</code> listesi (bkz. <a href="/tr/docs/configuration/#several-instances">Yapılandırma</a>).</li><li>Her bağlayıcı <code>&lt;name&gt;.can_connect</code> yayımlar. İzleyici kataloğunda her sağlayıcı için bir “bağlayıcı başarısız” şablonu bulunur.</li></ul>
+<h2 id="aws">AWS<a class="anchor" href="#aws" aria-hidden="true">#</a></h2>
+<p>EC2, EBS, CloudWatch alarmlarını ve hesap kimliğini salt okunur bir IAM ilkesiyle okur:</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [{
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Action&quot;: [&quot;ec2:DescribeInstances&quot;, &quot;ec2:DescribeInstanceStatus&quot;, &quot;ec2:DescribeVolumes&quot;,
+               &quot;cloudwatch:DescribeAlarms&quot;, &quot;sts:GetCallerIdentity&quot;],
+    &quot;Resource&quot;: &quot;*&quot;
+  }]
+}</code></pre>
+<pre><code class="language-yaml">integrations:
+  aws:
+    access_key_id: AKIA…
+    secret_access_key: &quot;…&quot;
+    regions: [eu-west-3, eu-central-1]
+    interval: 5m
+    metrics: false</code></pre>
+<ul><li>Örnekler: durum, tür, adresler, EC2 durum kontrolleri ve planlı olaylar (<code>aws.ec2.status</code>).</li><li>Hatalı EBS birimleri (<code>aws.ebs.volume</code>), alarm durumundaki CloudWatch alarmları (<code>aws.cloudwatch.alarm</code>).</li><li><code>metrics: true</code>, <code>cloudwatch:GetMetricData</code> ile örneklerin CPU değerini ekler (ilkeye ekleyin). AWS bu çağrıyı hesabınıza faturalandırır: varsayılan olarak kapalıdır.</li></ul>
+<h2 id="azure">Azure<a class="anchor" href="#azure" aria-hidden="true">#</a></h2>
+<p>İzlenen her aboneliğe <strong>Reader</strong> rolüyle atanmış bir hizmet sorumlusu (service principal):</p>
+<pre><code class="language-bash">az ad sp create-for-rbac --name hypha-lecture --role Reader --scopes /subscriptions/&lt;subscription-id&gt;</code></pre>
+<pre><code class="language-yaml">integrations:
+  azure:
+    tenant_id: &quot;…&quot;
+    client_id: &quot;…&quot;
+    client_secret: &quot;…&quot;
+    subscriptions: [&quot;&lt;subscription-id&gt;&quot;]</code></pre>
+<ul><li>VM'ler: boyut, sistem, güç durumu, adresler (arayüzler ve genel IP'ler).</li><li>Azure'un gördüğü sağlık durumu (Resource Health): <code>azure.vm.health</code> kontrolü. Sahibi tarafından serbest bırakılmış (deallocated) bir VM kesinti değildir.</li><li>Tetiklenen Azure Monitor alarmları: abonelik başına bir kontrol, hiçbiri etkin olmadığında yeşile döner.</li></ul>
+<h2 id="google-cloud">Google Cloud<a class="anchor" href="#google-cloud" aria-hidden="true">#</a></h2>
+<p><strong>Compute Viewer</strong> rolüne (<code>roles/compute.viewer</code>) sahip bir hizmet hesabı ve ayrı bir dosyadaki JSON anahtarı:</p>
+<pre><code class="language-yaml">integrations:
+  gcp:
+    credentials_file: /etc/hypha/gcp-readonly.json   # 600, root
+    projects: [my-project]</code></pre>
+<p>Projenin her bölgesindeki örnekler: durum, tür, adresler (<code>gcp.instance.status</code>). Google tarafından onarılan bir örnek (<code>REPAIRING</code>) kritik olur.</p>
+<h2 id="ovhcloud">OVHcloud<a class="anchor" href="#ovhcloud" aria-hidden="true">#</a></h2>
+<p>Bir OVHcloud API uygulaması ve yalnızca okumayla sınırlı bir “consumer” anahtarı: <code>/dedicated/server*</code>, <code>/ip*</code> ve <code>/domain*</code> üzerinde <code>GET</code> hakları.</p>
+<pre><code class="language-yaml">integrations:
+  ovhcloud:
+    endpoint: https://eu.api.ovh.com/1.0
+    application_key: &quot;…&quot;
+    application_secret: &quot;…&quot;
+    consumer_key: &quot;…&quot;
+    interval: 15m</code></pre>
+<p>Bir makinenin ajanının göremedikleri:</p>
+<ul><li>OVHcloud'un gördüğü şekilde her ayrılmış sunucunun durumu (<code>ovh.dedicated_server.state</code>);</li><li>spam (<code>ovh.ip.spam</code>) veya korsanlık (<code>ovh.ip.antihack</code>) nedeniyle engellenen IP adresleri;</li><li>süren DDoS karşıtı hafifletme (<code>ovh.ip.mitigation</code>);</li><li>hizmetlerin ve alan adlarının sona ermesi (<code>ovh.service.renewal</code>, <code>ovh.service.days_left</code>), her 6 saatte okunur;</li><li>sunucularınızdaki OVHcloud müdahaleleri ve görevleri, olay olarak.</li></ul>
+<p>Yalnızca <code>GET</code> istekleri çıkar, 200 ms arayla; iki geçiş arasında en az 5 dakika.</p>
+<h2 id="scaleway">Scaleway<a class="anchor" href="#scaleway" aria-hidden="true">#</a></h2>
+<p><code>InstancesReadOnly</code> ve <code>ElasticMetalReadOnly</code> izinlerine sahip bir IAM üyesinin API anahtarı:</p>
+<pre><code class="language-yaml">integrations:
+  scaleway:
+    secret_key: &quot;…&quot;
+    zones: [fr-par-1, fr-par-2, nl-ams-1]</code></pre>
+<p>Bölge başına: örnekler (durum, kilit, planlı bakım) ve Elastic Metal sunucuları (durum, Scaleway'in ping'ine yanıt).</p>
+<h2 id="maliyeti"><span id="what-it-costs" aria-hidden="true"></span>Maliyeti<a class="anchor" href="#maliyeti" aria-hidden="true">#</a></h2>
+<ul><li>Sağlayıcıda: EC2, STS, Azure Resource Manager ve Compute Engine okumaları faturalandırılmaz; AWS'de <code>DescribeAlarms</code>, CloudWatch'un aylık ücretsiz istek hacmi içinde kalır ve <code>metrics: true</code> faturalandırılır. Sağlayıcınızın koşullarını kontrol edin.</li><li>HYPHA'da: bir bağlayıcının okuduğu her kaynak bir cihaz sayılır. Bkz. <a href="/tr/pricing/">fiyatlar</a>.</li></ul><p class="updated">Güncellendi: 19 Kasım 2026</p><nav class="pager" aria-label="pages"><a href="/tr/docs/snmp/"><small>Önceki</small>SNMP</a><a href="/tr/docs/virtualization/" style="text-align:right"><small>Sonraki</small>Sanallaştırma</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, S33D’nin bir ürünüdür. Fransa’da, S33D’nin kendi altyapısında barındırılan hizmet.</span><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/">SSS</a><a href="/tr/legal-notice/">Yasal bilgiler</a><a href="/tr/terms/">Satış koşulları</a><a href="/tr/privacy/">Gizlilik</a><a href="#" data-s33d-cookies hidden>Çerezler</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopyala",d="Kopyaland\u0131";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

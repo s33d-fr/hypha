@@ -45,7 +45,7 @@ export default {
   'public.s.free.l': 'Server, die S33D kostenlos überwacht',
   'public.s.port.v': '0',
   'public.s.port.l': 'vom Agent auf Ihren Servern geöffnete Ports',
-  'public.s.pro.v': '2 €',
+  'public.s.pro.v': '2 €',
   'public.s.pro.l': 'zzgl. MwSt. pro Server und Monat, im Tarif Pro',
   'public.demo_alt': 'HYPHA-Ansicht Probleme: Der Alarm „systemd unit failed“ auf web-01 wird mit Ursache und Belegen erklärt, dazu die Schaltfläche, die shop-worker.service neu startet.',
   'public.demo_cap': 'Demo-Bereich, fiktive Daten',

@@ -17,7 +17,7 @@ Der Tarif **Libre** (die vom Kunden auf seinen eigenen Servern installierte Soft
 
 ## 2. Anbieter
 
-Der Dienst wird von **S33D** erbracht, einer französischen SARL mit einem Stammkapital von 1.000 €, eingetragen im Handels- und Gesellschaftsregister von Douai unter der Nummer 131 908 329, USt-IdNr. der EU FR16131908329, mit Sitz in 6 Résidence Beauséjour, 59310 Faumont, Frankreich. Kontakt: [contact@s33d.fr](mailto:contact@s33d.fr). Siehe das [Impressum](/de/legal-notice/).
+Der Dienst wird von **S33D** erbracht, einer französischen SARL mit einem Stammkapital von 1.000 €, eingetragen im Handels- und Gesellschaftsregister von Douai unter der Nummer 131 908 329, USt-IdNr. der EU FR16131908329, mit Sitz in 6 Résidence Beauséjour, 59310 Faumont, Frankreich. Kontakt: [contact@s33d.fr](mailto:contact@s33d.fr). Siehe das [Impressum](/de/legal-notice/).
 
 ## 3. Kunden
 
@@ -38,8 +38,8 @@ Als „in Vorbereitung“ oder „in Kürze“ auf der Seite Preise angekündigt
 Preise werden in Euro **zuzüglich Umsatzsteuer** angegeben. Die französische Umsatzsteuer zum geltenden Satz (20 %) kommt hinzu. Einem gewerblichen Kunden, der in einem anderen Mitgliedstaat der Europäischen Union niedergelassen ist und dessen USt-IdNr. bestätigt ist, wird nach dem Mechanismus der Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge) ohne Umsatzsteuer in Rechnung gestellt.
 
 - **Découverte**: kostenlos, ohne Zahlungsmittel. Er ist begrenzt (Anzahl der Hosts und Geräte, Tagesvolumen von Logs und Traces, Synthetic-Tests, KI-Erklärungen, Statusseiten, Aufbewahrungsfristen), wie auf der Seite Preise angegeben. Was ein Limit überschreitet, wird abgewiesen und gemeldet, nie abgerechnet.
-- **Pro**: 2 € zzgl. MwSt. pro Host und Monat, ohne Bindung oder Mindestmenge; 1,50 € zzgl. MwSt. pro Host und Monat im Jahrestarif (18 € zzgl. MwSt. pro gebundenem Host und Jahr). Netzwerkgeräte und Cloud-Ressourcen, Log- und Trace-Volumen über das Inbegriffene hinaus, verlängerte Aufbewahrung, Synthetic-Ausführungen über die inbegriffenen Tests hinaus und SMS werden wie auf der Seite Preise angegeben abgerechnet.
-- **Entreprise**: der Pro-Preis zuzüglich einer Gebühr von 250 € zzgl. MwSt. pro Monat.
+- **Pro**: 2 € zzgl. MwSt. pro Host und Monat, ohne Bindung oder Mindestmenge; 1,50 € zzgl. MwSt. pro Host und Monat im Jahrestarif (18 € zzgl. MwSt. pro gebundenem Host und Jahr). Netzwerkgeräte und Cloud-Ressourcen, Log- und Trace-Volumen über das Inbegriffene hinaus, verlängerte Aufbewahrung, Synthetic-Ausführungen über die inbegriffenen Tests hinaus und SMS werden wie auf der Seite Preise angegeben abgerechnet.
+- **Entreprise**: der Pro-Preis zuzüglich einer Gebühr von 250 € zzgl. MwSt. pro Monat.
 - **Rabatte**: gemeinnützige Organisationen, Bildungs- und Forschungseinrichtungen: −50 % auf Pro-Hosts, mit Nachweis, von S33D angewendet. Gebietskörperschaften: Pro-Preis.
 
 ## 7. Berechnung der Nutzung
@@ -56,7 +56,7 @@ Das Abonnement erfolgt unter **Einstellungen › Tarif und Abrechnung**. Die Zah
 - **Jährlich**: Die gebundene Anzahl Hosts wird für zwölf Monate im Voraus bezahlt. Hosts über die Bindung hinaus werden jeden Monat zum Monatspreis abgerechnet.
 - Rechnungen werden von S33D ausgestellt und stehen im Zahlungsportal (**Zahlung und Rechnungen**) bereit.
 
-Schlägt eine Zahlung fehl, legt Stripe sie erneut vor. Schlägt jeder Versuch fehl, kehrt der Workspace bis zur Zahlung zu den Limits von Découverte zurück; fällige Beträge bleiben zahlbar. Jeder Zahlungsverzug eines gewerblichen Kunden löst Verzugszinsen in Höhe des Dreifachen des französischen gesetzlichen Zinssatzes sowie die Beitreibungspauschale von 40 € aus (Artikel L.441-10 des französischen Handelsgesetzbuchs).
+Schlägt eine Zahlung fehl, legt Stripe sie erneut vor. Schlägt jeder Versuch fehl, kehrt der Workspace bis zur Zahlung zu den Limits von Découverte zurück; fällige Beträge bleiben zahlbar. Jeder Zahlungsverzug eines gewerblichen Kunden löst Verzugszinsen in Höhe des Dreifachen des französischen gesetzlichen Zinssatzes sowie die Beitreibungspauschale von 40 € aus (Artikel L.441-10 des französischen Handelsgesetzbuchs).
 
 ## 9. Laufzeit, Tarifwechsel und Kündigung
 

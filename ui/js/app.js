@@ -241,8 +241,8 @@ export function startApp(root, me, hooks) {
   function orgControl() {
     const orgs = Array.isArray(me.orgs) ? me.orgs : [];
     const curOrg = me.org || {};
-    if (orgs.length < 2) return h('span', { class: 'tag', title: t('org.current') }, curOrg.name || curOrg.slug || '');
-    const btn = h('button', { class: 'btn ghost', type: 'button', title: t('org.switch') }, icon('layers', 14), h('span', curOrg.name || curOrg.slug || ''), icon('chevronDown', 12));
+    if (orgs.length < 2) return h('span', { class: 'tag', title: t('org.current'), dir: 'auto' }, curOrg.name || curOrg.slug || '');
+    const btn = h('button', { class: 'btn ghost', type: 'button', title: t('org.switch') }, icon('layers', 14), h('span', { dir: 'auto' }, curOrg.name || curOrg.slug || ''), icon('chevronDown', 12));
     return dropdown(btn, (close) => h('div',
       h('div', { class: 'menu-head' }, t('org.switch')),
       orgs.map((o) => menuItem(o.name || o.slug, async () => {
@@ -271,7 +271,7 @@ export function startApp(root, me, hooks) {
   }
 
   // Documentation publique (site/build.py), dans la langue de l'interface.
-  function docsUrl() { return getLang() === 'fr' ? '/docs/' : '/en/docs/'; }
+  function docsUrl() { return getLang() === 'fr' ? '/docs/' : `/${getLang()}/docs/`; }
 
   async function logout() {
     // Appareil partagé : plus aucune notification push pour ce compte après une déconnexion explicite.
@@ -290,13 +290,18 @@ export function startApp(root, me, hooks) {
     toolsEl.appendChild(h('button', { class: 'btn icon', type: 'button', title: t('action.refresh'), onclick: () => route({ keepScroll: true }) }, icon('refresh', 14)));
     toolsEl.appendChild(refreshSelect());
     topbar.appendChild(toolsEl);
-    topbar.appendChild(orgControl());
+    const org = orgControl();
+    org.classList.add('topbar-org');
+    topbar.appendChild(org);
+    // Thème et documentation : aussi dans le menu de l'avatar, masqués ici sur un écran étroit (app.css).
     topbar.appendChild(h('button', {
-      class: 'btn ghost icon', type: 'button', title: getTheme() === 'dark' ? t('theme.to_light') : t('theme.to_dark'),
+      class: 'btn ghost icon topbar-extra', type: 'button', title: getTheme() === 'dark' ? t('theme.to_light') : t('theme.to_dark'),
       onclick: () => { setTheme(getTheme() === 'dark' ? 'light' : 'dark'); route({ keepScroll: true }); },
     }, icon(getTheme() === 'dark' ? 'sun' : 'moon', 15)));
-    topbar.appendChild(h('a', { class: 'btn ghost icon', href: docsUrl(), target: '_blank', rel: 'noopener', title: t('help.docs_title'), 'aria-label': t('help.docs') }, icon('info', 15)));
-    topbar.appendChild(userControl());
+    topbar.appendChild(h('a', { class: 'btn ghost icon topbar-extra', href: docsUrl(), target: '_blank', rel: 'noopener', title: t('help.docs_title'), 'aria-label': t('help.docs') }, icon('info', 15)));
+    const user = userControl();
+    user.classList.add('topbar-user');
+    topbar.appendChild(user);
   }
 
   function cleanupPage() {

@@ -23,17 +23,17 @@ HYPHA deckt Infrastruktur-Monitoring, Logs, Traces, Synthetic-Tests, Alarme, Inc
 
 ### In welchen Sprachen?
 
-Die Oberfläche, die Dokumentation und die Störungserklärungen gibt es auf Französisch und Englisch.
+Die Oberfläche, die Dokumentation und die Störungserklärungen gibt es in 22 Sprachen.
 
 ## Preise und Tarife
 
 ### Ist HYPHA kostenlos?
 
-Ja, auf zwei Arten: der Tarif **Libre** (die Software auf Ihrem Server, ohne Limits) und der Tarif **Découverte** (von S33D gehostet, 5 Hosts, ohne Kreditkarte). Der Tarif **Pro** kostet 2 € zzgl. MwSt. pro Host und Monat oder 1,50 € im Jahrestarif. Siehe [Preise](/de/pricing/).
+Ja, auf zwei Arten: der Tarif **Libre** (die Software auf Ihrem Server, ohne Limits) und der Tarif **Découverte** (von S33D gehostet, 5 Hosts, ohne Kreditkarte). Der Tarif **Pro** kostet 2 € zzgl. MwSt. pro Host und Monat oder 1,50 € im Jahrestarif. Siehe [Preise](/de/pricing/).
 
 ### Wie werden Hosts gezählt?
 
-Nach tatsächlicher Nutzung, stundenweise, über den Monat, nicht nach Spitzenwert. Ein Server, der zehn von dreißig Tagen läuft, zählt als ein Drittel Host-Monat. Ein SNMP-Gerät oder eine von einem Konnektor gelesene Cloud-Ressource kostet bei Pro 0,50 € zzgl. MwSt. pro Monat.
+Nach tatsächlicher Nutzung, stundenweise, über den Monat, nicht nach Spitzenwert. Ein Server, der zehn von dreißig Tagen läuft, zählt als ein Drittel Host-Monat. Ein SNMP-Gerät oder eine von einem Konnektor gelesene Cloud-Ressource kostet bei Pro 0,50 € zzgl. MwSt. pro Monat.
 
 ### Was geschieht, wenn ich ein Limit von Découverte erreiche?
 

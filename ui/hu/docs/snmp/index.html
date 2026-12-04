@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hu" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hálózati eszközök SNMP-n keresztül · HYPHA</title>
+<meta name="description" content="Figyelj switcheket, routereket, NAS-okat, nyomtatókat és szünetmentes tápegységeket SNMP v1, v2c és v3 protokollon egy HYPHA-ügynökkel, az eszközre telepített bármi nélkül.">
+<link rel="canonical" href="https://hypha.s33d.fr/hu/docs/snmp/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/snmp/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/snmp/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/snmp/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/snmp/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/snmp/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/snmp/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/snmp/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/snmp/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/snmp/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/snmp/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/snmp/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/snmp/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/snmp/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/snmp/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/snmp/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/snmp/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/snmp/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/snmp/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/snmp/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/snmp/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/snmp/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/snmp/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/snmp/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Hálózati eszközök SNMP-n keresztül">
+<meta property="og:description" content="Figyelj switcheket, routereket, NAS-okat, nyomtatókat és szünetmentes tápegységeket SNMP v1, v2c és v3 protokollon egy HYPHA-ügynökkel, az eszközre telepített bármi nélkül.">
+<meta property="og:url" content="https://hypha.s33d.fr/hu/docs/snmp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentáció", "item": "https://hypha.s33d.fr/hu/docs/"}, {"@type": "ListItem", "position": 2, "name": "Hálózati eszközök SNMP-n keresztül", "item": "https://hypha.s33d.fr/hu/docs/snmp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Ugrás a tartalomhoz</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/" class="hide-sm">GYIK</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HU</span><select data-langues aria-label="Nyelv"><option value="/docs/snmp/" lang="fr">Français</option><option value="/en/docs/snmp/" lang="en">English</option><option value="/es/docs/snmp/" lang="es">Español</option><option value="/de/docs/snmp/" lang="de">Deutsch</option><option value="/it/docs/snmp/" lang="it">Italiano</option><option value="/pt/docs/snmp/" lang="pt">Português</option><option value="/pl/docs/snmp/" lang="pl">Polski</option><option value="/el/docs/snmp/" lang="el">Ελληνικά</option><option value="/ar/docs/snmp/" lang="ar">العربية</option><option value="/zh/docs/snmp/" lang="zh">中文</option><option value="/nl/docs/snmp/" lang="nl">Nederlands</option><option value="/sv/docs/snmp/" lang="sv">Svenska</option><option value="/nb/docs/snmp/" lang="nb">Norsk</option><option value="/cs/docs/snmp/" lang="cs">Čeština</option><option value="/hu/docs/snmp/" lang="hu" selected>Magyar</option><option value="/ro/docs/snmp/" lang="ro">Română</option><option value="/sk/docs/snmp/" lang="sk">Slovenčina</option><option value="/hr/docs/snmp/" lang="hr">Hrvatski</option><option value="/sl/docs/snmp/" lang="sl">Slovenščina</option><option value="/tr/docs/snmp/" lang="tr">Türkçe</option><option value="/ja/docs/snmp/" lang="ja">日本語</option><option value="/ko/docs/snmp/" lang="ko">한국어</option></select></label><a class="btn" href="/">Bejelentkezés</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>A dokumentáció tartalomjegyzéke</summary><h2>Első lépések</h2><ul><li><a href="/hu/docs/">Áttekintés</a></li><li><a href="/hu/docs/getting-started/">Első lépések</a></li><li><a href="/hu/docs/videos/">Videók</a></li></ul><h2>Az ügynök telepítése</h2><ul><li><a href="/hu/docs/agent-linux/">Linux</a></li><li><a href="/hu/docs/agent-windows/">Windows</a></li><li><a href="/hu/docs/agent-docker/">Docker</a></li><li><a href="/hu/docs/kubernetes/">Kubernetes</a></li><li><a href="/hu/docs/configuration/">Az ügynök konfigurációja</a></li><li><a href="/hu/docs/fleet/">Géppark és frissítések</a></li></ul><h2>Integrációk</h2><ul><li><a href="/hu/docs/integrations/">Rendszer, web és levelezés</a></li><li><a href="/hu/docs/databases/">Adatbázisok</a></li><li><a href="/hu/docs/snmp/" aria-current="page">SNMP</a></li><li><a href="/hu/docs/cloud/">Felhők</a></li><li><a href="/hu/docs/virtualization/">Virtualizáció</a></li><li><a href="/hu/docs/generic-collection/">OpenMetrics, pluginek, syslog</a></li><li><a href="/hu/docs/syslog-devices/">Eszközök (syslog)</a></li><li><a href="/hu/docs/applications-and-services/">Alkalmazások és szolgáltatások</a></li><li><a href="/hu/docs/prometheus-software/">Prometheus-szoftverek</a></li><li><a href="/hu/docs/windows/">Windows</a></li><li><a href="/hu/docs/ai-and-gpu/">MI és GPU</a></li><li><a href="/hu/docs/ci-forges-and-business-apps/">CI, forge-ok és üzleti alkalmazások</a></li><li><a href="/hu/docs/self-hosted-apps/">Saját üzemeltetésű alkalmazások</a></li><li><a href="/hu/docs/network-storage-backups/">Hálózat, tárolás és mentések</a></li><li><a href="/hu/docs/boxes-and-defense/">Routerek és védelem</a></li></ul><h2>Megfigyelés</h2><ul><li><a href="/hu/docs/metrics/">Metrikák és irányítópultok</a></li><li><a href="/hu/docs/logs/">Naplók</a></li><li><a href="/hu/docs/traces/">Nyomkövetések és OpenTelemetry</a></li><li><a href="/hu/docs/synthetics/">Szintetikus tesztek</a></li></ul><h2>Riasztás és beavatkozás</h2><ul><li><a href="/hu/docs/monitors/">Monitorok</a></li><li><a href="/hu/docs/alerts-and-channels/">Riasztások és csatornák</a></li><li><a href="/hu/docs/downtimes/">Leállások</a></li><li><a href="/hu/docs/incidents/">Incidensek</a></li><li><a href="/hu/docs/slos/">SLO-k</a></li><li><a href="/hu/docs/status-pages/">Állapotoldalak</a></li><li><a href="/hu/docs/explain-and-repair/">Magyarázat és javítás</a></li><li><a href="/hu/docs/mobile-app/">Mobilalkalmazás</a></li></ul><h2>Adminisztráció</h2><ul><li><a href="/hu/docs/accounts-and-roles/">Fiókok és szerepek</a></li><li><a href="/hu/docs/plans-and-billing/">Csomagok és számlázás</a></li><li><a href="/hu/docs/api/">API</a></li><li><a href="/hu/docs/self-hosting/">Saját üzemeltetés</a></li><li><a href="/hu/docs/security/">Biztonság</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hu/docs/">Dokumentáció</a> › Integrációk</div><h1>Hálózati eszközök SNMP-n keresztül</h1><p class="lead">Egy ügynök lekérdezi a hálózata eszközeit, és teljes értékű gazdagépként teszi közzé őket. Az SNMP-titkok soha nem hagyják el az ügynököt.</p><h2 id="eszkoz-deklar-l-sa"><span id="declare-a-device" aria-hidden="true"></span>Eszköz deklarálása<a class="anchor" href="#eszkoz-deklar-l-sa" aria-hidden="true">#</a></h2>
+<p>Annak az ügynöknek a konfigurációjában, amely eléri az eszközt, lehetőleg egy <code>conf.d/20-snmp.yaml</code> fájlban (600-as mód):</p>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    # SNMP v2c
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+    # SNMP v3, authentication and encryption
+    - name: backup-nas
+      address: 192.0.2.20
+      version: 3
+      user: hypha
+      level: authPriv
+      auth_protocol: sha        # md5, sha, sha224, sha256, sha384, sha512
+      auth_key: &quot;…&quot;             # 8 characters at least
+      priv_protocol: aes        # des, aes, aes192, aes256, aes192c, aes256c
+      priv_key: &quot;…&quot;
+      profile: auto</code></pre>
+<p>További eszközönkénti beállítások: <code>port</code> (161), <code>timeout</code> (5 s), <code>retries</code>, <code>context</code>, <code>interfaces_exclude</code> (minták), <code>interface_down</code>.</p>
+<p>Tanácsok:</p>
+<ul><li>az <code>authPriv</code> szintű SNMPv3-at részesítsd előnyben, az ügynök címére korlátozott, csak olvasási jogú fiókkal;</li><li>az SNMP bekapcsolása előtt tiltsd le az eszköz <code>public</code> közösségét;</li><li>ellenőrizd a <code>sudo hypha-agent check-config</code> paranccsal, majd indítsd újra az ügynököt.</li></ul>
+<h2 id="profilok"><span id="profiles" aria-hidden="true"></span>Profilok<a class="anchor" href="#profilok" aria-hidden="true">#</a></h2>
+<p>A <code>profile: auto</code> beolvassa a <code>sysObjectID</code> értéket, és kiválasztja a profilt:</p>
+<div class="table"><table><thead><tr><th>Profil</th><th>Mit ad hozzá</th></tr></thead><tbody><tr><td><code>generic</code></td><td>MIB-II, IF-MIB, HOST-RESOURCES-MIB: interfészek, CPU, memória, tárolás</td></tr><tr><td><code>mikrotik</code></td><td>RouterOS CPU, hőmérsékletek, ventilátorok, tápegységek</td></tr><tr><td><code>synology</code></td><td>lemez-, kötet- és RAID-állapot</td></tr><tr><td>ASUSTOR (felismerve)</td><td>hőmérsékletek, ventilátorok, lemezállapot és -hőmérséklet, kötetállapot és -használat; <code>snmp.disk.health</code> és <code>snmp.volume.health</code> ellenőrzések</td></tr><tr><td><code>printer</code></td><td>nyomtatóállapot és kellékszintek</td></tr><tr><td><code>ups</code></td><td>UPS-MIB: akkumulátortöltés, üzemidő, kimeneti terhelés</td></tr></tbody></table></div>
+<h2 id="metrik-k-es-ellen-rzesek"><span id="metrics-and-checks" aria-hidden="true"></span>Metrikák és ellenőrzések<a class="anchor" href="#metrik-k-es-ellen-rzesek" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>Metrika</th><th>Egység</th></tr></thead><tbody><tr><td><code>snmp.ifBandwidthIn</code>, <code>.ifBandwidthOut</code></td><td>bájt másodpercenként</td></tr><tr><td><code>snmp.ifBandwidthInUsage</code>, <code>.OutUsage</code></td><td>az interfész sebességének százaléka</td></tr><tr><td><code>snmp.ifInErrors</code>, <code>.ifOutErrors</code>, <code>.ifInDiscards</code>, <code>.ifOutDiscards</code></td><td>csomag másodpercenként</td></tr><tr><td><code>snmp.ifOperStatus</code>, <code>snmp.ifAdminStatus</code></td><td>állapot</td></tr><tr><td><code>snmp.cpu.usage</code>, <code>snmp.memory.usage</code>, <code>snmp.storage.usage</code></td><td>százalék</td></tr><tr><td><code>snmp.temperature</code>, <code>snmp.fan.speed</code>, <code>snmp.psu.status</code></td><td>fok, fordulat/perc, állapot</td></tr><tr><td><code>snmp.ups.battery.charge</code>, <code>.runtime</code>, <code>.load</code></td><td>százalék, másodperc</td></tr><tr><td><code>snmp.sysUpTimeInstance</code>, <code>snmp.poll.duration</code></td><td>másodperc, ezredmásodperc</td></tr></tbody></table></div>
+<p>Ellenőrzések:</p>
+<ul><li><code>snmp.can_poll</code>: kritikus, ha az eszköz nem válaszol többé;</li><li><code>snmp.interface.status</code>: kritikus az adminisztratívan felkapcsolt, de leesett interfészre. Az <code>interface_down: seen</code> (alapértelmezés) értéknél csak a korábban már felkapcsolva látott interfész számít: egy szabad switchport OK marad. Az <code>always</code> a szabályt minden felkapcsolt interfészre alkalmazza.</li></ul>
+<h2 id="trapek"><span id="traps" aria-hidden="true"></span>Trapek<a class="anchor" href="#trapek" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  traps: {enabled: true, listen: &quot;0.0.0.0:162&quot;, community: readonly}</code></pre>
+<p>Minden fogadott v1 vagy v2c trap eseménnyé válik (<code>source:snmp type:snmp_trap</code>), percenként legfeljebb 60. Egy „esemény” monitor riaszthat rájuk.</p>
+<h2 id="a-feluleten"><span id="in-the-interface" aria-hidden="true"></span>A felületen<a class="anchor" href="#a-feluleten" aria-hidden="true">#</a></h2>
+<ul><li>Az <strong>Infrastruktúra</strong> típus szerint szűr (szerverek vagy hálózati eszközök). Az eszköz oldala az azonosítóját és az interfészeit táblázatban mutatja: név, alias, állapot, sebesség, átbocsátás, hibák, kis grafikonokkal.</li><li>A <strong>Beállítások › Eszközök</strong> oldal felsorolja a látott eszközöket, a lekérdező ügynököt és az utolsó kapcsolatfelvételt.</li><li>A hálózati térkép az eszközöket csomópontként mutatja.</li></ul>
+<p>Katalógussablonok (<strong>Hálózat</strong> család): leesett hálózati interfész, elérhetetlen eszköz.</p><p class="updated">Frissítve: 2026. november 19.</p><nav class="pager" aria-label="pages"><a href="/hu/docs/databases/"><small>Előző</small>Adatbázisok</a><a href="/hu/docs/cloud/" style="text-align:right"><small>Következő</small>Felhők</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · A HYPHA az S33D terméke. A szolgáltatás Franciaországban fut, az S33D saját infrastruktúráján.</span><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/">GYIK</a><a href="/hu/legal-notice/">Jogi nyilatkozat</a><a href="/hu/terms/">Értékesítési feltételek</a><a href="/hu/privacy/">Adatvédelem</a><a href="#" data-s33d-cookies hidden>Sütik</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="M\u00e1sol\u00e1s",d="M\u00e1solva";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

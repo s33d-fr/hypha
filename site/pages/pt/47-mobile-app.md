@@ -6,8 +6,8 @@ nav: Aplicação móvel
 section: Alertar e agir
 order: 47
 updated: 2026-11-20
-description: Instalar o HYPHA como aplicação no Android, no iPhone (iOS 16.4 ou posterior) ou num computador, ativar as notificações push, receber um alerta, ler a causa e confirmar a partir da notificação.
-lead: Uma aplicação de prevenção sem loja de aplicações. O HYPHA instala-se a partir do navegador, toca no seu telemóvel, abre o problema com a explicação da sua causa e confirma-se com um toque.
+description: Instalar o HYPHA como aplicação no Android, no iPhone (iOS 16.4 ou posterior) ou num computador, ativar as notificações push, receber um alerta, ler a causa e reconhecer o problema a partir da notificação.
+lead: Uma aplicação de prevenção sem loja de aplicações. O HYPHA instala-se a partir do navegador, toca no seu telemóvel, abre o problema com a explicação da sua causa e reconhece-se com um toque.
 ---
 ## Instalar o HYPHA
 
@@ -55,7 +55,7 @@ Um administrador cria o canal em **Definições › Canais de notificação** �
 - **Título**: estado, prioridade e monitor, por exemplo «Alerta · P1 · Disco quase cheio»; um lembrete, um escalonamento ou um monitor oscilante di-lo primeiro.
 - **Texto**: o anfitrião e a mensagem do monitor (400 carateres no máximo).
 - **Tocar na notificação** abre o HYPHA em **Problemas**, no espaço de trabalho do problema, com a **explicação da causa** pela IA da S33D (quando está ativa para o espaço de trabalho).
-- **Confirmar** (Android e computadores) confirma o problema sem abrir a aplicação, com a sessão do seu navegador: nenhum token é colocado na notificação. Precisa pelo menos da função de **membro** no espaço de trabalho. Se a sua sessão expirou, a notificação di-lo: abra o HYPHA, inicie sessão de novo e confirme depois. O iPhone e o iPad não mostram botões nestas notificações: toque nela e confirme depois em **Problemas**.
+- **Reconhecer** (Android e computadores) reconhece o problema sem abrir a aplicação, com a sessão do seu navegador: nenhum token é colocado na notificação. Precisa pelo menos da função de **membro** no espaço de trabalho. Se a sua sessão expirou, a notificação di-lo: abra o HYPHA, inicie sessão de novo e reconheça depois. O iPhone e o iPad não mostram botões nestas notificações: toque nela e reconheça depois em **Problemas**.
 - O regresso a OK substitui a notificação do alerta; um lembrete volta a tocar no dispositivo.
 
 ## Privacidade e limites

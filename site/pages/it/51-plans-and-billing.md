@@ -15,10 +15,10 @@ lead: La pagina Impostazioni › Formula e fatturazione mostra la tua formula, i
 
 | Formula | Per chi | Prezzo IVA esclusa |
 |---|---|---|
-| Libre | self-hosting, nessun limite | 0 € |
-| Découverte | servizio ospitato, per provare o per una piccola flotta | 0 €, senza carta di credito |
-| Pro | servizio ospitato, a consumo | 2 € per host al mese, 1,50 € con formula annuale |
-| Entreprise | Pro con supporto garantito e contratto GDPR | Pro + 250 € al mese |
+| Libre | self-hosting, nessun limite | 0 € |
+| Découverte | servizio ospitato, per provare o per una piccola flotta | 0 €, senza carta di credito |
+| Pro | servizio ospitato, a consumo | 2 € per host al mese, 1,50 € con formula annuale |
+| Entreprise | Pro con supporto garantito e contratto GDPR | Pro + 250 € al mese |
 
 Ogni formula è descritta nella pagina [Prezzi](/it/pricing/) e le regole contrattuali nelle [condizioni di vendita](/it/terms/).
 
@@ -60,12 +60,12 @@ Retention su Découverte: log e tracce visibili per 3 giorni, metriche 1 giorno 
 ## Come viene fatturato Pro
 
 - **Host a consumo effettivo**, contati a ore, non sul picco: un host presente metà mese conta come mezzo host-mese.
-- **Dispositivi di rete e risorse cloud**: 0,50 € IVA esclusa ciascuno al mese, contati anch’essi a ore.
-- **Log e tracce**: 10 GB di log e 5 GB di tracce inclusi per host al mese, messi in comune a livello di workspace; oltre, 0,10 € IVA esclusa per GB ricevuto.
-- **Retention estesa** (opzione): 30 giorni (+0,05 € IVA esclusa per GB ricevuto) o 90 giorni (+0,15 € IVA esclusa per GB ricevuto), per i log e le tracce ricevuti dal giorno della scelta.
-- **Test eseguiti da S33D**: 50 test inclusi; oltre, 1 € IVA esclusa ogni 10.000 esecuzioni.
+- **Dispositivi di rete e risorse cloud**: 0,50 € IVA esclusa ciascuno al mese, contati anch’essi a ore.
+- **Log e tracce**: 10 GB di log e 5 GB di tracce inclusi per host al mese, messi in comune a livello di workspace; oltre, 0,10 € IVA esclusa per GB ricevuto.
+- **Retention estesa** (opzione): 30 giorni (+0,05 € IVA esclusa per GB ricevuto) o 90 giorni (+0,15 € IVA esclusa per GB ricevuto), per i log e le tracce ricevuti dal giorno della scelta.
+- **Test eseguiti da S33D**: 50 test inclusi; oltre, 1 € IVA esclusa ogni 10.000 esecuzioni.
 - Il periodo mensile va dal 1º all’ultimo giorno del mese. I consumi vengono inviati a Stripe ogni ora; la fattura del mese riporta il totale.
-- **Annuale**: gli host impegnati sono pagati in anticipo (18 € IVA esclusa per host all’anno); le ore oltre l’impegno seguono il prezzo mensile.
+- **Annuale**: gli host impegnati sono pagati in anticipo (18 € IVA esclusa per host all’anno); le ore oltre l’impegno seguono il prezzo mensile.
 
 ## IVA e fatture
 
@@ -81,5 +81,5 @@ Retention su Découverte: log e tracce visibili per 3 giorni, metriche 1 giorno 
 
 ## Cambiare o interrompere
 
-- **Passare a Entreprise**: si aggiunge il canone mensile di 250 € IVA esclusa, proporzionato al mese in corso. **Tornare a Pro** lo rimuove con un accredito proporzionato.
+- **Passare a Entreprise**: si aggiunge il canone mensile di 250 € IVA esclusa, proporzionato al mese in corso. **Tornare a Pro** lo rimuove con un accredito proporzionato.
 - **Tornare a Découverte**: l’abbonamento termina alla fine del periodo corrente (o dell’impegno annuale). I consumi del periodo vengono comunque fatturati, poi si applicano i limiti di Découverte.

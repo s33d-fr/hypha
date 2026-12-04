@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prometheus を公開するソフトウェア：Consul、Vault、Traefik、Kafka、GitLab、Argo CD… · HYPHA</title>
+<meta name="description" content="Prometheus メトリクスを公開するソフトウェア（Consul、Vault、etcd、CoreDNS、Traefik、Envoy、Kong、CockroachDB、ScyllaDB、Pulsar、Celery、n8n、Temporal、GitLab、SonarQube、Solr、WildFly、cert-manager、Velero、Argo CD、Linkerd、KEDA）と、Prometheus JMX エクスポーター経由の Java ソフトウェア（Tomcat、Kafka、ActiveMQ、Cassandra）を、HYPHA で監視します。">
+<link rel="canonical" href="https://hypha.s33d.fr/ja/docs/prometheus-software/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/prometheus-software/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/prometheus-software/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/prometheus-software/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/prometheus-software/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/prometheus-software/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/prometheus-software/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/prometheus-software/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/prometheus-software/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/prometheus-software/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/prometheus-software/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/prometheus-software/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/prometheus-software/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/prometheus-software/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/prometheus-software/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/prometheus-software/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/prometheus-software/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/prometheus-software/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/prometheus-software/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/prometheus-software/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/prometheus-software/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Prometheus を公開するソフトウェア：Consul、Vault、Traefik、Kafka、GitLab、Argo CD…">
+<meta property="og:description" content="Prometheus メトリクスを公開するソフトウェア（Consul、Vault、etcd、CoreDNS、Traefik、Envoy、Kong、CockroachDB、ScyllaDB、Pulsar、Celery、n8n、Temporal、GitLab、SonarQube、Solr、WildFly、cert-manager、Velero、Argo CD、Linkerd、KEDA）と、Prometheus JMX エクスポーター経由の Java ソフトウェア（Tomcat、Kafka、ActiveMQ、Cassandra）を、HYPHA で監視します。">
+<meta property="og:url" content="https://hypha.s33d.fr/ja/docs/prometheus-software/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ドキュメント", "item": "https://hypha.s33d.fr/ja/docs/"}, {"@type": "ListItem", "position": 2, "name": "Prometheus を公開するソフトウェア：Consul、Vault、Traefik、Kafka、GitLab、Argo CD…", "item": "https://hypha.s33d.fr/ja/docs/prometheus-software/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">コンテンツへスキップ</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/" class="hide-sm">よくある質問</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">JA</span><select data-langues aria-label="言語"><option value="/docs/logiciels-prometheus/" lang="fr">Français</option><option value="/en/docs/prometheus-software/" lang="en">English</option><option value="/es/docs/prometheus-software/" lang="es">Español</option><option value="/de/docs/prometheus-software/" lang="de">Deutsch</option><option value="/it/docs/prometheus-software/" lang="it">Italiano</option><option value="/pt/docs/prometheus-software/" lang="pt">Português</option><option value="/pl/docs/prometheus-software/" lang="pl">Polski</option><option value="/el/docs/prometheus-software/" lang="el">Ελληνικά</option><option value="/ar/docs/prometheus-software/" lang="ar">العربية</option><option value="/zh/docs/prometheus-software/" lang="zh">中文</option><option value="/nl/docs/prometheus-software/" lang="nl">Nederlands</option><option value="/sv/docs/prometheus-software/" lang="sv">Svenska</option><option value="/nb/docs/prometheus-software/" lang="nb">Norsk</option><option value="/cs/docs/prometheus-software/" lang="cs">Čeština</option><option value="/hu/docs/prometheus-software/" lang="hu">Magyar</option><option value="/ro/docs/prometheus-software/" lang="ro">Română</option><option value="/sk/docs/prometheus-software/" lang="sk">Slovenčina</option><option value="/hr/docs/prometheus-software/" lang="hr">Hrvatski</option><option value="/sl/docs/prometheus-software/" lang="sl">Slovenščina</option><option value="/tr/docs/prometheus-software/" lang="tr">Türkçe</option><option value="/ja/docs/prometheus-software/" lang="ja" selected>日本語</option><option value="/ko/docs/prometheus-software/" lang="ko">한국어</option></select></label><a class="btn" href="/">ログイン</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>ドキュメントの目次</summary><h2>はじめに</h2><ul><li><a href="/ja/docs/">概要</a></li><li><a href="/ja/docs/getting-started/">はじめに</a></li><li><a href="/ja/docs/videos/">動画</a></li></ul><h2>エージェントのインストール</h2><ul><li><a href="/ja/docs/agent-linux/">Linux</a></li><li><a href="/ja/docs/agent-windows/">Windows</a></li><li><a href="/ja/docs/agent-docker/">Docker</a></li><li><a href="/ja/docs/kubernetes/">Kubernetes</a></li><li><a href="/ja/docs/configuration/">エージェントの設定</a></li><li><a href="/ja/docs/fleet/">フリートと更新</a></li></ul><h2>インテグレーション</h2><ul><li><a href="/ja/docs/integrations/">システム、Web、メール</a></li><li><a href="/ja/docs/databases/">データベース</a></li><li><a href="/ja/docs/snmp/">SNMP</a></li><li><a href="/ja/docs/cloud/">クラウド</a></li><li><a href="/ja/docs/virtualization/">仮想化</a></li><li><a href="/ja/docs/generic-collection/">OpenMetrics、プラグイン、syslog</a></li><li><a href="/ja/docs/syslog-devices/">機器（syslog）</a></li><li><a href="/ja/docs/applications-and-services/">アプリケーションとサービス</a></li><li><a href="/ja/docs/prometheus-software/" aria-current="page">Prometheus 対応ソフトウェア</a></li><li><a href="/ja/docs/windows/">Windows</a></li><li><a href="/ja/docs/ai-and-gpu/">AI と GPU</a></li><li><a href="/ja/docs/ci-forges-and-business-apps/">CI、フォージ、業務アプリ</a></li><li><a href="/ja/docs/self-hosted-apps/">セルフホストアプリ</a></li><li><a href="/ja/docs/network-storage-backups/">ネットワーク、ストレージ、バックアップ</a></li><li><a href="/ja/docs/boxes-and-defense/">ルーターと防御</a></li></ul><h2>監視</h2><ul><li><a href="/ja/docs/metrics/">メトリクスとダッシュボード</a></li><li><a href="/ja/docs/logs/">ログ</a></li><li><a href="/ja/docs/traces/">トレースと OpenTelemetry</a></li><li><a href="/ja/docs/synthetics/">シンセティックテスト</a></li></ul><h2>アラートと対応</h2><ul><li><a href="/ja/docs/monitors/">モニター</a></li><li><a href="/ja/docs/alerts-and-channels/">アラートとチャネル</a></li><li><a href="/ja/docs/downtimes/">ダウンタイム</a></li><li><a href="/ja/docs/incidents/">インシデント</a></li><li><a href="/ja/docs/slos/">SLO</a></li><li><a href="/ja/docs/status-pages/">ステータスページ</a></li><li><a href="/ja/docs/explain-and-repair/">説明と修復</a></li><li><a href="/ja/docs/mobile-app/">モバイルアプリ</a></li></ul><h2>管理</h2><ul><li><a href="/ja/docs/accounts-and-roles/">アカウントとロール</a></li><li><a href="/ja/docs/plans-and-billing/">プランと請求</a></li><li><a href="/ja/docs/api/">API</a></li><li><a href="/ja/docs/self-hosting/">セルフホスト</a></li><li><a href="/ja/docs/security/">セキュリティ</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ja/docs/">ドキュメント</a> › インテグレーション</div><h1>Prometheus を公開するソフトウェア：Consul、Vault、Traefik、Kafka、GitLab、Argo CD…</h1><p class="lead">エージェントの OpenMetrics リーダー向けに、すぐに使えるプロファイルを 29 種類用意しました。製品ごとに設定は 1 行で、整理されたメトリクス名、モニターテンプレート、カタログのダッシュボードが付きます。</p><h2 id="at-a-glance">一覧<a class="anchor" href="#at-a-glance" aria-hidden="true">#</a></h2>
+<p>各製品は、エージェントの <a href="/ja/docs/generic-collection/">OpenMetrics リーダー</a>が<strong>プロファイル</strong>を使って読み取ります。プロファイルは、ポート、パス、残すファミリー、HYPHA での名前、残すラベルを定めています。プロファイルは、S33D のテスト環境でコンテナとして動かした実際の製品の出力に基づいて書きました（バージョンは最後の列）。</p>
+<div class="table"><table><thead><tr><th>製品</th><th>プロファイル</th><th>既定のアドレス</th><th>名前空間</th><th>検証したバージョン</th></tr></thead><tbody><tr><td>HashiCorp Consul</td><td><code>consul</code></td><td><code>http://127.0.0.1:8500/v1/agent/metrics?format=prometheus</code></td><td><code>consul.*</code></td><td>Consul 2.1.0</td></tr><tr><td>HashiCorp Vault</td><td><code>vault</code></td><td><code>https://127.0.0.1:8200/v1/sys/metrics?format=prometheus</code></td><td><code>vault.*</code></td><td>Vault 2.2.2</td></tr><tr><td>etcd</td><td><code>etcd</code></td><td><code>http://127.0.0.1:2379/metrics</code></td><td><code>etcd.*</code></td><td>etcd 3.6.5</td></tr><tr><td>CoreDNS</td><td><code>coredns</code></td><td><code>http://127.0.0.1:9153/metrics</code></td><td><code>coredns.*</code></td><td>CoreDNS 1.12.4</td></tr><tr><td>Traefik Proxy</td><td><code>traefik</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>traefik.*</code></td><td>Traefik 3.7.19</td></tr><tr><td>Envoy Proxy</td><td><code>envoy</code></td><td><code>http://127.0.0.1:9901/stats/prometheus</code></td><td><code>envoy.*</code></td><td>Envoy 1.36.13</td></tr><tr><td>Kong Gateway</td><td><code>kong</code></td><td><code>http://127.0.0.1:8100/metrics</code></td><td><code>kong.*</code></td><td>Kong 3.9.4</td></tr><tr><td>CockroachDB</td><td><code>cockroachdb</code></td><td><code>https://127.0.0.1:8080/_status/vars</code></td><td><code>cockroachdb.*</code></td><td>CockroachDB 26.4.1</td></tr><tr><td>ScyllaDB</td><td><code>scylla</code></td><td><code>http://127.0.0.1:9180/metrics</code></td><td><code>scylla.*</code></td><td>ScyllaDB 2026.3.6</td></tr><tr><td>Apache Pulsar</td><td><code>pulsar</code></td><td><code>http://127.0.0.1:8080/metrics/</code></td><td><code>pulsar.*</code></td><td>Pulsar 5.0.1 （スタンドアロン）</td></tr><tr><td>Celery （Flower 経由）</td><td><code>celery</code></td><td><code>http://127.0.0.1:5555/metrics</code></td><td><code>celery.*</code></td><td>Celery 5.7.0, Flower 2.2.0</td></tr><tr><td>n8n</td><td><code>n8n</code></td><td><code>http://127.0.0.1:5678/metrics</code></td><td><code>n8n.*</code></td><td>n8n 2.48.6</td></tr><tr><td>Temporal</td><td><code>temporal</code></td><td><code>http://127.0.0.1:9090/metrics</code></td><td><code>temporal.*</code></td><td>Temporal 1.32.2</td></tr><tr><td>GitLab (Rails, Puma)</td><td><code>gitlab</code></td><td><code>http://127.0.0.1:8080/-/metrics</code></td><td><code>gitlab.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Sidekiq)</td><td><code>gitlab_sidekiq</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>gitlab_sidekiq.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Gitaly)</td><td><code>gitaly</code></td><td><code>http://127.0.0.1:9236/metrics</code></td><td><code>gitaly.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>SonarQube</td><td><code>sonarqube</code></td><td><code>http://127.0.0.1:9000/api/monitoring/metrics</code></td><td><code>sonarqube.*</code></td><td>Community Build 26.11</td></tr><tr><td>Apache Solr</td><td><code>solr</code></td><td><code>http://127.0.0.1:8983/solr/admin/metrics?wt=prometheus</code></td><td><code>solr.*</code></td><td>Solr 10.1.0 と 9.11.0</td></tr><tr><td>WildFly</td><td><code>wildfly</code></td><td><code>http://127.0.0.1:9990/metrics</code></td><td><code>wildfly.*</code></td><td>WildFly 42.0.0</td></tr><tr><td>Apache Tomcat</td><td><code>tomcat</code></td><td><code>http://127.0.0.1:9404/metrics</code> （JMX エクスポーター）</td><td><code>tomcat.*</code></td><td>Tomcat 11.0.29</td></tr><tr><td>Apache Kafka</td><td><code>kafka</code></td><td><code>http://127.0.0.1:9405/metrics</code> （JMX エクスポーター）</td><td><code>kafka.*</code></td><td>Kafka 4.3.1 (KRaft)</td></tr><tr><td>Apache ActiveMQ Classic</td><td><code>activemq</code></td><td><code>http://127.0.0.1:9406/metrics</code> （JMX エクスポーター）</td><td><code>activemq.*</code></td><td>ActiveMQ 6.2.0</td></tr><tr><td>Apache Cassandra</td><td><code>cassandra</code></td><td><code>http://127.0.0.1:9407/metrics</code> （JMX エクスポーター）</td><td><code>cassandra.*</code></td><td>Cassandra 5.0.9</td></tr><tr><td>cert-manager</td><td><code>cert_manager</code></td><td><code>http://127.0.0.1:9402/metrics</code></td><td><code>cert_manager.*</code></td><td>cert-manager 1.21.3 (k3s 1.35)</td></tr><tr><td>Velero</td><td><code>velero</code></td><td><code>http://127.0.0.1:8085/metrics</code></td><td><code>velero.*</code></td><td>Velero 1.18.2 (k3s 1.35)</td></tr><tr><td>Argo CD （コントローラー）</td><td><code>argocd</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>argocd.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Argo CD （リポジトリ）</td><td><code>argocd_repo_server</code></td><td><code>http://127.0.0.1:8084/metrics</code></td><td><code>argocd_repo_server.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Linkerd （プロキシ）</td><td><code>linkerd</code></td><td><code>http://127.0.0.1:4191/metrics</code></td><td><code>linkerd.*</code></td><td>Linkerd edge-26.11.2 (k3s 1.35)</td></tr><tr><td>KEDA</td><td><code>keda</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>keda.*</code></td><td>KEDA 2.21.1 (k3s 1.35)</td></tr></tbody></table></div>
+<p>「検証済み」とは、製品をコンテナで動かし、エージェントが読み取って、ここに記載した名前が生成されたことを意味します。ベンダーが文書化しているものの、テスト中には現れなかったファミリー（イベントが起きて初めて現れるもの）は残してあり、下で明記しています。</p>
+<h2 id="declaring-a-product">製品を宣言する<a class="anchor" href="#declaring-a-product" aria-hidden="true">#</a></h2>
+<p>製品ごとに、<code>integrations.openmetrics</code> にエントリを 1 つ書きます。</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: consul                       # default address from the table above
+    - profile: traefik
+      url: http://127.0.0.1:8082            # no path: the profile&#x27;s path is added
+    - profile: vault
+      url: https://vault.lan:8200           # ?format=prometheus is added too
+      ca_file: /etc/hypha/vault-ca.pem
+      bearer_token_file: /etc/hypha/vault-metrics.token
+    - profile: kafka
+      name: kafka-1                         # two brokers on one machine: one name each
+    - profile: kafka
+      name: kafka-2
+      url: http://127.0.0.1:9415</code></pre>
+<ul><li><code>instance_name</code> はプロファイル名、または <code>name</code> です。どの系列にも <code>endpoint</code> も付きます。</li><li><code>openmetrics.can_connect</code> チェックは、対象が応答しなくなると重大になります。<strong>応答しないソフトウェア（OpenMetrics プロファイル）</strong>テンプレートが、指定した <code>instance_name</code> について監視します。</li><li>カウンターは毎秒のレートになり、ヒストグラムとサマリーは <code>.count</code>、<code>.sum</code>、<code>.avg</code> とパーセンタイル（<code>.p50</code>、<code>.p95</code>、<code>.p99</code> など）を生成します。</li><li>エントリの <code>metrics</code>、<code>rename</code>、<code>labels</code>、<code>tags</code> でプロファイルを拡張できます。<code>max_series</code>（2,000）は、1 つの対象の系列数の上限です。</li></ul>
+<h2 id="infrastructure">インフラ<a class="anchor" href="#infrastructure" aria-hidden="true">#</a></h2>
+<h3 id="hashicorp-consul">HashiCorp Consul<a class="anchor" href="#hashicorp-consul" aria-hidden="true">#</a></h3>
+<p>Consul エージェントの設定に <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code> を書きます（保持時間がないと、レスポンスが空になります）。ACL を使う場合は、<code>agent:read</code> のトークンを使います（<code>bearer_token_file</code>）。</p>
+<ul><li><code>consul.server.is_leader</code>、<code>consul.autopilot.healthy</code>、<code>consul.autopilot.failure_tolerance</code>、<code>consul.members.servers</code>、<code>consul.members.clients</code>。</li><li>カタログ：<code>consul.catalog.nodes</code>、<code>.catalog.services</code>、<code>.catalog.service_instances</code>、<code>consul.kv.entries</code>。</li><li>Raft：<code>consul.raft.apply</code>（毎秒）、<code>consul.raft.commit_time</code> と <code>consul.raft.leader.last_contact</code>（ミリ秒のサマリー：<code>.p50</code>、<code>.p90</code>、<code>.p99</code>）、<code>consul.raft.state.candidate</code> と <code>.state.leader</code>（選出）。</li><li><code>consul.rpc.request</code>、<code>consul.rpc.request_error</code>、<code>consul.http.request</code>（ミリ秒、ラベル <code>method</code> と <code>path</code>）、<code>consul.kvs.apply</code>、<code>consul.runtime.alloc</code>、<code>consul.runtime.goroutines</code>、<code>consul.agent.tls_cert_expiry</code>。</li></ul>
+<p>Consul は、ヘルスチェックの状態を Prometheus 形式では公開しません。</p>
+<h3 id="hashicorp-vault">HashiCorp Vault<a class="anchor" href="#hashicorp-vault" aria-hidden="true">#</a></h3>
+<p>Vault の設定に <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code> を書きます。リスナーに <code>telemetry { unauthenticated_metrics_access = true }</code> があればトークンは不要です。なければ、ポリシーで <code>sys/metrics</code> を読み取れるトークンを使います（<code>bearer_token_file</code>）。プロファイルは、本番の Vault と同じく HTTPS を対象にしています。</p>
+<ul><li><code>vault.core.unsealed</code>（0 = シール状態）、<code>vault.core.active</code>、<code>vault.core.performance_standby</code>、<code>vault.core.in_flight_requests</code>。</li><li>ミリ秒の所要時間（<code>.count</code>、<code>.p50</code>、<code>.p90</code>、<code>.p99</code>）：<code>vault.core.handle_request</code>、<code>.core.handle_login_request</code>、<code>.core.check_token</code>、<code>vault.barrier.get</code>、<code>vault.barrier.put</code>。</li><li><code>vault.expire.num_leases</code>、<code>vault.expire.num_irrevocable_leases</code>、<code>vault.token.count_by_ttl</code>、<code>vault.identity.entity_count</code>、<code>vault.runtime.alloc</code>、<code>vault.runtime.goroutines</code>。</li><li>テスト中（開発モード）には確認できなかったものの残してあるもの：<code>vault.audit.log_request_failure</code>、<code>vault.audit.log_response_failure</code>（監査デバイスがある場合）、<code>vault.raft.leader.last_contact</code>（統合ストレージ）。</li></ul>
+<h3 id="etcd">etcd<a class="anchor" href="#etcd" aria-hidden="true">#</a></h3>
+<p>クライアントポート 2379、または <code>--listen-metrics-urls</code> のアドレス（kubeadm では <code>http://127.0.0.1:2381</code>）です。</p>
+<ul><li><code>etcd.server.has_leader</code>、<code>etcd.server.is_leader</code>、<code>etcd.server.leader_changes</code>、<code>etcd.server.proposals.failed</code>、<code>.proposals.pending</code>、<code>.proposals.committed</code>、<code>.proposals.applied</code>、<code>etcd.server.slow_apply</code>、<code>etcd.server.heartbeat_failures</code>。</li><li>データベース：<code>etcd.db.size</code>、<code>etcd.db.size_in_use</code>、<code>etcd.server.quota_backend</code>、<code>etcd.mvcc.keys</code>、<code>etcd.mvcc.put</code>、<code>.range</code>、<code>.txn</code>、<code>.delete</code>。</li><li>ディスク（ヒストグラム、秒）：<code>etcd.disk.wal_fsync.p99</code>、<code>etcd.disk.backend_commit.p99</code>。ネットワーク：<code>etcd.network.peer_round_trip</code>、<code>etcd.network.peer_sent_failures</code>（ラベル <code>to</code>、複数メンバーのクラスター）、<code>grpc_code</code> ごとの <code>etcd.grpc.handled</code>。</li></ul>
+<h2 id="network">ネットワーク<a class="anchor" href="#network" aria-hidden="true">#</a></h2>
+<h3 id="coredns">CoreDNS<a class="anchor" href="#coredns" aria-hidden="true">#</a></h3>
+<p>Corefile に <code>prometheus :9153</code> プラグインを書きます。</p>
+<ul><li><code>coredns.requests</code>（ラベル <code>server</code>、<code>zone</code>、<code>type</code>）、<code>coredns.responses</code>（<code>rcode</code>）、<code>coredns.request_duration</code>（秒、<code>.p95</code>）。</li><li>キャッシュ：<code>coredns.cache.entries</code>、<code>.cache.hits</code>、<code>.cache.misses</code>。フォワーディング：<code>coredns.proxy.request_duration</code>（CoreDNS 1.11 以降）、または <code>coredns.forward.*</code>（それ以前のバージョン）。</li><li><code>coredns.panics</code>、<code>coredns.reload.failed</code>、<code>coredns.process.resident_memory</code>。</li></ul>
+<h3 id="traefik-proxy">Traefik Proxy<a class="anchor" href="#traefik-proxy" aria-hidden="true">#</a></h3>
+<p><code>--metrics.prometheus=true</code> を指定します。メトリクスは <code>traefik</code> エントリーポイント（8080）、または <code>--metrics.prometheus.entryPoint</code> で指定したエントリーポイントから提供されます。ルーターとサービスのラベルは、<code>addRoutersLabels</code> と <code>addServicesLabels</code> で付きます。</p>
+<ul><li><code>traefik.entrypoint.requests</code>（<code>code</code>、<code>entrypoint</code>）、<code>traefik.entrypoint.request_duration</code>（秒）、<code>.requests_bytes</code>、<code>.responses_bytes</code>、<code>traefik.open_connections</code>。</li><li><code>traefik.service.requests</code>、<code>traefik.service.request_duration</code>、<code>traefik.service.server_up</code>（<code>service</code>、<code>url</code>。0 = ヘルスチェックの失敗）、<code>traefik.router.requests</code>。</li><li><code>traefik.config.reloads</code>、<code>traefik.config.last_reload_success</code>、<code>traefik.tls.certs_not_after</code>（タイムスタンプ、ラベル <code>cn</code>）。</li></ul>
+<h3 id="envoy-proxy">Envoy Proxy<a class="anchor" href="#envoy-proxy" aria-hidden="true">#</a></h3>
+<p>管理インターフェース（<code>admin</code>、9901）の、パス <code>/stats/prometheus</code> を読み取ります。所要時間はミリ秒です。</p>
+<ul><li><code>envoy.server.live</code>、<code>envoy.server.state</code>、<code>envoy.server.uptime</code>、<code>envoy.server.memory.allocated</code>、<code>envoy.server.total_connections</code>、<code>envoy.server.days_until_first_cert_expiring</code>。</li><li>アップストリーム（<code>envoy_cluster_name</code>）：<code>envoy.cluster.upstream.rq_total</code>、<code>.rq_xx</code>（<code>envoy_response_code_class</code>：2、4、5 など）、<code>.rq_time.p99</code>、<code>.cx_active</code>、<code>.cx_connect_fail</code>、<code>.rq_timeout</code>、<code>.rq_retry</code>、<code>envoy.cluster.membership.healthy</code> と <code>.total</code>。</li><li>ダウンストリーム（<code>envoy_http_conn_manager_prefix</code>）：<code>envoy.http.downstream.rq_total</code>、<code>.rq_xx</code>、<code>.rq_time</code>、<code>.cx_active</code>、<code>envoy.listener.downstream.cx_active</code>。</li></ul>
+<h3 id="kong-gateway">Kong Gateway<a class="anchor" href="#kong-gateway" aria-hidden="true">#</a></h3>
+<p><code>prometheus</code> プラグインを有効にします（グローバル、またはサービスごと。<code>status_code_metrics</code>、<code>latency_metrics</code>、<code>bandwidth_metrics</code>、<code>upstream_health_metrics</code> を <code>true</code> に設定）。ステータスリスナー（<code>status_listen = 0.0.0.0:8100</code>）または Admin API で読み取ります。レイテンシーはミリ秒です。</p>
+<ul><li><code>kong.http.requests</code>（<code>service</code>、<code>route</code>、<code>code</code>）、<code>kong.request_latency</code>、<code>kong.upstream_latency</code>、<code>kong.kong_latency</code>（<code>.p95</code>）、<code>kong.bandwidth</code>（<code>direction</code>）。</li><li><code>kong.datastore.reachable</code>、<code>kong.upstream.target_health</code>（<code>upstream</code>、<code>target</code>、<code>state</code>）、<code>kong.nginx.connections</code>（<code>state</code>）、<code>kong.memory.shared_dict.used</code> と <code>.total</code>。</li></ul>
+<h2 id="databases">データベース<a class="anchor" href="#databases" aria-hidden="true">#</a></h2>
+<h3 id="cockroachdb">CockroachDB<a class="anchor" href="#cockroachdb" aria-hidden="true">#</a></h3>
+<p>HTTP ポート（8080）の <code>/_status/vars</code> を読み取ります。<code>--insecure</code> を付けていなければ HTTPS で（<code>ca_file</code> にクラスターの CA を指定）、認証は不要です。出力は大きいため（約 1.8 MB）、<code>interval: 30s</code> で十分です。レイテンシーはナノ秒です。</p>
+<ul><li><code>cockroachdb.liveness.live_nodes</code>、<code>cockroachdb.ranges.unavailable</code>、<code>.ranges.underreplicated</code>、<code>.ranges.overreplicated</code>、<code>cockroachdb.replicas.*</code>、<code>cockroachdb.capacity.total</code>、<code>.available</code>、<code>.used</code>。</li><li>SQL：<code>cockroachdb.sql.conns</code>、<code>.select</code>、<code>.insert</code>、<code>.update</code>、<code>.delete</code>、<code>.failure</code>、<code>.txn.commit</code>、<code>.txn.abort</code>、<code>cockroachdb.sql.service_latency.p99</code>、<code>.exec_latency</code>、<code>.txn_latency</code>。</li><li><code>cockroachdb.sys.cpu.combined_normalized</code>、<code>cockroachdb.sys.rss</code>、<code>cockroachdb.clock_offset.mean_nanos</code>、<code>cockroachdb.requests.slow.*</code>、<code>cockroachdb.storage.l0_sublevels</code>、<code>cockroachdb.admission.io_overload</code>。ラベルは <code>node_id</code> と <code>store</code> です。</li></ul>
+<h3 id="scylladb">ScyllaDB<a class="anchor" href="#scylladb" aria-hidden="true">#</a></h3>
+<p>ポート 9180 の <code>/metrics</code> を読み取ります。系列はすべてのコアで合算され（<code>shard</code> ラベルは除かれます）、コーディネーターのレイテンシーはマイクロ秒です。</p>
+<ul><li><code>scylla.reactor.utilization</code>（%）、<code>scylla.node.operation_mode</code>（3 = 正常）、<code>scylla.gossip.live</code>。</li><li><code>scylla.coordinator.read_latency</code> と <code>.write_latency</code>（<code>.p99</code>）、<code>scylla.cql.requests_served</code>、<code>.connections</code>、<code>.reads</code>、<code>.inserts</code>、<code>.errors</code>（<code>type</code>）。</li><li><code>scylla.database.reads</code>、<code>.writes</code>、<code>.reads_failed</code>、<code>.writes_failed</code>、<code>.writes_timedout</code>、<code>scylla.cache.row_hits</code>、<code>.row_misses</code>、<code>scylla.compaction.running</code>、<code>.pending</code>、<code>scylla.memory.allocated</code>、<code>.free</code>。</li></ul>
+<h2 id="message-queues">メッセージキュー<a class="anchor" href="#message-queues" aria-hidden="true">#</a></h2>
+<h3 id="apache-pulsar">Apache Pulsar<a class="anchor" href="#apache-pulsar" aria-hidden="true">#</a></h3>
+<p>ブローカーの <code>/metrics/</code>（HTTP ポート 8080）を読み取ります。ブローカーと Pulsar の名前空間ごとの集計です。<code>topic</code> ラベルは除かれるため、トピックが 1 つ増えても系列は 1 つ増えません。</p>
+<ul><li><code>pulsar.broker.topics</code>、<code>.subscriptions</code>、<code>.producers</code>、<code>.consumers</code>、<code>.rate_in</code>、<code>.rate_out</code>（メッセージ/秒）、<code>.throughput_in</code>、<code>.throughput_out</code>（バイト/秒）、<code>.msg_backlog</code>、<code>.storage_size</code>、<code>.publish_latency</code>（ミリ秒、<code>.p99</code>）。</li><li>名前空間ごと（<code>namespace</code>）：<code>pulsar.namespace.topics</code>、<code>.msg_backlog</code>、<code>.rate_in</code>、<code>.rate_out</code>、<code>.storage_size</code>。JVM：<code>pulsar.jvm.memory.used</code>（<code>area</code>）、<code>pulsar.jvm.gc.collection</code>。</li></ul>
+<h3 id="celery-flower"><span id="celery-through-flower" aria-hidden="true"></span>Celery（Flower 経由）<a class="anchor" href="#celery-flower" aria-hidden="true">#</a></h3>
+<p>Flower は、ワーカーのメトリクスを <code>/metrics</code>（5555）で公開します。ワーカーはイベントを送信する設定にする必要があります（<code>celery worker -E</code>、または <code>worker_send_task_events = True</code>）。</p>
+<ul><li><code>celery.worker.online</code>（<code>worker</code>）、<code>celery.worker.executing_tasks</code>、<code>celery.worker.prefetched_tasks</code>。</li><li><code>type</code>（<code>task-received</code>、<code>task-started</code>、<code>task-succeeded</code>、<code>task-failed</code> など）と <code>task</code> ごとの <code>celery.events</code>、<code>celery.task.runtime</code>（秒、<code>.p95</code>）、<code>celery.task.prefetch_time</code>。</li></ul>
+<h2 id="applications">アプリケーション<a class="anchor" href="#applications" aria-hidden="true">#</a></h2>
+<h3 id="n8n">n8n<a class="anchor" href="#n8n" aria-hidden="true">#</a></h3>
+<p><code>N8N_METRICS=true</code> を設定します。ワークフローの実行は <code>N8N_METRICS_INCLUDE_MESSAGE_EVENT_BUS_METRICS=true</code> で、ワークフローごとの集計は <code>N8N_METRICS_INCLUDE_WORKFLOW_ID_LABEL=true</code> で取得できます。</p>
+<ul><li><code>n8n.workflows.active</code>、<code>n8n.workflow.started</code>、<code>.success</code>、<code>.failed</code>（毎秒）、<code>n8n.workflow.execution_duration</code>（<code>status</code>、<code>.p95</code>）。</li><li>キューモード（<code>EXECUTIONS_MODE=queue</code>）：<code>n8n.queue.jobs.waiting</code>、<code>.active</code>、<code>.completed</code>、<code>.failed</code>（残してありますが未検証です。テストは通常モードで行いました）。</li><li><code>n8n.nodejs.eventloop_lag_p99</code>、<code>n8n.nodejs.heap_used</code>、<code>n8n.process.resident_memory</code>、<code>n8n.process.cpu_seconds</code>。</li></ul>
+<h3 id="temporal">Temporal<a class="anchor" href="#temporal" aria-hidden="true">#</a></h3>
+<p>サーバーの <code>global.metrics.prometheus.listenAddress</code> を使います（Helm チャートでは 9090、Docker の例では 8000。<code>url</code> を調整してください）。所要時間は秒です。</p>
+<ul><li><code>temporal.service.requests</code> と <code>.errors</code>（<code>service_name</code>、<code>namespace</code>、<code>error_type</code>）、<code>temporal.service.latency</code>（<code>.p95</code>）、<code>temporal.service.pending_requests</code>。</li><li><code>temporal.persistence.requests</code>、<code>.errors</code>、<code>.latency</code>。</li><li>タスクキュー（<code>namespace</code>、<code>taskqueue</code>、<code>task_type</code>）：<code>temporal.task_queue.backlog</code>、<code>.backlog_age</code>（秒）、<code>.poll_timeouts</code>。</li><li>ワークフローの結果（<code>workflowtype</code>）：<code>temporal.workflow.success</code>、<code>.failed</code>、<code>.timeout</code>、<code>.terminate</code>、<code>.cancel</code>、<code>.continued_as_new</code>、<code>.schedule_to_close_latency</code>。テスト中に確認できたのは <code>terminate</code> だけで、ほかはそれぞれのイベントが起きたときに現れます。</li></ul>
+<h3 id="gitlab">GitLab<a class="anchor" href="#gitlab" aria-hidden="true">#</a></h3>
+<p>Omnibus インストール向けに、3 つのプロファイルがあります。GitLab のマシン上のエージェントが読み取ります。</p>
+<ul><li><code>gitlab</code>：Rails と Puma。Puma（<code>127.0.0.1:8080</code>）または nginx の背後の <code>/-/metrics</code>。エージェントのアドレスを <code>gitlab_rails[&#x27;monitoring_whitelist&#x27;]</code> に含める必要があります（既定は 127.0.0.0/8）。</li><li><code>gitlab_sidekiq</code>：<code>sidekiq[&#x27;metrics_enabled&#x27;] = true</code>（<code>127.0.0.1:8082</code>）。</li><li><code>gitaly</code>：<code>gitaly[&#x27;configuration&#x27;][:prometheus_listen_addr]</code>（<code>127.0.0.1:9236</code>）。</li></ul>
+<p>メトリクス：</p>
+<ul><li><code>gitlab.http.requests</code>（<code>method</code>、<code>status</code>：2xx から 5xx）、<code>gitlab.http.request_duration</code>、<code>gitlab.transaction.duration</code>、<code>gitlab.sql.duration</code>、<code>gitlab.rails.queue_duration</code>（秒）。</li><li><code>gitlab.db.pool.busy</code>、<code>.waiting</code>、<code>.size</code>、<code>.dead</code>（<code>db_config_name</code>）、<code>gitlab.redis.requests</code>、<code>.exceptions</code>（<code>storage</code>）、<code>gitlab.sli.rails.requests</code>、<code>.errors</code>、<code>.apdex_total</code>、<code>.apdex_success</code>。</li><li><code>gitlab.puma.running</code>、<code>.queued_connections</code>、<code>.workers</code>、<code>gitlab.ruby.resident_memory</code>。</li><li><code>gitlab_sidekiq.jobs.completion</code>（<code>job_status</code>：<code>done</code>、<code>fail</code>）、<code>gitlab_sidekiq.jobs.queue_duration</code>、<code>.jobs.running</code>、<code>.concurrency</code>。</li><li><code>gitaly.grpc.handled</code>（<code>grpc_code</code>）、<code>gitaly.pack_objects.in_progress</code>、<code>.queued</code>、<code>gitaly.concurrency_limiting.queued</code>、<code>gitaly.commands.running</code>。</li></ul>
+<p>テストは縮小した設定（Puma はシングルモード、Sidekiq は 5 スレッド、同梱の Prometheus はオフ）で行いましたが、プロファイルは既定の構成にも適用できます。</p>
+<h3 id="sonarqube">SonarQube<a class="anchor" href="#sonarqube" aria-hidden="true">#</a></h3>
+<p><code>/api/monitoring/metrics</code>（SonarQube 9.3 以降）を、システムパスコードのヘッダー（<code>sonar.web.systemPasscode</code>）または管理者トークンを付けて読み取ります。</p>
+<pre><code class="language-yaml">    - profile: sonarqube
+      headers:
+        X-Sonar-Passcode: &quot;the passcode&quot;   # configuration file in mode 600</code></pre>
+<ul><li><code>sonarqube.health.web</code>、<code>.health.compute_engine</code>、<code>.health.elasticsearch</code>（1 = 稼働中）。</li><li><code>sonarqube.compute_engine.pending_tasks</code>、<code>.compute_engine.task_duration</code>、<code>sonarqube.elasticsearch.disk_usage</code>（%）、<code>.disk_free</code>、<code>.read_only_indices</code>、<code>sonarqube.db.latency</code>（秒）、<code>sonarqube.web.api_v1.request_duration</code>、<code>.api_v2.request_duration</code>、<code>sonarqube.web.uptime_minutes</code>。</li></ul>
+<h2 id="java">Java<a class="anchor" href="#java" aria-hidden="true">#</a></h2>
+<h3 id="prometheus-jmx"><span id="the-prometheus-jmx-exporter" aria-hidden="true"></span>Prometheus JMX エクスポーター<a class="anchor" href="#prometheus-jmx" aria-hidden="true">#</a></h3>
+<p>Tomcat、Kafka、ActiveMQ、Cassandra は Prometheus メトリクスを公開しません。JMX MBean は、JVM に javaagent としてロードした公式の <strong>Prometheus JMX エクスポーター</strong>で読み取ります。GitHub の <code>prometheus/jmx_exporter</code> プロジェクトのリリースから <code>jmx_prometheus_javaagent-1.7.0.jar</code> をダウンロードし（SHA-256 の合計値が隣に公開されています。Maven Central は 1.0.1 で止まっています）、製品のルールファイル（後述）を隣に置いて、JVM に次を追加します。</p>
+<pre><code class="language-text">-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml</code></pre>
+<p>ポートの前の <code>127.0.0.1:</code> は、エクスポーターをループバックに限定します。各プロファイルは、エクスポーターが公開する JVM メトリクスも残します。<code>&lt;namespace&gt;.jvm.memory.used</code>、<code>.memory.committed</code>、<code>.memory.max</code>（<code>area</code>：<code>heap</code>、<code>nonheap</code>）、<code>&lt;namespace&gt;.jvm.gc.collection</code>（<code>.count</code>、<code>.sum</code>）、<code>.jvm.threads.current</code>、<code>.jvm.threads.deadlocked</code>、<code>.jvm.classes.loaded</code>、<code>&lt;namespace&gt;.process.cpu_seconds</code>、<code>.process.open_fds</code>、<code>&lt;namespace&gt;.jmx.scrape_error</code>（1 = 読み取れない MBean がある）、<code>.jmx.scrape_duration</code> です。</p>
+<p>ルールは、読み取る MBean を絞り込みます（<code>includeObjectNames</code>）。Kafka や Cassandra を丸ごとスクレイプすると JVM の負荷が大きく、数千の系列が生成されます。</p>
+<h3 id="apache-tomcat">Apache Tomcat<a class="anchor" href="#apache-tomcat" aria-hidden="true">#</a></h3>
+<p><code>bin/setenv.sh</code> に次を書きます：<code>CATALINA_OPTS=&quot;$CATALINA_OPTS -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml&quot;</code>。</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Tomcat (Prometheus JMX exporter, javaagent 1.x).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;Catalina:type=GlobalRequestProcessor,*&quot;
+  - &quot;Catalina:type=ThreadPool,*&quot;
+  - &quot;Catalina:type=Manager,*&quot;
+rules:
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(requestCount|errorCount|bytesReceived|bytesSent|processingTime):&#x27;
+    name: tomcat_requestprocessor_$2_total
+    labels:
+      connector: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;maxTime:&#x27;
+    name: tomcat_requestprocessor_maxtime
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=ThreadPool, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(currentThreadCount|currentThreadsBusy|maxThreads|connectionCount|maxConnections):&#x27;
+    name: tomcat_threadpool_$2
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(activeSessions|maxActiveSessions):&#x27;
+    name: tomcat_session_$3
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(rejectedSessions|expiredSessions|sessionCounter):&#x27;
+    name: tomcat_session_$3_total
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: COUNTER</code></pre>
+<ul><li>コネクターごと（<code>connector</code>）：<code>tomcat.requests</code>、<code>tomcat.errors</code>、<code>tomcat.bytes_received</code>、<code>.bytes_sent</code>、<code>tomcat.processing_time</code>（毎秒あたりのミリ秒）、<code>tomcat.max_time</code>、<code>tomcat.threads.current</code>、<code>.busy</code>、<code>.max</code>、<code>tomcat.connections.current</code>、<code>.max</code>。</li><li>アプリケーションごと（<code>context</code>）：<code>tomcat.sessions.active</code>、<code>.max_active</code>、<code>.created</code>、<code>.expired</code>、<code>.rejected</code>。</li></ul>
+<h3 id="apache-kafka">Apache Kafka<a class="anchor" href="#apache-kafka" aria-hidden="true">#</a></h3>
+<p>ブローカーを起動する前に <code>KAFKA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9405:/opt/jmx/kafka.yml&quot;</code> を設定します。Kafka のツール（<code>kafka-*.sh</code>）も <code>KAFKA_OPTS</code> を読み取ります。空の <code>KAFKA_OPTS=</code> を付けて実行してください。そうしないと、エクスポーターのポートを奪ってしまいます。</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Kafka 3.x/4.x (KRaft or ZooKeeper), Prometheus JMX exporter 1.x.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;kafka.server:type=BrokerTopicMetrics,*&quot;
+  - &quot;kafka.server:type=ReplicaManager,*&quot;
+  - &quot;kafka.server:type=KafkaRequestHandlerPool,*&quot;
+  - &quot;kafka.controller:type=KafkaController,*&quot;
+  - &quot;kafka.controller:type=ControllerStats,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=TotalTimeMs,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=RequestsPerSec,*&quot;
+  - &quot;kafka.network:type=SocketServer,*&quot;
+  - &quot;kafka.log:type=LogFlushStats,*&quot;
+rules:
+  - pattern: &#x27;kafka.server&lt;type=BrokerTopicMetrics, name=(MessagesInPerSec|BytesInPerSec|BytesOutPerSec|BytesRejectedPerSec|FailedProduceRequestsPerSec|FailedFetchRequestsPerSec|TotalProduceRequestsPerSec|TotalFetchRequestsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_brokertopicmetrics_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|AtMinIsrPartitionCount|OfflineReplicaCount|PartitionCount|LeaderCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_server_replicamanager_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(IsrShrinksPerSec|IsrExpandsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_replicamanager_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=KafkaRequestHandlerPool, name=RequestHandlerAvgIdlePercent&gt;&lt;&gt;OneMinuteRate:&#x27;
+    name: kafka_server_requesthandler_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount|GlobalTopicCount|GlobalPartitionCount|PreferredReplicaImbalanceCount|ActiveBrokerCount|FencedBrokerCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_controller_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=ControllerStats, name=(UncleanLeaderElectionsPerSec|LeaderElectionRateAndTimeMs)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_controller_stats_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=TotalTimeMs, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit)&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: kafka_network_request_totaltimems_$2
+    labels:
+      request: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=RequestsPerSec, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit), version=(\d+)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_network_requests_total
+    labels:
+      request: &quot;$1&quot;
+      version: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=SocketServer, name=NetworkProcessorAvgIdlePercent&gt;&lt;&gt;Value:&#x27;
+    name: kafka_network_processor_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;Count:&#x27;
+    name: kafka_log_flushes_total
+    type: COUNTER
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;99thPercentile:&#x27;
+    name: kafka_log_flush_time_ms_p99
+    type: GAUGE</code></pre>
+<ul><li>ブローカー（全トピック）：<code>kafka.broker.messages_in</code>、<code>.bytes_in</code>、<code>.bytes_out</code>、<code>.bytes_rejected</code>、<code>.produce.requests</code>、<code>.produce.failed</code>、<code>.fetch.requests</code>、<code>.fetch.failed</code>。</li><li>レプリケーション：<code>kafka.replication.under_replicated_partitions</code>、<code>.under_min_isr_partitions</code>、<code>.offline_replicas</code>、<code>.partitions</code>、<code>.leaders</code>、<code>.isr_shrinks</code>、<code>.isr_expands</code>。</li><li>コントローラー：<code>kafka.controller.active</code>（アクティブなコントローラーで 1）、<code>.offline_partitions</code>、<code>.topics</code>、<code>.partitions</code>、<code>.active_brokers</code>、<code>.fenced_brokers</code>、<code>.unclean_leader_elections</code>。</li><li>リクエスト（<code>request</code>：Produce、FetchConsumer、FetchFollower、Metadata、OffsetCommit）：<code>kafka.request.count</code>、<code>kafka.request.total_time.mean</code> と <code>.p99</code>（ミリ秒）。アイドル率：<code>kafka.network.processor_avg_idle</code>、<code>kafka.request_handler.avg_idle</code>（割合、1 = アイドル）。<code>kafka.log.flushes</code>、<code>kafka.log.flush_time.p99</code>。</li></ul>
+<p>コンシューマーのラグは、ブローカーではなくコンシューマー側で読み取ります。</p>
+<h3 id="apache-activemq-classic">Apache ActiveMQ Classic<a class="anchor" href="#apache-activemq-classic" aria-hidden="true">#</a></h3>
+<p><code>ACTIVEMQ_OPTS</code>（<code>bin/setenv</code> または環境変数）：この値はスクリプトの値を置き換えるため、メモリとログインの設定は残してください。例：<code>-Xms64M -Xmx1G -Djava.util.logging.config.file=logging.properties -Djava.security.auth.login.config=$ACTIVEMQ_CONF/login.config -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9406:/opt/jmx/activemq.yml</code>。<code>activemq producer</code>、<code>consumer</code> などのコマンドも <code>ACTIVEMQ_OPTS</code> を読み取ります。それらには、javaagent を含まない値を与えてください。</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache ActiveMQ Classic 5.x/6.x (Prometheus JMX exporter 1.x). The internal
+# advisory destinations (ActiveMQ.Advisory.*) are left out.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.activemq:type=Broker,brokerName=*&quot;
+  - &quot;org.apache.activemq:type=Broker,brokerName=*,destinationType=*,destinationName=*&quot;
+rules:
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(QueueSize|ConsumerCount|ProducerCount|InFlightCount|MemoryPercentUsage|AverageEnqueueTime):&#x27;
+    name: activemq_destination_$4
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(EnqueueCount|DequeueCount|ExpiredCount|DispatchCount):&#x27;
+    name: activemq_destination_$4_total
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(MemoryPercentUsage|StorePercentUsage|TempPercentUsage|CurrentConnectionsCount|TotalConsumerCount|TotalProducerCount|TotalMessageCount):&#x27;
+    name: activemq_broker_$2
+    labels:
+      broker: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(TotalEnqueueCount|TotalDequeueCount):&#x27;
+    name: activemq_broker_$2_total
+    labels:
+      broker: &quot;$1&quot;
+    type: COUNTER</code></pre>
+<ul><li>ブローカー（<code>broker</code>）：<code>activemq.broker.memory_usage</code>、<code>.store_usage</code>、<code>.temp_usage</code>（上限に対する %。100 % になるとプロデューサーはブロックされます）、<code>.connections</code>、<code>.consumers</code>、<code>.producers</code>、<code>.messages</code>、<code>.enqueued</code>、<code>.dequeued</code>。</li><li>キューとトピック（<code>destination</code>、<code>destination_type</code>）。内部のアドバイザリー宛先 <code>ActiveMQ.Advisory.*</code> は除きます：<code>activemq.destination.size</code>、<code>.consumers</code>、<code>.producers</code>、<code>.in_flight</code>、<code>.memory_usage</code>、<code>.average_enqueue_time</code>、<code>.enqueued</code>、<code>.dequeued</code>、<code>.dispatched</code>、<code>.expired</code>。</li></ul>
+<h3 id="apache-cassandra">Apache Cassandra<a class="anchor" href="#apache-cassandra" aria-hidden="true">#</a></h3>
+<p><code>JVM_EXTRA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9407:/opt/jmx/cassandra.yml&quot;</code>（<code>cassandra-env.sh</code> が読み取ります）。クライアントリクエストのレイテンシーはマイクロ秒です。</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Cassandra 4.x/5.x (Prometheus JMX exporter 1.x). Client request
+# latencies in microseconds (Cassandra timers).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.cassandra.metrics:type=ClientRequest,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Storage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Compaction,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=ThreadPools,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=DroppedMessage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Client,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Cache,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=CommitLog,*&quot;
+rules:
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_requests_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: cassandra_clientrequest_latency_$2
+    labels:
+      scope: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=(Timeouts|Unavailables|Failures)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_$2_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Load|TotalHintsInProgress)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Exceptions|TotalHints)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(CompletedTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(BytesCompacted)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(ActiveTasks|PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_threadpools_$3
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(TotalBlockedTasks)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_threadpools_$3_total
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=DroppedMessage, scope=(\w+), name=Dropped&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_droppedmessage_dropped_total
+    labels:
+      message_type: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Client, name=(connectedNativeClients)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_client_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Cache, scope=(KeyCache|RowCache|CounterCache), name=(HitRate|Size|Capacity)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_cache_$2
+    labels:
+      cache: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=CommitLog, name=(PendingTasks|TotalCommitLogSize)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_commitlog_$1
+    type: GAUGE</code></pre>
+<ul><li>クライアントリクエスト（<code>scope</code>：Read、Write、CASRead、CASWrite、RangeSlice）：<code>cassandra.client_request.count</code>、<code>.latency.mean</code>、<code>.latency.p99</code>、<code>.timeouts</code>、<code>.unavailables</code>、<code>.failures</code>。</li><li><code>cassandra.storage.load</code>、<code>.exceptions</code>、<code>.hints</code>、<code>cassandra.compaction.pending_tasks</code>、<code>.completed_tasks</code>、<code>.bytes_compacted</code>、<code>cassandra.thread_pools.pending_tasks</code>、<code>.active_tasks</code>、<code>.blocked_tasks</code>（<code>pool</code>）、<code>cassandra.dropped_messages</code>、<code>cassandra.client.connected_native_clients</code>、<code>cassandra.cache.hit_rate</code>（<code>cache</code>）、<code>cassandra.commitlog.pending_tasks</code>。</li></ul>
+<h3 id="apache-solr"><span id="apache-solr-native-metrics" aria-hidden="true"></span>Apache Solr（ネイティブメトリクス）<a class="anchor" href="#apache-solr" aria-hidden="true">#</a></h3>
+<p>Solr 9 と 10 は、エクスポーターなしで、<code>/solr/admin/metrics?wt=prometheus</code> に Prometheus 形式でメトリクスを公開します（Solr 10 には読み取れる JMX MBean が残っていません）。Solr 10 は OpenTelemetry の名前、Solr 9 は <code>solr_metrics_*</code> の名前を使います。両方とも残してあります。</p>
+<ul><li>Solr 10（<code>core</code>、<code>category</code>）：<code>solr.core.requests</code>、<code>solr.core.request_errors</code>、<code>solr.core.request_time</code>（ミリ秒、<code>.p95</code>）、<code>solr.core.num_docs</code>、<code>solr.core.index_size_mb</code>、<code>solr.core.segments</code>、<code>solr.core.cache.lookups</code>（<code>result</code>：hit、miss）、<code>solr.core.update.docs_pending</code>、<code>solr.cores</code>、<code>solr.disk_space_mb</code>、<code>solr.jvm.memory.used</code>（<code>jvm_memory_type</code>）、<code>solr.jvm.gc.duration</code>、<code>solr.jvm.threads</code>。</li><li>Solr 9：<code>solr.metrics.core.requests</code>（<code>type</code>：requests、errors、timeouts など）、<code>solr.metrics.core.request_time</code>（ミリ秒、サマリー）、<code>solr.metrics.core.index_size</code>、<code>solr.metrics.core.searcher_documents</code>、<code>solr.metrics.jetty.responses</code>（<code>status</code>）、<code>solr.metrics.node.cores</code>。</li></ul>
+<h3 id="wildfly"><span id="wildfly-native-metrics" aria-hidden="true"></span>WildFly（ネイティブメトリクス）<a class="anchor" href="#wildfly" aria-hidden="true">#</a></h3>
+<p>WildFly は、エクスポーターなしで、管理インターフェース（9990、<code>metrics</code> サブシステム）の <code>/metrics</code> にメトリクスを公開します。Undertow、データソース、トランザクションの統計は、<code>-Dwildfly.statistics-enabled=true</code>（またはサブシステムごとの <code>statistics-enabled</code>）で取得できます。javaagent としての JMX エクスポーターは、WildFly 42 では起動しません（JBoss LogManager との競合）。ネイティブのエンドポイントを使ってください。</p>
+<ul><li>Undertow（<code>http_listener</code>、<code>https_listener</code>）：<code>wildfly.undertow.requests</code>、<code>.errors</code>、<code>.max_processing_time</code>（秒）。</li><li>データソース（<code>data_source</code>）：<code>wildfly.datasource.pool.active</code>、<code>.available</code>、<code>.in_use</code>、<code>.idle</code>、<code>.max_used</code>、<code>.wait_count</code>、<code>.timed_out</code>、<code>.average_get_time</code>（ミリ秒）。</li><li>トランザクション：<code>wildfly.transactions.started</code>、<code>.committed</code>、<code>.aborted</code>、<code>.timed_out</code>、<code>.application_rollbacks</code>、<code>.resource_rollbacks</code>、<code>.inflight</code>。</li><li><code>wildfly.jvm.memory.heap_used</code>、<code>.heap_max</code>、<code>.nonheap_used</code>、<code>wildfly.jvm.threads</code>、<code>wildfly.jvm.gc.collections</code>、<code>wildfly.process.cpu_load</code>、<code>wildfly.ee.hung_threads</code>。</li></ul>
+<h2 id="kubernetes">Kubernetes<a class="anchor" href="#kubernetes" aria-hidden="true">#</a></h2>
+<p>これらの製品はクラスターの内部で動作します。すでにクラスターを読み取っているエージェント（<a href="/ja/docs/kubernetes/">Kubernetes</a>を参照）で宣言し、サービスのアドレスを指定します。例：</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: cert_manager
+      url: http://cert-manager.cert-manager.svc:9402
+    - profile: velero
+      url: http://velero.velero.svc:8085
+    - profile: argocd
+      url: http://argocd-metrics.argocd.svc:8082
+    - profile: argocd_repo_server
+      url: http://argocd-repo-server.argocd.svc:8084
+    - profile: keda
+      url: http://keda-operator.keda.svc:8080</code></pre>
+<p>使い捨ての k3s 1.35 クラスター（k3d）でテストし、ポートフォワード経由で読み取りました。</p>
+<h3 id="cert-manager">cert-manager<a class="anchor" href="#cert-manager" aria-hidden="true">#</a></h3>
+<p>Helm チャートで <code>prometheus.enabled=true</code> を指定します（サービスは 9402）。</p>
+<ul><li><code>cert_manager.certificate.ready</code>（<code>condition</code>：True、False、Unknown。<code>namespace</code>、<code>name</code>、<code>issuer_name</code>）、<code>cert_manager.clusterissuer.ready</code>、<code>cert_manager.issuer.ready</code>。</li><li><code>cert_manager.certificate.expiration_timestamp</code> と <code>.renewal_timestamp</code>：Unix タイムスタンプ（秒）、<code>cert_manager.clock_time</code>（cert-manager の時計）、<code>cert_manager.controller.sync_calls</code>（<code>controller</code>）。</li></ul>
+<p>有効期限はタイムスタンプとして公開されます。HYPHA はそのまま表示し、<strong>cert-manager の証明書が準備できていない</strong>テンプレートが、発行または更新に失敗したときにアラートを出します。</p>
+<h3 id="velero">Velero<a class="anchor" href="#velero" aria-hidden="true">#</a></h3>
+<p>Velero サーバーの、8085 の <code>/metrics</code> を読み取ります（チャートの <code>metrics.enabled</code>）。</p>
+<ul><li><code>velero.backup.attempts</code>、<code>.success</code>、<code>.failure</code>、<code>.partial_failure</code>、<code>.validation_failure</code>（毎秒）、<code>velero.backup.last_status</code>（<code>schedule</code>。1 = 成功、0 = 失敗）、<code>velero.backups</code>、<code>velero.backup.items_errors</code>。</li><li><code>velero.backup_location.available</code>（<code>backup_location_name</code>。0 = ストレージに到達できない）、<code>velero.restore.success</code>、<code>.failed</code>、<code>.partial_failure</code>。</li><li><code>velero.backup.last_successful_timestamp</code>（最後に成功したバックアップのタイムスタンプ）：残してありますが、ストレージ不足でバックアップが失敗したテスト中には確認できませんでした。</li></ul>
+<h3 id="argo-cd">Argo CD<a class="anchor" href="#argo-cd" aria-hidden="true">#</a></h3>
+<ul><li><code>argocd</code>：アプリケーションコントローラー、8082（<code>argocd-metrics</code> サービス）。<code>argocd.app.info</code> はアプリケーションごとに 1 で、ラベルが状態を表します。<code>name</code>、<code>health_status</code>（Healthy、Progressing、Degraded、Missing など）、<code>sync_status</code>（Synced、OutOfSync、Unknown）。<code>argocd.app.syncs</code>（<code>phase</code>）、<code>argocd.app.reconcile</code>（秒）、<code>argocd.app.orphaned_resources</code>、<code>argocd.cluster.connection_status</code>、<code>.api_resource_objects</code>、<code>.cache_age</code>。</li><li><code>argocd_repo_server</code>：リポジトリサーバー、8084。<code>argocd_repo_server.git.requests</code>（<code>request_type</code>：fetch、ls-remote）、<code>.git.request_duration</code>、<code>.pending_requests</code>。</li></ul>
+<h3 id="linkerd">Linkerd<a class="anchor" href="#linkerd" aria-hidden="true">#</a></h3>
+<p>メッシュに参加している各 Pod のプロキシは、<code>:4191/metrics</code> でメトリクスを公開します。メッシュ全体を見るには、<code>linkerd-viz</code> の Prometheus（<code>/federate?match[]={job=&quot;linkerd-proxy&quot;}</code>）を指定するほうが適しています。同じ名前で、<code>namespace</code> と <code>deployment</code> ラベルが付いて返されます（未検証です。テストでは 1 つのプロキシを読み取りました）。</p>
+<ul><li><code>linkerd.requests</code>（<code>direction</code>：inbound、outbound）、<code>linkerd.responses</code>（<code>classification</code>：success、failure。<code>status_code</code>）、<code>linkerd.response_latency</code>（ミリ秒、<code>.p95</code>）。</li><li><code>linkerd.tcp.open_connections</code>、<code>.opens</code>、<code>.closes</code>、<code>linkerd.inbound.authz_allowed</code> と <code>.authz_denied</code>、<code>linkerd.identity.cert_expiration_timestamp</code>、<code>linkerd.identity.cert_refreshes</code>（<code>result</code>）。</li></ul>
+<h3 id="keda">KEDA<a class="anchor" href="#keda" aria-hidden="true">#</a></h3>
+<p>KEDA オペレーターの、8080 の <code>/metrics</code> を読み取ります（チャートの <code>prometheus.operator.enabled=true</code>）。</p>
+<ul><li><code>keda.scaler.errors</code>（<code>namespace</code>、<code>scaledobject</code>、<code>scaler</code>）、<code>keda.scaled_object.errors</code>、<code>keda.scaler.active</code>、<code>keda.scaler.metrics_value</code>、<code>keda.scaler.metrics_latency</code>（秒）、<code>keda.scale_loop_latency</code>（秒）、<code>keda.scaled_object.paused</code>、<code>keda.resources.registered</code>、<code>keda.triggers.registered</code>。</li></ul>
+<h2 id="monitor-templates">モニターテンプレート<a class="anchor" href="#monitor-templates" aria-hidden="true">#</a></h2>
+<p><strong>モニター › 新しいモニター › テンプレートから</strong>を開きます。</p>
+<ul><li><strong>汎用収集</strong>：応答しないソフトウェア（<code>instance_name</code> ごと）、JMX スクレイプの失敗。</li><li><strong>インフラ</strong>：Consul クラスターの異常、Vault のシール、リーダーのいない etcd、etcd のディスクが遅すぎる。</li><li><strong>ネットワーク</strong>：CoreDNS の SERVFAIL 応答、Traefik のアップストリームサーバーのダウン、Envoy のアップストリーム 5xx エラー、Kong がデータベースに到達できない、Kong のアップストリームターゲットの異常。</li><li><strong>データベース</strong>：CockroachDB のレンジの利用不能またはレプリカ不足、Cassandra のタイムアウトとレプリカの利用不能、Cassandra のコンパクションの遅れ、ScyllaDB の飽和、ScyllaDB の書き込み失敗。</li><li><strong>メッセージキュー</strong>：Kafka のパーティションのレプリカ不足またはオフライン、ActiveMQ ブローカーのメモリまたはストアの飽和、ActiveMQ のキューの滞留、Pulsar のバックログ、Celery ワーカーのオフライン、Celery タスクの失敗。</li><li><strong>アプリケーション</strong>：Temporal のタスクキューの滞留、Temporal の永続化エラー、n8n ワークフローの失敗、GitLab の 5xx エラー、Puma で待機しているリクエスト、Sidekiq ジョブの失敗、SonarQube コンポーネントのダウン、SonarQube の Elasticsearch のディスク。</li><li><strong>Web</strong>：Tomcat のエラー、WildFly のエラーとタイムアウトしたトランザクション。<strong>検索</strong>：Solr のリクエストエラー。</li><li><strong>Kubernetes</strong>：cert-manager の証明書が準備できていない、最後の Velero バックアップの失敗、Velero のストレージに到達できない、Argo CD アプリケーションの劣化または非同期、Linkerd メッシュでの失敗レスポンス、KEDA スケーラーのエラー。</li></ul>
+<h2 id="ready-dashboards">すぐに使えるダッシュボード<a class="anchor" href="#ready-dashboards" aria-hidden="true">#</a></h2>
+<p><strong>ダッシュボード › カタログ</strong>：製品ごとにダッシュボードが 1 つあります（Consul、Vault、etcd、CoreDNS、Traefik、Envoy、Kong、CockroachDB、n8n、Temporal、Celery、Tomcat、Kafka、ActiveMQ、Cassandra、Solr、WildFly、Pulsar、ScyllaDB、SonarQube、GitLab、cert-manager、Velero、Argo CD、Linkerd、KEDA）。ワンクリックでインストールでき、その後は他のダッシュボードと同じように編集できます。</p><p class="updated">更新日：2026年11月20日</p><nav class="pager" aria-label="pages"><a href="/ja/docs/applications-and-services/"><small>前へ</small>アプリケーションとサービス</a><a href="/ja/docs/windows/" style="text-align:right"><small>次へ</small>Windows</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA は S33D のプロダクトです。サービスはフランス国内の、S33D 自社のインフラでホストされています。</span><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/">よくある質問</a><a href="/ja/legal-notice/">法的表示</a><a href="/ja/terms/">販売条件</a><a href="/ja/privacy/">プライバシー</a><a href="#" data-s33d-cookies hidden>クッキー</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u30b3\u30d4\u30fc",d="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

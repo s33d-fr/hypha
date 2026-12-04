@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hu" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipervizorok: vSphere, Proxmox VE, Hyper-V, KVM és VirtualBox · HYPHA</title>
+<meta name="description" content="Figyeld az ESXi-t és a vCenter-t, a Proxmox VE-t, a Hyper-V-t, a libvirttel használt KVM-et és a VirtualBoxot a HYPHA-val, csak olvasással: gazdagépek, virtuális gépek, adattárolók, mentések, pillanatképek.">
+<link rel="canonical" href="https://hypha.s33d.fr/hu/docs/virtualization/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/virtualisation/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/virtualization/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/virtualization/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/virtualization/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/virtualization/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/virtualization/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/virtualization/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/virtualization/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/virtualization/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/virtualization/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/virtualization/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/virtualization/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/virtualization/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/virtualization/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/virtualization/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/virtualization/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/virtualization/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/virtualization/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/virtualization/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/virtualization/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/virtualization/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/virtualization/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/virtualisation/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Hipervizorok: vSphere, Proxmox VE, Hyper-V, KVM és VirtualBox">
+<meta property="og:description" content="Figyeld az ESXi-t és a vCenter-t, a Proxmox VE-t, a Hyper-V-t, a libvirttel használt KVM-et és a VirtualBoxot a HYPHA-val, csak olvasással: gazdagépek, virtuális gépek, adattárolók, mentések, pillanatképek.">
+<meta property="og:url" content="https://hypha.s33d.fr/hu/docs/virtualization/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokumentáció", "item": "https://hypha.s33d.fr/hu/docs/"}, {"@type": "ListItem", "position": 2, "name": "Hipervizorok: vSphere, Proxmox VE, Hyper-V, KVM és VirtualBox", "item": "https://hypha.s33d.fr/hu/docs/virtualization/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Ugrás a tartalomhoz</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/" class="hide-sm">GYIK</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">HU</span><select data-langues aria-label="Nyelv"><option value="/docs/virtualisation/" lang="fr">Français</option><option value="/en/docs/virtualization/" lang="en">English</option><option value="/es/docs/virtualization/" lang="es">Español</option><option value="/de/docs/virtualization/" lang="de">Deutsch</option><option value="/it/docs/virtualization/" lang="it">Italiano</option><option value="/pt/docs/virtualization/" lang="pt">Português</option><option value="/pl/docs/virtualization/" lang="pl">Polski</option><option value="/el/docs/virtualization/" lang="el">Ελληνικά</option><option value="/ar/docs/virtualization/" lang="ar">العربية</option><option value="/zh/docs/virtualization/" lang="zh">中文</option><option value="/nl/docs/virtualization/" lang="nl">Nederlands</option><option value="/sv/docs/virtualization/" lang="sv">Svenska</option><option value="/nb/docs/virtualization/" lang="nb">Norsk</option><option value="/cs/docs/virtualization/" lang="cs">Čeština</option><option value="/hu/docs/virtualization/" lang="hu" selected>Magyar</option><option value="/ro/docs/virtualization/" lang="ro">Română</option><option value="/sk/docs/virtualization/" lang="sk">Slovenčina</option><option value="/hr/docs/virtualization/" lang="hr">Hrvatski</option><option value="/sl/docs/virtualization/" lang="sl">Slovenščina</option><option value="/tr/docs/virtualization/" lang="tr">Türkçe</option><option value="/ja/docs/virtualization/" lang="ja">日本語</option><option value="/ko/docs/virtualization/" lang="ko">한국어</option></select></label><a class="btn" href="/">Bejelentkezés</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>A dokumentáció tartalomjegyzéke</summary><h2>Első lépések</h2><ul><li><a href="/hu/docs/">Áttekintés</a></li><li><a href="/hu/docs/getting-started/">Első lépések</a></li><li><a href="/hu/docs/videos/">Videók</a></li></ul><h2>Az ügynök telepítése</h2><ul><li><a href="/hu/docs/agent-linux/">Linux</a></li><li><a href="/hu/docs/agent-windows/">Windows</a></li><li><a href="/hu/docs/agent-docker/">Docker</a></li><li><a href="/hu/docs/kubernetes/">Kubernetes</a></li><li><a href="/hu/docs/configuration/">Az ügynök konfigurációja</a></li><li><a href="/hu/docs/fleet/">Géppark és frissítések</a></li></ul><h2>Integrációk</h2><ul><li><a href="/hu/docs/integrations/">Rendszer, web és levelezés</a></li><li><a href="/hu/docs/databases/">Adatbázisok</a></li><li><a href="/hu/docs/snmp/">SNMP</a></li><li><a href="/hu/docs/cloud/">Felhők</a></li><li><a href="/hu/docs/virtualization/" aria-current="page">Virtualizáció</a></li><li><a href="/hu/docs/generic-collection/">OpenMetrics, pluginek, syslog</a></li><li><a href="/hu/docs/syslog-devices/">Eszközök (syslog)</a></li><li><a href="/hu/docs/applications-and-services/">Alkalmazások és szolgáltatások</a></li><li><a href="/hu/docs/prometheus-software/">Prometheus-szoftverek</a></li><li><a href="/hu/docs/windows/">Windows</a></li><li><a href="/hu/docs/ai-and-gpu/">MI és GPU</a></li><li><a href="/hu/docs/ci-forges-and-business-apps/">CI, forge-ok és üzleti alkalmazások</a></li><li><a href="/hu/docs/self-hosted-apps/">Saját üzemeltetésű alkalmazások</a></li><li><a href="/hu/docs/network-storage-backups/">Hálózat, tárolás és mentések</a></li><li><a href="/hu/docs/boxes-and-defense/">Routerek és védelem</a></li></ul><h2>Megfigyelés</h2><ul><li><a href="/hu/docs/metrics/">Metrikák és irányítópultok</a></li><li><a href="/hu/docs/logs/">Naplók</a></li><li><a href="/hu/docs/traces/">Nyomkövetések és OpenTelemetry</a></li><li><a href="/hu/docs/synthetics/">Szintetikus tesztek</a></li></ul><h2>Riasztás és beavatkozás</h2><ul><li><a href="/hu/docs/monitors/">Monitorok</a></li><li><a href="/hu/docs/alerts-and-channels/">Riasztások és csatornák</a></li><li><a href="/hu/docs/downtimes/">Leállások</a></li><li><a href="/hu/docs/incidents/">Incidensek</a></li><li><a href="/hu/docs/slos/">SLO-k</a></li><li><a href="/hu/docs/status-pages/">Állapotoldalak</a></li><li><a href="/hu/docs/explain-and-repair/">Magyarázat és javítás</a></li><li><a href="/hu/docs/mobile-app/">Mobilalkalmazás</a></li></ul><h2>Adminisztráció</h2><ul><li><a href="/hu/docs/accounts-and-roles/">Fiókok és szerepek</a></li><li><a href="/hu/docs/plans-and-billing/">Csomagok és számlázás</a></li><li><a href="/hu/docs/api/">API</a></li><li><a href="/hu/docs/self-hosting/">Saját üzemeltetés</a></li><li><a href="/hu/docs/security/">Biztonság</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/hu/docs/">Dokumentáció</a> › Integrációk</div><h1>Hipervizorok: vSphere, Proxmox VE, Hyper-V, KVM és VirtualBox</h1><p class="lead">A hipervizorok és virtuális gépeik állapota, csak olvasással, a virtuális gépeken belül telepített ügynökök mellett.</p><h2 id="vmware-vsphere-esxi-es-vcenter"><span id="vmware-vsphere-esxi-and-vcenter" aria-hidden="true"></span>VMware vSphere (ESXi és vCenter)<a class="anchor" href="#vmware-vsphere-esxi-es-vcenter" aria-hidden="true">#</a></h2>
+<p>ESXi gazdagépre nem kerül ügynök: a géppark egyik ügynöke kérdezi le a vSphere API-t egy <strong>ReadOnly</strong> szerepű fiókkal.</p>
+<pre><code class="language-yaml">integrations:
+  vsphere:
+    interval: 60s
+    targets:
+      - name: vcenter
+        url: https://vcenter.example/sdk
+        username: hypha@vsphere.local
+        password: &quot;…&quot;
+        thumbprint: &quot;AA:BB:…&quot;     # SHA-1 fingerprint of a self-signed certificate
+        # insecure: true          # avoid: accepts any certificate
+        tags: {site: paris}</code></pre>
+<p>Amit a HYPHA gyűjt:</p>
+<ul><li>ESXi gazdagépek: állapot, riasztások, karbantartási mód, CPU, memória, futó virtuális gépek, üzemidő (<code>vsphere.host.*</code>);</li><li>adattárolók: elérhetőség és használat (<code>vsphere.datastore.*</code>);</li><li>virtuális gépek: tápellátás, állapot, vendég heartbeat, CPU, memória, a legrégebbi pillanatkép kora (<code>vsphere.vm.*</code>);</li><li>vSphere-események.</li></ul>
+<p>Az ESXi gazdagépek és a virtuális gépek erőforrásokká válnak az <strong>Infrastruktúra</strong> oldalon. Az a virtuális gép, amelyen HYPHA-ügynök is fut, sorozatszám alapján („VMware-…”) párosul a gazdagépével: egy sor, és az oldala megmutatja, mit mond róla a vSphere.</p>
+<h2 id="proxmox-ve">Proxmox VE<a class="anchor" href="#proxmox-ve" aria-hidden="true">#</a></h2>
+<p>A fürtöt kétféleképpen olvashatod:</p>
+<ul><li><strong>Egy Proxmox-csomóponton</strong>: az ügynök a <code>pvesh</code> parancsot használja rootként, fiók nélkül, külön, korlátozott systemd-egységben. Csak az első online csomópont olvassa a fürtöt: a többi ügynök csendben marad, duplikátumok nélkül.</li><li><strong>Távolról</strong>: az API, egy <strong>PVEAuditor</strong> szerepű tokennel.</li></ul>
+<pre><code class="language-yaml">integrations:
+  proxmox:
+    url: https://pve.example:8006
+    token_id: &quot;hypha@pve!readonly&quot;
+    token_secret: &quot;…&quot;
+    ca_file: /etc/hypha/pve-ca.pem</code></pre>
+<p>Ellenőrzések: a fürt kvóruma, offline csomópont, elérhetetlen tároló, a kért állapotán kívüli HA-vendég, az egyes csomópontok utolsó mentése (vzdump) hibás, amely a következő sikeres mentéssel törlődik. Metrikák csomópontokra, tárolókra és vendégekre (virtuális gépek és konténerek). A sikertelen feladatok események lesznek.</p>
+<h2 id="hyper-v">Hyper-V<a class="anchor" href="#hyper-v" aria-hidden="true">#</a></h2>
+<p>Windowson az ügynök a <code>Get-VM</code> parancsot olvassa, ha a Hyper-V szolgáltatás jelen van; beállítás nem kell.</p>
+<ul><li><code>hyperv.vm</code> ellenőrzés virtuális gépenként: kritikus állapot (elérhetetlen tároló), szüneteltetett, leállított, miközben az automatikus indítása „always”, elveszett vendég heartbeat.</li><li><code>hyperv.vm.replication</code> ellenőrzés: a replikáció állapota.</li><li>Metrikák: CPU, hozzárendelt és igényelt memória, vCPU-k, üzemidő, a checkpointok száma és a legrégebbi kora (egy elfelejtett AVHDX-fájl végtelenül nő).</li></ul>
+<h2 id="kvm-es-libvirt"><span id="kvm-and-libvirt" aria-hidden="true"></span>KVM és libvirt<a class="anchor" href="#kvm-es-libvirt" aria-hidden="true">#</a></h2>
+<p>A gazdagépen a <code>virsh</code> csak olvasási módban (alapértelmezés szerint <code>qemu:///system</code>, az <code>uri</code> állítja be).</p>
+<ul><li>Domainek: állapot és ok, CPU, vCPU-k, memória, lemezek, hálózat (<code>libvirt.domain.*</code>).</li><li>Ellenőrzések: összeomlott domain, I/O-hiba miatt szüneteltetett (megtelt pool, a klasszikus eset), leállított, miközben az autostart be van kapcsolva; inaktív vagy elérhetetlen tárolópool.</li><li>Poolok: használat és szabad hely (<code>libvirt.pool.*</code>).</li></ul>
+<h2 id="virtualbox">VirtualBox<a class="anchor" href="#virtualbox" aria-hidden="true">#</a></h2>
+<p>A gazdagép ügynöke gyűjti a deklarált és futó virtuális gépeket, és jelzi a leállt, automatikusan induló virtuális gépet (<code>virtualbox.vm.running</code>). A <code>user</code> beállítás egyetlen fiókot követ.</p>
+<p>A <code>vm_metrics: true</code> beállítással (Linux) minden futó virtuális gépet kívülről mér a rendszer, a belsejébe telepített bármi nélkül: CPU (a virtuális gép folyamatának CPU-ideje a vCPU-ihoz képest), bejövő és kimenő hálózat, lemezolvasások és -írások bájtban és műveletekben (a VirtualBox nyilvános számlálói, csak olvasással), állapot (<code>virtualbox.vm.*</code>, <code>vm</code> címke). A VBoxManage átmeneti systemd-egységben fut, a virtuális gépek tulajdonos fiókja alatt.</p>
+<p>Tárhelyszolgáltatóknak: a <code>resources: [&quot;s33d-vm-*&quot;]</code> a megfelelő nevű virtuális gépeket önálló erőforrásként teszi közzé (<code>vm.cpu.usage</code>, <code>vm.net.rx</code>, <code>vm.net.tx</code>, <code>vm.disk.read</code>, <code>vm.disk.write</code>, <code>vm.disk.read_ops</code>, <code>vm.disk.write_ops</code>; <code>vm.state</code> ellenőrzés: szüneteltetett, elakadt, hirtelen leállás, leállítás a vendégből). Minden virtuális gép így annak az ügyfélnek a HYPHA-terében landol, aki bérli, az ügyfél által adott néven, a hipervizorról semmit nem elárulva: így mutatja az S33D Hosting a VPS-eit az ügyfeleinek.</p>
+<h2 id="monitorsablonok"><span id="monitor-templates" aria-hidden="true"></span>Monitorsablonok<a class="anchor" href="#monitorsablonok" aria-hidden="true">#</a></h2>
+<p>A katalógus <strong>Virtualizáció</strong> családja: hibázó vSphere-konnektor, hibás ESXi gazdagép, elérhetetlen vagy majdnem megtelt adattároló, hibás vSphere virtuális gép, régi pillanatkép; elérhetetlen Proxmox, elveszett kvórum, offline csomópont, elérhetetlen vagy majdnem megtelt tároló, a kért állapotán kívüli HA-vendég, hibázó mentés; hibás Hyper-V virtuális gép, régi checkpoint, leromlott replikáció; hibás KVM virtuális gép, inaktív vagy majdnem megtelt pool.</p><p class="updated">Frissítve: 2026. november 19.</p><nav class="pager" aria-label="pages"><a href="/hu/docs/cloud/"><small>Előző</small>Felhők</a><a href="/hu/docs/generic-collection/" style="text-align:right"><small>Következő</small>OpenMetrics, pluginek, syslog</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · A HYPHA az S33D terméke. A szolgáltatás Franciaországban fut, az S33D saját infrastruktúráján.</span><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/pricing/">Árak</a><a href="/hu/faq/">GYIK</a><a href="/hu/legal-notice/">Jogi nyilatkozat</a><a href="/hu/terms/">Értékesítési feltételek</a><a href="/hu/privacy/">Adatvédelem</a><a href="#" data-s33d-cookies hidden>Sütik</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="M\u00e1sol\u00e1s",d="M\u00e1solva";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

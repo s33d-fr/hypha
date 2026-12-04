@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신서틱 테스트 · HYPHA</title>
+<meta name="description" content="HYPHA의 신서틱 테스트: HTTP, TCP, TLS, DNS, ICMP, 멀티스텝 시나리오, SMTP, IMAP, 메일 왕복, 메일용 DNS를 S33D나 사용자의 에이전트에서 실행해요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/synthetics/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/synthetiques/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/synthetics/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/synthetics/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/synthetics/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/synthetics/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/synthetics/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/synthetics/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/synthetics/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/synthetics/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/synthetics/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/synthetics/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/synthetics/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/synthetics/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/synthetics/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/synthetics/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/synthetics/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/synthetics/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/synthetics/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/synthetics/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/synthetics/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/synthetics/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/synthetics/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/synthetiques/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="신서틱 테스트">
+<meta property="og:description" content="HYPHA의 신서틱 테스트: HTTP, TCP, TLS, DNS, ICMP, 멀티스텝 시나리오, SMTP, IMAP, 메일 왕복, 메일용 DNS를 S33D나 사용자의 에이전트에서 실행해요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/synthetics/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "신서틱 테스트", "item": "https://hypha.s33d.fr/ko/docs/synthetics/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/synthetiques/" lang="fr">Français</option><option value="/en/docs/synthetics/" lang="en">English</option><option value="/es/docs/synthetics/" lang="es">Español</option><option value="/de/docs/synthetics/" lang="de">Deutsch</option><option value="/it/docs/synthetics/" lang="it">Italiano</option><option value="/pt/docs/synthetics/" lang="pt">Português</option><option value="/pl/docs/synthetics/" lang="pl">Polski</option><option value="/el/docs/synthetics/" lang="el">Ελληνικά</option><option value="/ar/docs/synthetics/" lang="ar">العربية</option><option value="/zh/docs/synthetics/" lang="zh">中文</option><option value="/nl/docs/synthetics/" lang="nl">Nederlands</option><option value="/sv/docs/synthetics/" lang="sv">Svenska</option><option value="/nb/docs/synthetics/" lang="nb">Norsk</option><option value="/cs/docs/synthetics/" lang="cs">Čeština</option><option value="/hu/docs/synthetics/" lang="hu">Magyar</option><option value="/ro/docs/synthetics/" lang="ro">Română</option><option value="/sk/docs/synthetics/" lang="sk">Slovenčina</option><option value="/hr/docs/synthetics/" lang="hr">Hrvatski</option><option value="/sl/docs/synthetics/" lang="sl">Slovenščina</option><option value="/tr/docs/synthetics/" lang="tr">Türkçe</option><option value="/ja/docs/synthetics/" lang="ja">日本語</option><option value="/ko/docs/synthetics/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/" aria-current="page">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 관찰</div><h1>신서틱 테스트</h1><p class="lead">HYPHA는 사이트, API, 메일을 일정한 간격으로 시험해요. 실행 위치는 S33D나 사용자의 네트워크 내부예요.</p><h2 id="test-types">테스트 유형<a class="anchor" href="#test-types" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>유형</th><th>점검 내용</th></tr></thead><tbody><tr><td><code>http</code></td><td>기대하는 상태, 기대하는 텍스트, 소요 시간, 리다이렉트, 인증서 만료</td></tr><tr><td><code>multistep</code></td><td>요청 여러 개로 이루어진 시나리오. 어서션과, 단계 사이에 넘겨 주는 추출 변수를 쓸 수 있어요</td></tr><tr><td><code>tcp</code></td><td>포트가 열려 있는지</td></tr><tr><td><code>ssl</code></td><td>제시된 인증서(체인, 이름, 만료). STARTTLS(SMTP, IMAP, POP3) 뒤에 있는 경우도 포함해요</td></tr><tr><td><code>dns</code></td><td>레코드에 대한 응답(유형, 질의한 서버, 기대하는 값)</td></tr><tr><td><code>icmp</code></td><td>ping 응답</td></tr><tr><td><code>smtp</code>, <code>imap</code></td><td>배너, 기능, 포트에 따른 STARTTLS 또는 TLS, 인증서</td></tr><tr><td><code>mail_roundtrip</code></td><td>인증된 발송 후 IMAP으로 메시지를 가져와요. 또는 외부 에코 서비스를 거쳐 그 SPF와 DKIM 보고서를 읽어요</td></tr><tr><td><code>mail_dns</code></td><td>MX, SPF(하나만, 마지막 한정자, 조회는 최대 10회), DMARC, 지정한 셀렉터의 DKIM, 차단 목록</td></tr></tbody></table></div>
+<p>간격: 30초에서 24시간. <code>mail_roundtrip</code>과 <code>mail_dns</code>는 최소 5분이에요.</p>
+<h2 id="assertions">어서션<a class="anchor" href="#assertions" aria-hidden="true">#</a></h2>
+<p><code>http</code>와 <code>ssl</code> 테스트, 그리고 <code>multistep</code>의 각 단계는 어서션을 받아요.</p>
+<div class="table"><table><thead><tr><th>어서션</th><th>예시</th></tr></thead><tbody><tr><td><code>status</code></td><td>200과 같음</td></tr><tr><td><code>header</code></td><td><code>content-type</code>에 <code>json</code>이 포함됨</td></tr><tr><td><code>body_contains</code></td><td>본문에 <code>Order confirmed</code>가 포함됨</td></tr><tr><td><code>json_path</code></td><td><code>$.stock</code>이 0보다 큼</td></tr><tr><td><code>latency_ms</code></td><td>800 미만</td></tr></tbody></table></div>
+<p>연산자: <code>eq</code>, <code>ne</code>, <code>lt</code>, <code>gt</code>, <code>contains</code>, <code>matches</code>.</p>
+<h3 id="multistep-journeys">멀티스텝 시나리오<a class="anchor" href="#multistep-journeys" aria-hidden="true">#</a></h3>
+<p>각 단계에서는 값(<code>json_path</code>, 헤더, 또는 정규식)을 추출해 두었다가, 나중에 <code>{{name}}</code>으로 주소, 헤더, 본문에서 다시 쓸 수 있어요. 예: 토큰을 받고, 그 토큰으로 API를 호출해요. 결과에는 각 단계의 소요 시간, 상태, 어서션이 자세히 나와요.</p>
+<h2 id="locations">측정 지점<a class="anchor" href="#locations" aria-hidden="true">#</a></h2>
+<ul><li><strong>S33D</strong>: S33D의 서버에서 테스트를 실행해요. 대상은 공인 주소뿐이에요.</li><li><strong>사용자의 에이전트</strong>(비공개 측정 지점): 호스트의 네트워크에서 테스트를 실행해요. 내부 주소도 대상이에요. 에이전트에서 <code>synthetics.enabled: true</code>를 켜세요. 에이전트는 제어 채널로 테스트를 받고 결과를 돌려보내요. <code>max_concurrent</code>는 동시에 실행하는 테스트 수의 상한이에요(기본값 4). 클라우드 메타데이터 주소(<code>169.254.0.0/16</code>, <code>fe80::/10</code>, <code>fd00:ec2::254</code>)는 리다이렉트를 포함해 거부돼요. 테스트가 호스트의 자격 증명을 읽지 못하게 하려는 거예요. 에이전트 설정에서 <code>synthetics.allow_link_local: true</code>로 하면 허용할 수 있어요.</li></ul>
+<p>테스트는 여러 측정 지점에서 실행할 수 있어요. 테스트 페이지에는 측정 지점별 결과가 나오고, 모니터는 실패한 측정 지점이 일정 수에 이를 때만 경보를 보낼 수도 있어요. <code>mail_roundtrip</code>과 <code>mail_dns</code> 테스트는 S33D에서만 실행돼요.</p>
+<h2 id="mail">메일<a class="anchor" href="#mail" aria-hidden="true">#</a></h2>
+<p>메일을 처음부터 끝까지 모니터링하려면 다음과 같이 해요.</p>
+<ol><li>각 MX(25번 포트)와 서브미션(587)에 <code>smtp</code>.</li><li>993에 <code>imap</code>.</li><li>인증서 만료를 위해 STARTTLS를 쓰는 <code>ssl</code>.</li><li><code>mail_roundtrip</code>: 전용 메일함이 자기 자신에게 메시지를 보내고 그것을 가져와요. 각 실행은 자기 메시지만 지워요.</li><li>각 도메인에 <code>mail_dns</code>: SPF, DMARC, DKIM, 차단 목록.</li></ol>
+<p>테스트용 메일함의 비밀번호는 API에서 가려진 채로 반환되고, 표시되는 일은 없어요.</p>
+<h2 id="alerting">경보<a class="anchor" href="#alerting" aria-hidden="true">#</a></h2>
+<p><strong>신서틱 테스트 실패</strong> 템플릿은 N번 연속 실패하면 경보를 보내요(기본값 2번). 테스트가 수집한 인증서는 <strong>인증서</strong> 페이지에도 나타나요.</p>
+<h2 id="what-plans-count">요금제에 포함되는 것<a class="anchor" href="#what-plans-count" aria-hidden="true">#</a></h2>
+<p>S33D에서 실행한 테스트는 요금제별로 세고, 사용자의 에이전트에서 실행한 테스트에는 제한이 없어요. <a href="/ko/pricing/">요금</a>을 참고하세요.</p><p class="updated">업데이트: 2026년 11월 19일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/traces/"><small>이전</small>트레이스와 OpenTelemetry</a><a href="/ko/docs/monitors/" style="text-align:right"><small>다음</small>모니터</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

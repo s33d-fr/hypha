@@ -45,7 +45,7 @@ export default {
   'public.s.free.l': 'serwerów monitorowanych bezpłatnie przez S33D',
   'public.s.port.v': '0',
   'public.s.port.l': 'portów otwieranych przez agenta na Twoich serwerach',
-  'public.s.pro.v': '2 €',
+  'public.s.pro.v': '2 €',
   'public.s.pro.l': 'netto za serwer miesięcznie, w planie Pro',
   'public.demo_alt': 'Ekran Problemy w HYPHA: alert „jednostka systemd nie powiodła się” na web-01 jest wyjaśniony, z przyczyną i dowodami, oraz przyciskiem restartującym shop-worker.service.',
   'public.demo_cap': 'Przestrzeń demonstracyjna, dane fikcyjne',

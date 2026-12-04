@@ -10,7 +10,7 @@ import { registerServiceWorker } from './pwa.js';
 
 // Lien venu d'un courriel ou d'une notification (`/monitors/6`) : la route passe dans le hash.
 // Les entrées de langue (/en/, /es/, /ar/…) restent telles quelles : ce ne sont pas des routes.
-const LANG_ENTRY = /^\/(en|es|de|it|pt|pl|el|ar|zh)\/(index\.html)?$/;
+const LANG_ENTRY = /^\/(en|es|de|it|pt|pl|el|ar|zh|nl|sv|nb|cs|hu|ro|sk|hr|sl|tr|ja|ko)\/(index\.html)?$/;
 if (location.pathname !== '/' && location.pathname !== '/index.html' && !LANG_ENTRY.test(location.pathname) && !location.hash) {
   history.replaceState(null, '', '/#' + location.pathname + location.search);
 }

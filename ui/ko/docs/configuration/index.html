@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에이전트 설정 레퍼런스 · HYPHA</title>
+<meta name="description" content="hypha.yaml과 conf.d의 모든 키를 설명해요. 키, 서버, 태그, 로그, 프로세스, 네트워크, 점검, 통합, SNMP, 조치, 업데이트예요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/configuration/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/configuration/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/configuration/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/configuration/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/configuration/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/configuration/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/configuration/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/configuration/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/configuration/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/configuration/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/configuration/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/configuration/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/configuration/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/configuration/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/configuration/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/configuration/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/configuration/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/configuration/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/configuration/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/configuration/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/configuration/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/configuration/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/configuration/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/configuration/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="에이전트 설정 레퍼런스">
+<meta property="og:description" content="hypha.yaml과 conf.d의 모든 키를 설명해요. 키, 서버, 태그, 로그, 프로세스, 네트워크, 점검, 통합, SNMP, 조치, 업데이트예요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/configuration/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "에이전트 설정 레퍼런스", "item": "https://hypha.s33d.fr/ko/docs/configuration/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/configuration/" lang="fr">Français</option><option value="/en/docs/configuration/" lang="en">English</option><option value="/es/docs/configuration/" lang="es">Español</option><option value="/de/docs/configuration/" lang="de">Deutsch</option><option value="/it/docs/configuration/" lang="it">Italiano</option><option value="/pt/docs/configuration/" lang="pt">Português</option><option value="/pl/docs/configuration/" lang="pl">Polski</option><option value="/el/docs/configuration/" lang="el">Ελληνικά</option><option value="/ar/docs/configuration/" lang="ar">العربية</option><option value="/zh/docs/configuration/" lang="zh">中文</option><option value="/nl/docs/configuration/" lang="nl">Nederlands</option><option value="/sv/docs/configuration/" lang="sv">Svenska</option><option value="/nb/docs/configuration/" lang="nb">Norsk</option><option value="/cs/docs/configuration/" lang="cs">Čeština</option><option value="/hu/docs/configuration/" lang="hu">Magyar</option><option value="/ro/docs/configuration/" lang="ro">Română</option><option value="/sk/docs/configuration/" lang="sk">Slovenčina</option><option value="/hr/docs/configuration/" lang="hr">Hrvatski</option><option value="/sl/docs/configuration/" lang="sl">Slovenščina</option><option value="/tr/docs/configuration/" lang="tr">Türkçe</option><option value="/ja/docs/configuration/" lang="ja">日本語</option><option value="/ko/docs/configuration/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/" aria-current="page">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 에이전트 설치</div><h1>에이전트 설정 레퍼런스</h1><p class="lead">메인 파일 하나와 conf.d의 추가 파일, 그리고 재시작 전에 모든 것을 검사하는 명령이 있어요.</p><h2 id="where-the-configuration-lives">설정 파일 위치<a class="anchor" href="#where-the-configuration-lives" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>시스템</th><th>메인 파일</th><th>추가 파일</th></tr></thead><tbody><tr><td>Linux</td><td><code>/etc/hypha/hypha.yaml</code>(600)</td><td><code>/etc/hypha/conf.d/*.yaml</code></td></tr><tr><td>Windows</td><td><code>C:\ProgramData\Hypha\hypha.yaml</code></td><td><code>C:\ProgramData\Hypha\conf.d\*.yaml</code></td></tr><tr><td>Docker</td><td>컨테이너 안의 <code>/etc/hypha/hypha.yaml</code></td><td>마운트한 <code>/etc/hypha/conf.d/</code></td></tr></tbody></table></div>
+<p>읽기 규칙:</p>
+<ul><li><code>conf.d/*.yaml</code> 파일은 메인 파일 다음에 알파벳 순서로 읽고 키별로 병합해요. 객체는 병합되고, 목록은 통째로 바뀌고, 없는 키는 값이 그대로 유지돼요.</li><li><code>HYPHA_API_KEY</code>와 <code>HYPHA_URL</code> 변수가 파일보다 우선해요.</li><li>읽을 수 없거나 올바르지 않은 파일이 있으면 에이전트가 멈춰요. 절반만 읽은 설정으로 동작하는 일은 없어요. 알 수 없는 키는 경고일 뿐이에요.</li></ul>
+<p>재시작하기 전에는 항상 다음을 실행해요.</p>
+<pre><code class="language-bash">sudo hypha-agent check-config</code></pre>
+<p>이 명령은 병합된 설정을 비밀 값을 가린 채 보여 주고, 오류마다 원본 파일을 알려 줘요.</p>
+<h2 id="general-keys">일반 키<a class="anchor" href="#general-keys" aria-hidden="true">#</a></h2>
+<div class="table"><table><thead><tr><th>키</th><th>기본값</th><th>용도</th></tr></thead><tbody><tr><td><code>api_key</code></td><td>(필수)</td><td>수집 키. <code>hph_</code> 뒤에 40자가 와요</td></tr><tr><td><code>url</code></td><td><code>https://hypha.s33d.fr</code></td><td>수집 서버. 자체 호스팅이면 내 주소</td></tr><tr><td><code>hostname</code></td><td>시스템 이름</td><td>HYPHA에서 쓰는 호스트 이름</td></tr><tr><td><code>tags</code></td><td><code>{}</code></td><td>에이전트가 보내는 모든 데이터에 붙는 태그. 키에 쓸 수 있는 문자는 <code>a-z 0-9 _ . - /</code></td></tr><tr><td><code>interval</code></td><td><code>15s</code></td><td>메트릭과 점검 간격(최소 1초)</td></tr><tr><td><code>tls_skip_verify</code></td><td><code>false</code></td><td>사내 인증서를 쓰는 자체 호스팅 서버에서만 인증서 검증을 꺼요</td></tr><tr><td><code>proxy</code></td><td>(비어 있음)</td><td>HTTP 프록시. 비어 있으면 <code>HTTPS_PROXY</code>와 <code>NO_PROXY</code> 변수를 써요</td></tr><tr><td><code>buffer.dir</code>, <code>buffer.max_mb</code></td><td><code>/var/lib/hypha/buffer</code>, <code>256</code></td><td>전송에 실패한 데이터를 담는 디스크 버퍼. 한도를 넘으면 오래된 것부터 지워져요</td></tr></tbody></table></div>
+<h2 id="logs">로그<a class="anchor" href="#logs" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">logs:
+  enabled: true
+  journald: true                       # Linux: systemd journal
+  windows_eventlog: [System, Application]
+  files:
+    - {path: /var/log/nginx/*.log, service: nginx, source: nginx}
+    - {path: /srv/app/logs/*.json, service: shop}
+  exclude_patterns: [&quot;GET /health&quot;]    # regular expressions, lines never sent</code></pre>
+<p>JSON 줄은 디코딩돼요. <code>message</code> 또는 <code>msg</code>는 메시지가 되고, <code>level</code> 또는 <code>severity</code>는 상태가 되고, 나머지는 속성에 들어가요. 메시지는 32 KiB에서 잘려요. 서버 쪽에서 양을 줄이는 방법은 <a href="/ko/docs/logs/#exclusion-filters-and-sampling">제외 필터</a>도 참고하세요.</p>
+<h2 id="processes-network-containers">프로세스, 네트워크, 컨테이너<a class="anchor" href="#processes-network-containers" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">processes:
+  enabled: true
+  include: [&quot;^java&quot;, &quot;gunicorn&quot;]   # always collected, on top of the top 30 by CPU and by memory
+network:
+  enabled: true
+  # exclude_interfaces: [lo, &quot;docker*&quot;, &quot;veth*&quot;, &quot;br-*&quot;, &quot;virbr*&quot;, &quot;cali*&quot;, &quot;flannel*&quot;, &quot;cni*&quot;]
+containers:
+  enabled: auto                     # auto = if /var/run/docker.sock exists</code></pre>
+<h2 id="checks">점검<a class="anchor" href="#checks" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">checks:
+  systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
+  windows_services: [W3SVC]         # followed; a stopped automatic service is reported
+  windows_services_exclude: [&quot;^Veeam&quot;]
+  windows_auto_services: auto       # auto, always, never
+  http:
+    - {name: site, url: &quot;https://example.com/&quot;, expect_status: 200, timeout: 5s}
+  tcp:
+    - {name: db, address: &quot;192.0.2.5:5432&quot;, timeout: 3s}
+  processes:
+    - {name: nginx}
+    - {name: gunicorn, match: contains, min: 2}
+    - {name: &quot;^php-fpm[0-9.]*$&quot;, match: regex, min: 1, max: 1}</code></pre>
+<p>HTTP와 TCP 점검은 호스트에서 시작되므로 내부 주소도 볼 수 있어요. 이력과 검증 조건이 있는 예약 테스트는 <a href="/ko/docs/synthetics/">신서틱 테스트</a>를 참고하세요.</p>
+<h2 id="integrations">통합<a class="anchor" href="#integrations" aria-hidden="true">#</a></h2>
+<p>각 통합은 해당 소프트웨어가 감지되면 자동으로 켜져요(<code>enabled: auto</code>). 강제로 켜거나(<code>true</code>) 끌 수(<code>false</code>)도 있어요. 상태는 <strong>설정 › 에이전트</strong>에 표시돼요. ok, 없음, 비활성, 또는 만난 오류 중 하나예요. 각각의 설명은 <a href="/ko/docs/integrations/">통합</a>, <a href="/ko/docs/databases/">데이터베이스</a>, <a href="/ko/docs/snmp/">SNMP</a>, <a href="/ko/docs/cloud/">클라우드</a>, <a href="/ko/docs/virtualization/">가상화</a>, <a href="/ko/docs/kubernetes/">Kubernetes</a>, <a href="/ko/docs/ai-and-gpu/">AI와 GPU</a>, <a href="/ko/docs/generic-collection/">범용 수집</a> 페이지에 있어요(<code>integrations.openmetrics</code>, <code>integrations.plugins</code>는 목록이며 <code>conf.d</code> 파일에 걸쳐 합쳐져요).</p>
+<h3 id="several-instances">여러 인스턴스<a class="anchor" href="#several-instances" aria-hidden="true">#</a></h3>
+<p>하나의 통합으로 여러 대상을 읽으려면(ovhcloud, mysql, redis, memcached, rabbitmq, mongodb, opensearch, kubernetes, libvirt, proxmox, aws, scaleway, azure, gcp, ollama, phpfpm, varnish, squid, lighttpd, supervisord, pgbouncer, proxysql, clickhouse, couchdb, couchbase, zookeeper, ceph, openldap, powerdns, powerdns_recursor, keycloak, nexus, harbor, fluentd, wazuh, suricata) <code>instances</code> 목록을 지정해요. 각 항목에는 <code>name</code>(소문자, 숫자, <code>-</code>, <code>_</code>)이 있고, 통합의 기본값에서 출발해 <code>conf.d</code> 파일에 걸쳐 합쳐져요. 이 데이터에는 <code>instance_name</code> 태그가 붙어요.</p>
+<pre><code class="language-yaml">integrations:
+  redis:
+    instances:
+      - {name: sessions, address: &quot;127.0.0.1:6379&quot;}
+      - {name: queue, address: &quot;127.0.0.1:6380&quot;, password: &quot;…&quot;}</code></pre>
+<h2 id="application-metrics-and-traces">애플리케이션 메트릭과 트레이스<a class="anchor" href="#application-metrics-and-traces" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">statsd:
+  enabled: true
+  listen: 127.0.0.1:8125     # DogStatsD format: name:value|g|c|ms|h|s|#tag:value
+otlp:
+  enabled: false
+  listen: 127.0.0.1:4318     # OTLP/HTTP: the agent relays to HYPHA, adding the key</code></pre>
+<p>루프백 밖에서 수신하면 경고가 나와요. 포트가 네트워크에 열리기 때문이에요.</p>
+<p>Syslog 수신(<code>syslog:</code>, 기본으로 꺼져 있음)은 <a href="/ko/docs/generic-collection/#syslog-reception">범용 수집</a>에서 설명해요.</p>
+<h2 id="control-channel-updates-actions">제어 채널, 업데이트, 조치<a class="anchor" href="#control-channel-updates-actions" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">control:
+  enabled: true
+  interval: 30s            # the agent polls the server; no port open on the host
+auto_update: false         # follow the target version set in Settings › Agents
+actions:
+  enabled: false
+  allow: [restart_service, start_service, stop_service]   # also: run_script, update_agent
+  services: [&quot;*&quot;]
+  deny_services: [&quot;sshd*&quot;, &quot;ssh*&quot;, &quot;hypha-agent*&quot;, &quot;systemd-*&quot;]
+  scripts:
+    clear-cache: /etc/hypha/scripts/clear-cache.sh
+  timeout: 120s
+synthetics:
+  enabled: false           # private synthetic test location
+  max_concurrent: 4
+inventory:
+  enabled: true
+  interval: 6h
+  packages: true</code></pre>
+<p>조치는 기본으로 꺼져 있어요. 목록에 무엇이 있든 에이전트 자신의 서비스는 절대 건드리지 않아요. 이름 붙은 스크립트는 절대 경로여야 하고, root 소유여야 하며, 그룹과 다른 사용자가 쓸 수 없어야 해요. 인자 없이 실행되고 출력은 64 KiB로 제한돼요. <a href="/ko/docs/explain-and-repair/">설명과 복구</a>와 <a href="/ko/docs/fleet/">플릿과 업데이트</a>를 참고하세요.</p>
+<h2 id="snmp">SNMP<a class="anchor" href="#snmp" aria-hidden="true">#</a></h2>
+<pre><code class="language-yaml">snmp:
+  enabled: true
+  interval: 60s
+  devices:
+    - {name: rack-1-switch, address: 192.0.2.10, version: 2c, community: readonly, tags: {role: switch}}
+  traps: {enabled: false, listen: &quot;0.0.0.0:162&quot;, community: public}</code></pre>
+<p>버전, 프로파일, SNMPv3 설정은 <a href="/ko/docs/snmp/">SNMP</a> 페이지에 있어요. SNMP 비밀 값은 에이전트 설정 안에만 있고 서버로는 가지 않아요.</p><p class="updated">업데이트: 2026년 11월 20일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/kubernetes/"><small>이전</small>Kubernetes</a><a href="/ko/docs/fleet/" style="text-align:right"><small>다음</small>플릿과 업데이트</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prometheus sunan yazılımlar: Consul, Vault, Traefik, Kafka, GitLab, Argo CD… · HYPHA</title>
+<meta name="description" content="Prometheus metrikleri yayımlayan yazılımları (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, ScyllaDB, Pulsar, Celery, n8n, Temporal, GitLab, SonarQube, Solr, WildFly, cert-manager, Velero, Argo CD, Linkerd, KEDA) ve Prometheus JMX exporter üzerinden Java yazılımlarını (Tomcat, Kafka, ActiveMQ, Cassandra) HYPHA ile izleyin.">
+<link rel="canonical" href="https://hypha.s33d.fr/tr/docs/prometheus-software/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/prometheus-software/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/prometheus-software/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/prometheus-software/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/prometheus-software/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/prometheus-software/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/prometheus-software/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/prometheus-software/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/prometheus-software/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/prometheus-software/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/prometheus-software/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/prometheus-software/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/prometheus-software/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/prometheus-software/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/prometheus-software/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/prometheus-software/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/prometheus-software/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/prometheus-software/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/prometheus-software/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/prometheus-software/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/prometheus-software/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Prometheus sunan yazılımlar: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…">
+<meta property="og:description" content="Prometheus metrikleri yayımlayan yazılımları (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, ScyllaDB, Pulsar, Celery, n8n, Temporal, GitLab, SonarQube, Solr, WildFly, cert-manager, Velero, Argo CD, Linkerd, KEDA) ve Prometheus JMX exporter üzerinden Java yazılımlarını (Tomcat, Kafka, ActiveMQ, Cassandra) HYPHA ile izleyin.">
+<meta property="og:url" content="https://hypha.s33d.fr/tr/docs/prometheus-software/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dokümantasyon", "item": "https://hypha.s33d.fr/tr/docs/"}, {"@type": "ListItem", "position": 2, "name": "Prometheus sunan yazılımlar: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…", "item": "https://hypha.s33d.fr/tr/docs/prometheus-software/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">İçeriğe geç</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/" class="hide-sm">SSS</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">TR</span><select data-langues aria-label="Dil"><option value="/docs/logiciels-prometheus/" lang="fr">Français</option><option value="/en/docs/prometheus-software/" lang="en">English</option><option value="/es/docs/prometheus-software/" lang="es">Español</option><option value="/de/docs/prometheus-software/" lang="de">Deutsch</option><option value="/it/docs/prometheus-software/" lang="it">Italiano</option><option value="/pt/docs/prometheus-software/" lang="pt">Português</option><option value="/pl/docs/prometheus-software/" lang="pl">Polski</option><option value="/el/docs/prometheus-software/" lang="el">Ελληνικά</option><option value="/ar/docs/prometheus-software/" lang="ar">العربية</option><option value="/zh/docs/prometheus-software/" lang="zh">中文</option><option value="/nl/docs/prometheus-software/" lang="nl">Nederlands</option><option value="/sv/docs/prometheus-software/" lang="sv">Svenska</option><option value="/nb/docs/prometheus-software/" lang="nb">Norsk</option><option value="/cs/docs/prometheus-software/" lang="cs">Čeština</option><option value="/hu/docs/prometheus-software/" lang="hu">Magyar</option><option value="/ro/docs/prometheus-software/" lang="ro">Română</option><option value="/sk/docs/prometheus-software/" lang="sk">Slovenčina</option><option value="/hr/docs/prometheus-software/" lang="hr">Hrvatski</option><option value="/sl/docs/prometheus-software/" lang="sl">Slovenščina</option><option value="/tr/docs/prometheus-software/" lang="tr" selected>Türkçe</option><option value="/ja/docs/prometheus-software/" lang="ja">日本語</option><option value="/ko/docs/prometheus-software/" lang="ko">한국어</option></select></label><a class="btn" href="/">Giriş yapın</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>Dokümantasyon içindekiler</summary><h2>Başlarken</h2><ul><li><a href="/tr/docs/">Genel bakış</a></li><li><a href="/tr/docs/getting-started/">Başlarken</a></li><li><a href="/tr/docs/videos/">Videolar</a></li></ul><h2>Ajanı kurun</h2><ul><li><a href="/tr/docs/agent-linux/">Linux</a></li><li><a href="/tr/docs/agent-windows/">Windows</a></li><li><a href="/tr/docs/agent-docker/">Docker</a></li><li><a href="/tr/docs/kubernetes/">Kubernetes</a></li><li><a href="/tr/docs/configuration/">Ajan yapılandırması</a></li><li><a href="/tr/docs/fleet/">Filo ve güncellemeler</a></li></ul><h2>Entegrasyonlar</h2><ul><li><a href="/tr/docs/integrations/">Sistem, web ve e-posta</a></li><li><a href="/tr/docs/databases/">Veritabanları</a></li><li><a href="/tr/docs/snmp/">SNMP</a></li><li><a href="/tr/docs/cloud/">Bulutlar</a></li><li><a href="/tr/docs/virtualization/">Sanallaştırma</a></li><li><a href="/tr/docs/generic-collection/">OpenMetrics, eklentiler, syslog</a></li><li><a href="/tr/docs/syslog-devices/">Cihazlar (syslog)</a></li><li><a href="/tr/docs/applications-and-services/">Uygulamalar ve hizmetler</a></li><li><a href="/tr/docs/prometheus-software/" aria-current="page">Prometheus yazılımları</a></li><li><a href="/tr/docs/windows/">Windows</a></li><li><a href="/tr/docs/ai-and-gpu/">Yapay zekâ ve GPU</a></li><li><a href="/tr/docs/ci-forges-and-business-apps/">CI, forge&#x27;lar ve iş uygulamaları</a></li><li><a href="/tr/docs/self-hosted-apps/">Kendi sunucunuzdaki uygulamalar</a></li><li><a href="/tr/docs/network-storage-backups/">Ağ, depolama ve yedeklemeler</a></li><li><a href="/tr/docs/boxes-and-defense/">Modemler ve savunma</a></li></ul><h2>Gözlemleyin</h2><ul><li><a href="/tr/docs/metrics/">Metrikler ve panolar</a></li><li><a href="/tr/docs/logs/">Günlükler</a></li><li><a href="/tr/docs/traces/">İzler ve OpenTelemetry</a></li><li><a href="/tr/docs/synthetics/">Sentetik testler</a></li></ul><h2>Uyarı ve müdahale</h2><ul><li><a href="/tr/docs/monitors/">İzleyiciler</a></li><li><a href="/tr/docs/alerts-and-channels/">Alarmlar ve kanallar</a></li><li><a href="/tr/docs/downtimes/">Kesinti süreleri</a></li><li><a href="/tr/docs/incidents/">Olaylar</a></li><li><a href="/tr/docs/slos/">SLO&#x27;lar</a></li><li><a href="/tr/docs/status-pages/">Durum sayfaları</a></li><li><a href="/tr/docs/explain-and-repair/">Açıklama ve onarım</a></li><li><a href="/tr/docs/mobile-app/">Mobil uygulama</a></li></ul><h2>Yönetim</h2><ul><li><a href="/tr/docs/accounts-and-roles/">Hesaplar ve roller</a></li><li><a href="/tr/docs/plans-and-billing/">Planlar ve faturalandırma</a></li><li><a href="/tr/docs/api/">API</a></li><li><a href="/tr/docs/self-hosting/">Kendi sunucunuzda barındırma</a></li><li><a href="/tr/docs/security/">Güvenlik</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/tr/docs/">Dokümantasyon</a> › Entegrasyonlar</div><h1>Prometheus sunan yazılımlar: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…</h1><p class="lead">Ajanın OpenMetrics okuyucusu için hazır yirmi dokuz profil: ürün başına tek yapılandırma satırı, temiz metrik adları, her biri için izleyici şablonları ve bir katalog panosu.</p><h2 id="bir-bak-ta"><span id="at-a-glance" aria-hidden="true"></span>Bir bakışta<a class="anchor" href="#bir-bak-ta" aria-hidden="true">#</a></h2>
+<p>Her ürün, ajanın <a href="/tr/docs/generic-collection/">OpenMetrics okuyucusu</a> tarafından bir <strong>profil</strong> ile okunur; profil portu, yolu, tutulan aileleri, HYPHA adlarını ve tutulan etiketleri belirler. Profiller, bir S33D test ortamında kapsayıcılarda çalıştırılan gerçek ürünlerin çıktılarına göre yazıldı (sürümler son sütunda).</p>
+<div class="table"><table><thead><tr><th>Ürün</th><th>Profil</th><th>Varsayılan adres</th><th>Ad alanı</th><th>Test edilen sürüm</th></tr></thead><tbody><tr><td>HashiCorp Consul</td><td><code>consul</code></td><td><code>http://127.0.0.1:8500/v1/agent/metrics?format=prometheus</code></td><td><code>consul.*</code></td><td>Consul 2.1.0</td></tr><tr><td>HashiCorp Vault</td><td><code>vault</code></td><td><code>https://127.0.0.1:8200/v1/sys/metrics?format=prometheus</code></td><td><code>vault.*</code></td><td>Vault 2.2.2</td></tr><tr><td>etcd</td><td><code>etcd</code></td><td><code>http://127.0.0.1:2379/metrics</code></td><td><code>etcd.*</code></td><td>etcd 3.6.5</td></tr><tr><td>CoreDNS</td><td><code>coredns</code></td><td><code>http://127.0.0.1:9153/metrics</code></td><td><code>coredns.*</code></td><td>CoreDNS 1.12.4</td></tr><tr><td>Traefik Proxy</td><td><code>traefik</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>traefik.*</code></td><td>Traefik 3.7.19</td></tr><tr><td>Envoy Proxy</td><td><code>envoy</code></td><td><code>http://127.0.0.1:9901/stats/prometheus</code></td><td><code>envoy.*</code></td><td>Envoy 1.36.13</td></tr><tr><td>Kong Gateway</td><td><code>kong</code></td><td><code>http://127.0.0.1:8100/metrics</code></td><td><code>kong.*</code></td><td>Kong 3.9.4</td></tr><tr><td>CockroachDB</td><td><code>cockroachdb</code></td><td><code>https://127.0.0.1:8080/_status/vars</code></td><td><code>cockroachdb.*</code></td><td>CockroachDB 26.4.1</td></tr><tr><td>ScyllaDB</td><td><code>scylla</code></td><td><code>http://127.0.0.1:9180/metrics</code></td><td><code>scylla.*</code></td><td>ScyllaDB 2026.3.6</td></tr><tr><td>Apache Pulsar</td><td><code>pulsar</code></td><td><code>http://127.0.0.1:8080/metrics/</code></td><td><code>pulsar.*</code></td><td>Pulsar 5.0.1 (bağımsız)</td></tr><tr><td>Celery (Flower üzerinden)</td><td><code>celery</code></td><td><code>http://127.0.0.1:5555/metrics</code></td><td><code>celery.*</code></td><td>Celery 5.7.0, Flower 2.2.0</td></tr><tr><td>n8n</td><td><code>n8n</code></td><td><code>http://127.0.0.1:5678/metrics</code></td><td><code>n8n.*</code></td><td>n8n 2.48.6</td></tr><tr><td>Temporal</td><td><code>temporal</code></td><td><code>http://127.0.0.1:9090/metrics</code></td><td><code>temporal.*</code></td><td>Temporal 1.32.2</td></tr><tr><td>GitLab (Rails, Puma)</td><td><code>gitlab</code></td><td><code>http://127.0.0.1:8080/-/metrics</code></td><td><code>gitlab.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Sidekiq)</td><td><code>gitlab_sidekiq</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>gitlab_sidekiq.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>GitLab (Gitaly)</td><td><code>gitaly</code></td><td><code>http://127.0.0.1:9236/metrics</code></td><td><code>gitaly.*</code></td><td>GitLab CE 19.6.1</td></tr><tr><td>SonarQube</td><td><code>sonarqube</code></td><td><code>http://127.0.0.1:9000/api/monitoring/metrics</code></td><td><code>sonarqube.*</code></td><td>Community Build 26.11</td></tr><tr><td>Apache Solr</td><td><code>solr</code></td><td><code>http://127.0.0.1:8983/solr/admin/metrics?wt=prometheus</code></td><td><code>solr.*</code></td><td>Solr 10.1.0 ve 9.11.0</td></tr><tr><td>WildFly</td><td><code>wildfly</code></td><td><code>http://127.0.0.1:9990/metrics</code></td><td><code>wildfly.*</code></td><td>WildFly 42.0.0</td></tr><tr><td>Apache Tomcat</td><td><code>tomcat</code></td><td><code>http://127.0.0.1:9404/metrics</code> (JMX exporter)</td><td><code>tomcat.*</code></td><td>Tomcat 11.0.29</td></tr><tr><td>Apache Kafka</td><td><code>kafka</code></td><td><code>http://127.0.0.1:9405/metrics</code> (JMX exporter)</td><td><code>kafka.*</code></td><td>Kafka 4.3.1 (KRaft)</td></tr><tr><td>Apache ActiveMQ Classic</td><td><code>activemq</code></td><td><code>http://127.0.0.1:9406/metrics</code> (JMX exporter)</td><td><code>activemq.*</code></td><td>ActiveMQ 6.2.0</td></tr><tr><td>Apache Cassandra</td><td><code>cassandra</code></td><td><code>http://127.0.0.1:9407/metrics</code> (JMX exporter)</td><td><code>cassandra.*</code></td><td>Cassandra 5.0.9</td></tr><tr><td>cert-manager</td><td><code>cert_manager</code></td><td><code>http://127.0.0.1:9402/metrics</code></td><td><code>cert_manager.*</code></td><td>cert-manager 1.21.3 (k3s 1.35)</td></tr><tr><td>Velero</td><td><code>velero</code></td><td><code>http://127.0.0.1:8085/metrics</code></td><td><code>velero.*</code></td><td>Velero 1.18.2 (k3s 1.35)</td></tr><tr><td>Argo CD (denetleyici)</td><td><code>argocd</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>argocd.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Argo CD (depolar)</td><td><code>argocd_repo_server</code></td><td><code>http://127.0.0.1:8084/metrics</code></td><td><code>argocd_repo_server.*</code></td><td>Argo CD 3.6.2 (k3s 1.35)</td></tr><tr><td>Linkerd (proxy)</td><td><code>linkerd</code></td><td><code>http://127.0.0.1:4191/metrics</code></td><td><code>linkerd.*</code></td><td>Linkerd edge-26.11.2 (k3s 1.35)</td></tr><tr><td>KEDA</td><td><code>keda</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>keda.*</code></td><td>KEDA 2.21.1 (k3s 1.35)</td></tr></tbody></table></div>
+<p>“Test edildi”, ürünün bir kapsayıcıda çalıştığı, ajanın onu okuduğu ve burada anlatılan adları ürettiği anlamına gelir. Üreticinin belgelediği ancak test sırasında bulunmayan (yalnızca olayları gerçekleştikten sonra görünen) birkaç aile korunmuştur ve aşağıda belirtilmiştir.</p>
+<h2 id="bir-urunu-tan-mlama"><span id="declaring-a-product" aria-hidden="true"></span>Bir ürünü tanımlama<a class="anchor" href="#bir-urunu-tan-mlama" aria-hidden="true">#</a></h2>
+<p><code>integrations.openmetrics</code> altında ürün başına bir girdi:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: consul                       # default address from the table above
+    - profile: traefik
+      url: http://127.0.0.1:8082            # no path: the profile&#x27;s path is added
+    - profile: vault
+      url: https://vault.lan:8200           # ?format=prometheus is added too
+      ca_file: /etc/hypha/vault-ca.pem
+      bearer_token_file: /etc/hypha/vault-metrics.token
+    - profile: kafka
+      name: kafka-1                         # two brokers on one machine: one name each
+    - profile: kafka
+      name: kafka-2
+      url: http://127.0.0.1:9415</code></pre>
+<ul><li><code>instance_name</code> profil adıdır veya <code>name</code> değeridir; her seri ayrıca <code>endpoint</code> taşır.</li><li>Hedef yanıt vermeyi bıraktığında <code>openmetrics.can_connect</code> kontrolü kritik olur; <strong>Yazılıma ulaşılamıyor (OpenMetrics profili)</strong> şablonu bunu belirli bir <code>instance_name</code> için izler.</li><li>Sayaçlar saniye başına oranlara dönüşür; histogramlar ve summary'ler <code>.count</code>, <code>.sum</code>, <code>.avg</code> ve yüzdelik değerlerini (<code>.p50</code>, <code>.p95</code>, <code>.p99</code>…) verir.</li><li>Girdinin <code>metrics</code>, <code>rename</code>, <code>labels</code> ve <code>tags</code> alanları profili genişletir; <code>max_series</code> (2.000) bir hedefin serilerini sınırlar.</li></ul>
+<h2 id="altyap"><span id="infrastructure" aria-hidden="true"></span>Altyapı<a class="anchor" href="#altyap" aria-hidden="true">#</a></h2>
+<h3 id="hashicorp-consul">HashiCorp Consul<a class="anchor" href="#hashicorp-consul" aria-hidden="true">#</a></h3>
+<p>Consul ajanının yapılandırmasında: <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code> (saklama süresi olmadan yanıt boştur). ACL'lerle bir <code>agent:read</code> belirteci gerekir (<code>bearer_token_file</code>).</p>
+<ul><li><code>consul.server.is_leader</code>, <code>consul.autopilot.healthy</code>, <code>consul.autopilot.failure_tolerance</code>, <code>consul.members.servers</code>, <code>consul.members.clients</code>.</li><li>Katalog: <code>consul.catalog.nodes</code>, <code>.catalog.services</code>, <code>.catalog.service_instances</code>, <code>consul.kv.entries</code>.</li><li>Raft: <code>consul.raft.apply</code> (saniye başına), <code>consul.raft.commit_time</code> ve <code>consul.raft.leader.last_contact</code> (ms cinsinden summary'ler: <code>.p50</code>, <code>.p90</code>, <code>.p99</code>), <code>consul.raft.state.candidate</code> ve <code>.state.leader</code> (seçimler).</li><li><code>consul.rpc.request</code>, <code>consul.rpc.request_error</code>, <code>consul.http.request</code> (ms, <code>method</code> ve <code>path</code> etiketleri), <code>consul.kvs.apply</code>, <code>consul.runtime.alloc</code>, <code>consul.runtime.goroutines</code>, <code>consul.agent.tls_cert_expiry</code>.</li></ul>
+<p>Consul, sağlık kontrollerinin durumunu Prometheus biçiminde yayımlamaz.</p>
+<h3 id="hashicorp-vault">HashiCorp Vault<a class="anchor" href="#hashicorp-vault" aria-hidden="true">#</a></h3>
+<p>Vault yapılandırmasında: <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code>. Dinleyicide <code>telemetry { unauthenticated_metrics_access = true }</code> varsa belirteç gerekmez; yoksa ilkesi <code>sys/metrics</code> yolunu okuyabilen bir belirteç gerekir (<code>bearer_token_file</code>). Profil, üretimdeki bir Vault gibi HTTPS'i hedefler.</p>
+<ul><li><code>vault.core.unsealed</code> (0 = mühürlü), <code>vault.core.active</code>, <code>vault.core.performance_standby</code>, <code>vault.core.in_flight_requests</code>.</li><li>ms cinsinden süreler (<code>.count</code>, <code>.p50</code>, <code>.p90</code>, <code>.p99</code>): <code>vault.core.handle_request</code>, <code>.core.handle_login_request</code>, <code>.core.check_token</code>, <code>vault.barrier.get</code>, <code>vault.barrier.put</code>.</li><li><code>vault.expire.num_leases</code>, <code>vault.expire.num_irrevocable_leases</code>, <code>vault.token.count_by_ttl</code>, <code>vault.identity.entity_count</code>, <code>vault.runtime.alloc</code>, <code>vault.runtime.goroutines</code>.</li><li>Testte görülmeden korunanlar (dev modu): <code>vault.audit.log_request_failure</code>, <code>vault.audit.log_response_failure</code> (bir denetim cihazıyla), <code>vault.raft.leader.last_contact</code> (tümleşik depolama).</li></ul>
+<h3 id="etcd">etcd<a class="anchor" href="#etcd" aria-hidden="true">#</a></h3>
+<p>2379 istemci portu veya <code>--listen-metrics-urls</code> adresi (kubeadm ile <code>http://127.0.0.1:2381</code>).</p>
+<ul><li><code>etcd.server.has_leader</code>, <code>etcd.server.is_leader</code>, <code>etcd.server.leader_changes</code>, <code>etcd.server.proposals.failed</code>, <code>.proposals.pending</code>, <code>.proposals.committed</code>, <code>.proposals.applied</code>, <code>etcd.server.slow_apply</code>, <code>etcd.server.heartbeat_failures</code>.</li><li>Veritabanı: <code>etcd.db.size</code>, <code>etcd.db.size_in_use</code>, <code>etcd.server.quota_backend</code>, <code>etcd.mvcc.keys</code>, <code>etcd.mvcc.put</code>, <code>.range</code>, <code>.txn</code>, <code>.delete</code>.</li><li>Disk (histogramlar, s): <code>etcd.disk.wal_fsync.p99</code>, <code>etcd.disk.backend_commit.p99</code>. Ağ: <code>etcd.network.peer_round_trip</code>, <code>etcd.network.peer_sent_failures</code> (<code>to</code> etiketi, çok üyeli kümeler), <code>grpc_code</code> başına <code>etcd.grpc.handled</code>.</li></ul>
+<h2 id="a"><span id="network" aria-hidden="true"></span>Ağ<a class="anchor" href="#a" aria-hidden="true">#</a></h2>
+<h3 id="coredns">CoreDNS<a class="anchor" href="#coredns" aria-hidden="true">#</a></h3>
+<p>Corefile içinde <code>prometheus :9153</code> eklentisi.</p>
+<ul><li><code>coredns.requests</code> (<code>server</code>, <code>zone</code>, <code>type</code> etiketleri), <code>coredns.responses</code> (<code>rcode</code>), <code>coredns.request_duration</code> (s, <code>.p95</code>).</li><li>Önbellek: <code>coredns.cache.entries</code>, <code>.cache.hits</code>, <code>.cache.misses</code>. Yönlendirme: <code>coredns.proxy.request_duration</code> (CoreDNS ≥ 1.11) veya <code>coredns.forward.*</code> (önceki sürümler).</li><li><code>coredns.panics</code>, <code>coredns.reload.failed</code>, <code>coredns.process.resident_memory</code>.</li></ul>
+<h3 id="traefik-proxy">Traefik Proxy<a class="anchor" href="#traefik-proxy" aria-hidden="true">#</a></h3>
+<p><code>--metrics.prometheus=true</code>; metrikleri <code>traefik</code> giriş noktası (8080) veya <code>--metrics.prometheus.entryPoint</code> ile belirlenen giriş noktası sunar. Yönlendirici ve hizmet etiketleri <code>addRoutersLabels</code> ve <code>addServicesLabels</code> ile.</p>
+<ul><li><code>traefik.entrypoint.requests</code> (<code>code</code>, <code>entrypoint</code>), <code>traefik.entrypoint.request_duration</code> (s), <code>.requests_bytes</code>, <code>.responses_bytes</code>, <code>traefik.open_connections</code>.</li><li><code>traefik.service.requests</code>, <code>traefik.service.request_duration</code>, <code>traefik.service.server_up</code> (<code>service</code>, <code>url</code>; 0 = sağlık kontrolü başarısız), <code>traefik.router.requests</code>.</li><li><code>traefik.config.reloads</code>, <code>traefik.config.last_reload_success</code>, <code>traefik.tls.certs_not_after</code> (zaman damgası, <code>cn</code> etiketi).</li></ul>
+<h3 id="envoy-proxy">Envoy Proxy<a class="anchor" href="#envoy-proxy" aria-hidden="true">#</a></h3>
+<p>Yönetim arayüzü (<code>admin</code>, 9901), <code>/stats/prometheus</code> yolu. Süreler milisaniye cinsindendir.</p>
+<ul><li><code>envoy.server.live</code>, <code>envoy.server.state</code>, <code>envoy.server.uptime</code>, <code>envoy.server.memory.allocated</code>, <code>envoy.server.total_connections</code>, <code>envoy.server.days_until_first_cert_expiring</code>.</li><li>Upstream (<code>envoy_cluster_name</code>): <code>envoy.cluster.upstream.rq_total</code>, <code>.rq_xx</code> (<code>envoy_response_code_class</code>: 2, 4, 5…), <code>.rq_time.p99</code>, <code>.cx_active</code>, <code>.cx_connect_fail</code>, <code>.rq_timeout</code>, <code>.rq_retry</code>, <code>envoy.cluster.membership.healthy</code> ve <code>.total</code>.</li><li>Downstream (<code>envoy_http_conn_manager_prefix</code>): <code>envoy.http.downstream.rq_total</code>, <code>.rq_xx</code>, <code>.rq_time</code>, <code>.cx_active</code>; <code>envoy.listener.downstream.cx_active</code>.</li></ul>
+<h3 id="kong-gateway">Kong Gateway<a class="anchor" href="#kong-gateway" aria-hidden="true">#</a></h3>
+<p><code>prometheus</code> eklentisi etkin (genel olarak veya hizmet başına; <code>status_code_metrics</code>, <code>latency_metrics</code>, <code>bandwidth_metrics</code>, <code>upstream_health_metrics</code> değerleri <code>true</code>), durum dinleyicisinden (<code>status_listen = 0.0.0.0:8100</code>) veya Admin API'den okunur. Gecikmeler milisaniye cinsindendir.</p>
+<ul><li><code>kong.http.requests</code> (<code>service</code>, <code>route</code>, <code>code</code>), <code>kong.request_latency</code>, <code>kong.upstream_latency</code>, <code>kong.kong_latency</code> (<code>.p95</code>), <code>kong.bandwidth</code> (<code>direction</code>).</li><li><code>kong.datastore.reachable</code>, <code>kong.upstream.target_health</code> (<code>upstream</code>, <code>target</code>, <code>state</code>), <code>kong.nginx.connections</code> (<code>state</code>), <code>kong.memory.shared_dict.used</code> ve <code>.total</code>.</li></ul>
+<h2 id="veritabanlar"><span id="databases" aria-hidden="true"></span>Veritabanları<a class="anchor" href="#veritabanlar" aria-hidden="true">#</a></h2>
+<h3 id="cockroachdb">CockroachDB<a class="anchor" href="#cockroachdb" aria-hidden="true">#</a></h3>
+<p>HTTP portunda (8080) <code>/_status/vars</code>; <code>--insecure</code> verilmediyse HTTPS üzerinden (<code>ca_file</code> küme CA'sını göstermeli), kimlik doğrulamasız. Çıktı büyüktür (≈ 1,8 MB): <code>interval: 30s</code> yeterlidir. Gecikmeler nanosaniye cinsindendir.</p>
+<ul><li><code>cockroachdb.liveness.live_nodes</code>, <code>cockroachdb.ranges.unavailable</code>, <code>.ranges.underreplicated</code>, <code>.ranges.overreplicated</code>, <code>cockroachdb.replicas.*</code>, <code>cockroachdb.capacity.total</code>, <code>.available</code>, <code>.used</code>.</li><li>SQL: <code>cockroachdb.sql.conns</code>, <code>.select</code>, <code>.insert</code>, <code>.update</code>, <code>.delete</code>, <code>.failure</code>, <code>.txn.commit</code>, <code>.txn.abort</code>, <code>cockroachdb.sql.service_latency.p99</code>, <code>.exec_latency</code>, <code>.txn_latency</code>.</li><li><code>cockroachdb.sys.cpu.combined_normalized</code>, <code>cockroachdb.sys.rss</code>, <code>cockroachdb.clock_offset.mean_nanos</code>, <code>cockroachdb.requests.slow.*</code>, <code>cockroachdb.storage.l0_sublevels</code>, <code>cockroachdb.admission.io_overload</code>. <code>node_id</code> ve <code>store</code> etiketleri.</li></ul>
+<h3 id="scylladb">ScyllaDB<a class="anchor" href="#scylladb" aria-hidden="true">#</a></h3>
+<p>9180 portunda <code>/metrics</code>. Seriler tüm çekirdekler üzerinden toplanır (<code>shard</code> etiketi atılır); koordinatör gecikmeleri mikrosaniye cinsindendir.</p>
+<ul><li><code>scylla.reactor.utilization</code> (%), <code>scylla.node.operation_mode</code> (3 = normal), <code>scylla.gossip.live</code>.</li><li><code>scylla.coordinator.read_latency</code> ve <code>.write_latency</code> (<code>.p99</code>), <code>scylla.cql.requests_served</code>, <code>.connections</code>, <code>.reads</code>, <code>.inserts</code>, <code>.errors</code> (<code>type</code>).</li><li><code>scylla.database.reads</code>, <code>.writes</code>, <code>.reads_failed</code>, <code>.writes_failed</code>, <code>.writes_timedout</code>, <code>scylla.cache.row_hits</code>, <code>.row_misses</code>, <code>scylla.compaction.running</code>, <code>.pending</code>, <code>scylla.memory.allocated</code>, <code>.free</code>.</li></ul>
+<h2 id="i-leti-kuyruklar"><span id="message-queues" aria-hidden="true"></span>İleti kuyrukları<a class="anchor" href="#i-leti-kuyruklar" aria-hidden="true">#</a></h2>
+<h3 id="apache-pulsar">Apache Pulsar<a class="anchor" href="#apache-pulsar" aria-hidden="true">#</a></h3>
+<p>Broker'ın <code>/metrics/</code> adresi (HTTP portu 8080). Broker ve Pulsar namespace başına toplamlar: <code>topic</code> etiketi atılır, dolayısıyla bir topic daha eklenmesi bir seri daha anlamına gelmez.</p>
+<ul><li><code>pulsar.broker.topics</code>, <code>.subscriptions</code>, <code>.producers</code>, <code>.consumers</code>, <code>.rate_in</code>, <code>.rate_out</code> (ileti/s), <code>.throughput_in</code>, <code>.throughput_out</code> (bayt/s), <code>.msg_backlog</code>, <code>.storage_size</code>, <code>.publish_latency</code> (ms, <code>.p99</code>).</li><li>Namespace başına (<code>namespace</code>): <code>pulsar.namespace.topics</code>, <code>.msg_backlog</code>, <code>.rate_in</code>, <code>.rate_out</code>, <code>.storage_size</code>. JVM: <code>pulsar.jvm.memory.used</code> (<code>area</code>), <code>pulsar.jvm.gc.collection</code>.</li></ul>
+<h3 id="celery-flower-uzerinden"><span id="celery-through-flower" aria-hidden="true"></span>Celery (Flower üzerinden)<a class="anchor" href="#celery-flower-uzerinden" aria-hidden="true">#</a></h3>
+<p>Flower, çalışanların metriklerini <code>/metrics</code> adresinde (5555) yayımlar. Çalışanlar olaylarını göndermelidir (<code>celery worker -E</code> veya <code>worker_send_task_events = True</code>).</p>
+<ul><li><code>celery.worker.online</code> (<code>worker</code>), <code>celery.worker.executing_tasks</code>, <code>celery.worker.prefetched_tasks</code>.</li><li><code>type</code> (<code>task-received</code>, <code>task-started</code>, <code>task-succeeded</code>, <code>task-failed</code>…) ve <code>task</code> başına <code>celery.events</code>, <code>celery.task.runtime</code> (s, <code>.p95</code>), <code>celery.task.prefetch_time</code>.</li></ul>
+<h2 id="uygulamalar"><span id="applications" aria-hidden="true"></span>Uygulamalar<a class="anchor" href="#uygulamalar" aria-hidden="true">#</a></h2>
+<h3 id="n8n">n8n<a class="anchor" href="#n8n" aria-hidden="true">#</a></h3>
+<p><code>N8N_METRICS=true</code>. İş akışı çalıştırmaları <code>N8N_METRICS_INCLUDE_MESSAGE_EVENT_BUS_METRICS=true</code> ile, iş akışı başına <code>N8N_METRICS_INCLUDE_WORKFLOW_ID_LABEL=true</code> ile.</p>
+<ul><li><code>n8n.workflows.active</code>, <code>n8n.workflow.started</code>, <code>.success</code>, <code>.failed</code> (saniye başına), <code>n8n.workflow.execution_duration</code> (<code>status</code>, <code>.p95</code>).</li><li>Kuyruk modu (<code>EXECUTIONS_MODE=queue</code>): <code>n8n.queue.jobs.waiting</code>, <code>.active</code>, <code>.completed</code>, <code>.failed</code> (korundu, test edilmedi: test normal modda çalıştı).</li><li><code>n8n.nodejs.eventloop_lag_p99</code>, <code>n8n.nodejs.heap_used</code>, <code>n8n.process.resident_memory</code>, <code>n8n.process.cpu_seconds</code>.</li></ul>
+<h3 id="temporal">Temporal<a class="anchor" href="#temporal" aria-hidden="true">#</a></h3>
+<p>Sunucunun <code>global.metrics.prometheus.listenAddress</code> ayarı (Helm chart'ında 9090, Docker örneklerinde 8000: <code>url</code> değerini uyarlayın). Süreler saniye cinsindendir.</p>
+<ul><li><code>temporal.service.requests</code> ve <code>.errors</code> (<code>service_name</code>, <code>namespace</code>, <code>error_type</code>), <code>temporal.service.latency</code> (<code>.p95</code>), <code>temporal.service.pending_requests</code>.</li><li><code>temporal.persistence.requests</code>, <code>.errors</code>, <code>.latency</code>.</li><li>Görev kuyrukları (<code>namespace</code>, <code>taskqueue</code>, <code>task_type</code>): <code>temporal.task_queue.backlog</code>, <code>.backlog_age</code> (s), <code>.poll_timeouts</code>.</li><li>İş akışı sonuçları (<code>workflowtype</code>): <code>temporal.workflow.success</code>, <code>.failed</code>, <code>.timeout</code>, <code>.terminate</code>, <code>.cancel</code>, <code>.continued_as_new</code>, <code>.schedule_to_close_latency</code>. Testte yalnızca <code>terminate</code> görüldü; diğerleri olayları gerçekleştiğinde görünür.</li></ul>
+<h3 id="gitlab">GitLab<a class="anchor" href="#gitlab" aria-hidden="true">#</a></h3>
+<p>Bir Omnibus kurulumu için üç profil, GitLab makinesindeki ajan tarafından okunur:</p>
+<ul><li><code>gitlab</code>: Rails ve Puma, Puma üzerinde (<code>127.0.0.1:8080</code>) veya nginx'in arkasında <code>/-/metrics</code>; ajanın adresi <code>gitlab_rails[&#x27;monitoring_whitelist&#x27;]</code> içinde olmalıdır (varsayılan olarak 127.0.0.0/8).</li><li><code>gitlab_sidekiq</code>: <code>sidekiq[&#x27;metrics_enabled&#x27;] = true</code> (<code>127.0.0.1:8082</code>).</li><li><code>gitaly</code>: <code>gitaly[&#x27;configuration&#x27;][:prometheus_listen_addr]</code> (<code>127.0.0.1:9236</code>).</li></ul>
+<p>Metrikler:</p>
+<ul><li><code>gitlab.http.requests</code> (<code>method</code>, <code>status</code>: 2xx… 5xx), <code>gitlab.http.request_duration</code>, <code>gitlab.transaction.duration</code>, <code>gitlab.sql.duration</code>, <code>gitlab.rails.queue_duration</code> (s).</li><li><code>gitlab.db.pool.busy</code>, <code>.waiting</code>, <code>.size</code>, <code>.dead</code> (<code>db_config_name</code>), <code>gitlab.redis.requests</code>, <code>.exceptions</code> (<code>storage</code>), <code>gitlab.sli.rails.requests</code>, <code>.errors</code>, <code>.apdex_total</code>, <code>.apdex_success</code>.</li><li><code>gitlab.puma.running</code>, <code>.queued_connections</code>, <code>.workers</code>, <code>gitlab.ruby.resident_memory</code>.</li><li><code>gitlab_sidekiq.jobs.completion</code> (<code>job_status</code>: <code>done</code>, <code>fail</code>), <code>gitlab_sidekiq.jobs.queue_duration</code>, <code>.jobs.running</code>, <code>.concurrency</code>.</li><li><code>gitaly.grpc.handled</code> (<code>grpc_code</code>), <code>gitaly.pack_objects.in_progress</code>, <code>.queued</code>, <code>gitaly.concurrency_limiting.queued</code>, <code>gitaly.commands.running</code>.</li></ul>
+<p>Test azaltılmış ayarlarla çalıştı (Puma tek modda, 5 Sidekiq iş parçacığı, pakete dahil Prometheus kapalı); profil varsayılan yapılandırma için de geçerlidir.</p>
+<h3 id="sonarqube">SonarQube<a class="anchor" href="#sonarqube" aria-hidden="true">#</a></h3>
+<p><code>/api/monitoring/metrics</code> (SonarQube 9.3 ve sonrası), sistem passcode başlığıyla (<code>sonar.web.systemPasscode</code>) veya bir yönetici belirteciyle okunur:</p>
+<pre><code class="language-yaml">    - profile: sonarqube
+      headers:
+        X-Sonar-Passcode: &quot;the passcode&quot;   # configuration file in mode 600</code></pre>
+<ul><li><code>sonarqube.health.web</code>, <code>.health.compute_engine</code>, <code>.health.elasticsearch</code> (1 = çalışıyor).</li><li><code>sonarqube.compute_engine.pending_tasks</code>, <code>.compute_engine.task_duration</code>, <code>sonarqube.elasticsearch.disk_usage</code> (%), <code>.disk_free</code>, <code>.read_only_indices</code>, <code>sonarqube.db.latency</code> (s), <code>sonarqube.web.api_v1.request_duration</code>, <code>.api_v2.request_duration</code>, <code>sonarqube.web.uptime_minutes</code>.</li></ul>
+<h2 id="java">Java<a class="anchor" href="#java" aria-hidden="true">#</a></h2>
+<h3 id="prometheus-jmx-exporter"><span id="the-prometheus-jmx-exporter" aria-hidden="true"></span>Prometheus JMX exporter<a class="anchor" href="#prometheus-jmx-exporter" aria-hidden="true">#</a></h3>
+<p>Tomcat, Kafka, ActiveMQ ve Cassandra Prometheus metrikleri yayımlamaz: JMX MBean'leri, JVM'ye javaagent olarak yüklenen resmî <strong>Prometheus JMX exporter</strong> tarafından okunur. <code>jmx_prometheus_javaagent-1.7.0.jar</code> dosyasını GitHub'daki <code>prometheus/jmx_exporter</code> projesinin sürümlerinden indirin (SHA-256 toplamı yanında yayımlanır; Maven Central 1.0.1'de durur), ürünün kural dosyasını (aşağıda) yanına koyun, ardından JVM'ye ekleyin:</p>
+<pre><code class="language-text">-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml</code></pre>
+<p>Porttan önceki <code>127.0.0.1:</code>, exporter'ı loopback üzerinde tutar. Her profil ayrıca exporter'ın yayımladığı JVM metriklerini de tutar: <code>&lt;namespace&gt;.jvm.memory.used</code>, <code>.memory.committed</code>, <code>.memory.max</code> (<code>area</code>: <code>heap</code>, <code>nonheap</code>), <code>&lt;namespace&gt;.jvm.gc.collection</code> (<code>.count</code>, <code>.sum</code>), <code>.jvm.threads.current</code>, <code>.jvm.threads.deadlocked</code>, <code>.jvm.classes.loaded</code>, <code>&lt;namespace&gt;.process.cpu_seconds</code>, <code>.process.open_fds</code>, <code>&lt;namespace&gt;.jmx.scrape_error</code> (1 = okunamayan MBean'ler), <code>.jmx.scrape_duration</code>.</p>
+<p>Kurallar okunan MBean'leri sınırlar (<code>includeObjectNames</code>): Kafka veya Cassandra'nın tam taraması JVM için maliyetlidir ve binlerce seri üretir.</p>
+<h3 id="apache-tomcat">Apache Tomcat<a class="anchor" href="#apache-tomcat" aria-hidden="true">#</a></h3>
+<p><code>bin/setenv.sh</code> içinde: <code>CATALINA_OPTS=&quot;$CATALINA_OPTS -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml&quot;</code>.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Tomcat (Prometheus JMX exporter, javaagent 1.x).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;Catalina:type=GlobalRequestProcessor,*&quot;
+  - &quot;Catalina:type=ThreadPool,*&quot;
+  - &quot;Catalina:type=Manager,*&quot;
+rules:
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(requestCount|errorCount|bytesReceived|bytesSent|processingTime):&#x27;
+    name: tomcat_requestprocessor_$2_total
+    labels:
+      connector: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;maxTime:&#x27;
+    name: tomcat_requestprocessor_maxtime
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=ThreadPool, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(currentThreadCount|currentThreadsBusy|maxThreads|connectionCount|maxConnections):&#x27;
+    name: tomcat_threadpool_$2
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(activeSessions|maxActiveSessions):&#x27;
+    name: tomcat_session_$3
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(rejectedSessions|expiredSessions|sessionCounter):&#x27;
+    name: tomcat_session_$3_total
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: COUNTER</code></pre>
+<ul><li>Bağlayıcı başına (<code>connector</code>): <code>tomcat.requests</code>, <code>tomcat.errors</code>, <code>tomcat.bytes_received</code>, <code>.bytes_sent</code>, <code>tomcat.processing_time</code> (saniye başına ms), <code>tomcat.max_time</code>, <code>tomcat.threads.current</code>, <code>.busy</code>, <code>.max</code>, <code>tomcat.connections.current</code>, <code>.max</code>.</li><li>Uygulama başına (<code>context</code>): <code>tomcat.sessions.active</code>, <code>.max_active</code>, <code>.created</code>, <code>.expired</code>, <code>.rejected</code>.</li></ul>
+<h3 id="apache-kafka">Apache Kafka<a class="anchor" href="#apache-kafka" aria-hidden="true">#</a></h3>
+<p>Broker başlatılmadan önce <code>KAFKA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9405:/opt/jmx/kafka.yml&quot;</code>. Kafka'nın araçları (<code>kafka-*.sh</code>) da <code>KAFKA_OPTS</code> değerini okur: onları boş bir <code>KAFKA_OPTS=</code> ile çalıştırın, aksi halde exporter'ın portunu kapar.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Kafka 3.x/4.x (KRaft or ZooKeeper), Prometheus JMX exporter 1.x.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;kafka.server:type=BrokerTopicMetrics,*&quot;
+  - &quot;kafka.server:type=ReplicaManager,*&quot;
+  - &quot;kafka.server:type=KafkaRequestHandlerPool,*&quot;
+  - &quot;kafka.controller:type=KafkaController,*&quot;
+  - &quot;kafka.controller:type=ControllerStats,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=TotalTimeMs,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=RequestsPerSec,*&quot;
+  - &quot;kafka.network:type=SocketServer,*&quot;
+  - &quot;kafka.log:type=LogFlushStats,*&quot;
+rules:
+  - pattern: &#x27;kafka.server&lt;type=BrokerTopicMetrics, name=(MessagesInPerSec|BytesInPerSec|BytesOutPerSec|BytesRejectedPerSec|FailedProduceRequestsPerSec|FailedFetchRequestsPerSec|TotalProduceRequestsPerSec|TotalFetchRequestsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_brokertopicmetrics_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|AtMinIsrPartitionCount|OfflineReplicaCount|PartitionCount|LeaderCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_server_replicamanager_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(IsrShrinksPerSec|IsrExpandsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_replicamanager_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=KafkaRequestHandlerPool, name=RequestHandlerAvgIdlePercent&gt;&lt;&gt;OneMinuteRate:&#x27;
+    name: kafka_server_requesthandler_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount|GlobalTopicCount|GlobalPartitionCount|PreferredReplicaImbalanceCount|ActiveBrokerCount|FencedBrokerCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_controller_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=ControllerStats, name=(UncleanLeaderElectionsPerSec|LeaderElectionRateAndTimeMs)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_controller_stats_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=TotalTimeMs, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit)&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: kafka_network_request_totaltimems_$2
+    labels:
+      request: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=RequestsPerSec, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit), version=(\d+)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_network_requests_total
+    labels:
+      request: &quot;$1&quot;
+      version: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=SocketServer, name=NetworkProcessorAvgIdlePercent&gt;&lt;&gt;Value:&#x27;
+    name: kafka_network_processor_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;Count:&#x27;
+    name: kafka_log_flushes_total
+    type: COUNTER
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;99thPercentile:&#x27;
+    name: kafka_log_flush_time_ms_p99
+    type: GAUGE</code></pre>
+<ul><li>Broker (tüm topic'ler): <code>kafka.broker.messages_in</code>, <code>.bytes_in</code>, <code>.bytes_out</code>, <code>.bytes_rejected</code>, <code>.produce.requests</code>, <code>.produce.failed</code>, <code>.fetch.requests</code>, <code>.fetch.failed</code>.</li><li>Çoğaltma: <code>kafka.replication.under_replicated_partitions</code>, <code>.under_min_isr_partitions</code>, <code>.offline_replicas</code>, <code>.partitions</code>, <code>.leaders</code>, <code>.isr_shrinks</code>, <code>.isr_expands</code>.</li><li>Controller: <code>kafka.controller.active</code> (etkin controller'da 1), <code>.offline_partitions</code>, <code>.topics</code>, <code>.partitions</code>, <code>.active_brokers</code>, <code>.fenced_brokers</code>, <code>.unclean_leader_elections</code>.</li><li>İstekler (<code>request</code>: Produce, FetchConsumer, FetchFollower, Metadata, OffsetCommit): <code>kafka.request.count</code>, <code>kafka.request.total_time.mean</code> ve <code>.p99</code> (ms). Boşta kalma: <code>kafka.network.processor_avg_idle</code>, <code>kafka.request_handler.avg_idle</code> (kesir, 1 = boşta). <code>kafka.log.flushes</code>, <code>kafka.log.flush_time.p99</code>.</li></ul>
+<p>Consumer lag, broker'da değil consumer'larda okunur.</p>
+<h3 id="apache-activemq-classic">Apache ActiveMQ Classic<a class="anchor" href="#apache-activemq-classic" aria-hidden="true">#</a></h3>
+<p><code>ACTIVEMQ_OPTS</code> (<code>bin/setenv</code> içinde veya ortamda): değer betiğin kendi değerinin yerine geçer, bu yüzden bellek ve oturum açma ayarlarını koruyun, örneğin <code>-Xms64M -Xmx1G -Djava.util.logging.config.file=logging.properties -Djava.security.auth.login.config=$ACTIVEMQ_CONF/login.config -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9406:/opt/jmx/activemq.yml</code>. <code>activemq producer</code>, <code>consumer</code>… komutları da <code>ACTIVEMQ_OPTS</code> değerini okur: onlara javaagent içermeyen bir değer verin.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache ActiveMQ Classic 5.x/6.x (Prometheus JMX exporter 1.x). The internal
+# advisory destinations (ActiveMQ.Advisory.*) are left out.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.activemq:type=Broker,brokerName=*&quot;
+  - &quot;org.apache.activemq:type=Broker,brokerName=*,destinationType=*,destinationName=*&quot;
+rules:
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(QueueSize|ConsumerCount|ProducerCount|InFlightCount|MemoryPercentUsage|AverageEnqueueTime):&#x27;
+    name: activemq_destination_$4
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(EnqueueCount|DequeueCount|ExpiredCount|DispatchCount):&#x27;
+    name: activemq_destination_$4_total
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(MemoryPercentUsage|StorePercentUsage|TempPercentUsage|CurrentConnectionsCount|TotalConsumerCount|TotalProducerCount|TotalMessageCount):&#x27;
+    name: activemq_broker_$2
+    labels:
+      broker: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(TotalEnqueueCount|TotalDequeueCount):&#x27;
+    name: activemq_broker_$2_total
+    labels:
+      broker: &quot;$1&quot;
+    type: COUNTER</code></pre>
+<ul><li>Broker (<code>broker</code>): <code>activemq.broker.memory_usage</code>, <code>.store_usage</code>, <code>.temp_usage</code> (sınırların %'si; %100'de üreticiler engellenir), <code>.connections</code>, <code>.consumers</code>, <code>.producers</code>, <code>.messages</code>, <code>.enqueued</code>, <code>.dequeued</code>.</li><li>Kuyruklar ve topic'ler (<code>destination</code>, <code>destination_type</code>), <code>ActiveMQ.Advisory.*</code> advisory hedefleri hariç: <code>activemq.destination.size</code>, <code>.consumers</code>, <code>.producers</code>, <code>.in_flight</code>, <code>.memory_usage</code>, <code>.average_enqueue_time</code>, <code>.enqueued</code>, <code>.dequeued</code>, <code>.dispatched</code>, <code>.expired</code>.</li></ul>
+<h3 id="apache-cassandra">Apache Cassandra<a class="anchor" href="#apache-cassandra" aria-hidden="true">#</a></h3>
+<p><code>JVM_EXTRA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9407:/opt/jmx/cassandra.yml&quot;</code> (<code>cassandra-env.sh</code> tarafından okunur). İstemci isteği gecikmeleri mikrosaniye cinsindendir.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Cassandra 4.x/5.x (Prometheus JMX exporter 1.x). Client request
+# latencies in microseconds (Cassandra timers).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.cassandra.metrics:type=ClientRequest,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Storage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Compaction,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=ThreadPools,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=DroppedMessage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Client,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Cache,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=CommitLog,*&quot;
+rules:
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_requests_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: cassandra_clientrequest_latency_$2
+    labels:
+      scope: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=(Timeouts|Unavailables|Failures)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_$2_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Load|TotalHintsInProgress)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Exceptions|TotalHints)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(CompletedTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(BytesCompacted)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(ActiveTasks|PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_threadpools_$3
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(TotalBlockedTasks)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_threadpools_$3_total
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=DroppedMessage, scope=(\w+), name=Dropped&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_droppedmessage_dropped_total
+    labels:
+      message_type: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Client, name=(connectedNativeClients)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_client_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Cache, scope=(KeyCache|RowCache|CounterCache), name=(HitRate|Size|Capacity)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_cache_$2
+    labels:
+      cache: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=CommitLog, name=(PendingTasks|TotalCommitLogSize)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_commitlog_$1
+    type: GAUGE</code></pre>
+<ul><li>İstemci istekleri (<code>scope</code>: Read, Write, CASRead, CASWrite, RangeSlice): <code>cassandra.client_request.count</code>, <code>.latency.mean</code>, <code>.latency.p99</code>, <code>.timeouts</code>, <code>.unavailables</code>, <code>.failures</code>.</li><li><code>cassandra.storage.load</code>, <code>.exceptions</code>, <code>.hints</code>, <code>cassandra.compaction.pending_tasks</code>, <code>.completed_tasks</code>, <code>.bytes_compacted</code>, <code>cassandra.thread_pools.pending_tasks</code>, <code>.active_tasks</code>, <code>.blocked_tasks</code> (<code>pool</code>), <code>cassandra.dropped_messages</code>, <code>cassandra.client.connected_native_clients</code>, <code>cassandra.cache.hit_rate</code> (<code>cache</code>), <code>cassandra.commitlog.pending_tasks</code>.</li></ul>
+<h3 id="apache-solr-yerel-metrikler"><span id="apache-solr-native-metrics" aria-hidden="true"></span>Apache Solr (yerel metrikler)<a class="anchor" href="#apache-solr-yerel-metrikler" aria-hidden="true">#</a></h3>
+<p>Solr 9 ve 10 metriklerini exporter olmadan <code>/solr/admin/metrics?wt=prometheus</code> adresinde Prometheus biçiminde yayımlar (Solr 10'da okunacak JMX MBean'i kalmadı). Solr 10 OpenTelemetry adlarını, Solr 9 <code>solr_metrics_*</code> adlarını kullanır: iki küme de korunur.</p>
+<ul><li>Solr 10 (<code>core</code>, <code>category</code>): <code>solr.core.requests</code>, <code>solr.core.request_errors</code>, <code>solr.core.request_time</code> (ms, <code>.p95</code>), <code>solr.core.num_docs</code>, <code>solr.core.index_size_mb</code>, <code>solr.core.segments</code>, <code>solr.core.cache.lookups</code> (<code>result</code>: hit, miss), <code>solr.core.update.docs_pending</code>, <code>solr.cores</code>, <code>solr.disk_space_mb</code>, <code>solr.jvm.memory.used</code> (<code>jvm_memory_type</code>), <code>solr.jvm.gc.duration</code>, <code>solr.jvm.threads</code>.</li><li>Solr 9: <code>solr.metrics.core.requests</code> (<code>type</code>: requests, errors, timeouts…), <code>solr.metrics.core.request_time</code> (ms, summary), <code>solr.metrics.core.index_size</code>, <code>solr.metrics.core.searcher_documents</code>, <code>solr.metrics.jetty.responses</code> (<code>status</code>), <code>solr.metrics.node.cores</code>.</li></ul>
+<h3 id="wildfly-yerel-metrikler"><span id="wildfly-native-metrics" aria-hidden="true"></span>WildFly (yerel metrikler)<a class="anchor" href="#wildfly-yerel-metrikler" aria-hidden="true">#</a></h3>
+<p>WildFly metriklerini exporter olmadan yönetim arayüzünün <code>/metrics</code> adresinde (9990, <code>metrics</code> alt sistemi) yayımlar. Undertow, veri kaynağı ve işlem istatistikleri <code>-Dwildfly.statistics-enabled=true</code> ile (veya alt sistem başına <code>statistics-enabled</code> ile). JMX exporter'ın javaagent olarak çalışması WildFly 42'de başlamaz (JBoss LogManager ile çakışma): doğru yol yerel uç noktadır.</p>
+<ul><li>Undertow (<code>http_listener</code>, <code>https_listener</code>): <code>wildfly.undertow.requests</code>, <code>.errors</code>, <code>.max_processing_time</code> (s).</li><li>Veri kaynakları (<code>data_source</code>): <code>wildfly.datasource.pool.active</code>, <code>.available</code>, <code>.in_use</code>, <code>.idle</code>, <code>.max_used</code>, <code>.wait_count</code>, <code>.timed_out</code>, <code>.average_get_time</code> (ms).</li><li>İşlemler: <code>wildfly.transactions.started</code>, <code>.committed</code>, <code>.aborted</code>, <code>.timed_out</code>, <code>.application_rollbacks</code>, <code>.resource_rollbacks</code>, <code>.inflight</code>.</li><li><code>wildfly.jvm.memory.heap_used</code>, <code>.heap_max</code>, <code>.nonheap_used</code>, <code>wildfly.jvm.threads</code>, <code>wildfly.jvm.gc.collections</code>, <code>wildfly.process.cpu_load</code>, <code>wildfly.ee.hung_threads</code>.</li></ul>
+<h2 id="kubernetes">Kubernetes<a class="anchor" href="#kubernetes" aria-hidden="true">#</a></h2>
+<p>Bu ürünler küme içinde çalışır: onları kümeyi zaten okuyan ajanda, hizmetlerinin adresiyle tanımlayın (<a href="/tr/docs/kubernetes/">Kubernetes</a> sayfasına bakın), örneğin:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: cert_manager
+      url: http://cert-manager.cert-manager.svc:9402
+    - profile: velero
+      url: http://velero.velero.svc:8085
+    - profile: argocd
+      url: http://argocd-metrics.argocd.svc:8082
+    - profile: argocd_repo_server
+      url: http://argocd-repo-server.argocd.svc:8084
+    - profile: keda
+      url: http://keda-operator.keda.svc:8080</code></pre>
+<p>Tek kullanımlık bir k3s 1.35 kümesinde (k3d) test edildiler, bağlantı noktası yönlendirmesiyle okundular.</p>
+<h3 id="cert-manager">cert-manager<a class="anchor" href="#cert-manager" aria-hidden="true">#</a></h3>
+<p><code>prometheus.enabled=true</code> ile Helm chart'ı (9402 portunda hizmet).</p>
+<ul><li><code>cert_manager.certificate.ready</code> (<code>condition</code>: True, False, Unknown; <code>namespace</code>, <code>name</code>, <code>issuer_name</code>), <code>cert_manager.clusterissuer.ready</code>, <code>cert_manager.issuer.ready</code>.</li><li><code>cert_manager.certificate.expiration_timestamp</code> ve <code>.renewal_timestamp</code>: Unix zaman damgaları (saniye), <code>cert_manager.clock_time</code> (cert-manager'ın saati), <code>cert_manager.controller.sync_calls</code> (<code>controller</code>).</li></ul>
+<p>Sona erme zamanı bir zaman damgası olarak yayımlanır: HYPHA onu olduğu gibi gösterir; <strong>cert-manager sertifikası hazır değil</strong> şablonu, verilmesi veya yenilenmesi başarısız olduğunda alarm verir.</p>
+<h3 id="velero">Velero<a class="anchor" href="#velero" aria-hidden="true">#</a></h3>
+<p>Velero sunucusu, 8085 portunda <code>/metrics</code> (chart'ta <code>metrics.enabled</code>).</p>
+<ul><li><code>velero.backup.attempts</code>, <code>.success</code>, <code>.failure</code>, <code>.partial_failure</code>, <code>.validation_failure</code> (saniye başına), <code>velero.backup.last_status</code> (<code>schedule</code>; 1 = başarılı, 0 = başarısız), <code>velero.backups</code>, <code>velero.backup.items_errors</code>.</li><li><code>velero.backup_location.available</code> (<code>backup_location_name</code>; 0 = depolamaya ulaşılamıyor), <code>velero.restore.success</code>, <code>.failed</code>, <code>.partial_failure</code>.</li><li><code>velero.backup.last_successful_timestamp</code> (son başarılı yedeğin zaman damgası): korundu, testte görülmedi; testteki yedek depolama yetersizliğinden başarısız oldu.</li></ul>
+<h3 id="argo-cd">Argo CD<a class="anchor" href="#argo-cd" aria-hidden="true">#</a></h3>
+<ul><li><code>argocd</code>: uygulama denetleyicisi, 8082 (<code>argocd-metrics</code> hizmeti). <code>argocd.app.info</code> uygulama başına 1'dir ve durumu etiketleri taşır: <code>name</code>, <code>health_status</code> (Healthy, Progressing, Degraded, Missing…), <code>sync_status</code> (Synced, OutOfSync, Unknown). <code>argocd.app.syncs</code> (<code>phase</code>), <code>argocd.app.reconcile</code> (s), <code>argocd.app.orphaned_resources</code>, <code>argocd.cluster.connection_status</code>, <code>.api_resource_objects</code>, <code>.cache_age</code>.</li><li><code>argocd_repo_server</code>: depo sunucusu, 8084. <code>argocd_repo_server.git.requests</code> (<code>request_type</code>: fetch, ls-remote), <code>.git.request_duration</code>, <code>.pending_requests</code>.</li></ul>
+<h3 id="linkerd">Linkerd<a class="anchor" href="#linkerd" aria-hidden="true">#</a></h3>
+<p>Mesh'e dahil her pod'un proxy'si metriklerini <code>:4191/metrics</code> adresinde yayımlar. Mesh'in tamamı için bunun yerine <code>linkerd-viz</code> Prometheus'unu hedefleyin (<code>/federate?match[]={job=&quot;linkerd-proxy&quot;}</code>); aynı adları <code>namespace</code> ve <code>deployment</code> etiketleriyle döndürür (test edilmedi: test tek bir proxy'yi okudu).</p>
+<ul><li><code>linkerd.requests</code> (<code>direction</code>: inbound, outbound), <code>linkerd.responses</code> (<code>classification</code>: success, failure; <code>status_code</code>), <code>linkerd.response_latency</code> (ms, <code>.p95</code>).</li><li><code>linkerd.tcp.open_connections</code>, <code>.opens</code>, <code>.closes</code>, <code>linkerd.inbound.authz_allowed</code> ve <code>.authz_denied</code>, <code>linkerd.identity.cert_expiration_timestamp</code>, <code>linkerd.identity.cert_refreshes</code> (<code>result</code>).</li></ul>
+<h3 id="keda">KEDA<a class="anchor" href="#keda" aria-hidden="true">#</a></h3>
+<p>KEDA operatörü, 8080 portunda <code>/metrics</code> (chart'ta <code>prometheus.operator.enabled=true</code>).</p>
+<ul><li><code>keda.scaler.errors</code> (<code>namespace</code>, <code>scaledobject</code>, <code>scaler</code>), <code>keda.scaled_object.errors</code>, <code>keda.scaler.active</code>, <code>keda.scaler.metrics_value</code>, <code>keda.scaler.metrics_latency</code> (s), <code>keda.scale_loop_latency</code> (s), <code>keda.scaled_object.paused</code>, <code>keda.resources.registered</code>, <code>keda.triggers.registered</code>.</li></ul>
+<h2 id="i-zleyici-ablonlar"><span id="monitor-templates" aria-hidden="true"></span>İzleyici şablonları<a class="anchor" href="#i-zleyici-ablonlar" aria-hidden="true">#</a></h2>
+<p><strong>İzleyiciler › Yeni izleyici › Şablondan</strong> altında:</p>
+<ul><li><strong>Genel toplama</strong>: yazılıma ulaşılamıyor (<code>instance_name</code> başına), JMX taraması başarısız.</li><li><strong>Altyapı</strong>: sağlıksız Consul kümesi, mühürlü Vault, lideri olmayan etcd, çok yavaş etcd diski.</li><li><strong>Ağ</strong>: CoreDNS SERVFAIL yanıtları, Traefik upstream sunucusu kapalı, Envoy upstream 5xx hataları, Kong veritabanına ulaşamıyor, sağlıksız Kong upstream hedefi.</li><li><strong>Veritabanları</strong>: erişilemeyen veya yeterince çoğaltılmamış CockroachDB range'leri, Cassandra zaman aşımları ve erişilemeyen yinelemeler, geride kalan Cassandra compaction'ları, doygun ScyllaDB, başarısız ScyllaDB yazmaları.</li><li><strong>İleti kuyrukları</strong>: yeterince çoğaltılmamış veya çevrimdışı Kafka bölümleri, belleği veya deposu doygun ActiveMQ broker'ı, birikmekte olan ActiveMQ kuyruğu, Pulsar backlog'u, çevrimdışı Celery çalışanı, başarısız Celery görevleri.</li><li><strong>Uygulamalar</strong>: eskiyen Temporal görev kuyruğu, Temporal kalıcılık hataları, başarısız n8n iş akışları, GitLab 5xx hataları, Puma'da bekleyen istekler, başarısız Sidekiq işleri, çalışmayan SonarQube bileşeni, SonarQube Elasticsearch diski.</li><li><strong>Web</strong>: Tomcat hataları, WildFly hataları ve zaman aşımına uğrayan işlemler; <strong>Arama</strong>: Solr istek hataları.</li><li><strong>Kubernetes</strong>: cert-manager sertifikası hazır değil, son Velero yedeği başarısız, Velero depolamasına ulaşılamıyor, Argo CD uygulaması bozulmuş veya eşitsiz, Linkerd mesh'inde başarısız yanıtlar, hata veren KEDA scaler'ları.</li></ul>
+<h2 id="haz-r-panolar"><span id="ready-dashboards" aria-hidden="true"></span>Hazır panolar<a class="anchor" href="#haz-r-panolar" aria-hidden="true">#</a></h2>
+<p><strong>Panolar › Katalog</strong>: ürün başına bir pano (Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, n8n, Temporal, Celery, Tomcat, Kafka, ActiveMQ, Cassandra, Solr, WildFly, Pulsar, ScyllaDB, SonarQube, GitLab, cert-manager, Velero, Argo CD, Linkerd, KEDA), tek tıkla kurulur, ardından her pano gibi düzenlenebilir.</p><p class="updated">Güncellendi: 20 Kasım 2026</p><nav class="pager" aria-label="pages"><a href="/tr/docs/applications-and-services/"><small>Önceki</small>Uygulamalar ve hizmetler</a><a href="/tr/docs/windows/" style="text-align:right"><small>Sonraki</small>Windows</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA, S33D’nin bir ürünüdür. Fransa’da, S33D’nin kendi altyapısında barındırılan hizmet.</span><a href="/tr/docs/" aria-current="page">Dokümantasyon</a><a href="/tr/pricing/">Fiyatlar</a><a href="/tr/faq/">SSS</a><a href="/tr/legal-notice/">Yasal bilgiler</a><a href="/tr/terms/">Satış koşulları</a><a href="/tr/privacy/">Gizlilik</a><a href="#" data-s33d-cookies hidden>Çerezler</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="Kopyala",d="Kopyaland\u0131";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

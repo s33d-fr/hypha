@@ -54,4 +54,4 @@ Einträge werden 13 Monate lang aufbewahrt.
 
 ## Profil
 
-**Einstellungen › Profil**: Ihr Konto, Ihr Workspace, sein Hosting sowie Ihre Präferenzen für Sprache (Französisch oder Englisch) und Theme (dunkel oder hell), im Browser gespeichert.
+**Einstellungen › Profil**: Ihr Konto, Ihr Workspace, sein Hosting sowie Ihre Präferenzen für Sprache (22 zur Auswahl) und Theme (dunkel oder hell), im Browser gespeichert.

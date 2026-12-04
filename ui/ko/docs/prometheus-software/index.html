@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prometheus를 공개하는 소프트웨어: Consul, Vault, Traefik, Kafka, GitLab, Argo CD… · HYPHA</title>
+<meta name="description" content="Prometheus 메트릭을 공개하는 소프트웨어(Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, ScyllaDB, Pulsar, Celery, n8n, Temporal, GitLab, SonarQube, Solr, WildFly, cert-manager, Velero, Argo CD, Linkerd, KEDA)와 Prometheus JMX 익스포터를 통한 Java 소프트웨어(Tomcat, Kafka, ActiveMQ, Cassandra)를 HYPHA로 모니터링해요.">
+<link rel="canonical" href="https://hypha.s33d.fr/ko/docs/prometheus-software/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/prometheus-software/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/prometheus-software/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/prometheus-software/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/prometheus-software/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/prometheus-software/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/prometheus-software/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/prometheus-software/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/prometheus-software/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/prometheus-software/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/prometheus-software/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/prometheus-software/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/prometheus-software/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/prometheus-software/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/prometheus-software/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/prometheus-software/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/prometheus-software/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/prometheus-software/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/prometheus-software/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/prometheus-software/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/prometheus-software/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/prometheus-software/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/logiciels-prometheus/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Prometheus를 공개하는 소프트웨어: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…">
+<meta property="og:description" content="Prometheus 메트릭을 공개하는 소프트웨어(Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, ScyllaDB, Pulsar, Celery, n8n, Temporal, GitLab, SonarQube, Solr, WildFly, cert-manager, Velero, Argo CD, Linkerd, KEDA)와 Prometheus JMX 익스포터를 통한 Java 소프트웨어(Tomcat, Kafka, ActiveMQ, Cassandra)를 HYPHA로 모니터링해요.">
+<meta property="og:url" content="https://hypha.s33d.fr/ko/docs/prometheus-software/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "문서", "item": "https://hypha.s33d.fr/ko/docs/"}, {"@type": "ListItem", "position": 2, "name": "Prometheus를 공개하는 소프트웨어: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…", "item": "https://hypha.s33d.fr/ko/docs/prometheus-software/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">본문으로 건너뛰기</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/" class="hide-sm">자주 묻는 질문</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">KO</span><select data-langues aria-label="언어"><option value="/docs/logiciels-prometheus/" lang="fr">Français</option><option value="/en/docs/prometheus-software/" lang="en">English</option><option value="/es/docs/prometheus-software/" lang="es">Español</option><option value="/de/docs/prometheus-software/" lang="de">Deutsch</option><option value="/it/docs/prometheus-software/" lang="it">Italiano</option><option value="/pt/docs/prometheus-software/" lang="pt">Português</option><option value="/pl/docs/prometheus-software/" lang="pl">Polski</option><option value="/el/docs/prometheus-software/" lang="el">Ελληνικά</option><option value="/ar/docs/prometheus-software/" lang="ar">العربية</option><option value="/zh/docs/prometheus-software/" lang="zh">中文</option><option value="/nl/docs/prometheus-software/" lang="nl">Nederlands</option><option value="/sv/docs/prometheus-software/" lang="sv">Svenska</option><option value="/nb/docs/prometheus-software/" lang="nb">Norsk</option><option value="/cs/docs/prometheus-software/" lang="cs">Čeština</option><option value="/hu/docs/prometheus-software/" lang="hu">Magyar</option><option value="/ro/docs/prometheus-software/" lang="ro">Română</option><option value="/sk/docs/prometheus-software/" lang="sk">Slovenčina</option><option value="/hr/docs/prometheus-software/" lang="hr">Hrvatski</option><option value="/sl/docs/prometheus-software/" lang="sl">Slovenščina</option><option value="/tr/docs/prometheus-software/" lang="tr">Türkçe</option><option value="/ja/docs/prometheus-software/" lang="ja">日本語</option><option value="/ko/docs/prometheus-software/" lang="ko" selected>한국어</option></select></label><a class="btn" href="/">로그인</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>문서 목차</summary><h2>시작하기</h2><ul><li><a href="/ko/docs/">개요</a></li><li><a href="/ko/docs/getting-started/">시작하기</a></li><li><a href="/ko/docs/videos/">동영상</a></li></ul><h2>에이전트 설치</h2><ul><li><a href="/ko/docs/agent-linux/">Linux</a></li><li><a href="/ko/docs/agent-windows/">Windows</a></li><li><a href="/ko/docs/agent-docker/">Docker</a></li><li><a href="/ko/docs/kubernetes/">Kubernetes</a></li><li><a href="/ko/docs/configuration/">에이전트 설정</a></li><li><a href="/ko/docs/fleet/">플릿과 업데이트</a></li></ul><h2>통합</h2><ul><li><a href="/ko/docs/integrations/">시스템, 웹, 메일</a></li><li><a href="/ko/docs/databases/">데이터베이스</a></li><li><a href="/ko/docs/snmp/">SNMP</a></li><li><a href="/ko/docs/cloud/">클라우드</a></li><li><a href="/ko/docs/virtualization/">가상화</a></li><li><a href="/ko/docs/generic-collection/">OpenMetrics, 플러그인, syslog</a></li><li><a href="/ko/docs/syslog-devices/">장비(syslog)</a></li><li><a href="/ko/docs/applications-and-services/">애플리케이션과 서비스</a></li><li><a href="/ko/docs/prometheus-software/" aria-current="page">Prometheus 지원 소프트웨어</a></li><li><a href="/ko/docs/windows/">Windows</a></li><li><a href="/ko/docs/ai-and-gpu/">AI와 GPU</a></li><li><a href="/ko/docs/ci-forges-and-business-apps/">CI, 포지, 업무 앱</a></li><li><a href="/ko/docs/self-hosted-apps/">자체 호스팅 앱</a></li><li><a href="/ko/docs/network-storage-backups/">네트워크, 스토리지, 백업</a></li><li><a href="/ko/docs/boxes-and-defense/">공유기와 방어</a></li></ul><h2>관찰</h2><ul><li><a href="/ko/docs/metrics/">메트릭과 대시보드</a></li><li><a href="/ko/docs/logs/">로그</a></li><li><a href="/ko/docs/traces/">트레이스와 OpenTelemetry</a></li><li><a href="/ko/docs/synthetics/">신서틱 테스트</a></li></ul><h2>알림 및 대응</h2><ul><li><a href="/ko/docs/monitors/">모니터</a></li><li><a href="/ko/docs/alerts-and-channels/">경보와 채널</a></li><li><a href="/ko/docs/downtimes/">다운타임</a></li><li><a href="/ko/docs/incidents/">인시던트</a></li><li><a href="/ko/docs/slos/">SLO</a></li><li><a href="/ko/docs/status-pages/">상태 페이지</a></li><li><a href="/ko/docs/explain-and-repair/">설명과 복구</a></li><li><a href="/ko/docs/mobile-app/">모바일 앱</a></li></ul><h2>관리</h2><ul><li><a href="/ko/docs/accounts-and-roles/">계정과 역할</a></li><li><a href="/ko/docs/plans-and-billing/">요금제와 결제</a></li><li><a href="/ko/docs/api/">API</a></li><li><a href="/ko/docs/self-hosting/">자체 호스팅</a></li><li><a href="/ko/docs/security/">보안</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ko/docs/">문서</a> › 통합</div><h1>Prometheus를 공개하는 소프트웨어: Consul, Vault, Traefik, Kafka, GitLab, Argo CD…</h1><p class="lead">에이전트의 OpenMetrics 리더용으로 바로 쓸 수 있는 프로필을 29가지 준비했어요. 제품마다 설정은 한 줄이고, 정리된 메트릭 이름, 모니터 템플릿, 카탈로그 대시보드가 함께 제공돼요.</p><h2 id="at-a-glance">한눈에 보기<a class="anchor" href="#at-a-glance" aria-hidden="true">#</a></h2>
+<p>각 제품은 에이전트의 <a href="/ko/docs/generic-collection/">OpenMetrics 리더</a>가 <strong>프로필</strong>을 사용해 읽어요. 프로필은 포트, 경로, 남길 패밀리, HYPHA에서의 이름, 남길 레이블을 정해 줘요. 프로필은 S33D 테스트 환경에서 컨테이너로 실행한 실제 제품의 출력을 기준으로 작성했어요(버전은 마지막 열).</p>
+<div class="table"><table><thead><tr><th>제품</th><th>프로필</th><th>기본 주소</th><th>네임스페이스</th><th>검증 대상</th></tr></thead><tbody><tr><td>HashiCorp Consul</td><td><code>consul</code></td><td><code>http://127.0.0.1:8500/v1/agent/metrics?format=prometheus</code></td><td><code>consul.*</code></td><td>Consul 2.1.0 버전</td></tr><tr><td>HashiCorp Vault</td><td><code>vault</code></td><td><code>https://127.0.0.1:8200/v1/sys/metrics?format=prometheus</code></td><td><code>vault.*</code></td><td>Vault 2.2.2 버전</td></tr><tr><td>etcd</td><td><code>etcd</code></td><td><code>http://127.0.0.1:2379/metrics</code></td><td><code>etcd.*</code></td><td>etcd 3.6.5 버전</td></tr><tr><td>CoreDNS</td><td><code>coredns</code></td><td><code>http://127.0.0.1:9153/metrics</code></td><td><code>coredns.*</code></td><td>CoreDNS 1.12.4 버전</td></tr><tr><td>Traefik Proxy</td><td><code>traefik</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>traefik.*</code></td><td>Traefik 3.7.19 버전</td></tr><tr><td>Envoy Proxy</td><td><code>envoy</code></td><td><code>http://127.0.0.1:9901/stats/prometheus</code></td><td><code>envoy.*</code></td><td>Envoy 1.36.13 버전</td></tr><tr><td>Kong Gateway</td><td><code>kong</code></td><td><code>http://127.0.0.1:8100/metrics</code></td><td><code>kong.*</code></td><td>Kong 3.9.4 버전</td></tr><tr><td>CockroachDB</td><td><code>cockroachdb</code></td><td><code>https://127.0.0.1:8080/_status/vars</code></td><td><code>cockroachdb.*</code></td><td>CockroachDB 26.4.1 버전</td></tr><tr><td>ScyllaDB</td><td><code>scylla</code></td><td><code>http://127.0.0.1:9180/metrics</code></td><td><code>scylla.*</code></td><td>ScyllaDB 2026.3.6 버전</td></tr><tr><td>Apache Pulsar</td><td><code>pulsar</code></td><td><code>http://127.0.0.1:8080/metrics/</code></td><td><code>pulsar.*</code></td><td>Pulsar 5.0.1 (단독 실행) 버전</td></tr><tr><td>Celery (Flower 경유)</td><td><code>celery</code></td><td><code>http://127.0.0.1:5555/metrics</code></td><td><code>celery.*</code></td><td>Celery 5.7.0, Flower 2.2.0 버전</td></tr><tr><td>n8n</td><td><code>n8n</code></td><td><code>http://127.0.0.1:5678/metrics</code></td><td><code>n8n.*</code></td><td>n8n 2.48.6 버전</td></tr><tr><td>Temporal</td><td><code>temporal</code></td><td><code>http://127.0.0.1:9090/metrics</code></td><td><code>temporal.*</code></td><td>Temporal 1.32.2 버전</td></tr><tr><td>GitLab (Rails, Puma)</td><td><code>gitlab</code></td><td><code>http://127.0.0.1:8080/-/metrics</code></td><td><code>gitlab.*</code></td><td>GitLab CE 19.6.1 버전</td></tr><tr><td>GitLab (Sidekiq)</td><td><code>gitlab_sidekiq</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>gitlab_sidekiq.*</code></td><td>GitLab CE 19.6.1 버전</td></tr><tr><td>GitLab (Gitaly)</td><td><code>gitaly</code></td><td><code>http://127.0.0.1:9236/metrics</code></td><td><code>gitaly.*</code></td><td>GitLab CE 19.6.1 버전</td></tr><tr><td>SonarQube</td><td><code>sonarqube</code></td><td><code>http://127.0.0.1:9000/api/monitoring/metrics</code></td><td><code>sonarqube.*</code></td><td>Community Build 26.11 버전</td></tr><tr><td>Apache Solr</td><td><code>solr</code></td><td><code>http://127.0.0.1:8983/solr/admin/metrics?wt=prometheus</code></td><td><code>solr.*</code></td><td>Solr 10.1.0 및 9.11.0 버전</td></tr><tr><td>WildFly</td><td><code>wildfly</code></td><td><code>http://127.0.0.1:9990/metrics</code></td><td><code>wildfly.*</code></td><td>WildFly 42.0.0 버전</td></tr><tr><td>Apache Tomcat</td><td><code>tomcat</code></td><td><code>http://127.0.0.1:9404/metrics</code> (JMX 익스포터)</td><td><code>tomcat.*</code></td><td>Tomcat 11.0.29 버전</td></tr><tr><td>Apache Kafka</td><td><code>kafka</code></td><td><code>http://127.0.0.1:9405/metrics</code> (JMX 익스포터)</td><td><code>kafka.*</code></td><td>Kafka 4.3.1 (KRaft) 버전</td></tr><tr><td>Apache ActiveMQ Classic</td><td><code>activemq</code></td><td><code>http://127.0.0.1:9406/metrics</code> (JMX 익스포터)</td><td><code>activemq.*</code></td><td>ActiveMQ 6.2.0 버전</td></tr><tr><td>Apache Cassandra</td><td><code>cassandra</code></td><td><code>http://127.0.0.1:9407/metrics</code> (JMX 익스포터)</td><td><code>cassandra.*</code></td><td>Cassandra 5.0.9 버전</td></tr><tr><td>cert-manager</td><td><code>cert_manager</code></td><td><code>http://127.0.0.1:9402/metrics</code></td><td><code>cert_manager.*</code></td><td>cert-manager 1.21.3 (k3s 1.35) 버전</td></tr><tr><td>Velero</td><td><code>velero</code></td><td><code>http://127.0.0.1:8085/metrics</code></td><td><code>velero.*</code></td><td>Velero 1.18.2 (k3s 1.35) 버전</td></tr><tr><td>Argo CD (컨트롤러)</td><td><code>argocd</code></td><td><code>http://127.0.0.1:8082/metrics</code></td><td><code>argocd.*</code></td><td>Argo CD 3.6.2 (k3s 1.35) 버전</td></tr><tr><td>Argo CD (리포지토리)</td><td><code>argocd_repo_server</code></td><td><code>http://127.0.0.1:8084/metrics</code></td><td><code>argocd_repo_server.*</code></td><td>Argo CD 3.6.2 (k3s 1.35) 버전</td></tr><tr><td>Linkerd (프록시)</td><td><code>linkerd</code></td><td><code>http://127.0.0.1:4191/metrics</code></td><td><code>linkerd.*</code></td><td>Linkerd edge-26.11.2 (k3s 1.35) 버전</td></tr><tr><td>KEDA</td><td><code>keda</code></td><td><code>http://127.0.0.1:8080/metrics</code></td><td><code>keda.*</code></td><td>KEDA 2.21.1 (k3s 1.35) 버전</td></tr></tbody></table></div>
+<p>&quot;검증됨&quot;은 제품을 컨테이너로 실행했고, 에이전트가 읽어서 여기에 적은 이름이 만들어졌다는 뜻이에요. 벤더가 문서화했지만 테스트 중에는 나타나지 않은 패밀리(해당 이벤트가 일어난 뒤에야 나타나는 것)는 남겨 두었고, 아래에서 따로 짚어요.</p>
+<h2 id="declaring-a-product">제품 선언하기<a class="anchor" href="#declaring-a-product" aria-hidden="true">#</a></h2>
+<p>제품마다 <code>integrations.openmetrics</code>에 항목을 하나씩 써요.</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: consul                       # default address from the table above
+    - profile: traefik
+      url: http://127.0.0.1:8082            # no path: the profile&#x27;s path is added
+    - profile: vault
+      url: https://vault.lan:8200           # ?format=prometheus is added too
+      ca_file: /etc/hypha/vault-ca.pem
+      bearer_token_file: /etc/hypha/vault-metrics.token
+    - profile: kafka
+      name: kafka-1                         # two brokers on one machine: one name each
+    - profile: kafka
+      name: kafka-2
+      url: http://127.0.0.1:9415</code></pre>
+<ul><li><code>instance_name</code>은 프로필 이름 또는 <code>name</code>이에요. 모든 시리즈에는 <code>endpoint</code>도 붙어요.</li><li><code>openmetrics.can_connect</code> 점검은 대상이 응답하지 않으면 심각 상태가 돼요. <strong>응답하지 않는 소프트웨어(OpenMetrics 프로필)</strong> 템플릿이 지정한 <code>instance_name</code>에 대해 이를 감시해요.</li><li>카운터는 초당 비율이 되고, 히스토그램과 서머리는 <code>.count</code>, <code>.sum</code>, <code>.avg</code>와 백분위수(<code>.p50</code>, <code>.p95</code>, <code>.p99</code> 등)를 만들어요.</li><li>항목의 <code>metrics</code>, <code>rename</code>, <code>labels</code>, <code>tags</code>로 프로필을 확장할 수 있어요. <code>max_series</code>(2,000)는 대상 하나의 시리즈 수 상한이에요.</li></ul>
+<h2 id="infrastructure">인프라<a class="anchor" href="#infrastructure" aria-hidden="true">#</a></h2>
+<h3 id="hashicorp-consul">HashiCorp Consul<a class="anchor" href="#hashicorp-consul" aria-hidden="true">#</a></h3>
+<p>Consul 에이전트 설정에 <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code>를 써요(보존 시간이 없으면 응답이 비어 있어요). ACL을 쓴다면 <code>agent:read</code> 토큰을 써요(<code>bearer_token_file</code>).</p>
+<ul><li><code>consul.server.is_leader</code>, <code>consul.autopilot.healthy</code>, <code>consul.autopilot.failure_tolerance</code>, <code>consul.members.servers</code>, <code>consul.members.clients</code>.</li><li>카탈로그: <code>consul.catalog.nodes</code>, <code>.catalog.services</code>, <code>.catalog.service_instances</code>, <code>consul.kv.entries</code>.</li><li>Raft: <code>consul.raft.apply</code>(초당), <code>consul.raft.commit_time</code>과 <code>consul.raft.leader.last_contact</code>(밀리초 서머리: <code>.p50</code>, <code>.p90</code>, <code>.p99</code>), <code>consul.raft.state.candidate</code>와 <code>.state.leader</code>(선출).</li><li><code>consul.rpc.request</code>, <code>consul.rpc.request_error</code>, <code>consul.http.request</code>(밀리초, 레이블 <code>method</code>와 <code>path</code>), <code>consul.kvs.apply</code>, <code>consul.runtime.alloc</code>, <code>consul.runtime.goroutines</code>, <code>consul.agent.tls_cert_expiry</code>.</li></ul>
+<p>Consul은 상태 점검의 결과를 Prometheus 형식으로 공개하지 않아요.</p>
+<h3 id="hashicorp-vault">HashiCorp Vault<a class="anchor" href="#hashicorp-vault" aria-hidden="true">#</a></h3>
+<p>Vault 설정에 <code>telemetry { prometheus_retention_time = &quot;60s&quot; disable_hostname = true }</code>를 써요. 리스너에 <code>telemetry { unauthenticated_metrics_access = true }</code>가 있으면 토큰이 필요 없고, 없으면 정책으로 <code>sys/metrics</code>를 읽을 수 있는 토큰을 써요(<code>bearer_token_file</code>). 프로필은 운영 환경의 Vault처럼 HTTPS를 대상으로 해요.</p>
+<ul><li><code>vault.core.unsealed</code>(0 = 봉인됨), <code>vault.core.active</code>, <code>vault.core.performance_standby</code>, <code>vault.core.in_flight_requests</code>.</li><li>밀리초 단위 소요 시간(<code>.count</code>, <code>.p50</code>, <code>.p90</code>, <code>.p99</code>): <code>vault.core.handle_request</code>, <code>.core.handle_login_request</code>, <code>.core.check_token</code>, <code>vault.barrier.get</code>, <code>vault.barrier.put</code>.</li><li><code>vault.expire.num_leases</code>, <code>vault.expire.num_irrevocable_leases</code>, <code>vault.token.count_by_ttl</code>, <code>vault.identity.entity_count</code>, <code>vault.runtime.alloc</code>, <code>vault.runtime.goroutines</code>.</li><li>테스트 중(개발 모드)에는 확인하지 못했지만 남겨 둔 것: <code>vault.audit.log_request_failure</code>, <code>vault.audit.log_response_failure</code>(감사 장치가 있을 때), <code>vault.raft.leader.last_contact</code>(통합 스토리지).</li></ul>
+<h3 id="etcd">etcd<a class="anchor" href="#etcd" aria-hidden="true">#</a></h3>
+<p>클라이언트 포트 2379 또는 <code>--listen-metrics-urls</code> 주소(kubeadm에서는 <code>http://127.0.0.1:2381</code>)를 써요.</p>
+<ul><li><code>etcd.server.has_leader</code>, <code>etcd.server.is_leader</code>, <code>etcd.server.leader_changes</code>, <code>etcd.server.proposals.failed</code>, <code>.proposals.pending</code>, <code>.proposals.committed</code>, <code>.proposals.applied</code>, <code>etcd.server.slow_apply</code>, <code>etcd.server.heartbeat_failures</code>.</li><li>데이터베이스: <code>etcd.db.size</code>, <code>etcd.db.size_in_use</code>, <code>etcd.server.quota_backend</code>, <code>etcd.mvcc.keys</code>, <code>etcd.mvcc.put</code>, <code>.range</code>, <code>.txn</code>, <code>.delete</code>.</li><li>디스크(히스토그램, 초): <code>etcd.disk.wal_fsync.p99</code>, <code>etcd.disk.backend_commit.p99</code>. 네트워크: <code>etcd.network.peer_round_trip</code>, <code>etcd.network.peer_sent_failures</code>(레이블 <code>to</code>, 멤버가 여러 개인 클러스터), <code>grpc_code</code>별 <code>etcd.grpc.handled</code>.</li></ul>
+<h2 id="network">네트워크<a class="anchor" href="#network" aria-hidden="true">#</a></h2>
+<h3 id="coredns">CoreDNS<a class="anchor" href="#coredns" aria-hidden="true">#</a></h3>
+<p>Corefile에 <code>prometheus :9153</code> 플러그인을 써요.</p>
+<ul><li><code>coredns.requests</code>(레이블 <code>server</code>, <code>zone</code>, <code>type</code>), <code>coredns.responses</code>(<code>rcode</code>), <code>coredns.request_duration</code>(초, <code>.p95</code>).</li><li>캐시: <code>coredns.cache.entries</code>, <code>.cache.hits</code>, <code>.cache.misses</code>. 포워딩: <code>coredns.proxy.request_duration</code>(CoreDNS 1.11 이상) 또는 <code>coredns.forward.*</code>(이전 버전).</li><li><code>coredns.panics</code>, <code>coredns.reload.failed</code>, <code>coredns.process.resident_memory</code>.</li></ul>
+<h3 id="traefik-proxy">Traefik Proxy<a class="anchor" href="#traefik-proxy" aria-hidden="true">#</a></h3>
+<p><code>--metrics.prometheus=true</code>를 지정해요. 메트릭은 <code>traefik</code> 엔트리포인트(8080) 또는 <code>--metrics.prometheus.entryPoint</code>로 지정한 엔트리포인트에서 제공돼요. 라우터와 서비스 레이블은 <code>addRoutersLabels</code>와 <code>addServicesLabels</code>로 붙어요.</p>
+<ul><li><code>traefik.entrypoint.requests</code>(<code>code</code>, <code>entrypoint</code>), <code>traefik.entrypoint.request_duration</code>(초), <code>.requests_bytes</code>, <code>.responses_bytes</code>, <code>traefik.open_connections</code>.</li><li><code>traefik.service.requests</code>, <code>traefik.service.request_duration</code>, <code>traefik.service.server_up</code>(<code>service</code>, <code>url</code>. 0 = 상태 점검 실패), <code>traefik.router.requests</code>.</li><li><code>traefik.config.reloads</code>, <code>traefik.config.last_reload_success</code>, <code>traefik.tls.certs_not_after</code>(타임스탬프, 레이블 <code>cn</code>).</li></ul>
+<h3 id="envoy-proxy">Envoy Proxy<a class="anchor" href="#envoy-proxy" aria-hidden="true">#</a></h3>
+<p>관리 인터페이스(<code>admin</code>, 9901)의 <code>/stats/prometheus</code> 경로를 읽어요. 소요 시간은 밀리초예요.</p>
+<ul><li><code>envoy.server.live</code>, <code>envoy.server.state</code>, <code>envoy.server.uptime</code>, <code>envoy.server.memory.allocated</code>, <code>envoy.server.total_connections</code>, <code>envoy.server.days_until_first_cert_expiring</code>.</li><li>업스트림(<code>envoy_cluster_name</code>): <code>envoy.cluster.upstream.rq_total</code>, <code>.rq_xx</code>(<code>envoy_response_code_class</code>: 2, 4, 5 등), <code>.rq_time.p99</code>, <code>.cx_active</code>, <code>.cx_connect_fail</code>, <code>.rq_timeout</code>, <code>.rq_retry</code>, <code>envoy.cluster.membership.healthy</code>와 <code>.total</code>.</li><li>다운스트림(<code>envoy_http_conn_manager_prefix</code>): <code>envoy.http.downstream.rq_total</code>, <code>.rq_xx</code>, <code>.rq_time</code>, <code>.cx_active</code>, <code>envoy.listener.downstream.cx_active</code>.</li></ul>
+<h3 id="kong-gateway">Kong Gateway<a class="anchor" href="#kong-gateway" aria-hidden="true">#</a></h3>
+<p><code>prometheus</code> 플러그인을 켜요(전역 또는 서비스별. <code>status_code_metrics</code>, <code>latency_metrics</code>, <code>bandwidth_metrics</code>, <code>upstream_health_metrics</code>를 <code>true</code>로 설정). 상태 리스너(<code>status_listen = 0.0.0.0:8100</code>) 또는 Admin API에서 읽어요. 지연 시간은 밀리초예요.</p>
+<ul><li><code>kong.http.requests</code>(<code>service</code>, <code>route</code>, <code>code</code>), <code>kong.request_latency</code>, <code>kong.upstream_latency</code>, <code>kong.kong_latency</code>(<code>.p95</code>), <code>kong.bandwidth</code>(<code>direction</code>).</li><li><code>kong.datastore.reachable</code>, <code>kong.upstream.target_health</code>(<code>upstream</code>, <code>target</code>, <code>state</code>), <code>kong.nginx.connections</code>(<code>state</code>), <code>kong.memory.shared_dict.used</code>와 <code>.total</code>.</li></ul>
+<h2 id="databases">데이터베이스<a class="anchor" href="#databases" aria-hidden="true">#</a></h2>
+<h3 id="cockroachdb">CockroachDB<a class="anchor" href="#cockroachdb" aria-hidden="true">#</a></h3>
+<p>HTTP 포트(8080)의 <code>/_status/vars</code>를 읽어요. <code>--insecure</code>가 아니면 HTTPS로(<code>ca_file</code>에 클러스터 CA 지정), 인증은 필요 없어요. 출력이 커서(약 1.8 MB) <code>interval: 30s</code>면 충분해요. 지연 시간은 나노초예요.</p>
+<ul><li><code>cockroachdb.liveness.live_nodes</code>, <code>cockroachdb.ranges.unavailable</code>, <code>.ranges.underreplicated</code>, <code>.ranges.overreplicated</code>, <code>cockroachdb.replicas.*</code>, <code>cockroachdb.capacity.total</code>, <code>.available</code>, <code>.used</code>.</li><li>SQL: <code>cockroachdb.sql.conns</code>, <code>.select</code>, <code>.insert</code>, <code>.update</code>, <code>.delete</code>, <code>.failure</code>, <code>.txn.commit</code>, <code>.txn.abort</code>, <code>cockroachdb.sql.service_latency.p99</code>, <code>.exec_latency</code>, <code>.txn_latency</code>.</li><li><code>cockroachdb.sys.cpu.combined_normalized</code>, <code>cockroachdb.sys.rss</code>, <code>cockroachdb.clock_offset.mean_nanos</code>, <code>cockroachdb.requests.slow.*</code>, <code>cockroachdb.storage.l0_sublevels</code>, <code>cockroachdb.admission.io_overload</code>. 레이블은 <code>node_id</code>와 <code>store</code>예요.</li></ul>
+<h3 id="scylladb">ScyllaDB<a class="anchor" href="#scylladb" aria-hidden="true">#</a></h3>
+<p>9180번 포트의 <code>/metrics</code>를 읽어요. 시리즈는 모든 코어에 걸쳐 합산되고(<code>shard</code> 레이블은 제거돼요), 코디네이터 지연 시간은 마이크로초예요.</p>
+<ul><li><code>scylla.reactor.utilization</code>(%), <code>scylla.node.operation_mode</code>(3 = 정상), <code>scylla.gossip.live</code>.</li><li><code>scylla.coordinator.read_latency</code>와 <code>.write_latency</code>(<code>.p99</code>), <code>scylla.cql.requests_served</code>, <code>.connections</code>, <code>.reads</code>, <code>.inserts</code>, <code>.errors</code>(<code>type</code>).</li><li><code>scylla.database.reads</code>, <code>.writes</code>, <code>.reads_failed</code>, <code>.writes_failed</code>, <code>.writes_timedout</code>, <code>scylla.cache.row_hits</code>, <code>.row_misses</code>, <code>scylla.compaction.running</code>, <code>.pending</code>, <code>scylla.memory.allocated</code>, <code>.free</code>.</li></ul>
+<h2 id="message-queues">메시지 큐<a class="anchor" href="#message-queues" aria-hidden="true">#</a></h2>
+<h3 id="apache-pulsar">Apache Pulsar<a class="anchor" href="#apache-pulsar" aria-hidden="true">#</a></h3>
+<p>브로커의 <code>/metrics/</code>(HTTP 포트 8080)를 읽어요. 브로커와 Pulsar 네임스페이스별 집계예요. <code>topic</code> 레이블은 제거되므로 토픽이 하나 늘어도 시리즈는 늘지 않아요.</p>
+<ul><li><code>pulsar.broker.topics</code>, <code>.subscriptions</code>, <code>.producers</code>, <code>.consumers</code>, <code>.rate_in</code>, <code>.rate_out</code>(메시지/초), <code>.throughput_in</code>, <code>.throughput_out</code>(바이트/초), <code>.msg_backlog</code>, <code>.storage_size</code>, <code>.publish_latency</code>(밀리초, <code>.p99</code>).</li><li>네임스페이스별(<code>namespace</code>): <code>pulsar.namespace.topics</code>, <code>.msg_backlog</code>, <code>.rate_in</code>, <code>.rate_out</code>, <code>.storage_size</code>. JVM: <code>pulsar.jvm.memory.used</code>(<code>area</code>), <code>pulsar.jvm.gc.collection</code>.</li></ul>
+<h3 id="celery-flower"><span id="celery-through-flower" aria-hidden="true"></span>Celery(Flower 사용)<a class="anchor" href="#celery-flower" aria-hidden="true">#</a></h3>
+<p>Flower는 워커의 메트릭을 <code>/metrics</code>(5555)로 공개해요. 워커가 이벤트를 보내도록 설정해야 해요(<code>celery worker -E</code> 또는 <code>worker_send_task_events = True</code>).</p>
+<ul><li><code>celery.worker.online</code>(<code>worker</code>), <code>celery.worker.executing_tasks</code>, <code>celery.worker.prefetched_tasks</code>.</li><li><code>type</code>(<code>task-received</code>, <code>task-started</code>, <code>task-succeeded</code>, <code>task-failed</code> 등)과 <code>task</code>별 <code>celery.events</code>, <code>celery.task.runtime</code>(초, <code>.p95</code>), <code>celery.task.prefetch_time</code>.</li></ul>
+<h2 id="applications">애플리케이션<a class="anchor" href="#applications" aria-hidden="true">#</a></h2>
+<h3 id="n8n">n8n<a class="anchor" href="#n8n" aria-hidden="true">#</a></h3>
+<p><code>N8N_METRICS=true</code>를 설정해요. 워크플로 실행은 <code>N8N_METRICS_INCLUDE_MESSAGE_EVENT_BUS_METRICS=true</code>로, 워크플로별 집계는 <code>N8N_METRICS_INCLUDE_WORKFLOW_ID_LABEL=true</code>로 가져와요.</p>
+<ul><li><code>n8n.workflows.active</code>, <code>n8n.workflow.started</code>, <code>.success</code>, <code>.failed</code>(초당), <code>n8n.workflow.execution_duration</code>(<code>status</code>, <code>.p95</code>).</li><li>큐 모드(<code>EXECUTIONS_MODE=queue</code>): <code>n8n.queue.jobs.waiting</code>, <code>.active</code>, <code>.completed</code>, <code>.failed</code>(남겨 뒀지만 검증하지 않았어요. 테스트는 일반 모드로 했어요).</li><li><code>n8n.nodejs.eventloop_lag_p99</code>, <code>n8n.nodejs.heap_used</code>, <code>n8n.process.resident_memory</code>, <code>n8n.process.cpu_seconds</code>.</li></ul>
+<h3 id="temporal">Temporal<a class="anchor" href="#temporal" aria-hidden="true">#</a></h3>
+<p>서버의 <code>global.metrics.prometheus.listenAddress</code>를 써요(Helm 차트에서는 9090, Docker 예제에서는 8000. <code>url</code>을 맞춰 주세요). 소요 시간은 초예요.</p>
+<ul><li><code>temporal.service.requests</code>와 <code>.errors</code>(<code>service_name</code>, <code>namespace</code>, <code>error_type</code>), <code>temporal.service.latency</code>(<code>.p95</code>), <code>temporal.service.pending_requests</code>.</li><li><code>temporal.persistence.requests</code>, <code>.errors</code>, <code>.latency</code>.</li><li>태스크 큐(<code>namespace</code>, <code>taskqueue</code>, <code>task_type</code>): <code>temporal.task_queue.backlog</code>, <code>.backlog_age</code>(초), <code>.poll_timeouts</code>.</li><li>워크플로 결과(<code>workflowtype</code>): <code>temporal.workflow.success</code>, <code>.failed</code>, <code>.timeout</code>, <code>.terminate</code>, <code>.cancel</code>, <code>.continued_as_new</code>, <code>.schedule_to_close_latency</code>. 테스트 중에는 <code>terminate</code>만 확인했고, 나머지는 해당 이벤트가 일어나면 나타나요.</li></ul>
+<h3 id="gitlab">GitLab<a class="anchor" href="#gitlab" aria-hidden="true">#</a></h3>
+<p>Omnibus 설치용 프로필이 세 가지 있어요. GitLab 머신의 에이전트가 읽어요.</p>
+<ul><li><code>gitlab</code>: Rails와 Puma. Puma(<code>127.0.0.1:8080</code>) 또는 nginx 뒤의 <code>/-/metrics</code>. 에이전트의 주소가 <code>gitlab_rails[&#x27;monitoring_whitelist&#x27;]</code>에 있어야 해요(기본값은 127.0.0.0/8).</li><li><code>gitlab_sidekiq</code>: <code>sidekiq[&#x27;metrics_enabled&#x27;] = true</code>(<code>127.0.0.1:8082</code>).</li><li><code>gitaly</code>: <code>gitaly[&#x27;configuration&#x27;][:prometheus_listen_addr]</code>(<code>127.0.0.1:9236</code>).</li></ul>
+<p>메트릭:</p>
+<ul><li><code>gitlab.http.requests</code>(<code>method</code>, <code>status</code>: 2xx에서 5xx), <code>gitlab.http.request_duration</code>, <code>gitlab.transaction.duration</code>, <code>gitlab.sql.duration</code>, <code>gitlab.rails.queue_duration</code>(초).</li><li><code>gitlab.db.pool.busy</code>, <code>.waiting</code>, <code>.size</code>, <code>.dead</code>(<code>db_config_name</code>), <code>gitlab.redis.requests</code>, <code>.exceptions</code>(<code>storage</code>), <code>gitlab.sli.rails.requests</code>, <code>.errors</code>, <code>.apdex_total</code>, <code>.apdex_success</code>.</li><li><code>gitlab.puma.running</code>, <code>.queued_connections</code>, <code>.workers</code>, <code>gitlab.ruby.resident_memory</code>.</li><li><code>gitlab_sidekiq.jobs.completion</code>(<code>job_status</code>: <code>done</code>, <code>fail</code>), <code>gitlab_sidekiq.jobs.queue_duration</code>, <code>.jobs.running</code>, <code>.concurrency</code>.</li><li><code>gitaly.grpc.handled</code>(<code>grpc_code</code>), <code>gitaly.pack_objects.in_progress</code>, <code>.queued</code>, <code>gitaly.concurrency_limiting.queued</code>, <code>gitaly.commands.running</code>.</li></ul>
+<p>테스트는 줄인 설정(Puma는 싱글 모드, Sidekiq은 스레드 5개, 번들 Prometheus는 끔)으로 했지만, 프로필은 기본 구성에도 적용돼요.</p>
+<h3 id="sonarqube">SonarQube<a class="anchor" href="#sonarqube" aria-hidden="true">#</a></h3>
+<p><code>/api/monitoring/metrics</code>(SonarQube 9.3 이상)를 시스템 패스코드 헤더(<code>sonar.web.systemPasscode</code>) 또는 관리자 토큰과 함께 읽어요.</p>
+<pre><code class="language-yaml">    - profile: sonarqube
+      headers:
+        X-Sonar-Passcode: &quot;the passcode&quot;   # configuration file in mode 600</code></pre>
+<ul><li><code>sonarqube.health.web</code>, <code>.health.compute_engine</code>, <code>.health.elasticsearch</code>(1 = 정상 동작).</li><li><code>sonarqube.compute_engine.pending_tasks</code>, <code>.compute_engine.task_duration</code>, <code>sonarqube.elasticsearch.disk_usage</code>(%), <code>.disk_free</code>, <code>.read_only_indices</code>, <code>sonarqube.db.latency</code>(초), <code>sonarqube.web.api_v1.request_duration</code>, <code>.api_v2.request_duration</code>, <code>sonarqube.web.uptime_minutes</code>.</li></ul>
+<h2 id="java">Java<a class="anchor" href="#java" aria-hidden="true">#</a></h2>
+<h3 id="prometheus-jmx"><span id="the-prometheus-jmx-exporter" aria-hidden="true"></span>Prometheus JMX 익스포터<a class="anchor" href="#prometheus-jmx" aria-hidden="true">#</a></h3>
+<p>Tomcat, Kafka, ActiveMQ, Cassandra는 Prometheus 메트릭을 공개하지 않아요. JMX MBean은 JVM에 javaagent로 로드한 공식 <strong>Prometheus JMX 익스포터</strong>가 읽어요. GitHub의 <code>prometheus/jmx_exporter</code> 프로젝트 릴리스에서 <code>jmx_prometheus_javaagent-1.7.0.jar</code>를 내려받고(SHA-256 합계가 옆에 공개돼 있어요. Maven Central은 1.0.1에서 멈춰 있어요), 제품의 규칙 파일(아래)을 그 옆에 둔 다음 JVM에 다음을 추가해요.</p>
+<pre><code class="language-text">-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml</code></pre>
+<p>포트 앞의 <code>127.0.0.1:</code>는 익스포터를 루프백에만 열어 둬요. 각 프로필은 익스포터가 공개하는 JVM 메트릭도 남겨요. <code>&lt;namespace&gt;.jvm.memory.used</code>, <code>.memory.committed</code>, <code>.memory.max</code>(<code>area</code>: <code>heap</code>, <code>nonheap</code>), <code>&lt;namespace&gt;.jvm.gc.collection</code>(<code>.count</code>, <code>.sum</code>), <code>.jvm.threads.current</code>, <code>.jvm.threads.deadlocked</code>, <code>.jvm.classes.loaded</code>, <code>&lt;namespace&gt;.process.cpu_seconds</code>, <code>.process.open_fds</code>, <code>&lt;namespace&gt;.jmx.scrape_error</code>(1 = 읽을 수 없는 MBean이 있음), <code>.jmx.scrape_duration</code>이에요.</p>
+<p>규칙은 읽을 MBean을 제한해요(<code>includeObjectNames</code>). Kafka나 Cassandra를 통째로 스크레이프하면 JVM에 부담이 크고 수천 개의 시리즈가 만들어져요.</p>
+<h3 id="apache-tomcat">Apache Tomcat<a class="anchor" href="#apache-tomcat" aria-hidden="true">#</a></h3>
+<p><code>bin/setenv.sh</code>에 다음을 써요: <code>CATALINA_OPTS=&quot;$CATALINA_OPTS -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9404:/opt/jmx/tomcat.yml&quot;</code>.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Tomcat (Prometheus JMX exporter, javaagent 1.x).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;Catalina:type=GlobalRequestProcessor,*&quot;
+  - &quot;Catalina:type=ThreadPool,*&quot;
+  - &quot;Catalina:type=Manager,*&quot;
+rules:
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(requestCount|errorCount|bytesReceived|bytesSent|processingTime):&#x27;
+    name: tomcat_requestprocessor_$2_total
+    labels:
+      connector: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;Catalina&lt;type=GlobalRequestProcessor, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;maxTime:&#x27;
+    name: tomcat_requestprocessor_maxtime
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=ThreadPool, name=&quot;?([^&quot;,&gt;]+)&quot;?&gt;&lt;&gt;(currentThreadCount|currentThreadsBusy|maxThreads|connectionCount|maxConnections):&#x27;
+    name: tomcat_threadpool_$2
+    labels:
+      connector: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(activeSessions|maxActiveSessions):&#x27;
+    name: tomcat_session_$3
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;Catalina&lt;type=Manager, host=([^,&gt;]+), context=([^,&gt;]+)&gt;&lt;&gt;(rejectedSessions|expiredSessions|sessionCounter):&#x27;
+    name: tomcat_session_$3_total
+    labels:
+      vhost: &quot;$1&quot;
+      context: &quot;$2&quot;
+    type: COUNTER</code></pre>
+<ul><li>커넥터별(<code>connector</code>): <code>tomcat.requests</code>, <code>tomcat.errors</code>, <code>tomcat.bytes_received</code>, <code>.bytes_sent</code>, <code>tomcat.processing_time</code>(초당 밀리초), <code>tomcat.max_time</code>, <code>tomcat.threads.current</code>, <code>.busy</code>, <code>.max</code>, <code>tomcat.connections.current</code>, <code>.max</code>.</li><li>애플리케이션별(<code>context</code>): <code>tomcat.sessions.active</code>, <code>.max_active</code>, <code>.created</code>, <code>.expired</code>, <code>.rejected</code>.</li></ul>
+<h3 id="apache-kafka">Apache Kafka<a class="anchor" href="#apache-kafka" aria-hidden="true">#</a></h3>
+<p>브로커를 시작하기 전에 <code>KAFKA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9405:/opt/jmx/kafka.yml&quot;</code>를 설정해요. Kafka 도구(<code>kafka-*.sh</code>)도 <code>KAFKA_OPTS</code>를 읽어요. 빈 <code>KAFKA_OPTS=</code>를 붙여 실행하세요. 그렇지 않으면 익스포터의 포트를 가로채요.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Kafka 3.x/4.x (KRaft or ZooKeeper), Prometheus JMX exporter 1.x.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;kafka.server:type=BrokerTopicMetrics,*&quot;
+  - &quot;kafka.server:type=ReplicaManager,*&quot;
+  - &quot;kafka.server:type=KafkaRequestHandlerPool,*&quot;
+  - &quot;kafka.controller:type=KafkaController,*&quot;
+  - &quot;kafka.controller:type=ControllerStats,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=TotalTimeMs,*&quot;
+  - &quot;kafka.network:type=RequestMetrics,name=RequestsPerSec,*&quot;
+  - &quot;kafka.network:type=SocketServer,*&quot;
+  - &quot;kafka.log:type=LogFlushStats,*&quot;
+rules:
+  - pattern: &#x27;kafka.server&lt;type=BrokerTopicMetrics, name=(MessagesInPerSec|BytesInPerSec|BytesOutPerSec|BytesRejectedPerSec|FailedProduceRequestsPerSec|FailedFetchRequestsPerSec|TotalProduceRequestsPerSec|TotalFetchRequestsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_brokertopicmetrics_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|AtMinIsrPartitionCount|OfflineReplicaCount|PartitionCount|LeaderCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_server_replicamanager_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.server&lt;type=ReplicaManager, name=(IsrShrinksPerSec|IsrExpandsPerSec)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_server_replicamanager_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.server&lt;type=KafkaRequestHandlerPool, name=RequestHandlerAvgIdlePercent&gt;&lt;&gt;OneMinuteRate:&#x27;
+    name: kafka_server_requesthandler_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount|GlobalTopicCount|GlobalPartitionCount|PreferredReplicaImbalanceCount|ActiveBrokerCount|FencedBrokerCount)&gt;&lt;&gt;Value:&#x27;
+    name: kafka_controller_$1
+    type: GAUGE
+  - pattern: &#x27;kafka.controller&lt;type=ControllerStats, name=(UncleanLeaderElectionsPerSec|LeaderElectionRateAndTimeMs)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_controller_stats_$1_total
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=TotalTimeMs, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit)&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: kafka_network_request_totaltimems_$2
+    labels:
+      request: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;kafka.network&lt;type=RequestMetrics, name=RequestsPerSec, request=(Produce|FetchConsumer|FetchFollower|Metadata|OffsetCommit), version=(\d+)&gt;&lt;&gt;Count:&#x27;
+    name: kafka_network_requests_total
+    labels:
+      request: &quot;$1&quot;
+      version: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;kafka.network&lt;type=SocketServer, name=NetworkProcessorAvgIdlePercent&gt;&lt;&gt;Value:&#x27;
+    name: kafka_network_processor_avg_idle_percent
+    type: GAUGE
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;Count:&#x27;
+    name: kafka_log_flushes_total
+    type: COUNTER
+  - pattern: &#x27;kafka.log&lt;type=LogFlushStats, name=LogFlushRateAndTimeMs&gt;&lt;&gt;99thPercentile:&#x27;
+    name: kafka_log_flush_time_ms_p99
+    type: GAUGE</code></pre>
+<ul><li>브로커(모든 토픽): <code>kafka.broker.messages_in</code>, <code>.bytes_in</code>, <code>.bytes_out</code>, <code>.bytes_rejected</code>, <code>.produce.requests</code>, <code>.produce.failed</code>, <code>.fetch.requests</code>, <code>.fetch.failed</code>.</li><li>복제: <code>kafka.replication.under_replicated_partitions</code>, <code>.under_min_isr_partitions</code>, <code>.offline_replicas</code>, <code>.partitions</code>, <code>.leaders</code>, <code>.isr_shrinks</code>, <code>.isr_expands</code>.</li><li>컨트롤러: <code>kafka.controller.active</code>(활성 컨트롤러에서 1), <code>.offline_partitions</code>, <code>.topics</code>, <code>.partitions</code>, <code>.active_brokers</code>, <code>.fenced_brokers</code>, <code>.unclean_leader_elections</code>.</li><li>요청(<code>request</code>: Produce, FetchConsumer, FetchFollower, Metadata, OffsetCommit): <code>kafka.request.count</code>, <code>kafka.request.total_time.mean</code>과 <code>.p99</code>(밀리초). 유휴율: <code>kafka.network.processor_avg_idle</code>, <code>kafka.request_handler.avg_idle</code>(비율, 1 = 유휴). <code>kafka.log.flushes</code>, <code>kafka.log.flush_time.p99</code>.</li></ul>
+<p>컨슈머 랙은 브로커가 아니라 컨슈머 쪽에서 읽어요.</p>
+<h3 id="apache-activemq-classic">Apache ActiveMQ Classic<a class="anchor" href="#apache-activemq-classic" aria-hidden="true">#</a></h3>
+<p><code>ACTIVEMQ_OPTS</code>(<code>bin/setenv</code> 또는 환경 변수): 이 값은 스크립트의 값을 대체하므로 메모리와 로그인 설정은 그대로 두세요. 예: <code>-Xms64M -Xmx1G -Djava.util.logging.config.file=logging.properties -Djava.security.auth.login.config=$ACTIVEMQ_CONF/login.config -javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9406:/opt/jmx/activemq.yml</code>. <code>activemq producer</code>, <code>consumer</code> 등의 명령도 <code>ACTIVEMQ_OPTS</code>를 읽어요. 이 명령들에는 javaagent가 없는 값을 주세요.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache ActiveMQ Classic 5.x/6.x (Prometheus JMX exporter 1.x). The internal
+# advisory destinations (ActiveMQ.Advisory.*) are left out.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.activemq:type=Broker,brokerName=*&quot;
+  - &quot;org.apache.activemq:type=Broker,brokerName=*,destinationType=*,destinationName=*&quot;
+rules:
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(QueueSize|ConsumerCount|ProducerCount|InFlightCount|MemoryPercentUsage|AverageEnqueueTime):&#x27;
+    name: activemq_destination_$4
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+), destinationType=(Queue|Topic), destinationName=((?!ActiveMQ\.Advisory)[^,&gt;]+)&gt;&lt;&gt;(EnqueueCount|DequeueCount|ExpiredCount|DispatchCount):&#x27;
+    name: activemq_destination_$4_total
+    labels:
+      broker: &quot;$1&quot;
+      destination_type: &quot;$2&quot;
+      destination: &quot;$3&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(MemoryPercentUsage|StorePercentUsage|TempPercentUsage|CurrentConnectionsCount|TotalConsumerCount|TotalProducerCount|TotalMessageCount):&#x27;
+    name: activemq_broker_$2
+    labels:
+      broker: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.activemq&lt;type=Broker, brokerName=([^,&gt;]+)&gt;&lt;&gt;(TotalEnqueueCount|TotalDequeueCount):&#x27;
+    name: activemq_broker_$2_total
+    labels:
+      broker: &quot;$1&quot;
+    type: COUNTER</code></pre>
+<ul><li>브로커(<code>broker</code>): <code>activemq.broker.memory_usage</code>, <code>.store_usage</code>, <code>.temp_usage</code>(한도 대비 %. 100 %가 되면 프로듀서가 차단돼요), <code>.connections</code>, <code>.consumers</code>, <code>.producers</code>, <code>.messages</code>, <code>.enqueued</code>, <code>.dequeued</code>.</li><li>큐와 토픽(<code>destination</code>, <code>destination_type</code>). 내부 어드바이저리 대상 <code>ActiveMQ.Advisory.*</code>는 제외해요: <code>activemq.destination.size</code>, <code>.consumers</code>, <code>.producers</code>, <code>.in_flight</code>, <code>.memory_usage</code>, <code>.average_enqueue_time</code>, <code>.enqueued</code>, <code>.dequeued</code>, <code>.dispatched</code>, <code>.expired</code>.</li></ul>
+<h3 id="apache-cassandra">Apache Cassandra<a class="anchor" href="#apache-cassandra" aria-hidden="true">#</a></h3>
+<p><code>JVM_EXTRA_OPTS=&quot;-javaagent:/opt/jmx/jmx_prometheus_javaagent-1.7.0.jar=127.0.0.1:9407:/opt/jmx/cassandra.yml&quot;</code>(<code>cassandra-env.sh</code>가 읽어요). 클라이언트 요청 지연 시간은 마이크로초예요.</p>
+<pre><code class="language-yaml"># HYPHA rules for Apache Cassandra 4.x/5.x (Prometheus JMX exporter 1.x). Client request
+# latencies in microseconds (Cassandra timers).
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - &quot;org.apache.cassandra.metrics:type=ClientRequest,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Storage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Compaction,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=ThreadPools,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=DroppedMessage,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Client,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=Cache,*&quot;
+  - &quot;org.apache.cassandra.metrics:type=CommitLog,*&quot;
+rules:
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_requests_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=Latency&gt;&lt;&gt;(Mean|99thPercentile):&#x27;
+    name: cassandra_clientrequest_latency_$2
+    labels:
+      scope: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ClientRequest, scope=(Read|Write|CASRead|CASWrite|RangeSlice), name=(Timeouts|Unavailables|Failures)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_clientrequest_$2_total
+    labels:
+      scope: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Load|TotalHintsInProgress)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Storage, name=(Exceptions|TotalHints)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_storage_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(CompletedTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Compaction, name=(BytesCompacted)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_compaction_$1_total
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(ActiveTasks|PendingTasks)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_threadpools_$3
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=ThreadPools, path=(\w+), scope=(\w+), name=(TotalBlockedTasks)&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_threadpools_$3_total
+    labels:
+      path: &quot;$1&quot;
+      pool: &quot;$2&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=DroppedMessage, scope=(\w+), name=Dropped&gt;&lt;&gt;Count:&#x27;
+    name: cassandra_droppedmessage_dropped_total
+    labels:
+      message_type: &quot;$1&quot;
+    type: COUNTER
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Client, name=(connectedNativeClients)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_client_$1
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=Cache, scope=(KeyCache|RowCache|CounterCache), name=(HitRate|Size|Capacity)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_cache_$2
+    labels:
+      cache: &quot;$1&quot;
+    type: GAUGE
+  - pattern: &#x27;org.apache.cassandra.metrics&lt;type=CommitLog, name=(PendingTasks|TotalCommitLogSize)&gt;&lt;&gt;Value:&#x27;
+    name: cassandra_commitlog_$1
+    type: GAUGE</code></pre>
+<ul><li>클라이언트 요청(<code>scope</code>: Read, Write, CASRead, CASWrite, RangeSlice): <code>cassandra.client_request.count</code>, <code>.latency.mean</code>, <code>.latency.p99</code>, <code>.timeouts</code>, <code>.unavailables</code>, <code>.failures</code>.</li><li><code>cassandra.storage.load</code>, <code>.exceptions</code>, <code>.hints</code>, <code>cassandra.compaction.pending_tasks</code>, <code>.completed_tasks</code>, <code>.bytes_compacted</code>, <code>cassandra.thread_pools.pending_tasks</code>, <code>.active_tasks</code>, <code>.blocked_tasks</code>(<code>pool</code>), <code>cassandra.dropped_messages</code>, <code>cassandra.client.connected_native_clients</code>, <code>cassandra.cache.hit_rate</code>(<code>cache</code>), <code>cassandra.commitlog.pending_tasks</code>.</li></ul>
+<h3 id="apache-solr"><span id="apache-solr-native-metrics" aria-hidden="true"></span>Apache Solr(자체 메트릭)<a class="anchor" href="#apache-solr" aria-hidden="true">#</a></h3>
+<p>Solr 9과 10은 익스포터 없이 <code>/solr/admin/metrics?wt=prometheus</code>에 Prometheus 형식으로 메트릭을 공개해요(Solr 10에는 읽을 JMX MBean이 남아 있지 않아요). Solr 10은 OpenTelemetry 이름을, Solr 9은 <code>solr_metrics_*</code> 이름을 써요. 둘 다 남겨 뒀어요.</p>
+<ul><li>Solr 10(<code>core</code>, <code>category</code>): <code>solr.core.requests</code>, <code>solr.core.request_errors</code>, <code>solr.core.request_time</code>(밀리초, <code>.p95</code>), <code>solr.core.num_docs</code>, <code>solr.core.index_size_mb</code>, <code>solr.core.segments</code>, <code>solr.core.cache.lookups</code>(<code>result</code>: hit, miss), <code>solr.core.update.docs_pending</code>, <code>solr.cores</code>, <code>solr.disk_space_mb</code>, <code>solr.jvm.memory.used</code>(<code>jvm_memory_type</code>), <code>solr.jvm.gc.duration</code>, <code>solr.jvm.threads</code>.</li><li>Solr 9: <code>solr.metrics.core.requests</code>(<code>type</code>: requests, errors, timeouts 등), <code>solr.metrics.core.request_time</code>(밀리초, 서머리), <code>solr.metrics.core.index_size</code>, <code>solr.metrics.core.searcher_documents</code>, <code>solr.metrics.jetty.responses</code>(<code>status</code>), <code>solr.metrics.node.cores</code>.</li></ul>
+<h3 id="wildfly"><span id="wildfly-native-metrics" aria-hidden="true"></span>WildFly(자체 메트릭)<a class="anchor" href="#wildfly" aria-hidden="true">#</a></h3>
+<p>WildFly는 익스포터 없이 관리 인터페이스(9990, <code>metrics</code> 서브시스템)의 <code>/metrics</code>에 메트릭을 공개해요. Undertow, 데이터소스, 트랜잭션 통계는 <code>-Dwildfly.statistics-enabled=true</code>(또는 서브시스템별 <code>statistics-enabled</code>)로 가져와요. javaagent로 쓰는 JMX 익스포터는 WildFly 42에서 시작되지 않아요(JBoss LogManager와 충돌). 자체 엔드포인트를 쓰세요.</p>
+<ul><li>Undertow(<code>http_listener</code>, <code>https_listener</code>): <code>wildfly.undertow.requests</code>, <code>.errors</code>, <code>.max_processing_time</code>(초).</li><li>데이터소스(<code>data_source</code>): <code>wildfly.datasource.pool.active</code>, <code>.available</code>, <code>.in_use</code>, <code>.idle</code>, <code>.max_used</code>, <code>.wait_count</code>, <code>.timed_out</code>, <code>.average_get_time</code>(밀리초).</li><li>트랜잭션: <code>wildfly.transactions.started</code>, <code>.committed</code>, <code>.aborted</code>, <code>.timed_out</code>, <code>.application_rollbacks</code>, <code>.resource_rollbacks</code>, <code>.inflight</code>.</li><li><code>wildfly.jvm.memory.heap_used</code>, <code>.heap_max</code>, <code>.nonheap_used</code>, <code>wildfly.jvm.threads</code>, <code>wildfly.jvm.gc.collections</code>, <code>wildfly.process.cpu_load</code>, <code>wildfly.ee.hung_threads</code>.</li></ul>
+<h2 id="kubernetes">Kubernetes<a class="anchor" href="#kubernetes" aria-hidden="true">#</a></h2>
+<p>이 제품들은 클러스터 안에서 실행돼요. 이미 클러스터를 읽고 있는 에이전트(<a href="/ko/docs/kubernetes/">Kubernetes</a> 참고)에서 선언하고, 서비스 주소를 지정해요. 예:</p>
+<pre><code class="language-yaml">integrations:
+  openmetrics:
+    - profile: cert_manager
+      url: http://cert-manager.cert-manager.svc:9402
+    - profile: velero
+      url: http://velero.velero.svc:8085
+    - profile: argocd
+      url: http://argocd-metrics.argocd.svc:8082
+    - profile: argocd_repo_server
+      url: http://argocd-repo-server.argocd.svc:8084
+    - profile: keda
+      url: http://keda-operator.keda.svc:8080</code></pre>
+<p>일회용 k3s 1.35 클러스터(k3d)에서 테스트했고, 포트 포워딩으로 읽었어요.</p>
+<h3 id="cert-manager">cert-manager<a class="anchor" href="#cert-manager" aria-hidden="true">#</a></h3>
+<p>Helm 차트에서 <code>prometheus.enabled=true</code>를 지정해요(서비스는 9402).</p>
+<ul><li><code>cert_manager.certificate.ready</code>(<code>condition</code>은 True, False, Unknown 중 하나예요. <code>namespace</code>, <code>name</code>, <code>issuer_name</code>), <code>cert_manager.clusterissuer.ready</code>, <code>cert_manager.issuer.ready</code>.</li><li><code>cert_manager.certificate.expiration_timestamp</code>와 <code>.renewal_timestamp</code>: Unix 타임스탬프(초), <code>cert_manager.clock_time</code>(cert-manager의 시계), <code>cert_manager.controller.sync_calls</code>(<code>controller</code>).</li></ul>
+<p>만료 시각은 타임스탬프로 공개돼요. HYPHA는 그대로 보여 주고, <strong>cert-manager 인증서가 준비되지 않음</strong> 템플릿이 발급이나 갱신에 실패하면 경보를 울려요.</p>
+<h3 id="velero">Velero<a class="anchor" href="#velero" aria-hidden="true">#</a></h3>
+<p>Velero 서버의 8085번 포트 <code>/metrics</code>를 읽어요(차트의 <code>metrics.enabled</code>).</p>
+<ul><li><code>velero.backup.attempts</code>, <code>.success</code>, <code>.failure</code>, <code>.partial_failure</code>, <code>.validation_failure</code>(초당), <code>velero.backup.last_status</code>(<code>schedule</code>. 1 = 성공, 0 = 실패), <code>velero.backups</code>, <code>velero.backup.items_errors</code>.</li><li><code>velero.backup_location.available</code>(<code>backup_location_name</code>. 0 = 스토리지에 도달할 수 없음), <code>velero.restore.success</code>, <code>.failed</code>, <code>.partial_failure</code>.</li><li><code>velero.backup.last_successful_timestamp</code>(마지막으로 성공한 백업의 타임스탬프): 남겨 뒀지만, 스토리지가 없어서 백업이 실패한 테스트 중에는 확인하지 못했어요.</li></ul>
+<h3 id="argo-cd">Argo CD<a class="anchor" href="#argo-cd" aria-hidden="true">#</a></h3>
+<ul><li><code>argocd</code>: 애플리케이션 컨트롤러, 8082(<code>argocd-metrics</code> 서비스). <code>argocd.app.info</code>는 애플리케이션마다 1이고, 레이블이 상태를 나타내요. <code>name</code>, <code>health_status</code>(Healthy, Progressing, Degraded, Missing 등), <code>sync_status</code>(Synced, OutOfSync, Unknown). <code>argocd.app.syncs</code>(<code>phase</code>), <code>argocd.app.reconcile</code>(초), <code>argocd.app.orphaned_resources</code>, <code>argocd.cluster.connection_status</code>, <code>.api_resource_objects</code>, <code>.cache_age</code>.</li><li><code>argocd_repo_server</code>: 리포지토리 서버, 8084. <code>argocd_repo_server.git.requests</code>(<code>request_type</code>: fetch, ls-remote), <code>.git.request_duration</code>, <code>.pending_requests</code>.</li></ul>
+<h3 id="linkerd">Linkerd<a class="anchor" href="#linkerd" aria-hidden="true">#</a></h3>
+<p>메시에 포함된 각 파드의 프록시는 <code>:4191/metrics</code>로 메트릭을 공개해요. 메시 전체를 보려면 <code>linkerd-viz</code>의 Prometheus(<code>/federate?match[]={job=&quot;linkerd-proxy&quot;}</code>)를 가리키는 편이 나아요. 같은 이름에 <code>namespace</code>와 <code>deployment</code> 레이블이 붙어서 돌아와요(검증하지 않았어요. 테스트에서는 프록시 하나를 읽었어요).</p>
+<ul><li><code>linkerd.requests</code>(<code>direction</code>: inbound, outbound), <code>linkerd.responses</code>(<code>classification</code>: success, failure. <code>status_code</code>), <code>linkerd.response_latency</code>(밀리초, <code>.p95</code>).</li><li><code>linkerd.tcp.open_connections</code>, <code>.opens</code>, <code>.closes</code>, <code>linkerd.inbound.authz_allowed</code>와 <code>.authz_denied</code>, <code>linkerd.identity.cert_expiration_timestamp</code>, <code>linkerd.identity.cert_refreshes</code>(<code>result</code>).</li></ul>
+<h3 id="keda">KEDA<a class="anchor" href="#keda" aria-hidden="true">#</a></h3>
+<p>KEDA 오퍼레이터의 8080번 포트 <code>/metrics</code>를 읽어요(차트의 <code>prometheus.operator.enabled=true</code>).</p>
+<ul><li><code>keda.scaler.errors</code>(<code>namespace</code>, <code>scaledobject</code>, <code>scaler</code>), <code>keda.scaled_object.errors</code>, <code>keda.scaler.active</code>, <code>keda.scaler.metrics_value</code>, <code>keda.scaler.metrics_latency</code>(초), <code>keda.scale_loop_latency</code>(초), <code>keda.scaled_object.paused</code>, <code>keda.resources.registered</code>, <code>keda.triggers.registered</code>.</li></ul>
+<h2 id="monitor-templates">모니터 템플릿<a class="anchor" href="#monitor-templates" aria-hidden="true">#</a></h2>
+<p><strong>모니터 › 새 모니터 › 템플릿에서</strong>를 열어요.</p>
+<ul><li><strong>일반 수집</strong>: 응답하지 않는 소프트웨어(<code>instance_name</code>별), JMX 스크레이프 실패.</li><li><strong>인프라</strong>: Consul 클러스터 이상, Vault 봉인, 리더가 없는 etcd, etcd 디스크가 너무 느림.</li><li><strong>네트워크</strong>: CoreDNS SERVFAIL 응답, Traefik 업스트림 서버 다운, Envoy 업스트림 5xx 오류, Kong이 데이터베이스에 연결할 수 없음, Kong 업스트림 타깃 이상.</li><li><strong>데이터베이스</strong>: CockroachDB 레인지 사용 불가 또는 복제본 부족, Cassandra 타임아웃과 사용 불가 복제본, Cassandra 컴팩션 지연, ScyllaDB 포화, ScyllaDB 쓰기 실패.</li><li><strong>메시지 큐</strong>: Kafka 파티션의 복제본 부족 또는 오프라인, ActiveMQ 브로커 메모리 또는 스토어 포화, ActiveMQ 큐 적체, Pulsar 백로그, Celery 워커 오프라인, Celery 작업 실패.</li><li><strong>애플리케이션</strong>: Temporal 태스크 큐 적체, Temporal 영속성 오류, n8n 워크플로 실패, GitLab 5xx 오류, Puma에서 대기 중인 요청, Sidekiq 작업 실패, SonarQube 구성 요소 다운, SonarQube Elasticsearch 디스크.</li><li><strong>웹</strong>: Tomcat 오류, WildFly 오류와 시간 초과된 트랜잭션. <strong>검색</strong>: Solr 요청 오류.</li><li><strong>Kubernetes</strong>: cert-manager 인증서가 준비되지 않음, 마지막 Velero 백업 실패, Velero 스토리지에 도달할 수 없음, Argo CD 애플리케이션 저하 또는 동기화 안 됨, Linkerd 메시의 실패 응답, KEDA 스케일러 오류.</li></ul>
+<h2 id="ready-dashboards">바로 쓸 수 있는 대시보드<a class="anchor" href="#ready-dashboards" aria-hidden="true">#</a></h2>
+<p><strong>대시보드 › 카탈로그</strong>: 제품마다 대시보드가 하나씩 있어요(Consul, Vault, etcd, CoreDNS, Traefik, Envoy, Kong, CockroachDB, n8n, Temporal, Celery, Tomcat, Kafka, ActiveMQ, Cassandra, Solr, WildFly, Pulsar, ScyllaDB, SonarQube, GitLab, cert-manager, Velero, Argo CD, Linkerd, KEDA). 한 번 클릭으로 설치하고, 이후에는 다른 대시보드처럼 편집할 수 있어요.</p><p class="updated">업데이트: 2026년 11월 20일</p><nav class="pager" aria-label="pages"><a href="/ko/docs/applications-and-services/"><small>이전</small>애플리케이션과 서비스</a><a href="/ko/docs/windows/" style="text-align:right"><small>다음</small>Windows</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA는 S33D의 제품이에요. 서비스는 프랑스에서 S33D의 자체 인프라로 호스팅돼요.</span><a href="/ko/docs/" aria-current="page">문서</a><a href="/ko/pricing/">요금</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/legal-notice/">법적 고지</a><a href="/ko/terms/">판매 조건</a><a href="/ko/privacy/">개인정보 처리</a><a href="#" data-s33d-cookies hidden>쿠키</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\ubcf5\uc0ac",d="\ubcf5\uc0ac\ub428";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

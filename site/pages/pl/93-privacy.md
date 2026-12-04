@@ -11,7 +11,7 @@ lead: "HYPHA jest hostowana przez S33D na własnej infrastrukturze, we Francji. 
 
 ## 1. Kto przetwarza Twoje dane
 
-**S33D**, francuska spółka SARL z kapitałem zakładowym 1000 €, rejestr handlowy w Douai 131 908 329, 6 Résidence Beauséjour, 59310 Faumont, Francja. Kontakt w każdej sprawie dotyczącej Twoich danych: [contact@s33d.fr](mailto:contact@s33d.fr).
+**S33D**, francuska spółka SARL z kapitałem zakładowym 1000 €, rejestr handlowy w Douai 131 908 329, 6 Résidence Beauséjour, 59310 Faumont, Francja. Kontakt w każdej sprawie dotyczącej Twoich danych: [contact@s33d.fr](mailto:contact@s33d.fr).
 
 S33D działa w dwóch rolach:
 

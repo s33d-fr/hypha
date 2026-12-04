@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アプリケーションとサービス：PHP-FPM、Varnish、Squid、Gunicorn、PowerDNS、OpenLDAP、Keycloak、Nexus、Harbor、Ceph… · HYPHA</title>
+<meta name="description" content="PHP-FPM、Gunicorn、Varnish、Squid、Lighttpd、Supervisor、Fluentd、PowerDNS（権威サーバーと Recursor）、OpenLDAP、Keycloak、Sonatype Nexus、Harbor、ZooKeeper、Ceph 向けの、HYPHA エージェント専用プローブの設定、権限、メトリクス、チェックです。">
+<link rel="canonical" href="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<link rel="alternate" hreflang="fr" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<link rel="alternate" hreflang="en" href="https://hypha.s33d.fr/en/docs/applications-and-services/">
+<link rel="alternate" hreflang="es" href="https://hypha.s33d.fr/es/docs/applications-and-services/">
+<link rel="alternate" hreflang="de" href="https://hypha.s33d.fr/de/docs/applications-and-services/">
+<link rel="alternate" hreflang="it" href="https://hypha.s33d.fr/it/docs/applications-and-services/">
+<link rel="alternate" hreflang="pt" href="https://hypha.s33d.fr/pt/docs/applications-and-services/">
+<link rel="alternate" hreflang="pl" href="https://hypha.s33d.fr/pl/docs/applications-and-services/">
+<link rel="alternate" hreflang="el" href="https://hypha.s33d.fr/el/docs/applications-and-services/">
+<link rel="alternate" hreflang="ar" href="https://hypha.s33d.fr/ar/docs/applications-and-services/">
+<link rel="alternate" hreflang="zh" href="https://hypha.s33d.fr/zh/docs/applications-and-services/">
+<link rel="alternate" hreflang="nl" href="https://hypha.s33d.fr/nl/docs/applications-and-services/">
+<link rel="alternate" hreflang="sv" href="https://hypha.s33d.fr/sv/docs/applications-and-services/">
+<link rel="alternate" hreflang="nb" href="https://hypha.s33d.fr/nb/docs/applications-and-services/">
+<link rel="alternate" hreflang="cs" href="https://hypha.s33d.fr/cs/docs/applications-and-services/">
+<link rel="alternate" hreflang="hu" href="https://hypha.s33d.fr/hu/docs/applications-and-services/">
+<link rel="alternate" hreflang="ro" href="https://hypha.s33d.fr/ro/docs/applications-and-services/">
+<link rel="alternate" hreflang="sk" href="https://hypha.s33d.fr/sk/docs/applications-and-services/">
+<link rel="alternate" hreflang="hr" href="https://hypha.s33d.fr/hr/docs/applications-and-services/">
+<link rel="alternate" hreflang="sl" href="https://hypha.s33d.fr/sl/docs/applications-and-services/">
+<link rel="alternate" hreflang="tr" href="https://hypha.s33d.fr/tr/docs/applications-and-services/">
+<link rel="alternate" hreflang="ja" href="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<link rel="alternate" hreflang="ko" href="https://hypha.s33d.fr/ko/docs/applications-and-services/">
+<link rel="alternate" hreflang="x-default" href="https://hypha.s33d.fr/docs/applications-et-services/">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="アプリケーションとサービス：PHP-FPM、Varnish、Squid、Gunicorn、PowerDNS、OpenLDAP、Keycloak、Nexus、Harbor、Ceph…">
+<meta property="og:description" content="PHP-FPM、Gunicorn、Varnish、Squid、Lighttpd、Supervisor、Fluentd、PowerDNS（権威サーバーと Recursor）、OpenLDAP、Keycloak、Sonatype Nexus、Harbor、ZooKeeper、Ceph 向けの、HYPHA エージェント専用プローブの設定、権限、メトリクス、チェックです。">
+<meta property="og:url" content="https://hypha.s33d.fr/ja/docs/applications-and-services/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="HYPHA">
+<link rel="icon" type="image/svg+xml" href="/assets/img/hypha.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem('hypha.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/noel/noel.css">
+<script src="/assets/noel/noel.js" data-noel-auto="0" defer></script>
+<script src="/js/consentement-boot.js" defer></script>
+<script>addEventListener('DOMContentLoaded',function(){window.S33DNoel&&S33DNoel.poser({barre:'header.top',logo:'.brand-mark',nuit:'.s3-zone-nuit'})})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ドキュメント", "item": "https://hypha.s33d.fr/ja/docs/"}, {"@type": "ListItem", "position": 2, "name": "アプリケーションとサービス：PHP-FPM、Varnish、Squid、Gunicorn、PowerDNS、OpenLDAP、Keycloak、Nexus、Harbor、Ceph…", "item": "https://hypha.s33d.fr/ja/docs/applications-and-services/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">コンテンツへスキップ</a><header class="top"><div class="top-in"><a class="brand" href="/" aria-label="HYPHA"><span class="brand-mark"><img src="/assets/img/hypha.svg" alt="" width="24" height="24"></span><span class="brand-txt"><small>S33D</small><b>HYPHA</b></span></a><nav aria-label="HYPHA"><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/" class="hide-sm">よくある質問</a><label class="lang-choix"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">JA</span><select data-langues aria-label="言語"><option value="/docs/applications-et-services/" lang="fr">Français</option><option value="/en/docs/applications-and-services/" lang="en">English</option><option value="/es/docs/applications-and-services/" lang="es">Español</option><option value="/de/docs/applications-and-services/" lang="de">Deutsch</option><option value="/it/docs/applications-and-services/" lang="it">Italiano</option><option value="/pt/docs/applications-and-services/" lang="pt">Português</option><option value="/pl/docs/applications-and-services/" lang="pl">Polski</option><option value="/el/docs/applications-and-services/" lang="el">Ελληνικά</option><option value="/ar/docs/applications-and-services/" lang="ar">العربية</option><option value="/zh/docs/applications-and-services/" lang="zh">中文</option><option value="/nl/docs/applications-and-services/" lang="nl">Nederlands</option><option value="/sv/docs/applications-and-services/" lang="sv">Svenska</option><option value="/nb/docs/applications-and-services/" lang="nb">Norsk</option><option value="/cs/docs/applications-and-services/" lang="cs">Čeština</option><option value="/hu/docs/applications-and-services/" lang="hu">Magyar</option><option value="/ro/docs/applications-and-services/" lang="ro">Română</option><option value="/sk/docs/applications-and-services/" lang="sk">Slovenčina</option><option value="/hr/docs/applications-and-services/" lang="hr">Hrvatski</option><option value="/sl/docs/applications-and-services/" lang="sl">Slovenščina</option><option value="/tr/docs/applications-and-services/" lang="tr">Türkçe</option><option value="/ja/docs/applications-and-services/" lang="ja" selected>日本語</option><option value="/ko/docs/applications-and-services/" lang="ko">한국어</option></select></label><a class="btn" href="/">ログイン</a></nav></div></header>
+<div class="wrap"><aside class="side"><details class="nav" open><summary>ドキュメントの目次</summary><h2>はじめに</h2><ul><li><a href="/ja/docs/">概要</a></li><li><a href="/ja/docs/getting-started/">はじめに</a></li><li><a href="/ja/docs/videos/">動画</a></li></ul><h2>エージェントのインストール</h2><ul><li><a href="/ja/docs/agent-linux/">Linux</a></li><li><a href="/ja/docs/agent-windows/">Windows</a></li><li><a href="/ja/docs/agent-docker/">Docker</a></li><li><a href="/ja/docs/kubernetes/">Kubernetes</a></li><li><a href="/ja/docs/configuration/">エージェントの設定</a></li><li><a href="/ja/docs/fleet/">フリートと更新</a></li></ul><h2>インテグレーション</h2><ul><li><a href="/ja/docs/integrations/">システム、Web、メール</a></li><li><a href="/ja/docs/databases/">データベース</a></li><li><a href="/ja/docs/snmp/">SNMP</a></li><li><a href="/ja/docs/cloud/">クラウド</a></li><li><a href="/ja/docs/virtualization/">仮想化</a></li><li><a href="/ja/docs/generic-collection/">OpenMetrics、プラグイン、syslog</a></li><li><a href="/ja/docs/syslog-devices/">機器（syslog）</a></li><li><a href="/ja/docs/applications-and-services/" aria-current="page">アプリケーションとサービス</a></li><li><a href="/ja/docs/prometheus-software/">Prometheus 対応ソフトウェア</a></li><li><a href="/ja/docs/windows/">Windows</a></li><li><a href="/ja/docs/ai-and-gpu/">AI と GPU</a></li><li><a href="/ja/docs/ci-forges-and-business-apps/">CI、フォージ、業務アプリ</a></li><li><a href="/ja/docs/self-hosted-apps/">セルフホストアプリ</a></li><li><a href="/ja/docs/network-storage-backups/">ネットワーク、ストレージ、バックアップ</a></li><li><a href="/ja/docs/boxes-and-defense/">ルーターと防御</a></li></ul><h2>監視</h2><ul><li><a href="/ja/docs/metrics/">メトリクスとダッシュボード</a></li><li><a href="/ja/docs/logs/">ログ</a></li><li><a href="/ja/docs/traces/">トレースと OpenTelemetry</a></li><li><a href="/ja/docs/synthetics/">シンセティックテスト</a></li></ul><h2>アラートと対応</h2><ul><li><a href="/ja/docs/monitors/">モニター</a></li><li><a href="/ja/docs/alerts-and-channels/">アラートとチャネル</a></li><li><a href="/ja/docs/downtimes/">ダウンタイム</a></li><li><a href="/ja/docs/incidents/">インシデント</a></li><li><a href="/ja/docs/slos/">SLO</a></li><li><a href="/ja/docs/status-pages/">ステータスページ</a></li><li><a href="/ja/docs/explain-and-repair/">説明と修復</a></li><li><a href="/ja/docs/mobile-app/">モバイルアプリ</a></li></ul><h2>管理</h2><ul><li><a href="/ja/docs/accounts-and-roles/">アカウントとロール</a></li><li><a href="/ja/docs/plans-and-billing/">プランと請求</a></li><li><a href="/ja/docs/api/">API</a></li><li><a href="/ja/docs/self-hosting/">セルフホスト</a></li><li><a href="/ja/docs/security/">セキュリティ</a></li></ul></details></aside><main class="doc" id="contenu"><div class="crumbs"><a href="/ja/docs/">ドキュメント</a> › インテグレーション</div><h1>アプリケーションとサービス：PHP-FPM、Varnish、Squid、Gunicorn、PowerDNS、OpenLDAP、Keycloak、Nexus、Harbor、Ceph…</h1><p class="lead">各ソフトウェアは、ネイティブのインターフェース（ステータスページ、管理ソケット、統計コマンド、REST API）を通じて、読み取り専用で読み取ります。</p><h2 id="principle">基本の考え方<a class="anchor" href="#principle" aria-hidden="true">#</a></h2>
+<p>これらのプローブは、他のインテグレーション（<a href="/ja/docs/integrations/">システム、Web、メール</a>）と同じルールに従います。<code>auto</code> モードでは、ソフトウェアが通常のアドレスで応答すれば、プローブは自動で有効になります。アカウント、キー、既定のないアドレスが必要なプローブは、それらを設定したときに初めて起動します。ソフトウェアを一度検出すると、応答が止まったときに <code>&lt;name&gt;.can_connect</code> チェックが重大（critical）になります。累積カウンターは、間隔ごとの差分に変換されます。1 つのプローブで複数の対象を監視するには、<code>instances</code> を使います（<a href="/ja/docs/configuration/">設定</a>）。</p>
+<p>各プローブには、<a href="/ja/docs/monitors/">モニターテンプレート</a>と、すぐに使えるダッシュボード（<strong>ダッシュボード › カタログ</strong>）があります。</p>
+<h2 id="php-fpm">PHP-FPM<a class="anchor" href="#php-fpm" aria-hidden="true">#</a></h2>
+<p>エージェントは、プールのソケットに直接 FastCGI で接続してステータスページを読み取ります。Web サーバーでページを公開する必要はありません。設定がなければ、<code>/run/php/php*-fpm.sock</code> と <code>/run/php-fpm/*.sock</code> のすべてのソケットを読み取り、ソケット 1 つにつきプール 1 つとして扱います。各プールの設定には次のように書きます。</p>
+<pre><code class="language-ini">pm.status_path = /status
+ping.path = /ping</code></pre>
+<pre><code class="language-yaml">integrations:
+  phpfpm:
+    address: 127.0.0.1:9000     # or /run/php/php8.3-fpm.sock; or url: http://127.0.0.1/status</code></pre>
+<p>メトリクス（<code>pool</code> タグ）：アクティブ、アイドル、合計のプロセス数、ビジー率（<code>php_fpm.processes.usage</code>）、リッスンキューのサイズ（<code>php_fpm.listen_queue.size</code>）、受け付けたリクエストと遅いリクエスト、<code>pm.max_children</code> の上限への到達（<code>php_fpm.processes.max_reached</code>）。チェックは <code>php_fpm.can_connect</code> と <code>php_fpm.can_ping</code> です。ステータスページのないプールは「inactive」のままになり（<code>hypha-agent status</code> に表示されます）、アラートは出ません。</p>
+<h2 id="gunicorn">Gunicorn<a class="anchor" href="#gunicorn" aria-hidden="true">#</a></h2>
+<p>エージェントは <code>/proc</code> から Gunicorn のマスタープロセスを見つけ（setproctitle がインストールされていればタイトル <code>gunicorn: master [name]</code>、そうでなければコマンドラインの <code>--name</code> または WSGI モジュール）、ワーカーの数をビジーとアイドルに分けて数えます（<code>gunicorn.worker_processes</code>、タグは <code>app</code> と <code>state</code>）。チェック <code>gunicorn.is_running</code> は、すでに検出済み（または <code>apps</code> に記載した）アプリケーションのマスターやワーカーがいなくなると重大になります。</p>
+<p>リクエストの情報は、エージェントが受信する Gunicorn ネイティブの StatsD から取得します。</p>
+<pre><code class="language-bash">gunicorn --statsd-host 127.0.0.1:8125 app:app</code></pre>
+<p>Gunicorn の StatsD メトリクス：<code>gunicorn.requests</code>、<code>gunicorn.request.duration</code>、<code>gunicorn.request.status.&lt;code&gt;</code>、<code>gunicorn.workers</code>、<code>gunicorn.log.error</code>。</p>
+<pre><code class="language-yaml">integrations:
+  gunicorn:
+    apps: [shop, &quot;api.main:app&quot;]   # optional: expected applications</code></pre>
+<h2 id="varnish">Varnish<a class="anchor" href="#varnish" aria-hidden="true">#</a></h2>
+<p><code>varnishstat -j</code>（Varnish 6.5 以降の形式と、それより前の形式に対応）を読み取り、バックエンドの状態は <code>varnishadm backend.list -j</code> で取得します。コンテナ内の Varnish や名前付きインスタンスの場合は次のようにします。</p>
+<pre><code class="language-yaml">integrations:
+  varnish:
+    command: &quot;docker exec varnish varnishstat&quot;   # or &quot;varnishstat -n name&quot;</code></pre>
+<p>メトリクス：クライアントのリクエスト、キャッシュのヒット、パス、ミス、ヒット率（<code>varnish.cache_hit_rate</code>）、オブジェクト、期限切れと追い出し（<code>varnish.n_lru_nuked</code>）、破棄されたセッション、ワーカースレッド、接続、バックエンドごとのリクエストと失敗、使用中と空きのストレージ。バックエンドごとに <code>varnish.backend_healthy</code> チェックが 1 つあり、プローブに失敗すると重大になります。<code>varnishadm</code> のシークレットにアクセスできない場合、バックエンドの状態は読み取られず、それ以外の収集は続行されます。</p>
+<h2 id="squid">Squid<a class="anchor" href="#squid" aria-hidden="true">#</a></h2>
+<p>Squid が自身のポートで提供するキャッシュマネージャーのページ（<code>http://127.0.0.1:3128/squid-internal-mgr/counters</code> と <code>info</code>）を読み取ります。同じマシンからなら、既定の設定（<code>http_access allow localhost manager</code>）で十分です。<code>cachemgr_passwd</code> を設定している場合は、<code>password</code> として指定します。</p>
+<p>メトリクス：クライアントのリクエスト、ヒット、エラー、クライアントとサーバーとやり取りした KiB、ヒット率（<code>squid.cachemgr.client_http.hit_rate</code>）、中断されたリクエスト、クライアント、使用中と最大のファイルディスクリプター、ストレージ。</p>
+<h2 id="lighttpd">Lighttpd<a class="anchor" href="#lighttpd" aria-hidden="true">#</a></h2>
+<p><code>mod_status</code> のページ（<code>status.status-url = &quot;/server-status&quot;</code>）を <code>?auto</code> 付きで読み取ります。ホストの 80 番ポートは通常 Apache か nginx が使っているため、アドレスを指定します。</p>
+<pre><code class="language-yaml">integrations:
+  lighttpd:
+    url: http://127.0.0.1:8080/server-status</code></pre>
+<p>メトリクス：リクエスト数とバイト数（合計と毎秒）、アクティブとアイドルの接続、稼働時間。</p>
+<h2 id="supervisor">Supervisor<a class="anchor" href="#supervisor" aria-hidden="true">#</a></h2>
+<p>Supervisor の XML-RPC API を、<code>[unix_http_server]</code> の Unix ソケット（<code>/run/supervisor.sock</code>、<code>/var/run/supervisor.sock</code> などは自動で見つかります）または <code>[inet_http_server]</code>（<code>url: http://127.0.0.1:9001/RPC2</code>、<code>username</code>、<code>password</code>）経由で読み取ります。<code>/tmp</code> 配下のソケットは、エージェントから見えません（systemd ユニットの <code>PrivateTmp</code> のため）。<code>/run</code> 配下に置いてください。</p>
+<p>プログラムごとに <code>supervisord.process.status</code> チェックが 1 つあります。RUNNING は OK、STARTING は UNKNOWN、STOPPED は警告、FATAL、EXITED、BACKOFF は重大で、Supervisor が示す理由が付きます。メトリクス：状態ごとのプログラム数、各プログラムの稼働時間。</p>
+<h2 id="fluentd">Fluentd<a class="anchor" href="#fluentd" aria-hidden="true">#</a></h2>
+<p>Fluentd の <code>monitor_agent</code> プラグインを使います。</p>
+<pre><code>&lt;source&gt;
+  @type monitor_agent
+  bind 127.0.0.1
+  port 24220
+&lt;/source&gt;</code></pre>
+<p>プラグインごと（タグは <code>plugin_id</code>、<code>type</code>、<code>plugin_category</code>）に、キューにあるチャンクとバイト数、バッファの空き容量（<code>fluentd.buffer_available_buffer_space_ratios</code>）、リトライ、送出と書き込みのレコード数、ロールバック、遅いフラッシュを収集します。各プラグインには名前（<code>@id</code>）を付けてください。付けないと、Fluentd を再起動するたびに識別子が変わってしまいます。</p>
+<h2 id="powerdns">PowerDNS<a class="anchor" href="#powerdns" aria-hidden="true">#</a></h2>
+<p>組み込み Web サーバーの API を、API キーを使って読み取ります（<code>webserver=yes</code>、<code>api=yes</code>、<code>api-key=…</code>）。プローブは 2 つあります。<code>powerdns</code>（権威サーバー、ポート 8081）と <code>powerdns_recursor</code>（ポート 8082）です。</p>
+<pre><code class="language-yaml">integrations:
+  powerdns:
+    url: http://127.0.0.1:8081
+    api_key: &quot;…&quot;
+  powerdns_recursor:
+    url: http://127.0.0.1:8082
+    api_key: &quot;…&quot;</code></pre>
+<p>権威サーバー：UDP と TCP のクエリ、応答、レイテンシー、パケットキャッシュとクエリキャッシュ（ヒット率）、SERVFAIL、タイムアウト、破損パケット、キュー、署名。Recursor：質問、送信クエリ、レイテンシー区分ごとの応答、キャッシュとヒット率、SERVFAIL、NXDOMAIN、タイムアウト、同時クエリ、レイテンシー。チェック <code>powerdns.authoritative.security_status</code> と <code>powerdns.recursor.security_status</code> は、PowerDNS がアップグレードを推奨しているときは警告、そのバージョンに脆弱性があるときは重大になります。</p>
+<h2 id="openldap">OpenLDAP<a class="anchor" href="#openldap" aria-hidden="true">#</a></h2>
+<p>slapd の <code>cn=Monitor</code> データベースを読み取ります。接続、種類ごとの開始済みと完了済みの操作、送信したバイト数とエントリ数、スレッド（<code>openldap.threads</code>、タグは <code>status</code>）、読み取りと書き込みの待機、稼働時間を収集します。<code>monitor</code> データベースは slapd で宣言し、エージェントのアカウントに読み取りアクセスを与える必要があります。</p>
+<pre><code class="language-ldif">dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: back_monitor
+
+dn: olcDatabase={2}monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+olcDatabase: {2}monitor
+olcAccess: {0}to * by dn.exact=&quot;gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth&quot; read by * none</code></pre>
+<pre><code class="language-yaml">integrations:
+  openldap:
+    url: &quot;ldapi://%2Frun%2Fslapd%2Fldapi&quot;   # SASL EXTERNAL: root identity of the socket
+    # or: url: ldaps://ldap.example:636, bind_dn: &quot;cn=hypha,dc=example,dc=com&quot;, password: &quot;…&quot;</code></pre>
+<h2 id="keycloak">Keycloak<a class="anchor" href="#keycloak" aria-hidden="true">#</a></h2>
+<p>管理ポートのヘルスチェック（<code>KC_HEALTH_ENABLED=true</code>、<code>/health/ready</code>、データベースを含む）と、管理 API によるセッション情報を読み取ります。セッションを読み取るには、<code>master</code> レルムに、「Service accounts roles」を有効にした機密クライアントを作成します。そのサービスアカウントには、読み取る各レルムの <code>&lt;realm&gt;-realm</code> クライアントの <code>view-realm</code> と <code>view-users</code> を付与します。</p>
+<pre><code class="language-yaml">integrations:
+  keycloak:
+    url: http://127.0.0.1:9000          # management port
+    admin_url: http://127.0.0.1:8080
+    client_id: hypha
+    client_secret: &quot;…&quot;
+    # realms: [customers]               # empty: all the account can see</code></pre>
+<p>メトリクス：<code>keycloak.health.ready</code>、レルムごととクライアントごとのアクティブセッションとオフラインセッション、レルムごとのユーザー数。チェックは <code>keycloak.can_connect</code>（DOWN で重大、失敗しているチェックが付きます）と <code>keycloak.admin_api</code> です。Keycloak の JVM と HTTP のメトリクスは Prometheus 形式（<code>/metrics</code>）でしか公開されません。<a href="/ja/docs/generic-collection/">OpenMetrics リーダー</a>で読み取ってください。</p>
+<h2 id="sonatype-nexus">Sonatype Nexus<a class="anchor" href="#sonatype-nexus" aria-hidden="true">#</a></h2>
+<p>REST API を使います。アカウントなしでは、可用性（<code>/service/rest/v1/status</code>）と書き込み可否（<code>nexus.writable</code>、読み取り専用のときは重大）を確認します。ロールに <code>nx-metrics-all</code> と <code>nx-blobstores-read</code> を持つアカウントを使うと、システムのヘルスチェック（<code>nexus.health</code>、失敗しているチェックの名前付きで警告）、JVM ヒープ、スレッド、クラスごとの HTTP リクエストとレスポンス、レイテンシー、BLOB ストアのサイズと空き容量も取得できます。</p>
+<pre><code class="language-yaml">integrations:
+  nexus:
+    url: http://127.0.0.1:8081
+    username: hypha
+    password: &quot;…&quot;</code></pre>
+<h2 id="harbor">Harbor<a class="anchor" href="#harbor" aria-hidden="true">#</a></h2>
+<p>API v2.0 を使います。各コンポーネント（<code>harbor.component</code>、アカウント不要）と全体（<code>harbor.status</code>）の状態、バージョン、読み取り専用フラグを取得します。管理者アカウントを使うと、プロジェクト、リポジトリ、消費ストレージ、レジストリのディスク（<code>harbor.disk.usage</code>）も取得できます。</p>
+<pre><code class="language-yaml">integrations:
+  harbor:
+    url: https://harbor.example
+    username: admin
+    password: &quot;…&quot;</code></pre>
+<h2 id="zookeeper">ZooKeeper<a class="anchor" href="#zookeeper" aria-hidden="true">#</a></h2>
+<p><code>127.0.0.1:2181</code> に対して、4 文字コマンドの <code>mntr</code> と <code>ruok</code> を実行します。ZooKeeper 3.5 以降では、これらを <code>4lw.commands.whitelist=mntr,ruok,srvr</code> に列挙する必要があります（公式 Docker イメージでは <code>ZOO_4LW_COMMANDS_WHITELIST</code>）。メトリクス：レイテンシー、未処理のリクエスト、接続、znode、ウォッチ、エフェメラル、データサイズ、ファイルディスクリプター、フォロワーと同期済みフォロワー（リーダー上）、パケット、ロール（<code>zookeeper.server_state</code>）。チェックは <code>zookeeper.can_connect</code> と <code>zookeeper.ruok</code> です。</p>
+<h2 id="ceph">Ceph<a class="anchor" href="#ceph" aria-hidden="true">#</a></h2>
+<p><code>ceph status</code> と <code>ceph df</code> を JSON で実行します。<code>ceph</code> ツールと読み取り可能なキーリングがあるクラスターノード上で動かします。auto モードでは、<code>/etc/ceph/ceph.conf</code> が存在するときだけ有効になります。読み取り専用のクライアントで十分です（<code>ceph auth get-or-create client.hypha mon &#x27;allow r&#x27; mgr &#x27;allow r&#x27;</code>）。</p>
+<pre><code class="language-yaml">integrations:
+  ceph:
+    command: &quot;ceph --id hypha&quot;          # or &quot;docker exec ceph ceph&quot;, &quot;cephadm shell -- ceph&quot;</code></pre>
+<p>メトリクス（タグは <code>ceph_fsid</code>）：モニターとクォーラム、up かつ in の OSD、状態ごとのプレイスメントグループと active+clean の割合、容量と使用量、スループットと操作数、各プールの使用量と空き容量。チェック <code>ceph.overall_status</code> は、HEALTH_WARN が警告、HEALTH_ERR が重大で、ミュートされていないヘルスチェックが付きます。クラスターごとにエージェントは 1 つあれば十分です。</p><p class="updated">更新日：2026年11月20日</p><nav class="pager" aria-label="pages"><a href="/ja/docs/syslog-devices/"><small>前へ</small>機器（syslog）</a><a href="/ja/docs/prometheus-software/" style="text-align:right"><small>次へ</small>Prometheus 対応ソフトウェア</a></nav></main></div>
+<footer class="foot"><div class="foot-in"><span class="grow">© 2026 S33D · HYPHA は S33D のプロダクトです。サービスはフランス国内の、S33D 自社のインフラでホストされています。</span><a href="/ja/docs/" aria-current="page">ドキュメント</a><a href="/ja/pricing/">料金</a><a href="/ja/faq/">よくある質問</a><a href="/ja/legal-notice/">法的表示</a><a href="/ja/terms/">販売条件</a><a href="/ja/privacy/">プライバシー</a><a href="#" data-s33d-cookies hidden>クッキー</a><a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>
+<script>(function(){var c="\u30b3\u30d4\u30fc",d="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');navigator.clipboard&&navigator.clipboard.writeText(x?x.innerText:p.innerText).then(function(){b.textContent=d;setTimeout(function(){b.textContent=c},1500)})};p.appendChild(b)});var n=document.querySelector('.side details');if(n&&window.matchMedia('(max-width: 860px)').matches)n.removeAttribute('open');document.querySelectorAll('select[data-langues]').forEach(function(s){s.addEventListener('change',function(){var o=s.options[s.selectedIndex],l=o.getAttribute('lang');try{localStorage.setItem('hypha.lang',l)}catch(e){}var h=location.hostname.split('.');document.cookie='s3_langue='+l+'; path=/; max-age=31536000; SameSite=Lax; Secure'+(h.length>1?'; domain=.'+h.slice(-2).join('.'):'');location.href=s.value})});})();</script>
+</body>
+</html>

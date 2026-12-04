@@ -98,7 +98,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p dist
-          for target in linux/amd64 linux/arm64 windows/amd64; do
+          for target in linux/amd64 linux/arm64 windows/amd64 darwin/arm64 darwin/amd64; do
             os="${target%/*}" arch="${target#*/}" ext=""
             [ "$os" = windows ] && ext=.exe
             GOOS="$os" GOARCH="$arch" go build -trimpath -buildvcs=false -ldflags "-s -w -X main.version=$VERSION" \
@@ -122,6 +122,15 @@ jobs:
             agent/dist/hypha-agent-linux-amd64
             agent/dist/hypha-agent-linux-arm64
             agent/dist/SHA256SUMS
+          if-no-files-found: error
+
+      - name: Upload macOS binaries
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hypha-agent-darwin
+          path: |
+            agent/dist/hypha-agent-darwin-arm64
+            agent/dist/hypha-agent-darwin-amd64
           if-no-files-found: error
 
       - name: SignPath configured?

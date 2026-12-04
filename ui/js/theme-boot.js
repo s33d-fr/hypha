@@ -4,7 +4,7 @@
     var th = localStorage.getItem('hypha.theme');
     if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
     var lg = localStorage.getItem('hypha.lang');
-    if (/^(fr|en|es|de|it|pt|pl|el|ar|zh)$/.test(lg || '')) {
+    if (/^(fr|en|es|de|it|pt|pl|el|ar|zh|nl|sv|nb|cs|hu|ro|sk|hr|sl|tr|ja|ko)$/.test(lg || '')) {
       document.documentElement.setAttribute('lang', lg);
       document.documentElement.setAttribute('dir', lg === 'ar' ? 'rtl' : 'ltr');
     }

@@ -6,7 +6,7 @@ import re
 import sys
 
 UI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui")
-LANGS = ("en", "es", "de", "it", "pt", "pl", "el", "ar", "zh")
+LANGS = ("en", "es", "de", "it", "pt", "pl", "el", "ar", "zh", "nl", "sv", "nb", "cs", "hu", "ro", "sk", "hr", "sl", "tr", "ja", "ko")
 
 pages = {}
 for racine, _, fichiers in os.walk(UI):
