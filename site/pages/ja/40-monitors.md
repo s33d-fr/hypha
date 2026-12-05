@@ -5,7 +5,7 @@ title: モニターとテンプレート
 nav: モニター
 section: アラートと対応
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: HYPHA のモニターの種類（メトリクス、ホスト、チェック、ログ、APM、シンセティック、異常検知、予測、外れ値、複合、変化、イベント、プロセス、エラー、SLO）と、そのしきい値、オプション、テンプレートカタログを説明します。
 lead: モニターは、データを 1 分ごとに評価し、状態を切り替えます。90 以上あるカタログのテンプレートから始めることも、ライブプレビューを見ながら自分で作成することもできます。
 ---
@@ -28,7 +28,7 @@ lead: モニターは、データを 1 分ごとに評価し、状態を切り�
 |---|---|
 | `metric` | ウィンドウ内のメトリクスクエリ（平均、最大、最小、合計、最後の値） |
 | `host` | 設定した時間のあいだ、エージェントから何も届いていないホスト |
-| `service_check` | チェック（`systemd.unit`、`windows.service`、`tls.cert.expiry`…）の直近で最も悪い状態 |
+| `service_check` | チェック（`systemd.unit`、`windows.service`、`launchd.job`、`tls.cert.expiry`…）の直近で最も悪い状態 |
 | `log` | ウィンドウ内での検索の行数。フィールドまたは属性でグループ化できます |
 | `apm` | サービスのエラー率、p95 レイテンシー、スループット |
 | `synthetic` | シンセティックテストの N 回連続の失敗 |
@@ -74,7 +74,7 @@ lead: モニターは、データを 1 分ごとに評価し、状態を切り�
 | ファミリー | 例 |
 |---|---|
 | システム | CPU またはメモリの飽和、ディスク I/O 待ち、ディスクがほぼ満杯、48 時間以内のディスク満杯、inode、スワップ、異常な負荷、ホストからの報告なし、再起動が必要 |
-| サービス | systemd ユニットの失敗、Windows サービスの停止、Supervisor プログラムの失敗 |
+| サービス | systemd ユニットの失敗、Windows サービスの停止、launchd デーモンの停止、Supervisor プログラムの失敗 |
 | セキュリティ | 証明書の有効期限が近い、未適用のセキュリティアップデート、SSH ブルートフォース攻撃、SSH への到達不能、Wazuh デーモンの停止、Wazuh エージェントの切断、Suricata の無応答、Suricata が破棄したパケット、Suricata の重大度 1 のアラート |
 | アプリケーション | HTTP 5xx エラー、p95 レイテンシー、新しいアプリケーションエラー |
 | データベース、メッセージキュー、検索 | PostgreSQL、MySQL、Redis、Memcached、MongoDB、RabbitMQ、OpenSearch、PgBouncer、ProxySQL、ClickHouse、CouchDB、Couchbase |

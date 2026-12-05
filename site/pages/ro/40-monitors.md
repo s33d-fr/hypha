@@ -5,7 +5,7 @@ title: Monitoare și șabloane
 nav: Monitoare
 section: Alertare și acțiune
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Tipurile de monitoare HYPHA (metrică, gazdă, verificare, jurnale, APM, sintetic, anomalie, prognoză, valoare aberantă, compus, variație, eveniment, proces, erori, SLO), pragurile, opțiunile lor și catalogul de șabloane."
 lead: Un monitor evaluează datele în fiecare minut și schimbă starea. Pornește de la un șablon din catalog, sunt peste 90, sau scrie-l pe al tău cu o previzualizare în direct.
 ---
@@ -28,7 +28,7 @@ Un monitor grupat (`by {host}`) are o stare pe grup. Fiecare schimbare de stare 
 |---|---|
 | `metric` | o interogare de metrică pe o fereastră (medie, maxim, minim, sumă, ultima valoare) |
 | `host` | o gazdă al cărei agent nu a trimis nimic de la întârzierea stabilită |
-| `service_check` | cea mai proastă stare recentă a unei verificări (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | cea mai proastă stare recentă a unei verificări (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | numărul de linii al unei căutări pe o fereastră, grupat după câmp sau atribut |
 | `apm` | rata de erori, latența p95 sau debitul unui serviciu |
 | `synthetic` | N eșecuri consecutive ale unui test sintetic |
@@ -74,7 +74,7 @@ Variabile: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Familie | Exemple |
 |---|---|
 | Sistem | CPU sau memorie saturată, așteptare I/O pe disc, disc aproape plin, disc plin în 48 h, inode-uri, swap, încărcare anormală, gazdă care nu raportează, repornire necesară |
-| Servicii | unitate systemd eșuată, serviciu Windows oprit, program Supervisor eșuat |
+| Servicii | unitate systemd eșuată, serviciu Windows oprit, daemon launchd oprit, program Supervisor eșuat |
 | Securitate | certificat aproape de expirare, actualizări de securitate în așteptare, atac prin forță brută SSH, SSH inaccesibil, daemon Wazuh oprit, agenți Wazuh deconectați, Suricata mută, pachete abandonate de Suricata, alerte de severitate 1 Suricata |
 | Aplicații | erori HTTP 5xx, latența p95, eroare nouă de aplicație |
 | Baze de date, Cozi de mesaje, Căutare | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

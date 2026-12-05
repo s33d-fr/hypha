@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /nl/privacy/
 title: Privacybeleid van HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Hoe S33D persoonsgegevens verwerkt in de dienst HYPHA: account- en factureringsgegevens, monitoringgegevens van klanten, bewaartermijnen, verwerkers, hosting in Frankrijk, rechten van betrokkenen."
-lead: HYPHA wordt door S33D gehost op de eigen infrastructuur, in Frankrijk. Deze pagina zegt welke gegevens we verwerken, waarom, hoe lang, met wie en hoe je je rechten uitoefent. Versie van 19 november 2026. Deze Nederlandse vertaling wordt ter informatie verstrekt; de Franse versie prevaleert.
+lead: HYPHA wordt door S33D gehost op de eigen infrastructuur, in Frankrijk. Deze pagina zegt welke gegevens we verwerken, waarom, hoe lang, met wie en hoe je je rechten uitoefent. Versie van 4 december 2026. Deze Nederlandse vertaling wordt ter informatie verstrekt; de Franse versie prevaleert.
 ---
 
 > Deze vertaling dient ter informatie. Alleen de Franse versie is rechtsgeldig.
@@ -27,10 +27,10 @@ Bij zelf hosten (abonnement Libre) ontvangt S33D geen gegevens: alles blijft op 
 
 | Gegevens | Doel | Rechtsgrond | Bewaartermijn |
 |---|---|---|---|
-| Account: identificatiecode, e-mailadres, naam, datum van de laatste aanmelding | toegang aanmaken en beveiligen, koppelen aan omgevingen | uitvoering van de overeenkomst | zolang het account bestaat; wissing op verzoek |
-| Omgevingen: lidmaatschap, rol, uitnodigingen | rechten binnen een omgeving beheren | uitvoering van de overeenkomst | zolang de omgeving bestaat |
+| Account: identificatiecode, e-mailadres, naam, datum van de laatste aanmelding | toegang aanmaken en beveiligen, koppelen aan omgevingen | uitvoering van de overeenkomst | zolang het account bestaat; wissing op verzoek, of binnen 25 uur nadat je je S33D-account hebt verwijderd |
+| Omgevingen: lidmaatschap, rol, uitnodigingen | rechten binnen een omgeving beheren | uitvoering van de overeenkomst | zolang de omgeving bestaat; je lidmaatschap verdwijnt met je account |
 | Sessie: cookie `__Host-hypha_session`, IP-adres en browser van de sessie | je aangemeld houden | uitvoering van de overeenkomst | 7 dagen |
-| Auditlogboek: auteur, actie, object, datum, IP-adres | beveiliging, bewijs van wijzigingen | gerechtvaardigd belang | 13 maanden |
+| Auditlogboek: auteur, actie, object, datum, IP-adres, browser | beveiliging, bewijs van wijzigingen | gerechtvaardigd belang | 13 maanden; bij het verwijderen van je account verliezen je regels je naam, IP-adres en browser |
 | Facturering: bedrijfsnaam, factuur-e-mailadres, land, btw-nummer, abonnement, verbruik, facturen | betaalde abonnementen factureren | uitvoering van de overeenkomst, wettelijke verplichting | 10 jaar voor boekhoudkundige stukken |
 | Contact met de ondersteuning | verzoeken beantwoorden | uitvoering van de overeenkomst, gerechtvaardigd belang | 3 jaar na het laatste contact |
 | Technische serverlogboeken: IP-adres, datum, opgevraagde pagina, browser | beveiliging en goede werking van de dienst | gerechtvaardigd belang, wettelijke verplichting | hoogstens 1 jaar |
@@ -68,6 +68,8 @@ De weergavetermijn hangt af van het abonnement; gegevens worden daarna gewist wa
 | Hardware- en software-inventaris | laatste rapport van elke host | laatste rapport van elke host | wanneer de host of de omgeving wordt verwijderd |
 
 De instellingen van een omgeving (monitoren, dashboards, kanalen, incidenten) worden bewaard zolang de omgeving bestaat. Op verzoek van de eigenaar worden de omgeving en haar gegevens gewist zonder deze termijnen af te wachten, behoudens facturatiegegevens.
+
+Als je je S33D-account verwijdert, wist HYPHA onder normale omstandigheden binnen 25 uur je account en elke omgeving waarvan je het enige lid was, met de bijbehorende gegevens. Een gedeelde omgeving blijft van de andere leden: als je de enige eigenaar was, wordt de langstzittende beheerder eigenaar; de API-sleutels die je hebt aangemaakt worden verwijderd en je adres wordt in de incidenten en het auditlogboek vervangen door een neutrale vermelding. De meldingskanalen blijven zoals de omgeving ze heeft ingesteld. Factureringsstukken worden 10 jaar bewaard, zonder bedrijfsnaam, factuur-e-mailadres of btw-nummer.
 
 ## 4. Ontvangers en verwerkers
 

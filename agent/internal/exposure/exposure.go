@@ -24,15 +24,17 @@ import (
 	"sync"
 	"time"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/state"
 )
 
 // Item : un élément exposé. Key est stable (« tcp/22 », « redir:tcp/443>172.24.0.3:443 ») ;
-// Label le décrit pour un humain. Risky : réglage à risque en soi (zone exposée, UPnP…).
+// Label le décrit pour un humain (gardé en français dans le fichier d'état ; relu, il ne se traduit
+// plus). Risky : réglage à risque en soi (zone exposée, UPnP…).
 type Item struct {
-	Key   string `json:"key"`
-	Label string `json:"label"`
-	Risky bool   `json:"risky,omitempty"`
+	Key   string   `json:"key"`
+	Label i18n.Msg `json:"label"`
+	Risky bool     `json:"risky,omitempty"`
 }
 
 // File : contenu du fichier d'état d'une portée.
@@ -186,7 +188,7 @@ func (t *Tracker) save() error {
 
 func labelsChanged(a, b map[string]Item) bool {
 	for k, it := range b {
-		if a[k] != it {
+		if o, ok := a[k]; !ok || o.Key != it.Key || o.Risky != it.Risky || o.Label.String() != it.Label.String() {
 			return true
 		}
 	}
@@ -205,16 +207,16 @@ func sorted(m map[string]Item) []Item {
 func sortItems(l []Item) { sort.Slice(l, func(i, j int) bool { return l[i].Key < l[j].Key }) }
 
 // Labels rend les libellés, au plus n (« … et 3 autres »).
-func Labels(items []Item, n int) string {
-	parts := make([]string, 0, min(len(items), n)+1)
+func Labels(items []Item, n int) i18n.Msg {
+	parts := make([]i18n.Msg, 0, min(len(items), n)+1)
 	for i, it := range items {
 		if i == n {
-			parts = append(parts, fmt.Sprintf("et %d autre(s)", len(items)-n))
+			parts = append(parts, i18n.F("et %d autre(s)", len(items)-n))
 			break
 		}
 		parts = append(parts, it.Label)
 	}
-	return strings.Join(parts, " ; ")
+	return i18n.Join(parts, " ; ")
 }
 
 // ── Commande « hypha-agent exposition » ──────────────────────────────────────────────────────

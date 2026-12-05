@@ -31,6 +31,7 @@ import (
 	"s33d.fr/hypha/agent/internal/cmdb"
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/docker"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/integrations"
 	"s33d.fr/hypha/agent/internal/inventory"
 	"s33d.fr/hypha/agent/internal/logs"
@@ -545,13 +546,13 @@ func (a *Agent) hostCycle(ctx context.Context, _ time.Time) {
 // startEvents : démarrage de l'agent, et redémarrage de l'hôte si la date de démarrage
 // a changé depuis la dernière exécution.
 func (a *Agent) startEvents(now time.Time) {
-	text := fmt.Sprintf("hypha-agent %s (%s/%s) sur %s, identifiant %s.", a.opt.Version, runtime.GOOS, runtime.GOARCH, a.hostname, a.agentID)
+	text := i18n.F("hypha-agent %s (%s/%s) sur %s, identifiant %s.", a.opt.Version, runtime.GOOS, runtime.GOARCH, a.hostname, a.agentID)
 	if us := a.updater.Status(); us.State == "idle" && us.To == a.opt.Version && us.From != "" && us.From != us.To {
-		text += " Mise à jour automatique depuis la version " + us.From + "."
+		text = i18n.F("%s Mise à jour automatique (version précédente : %s).", text, us.From)
 	}
 	events := []model.Event{{
 		TS: model.Ms(now), Source: "agent", Type: "agent_start",
-		Title:     "Démarrage de l'agent HYPHA " + a.opt.Version,
+		Title:     i18n.F("Démarrage de l'agent HYPHA %s", a.opt.Version),
 		Text:      text,
 		AlertType: "info", Priority: "low", Tags: a.tags(), AggregationKey: "agent:" + a.hostname,
 	}}
@@ -563,8 +564,8 @@ func (a *Agent) startEvents(now time.Time) {
 				bt := time.Unix(int64(boot), 0)
 				events = append(events, model.Event{
 					TS: model.Ms(now), Source: "agent", Type: "host_reboot",
-					Title:     "Redémarrage de l'hôte " + a.hostname,
-					Text:      "Hôte redémarré le " + bt.Format("02/01/2006 à 15:04:05 MST") + ".",
+					Title:     i18n.F("Redémarrage de l'hôte %s", a.hostname),
+					Text:      i18n.F("Hôte redémarré le %s.", bt.Format("02/01/2006 à 15:04:05 MST")),
 					AlertType: "warning", Priority: "normal", Tags: a.tags(), AggregationKey: "reboot:" + a.hostname,
 				})
 			}

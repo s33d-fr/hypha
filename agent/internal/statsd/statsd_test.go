@@ -43,10 +43,10 @@ func TestAggregation(t *testing.T) {
 			t.Errorf("%s = %v, attendu %v", k, got[k], v)
 		}
 	}
-	if len(checks) != 1 || checks[0].Status != 2 || checks[0].Message != "injoignable" || checks[0].Tags["zone"] != "a" {
+	if len(checks) != 1 || checks[0].Status != 2 || checks[0].Message.String() != "injoignable" || checks[0].Tags["zone"] != "a" {
 		t.Errorf("contrôle : %+v", checks)
 	}
-	if len(events) != 1 || events[0].Title != "titre" || events[0].Text != "text" || events[0].AlertType != "warning" {
+	if len(events) != 1 || events[0].Title.String() != "titre" || events[0].Text.String() != "text" || events[0].AlertType != "warning" {
 		t.Errorf("événement : %+v", events)
 	}
 	if dropped != 0 {

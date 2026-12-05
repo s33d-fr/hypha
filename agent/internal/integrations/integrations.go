@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 	"s33d.fr/hypha/agent/internal/state"
 	"s33d.fr/hypha/agent/internal/updates"
@@ -230,7 +231,7 @@ func (d *detector) failed(err string) (silent bool, state string) {
 
 func (d *detector) ok() { d.seen = true }
 
-func canConnect(name string, ts int64, ok bool, msg string, tags map[string]string) model.Check {
+func canConnect(name string, ts int64, ok bool, msg i18n.Msg, tags map[string]string) model.Check {
 	st := model.CheckOK
 	if !ok {
 		st = model.CheckCrit

@@ -1,7 +1,6 @@
 package snmp
 
 import (
-	"errors"
 	"fmt"
 	"math"
 	"path/filepath"
@@ -13,6 +12,7 @@ import (
 	"github.com/gosnmp/gosnmp"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -66,7 +66,7 @@ func newClient(d config.SNMPDevice) (*gsClient, error) {
 		}
 		g.SecurityParameters = usm
 	default:
-		return nil, fmt.Errorf("version SNMP %q", d.Version)
+		return nil, i18n.Errorf("version SNMP %q", d.Version)
 	}
 	if err := g.Connect(); err != nil {
 		return nil, err
@@ -84,7 +84,7 @@ func (c *gsClient) Get(oids []string) ([]gosnmp.SnmpPDU, error) {
 		}
 		if pkt.Error != gosnmp.NoError {
 			if !c.v1 || n == 1 {
-				return nil, fmt.Errorf("réponse SNMP en erreur : %v", pkt.Error)
+				return nil, i18n.Errorf("réponse SNMP en erreur : %v", pkt.Error)
 			}
 			// v1 : un seul OID absent fait échouer toute la requête ; un par un.
 			for _, o := range oids[:n] {
@@ -133,8 +133,8 @@ type iface struct {
 }
 
 type storage struct {
-	typ, descr             string
-	units, size, used      uint64
+	typ, descr        string
+	units, size, used uint64
 }
 
 type sensor struct {
@@ -233,7 +233,7 @@ func (d *devicePoller) poll(now time.Time) (*sample, error) {
 		sys[strings.TrimPrefix(p.Name, ".")] = p
 	}
 	if !present(sys[oidSysObjectID]) && !present(sys[oidSysDescr]) && !present(sys[oidSysUpTime]) {
-		return nil, errors.New("aucune valeur du groupe system (MIB-II)")
+		return nil, i18n.Errorf("aucune valeur du groupe system (MIB-II)")
 	}
 	s.sys = sysInfo{descr: asString(sys[oidSysDescr]), contact: asString(sys[oidSysContact]),
 		name: asString(sys[oidSysName]), location: asString(sys[oidSysLocation])}
@@ -598,9 +598,9 @@ func healthChecks(s *sample, ts int64, tags model.TagFunc) []model.Check {
 	out := make([]model.Check, 0, len(s.health))
 	for _, h := range s.health {
 		st := healthStatus(h.state)
-		msg := "état : " + h.state
+		msg := i18n.F("état : %s", h.state)
 		if h.state == "" {
-			msg = "état non rendu par l'équipement"
+			msg = i18n.F("état non rendu par l'équipement")
 		}
 		out = append(out, model.Check{TS: ts, Name: h.check, Status: st, Message: msg, Tags: tags(h.tag, h.name)})
 	}
@@ -610,7 +610,9 @@ func healthChecks(s *sample, ts int64, tags model.TagFunc) []model.Check {
 func (d *devicePoller) ups(s *sample) {
 	g := d.get(oidUpsCharge, oidUpsMinutesLeft, oidUpsBatteryStatus, oidUpsBatteryTemp, oidUpsOutputSource,
 		oidApcCapacity, oidApcRunTime, oidApcLoad, oidApcBatteryTemp, oidApcOutputStatus)
-	add := func(name, unit string, v float64) { s.extras = append(s.extras, extra{name: name, unit: unit, value: v}) }
+	add := func(name, unit string, v float64) {
+		s.extras = append(s.extras, extra{name: name, unit: unit, value: v})
+	}
 	if v, ok := asInt(g[oidUpsCharge]); ok {
 		add("snmp.ups.battery.charge", "percent", float64(v))
 	} else if v, ok := asInt(g[oidApcCapacity]); ok {
@@ -953,25 +955,25 @@ func interfaceChecks(s *sample, ts int64, tags model.TagFunc, excl []string, alw
 		if x.oper == 1 {
 			seen[name] = true
 		}
-		st, msg := model.CheckOK, "up"
+		st, msg := model.CheckOK, i18n.Raw("up") // valeurs de ifOperStatus (RFC 2863), identifiants techniques
 		switch x.oper {
 		case 1:
 		case 2, 7:
-			msg = map[int64]string{2: "down", 7: "lowerLayerDown"}[x.oper]
+			oper := map[int64]string{2: "down", 7: "lowerLayerDown"}[x.oper]
 			if always || seen[name] {
 				st = model.CheckCrit
-				msg += " alors que l'interface est activée (ifAdminStatus up)"
+				msg = i18n.F("%s alors que l'interface est activée (ifAdminStatus up)", oper)
 			} else {
-				msg += ", jamais vue active (port libre ?)"
+				msg = i18n.F("%s, jamais vue active (port libre ?)", oper)
 			}
 		case 3:
-			st, msg = model.CheckWarn, "testing"
+			st, msg = model.CheckWarn, i18n.Raw("testing")
 		case 5:
-			msg = "dormant"
+			msg = i18n.Raw("dormant")
 		case 6:
 			continue // notPresent : composant absent
 		default:
-			st, msg = model.CheckUnknown, fmt.Sprintf("état %d", x.oper)
+			st, msg = model.CheckUnknown, i18n.F("état %d", x.oper)
 		}
 		kv := []string{"interface", name}
 		if x.alias != "" {

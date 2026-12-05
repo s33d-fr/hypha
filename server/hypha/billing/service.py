@@ -248,9 +248,10 @@ async def _live_row(conn, org_id: int) -> dict:
     return row
 
 
-async def cancel(conn, org_id: int) -> dict:
-    """Retour à Découverte en fin de période (fin de l'engagement annuel s'il y en a un)."""
-    stripe = client()
+async def cancel(conn, org_id: int, stripe: Stripe | None = None) -> dict:
+    """Retour à Découverte en fin de période (fin de l'engagement annuel s'il y en a un). `stripe` : client
+    déjà ouvert (worker, sans contexte de l'API), sinon celui de la conf du serveur."""
+    stripe = stripe or client()
     row = await _live_row(conn, org_id)
     if row.get("commit_subscription_id"):
         await stripe.post(f"/v1/subscriptions/{row['commit_subscription_id']}", {"cancel_at_period_end": True})

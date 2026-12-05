@@ -2,7 +2,6 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"math"
 	"regexp"
 	"runtime"
@@ -11,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -21,7 +21,9 @@ type NTP struct {
 	det detector
 }
 
-func newNTP(cfg config.IntegrationToggle) *NTP { return &NTP{cfg: cfg, det: detector{mode: cfg.Enabled}} }
+func newNTP(cfg config.IntegrationToggle) *NTP {
+	return &NTP{cfg: cfg, det: detector{mode: cfg.Enabled}}
+}
 
 func (n *NTP) name() string          { return "ntp" }
 func (n *NTP) close()                {}
@@ -65,7 +67,7 @@ func parseChronyTracking(text string) (clockState, error) {
 		}
 	}
 	if !found {
-		return c, fmt.Errorf("sortie de chronyc tracking illisible")
+		return c, i18n.Errorf("sortie de chronyc tracking illisible")
 	}
 	if strings.HasPrefix(c.source, "00000000") || strings.HasPrefix(c.source, "7F7F0101") {
 		c.synced = false // aucune source, ou horloge locale
@@ -116,7 +118,7 @@ func parseTimesyncStatus(text string) (clockState, error) {
 		}
 	}
 	if !c.hasOffset && c.source == "" {
-		return c, fmt.Errorf("sortie de timedatectl timesync-status illisible")
+		return c, i18n.Errorf("sortie de timedatectl timesync-status illisible")
 	}
 	return c, nil
 }
@@ -158,7 +160,7 @@ func parseNtpqRV(text string) (clockState, error) {
 	}
 	c.synced = leapOK && stratumOK
 	if !c.hasOffset {
-		return c, fmt.Errorf("sortie de ntpq illisible")
+		return c, i18n.Errorf("sortie de ntpq illisible")
 	}
 	return c, nil
 }
@@ -225,7 +227,7 @@ func (n *NTP) read(ctx context.Context) (clockState, error) {
 			return c, err
 		}
 	}
-	return clockState{}, fmt.Errorf("ni chronyc, ni timedatectl timesync-status, ni ntpq")
+	return clockState{}, i18n.Errorf("ni chronyc, ni timedatectl timesync-status, ni ntpq")
 }
 
 func readW32tm(ctx context.Context) (clockState, error) {
@@ -236,7 +238,7 @@ func readW32tm(ctx context.Context) (clockState, error) {
 	}
 	synced, ok := parseW32tmStatus(string(out))
 	if !ok {
-		return c, fmt.Errorf("sortie de w32tm /query /status illisible")
+		return c, i18n.Errorf("sortie de w32tm /query /status illisible")
 	}
 	c.synced = synced
 	src, _ := runTool(ctx, 15*time.Second, "w32tm", "/query", "/source")
@@ -265,29 +267,28 @@ func (n *NTP) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 		if silent, st := n.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{{TS: ts, Name: "ntp.in_sync", Status: model.CheckUnknown, Message: err.Error(), Tags: tags()}}, st
+			return []model.Check{{TS: ts, Name: "ntp.in_sync", Status: model.CheckUnknown, Message: i18n.FromErr(err), Tags: tags()}}, st
 		}
 	}
 	n.det.ok()
 	if c.hasOffset {
 		b.Gauge("ntp.offset", "second", c.offset)
 	}
-	st, msg := model.CheckOK, "horloge synchronisée"
+	st, msg := model.CheckOK, i18n.F("horloge synchronisée")
 	switch {
 	case !c.synced:
-		st, msg = model.CheckCrit, "horloge non synchronisée"
+		st, msg = model.CheckCrit, i18n.F("horloge non synchronisée")
 	case c.hasOffset && math.Abs(c.offset) > 1:
-		st, msg = model.CheckWarn, "horloge synchronisée mais décalée"
+		st, msg = model.CheckWarn, i18n.F("horloge synchronisée mais décalée")
 	}
-	if c.hasOffset {
-		msg += fmt.Sprintf(" (décalage %+.6f s", c.offset)
-		if c.source != "" {
-			msg += ", source " + c.source
-		}
-		msg += ")"
-	} else if c.source != "" {
-		msg += " (source " + c.source + ")"
+	switch {
+	case c.hasOffset && c.source != "":
+		msg = i18n.F("%s (décalage %+.6f s, source %s)", msg, c.offset, c.source)
+	case c.hasOffset:
+		msg = i18n.F("%s (décalage %+.6f s)", msg, c.offset)
+	case c.source != "":
+		msg = i18n.F("%s (source %s)", msg, c.source)
 	}
-	return []model.Check{{TS: ts, Name: "ntp.in_sync", Status: st, Message: msg + " — " + c.tool, Tags: tags()},
-		canConnect("ntp", ts, true, c.tool+" lu", tags())}, "ok"
+	return []model.Check{{TS: ts, Name: "ntp.in_sync", Status: st, Message: i18n.F("%s — %s", msg, c.tool), Tags: tags()},
+		canConnect("ntp", ts, true, i18n.F("%s lu", c.tool), tags())}, "ok"
 }

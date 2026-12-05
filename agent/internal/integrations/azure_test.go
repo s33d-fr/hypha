@@ -92,17 +92,17 @@ func TestAzureReponsesReelles(t *testing.T) {
 	for _, ch := range s.checks {
 		checks[ch.name] = ch
 	}
-	if ch := checks["azure.can_connect"]; ch.status != model.CheckOK || ch.msg != "2 VM dans 1 abonnement(s)" {
+	if ch := checks["azure.can_connect"]; ch.status != model.CheckOK || ch.msg.String() != "2 VM dans 1 abonnement(s)" {
 		t.Fatalf("connexion : %+v", ch)
 	}
-	if ch := checks["azure.alerts"]; ch.status != model.CheckWarn || !strings.Contains(ch.msg, "1 alerte(s) Azure Monitor déclenchée(s), la plus grave en Sev3 : cpu-haute (Sev3, vm-a) ; 2 alerte(s) sur des ressources supprimées, ignorée(s)") {
+	if ch := checks["azure.alerts"]; ch.status != model.CheckWarn || !strings.Contains(ch.msg.String(), "1 alerte(s) Azure Monitor déclenchée(s), la plus grave en Sev3 : cpu-haute (Sev3, vm-a) ; 2 alerte(s) sur des ressources supprimées, ignorée(s)") {
 		t.Fatalf("alertes : %+v", ch)
 	}
 	if len(s.resources) != 2 {
 		t.Fatalf("ressources : %d", len(s.resources))
 	}
 	a, b := s.resources[0], s.resources[1]
-	if a.name != "vm-a" || a.checks[0].status != model.CheckOK || !strings.Contains(a.checks[0].msg, "vm-a (Standard_B1ls) : running") ||
+	if a.name != "vm-a" || a.checks[0].status != model.CheckOK || !strings.Contains(a.checks[0].msg.String(), "vm-a (Standard_B1ls) : running") ||
 		a.device.Model != "Standard_B1ls" || a.device.PowerState != "running" || a.version != "Linux" {
 		t.Fatalf("vm-a : %+v %+v", a.device, a.checks)
 	}
@@ -111,7 +111,7 @@ func TestAzureReponsesReelles(t *testing.T) {
 	}
 	// Arrêt voulu : vert, comme « stopped » chez AWS ; une indisponibilité de la plateforme reste
 	// CRIT (TestAzurePoll, vm-db).
-	if b.checks[0].status != model.CheckOK || !strings.Contains(b.checks[0].msg, "vm-b (Standard_D2s_v5) : deallocated ; arrêt demandé (Azure : This virtual machine is stopped") ||
+	if b.checks[0].status != model.CheckOK || !strings.Contains(b.checks[0].msg.String(), "vm-b (Standard_D2s_v5) : deallocated ; arrêt demandé (Azure : This virtual machine is stopped") ||
 		len(b.ips) != 0 || b.device.IP != "" {
 		t.Fatalf("vm-b : %+v ips %v", b.checks, b.ips)
 	}
@@ -129,8 +129,8 @@ func TestAzureReponsesReelles(t *testing.T) {
 	c = newAzure(config.AzureConfig{Enabled: "auto", TenantID: "tenant", ClientID: "app", ClientSecret: "secret-a-ne-pas-voir", Subscriptions: []string{sub},
 		Endpoint: srv.URL, LoginEndpoint: srv.URL, Interval: config.Duration(5 * time.Minute)}, Deps{})
 	s = c.poll(context.Background())
-	if len(s.checks) != 1 || s.checks[0].status != model.CheckCrit || !strings.Contains(s.checks[0].msg, "AADSTS7000215") ||
-		strings.Contains(s.checks[0].msg, "secret-a-ne-pas-voir") {
+	if len(s.checks) != 1 || s.checks[0].status != model.CheckCrit || !strings.Contains(s.checks[0].msg.String(), "AADSTS7000215") ||
+		strings.Contains(s.checks[0].msg.String(), "secret-a-ne-pas-voir") {
 		t.Fatalf("refus : %+v", s.checks)
 	}
 }

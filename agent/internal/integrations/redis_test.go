@@ -80,13 +80,13 @@ func TestRedisReplicaAndPersistence(t *testing.T) {
 		checks, _ = r.collect(context.Background(), time.Now().Add(time.Duration(i)*31*time.Second), b, testTags)
 	}
 	c := byName(checks)
-	if c["redis.can_connect"].Status != model.CheckOK || !strings.Contains(c["redis.can_connect"].Message, "Redis 7.4.12 joignable (réplique)") {
+	if c["redis.can_connect"].Status != model.CheckOK || !strings.Contains((c["redis.can_connect"].Message).String(), "Redis 7.4.12 joignable (réplique)") {
 		t.Fatalf("connexion : %+v", c["redis.can_connect"])
 	}
-	if s := c["redis.replication"]; s.Status != model.CheckCrit || !strings.Contains(s.Message, "lien down depuis 42s") {
+	if s := c["redis.replication"]; s.Status != model.CheckCrit || !strings.Contains(s.Message.String(), "lien down depuis 42s") {
 		t.Fatalf("réplication : %+v", s)
 	}
-	if s := c["redis.persistence"]; s.Status != model.CheckCrit || !strings.Contains(s.Message, "RDB") {
+	if s := c["redis.persistence"]; s.Status != model.CheckCrit || !strings.Contains(s.Message.String(), "RDB") {
 		t.Fatalf("persistance : %+v", s)
 	}
 	got := map[string]float64{}
@@ -103,8 +103,8 @@ func TestRedisAuthAndAbsent(t *testing.T) {
 	addr, n := fakeRedis(t, "bon")
 	r := newRedis(config.RedisConfig{Enabled: "auto", Address: addr, Password: "mauvais"})
 	c, st := r.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
-	if len(c) != 1 || c[0].Status != model.CheckCrit || !strings.Contains(c[0].Message, "WRONGPASS") || *n != 0 ||
-		strings.Contains(c[0].Message+st, "mauvais") {
+	if len(c) != 1 || c[0].Status != model.CheckCrit || !strings.Contains(c[0].Message.String(), "WRONGPASS") || *n != 0 ||
+		strings.Contains(c[0].Message.String()+st, "mauvais") {
 		t.Fatalf("mot de passe refusé : %q %+v (INFO lus : %d)", st, c, *n)
 	}
 	// Auto, adresse par défaut fermée : absent, sans alerte.

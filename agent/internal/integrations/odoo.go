@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -15,6 +14,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -66,7 +66,7 @@ func (o *Odoo) health(ctx context.Context) (odooHealth, time.Duration, error) {
 		}
 		last = httpStatusErr("/web/health", code, data)
 		if last == nil {
-			last = fmt.Errorf("/web/health : réponse inattendue (Odoo 17 ou suivant attendu)")
+			last = i18n.Errorf("/web/health : réponse inattendue (Odoo 17 ou suivant attendu)")
 		}
 		if code == http.StatusNotFound {
 			break
@@ -84,7 +84,7 @@ func (o *Odoo) versionInfo(ctx context.Context) (string, string, time.Duration, 
 			sv, _ := m["server_version"].(string)
 			return sv, "xmlrpc", time.Since(t0), nil
 		}
-		err = fmt.Errorf("version : réponse XML-RPC inattendue")
+		err = i18n.Errorf("version : réponse XML-RPC inattendue")
 	}
 	t0 = time.Now()
 	data, code, e2 := o.http.do(ctx, http.MethodPost, "/web/webclient/version_info",
@@ -114,21 +114,21 @@ func (o *Odoo) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 	o.det.ok()
 	kv := o.kvs()
 	var checks []model.Check
-	var errs []string
+	var errs []i18n.Msg
 	b.Gauge("odoo.response_time", "millisecond", round1(float64(took.Microseconds())/1000), o.kvs("endpoint", "health")...)
-	st, msg := model.CheckOK, "Odoo répond (/web/health : pass)"
+	st, msg := model.CheckOK, i18n.F("Odoo répond (/web/health : pass)")
 	if h.DBServer != nil {
 		v := 0.0
 		if *h.DBServer {
 			v = 1
-			msg += ", serveur PostgreSQL joint"
+			msg = i18n.F("Odoo répond (/web/health : pass), serveur PostgreSQL joint")
 		}
 		b.Gauge("odoo.database.reachable", "", v, kv...)
 	}
 	if h.Status != "pass" {
-		st, msg = model.CheckCrit, "Odoo en défaut (/web/health : "+h.Status+")"
+		st, msg = model.CheckCrit, i18n.F("Odoo en défaut (/web/health : %s)", h.Status)
 		if h.DBServer != nil && !*h.DBServer {
-			msg += " : serveur PostgreSQL injoignable"
+			msg = i18n.F("Odoo en défaut (/web/health : %s) : serveur PostgreSQL injoignable", h.Status)
 		}
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "odoo.health", Status: st, Message: msg, Tags: tags(kv...)})
@@ -137,7 +137,7 @@ func (o *Odoo) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 		o.version = v
 		b.Gauge("odoo.response_time", "millisecond", round1(float64(took.Microseconds())/1000), o.kvs("endpoint", via)...)
 	} else {
-		errs = append(errs, err.Error())
+		errs = append(errs, i18n.FromErr(err))
 	}
 
 	if o.cfg.ProcessesOn() {
@@ -156,16 +156,16 @@ func (o *Odoo) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 			}
 			b.Gauge("odoo.workers", "process", count["worker"]+count["http"]+count["cron"], kv...)
 		} else {
-			errs = append(errs, "processus : "+err.Error())
+			errs = append(errs, i18n.F("processus : %s", err))
 		}
 	}
-	ok := "Odoo"
+	ok := i18n.F("Odoo joignable")
 	if o.version != "" {
-		ok += " " + o.version
+		ok = i18n.F("Odoo %s joignable", o.version)
 	}
-	checks = append(checks, o.okCheck(ts, tags, ok+" joignable"))
+	checks = append(checks, o.okCheck(ts, tags, ok))
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, "partiel : " + i18n.Join(errs, " ; ").String()
 	}
 	return checks, "ok"
 }

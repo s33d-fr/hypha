@@ -3,11 +3,11 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -59,7 +59,7 @@ func (c *Caddy) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	}
 	if err == nil {
 		if jerr := json.Unmarshal(data, &servers); jerr != nil {
-			err = fmt.Errorf("/config/apps/http/servers : réponse illisible (Caddy 2 attendu)")
+			err = i18n.Errorf("/config/apps/http/servers : réponse illisible (Caddy 2 attendu)")
 		}
 	}
 	if err != nil {
@@ -76,8 +76,8 @@ func (c *Caddy) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 
 	var ups []caddyUpstream
 	if err := c.http.getJSON(ctx, "/reverse_proxy/upstreams", &ups); err != nil {
-		conn := c.okCheck(ts, tags, fmt.Sprintf("API d'administration : %d serveur(s) HTTP", len(servers)))
-		conn.Status, conn.Message = model.CheckWarn, conn.Message+" ; serveurs amont illisibles : "+model.Truncate(err.Error(), 200)
+		conn := c.okCheck(ts, tags, i18n.F("API d'administration : %d serveur(s) HTTP", len(servers)))
+		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; serveurs amont illisibles : %s", conn.Message, i18n.FromErr(err).Truncate(200))
 		return []model.Check{conn}, "partiel : " + model.Truncate(err.Error(), 200)
 	}
 	failing := 0
@@ -94,6 +94,6 @@ func (c *Caddy) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	}
 	b.Gauge("caddy.upstreams", "server", float64(len(ups)), kv...)
 	b.Gauge("caddy.upstreams.failing", "server", float64(failing), kv...)
-	msg := fmt.Sprintf("API d'administration : %d serveur(s) HTTP, %d route(s), %d serveur(s) amont", len(servers), routes, len(ups))
+	msg := i18n.F("API d'administration : %d serveur(s) HTTP, %d route(s), %d serveur(s) amont", len(servers), routes, len(ups))
 	return []model.Check{c.okCheck(ts, tags, msg)}, "ok"
 }

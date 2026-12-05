@@ -30,6 +30,9 @@ function buildUrl(path, query) {
 export async function request(method, path, opts = {}) {
   const { query, body, signal, quiet401 } = opts;
   const init = { method, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal };
+  // Langue de l'interface (posée sur <html> par i18n.js) : le serveur y rend les textes de l'agent.
+  const lang = typeof document !== 'undefined' && document.documentElement.getAttribute('lang');
+  if (lang) init.headers['X-Hypha-Lang'] = lang;
   if (body !== undefined) {
     init.headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(body);

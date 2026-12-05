@@ -13,9 +13,10 @@ from contextlib import nullcontext
 import psycopg
 from psycopg_pool import PoolTimeout
 
-from . import __version__, plans, telemetry
+from . import __version__, agent_i18n, comptes_supprimes, plans, telemetry
 from .actions import service as actions_service
 from .api import audit_routes
+from .auth import suppression
 from .billing import long_retention, metering
 from .billing import service as billing
 from .config import Settings, get_settings
@@ -221,6 +222,9 @@ async def run_active(settings: Settings, lock_conn: psycopg.AsyncConnection) -> 
         # Suivi des erreurs (contrat § 25) : comptes horaires gardés 92 jours.
         asyncio.create_task(aligned(86400, 3 * 3600 + 600, "erreurs", lambda: error_tracking.purge_hits(db),
                                     "worker.error_hits"), name="erreurs"),
+        # Formes traduisibles des textes de l'agent (migration 018) : celles qui sont échues.
+        asyncio.create_task(aligned(86400, 3 * 3600 + 1200, "textes de l'agent", lambda: agent_i18n.purge(db),
+                                    "worker.textes_i18n"), name="textes de l'agent"),
     ]
     if settings.saas:
         # Formules et facturation (§ 52) : exécutions synthétiques comptées, hôtes vus dans l'heure,
@@ -236,6 +240,14 @@ async def run_active(settings: Settings, lock_conn: psycopg.AsyncConnection) -> 
             asyncio.create_task(aligned(86400, 4 * 3600 + 900, "purges facturation", lambda: purge_billing(db),
                                         "worker.billing_purge"), name="purges facturation"),
         ]
+        if settings.deleted_accounts and settings.oidc_enabled:
+            # Comptes S33D supprimés : cinq minutes après la prise du verrou, puis toutes les 24 heures.
+            tasks.append(asyncio.create_task(
+                every(comptes_supprimes.INTERVALLE_S, "comptes supprimés", lambda: comptes_supprimes.tache(db, settings),
+                      comptes_supprimes.PREMIER_DELAI_S, "worker.deleted_accounts"), name="comptes supprimés"))
+            tasks.append(asyncio.create_task(
+                every(comptes_supprimes.CLOTURE_S, "espaces vidés", lambda: comptes_supprimes.cloture(db),
+                      comptes_supprimes.CLOTURE_S, "worker.emptied_orgs"), name="espaces vidés"))
     try:
         done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
         for t in done:
@@ -269,12 +281,13 @@ async def hourly_hosts(db: Database):
 
 async def purge_billing(db: Database):
     """Petites tables seulement : comptes horaires gardés 400 jours, événements Stripe 180 jours,
-    hôtes refusés 30 jours."""
+    hôtes refusés 30 jours ; facturation d'un espace dont le compte a été supprimé : 10 ans."""
     async with db.writer() as conn:
         a = await conn.execute("DELETE FROM usage_hourly WHERE hour < now() - interval '400 days'")
         b = await conn.execute("DELETE FROM stripe_events WHERE received_at < now() - interval '180 days'")
         c = await conn.execute("DELETE FROM org_refused_hosts WHERE last_at < now() - interval '30 days'")
-    return f"{a.rowcount} + {b.rowcount} + {c.rowcount} ligne(s)"
+        d = await conn.execute(suppression.PURGE_COQUILLES, (suppression.MARQUE + "%",))
+    return f"{a.rowcount} + {b.rowcount} + {c.rowcount} ligne(s), {d.rowcount} espace(s) de facturation échu(s)"
 
 
 async def purge_sessions(db: Database):

@@ -17,6 +17,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/exposure"
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // ── Freebox OS (Delta, Ultra, Pop, Revolution, Pro) ───────────────────────────────────────────
@@ -64,7 +65,7 @@ func freeboxToken(path, appID string) (token, id string, err error) {
 			AppID    string `json:"app_id"`
 		}
 		if err := json.Unmarshal([]byte(s), &v); err != nil || v.AppToken == "" {
-			return "", "", fmt.Errorf("%s : JSON sans app_token", path)
+			return "", "", i18n.Errorf("%s : JSON sans app_token", path)
 		}
 		if v.AppID != "" {
 			appID = v.AppID
@@ -96,7 +97,7 @@ func fbxDiscover(ctx context.Context, h *boxHTTP) (string, string, error) {
 		return "", "", err
 	}
 	if code != http.StatusOK {
-		return "", "", fmt.Errorf("/api_version : HTTP %d (est-ce une Freebox ?)", code)
+		return "", "", i18n.Errorf("/api_version : HTTP %d (est-ce une Freebox ?)", code)
 	}
 	var v struct {
 		APIVersion string `json:"api_version"`
@@ -104,11 +105,11 @@ func fbxDiscover(ctx context.Context, h *boxHTTP) (string, string, error) {
 		Model      string `json:"box_model_name"`
 	}
 	if err := json.Unmarshal(data, &v); err != nil || v.APIVersion == "" {
-		return "", "", errors.New("/api_version illisible (est-ce une Freebox ?)")
+		return "", "", i18n.Errorf("/api_version illisible (est-ce une Freebox ?)")
 	}
 	major, _, _ := strings.Cut(v.APIVersion, ".")
 	if n, err := strconv.Atoi(major); err != nil || n < 4 {
-		return "", "", fmt.Errorf("Freebox OS : API %s trop ancienne", v.APIVersion)
+		return "", "", i18n.Errorf("Freebox OS : API %s trop ancienne", v.APIVersion)
 	}
 	if v.BaseURL == "" {
 		v.BaseURL = "/api/"
@@ -134,10 +135,10 @@ func (f *freebox) login(ctx context.Context, h *boxHTTP) error {
 		SessionToken string `json:"session_token"`
 	}
 	if err := f.call(ctx, h, http.MethodPost, "login/session/", body, false, &s); err != nil {
-		return fmt.Errorf("ouverture de session : %w", err)
+		return i18n.Errorf("ouverture de session : %w", err)
 	}
 	if s.SessionToken == "" {
-		return errors.New("ouverture de session : aucun jeton de session rendu")
+		return i18n.Errorf("ouverture de session : aucun jeton de session rendu")
 	}
 	f.session = s.SessionToken
 	return nil
@@ -164,7 +165,7 @@ func (f *freebox) call(ctx context.Context, h *boxHTTP, method, path string, bod
 		}
 		var r fbxResp
 		if err := json.Unmarshal(data, &r); err != nil {
-			return fmt.Errorf("%s : HTTP %d, réponse illisible", path, code)
+			return i18n.Errorf("%s : HTTP %d, réponse illisible", path, code)
 		}
 		if !r.Success {
 			if auth && attempt == 0 && (code == http.StatusForbidden || r.ErrorCode == "auth_required" || r.ErrorCode == "invalid_session") {
@@ -177,7 +178,7 @@ func (f *freebox) call(ctx context.Context, h *boxHTTP, method, path string, bod
 			return nil // liste vide : la box omet « result »
 		}
 		if err := json.Unmarshal(r.Result, out); err != nil {
-			return fmt.Errorf("%s : résultat illisible : %v", path, err)
+			return i18n.Errorf("%s : résultat illisible : %v", path, err)
 		}
 		return nil
 	}
@@ -186,11 +187,11 @@ func (f *freebox) call(ctx context.Context, h *boxHTTP, method, path string, bod
 func fbxError(path string, r fbxResp) error {
 	switch r.ErrorCode {
 	case "invalid_token":
-		return errors.New("jeton d'application refusé (révoqué dans Freebox OS ? relancer « hypha-agent freebox-autoriser »)")
+		return i18n.Errorf("jeton d'application refusé (révoqué dans Freebox OS ? relancer « hypha-agent freebox-autoriser »)")
 	case "pending_token":
-		return errors.New("jeton d'application pas encore validé sur la box")
+		return i18n.Errorf("jeton d'application pas encore validé sur la box")
 	case "insufficient_rights":
-		return fmt.Errorf("%s : droits insuffisants pour l'application (Freebox OS › Paramètres › Gestion des accès)", path)
+		return i18n.Errorf("%s : droits insuffisants pour l'application (Freebox OS › Paramètres › Gestion des accès)", path)
 	}
 	msg := r.Msg
 	if msg == "" {
@@ -298,12 +299,12 @@ type fbxIncoming struct {
 	Active bool   `json:"active"`
 }
 
-var fbxServices = map[string]string{
-	"https": "accès à distance à Freebox OS en HTTPS", "http": "accès à distance à Freebox OS en clair (HTTP)",
-	"ftp": "serveur FTP de la box", "ftp_pasv": "serveur FTP de la box (mode passif)",
-	"bittorrent-main": "téléchargements BitTorrent de la box", "bittorrent-dht": "téléchargements BitTorrent de la box (DHT)",
-	"openvpn_routed": "serveur VPN OpenVPN (routé)", "openvpn_bridge": "serveur VPN OpenVPN (pont)", "pptp": "serveur VPN PPTP",
-	"ipsec_ike": "serveur VPN IPsec", "ipsec_nat": "serveur VPN IPsec (NAT)", "wireguard": "serveur VPN WireGuard",
+var fbxServices = map[string]i18n.Msg{
+	"https": i18n.F("accès à distance à Freebox OS en HTTPS"), "http": i18n.F("accès à distance à Freebox OS en clair (HTTP)"),
+	"ftp": i18n.F("serveur FTP de la box"), "ftp_pasv": i18n.F("serveur FTP de la box (mode passif)"),
+	"bittorrent-main": i18n.F("téléchargements BitTorrent de la box"), "bittorrent-dht": i18n.F("téléchargements BitTorrent de la box (DHT)"),
+	"openvpn_routed": i18n.F("serveur VPN OpenVPN (routé)"), "openvpn_bridge": i18n.F("serveur VPN OpenVPN (pont)"), "pptp": i18n.F("serveur VPN PPTP"),
+	"ipsec_ike": i18n.F("serveur VPN IPsec"), "ipsec_nat": i18n.F("serveur VPN IPsec (NAT)"), "wireguard": i18n.F("serveur VPN WireGuard"),
 }
 
 func fbxProto(p string) string {
@@ -343,12 +344,12 @@ func (f *freebox) exposure(get func(string, any) error) ([]exposure.Item, []stri
 		}
 		p := fbxProto(r.Proto)
 		ports := portRange(r.WANStart, r.WANEnd)
-		label := fmt.Sprintf("redirection %s/%s → %s:%d", p, ports, r.LANIP, r.LANPort)
+		label := i18n.F("redirection %s/%s → %s:%d", p, ports, r.LANIP, r.LANPort)
 		if r.Comment != "" {
-			label += " (" + r.Comment + ")"
+			label = i18n.F("%s (%s)", label, r.Comment)
 		}
 		if r.SrcIP != "" && r.SrcIP != "0.0.0.0" {
-			label += " depuis " + r.SrcIP + " seulement"
+			label = i18n.F("%s, réservé à la source %s", label, r.SrcIP)
 		}
 		items = append(items, exposure.Item{Key: fmt.Sprintf("redir:%s/%s>%s:%d", p, ports, r.LANIP, r.LANPort), Label: label})
 	}
@@ -358,21 +359,21 @@ func (f *freebox) exposure(get func(string, any) error) ([]exposure.Item, []stri
 	}
 	if err := get("fw/dmz/", &dmz); !miss(err) && dmz.Enabled {
 		items = append(items, exposure.Item{Key: "dmz>" + dmz.IP, Risky: true,
-			Label: "zone exposée (DMZ) vers " + dmz.IP + " : tout port non redirigé arrive sur cet appareil"})
+			Label: i18n.F("zone exposée (DMZ) vers %s : tout port non redirigé arrive sur cet appareil", dmz.IP)})
 	}
 	var upnp struct {
 		Enabled bool `json:"enabled"`
 	}
 	if err := get("upnpigd/config/", &upnp); !miss(err) && upnp.Enabled {
 		items = append(items, exposure.Item{Key: "upnp", Risky: true,
-			Label: "UPnP actif : tout appareil du réseau peut ouvrir un port sans le demander à personne"})
+			Label: i18n.F("UPnP actif : tout appareil du réseau peut ouvrir un port sans le demander à personne")})
 		var ups []fbxUPnP
 		if err := get("upnpigd/redir/", &ups); !miss(err) {
 			for _, u := range ups {
 				p := fbxProto(u.Proto)
-				label := fmt.Sprintf("ouverture UPnP %s/%d → %s:%d", p, u.ExtPort, u.IntIP, u.IntPort)
+				label := i18n.F("ouverture UPnP %s/%d → %s:%d", p, u.ExtPort, u.IntIP, u.IntPort)
 				if u.Desc != "" {
-					label += " (" + u.Desc + ")"
+					label = i18n.F("%s (%s)", label, u.Desc)
 				}
 				items = append(items, exposure.Item{Key: fmt.Sprintf("upnp:%s/%d>%s:%d", p, u.ExtPort, u.IntIP, u.IntPort), Label: label})
 			}
@@ -384,12 +385,12 @@ func (f *freebox) exposure(get func(string, any) error) ([]exposure.Item, []stri
 			if !s.Active {
 				continue
 			}
-			what := fbxServices[s.ID]
-			if what == "" {
-				what = "service " + s.ID + " de la box"
+			what, known := fbxServices[s.ID]
+			if !known {
+				what = i18n.F("service %s de la box", s.ID)
 			}
 			items = append(items, exposure.Item{Key: fmt.Sprintf("service:%s/%s/%d", s.ID, fbxProto(s.Type), s.InPort),
-				Label: fmt.Sprintf("%s sur %s/%d", what, fbxProto(s.Type), s.InPort), Risky: s.ID == "http" || s.ID == "pptp"})
+				Label: i18n.F("%s sur %s/%d", what, fbxProto(s.Type), s.InPort), Risky: s.ID == "http" || s.ID == "pptp"})
 		}
 	}
 	var v6 struct {
@@ -398,7 +399,7 @@ func (f *freebox) exposure(get func(string, any) error) ([]exposure.Item, []stri
 	}
 	if err := get("connection/ipv6/config/", &v6); !miss(err) && v6.Enabled && !v6.Firewall {
 		items = append(items, exposure.Item{Key: "ipv6-sans-pare-feu", Risky: true,
-			Label: "pare-feu IPv6 de la box coupé : chaque appareil joignable en IPv6 l'est depuis Internet"})
+			Label: i18n.F("pare-feu IPv6 de la box coupé : chaque appareil joignable en IPv6 l'est depuis Internet")})
 	}
 	return items, partial, nil
 }

@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /ro/privacy/
 title: Politica de confidențialitate HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Cum prelucrează S33D datele cu caracter personal în serviciul HYPHA: date de cont și de facturare, datele de monitorizare ale clienților, perioade de retenție, persoane împuternicite, găzduire în Franța, drepturile persoanelor vizate."
-lead: "HYPHA este găzduită de S33D pe propria infrastructură, în Franța. Această pagină spune ce date prelucrăm, de ce, cât timp, cu cine și cum îți poți exercita drepturile. Versiunea din 19 noiembrie 2026. Această traducere în română are caracter informativ; versiunea franceză prevalează."
+lead: "HYPHA este găzduită de S33D pe propria infrastructură, în Franța. Această pagină spune ce date prelucrăm, de ce, cât timp, cu cine și cum îți poți exercita drepturile. Versiunea din 4 decembrie 2026. Această traducere în română are caracter informativ; versiunea franceză prevalează."
 ---
 > Această traducere are caracter informativ. Doar versiunea franceză face fe.
 
@@ -26,10 +26,10 @@ S33D acționează în două calități:
 
 | Date | Scop | Temei juridic | Retenție |
 |---|---|---|---|
-| Cont: identificator, adresă de e-mail, nume, data ultimei autentificări | crearea și securizarea accesului, legarea de spațiile de lucru | executarea contractului | cât timp există contul; ștergere la cerere |
-| Spații de lucru: apartenență, rol, invitații | gestionarea drepturilor într-un spațiu de lucru | executarea contractului | cât timp există spațiul de lucru |
+| Cont: identificator, adresă de e-mail, nume, data ultimei autentificări | crearea și securizarea accesului, legarea de spațiile de lucru | executarea contractului | cât timp există contul; ștergere la cerere, sau în cel mult 25 de ore după ștergerea contului tău S33D |
+| Spații de lucru: apartenență, rol, invitații | gestionarea drepturilor într-un spațiu de lucru | executarea contractului | cât timp există spațiul de lucru; calitatea ta de membru încetează odată cu contul |
 | Sesiune: cookie-ul `__Host-hypha_session`, adresa IP și browserul sesiunii | menținerea ta autentificat | executarea contractului | 7 zile |
-| Jurnal de audit: autor, acțiune, obiect, dată, adresă IP | securitate, dovada modificărilor | interes legitim | 13 luni |
+| Jurnal de audit: autor, acțiune, obiect, dată, adresă IP, browser | securitate, dovada modificărilor | interes legitim | 13 luni; la ștergerea contului, înregistrările tale își pierd numele, adresa IP și browserul tău |
 | Facturare: denumirea firmei, e-mail de facturare, țară, număr de TVA, abonament, consum, facturi | facturarea formulelor plătite | executarea contractului, obligație legală | 10 ani pentru documentele contabile |
 | Schimburi cu suportul | răspunsul la cereri | executarea contractului, interes legitim | 3 ani după ultimul schimb |
 | Jurnale tehnice ale serverului: adresă IP, dată, pagină cerută, browser | securitatea și buna funcționare a serviciului | interes legitim, obligație legală | cel mult 1 an |
@@ -67,6 +67,8 @@ Perioada de vizualizare depinde de formulă; datele sunt apoi șterse la rularea
 | Inventar hardware și software | ultimul raport al fiecărei gazde | ultimul raport al fiecărei gazde | la ștergerea gazdei sau a spațiului de lucru |
 
 Setările spațiului de lucru (monitoare, panouri de control, canale, incidente) sunt păstrate cât timp există spațiul de lucru. La cererea proprietarului, spațiul de lucru și datele sale sunt șterse fără a aștepta aceste termene, sub rezerva documentelor de facturare.
+
+Când îți ștergi contul S33D, HYPHA șterge în condiții normale, în cel mult 25 de ore, contul tău și fiecare spațiu de lucru al cărui singur membru erai, împreună cu datele lui. Un spațiu de lucru partajat rămâne celorlalți membri: dacă erai singurul lui proprietar, devine proprietar administratorul cel mai vechi; cheile API pe care le-ai creat sunt șterse, iar adresa ta este înlocuită cu o mențiune neutră în incidente și în jurnalul de audit. Canalele de notificare rămân așa cum le-a configurat spațiul de lucru. Documentele de facturare sunt păstrate 10 ani, fără denumirea firmei, e-mailul de facturare sau codul de TVA.
 
 ## 4. Destinatari și persoane împuternicite
 

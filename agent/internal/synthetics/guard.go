@@ -2,12 +2,13 @@ package synthetics
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"net"
 	"net/netip"
 	"syscall"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Garde des sorties réseau (revue C2) : un test synthétique vient du serveur, et un membre de
@@ -31,12 +32,20 @@ func BlockedAddr(a netip.Addr) bool {
 }
 
 // ErrLinkLocal : adresse refusée (lien local, métadonnées du nuage).
-var ErrLinkLocal = errors.New("adresse de lien local refusée (métadonnées du nuage) ; synthetics.allow_link_local: true pour l'autoriser")
+var ErrLinkLocal = i18n.Errorf("adresse de lien local refusée (métadonnées du nuage) ; synthetics.allow_link_local: true pour l'autoriser")
 
 type refusedAddr struct{ addr string }
 
 func (e *refusedAddr) Error() string { return fmt.Sprintf("%s : %v", e.addr, ErrLinkLocal) }
 func (e *refusedAddr) Unwrap() error { return ErrLinkLocal }
+
+// errMsg rend le texte d'une erreur de sonde, traduisible quand il vient du paquet.
+func errMsg(err error) i18n.Msg {
+	if r, ok := err.(*refusedAddr); ok {
+		return i18n.F("%s : %s", r.addr, ErrLinkLocal)
+	}
+	return i18n.FromErr(err)
+}
 
 type linkLocalKey struct{}
 

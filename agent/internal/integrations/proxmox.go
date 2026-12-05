@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -54,7 +55,7 @@ func newProxmox(cfg config.ProxmoxConfig, d Deps) *Proxmox {
 		if cfg.CAFile != "" && !cfg.Insecure {
 			pool := x509.NewCertPool()
 			if pem, err := os.ReadFile(cfg.CAFile); err != nil || !pool.AppendCertsFromPEM(pem) {
-				initErr = fmt.Errorf("autorité de certification illisible : %s", cfg.CAFile)
+				initErr = i18n.Errorf("autorité de certification illisible : %s", cfg.CAFile)
 			}
 			tc.RootCAs = pool
 		}
@@ -77,9 +78,9 @@ func newProxmox(cfg config.ProxmoxConfig, d Deps) *Proxmox {
 			defer resp.Body.Close()
 			switch {
 			case resp.StatusCode == http.StatusUnauthorized:
-				return fmt.Errorf("jeton refusé (HTTP 401)")
+				return i18n.Errorf("jeton refusé (HTTP 401)")
 			case resp.StatusCode == http.StatusForbidden:
-				return fmt.Errorf("%s : accès refusé (HTTP 403), rôle PVEAuditor attendu", path)
+				return i18n.Errorf("%s : accès refusé (HTTP 403), rôle PVEAuditor attendu", path)
 			case resp.StatusCode != http.StatusOK:
 				return fmt.Errorf("%s : HTTP %d", path, resp.StatusCode)
 			}
@@ -118,7 +119,7 @@ func newProxmox(cfg config.ProxmoxConfig, d Deps) *Proxmox {
 	return p
 }
 
-var errNoPvesh = fmt.Errorf("pvesh introuvable")
+var errNoPvesh = i18n.Errorf("pvesh introuvable")
 
 func (p *Proxmox) name() string { return "proxmox" }
 
@@ -185,7 +186,7 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if silent, st := p.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{canConnect("proxmox", ts, false, model.Truncate(err.Error(), 300), tags())}, "erreur : " + err.Error()
+		return []model.Check{canConnect("proxmox", ts, false, i18n.FromErr(err).Truncate(300), tags())}, "erreur : " + err.Error()
 	}
 	p.det.ok()
 	cluster, quorate, hasCluster := "", 0.0, false
@@ -216,16 +217,16 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	base := []string{"proxmox_cluster", cluster}
 	var checks []model.Check
 	if hasCluster {
-		st, msg := model.CheckOK, fmt.Sprintf("grappe %s : quorum atteint (%d nœud(s) en ligne)", cluster, len(online))
+		st, msg := model.CheckOK, i18n.F("grappe %s : quorum atteint (%d nœud(s) en ligne)", cluster, len(online))
 		if quorate != 1 {
-			st, msg = model.CheckCrit, fmt.Sprintf("grappe %s : quorum perdu (%d nœud(s) en ligne), configuration en lecture seule", cluster, len(online))
+			st, msg = model.CheckCrit, i18n.F("grappe %s : quorum perdu (%d nœud(s) en ligne), configuration en lecture seule", cluster, len(online))
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "proxmox.cluster.quorum", Status: st, Message: msg, Tags: tags(base...)})
 	}
 	var res []pveItem
-	var problems []string
+	var problems []i18n.Msg
 	if err := p.get(ctx, "/cluster/resources", &res); err != nil {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	}
 	offline := map[string]bool{}
 	elapsed := now.Sub(p.prevAt).Seconds()
@@ -237,9 +238,9 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			nodes++
 			node := it.s("node")
 			kv := append(append([]string{}, base...), "proxmox_node", node)
-			st, msg := model.CheckOK, node+" en ligne"
+			st, msg := model.CheckOK, i18n.F("%s en ligne", node)
 			if it.s("status") != "online" {
-				st, msg = model.CheckCrit, node+" hors ligne"
+				st, msg = model.CheckCrit, i18n.F("%s hors ligne", node)
 				offline[node] = true
 			} else {
 				if c, ok := it.f("cpu"); ok {
@@ -269,16 +270,20 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			}
 			sto := it.s("storage")
 			kv := append(append([]string{}, base...), "proxmox_node", node, "proxmox_storage", sto)
-			st, msg := model.CheckOK, fmt.Sprintf("stockage %s de %s disponible", sto, node)
+			st, msg := model.CheckOK, i18n.F("stockage %s de %s disponible", sto, node)
 			if s := it.s("status"); s != "available" {
-				st, msg = model.CheckCrit, fmt.Sprintf("stockage %s de %s indisponible (%s)", sto, node, firstNonEmpty(s, "sans état"))
+				state := i18n.Raw(s)
+				if s == "" {
+					state = i18n.F("sans état")
+				}
+				st, msg = model.CheckCrit, i18n.F("stockage %s de %s indisponible (%s)", sto, node, state)
 			} else if d, ok := it.f("disk"); ok {
 				mx, _ := it.f("maxdisk")
 				if mx > 0 {
 					u := pct(d, mx)
 					b.Gauge("proxmox.storage.usage", "percent", u, kv...)
 					b.Gauge("proxmox.storage.available", "byte", mx-d, kv...)
-					msg += fmt.Sprintf(", occupé à %g %%", u)
+					msg = i18n.F("stockage %s de %s disponible, occupé à %g %%", sto, node, u)
 				}
 			}
 			checks = append(checks, model.Check{TS: ts, Name: "proxmox.storage", Status: st, Message: msg, Tags: tags(kv...)})
@@ -317,7 +322,7 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 				}
 			}
 			if ha := it.s("hastate"); ha != "" {
-				st, msg := model.CheckOK, fmt.Sprintf("%s %s (%s) : HA %s, %s", typ, vmid, name, ha, state)
+				st, msg := model.CheckOK, i18n.F("%s %s (%s) : HA %s, %s", typ, vmid, name, ha, state)
 				switch {
 				case ha == "error" || ha == "fence" || ha == "recovery":
 					st = model.CheckCrit
@@ -336,7 +341,7 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	b.Gauge("proxmox.nodes.online", "node", float64(len(online)), base...)
 
 	if err := p.tasks(ctx, ts, tags, base, &checks); err != nil {
-		problems = append(problems, "tâches : "+err.Error())
+		problems = append(problems, i18n.F("tâches : %s", err))
 	}
 	if p.version == "" || now.Sub(p.versionAt) >= time.Hour {
 		var ver struct {
@@ -346,11 +351,11 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			p.version, p.versionAt = ver.Version, now
 		}
 	}
-	conn := canConnect("proxmox", ts, true, fmt.Sprintf("Proxmox VE %s : %d nœud(s), %d invité(s) dont %d en marche",
+	conn := canConnect("proxmox", ts, true, i18n.F("Proxmox VE %s : %d nœud(s), %d invité(s) dont %d en marche",
 		firstNonEmpty(p.version, "?"), nodes, guests, running), tags(base...))
 	if len(problems) > 0 {
-		conn.Status, conn.Message = model.CheckWarn, conn.Message+" ; lecture partielle : "+model.Truncate(strings.Join(problems, " ; "), 300)
-		return append(checks, conn), "partiel : " + model.Truncate(problems[0], 200)
+		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.Message, i18n.Join(problems, " ; ").Truncate(300))
+		return append(checks, conn), "partiel : " + problems[0].Truncate(200).String()
 	}
 	return append(checks, conn), "ok"
 }
@@ -385,9 +390,9 @@ func (p *Proxmox) tasks(ctx context.Context, ts int64, tags model.TagFunc, base 
 		if strings.HasPrefix(status, "WARNINGS") {
 			alert = "warning"
 		}
-		title := fmt.Sprintf("tâche %s %s sur %s : %s", t.s("type"), t.s("id"), t.s("node"), status)
-		ev := model.Event{TS: int64(end) * 1000, Source: "proxmox", Type: "proxmox_task_" + t.s("type"), Title: model.Truncate(title, 200),
-			Text: model.Truncate(fmt.Sprintf("%s, lancée par %s", t.s("upid"), t.s("user")), 1000), AlertType: alert, Priority: "normal",
+		title := i18n.F("tâche %s %s sur %s : %s", t.s("type"), t.s("id"), t.s("node"), status)
+		ev := model.Event{TS: int64(end) * 1000, Source: "proxmox", Type: "proxmox_task_" + t.s("type"), Title: title.Truncate(200),
+			Text: i18n.F("%s, lancée par %s", t.s("upid"), t.s("user")).Truncate(1000), AlertType: alert, Priority: "normal",
 			AggregationKey: "proxmox:" + base[1] + ":" + t.s("upid")}
 		if tags != nil {
 			ev.Tags = tags(kv...)
@@ -410,12 +415,12 @@ func (p *Proxmox) tasks(ctx context.Context, ts int64, tags model.TagFunc, base 
 		t := last[n]
 		end, _ := t.f("endtime")
 		when := time.Unix(int64(end), 0).Format("02/01 15:04")
-		st, msg := model.CheckOK, fmt.Sprintf("dernière sauvegarde de %s réussie le %s", n, when)
+		st, msg := model.CheckOK, i18n.F("dernière sauvegarde de %s réussie le %s", n, when)
 		switch s := t.s("status"); {
 		case strings.HasPrefix(s, "WARNINGS"):
-			st, msg = model.CheckWarn, fmt.Sprintf("dernière sauvegarde de %s du %s avec avertissements (%s)", n, when, s)
+			st, msg = model.CheckWarn, i18n.F("dernière sauvegarde de %s du %s avec avertissements (%s)", n, when, s)
 		case s != "OK":
-			st, msg = model.CheckCrit, fmt.Sprintf("dernière sauvegarde de %s du %s en échec : %s", n, when, model.Truncate(s, 200))
+			st, msg = model.CheckCrit, i18n.F("dernière sauvegarde de %s du %s en échec : %s", n, when, model.Truncate(s, 200))
 		}
 		*checks = append(*checks, model.Check{TS: ts, Name: "proxmox.backup", Status: st, Message: msg,
 			Tags: tags(append(append([]string{}, base...), "proxmox_node", n)...)})

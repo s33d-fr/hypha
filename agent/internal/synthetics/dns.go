@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"golang.org/x/net/dns/dnsmessage"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Types admis (mêmes que le serveur).
@@ -28,13 +30,13 @@ func probeDNS(ctx context.Context, target string, cfg map[string]any) Result {
 	rtype := strings.ToUpper(cfgString(cfg, "record_type", "A"))
 	qt, ok := dnsTypes[rtype]
 	if !ok {
-		return Result{Error: "erreur DNS : type " + rtype + " non pris en charge"}
+		return Result{Error: i18n.F("erreur DNS : type %s non pris en charge", rtype)}
 	}
 	ns := cfgString(cfg, "nameserver", "")
 	if ns == "" {
 		list := systemNameservers()
 		if len(list) == 0 {
-			return Result{Error: "erreur DNS : aucun serveur DNS système"}
+			return Result{Error: i18n.F("erreur DNS : aucun serveur DNS système")}
 		}
 		ns = list[0]
 		// Résolveur du système (169.254.169.254 sur Google Cloud, 169.254.169.253 sur AWS) : choisi
@@ -47,15 +49,15 @@ func probeDNS(ctx context.Context, target string, cfg map[string]any) Result {
 	latency := time.Since(t0)
 	switch {
 	case err != nil && errors.Is(err, errDNSTimeout):
-		return Result{Error: fmt.Sprintf("délai dépassé (%g s)", timeout.Seconds())}
+		return Result{Error: i18n.F("délai dépassé (%g s)", timeout.Seconds())}
 	case err != nil:
-		return Result{Error: "erreur DNS : " + err.Error()}
+		return Result{Error: i18n.F("erreur DNS : %s", errMsg(err))}
 	case rcode == dnsmessage.RCodeNameError:
-		return Result{LatencyMS: ptrMS(latency), Error: "NXDOMAIN : nom inexistant"}
+		return Result{LatencyMS: ptrMS(latency), Error: i18n.F("NXDOMAIN : nom inexistant")}
 	case rcode != dnsmessage.RCodeSuccess:
-		return Result{LatencyMS: ptrMS(latency), Error: "erreur DNS : " + strings.TrimPrefix(rcode.String(), "RCode")}
+		return Result{LatencyMS: ptrMS(latency), Error: i18n.F("erreur DNS : %s", strings.TrimPrefix(rcode.String(), "RCode"))}
 	case len(records) == 0:
-		return Result{LatencyMS: ptrMS(latency), Error: "aucun enregistrement " + rtype}
+		return Result{LatencyMS: ptrMS(latency), Error: i18n.F("aucun enregistrement %s", rtype)}
 	}
 	if len(records) > 50 {
 		records = records[:50]
@@ -70,7 +72,7 @@ func probeDNS(ctx context.Context, target string, cfg map[string]any) Result {
 			}
 		}
 		if !found {
-			return Result{LatencyMS: ptrMS(latency), Error: fmt.Sprintf("« %s » absent des réponses", expect), Details: details}
+			return Result{LatencyMS: ptrMS(latency), Error: i18n.F("« %s » absent des réponses", expect), Details: details}
 		}
 	}
 	return Result{OK: true, LatencyMS: ptrMS(latency), Details: details}
@@ -82,7 +84,7 @@ var errDNSTimeout = errors.New("délai dépassé")
 func dnsQuery(ctx context.Context, ns, name string, qt dnsmessage.Type, timeout time.Duration) ([]string, uint32, dnsmessage.RCode, error) {
 	n, err := dnsmessage.NewName(name)
 	if err != nil {
-		return nil, 0, 0, fmt.Errorf("nom invalide : %v", err)
+		return nil, 0, 0, i18n.Errorf("nom invalide : %v", err)
 	}
 	id := uint16(rand.IntN(1 << 16))
 	b := dnsmessage.NewBuilder(nil, dnsmessage.Header{ID: id, RecursionDesired: true})
@@ -114,10 +116,10 @@ func dnsQuery(ctx context.Context, ns, name string, qt dnsmessage.Type, timeout 
 		}
 	}
 	if err != nil {
-		return nil, 0, 0, fmt.Errorf("réponse illisible : %v", err)
+		return nil, 0, 0, i18n.Errorf("réponse illisible : %v", err)
 	}
 	if h.ID != id {
-		return nil, 0, 0, errors.New("réponse d'une autre requête")
+		return nil, 0, 0, i18n.Errorf("réponse d'une autre requête")
 	}
 	if err := p.SkipAllQuestions(); err != nil {
 		return nil, 0, 0, err
@@ -130,7 +132,7 @@ func dnsQuery(ctx context.Context, ns, name string, qt dnsmessage.Type, timeout 
 			break
 		}
 		if err != nil {
-			return nil, 0, 0, fmt.Errorf("réponse illisible : %v", err)
+			return nil, 0, 0, i18n.Errorf("réponse illisible : %v", err)
 		}
 		if rr.Header.Type != qt {
 			continue // chaîne de CNAME : seules les réponses du type demandé comptent

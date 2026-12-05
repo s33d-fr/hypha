@@ -40,7 +40,7 @@ Windowson, rendszergazdaként indított PowerShellben:
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-Részletek rendszerenként: [Linux](/hu/docs/agent-linux/), [Windows](/hu/docs/agent-windows/), [Docker](/hu/docs/agent-docker/), [Kubernetes](/hu/docs/kubernetes/).
+Részletek rendszerenként: [Linux](/hu/docs/agent-linux/), [Windows](/hu/docs/agent-windows/), [macOS](/hu/docs/agent-macos/), [Docker](/hu/docs/agent-docker/), [Kubernetes](/hu/docs/kubernetes/).
 
 ## 3. Nézd meg az adataidat
 

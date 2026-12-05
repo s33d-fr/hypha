@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -72,7 +73,7 @@ func memcachedStats(ctx context.Context, address string) (map[string]string, err
 	if err := sc.Err(); err != nil {
 		return nil, err
 	}
-	return nil, fmt.Errorf("réponse incomplète (END absent)")
+	return nil, i18n.Errorf("réponse incomplète (END absent)")
 }
 
 func (m *Memcached) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder, tags model.TagFunc) ([]model.Check, string) {
@@ -86,7 +87,7 @@ func (m *Memcached) collect(ctx context.Context, now time.Time, b *model.SeriesB
 		if silent, s := m.det.failed(err.Error()); silent {
 			return nil, s
 		}
-		return []model.Check{{TS: ts, Name: "memcached.can_connect", Status: model.CheckCrit, Message: err.Error(), Tags: tags(kv...)}},
+		return []model.Check{{TS: ts, Name: "memcached.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)}},
 			"erreur : " + err.Error()
 	}
 	m.det.ok()
@@ -130,5 +131,5 @@ func (m *Memcached) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	}
 	m.prev = cur
 	return []model.Check{{TS: ts, Name: "memcached.can_connect", Status: model.CheckOK,
-		Message: "Memcached " + st["version"] + " joignable", Tags: tags(kv...)}}, "ok"
+		Message: i18n.F("Memcached %s joignable", st["version"]), Tags: tags(kv...)}}, "ok"
 }

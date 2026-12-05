@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /it/privacy/
 title: Informativa sulla privacy di HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: Come S33D tratta i dati personali nel servizio HYPHA: dati dell’account e di fatturazione, dati di monitoraggio dei clienti, periodi di conservazione, responsabili del trattamento, hosting in Francia, diritti degli interessati.
-lead: "HYPHA è ospitato da S33D sulla propria infrastruttura, in Francia. Questa pagina indica quali dati trattiamo, perché, per quanto tempo, con chi e come esercitare i tuoi diritti. Versione del 19 novembre 2026. Questa traduzione italiana è fornita per comodità; fa fede la versione francese."
+lead: "HYPHA è ospitato da S33D sulla propria infrastruttura, in Francia. Questa pagina indica quali dati trattiamo, perché, per quanto tempo, con chi e come esercitare i tuoi diritti. Versione del 4 dicembre 2026. Questa traduzione italiana è fornita per comodità; fa fede la versione francese."
 ---
 > Traduzione fornita per comodità. Fa fede soltanto la versione francese.
 
@@ -26,10 +26,10 @@ In self-hosting (formula Libre), S33D non riceve alcun dato: tutto resta sul ser
 
 | Dati | Finalità | Base giuridica | Conservazione |
 |---|---|---|---|
-| Account: identificatore, indirizzo email, nome, data dell’ultimo accesso | creare e proteggere l’accesso, collegarlo ai workspace | esecuzione del contratto | finché l’account esiste; cancellazione su richiesta |
-| Workspace: appartenenza, ruolo, inviti | gestire i diritti all’interno di un workspace | esecuzione del contratto | finché il workspace esiste |
+| Account: identificatore, indirizzo email, nome, data dell’ultimo accesso | creare e proteggere l’accesso, collegarlo ai workspace | esecuzione del contratto | finché l’account esiste; cancellazione su richiesta, oppure entro 25 ore dall’eliminazione del tuo account S33D |
+| Workspace: appartenenza, ruolo, inviti | gestire i diritti all’interno di un workspace | esecuzione del contratto | finché il workspace esiste; la tua appartenenza termina con il tuo account |
 | Sessione: cookie `hypha_session`, indirizzo IP e browser della sessione | mantenerti connesso | esecuzione del contratto | 7 giorni |
-| Registro di audit: autore, azione, oggetto, data, indirizzo IP | sicurezza, prova delle modifiche | legittimo interesse | 13 mesi |
+| Registro di audit: autore, azione, oggetto, data, indirizzo IP, browser | sicurezza, prova delle modifiche | legittimo interesse | 13 mesi; le tue voci perdono il tuo nome, il tuo indirizzo IP e il tuo browser quando elimini il tuo account |
 | Fatturazione: ragione sociale, email di fatturazione, paese, partita IVA, abbonamento, consumi, fatture | fatturare le formule a pagamento | esecuzione del contratto, obbligo di legge | 10 anni per le scritture contabili |
 | Scambi con il supporto | rispondere alle richieste | esecuzione del contratto, legittimo interesse | 3 anni dopo l’ultimo scambio |
 | Log tecnici del server: indirizzo IP, data, pagina richiesta, browser | sicurezza e corretto funzionamento del servizio | legittimo interesse, obbligo di legge | 1 anno al massimo |
@@ -67,6 +67,8 @@ Il periodo di visualizzazione dipende dalla formula; i dati vengono poi cancella
 | Inventario hardware e software | ultimo rapporto di ogni host | ultimo rapporto di ogni host | alla cancellazione dell’host o del workspace |
 
 Le impostazioni del workspace (monitor, dashboard, canali, incidenti) sono conservate finché il workspace esiste. Su richiesta del proprietario, il workspace e i suoi dati vengono cancellati senza attendere queste scadenze, fatte salve le scritture di fatturazione.
+
+Quando elimini il tuo account S33D, HYPHA cancella entro 25 ore in condizioni normali il tuo account e ogni workspace di cui eri l’unico membro, con i suoi dati. Un workspace condiviso resta ai suoi altri membri: se ne eri l’unico owner, l’admin più anziano diventa owner; le chiavi API che hai creato vengono eliminate e il tuo indirizzo è sostituito da una menzione neutra negli incidenti e nel registro di audit. I canali di notifica restano come li ha configurati il workspace. I documenti di fatturazione sono conservati 10 anni, senza ragione sociale, e-mail di fatturazione né partita IVA.
 
 ## 4. Destinatari e responsabili del trattamento
 

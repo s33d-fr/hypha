@@ -5,7 +5,7 @@ title: Reference konfigurace agenta
 nav: Konfigurace agenta
 section: Instalace agenta
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Všechny klíče hypha.yaml a conf.d: klíč, server, štítky, záznamy, procesy, síť, kontroly, integrace, SNMP, akce, aktualizace."
 lead: Jeden hlavní soubor, doplňky v conf.d a příkaz, který před restartem zkontroluje vše.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

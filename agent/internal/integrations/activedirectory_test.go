@@ -89,8 +89,8 @@ func TestActiveDirectory(t *testing.T) {
 		t.Fatalf("état %q", st)
 	}
 	got := checkMap(checks, "windows_service")
-	if c := got["active_directory.can_connect/"]; c.Status != model.CheckOK || !strings.Contains(c.Message, "contrôleur du domaine essai.local (forêt essai.local, niveau Windows2025Domain)") ||
-		!strings.Contains(c.Message, "rôles FSMO : PDCEmulator, RIDMaster, InfrastructureMaster, SchemaMaster, DomainNamingMaster") {
+	if c := got["active_directory.can_connect/"]; c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "contrôleur du domaine essai.local (forêt essai.local, niveau Windows2025Domain)") ||
+		!strings.Contains(c.Message.String(), "rôles FSMO : PDCEmulator, RIDMaster, InfrastructureMaster, SchemaMaster, DomainNamingMaster") {
 		t.Fatalf("can_connect : %+v", c)
 	}
 	if _, ok := got["active_directory.service/IsmServ"]; ok || got["active_directory.service/Netlogon"].Status != model.CheckOK || len(checks) != 8+3 {
@@ -99,7 +99,7 @@ func TestActiveDirectory(t *testing.T) {
 	if c := got["active_directory.sysvol/"]; c.Status != model.CheckOK || c.Tags["ad_domain"] != "essai.local" {
 		t.Fatalf("sysvol : %+v", c)
 	}
-	if c := got["active_directory.replication/"]; c.Status != model.CheckOK || !strings.Contains(c.Message, "contrôleur unique") {
+	if c := got["active_directory.replication/"]; c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "contrôleur unique") {
 		t.Fatalf("réplication : %+v", c)
 	}
 	series := seriesByKey(b)
@@ -122,7 +122,7 @@ func TestActiveDirectory(t *testing.T) {
 	checks, _ = a.collect(context.Background(), now.Add(time.Minute), model.NewSeriesBuilder(0, testTags), testTags)
 	got = checkMap(checks, "windows_service")
 	if got["active_directory.service/Netlogon"].Status != model.CheckCrit || got["active_directory.service/NTDS"].Status != model.CheckCrit ||
-		got["active_directory.can_connect/"].Status != model.CheckCrit || !strings.Contains(got["active_directory.can_connect/"].Message, "NTDS arrêté") {
+		got["active_directory.can_connect/"].Status != model.CheckCrit || !strings.Contains((got["active_directory.can_connect/"].Message).String(), "NTDS arrêté") {
 		t.Fatalf("pannes : %+v", got)
 	}
 }
@@ -144,7 +144,7 @@ func TestActiveDirectoryReplication(t *testing.T) {
 			t.Errorf("%s : %+v, attendu %d", k, c, want)
 		}
 	}
-	if !strings.Contains(rep["DC2/corp.exemple"].Message, "4 échec(s) de suite (code 1722)") || !strings.Contains(rep["DC4/corp.exemple"].Message, "jamais répliqué") {
+	if !strings.Contains((rep["DC2/corp.exemple"].Message).String(), "4 échec(s) de suite (code 1722)") || !strings.Contains((rep["DC4/corp.exemple"].Message).String(), "jamais répliqué") {
 		t.Fatalf("messages : %+v", rep)
 	}
 	series := seriesByKey(b, "ad_partner", "ad_partition")
@@ -153,7 +153,7 @@ func TestActiveDirectoryReplication(t *testing.T) {
 		t.Fatalf("mesures : %v", series)
 	}
 	sysvol := checkMap(checks, "")["active_directory.sysvol/"]
-	if sysvol.Status != model.CheckCrit || !strings.Contains(sysvol.Message, "NETLOGON absent") {
+	if sysvol.Status != model.CheckCrit || !strings.Contains(sysvol.Message.String(), "NETLOGON absent") {
 		t.Fatalf("sysvol : %+v", sysvol)
 	}
 	if partnerName("CN=NTDS Settings,CN=DC9,CN=Servers") != "DC9" || partitionName("DC=a,DC=b") != "a.b" || partitionName("CN=Schema,CN=Configuration,DC=a") != "Schema" {
@@ -167,7 +167,7 @@ func TestActiveDirectoryDegraded(t *testing.T) {
 	a := newActiveDirectory(config.ActiveDirectoryConfig{Enabled: "auto"}, f.deps())
 	checks, st := a.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
 	got := checkMap(checks, "")
-	if got["active_directory.replication/"].Status != model.CheckUnknown || !strings.Contains(got["active_directory.replication/"].Message, "ADWS") ||
+	if got["active_directory.replication/"].Status != model.CheckUnknown || !strings.Contains((got["active_directory.replication/"].Message).String(), "ADWS") ||
 		got["active_directory.sysvol/"].Status != model.CheckOK || got["active_directory.can_connect/"].Status != model.CheckOK || st != "ok" {
 		t.Fatalf("ADWS arrêté : %+v %q", got, st)
 	}

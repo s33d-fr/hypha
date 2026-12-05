@@ -5,7 +5,7 @@ title: 监控器与模板
 nav: 监控器
 section: 告警与处置
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: HYPHA 的监控器类型（指标、主机、检查、日志、APM、拨测、异常、预测、离群、组合、变化、事件、进程、错误、SLO）、其阈值、选项和模板目录。
 lead: 监控器每分钟评估一次数据并改变状态。可以从目录模板开始（共 90 多个），也可以在实时预览下自行编写。
 ---
@@ -28,7 +28,7 @@ lead: 监控器每分钟评估一次数据并改变状态。可以从目录模�
 |---|---|
 | `metric` | 窗口期内的指标查询（平均值、最大值、最小值、总和、最新值） |
 | `host` | Agent 在设定的延迟内未发送任何数据的主机 |
-| `service_check` | 某个检查最近的最差状态（`systemd.unit`、`windows.service`、`tls.cert.expiry` 等） |
+| `service_check` | 某个检查最近的最差状态（`systemd.unit`、`windows.service`、`launchd.job`、`tls.cert.expiry` 等） |
 | `log` | 窗口期内某次检索的日志行数，可按字段或属性分组 |
 | `apm` | 服务的错误率、p95 延迟或吞吐量 |
 | `synthetic` | 某个拨测连续失败 N 次 |
@@ -74,7 +74,7 @@ lead: 监控器每分钟评估一次数据并改变状态。可以从目录模�
 | 系列 | 示例 |
 |---|---|
 | 系统 | CPU 或内存饱和、磁盘 I/O 等待、磁盘即将占满、48 小时内磁盘占满、inode、交换分区、负载异常、主机未上报、需要重启 |
-| 服务 | systemd 单元失败、Windows 服务停止、Supervisor 程序失败 |
+| 服务 | systemd 单元失败、Windows 服务停止、launchd 守护进程停止、Supervisor 程序失败 |
 | 安全 | 证书即将过期、待安装的安全更新、SSH 暴力破解攻击、SSH 不可达、Wazuh 守护进程停止、Wazuh Agent 断开、Suricata 沉默、Suricata 丢包、Suricata 严重程度 1 的告警 |
 | 应用 | HTTP 5xx 错误、p95 延迟、新的应用错误 |
 | 数据库、消息队列、搜索 | PostgreSQL、MySQL、Redis、Memcached、MongoDB、RabbitMQ、OpenSearch、PgBouncer、ProxySQL、ClickHouse、CouchDB、Couchbase |

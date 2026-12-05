@@ -5,7 +5,7 @@ title: Referencia de configuración del agente
 nav: Configuración del agente
 section: Instalar el agente
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Todas las claves de hypha.yaml y conf.d: clave, servidor, etiquetas, registros, procesos, red, comprobaciones, integraciones, SNMP, acciones, actualizaciones."
 lead: Un archivo principal, ampliaciones en conf.d y un comando que lo comprueba todo antes de reiniciar.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

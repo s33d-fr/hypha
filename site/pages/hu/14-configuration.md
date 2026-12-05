@@ -5,7 +5,7 @@ title: Az ügynök konfigurációs referenciája
 nav: Az ügynök konfigurációja
 section: Az ügynök telepítése
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: A hypha.yaml és a conf.d minden kulcsa: kulcs, szerver, címkék, naplók, folyamatok, hálózat, ellenőrzések, integrációk, SNMP, műveletek, frissítések.
 lead: Egy fő fájl, kiegészítések a conf.d mappában, és egy parancs, amely újraindítás előtt mindent ellenőriz.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

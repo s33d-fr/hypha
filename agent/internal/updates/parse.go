@@ -3,9 +3,9 @@ package updates
 import (
 	"bufio"
 	"encoding/json"
-	"fmt"
 	"strings"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -106,7 +106,7 @@ func countSecurity(list []model.PendingUpdate) int {
 func parseRecommendedUpdates(out []byte) ([]model.PendingUpdate, error) {
 	var raw []map[string]any
 	if err := json.Unmarshal(out, &raw); err != nil {
-		return nil, fmt.Errorf("mises à jour recommandées illisibles : %w", err)
+		return nil, i18n.Errorf("mises à jour recommandées illisibles : %w", err)
 	}
 	list := make([]model.PendingUpdate, 0, len(raw))
 	for _, u := range raw {

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -131,7 +132,8 @@ func (w *launchdWatcher) collect(ctx context.Context, now time.Time, tags model.
 			delete(w.misses, l)
 		}
 		monitored := isMonitored[l]
-		state, st, msg, ok := jobState(j, loaded, keep[l], monitored, w.misses[l])
+		state, st, _, ok := jobState(j, loaded, keep[l], monitored, w.misses[l])
+		msg := jobText(state, j)
 		if !monitored && keep[l] && state == "stopped" {
 			failedNow[l] = true
 		}
@@ -141,9 +143,9 @@ func (w *launchdWatcher) collect(ctx context.Context, now time.Time, tags model.
 			}
 			// Retour d'un démon signalé : un relevé OK, puis plus rien.
 			if j.PID > 0 {
-				state, st, msg, ok = "running", model.CheckOK, "en marche", true
+				state, st, msg, ok = "running", model.CheckOK, i18n.F("en marche"), true
 			} else {
-				state, st, msg, ok = "gone", model.CheckOK, "plus attendu en marche (déchargé ou KeepAlive retiré)", true
+				state, st, msg, ok = "gone", model.CheckOK, i18n.F("plus attendu en marche (déchargé ou KeepAlive retiré)"), true
 			}
 		}
 		if !ok {
@@ -181,9 +183,31 @@ func (w *launchdWatcher) checkOne(ctx context.Context, now time.Time, label stri
 		return nil
 	}
 	j, loaded := parseLaunchctlList(out)[label]
-	_, st, msg, ok := jobState(j, loaded, false, true, 0)
+	state, st, _, ok := jobState(j, loaded, false, true, 0)
 	if !ok {
 		return nil
 	}
-	return []model.Check{{TS: model.Ms(now), Name: "launchd.job", Status: st, Message: msg, Tags: tags("launchd_job", label)}}
+	return []model.Check{{TS: model.Ms(now), Name: "launchd.job", Status: st, Message: jobText(state, j), Tags: tags("launchd_job", label)}}
+}
+
+// jobText est le texte du contrôle pour l'état rendu par jobState (mêmes mots, sous forme traduisible).
+func jobText(state string, j launchJob) i18n.Msg {
+	switch state {
+	case "absent":
+		return i18n.F("non chargé dans launchd")
+	case "running":
+		return i18n.F("en marche (pid %d)", j.PID)
+	case "stopped":
+		return i18n.F("arrêté alors que KeepAlive le veut en marche (dernière sortie : %s)", exitMsg(j.Status))
+	case "failed":
+		return i18n.F("dernière exécution en erreur (%s)", exitMsg(j.Status))
+	}
+	return i18n.F("au repos, dernière exécution sans erreur")
+}
+
+func exitMsg(status int) i18n.Msg {
+	if status < 0 {
+		return i18n.F("signal %d", -status)
+	}
+	return i18n.F("code %d", status)
 }

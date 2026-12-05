@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/xml"
-	"fmt"
 	"io"
 	"net/http"
 	"os"
@@ -15,6 +14,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -62,9 +62,9 @@ func (s *Supervisord) client() (*httpProbe, error) {
 		}
 	}
 	if s.cfg.Socket != "" {
-		return nil, fmt.Errorf("socket %s absente", s.cfg.Socket)
+		return nil, i18n.Errorf("socket %s absente", s.cfg.Socket)
 	}
-	return nil, fmt.Errorf("aucune socket de Supervisor trouvée")
+	return nil, i18n.Errorf("aucune socket de Supervisor trouvée")
 }
 
 // ── XML-RPC réduit : appel sans paramètre, réponse en valeurs Go ─────────────────────────
@@ -134,17 +134,17 @@ func xmlrpcCall(ctx context.Context, h *httpProbe, method string) (any, error) {
 	}
 	var resp xrNode
 	if err := xml.NewDecoder(io.LimitReader(bytes.NewReader(data), 16<<20)).Decode(&resp); err != nil {
-		return nil, fmt.Errorf("%s : réponse XML-RPC illisible", method)
+		return nil, i18n.Errorf("%s : réponse XML-RPC illisible", method)
 	}
 	for _, n := range resp.Nodes {
 		switch n.XMLName.Local {
 		case "fault":
 			if len(n.Nodes) > 0 {
 				if f, ok := xrDecode(n.Nodes[0]).(map[string]any); ok {
-					return nil, fmt.Errorf("%s : faute %v (%v)", method, f["faultCode"], f["faultString"])
+					return nil, i18n.Errorf("%s : faute %v (%v)", method, f["faultCode"], f["faultString"])
 				}
 			}
-			return nil, fmt.Errorf("%s : faute XML-RPC", method)
+			return nil, i18n.Errorf("%s : faute XML-RPC", method)
 		case "params":
 			for _, p := range n.Nodes {
 				for _, v := range p.Nodes {
@@ -153,7 +153,7 @@ func xmlrpcCall(ctx context.Context, h *httpProbe, method string) (any, error) {
 			}
 		}
 	}
-	return nil, fmt.Errorf("%s : réponse XML-RPC vide", method)
+	return nil, i18n.Errorf("%s : réponse XML-RPC vide", method)
 }
 
 var supervisordStatus = map[string]int{
@@ -173,7 +173,7 @@ func (s *Supervisord) collect(ctx context.Context, now time.Time, b *model.Serie
 	}
 	list, ok := raw.([]any)
 	if err == nil && !ok {
-		err = fmt.Errorf("supervisor.getAllProcessInfo : réponse inattendue")
+		err = i18n.Errorf("supervisor.getAllProcessInfo : réponse inattendue")
 	}
 	if err != nil {
 		return s.fail(ts, tags, err)
@@ -229,14 +229,14 @@ func (s *Supervisord) collect(ctx context.Context, now time.Time, b *model.Serie
 			msg += " (" + e + ")"
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "supervisord.process.status", Status: st,
-			Message: model.Truncate(msg, 300), Tags: tags(kv...)})
+			Message: i18n.Raw(model.Truncate(msg, 300)), Tags: tags(kv...)})
 	}
 	for st, n := range byState {
 		b.Gauge("supervisord.process.count", "process", n, s.kvs("status", strings.ToLower(st))...)
 	}
-	msg := fmt.Sprintf("%d programme(s) suivi(s)", len(procs))
+	msg := i18n.F("%d programme(s) suivi(s)", len(procs))
 	if version != "" {
-		msg = "Supervisor " + version + " joignable, " + msg
+		msg = i18n.F("Supervisor %s joignable, %d programme(s) suivi(s)", version, len(procs))
 	}
 	checks = append(checks, s.okCheck(ts, tags, msg))
 	return checks, "ok"

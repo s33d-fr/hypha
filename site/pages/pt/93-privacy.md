@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /pt/privacy/
 title: Política de privacidade do HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Como a S33D trata os dados pessoais no serviço HYPHA: dados de conta e de faturação, dados de monitorização dos clientes, períodos de retenção, subcontratantes, alojamento em França, direitos dos titulares."
-lead: O HYPHA é alojado pela S33D na sua própria infraestrutura, em França. Esta página diz que dados tratamos, porquê, durante quanto tempo, com quem e como exercer os seus direitos. Versão de 19 de novembro de 2026. Esta tradução portuguesa é fornecida para sua conveniência; a versão francesa faz fé.
+lead: O HYPHA é alojado pela S33D na sua própria infraestrutura, em França. Esta página diz que dados tratamos, porquê, durante quanto tempo, com quem e como exercer os seus direitos. Versão de 4 de dezembro de 2026. Esta tradução portuguesa é fornecida para sua conveniência; a versão francesa faz fé.
 ---
 > Tradução fornecida para sua conveniência. Só a versão francesa faz fé.
 
@@ -26,10 +26,10 @@ Em alojamento próprio (fórmula Libre), a S33D não recebe nenhum dado: tudo fi
 
 | Dados | Finalidade | Fundamento jurídico | Retenção |
 |---|---|---|---|
-| Conta: identificador, endereço de correio eletrónico, nome, data do último início de sessão | criar e proteger o acesso, associar a espaços de trabalho | execução do contrato | enquanto a conta existir; apagamento a pedido |
-| Espaços de trabalho: pertença, função, convites | gerir os direitos dentro de um espaço de trabalho | execução do contrato | enquanto o espaço de trabalho existir |
+| Conta: identificador, endereço de correio eletrónico, nome, data do último início de sessão | criar e proteger o acesso, associar a espaços de trabalho | execução do contrato | enquanto a conta existir; apagamento a pedido, ou no prazo de 25 horas após a eliminação da sua conta S33D |
+| Espaços de trabalho: pertença, função, convites | gerir os direitos dentro de um espaço de trabalho | execução do contrato | enquanto o espaço de trabalho existir; a sua participação termina com a sua conta |
 | Sessão: cookie `hypha_session`, endereço IP e navegador da sessão | manter a sessão iniciada | execução do contrato | 7 dias |
-| Registo de auditoria: autor, ação, objeto, data, endereço IP | segurança, prova das alterações | interesse legítimo | 13 meses |
+| Registo de auditoria: autor, ação, objeto, data, endereço IP, navegador | segurança, prova das alterações | interesse legítimo | 13 meses; os seus registos perdem o seu nome, endereço IP e navegador quando elimina a sua conta |
 | Faturação: denominação social, correio eletrónico de faturação, país, número de IVA, subscrição, consumo, faturas | faturar as fórmulas pagas | execução do contrato, obrigação legal | 10 anos para os documentos contabilísticos |
 | Trocas com o suporte | responder aos pedidos | execução do contrato, interesse legítimo | 3 anos após a última troca |
 | Registos técnicos do servidor: endereço IP, data, página pedida, navegador | segurança e bom funcionamento do serviço | interesse legítimo, obrigação legal | 1 ano no máximo |
@@ -67,6 +67,8 @@ O período de consulta depende da fórmula; os dados são depois apagados quando
 | Inventário de hardware e de software | último relatório de cada anfitrião | último relatório de cada anfitrião | quando o anfitrião ou o espaço de trabalho é eliminado |
 
 As definições do espaço de trabalho (monitores, painéis, canais, incidentes) são conservadas enquanto o espaço de trabalho existir. A pedido do proprietário, o espaço de trabalho e os seus dados são apagados sem esperar por estes prazos, sob reserva dos documentos de faturação.
+
+Quando elimina a sua conta S33D, o HYPHA apaga, no prazo de 25 horas em condições normais, a sua conta e cada espaço de trabalho do qual era o único membro, com os respetivos dados. Um espaço de trabalho partilhado fica para os seus outros membros: se era o seu único proprietário, o administrador mais antigo passa a sê-lo; as chaves de API que criou são eliminadas e o seu endereço é substituído por uma menção neutra nos incidentes e no registo de auditoria. Os canais de notificação ficam como o espaço de trabalho os configurou. Os documentos de faturação são conservados durante 10 anos, sem denominação social, e-mail de faturação nem número de IVA.
 
 ## 4. Destinatários e subcontratantes
 

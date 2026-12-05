@@ -82,7 +82,7 @@ Domain: 'essai'
 		"libvirt.can_connect/":      {model.CheckOK, "4 domaine(s), 1 en marche, 2 pool(s)"},
 	} {
 		c, ok := got[key]
-		if !ok || c.Status != want.st || !strings.Contains(c.Message, want.text) {
+		if !ok || c.Status != want.st || !strings.Contains(c.Message.String(), want.text) {
 			t.Fatalf("%s : %+v (attendu %d %q)", key, c, want.st, want.text)
 		}
 	}

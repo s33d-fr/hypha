@@ -2,13 +2,13 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"sort"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -71,7 +71,7 @@ func (n *Nexus) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	ts := model.Ms(now)
 	_, code, err := n.http.do(ctx, http.MethodGet, "/service/rest/v1/status", nil, nil)
 	if err == nil && code != http.StatusOK {
-		err = fmt.Errorf("/service/rest/v1/status : HTTP %d (Nexus indisponible)", code)
+		err = i18n.Errorf("/service/rest/v1/status : HTTP %d (Nexus indisponible)", code)
 	}
 	if err != nil {
 		return n.fail(ts, tags, err)
@@ -82,9 +82,9 @@ func (n *Nexus) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	var errs []string
 	// Écriture : 200 lecture-écriture, 503 lecture seule (ou base indisponible).
 	if _, code, err := n.http.do(ctx, http.MethodGet, "/service/rest/v1/status/writable", nil, nil); err == nil {
-		st, msg, v := model.CheckOK, "écriture possible", 1.0
+		st, msg, v := model.CheckOK, i18n.F("écriture possible"), 1.0
 		if code != http.StatusOK {
-			st, msg, v = model.CheckCrit, fmt.Sprintf("Nexus en lecture seule ou base indisponible (HTTP %d)", code), 0
+			st, msg, v = model.CheckCrit, i18n.F("Nexus en lecture seule ou base indisponible (HTTP %d)", code), 0
 		}
 		b.Gauge("nexus.writable", "", v, kv...)
 		checks = append(checks, model.Check{TS: ts, Name: "nexus.writable", Status: st, Message: msg, Tags: tags(kv...)})
@@ -115,11 +115,11 @@ func (n *Nexus) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 				}
 				b.Gauge("nexus.health_check", "", v, append(append([]string{}, kv...), "check", k)...)
 			}
-			st, msg := model.CheckOK, fmt.Sprintf("%d contrôles de santé au vert", len(health))
+			st, msg := model.CheckOK, i18n.F("%d contrôles de santé au vert", len(health))
 			if len(bad) > 0 {
-				st, msg = model.CheckWarn, "en défaut : "+strings.Join(bad, " ; ")
+				st, msg = model.CheckWarn, i18n.F("en défaut : %s", i18n.Join(i18n.Strings(bad), " ; "))
 			}
-			checks = append(checks, model.Check{TS: ts, Name: "nexus.health", Status: st, Message: model.Truncate(msg, 500), Tags: tags(kv...)})
+			checks = append(checks, model.Check{TS: ts, Name: "nexus.health", Status: st, Message: msg.Truncate(500), Tags: tags(kv...)})
 		} else {
 			errs = append(errs, err.Error())
 		}
@@ -179,7 +179,7 @@ func (n *Nexus) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 			errs = append(errs, err.Error())
 		}
 	}
-	checks = append(checks, n.okCheck(ts, tags, "Nexus disponible"))
+	checks = append(checks, n.okCheck(ts, tags, i18n.F("Nexus disponible")))
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")
 	}

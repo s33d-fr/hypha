@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/csv"
-	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -16,6 +15,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -141,7 +141,7 @@ func parseHAProxyStat(data []byte) ([]hapRow, error) {
 	r.LazyQuotes = true
 	header, err := r.Read()
 	if err != nil {
-		return nil, fmt.Errorf("sortie de show stat illisible : %w", err)
+		return nil, i18n.Errorf("sortie de show stat illisible : %w", err)
 	}
 	col := map[string]int{}
 	for i, name := range header {
@@ -149,7 +149,7 @@ func parseHAProxyStat(data []byte) ([]hapRow, error) {
 	}
 	for _, need := range []string{"pxname", "svname", "type", "scur", "bin", "bout", "status"} {
 		if _, ok := col[need]; !ok {
-			return nil, errors.New("sortie de show stat inattendue : colonne " + need + " absente")
+			return nil, i18n.Errorf("sortie de show stat inattendue : colonne %s absente", need)
 		}
 	}
 	var rows []hapRow
@@ -269,7 +269,7 @@ func hapSeries(b *model.SeriesBuilder, now time.Time, rows []hapRow, prev map[st
 			st = model.CheckCrit
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "haproxy.backend_up", Status: st,
-			Message: fmt.Sprintf("%d/%d serveurs en service", c.up, c.total), Tags: tags("backend", px)})
+			Message: i18n.F("%d/%d serveurs en service", c.up, c.total), Tags: tags("backend", px)})
 	}
 	return checks
 }

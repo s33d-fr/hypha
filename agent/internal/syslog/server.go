@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/logs"
 	"s33d.fr/hypha/agent/internal/model"
 )
@@ -448,12 +449,12 @@ func (s *Server) Flush(now time.Time, tags model.TagFunc) ([]model.Series, []mod
 	if s.cfg.TCP != "" {
 		b.Gauge("syslog.connections", "connection", float64(conns))
 	}
-	st, msg := model.CheckOK, "écoute "+strings.Join(listening, ", ")
+	st, msg := model.CheckOK, i18n.F("écoute %s", strings.Join(listening, ", "))
 	switch {
 	case len(errs) > 0 && len(listening) == 0:
-		st, msg = model.CheckCrit, "aucune écoute : "+strings.Join(errs, " ; ")
+		st, msg = model.CheckCrit, i18n.F("aucune écoute : %s", strings.Join(errs, " ; "))
 	case len(errs) > 0:
-		st, msg = model.CheckWarn, msg+" ; en échec : "+strings.Join(errs, " ; ")
+		st, msg = model.CheckWarn, i18n.F("écoute %s ; en échec : %s", strings.Join(listening, ", "), strings.Join(errs, " ; "))
 	}
 	return b.Series(), []model.Check{{TS: model.Ms(now), Name: "syslog.can_receive", Status: st, Message: msg, Tags: tags()}}
 }

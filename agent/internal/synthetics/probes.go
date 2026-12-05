@@ -15,6 +15,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 const (
@@ -43,12 +45,12 @@ func splitHostPort(target string, def int) (string, int, error) {
 	if port != "" {
 		n, err := strconv.Atoi(port)
 		if err != nil {
-			return "", 0, fmt.Errorf("port invalide : %s", port)
+			return "", 0, i18n.Errorf("port invalide : %s", port)
 		}
 		p = n
 	}
 	if p != 0 && (p < 1 || p > 65535) {
-		return "", 0, fmt.Errorf("port hors bornes : %d", p)
+		return "", 0, i18n.Errorf("port hors bornes : %d", p)
 	}
 	return host, p, nil
 }
@@ -83,7 +85,7 @@ func doHTTP(ctx context.Context, method, rawURL string, headers map[string]strin
 	for {
 		u, err := url.Parse(cur)
 		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
-			return nil, fmt.Errorf("URL refusée : %s", cur)
+			return nil, i18n.Errorf("URL refusée : %s", cur)
 		}
 		var rd io.Reader
 		if body != "" {
@@ -91,7 +93,7 @@ func doHTTP(ctx context.Context, method, rawURL string, headers map[string]strin
 		}
 		req, err := http.NewRequestWithContext(ctx, method, cur, rd)
 		if err != nil {
-			return nil, fmt.Errorf("URL refusée : %s", cur)
+			return nil, i18n.Errorf("URL refusée : %s", cur)
 		}
 		req.Header.Set("User-Agent", userAgent)
 		for k, v := range headers {
@@ -128,7 +130,7 @@ func doHTTP(ctx context.Context, method, rawURL string, headers map[string]strin
 		if follow && isRedirect(resp.StatusCode) && loc != "" && redirects < 10 {
 			next, err := u.Parse(loc)
 			if err != nil {
-				return nil, fmt.Errorf("redirection illisible : %s", loc)
+				return nil, i18n.Errorf("redirection illisible : %s", loc)
 			}
 			cur = next.String()
 			redirects++
@@ -177,13 +179,13 @@ func classifyNetErr(ctx context.Context, err error) error {
 	case errors.As(err, &refused):
 		return refused
 	case errors.Is(err, context.DeadlineExceeded) || ctx.Err() != nil:
-		return errors.New("délai dépassé")
+		return i18n.Errorf("délai dépassé")
 	case errors.As(err, &dnsErr):
-		return fmt.Errorf("résolution DNS impossible : %v", dnsErr)
+		return i18n.Errorf("résolution DNS impossible : %v", dnsErr)
 	case errors.As(err, &certErr), errors.As(err, &uaErr), errors.As(err, &hostErr), errors.As(err, &invErr):
-		return fmt.Errorf("certificat refusé : %v", err)
+		return i18n.Errorf("certificat refusé : %v", err)
 	}
-	return fmt.Errorf("connexion impossible : %v", err)
+	return i18n.Errorf("connexion impossible : %v", err)
 }
 
 func statusOK(code int, expect any, follow bool) bool {
@@ -246,37 +248,37 @@ func probeHTTP(ctx context.Context, target string, cfg map[string]any) Result {
 	defer cancel()
 	out, err := doHTTP(rctx, method, strings.TrimSpace(target), headers, cfgString(cfg, "body", ""), follow)
 	if err != nil {
-		r := Result{Error: err.Error()}
+		r := Result{Error: errMsg(err)}
 		if out != nil {
 			r.Details = out.details
 			if err.Error() == "délai dépassé" {
-				r.Error = fmt.Sprintf("délai dépassé (%g s)", timeout.Seconds())
+				r.Error = i18n.F("délai dépassé (%g s)", timeout.Seconds())
 				r.LatencyMS = ptrMS(out.latency)
 			}
 		}
 		return r
 	}
-	var errs []string
+	var errs []i18n.Msg
 	expect, has := cfg["expect_status"]
 	if !has {
 		expect = float64(200)
 	}
 	if !statusOK(out.status, expect, follow) {
-		msg := fmt.Sprintf("statut %d", out.status)
+		msg := i18n.F("statut %d", out.status)
 		if expect != nil {
-			msg += fmt.Sprintf(" (attendu %v)", fmtExpect(expect))
+			msg = i18n.F("statut %d (attendu %s)", out.status, fmtExpect(expect))
 		}
 		errs = append(errs, msg)
 	}
 	if text := cfgString(cfg, "expect_text", ""); text != "" && !bytes.Contains(out.body, []byte(text)) {
-		errs = append(errs, "texte attendu absent de la réponse")
+		errs = append(errs, i18n.F("texte attendu absent de la réponse"))
 	}
 	if days, na, ok := certDays(out.tlsState); ok {
 		out.details["ssl_days_left"] = days
 		out.details["ssl_not_after"] = na
 		out.details["tls_version"] = tlsVersionName(out.tlsState.Version)
 		if warn, ok := cfg["ssl_days_warn"].(float64); ok && days < warn {
-			errs = append(errs, fmt.Sprintf("certificat expirant dans %g jours", days))
+			errs = append(errs, i18n.F("certificat expirant dans %g jours", days))
 		}
 	}
 	if as := parseAssertions(cfg["assertions"]); len(as) > 0 {
@@ -285,7 +287,7 @@ func probeHTTP(ctx context.Context, target string, cfg map[string]any) Result {
 		errs = append(errs, failed...)
 	}
 	r := Result{OK: len(errs) == 0, StatusCode: ptrInt(out.status), LatencyMS: ptrMS(out.latency), Details: out.details}
-	r.Error = strings.Join(errs, "; ")
+	r.Error = i18n.Join(errs, "; ")
 	return r
 }
 
@@ -316,9 +318,9 @@ func resolveFirst(ctx context.Context, host string) (string, float64, error) {
 	addrs, err := net.DefaultResolver.LookupHost(ctx, host)
 	if err != nil || len(addrs) == 0 {
 		if err == nil {
-			err = errors.New("aucune adresse")
+			err = i18n.Errorf("aucune adresse")
 		}
-		return "", msSince(t0), fmt.Errorf("résolution DNS impossible : %v", err)
+		return "", msSince(t0), i18n.Errorf("résolution DNS impossible : %v", err)
 	}
 	return addrs[0], msSince(t0), nil
 }
@@ -330,24 +332,24 @@ func probeTCP(ctx context.Context, target string, cfg map[string]any) Result {
 	start := time.Now()
 	host, port, err := splitHostPort(target, 0)
 	if err != nil || port == 0 {
-		return Result{Error: "connexion impossible : target doit être hôte:port"}
+		return Result{Error: i18n.F("connexion impossible : target doit être hôte:port")}
 	}
 	addr, dnsMS, err := resolveFirst(ctx, host)
 	details["dns_ms"] = dnsMS
 	if err != nil {
-		return Result{Error: err.Error(), Details: details}
+		return Result{Error: errMsg(err), Details: details}
 	}
 	if err := checkAddr(ctx, addr); err != nil {
-		return Result{Error: err.Error(), Details: details}
+		return Result{Error: errMsg(err), Details: details}
 	}
 	t0 := time.Now()
 	d := guardedDialer(ctx, timeout)
 	c, err := d.DialContext(ctx, "tcp", net.JoinHostPort(addr, strconv.Itoa(port)))
 	if err != nil {
 		if ne, ok := err.(net.Error); ok && ne.Timeout() {
-			return Result{Error: fmt.Sprintf("délai dépassé (%g s)", timeout.Seconds()), Details: details}
+			return Result{Error: i18n.F("délai dépassé (%g s)", timeout.Seconds()), Details: details}
 		}
-		return Result{Error: "connexion impossible : " + err.Error(), Details: details}
+		return Result{Error: i18n.F("connexion impossible : %s", errMsg(err)), Details: details}
 	}
 	details["connect_ms"] = msSince(t0)
 	details["address"] = addr
@@ -373,22 +375,22 @@ func probeSSL(ctx context.Context, target string, cfg map[string]any) Result {
 	start := time.Now()
 	host, port, err := splitHostPort(target, 443)
 	if err != nil {
-		return Result{Error: "poignée de main TLS impossible : " + err.Error()}
+		return Result{Error: i18n.F("poignée de main TLS impossible : %s", errMsg(err))}
 	}
 	addr, dnsMS, err := resolveFirst(ctx, host)
 	details["dns_ms"] = dnsMS
 	if err != nil {
-		return Result{Error: err.Error(), Details: details}
+		return Result{Error: errMsg(err), Details: details}
 	}
 	if err := checkAddr(ctx, addr); err != nil {
-		return Result{Error: err.Error(), Details: details}
+		return Result{Error: errMsg(err), Details: details}
 	}
 	dst := net.JoinHostPort(addr, strconv.Itoa(port))
 	t0 := time.Now()
 	d := guardedDialer(ctx, timeout)
 	raw, err := d.DialContext(ctx, "tcp", dst)
 	if err != nil {
-		return Result{Error: "poignée de main TLS impossible : " + err.Error(), Details: details}
+		return Result{Error: i18n.F("poignée de main TLS impossible : %s", errMsg(err)), Details: details}
 	}
 	details["connect_ms"] = msSince(t0)
 	raw.SetDeadline(time.Now().Add(timeout))
@@ -401,9 +403,9 @@ func probeSSL(ctx context.Context, target string, cfg map[string]any) Result {
 			if days, na, ok := unverifiedDays(ctx, dst, host, timeout); ok {
 				details["ssl_days_left"], details["ssl_not_after"] = days, na
 			}
-			return Result{Error: "certificat refusé : " + err.Error(), Details: details}
+			return Result{Error: i18n.F("certificat refusé : %s", errMsg(err)), Details: details}
 		}
-		return Result{Error: "poignée de main TLS impossible : " + err.Error(), Details: details}
+		return Result{Error: i18n.F("poignée de main TLS impossible : %s", errMsg(err)), Details: details}
 	}
 	details["tls_ms"] = msSince(t1)
 	cs := conn.ConnectionState()
@@ -419,14 +421,17 @@ func probeSSL(ctx context.Context, target string, cfg map[string]any) Result {
 	latency := time.Since(start)
 	r := Result{OK: true, LatencyMS: ptrMS(latency), Details: details}
 	if days < warn {
-		r.OK, r.Error = false, fmt.Sprintf("certificat expirant dans %g jours", days)
+		r.OK, r.Error = false, i18n.F("certificat expirant dans %g jours", days)
 	}
 	if as := parseAssertions(cfg["assertions"]); len(as) > 0 {
 		res, failed := evalAssertions(as, &httpOutcome{latency: latency, details: details})
 		details["assertions"] = res
 		if len(failed) > 0 {
 			r.OK = false
-			r.Error = strings.Trim(r.Error+"; "+strings.Join(failed, "; "), "; ")
+			if !r.Error.IsZero() {
+				failed = append([]i18n.Msg{r.Error}, failed...)
+			}
+			r.Error = i18n.Join(failed, "; ")
 		}
 	}
 	return r

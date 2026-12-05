@@ -8,8 +8,9 @@ import re
 import time
 from datetime import datetime
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 
+from .. import agent_i18n, catalogue_i18n
 from ..auth.principal import Principal, viewer
 from ..db import fetch_all
 from ..runtime import rt
@@ -108,9 +109,10 @@ def synth_item(r: dict) -> dict:
 
 
 @router.get("/certificates")
-async def certificates(p: Principal = Depends(viewer)):
+async def certificates(request: Request, p: Principal = Depends(viewer)):
     async with rt().db.reader() as conn:
         hosts = await fetch_all(conn, HOST_SQL, (p.org_id,))
+        await agent_i18n.translate(conn, p.org_id, catalogue_i18n.from_request(request), hosts)
         synth = await fetch_all(conn, SYNTH_SQL, (p.org_id,))
     items = [host_item(r) for r in hosts] + [synth_item(r) for r in synth]
     items.sort(key=lambda x: (x["days_left"] is None, x["days_left"] if x["days_left"] is not None else 0))

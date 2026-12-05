@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -87,7 +88,7 @@ func (o *Ollama) get(ctx context.Context, base, path string, out any) error {
 		return fmt.Errorf("%s : HTTP %d", path, resp.StatusCode)
 	}
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 16<<20)).Decode(out); err != nil {
-		return fmt.Errorf("%s : réponse illisible (%v)", path, err)
+		return i18n.Errorf("%s : réponse illisible (%v)", path, err)
 	}
 	return nil
 }
@@ -103,7 +104,7 @@ func (o *Ollama) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := o.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "ollama.can_connect", Status: model.CheckCrit, Message: err.Error(), Tags: tags(kv...)}},
+		return []model.Check{{TS: ts, Name: "ollama.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)}},
 			"erreur : " + err.Error()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
@@ -115,7 +116,7 @@ func (o *Ollama) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		return fail(err)
 	}
 	if ver.Version == "" {
-		return fail(fmt.Errorf("/api/version : pas de numéro de version, ce n'est pas Ollama"))
+		return fail(i18n.Errorf("/api/version : pas de numéro de version, ce n'est pas Ollama"))
 	}
 	var tagsResp struct {
 		Models []ollamaModel `json:"models"`
@@ -147,14 +148,14 @@ func (o *Ollama) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	}
 
 	checks := []model.Check{}
-	msg := fmt.Sprintf("Ollama %s joignable : %d modèle(s) installé(s)", ver.Version, len(installed))
+	msg := i18n.F("Ollama %s joignable : %d modèle(s) installé(s)", ver.Version, len(installed))
 	var ps struct {
 		Models []ollamaModel `json:"models"`
 	}
 	state := "ok"
 	if err := o.get(ctx, base, "/api/ps", &ps); err != nil {
 		// Versions anciennes sans /api/ps : le reste est lu quand même.
-		msg += " ; modèles chargés illisibles (" + err.Error() + ")"
+		msg = i18n.F("%s ; modèles chargés illisibles (%s)", msg, err)
 		state = "partiel : " + err.Error()
 	} else {
 		var size, vram float64
@@ -184,7 +185,7 @@ func (o *Ollama) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		b.Gauge("ollama.models.loaded", "model", float64(len(ps.Models)), kv...)
 		b.Gauge("ollama.loaded.size", "byte", size, kv...)
 		b.Gauge("ollama.loaded.vram", "byte", vram, kv...)
-		msg += fmt.Sprintf(", %d chargé(s) en mémoire", len(ps.Models))
+		msg = i18n.F("%s, %d chargé(s) en mémoire", msg, len(ps.Models))
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "ollama.can_connect", Status: model.CheckOK, Message: msg, Tags: tags(kv...)})
 	return checks, state

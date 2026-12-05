@@ -5,7 +5,7 @@ title: Monitory a šablony
 nav: Monitory
 section: Výstrahy a akce
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Typy monitorů HYPHA (metrika, hostitel, kontrola, záznamy, APM, syntetický test, anomálie, předpověď, odlehlá hodnota, složený, změna, událost, proces, chyby, SLO), jejich prahové hodnoty, volby a katalog šablon."
 lead: Monitor vyhodnocuje data každou minutu a mění stav. Začněte šablonou z katalogu, je jich více než 90, nebo napište vlastní s živým náhledem.
 ---
@@ -28,7 +28,7 @@ Seskupený monitor (`by {host}`) má jeden stav na skupinu. Každá změna stavu
 |---|---|
 | `metric` | dotaz na metriku v okně (průměr, maximum, minimum, součet, poslední hodnota) |
 | `host` | hostitel, jehož agent nic neposlal po stanovenou dobu |
-| `service_check` | nejhorší nedávný stav kontroly (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | nejhorší nedávný stav kontroly (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | počet řádků vyhledávání v okně, seskupený podle pole nebo atributu |
 | `apm` | míra chyb, latence p95 nebo propustnost služby |
 | `synthetic` | N po sobě jdoucích selhání syntetického testu |
@@ -74,7 +74,7 @@ Proměnné: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, 
 | Rodina | Příklady |
 |---|---|
 | Systém | CPU nebo paměť nasycená, čekání na V/V disku, disk téměř plný, disk plný do 48 h, inody, swap, abnormální zátěž, hostitel nehlásí, vyžadován restart |
-| Služby | selhala jednotka systemd, zastavená služba Windows, selhal program Supervisoru |
+| Služby | selhala jednotka systemd, zastavená služba Windows, zastavený démon launchd, selhal program Supervisoru |
 | Zabezpečení | certifikát před vypršením, čekající bezpečnostní aktualizace, útok hrubou silou na SSH, SSH nedostupné, zastavený démon Wazuh, odpojení agenti Wazuh, mlčící Suricata, pakety zahozené Suricatou, výstrahy Suricaty se závažností 1 |
 | Aplikace | chyby HTTP 5xx, latence p95, nová chyba aplikace |
 | Databáze, Fronty zpráv, Vyhledávání | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

@@ -18,6 +18,7 @@ import (
 	"golang.org/x/sys/unix"
 
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // DialChildCommand est la sous-commande cachée du binaire qui ouvre la socket sous une
@@ -35,7 +36,7 @@ var executable = os.Executable
 func peerDialer(user string) (pgconn.DialFunc, error) {
 	uid, gid, ok := hostfs.LookupUser(user)
 	if !ok {
-		return nil, fmt.Errorf("utilisateur système %q introuvable dans %s", user, hostfs.Etc("passwd"))
+		return nil, i18n.Errorf("utilisateur système %q introuvable dans %s", user, hostfs.Etc("passwd"))
 	}
 	return func(ctx context.Context, network, addr string) (net.Conn, error) {
 		if network != "unix" {

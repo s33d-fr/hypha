@@ -5,11 +5,12 @@ import (
 	"context"
 	"crypto/tls"
 	"errors"
-	"fmt"
 	"net"
 	"strconv"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Sondes de messagerie (contrat § 32), comme celles du serveur : smtp et imap (bannière,
@@ -26,16 +27,15 @@ type mailSession struct {
 	t    time.Duration
 }
 
+type refusal struct{ msg i18n.Msg }
 
-type refusal struct{ msg string }
-
-func (r refusal) Error() string { return r.msg }
+func (r refusal) Error() string { return r.msg.String() }
 
 func (s *mailSession) line() (string, error) {
 	s.conn.SetReadDeadline(time.Now().Add(s.t))
 	l, err := s.rd.ReadString('\n')
 	if err != nil && l == "" {
-		return "", fmt.Errorf("connexion fermée par le serveur : %w", err)
+		return "", i18n.Errorf("connexion fermée par le serveur : %w", err)
 	}
 	return strings.TrimRight(l, "\r\n"), nil
 }
@@ -57,7 +57,7 @@ func (s *mailSession) smtpReply() (int, []string, error) {
 		if len(l) < 4 || l[3] != '-' {
 			code, err := strconv.Atoi(l[:min(3, len(l))])
 			if err != nil {
-				return 0, nil, fmt.Errorf("réponse SMTP illisible : %.80s", l)
+				return 0, nil, i18n.Errorf("réponse SMTP illisible : %.80s", l)
 			}
 			out := make([]string, len(lines))
 			for j, x := range lines {
@@ -100,7 +100,7 @@ func (s *mailSession) greeting(proto string) (string, error) {
 			banner = truncate(lines[0], 200)
 		}
 		if code != 220 {
-			return banner, refusal{fmt.Sprintf("bannière SMTP %d : %s", code, banner)}
+			return banner, refusal{i18n.F("bannière SMTP %d : %s", code, banner)}
 		}
 		return banner, nil
 	}
@@ -113,7 +113,7 @@ func (s *mailSession) greeting(proto string) (string, error) {
 		ok = strings.HasPrefix(l, "+OK")
 	}
 	if !ok {
-		return l, refusal{fmt.Sprintf("accueil %s inattendu : %.80s", strings.ToUpper(proto), l)}
+		return l, refusal{i18n.F("accueil %s inattendu : %.80s", strings.ToUpper(proto), l)}
 	}
 	return truncate(l, 200), nil
 }
@@ -129,7 +129,7 @@ func (s *mailSession) capabilities(proto, ehlo, tag string) ([]string, error) {
 			return nil, err
 		}
 		if code != 250 {
-			return nil, refusal{fmt.Sprintf("EHLO refusé (%d)", code)}
+			return nil, refusal{i18n.F("EHLO refusé (%d)", code)}
 		}
 		var caps, auth []string
 		for _, l := range lines[1:] {
@@ -151,7 +151,7 @@ func (s *mailSession) capabilities(proto, ehlo, tag string) ([]string, error) {
 			return nil, err
 		}
 		if !strings.HasPrefix(strings.ToUpper(status), "OK") {
-			return nil, refusal{fmt.Sprintf("CAPABILITY refusé : %.80s", status)}
+			return nil, refusal{i18n.F("CAPABILITY refusé : %.80s", status)}
 		}
 		for _, l := range untagged {
 			if strings.HasPrefix(strings.ToUpper(l), "* CAPABILITY") {
@@ -182,7 +182,7 @@ func (s *mailSession) prelude(proto, ehlo string, details map[string]any) error 
 			return err
 		}
 		if !strings.HasPrefix(l, "+OK") {
-			return refusal{fmt.Sprintf("STLS refusé : %.80s", l)}
+			return refusal{i18n.F("STLS refusé : %.80s", l)}
 		}
 		return nil
 	}
@@ -196,7 +196,7 @@ func (s *mailSession) prelude(proto, ehlo string, details map[string]any) error 
 		has = has || c == "STARTTLS"
 	}
 	if !has {
-		return refusal{"STARTTLS non proposé par le serveur"}
+		return refusal{i18n.F("STARTTLS non proposé par le serveur")}
 	}
 	if proto == "smtp" {
 		if err := s.send("STARTTLS"); err != nil {
@@ -211,7 +211,7 @@ func (s *mailSession) prelude(proto, ehlo string, details map[string]any) error 
 			if len(lines) > 0 {
 				last = lines[len(lines)-1]
 			}
-			return refusal{fmt.Sprintf("STARTTLS refusé (%d %.80s)", code, last)}
+			return refusal{i18n.F("STARTTLS refusé (%d %.80s)", code, last)}
 		}
 		return nil
 	}
@@ -220,7 +220,7 @@ func (s *mailSession) prelude(proto, ehlo string, details map[string]any) error 
 		return err
 	}
 	if !strings.HasPrefix(strings.ToUpper(status), "OK") {
-		return refusal{fmt.Sprintf("STARTTLS refusé : %.80s", status)}
+		return refusal{i18n.F("STARTTLS refusé : %.80s", status)}
 	}
 	return nil
 }
@@ -274,7 +274,7 @@ func probeMail(ctx context.Context, proto, target string, cfg map[string]any) Re
 	start := time.Now()
 	host, port, err := splitHostPort(target, mailDefaultPorts[proto])
 	if err != nil {
-		return Result{Error: "échange " + strings.ToUpper(proto) + " impossible : " + err.Error()}
+		return Result{Error: i18n.F("échange %s impossible : %s", strings.ToUpper(proto), errMsg(err))}
 	}
 	mode := mailTLSMode(cfg, port)
 	name := cfgString(cfg, "tls_server_name", host)
@@ -282,18 +282,18 @@ func probeMail(ctx context.Context, proto, target string, cfg map[string]any) Re
 	addr, dnsMS, err := resolveFirst(ctx, host)
 	details["dns_ms"] = dnsMS
 	if err != nil {
-		return Result{Error: err.Error(), Details: details}
+		return Result{Error: errMsg(err), Details: details}
 	}
 	details["address"] = addr
 	if err := checkAddr(ctx, addr); err != nil {
-		return Result{Error: err.Error(), Details: details}
+		return Result{Error: errMsg(err), Details: details}
 	}
 	dst := net.JoinHostPort(addr, strconv.Itoa(port))
 	t0 := time.Now()
 	d := guardedDialer(ctx, timeout)
 	raw, err := d.DialContext(ctx, "tcp", dst)
 	if err != nil {
-		return Result{Error: "connexion impossible : " + err.Error(), Details: details}
+		return Result{Error: i18n.F("connexion impossible : %s", errMsg(err)), Details: details}
 	}
 	details["connect_ms"] = msSince(t0)
 	conn := net.Conn(raw)
@@ -329,9 +329,9 @@ func probeMail(ctx context.Context, proto, target string, cfg map[string]any) Re
 			if days, na, ok := mailUnverified(ctx, dst, name, proto, mode, ehlo, timeout); ok {
 				details["ssl_days_left"], details["ssl_not_after"] = days, na
 			}
-			return Result{Error: "certificat refusé : " + err.Error(), Details: details}
+			return Result{Error: i18n.F("certificat refusé : %s", errMsg(err)), Details: details}
 		}
-		return Result{Error: "échange " + strings.ToUpper(proto) + " impossible : " + err.Error(), Details: details}
+		return Result{Error: i18n.F("échange %s impossible : %s", strings.ToUpper(proto), errMsg(err)), Details: details}
 	}
 	switch mode {
 	case "implicit":
@@ -381,13 +381,13 @@ func probeMail(ctx context.Context, proto, target string, cfg map[string]any) Re
 	}
 	latency := time.Since(start)
 	r := Result{OK: true, LatencyMS: ptrMS(latency), Details: details}
-	var errs []string
+	var errs []i18n.Msg
 	if days, ok := details["ssl_days_left"].(float64); ok && days < warn {
-		errs = append(errs, fmt.Sprintf("certificat expirant dans %g jours", days))
+		errs = append(errs, i18n.F("certificat expirant dans %g jours", days))
 	}
 	if want := cfgString(cfg, "expect_banner", ""); want != "" {
 		if b, _ := details["banner"].(string); !strings.Contains(strings.ToLower(b), strings.ToLower(want)) {
-			errs = append(errs, fmt.Sprintf("« %s » absent de la bannière", want))
+			errs = append(errs, i18n.F("« %s » absent de la bannière", want))
 		}
 	}
 	if as := parseAssertions(cfg["assertions"]); len(as) > 0 {
@@ -396,7 +396,7 @@ func probeMail(ctx context.Context, proto, target string, cfg map[string]any) Re
 		errs = append(errs, failed...)
 	}
 	if len(errs) > 0 {
-		r.OK, r.Error = false, strings.Join(errs, "; ")
+		r.OK, r.Error = false, i18n.Join(errs, "; ")
 	}
 	return r
 }

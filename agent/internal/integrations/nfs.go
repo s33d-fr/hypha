@@ -3,7 +3,6 @@ package integrations
 import (
 	"bufio"
 	"context"
-	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -17,6 +16,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -268,12 +268,12 @@ func (n *NFS) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 			}
 		}
 		total, free, ok, hung := n.statfsTimeout(m.mount, n.cfg.Timeout.D())
-		st, msg := model.CheckOK, "montage "+m.device+" répond"
+		st, msg := model.CheckOK, i18n.F("montage %s répond", m.device)
 		switch {
 		case hung:
-			st, msg = model.CheckCrit, fmt.Sprintf("montage %s figé : statfs sans réponse en %s (serveur %s)", m.mount, n.cfg.Timeout.D(), m.device)
+			st, msg = model.CheckCrit, i18n.F("montage %s figé : statfs sans réponse en %s (serveur %s)", m.mount, n.cfg.Timeout.D(), m.device)
 		case !ok:
-			st, msg = model.CheckCrit, "montage "+m.mount+" en erreur"
+			st, msg = model.CheckCrit, i18n.F("montage %s en erreur", m.mount)
 		default:
 			b.Gauge("nfs.client.disk.total", "byte", total, kv...)
 			b.Gauge("nfs.client.disk.free", "byte", free, kv...)
@@ -325,9 +325,9 @@ func (n *NFS) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 			}
 			b.Gauge("nfs.server.exports", "export", exports)
 		}
-		st, msg := model.CheckOK, fmt.Sprintf("serveur NFS en marche (%g fils, %g export(s))", threads, exports)
+		st, msg := model.CheckOK, i18n.F("serveur NFS en marche (%g fils, %g export(s))", threads, exports)
 		if threads == 0 {
-			st, msg = model.CheckCrit, "serveur NFS arrêté (aucun fil nfsd)"
+			st, msg = model.CheckCrit, i18n.F("serveur NFS arrêté (aucun fil nfsd)")
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "nfs.server", Status: st, Message: msg, Tags: tags()})
 	}

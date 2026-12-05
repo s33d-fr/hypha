@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -45,7 +46,7 @@ func newLibvirt(cfg config.LibvirtConfig) *Libvirt {
 	return l
 }
 
-var errNoVirsh = fmt.Errorf("virsh introuvable")
+var errNoVirsh = i18n.Errorf("virsh introuvable")
 
 func (l *Libvirt) name() string          { return "libvirt" }
 func (l *Libvirt) period() time.Duration { return 60 * time.Second }
@@ -119,36 +120,37 @@ func sumIdx(m map[string]string, prefix, suffix string) (float64, bool) {
 	return total, any
 }
 
-// libvirtState : contrôle d'un domaine selon son état (virDomainState) et sa raison.
-func libvirtState(state, reason int, autostart bool) (int, string) {
+// libvirtState : contrôle d'un domaine selon son état (virDomainState) et sa raison ; le message
+// commence par le nom du domaine.
+func libvirtState(name string, state, reason int, autostart bool) (int, i18n.Msg) {
 	switch state {
 	case 1:
-		return model.CheckOK, "en marche"
+		return model.CheckOK, i18n.F("%s en marche", name)
 	case 2:
-		return model.CheckOK, "en marche (bloqué sur une ressource)"
+		return model.CheckOK, i18n.F("%s en marche (bloqué sur une ressource)", name)
 	case 3:
 		switch reason {
 		case 5:
-			return model.CheckCrit, "en pause sur erreur d'entrée-sortie (stockage plein ou injoignable)"
+			return model.CheckCrit, i18n.F("%s en pause sur erreur d'entrée-sortie (stockage plein ou injoignable)", name)
 		case 6:
-			return model.CheckCrit, "en pause par le chien de garde"
+			return model.CheckCrit, i18n.F("%s en pause par le chien de garde", name)
 		case 10, 13, 14:
-			return model.CheckCrit, "en pause après une panne"
+			return model.CheckCrit, i18n.F("%s en pause après une panne", name)
 		case 2, 3, 4, 7, 9, 11, 12:
-			return model.CheckOK, "en pause le temps d'une opération"
+			return model.CheckOK, i18n.F("%s en pause le temps d'une opération", name)
 		}
-		return model.CheckWarn, "en pause"
+		return model.CheckWarn, i18n.F("%s en pause", name)
 	case 6:
-		return model.CheckCrit, "planté"
+		return model.CheckCrit, i18n.F("%s planté", name)
 	case 7:
-		return model.CheckOK, "en veille"
+		return model.CheckOK, i18n.F("%s en veille", name)
 	case 4, 5:
 		if autostart {
-			return model.CheckCrit, "arrêté alors que son démarrage automatique est actif"
+			return model.CheckCrit, i18n.F("%s arrêté alors que son démarrage automatique est actif", name)
 		}
-		return model.CheckOK, "arrêté"
+		return model.CheckOK, i18n.F("%s arrêté", name)
 	}
-	return model.CheckUnknown, "état inconnu"
+	return model.CheckUnknown, i18n.F("%s état inconnu", name)
 }
 
 func (l *Libvirt) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder, tags model.TagFunc) ([]model.Check, string) {
@@ -167,7 +169,7 @@ func (l *Libvirt) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if silent, st := l.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{canConnect("libvirt", ts, false, model.Truncate(err.Error(), 300), tags("libvirt_uri", l.cfg.URI))}, "erreur : " + err.Error()
+		return []model.Check{canConnect("libvirt", ts, false, i18n.FromErr(err).Truncate(300), tags("libvirt_uri", l.cfg.URI))}, "erreur : " + err.Error()
 	}
 	l.det.ok()
 	doms, order := parseDomstats(out)
@@ -186,11 +188,11 @@ func (l *Libvirt) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		kv := []string{"libvirt_domain", name}
 		state, _ := fnum(m, "state.state")
 		reason, _ := fnum(m, "state.reason")
-		st, msg := libvirtState(int(state), int(reason), auto[name])
+		st, msg := libvirtState(name, int(state), int(reason), auto[name])
 		if int(state) == 1 || int(state) == 2 {
 			running++
 		}
-		checks = append(checks, model.Check{TS: ts, Name: "libvirt.domain", Status: st, Message: name + " " + msg, Tags: tags(kv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "libvirt.domain", Status: st, Message: msg, Tags: tags(kv...)})
 		vcpus, _ := fnum(m, "vcpu.current")
 		if vcpus > 0 {
 			b.Gauge("libvirt.domain.vcpus", "core", vcpus, kv...)
@@ -239,7 +241,7 @@ func (l *Libvirt) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			pools++
 			m := parseKV(info)
 			kv := []string{"libvirt_pool", p}
-			st, msg := model.CheckOK, "actif"
+			st, msg := model.CheckOK, i18n.F("pool %s actif", p)
 			switch m["State"] {
 			case "running":
 				capa, ok1 := fnum(m, "Capacity")
@@ -248,24 +250,24 @@ func (l *Libvirt) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 				if ok1 && ok2 && capa > 0 {
 					pct := round1(100 * alloc / capa)
 					b.Gauge("libvirt.pool.usage", "percent", pct, kv...)
-					msg = fmt.Sprintf("actif, occupé à %g %%", pct)
+					msg = i18n.F("pool %s actif, occupé à %g %%", p, pct)
 				}
 				if ok3 {
 					b.Gauge("libvirt.pool.available", "byte", avail, kv...)
 				}
 			case "inaccessible":
-				st, msg = model.CheckCrit, "inaccessible"
+				st, msg = model.CheckCrit, i18n.F("pool %s inaccessible", p)
 			default:
 				if m["Autostart"] == "yes" {
-					st, msg = model.CheckCrit, "inactif alors que son démarrage automatique est actif"
+					st, msg = model.CheckCrit, i18n.F("pool %s inactif alors que son démarrage automatique est actif", p)
 				} else {
-					msg = "inactif"
+					msg = i18n.F("pool %s inactif", p)
 				}
 			}
-			checks = append(checks, model.Check{TS: ts, Name: "libvirt.pool", Status: st, Message: "pool " + p + " " + msg, Tags: tags(kv...)})
+			checks = append(checks, model.Check{TS: ts, Name: "libvirt.pool", Status: st, Message: msg, Tags: tags(kv...)})
 		}
 	}
 	checks = append(checks, canConnect("libvirt", ts, true,
-		fmt.Sprintf("%s : %d domaine(s), %d en marche, %d pool(s)", l.cfg.URI, len(order), running, pools), tags("libvirt_uri", l.cfg.URI)))
+		i18n.F("%s : %d domaine(s), %d en marche, %d pool(s)", l.cfg.URI, len(order), running, pools), tags("libvirt_uri", l.cfg.URI)))
 	return checks, "ok"
 }

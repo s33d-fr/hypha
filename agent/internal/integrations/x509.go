@@ -17,6 +17,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -70,7 +71,7 @@ func readCert(data []byte) (*x509.Certificate, error) {
 	if c, err := x509.ParseCertificate(data); err == nil {
 		return c, nil
 	}
-	return nil, fmt.Errorf("aucun certificat PEM")
+	return nil, i18n.Errorf("aucun certificat PEM")
 }
 
 func certSubject(c *x509.Certificate) string {
@@ -319,14 +320,14 @@ func (x *X509) collect(_ context.Context, now time.Time, b *model.SeriesBuilder,
 		if c.err != nil {
 			bad++
 			checks = append(checks, model.Check{TS: ts, Name: "tls.cert.expiry", Status: model.CheckUnknown,
-				Message: "certificat illisible : " + c.err.Error(), Tags: tags("cert_path", c.path, "cert_source", c.source)})
+				Message: i18n.F("certificat illisible : %s", i18n.FromErr(c.err)), Tags: tags("cert_path", c.path, "cert_source", c.source)})
 			continue
 		}
 		days := math.Floor(time.Until(c.notAfter).Hours()/24*10) / 10
 		b.Gauge("tls.cert.days_left", "", days, "cert_path", c.path, "subject", c.subject)
-		msg := fmt.Sprintf("%s : expire le %s (dans %g j)", c.subject, c.notAfter.UTC().Format("02/01/2006"), days)
+		msg := i18n.F("%s : expire le %s (dans %g j)", c.subject, c.notAfter.UTC().Format("02/01/2006"), days)
 		if days < 0 {
-			msg = fmt.Sprintf("%s : expiré depuis le %s", c.subject, c.notAfter.UTC().Format("02/01/2006"))
+			msg = i18n.F("%s : expiré depuis le %s", c.subject, c.notAfter.UTC().Format("02/01/2006"))
 		}
 		kv := []string{"cert_path", c.path, "subject", c.subject, "issuer", c.issuer, "cert_source", c.source,
 			"not_after", c.notAfter.UTC().Format(time.RFC3339)}
@@ -339,6 +340,6 @@ func (x *X509) collect(_ context.Context, now time.Time, b *model.SeriesBuilder,
 	if bad > 0 {
 		state = fmt.Sprintf("partiel : %d certificat(s) illisible(s)", bad)
 	}
-	checks = append(checks, canConnect("x509", ts, bad < len(certs), fmt.Sprintf("%d certificat(s) lus", len(certs)-bad), tags()))
+	checks = append(checks, canConnect("x509", ts, bad < len(certs), i18n.F("%d certificat(s) lus", len(certs)-bad), tags()))
 	return checks, state
 }

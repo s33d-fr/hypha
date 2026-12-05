@@ -96,7 +96,7 @@ func TestPerfCounters(t *testing.T) {
 		}
 	}
 	if len(checks) != 1 || checks[0].Name != "perf_counters.can_collect" || checks[0].Status != model.CheckWarn ||
-		!strings.Contains(checks[0].Message, `absent(s) : \Objet Inexistant\Compteur`) || !strings.HasPrefix(st, "partiel") {
+		!strings.Contains(checks[0].Message.String(), `absent(s) : \Objet Inexistant\Compteur`) || !strings.HasPrefix(st, "partiel") {
 		t.Fatalf("contrôle : %+v %q", checks, st)
 	}
 
@@ -105,7 +105,7 @@ func TestPerfCounters(t *testing.T) {
 	b = model.NewSeriesBuilder(0, testTags)
 	checks, _ = newPerfSet(cfg, read, nil).collect(context.Background(), time.Now(), b, testTags)
 	got = seriesByKey(b)
-	if got["perf_counters.series"] != 2 || got["perf_counters.series.dropped"] != 2 || !strings.Contains(checks[0].Message, "max_series (2)") {
+	if got["perf_counters.series"] != 2 || got["perf_counters.series.dropped"] != 2 || !strings.Contains(checks[0].Message.String(), "max_series (2)") {
 		t.Fatalf("plafond : %v %+v", got, checks)
 	}
 
@@ -114,7 +114,7 @@ func TestPerfCounters(t *testing.T) {
 		return pdhValues{}, []string{`\A\B`, `\C\D`, `\E\F`, `\G\H`}, nil
 	}
 	checks, _ = newPerfSet(cfg, none, nil).collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
-	if checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message, "aucun des compteurs") {
+	if checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message.String(), "aucun des compteurs") {
 		t.Fatalf("aucun compteur : %+v", checks)
 	}
 	closed := false
@@ -191,7 +191,7 @@ func TestWMIQuery(t *testing.T) {
 			t.Fatalf("unité, étiquette : %+v", s)
 		}
 	}
-	if checks[0].Name != "wmi.can_query" || checks[0].Status != model.CheckWarn || !strings.Contains(checks[0].Message, "non numérique(s), à mettre dans tag_by : Caption") || !strings.HasPrefix(st, "partiel") {
+	if checks[0].Name != "wmi.can_query" || checks[0].Status != model.CheckWarn || !strings.Contains(checks[0].Message.String(), "non numérique(s), à mettre dans tag_by : Caption") || !strings.HasPrefix(st, "partiel") {
 		t.Fatalf("contrôle : %+v", checks)
 	}
 

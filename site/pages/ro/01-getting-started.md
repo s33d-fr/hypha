@@ -40,7 +40,7 @@ Pe Windows, în PowerShell rulat ca administrator:
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-Detalii pe sisteme: [Linux](/ro/docs/agent-linux/), [Windows](/ro/docs/agent-windows/), [Docker](/ro/docs/agent-docker/), [Kubernetes](/ro/docs/kubernetes/).
+Detalii pe sisteme: [Linux](/ro/docs/agent-linux/), [Windows](/ro/docs/agent-windows/), [macOS](/ro/docs/agent-macos/), [Docker](/ro/docs/agent-docker/), [Kubernetes](/ro/docs/kubernetes/).
 
 ## 3. Vezi-ți datele
 

@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /confidentialite/
 title: Politique de confidentialité de HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: Comment S33D traite les données personnelles dans le service HYPHA : données de compte et de facturation, données de supervision des clients, durées de conservation, sous-traitants, hébergement en France, droits des personnes.
-lead: HYPHA est hébergé par S33D sur son infrastructure en propre, en France. Cette page dit quelles données nous traitons, pourquoi, combien de temps, avec qui, et comment exercer vos droits. Version du 19 novembre 2026.
+lead: HYPHA est hébergé par S33D sur son infrastructure en propre, en France. Cette page dit quelles données nous traitons, pourquoi, combien de temps, avec qui, et comment exercer vos droits. Version du 4 décembre 2026.
 ---
 ## 1. Qui traite vos données
 
@@ -24,10 +24,10 @@ En auto-hébergement (formule Libre), S33D ne reçoit aucune donnée : tout rest
 
 | Données | Finalité | Base légale | Conservation |
 |---|---|---|---|
-| Compte : identifiant, adresse e-mail, nom, date de dernière connexion | créer et sécuriser l'accès, rattacher aux espaces | exécution du contrat | tant que le compte existe ; effacement sur demande |
-| Espaces : appartenance, rôle, invitations | gérer les droits dans un espace | exécution du contrat | tant que l'espace existe |
+| Compte : identifiant, adresse e-mail, nom, date de dernière connexion | créer et sécuriser l'accès, rattacher aux espaces | exécution du contrat | tant que le compte existe ; effacement sur demande, ou sous 25 heures après la suppression de votre compte S33D |
+| Espaces : appartenance, rôle, invitations | gérer les droits dans un espace | exécution du contrat | tant que l'espace existe ; votre place part avec votre compte |
 | Session : cookie `__Host-hypha_session`, adresse IP et navigateur de la session | maintenir la connexion | exécution du contrat | 7 jours |
-| Journal d'audit : auteur, action, objet, date, adresse IP | sécurité, preuve des modifications | intérêt légitime | 13 mois |
+| Journal d'audit : auteur, action, objet, date, adresse IP, navigateur | sécurité, preuve des modifications | intérêt légitime | 13 mois ; vos lignes perdent votre nom, votre adresse IP et votre navigateur à la suppression de votre compte |
 | Facturation : raison sociale, e-mail de facturation, pays, numéro de TVA, abonnement, consommation, factures | facturer les formules payantes | exécution du contrat, obligation légale | 10 ans pour les pièces comptables |
 | Échanges avec le support | répondre aux demandes | exécution du contrat, intérêt légitime | 3 ans après le dernier échange |
 | Journaux techniques des serveurs : adresse IP, date, page demandée, navigateur | sécurité et bon fonctionnement du service | intérêt légitime, obligation légale | 1 an au plus |
@@ -65,6 +65,8 @@ La durée de consultation dépend de la formule ; les données sont ensuite effa
 | Inventaire matériel et logiciel | dernier relevé de chaque hôte | dernier relevé de chaque hôte | à la suppression de l'hôte ou de l'espace |
 
 Les réglages de l'espace (moniteurs, tableaux, canaux, incidents) sont gardés tant que l'espace existe. À la demande du propriétaire, l'espace et ses données sont effacés sans attendre ces échéances, sous réserve des pièces de facturation.
+
+Quand vous supprimez votre compte S33D, HYPHA efface sous 25 heures en temps normal votre compte et chaque espace dont vous étiez le seul membre, avec ses données. Un espace partagé reste à ses autres membres : si vous en étiez le seul propriétaire, l'admin le plus ancien le devient ; les clés d'API que vous avez créées partent, et votre adresse devient « compte supprimé » dans les incidents et le journal d'audit. Les canaux de notification restent tels que l'espace les a réglés. Les pièces de facturation sont gardées 10 ans, sans raison sociale, e-mail de facturation ni numéro de TVA.
 
 ## 4. Destinataires et sous-traitants
 

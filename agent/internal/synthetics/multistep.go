@@ -3,13 +3,14 @@ package synthetics
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"math"
 	"net/http"
 	"regexp"
 	"strconv"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Step : une étape d'un test multistep (§ 29).
@@ -70,18 +71,20 @@ func probeMultistep(ctx context.Context, steps []Step, cfg map[string]any) Resul
 		}
 	}
 	if len(steps) == 0 {
-		return Result{Error: "test multistep sans étape"}
+		return Result{Error: i18n.F("test multistep sans étape")}
 	}
 	start := time.Now()
 	var out []map[string]any
 	var last *int
-	failed := ""
+	var failed i18n.Msg
 	for i, s := range steps {
 		name := s.Name
+		nom := i18n.Raw(name)
 		if name == "" {
-			name = fmt.Sprintf("étape %d", i+1)
+			nom = i18n.F("étape %d", i+1)
+			name = nom.String()
 		}
-		if failed != "" {
+		if !failed.IsZero() {
 			out = append(out, map[string]any{"name": name, "ok": false, "skipped": true})
 			continue
 		}
@@ -102,7 +105,7 @@ func probeMultistep(ctx context.Context, steps []Step, cfg map[string]any) Resul
 		if err != nil {
 			sd["ok"], sd["error"] = false, err.Error()
 			out = append(out, sd)
-			failed = fmt.Sprintf("%s : %v", name, err)
+			failed = i18n.F("%s : %s", nom, errMsg(err))
 			continue
 		}
 		sd["status_code"] = res.status
@@ -118,16 +121,16 @@ func probeMultistep(ctx context.Context, steps []Step, cfg map[string]any) Resul
 			if ok && x.Name != "" {
 				vars[x.Name] = v
 			} else if x.Name != "" {
-				bad = append(bad, fmt.Sprintf("extraction %s impossible", x.Name))
+				bad = append(bad, i18n.F("extraction %s impossible", x.Name))
 			}
 		}
 		sd["ok"] = len(bad) == 0
 		out = append(out, sd)
 		if len(bad) > 0 {
-			failed = name + " : " + strings.Join(bad, "; ")
+			failed = i18n.F("%s : %s", nom, i18n.Join(bad, "; "))
 		}
 	}
-	r := Result{OK: failed == "", StatusCode: last, LatencyMS: ptrMS(time.Since(start)),
+	r := Result{OK: failed.IsZero(), StatusCode: last, LatencyMS: ptrMS(time.Since(start)),
 		Details: map[string]any{"steps": out}, Error: failed}
 	return r
 }
@@ -145,9 +148,9 @@ func parseAssertions(v any) []Assertion {
 }
 
 // evalAssertions rend le détail de chaque assertion et les messages des échecs.
-func evalAssertions(as []Assertion, r *httpOutcome) ([]map[string]any, []string) {
+func evalAssertions(as []Assertion, r *httpOutcome) ([]map[string]any, []i18n.Msg) {
 	var out []map[string]any
-	var failed []string
+	var failed []i18n.Msg
 	for _, a := range as {
 		actual, found := actualOf(a, r)
 		op := a.Op
@@ -157,10 +160,10 @@ func evalAssertions(as []Assertion, r *httpOutcome) ([]map[string]any, []string)
 				op = "eq"
 			}
 		}
-		ok, why := false, ""
+		ok, why := false, i18n.Msg{}
 		switch {
 		case !found:
-			why = "valeur introuvable"
+			why = i18n.F("valeur introuvable")
 		case a.Type == "body_contains":
 			s := scalarString(a.Value)
 			switch op {
@@ -183,12 +186,17 @@ func evalAssertions(as []Assertion, r *httpOutcome) ([]map[string]any, []string)
 		}
 		out = append(out, d)
 		if !ok {
-			msg := fmt.Sprintf("assertion %s %s %v", label(a), op, scalarString(a.Value))
-			if found && a.Type != "body_contains" {
-				msg += fmt.Sprintf(" (obtenu %s)", scalarString(actual))
-			}
-			if why != "" {
-				msg += " : " + why
+			got := found && a.Type != "body_contains"
+			var msg i18n.Msg
+			switch {
+			case got && !why.IsZero():
+				msg = i18n.F("assertion %s %s %s (obtenu %s) : %s", label(a), op, scalarString(a.Value), scalarString(actual), why)
+			case got:
+				msg = i18n.F("assertion %s %s %s (obtenu %s)", label(a), op, scalarString(a.Value), scalarString(actual))
+			case !why.IsZero():
+				msg = i18n.F("assertion %s %s %s : %s", label(a), op, scalarString(a.Value), why)
+			default:
+				msg = i18n.F("assertion %s %s %s", label(a), op, scalarString(a.Value))
 			}
 			failed = append(failed, msg)
 		}
@@ -341,42 +349,42 @@ func scalarString(v any) string {
 	return string(b)
 }
 
-func matches(s, pattern string) (bool, string) {
+func matches(s, pattern string) (bool, i18n.Msg) {
 	re, err := regexp.Compile(pattern)
 	if err != nil {
-		return false, "expression régulière invalide"
+		return false, i18n.F("expression régulière invalide")
 	}
-	return re.MatchString(s), ""
+	return re.MatchString(s), i18n.Msg{}
 }
 
 // compare applique op ; numérique si les deux côtés sont des nombres, texte sinon.
-func compare(actual any, op string, expected any) (bool, string) {
+func compare(actual any, op string, expected any) (bool, i18n.Msg) {
 	a, an := toNumber(actual)
 	e, en := toNumber(expected)
 	num := an && en
 	switch op {
 	case "eq":
 		if num {
-			return a == e, ""
+			return a == e, i18n.Msg{}
 		}
-		return scalarString(actual) == scalarString(expected), ""
+		return scalarString(actual) == scalarString(expected), i18n.Msg{}
 	case "ne":
 		if num {
-			return a != e, ""
+			return a != e, i18n.Msg{}
 		}
-		return scalarString(actual) != scalarString(expected), ""
+		return scalarString(actual) != scalarString(expected), i18n.Msg{}
 	case "lt", "gt":
 		if !num {
-			return false, "comparaison numérique impossible"
+			return false, i18n.F("comparaison numérique impossible")
 		}
 		if op == "lt" {
-			return a < e, ""
+			return a < e, i18n.Msg{}
 		}
-		return a > e, ""
+		return a > e, i18n.Msg{}
 	case "contains":
-		return strings.Contains(scalarString(actual), scalarString(expected)), ""
+		return strings.Contains(scalarString(actual), scalarString(expected)), i18n.Msg{}
 	case "matches":
 		return matches(scalarString(actual), scalarString(expected))
 	}
-	return false, "opérateur " + op + " inconnu"
+	return false, i18n.F("opérateur %s inconnu", op)
 }

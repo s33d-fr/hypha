@@ -12,6 +12,7 @@ import logging
 import time
 from dataclasses import dataclass
 
+from .. import agent_i18n
 from ..db import fetch_one
 from ..runtime import Runtime
 from ..util import jdump
@@ -134,4 +135,6 @@ async def copy_checks(conn, rt: Runtime, st, provider_org_id: int, route: Route,
     host_id = await ensure_tenant_host(conn, rt, provider_org_id, route, agent.id)
     rows, _ = B.parse_checks(tenant_check_items(items, route.hostname), window, route.tenant_org_id, host_id)
     written, _ = await st.copy(conn, "check_runs", B.CHECK_COLUMNS, rows, 2)
+    await agent_i18n.remember(conn, route.tenant_org_id, agent_i18n.forms_of(
+        items, rows, B.CHECK_COLUMNS, {"message": "message_i18n"}, agent_i18n.GARDE_CONTROLE))
     return written

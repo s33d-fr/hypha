@@ -3,7 +3,6 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"io"
 	"net/http"
 	pathpkg "path"
@@ -12,6 +11,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -60,16 +60,16 @@ type jenkinsBuild struct {
 }
 
 type jenkinsJob struct {
-	Class      string        `json:"_class"`
-	Name       string        `json:"name"`
-	FullName   string        `json:"fullName"`
-	Color      string        `json:"color"`
-	Buildable  *bool         `json:"buildable"`
-	InQueue    bool          `json:"inQueue"`
-	Last       *jenkinsBuild `json:"lastBuild"`
-	Completed  *jenkinsBuild `json:"lastCompletedBuild"`
-	Success    *jenkinsBuild `json:"lastSuccessfulBuild"`
-	Health     []struct {
+	Class     string        `json:"_class"`
+	Name      string        `json:"name"`
+	FullName  string        `json:"fullName"`
+	Color     string        `json:"color"`
+	Buildable *bool         `json:"buildable"`
+	InQueue   bool          `json:"inQueue"`
+	Last      *jenkinsBuild `json:"lastBuild"`
+	Completed *jenkinsBuild `json:"lastCompletedBuild"`
+	Success   *jenkinsBuild `json:"lastSuccessfulBuild"`
+	Health    []struct {
 		Score float64 `json:"score"`
 	} `json:"healthReport"`
 	Jobs []jenkinsJob `json:"jobs"`
@@ -171,11 +171,11 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	}
 	var root jenkinsRoot
 	if err == nil && (hdr.Get("X-Jenkins") == "" && hdr.Get("X-Hudson") == "") {
-		err = fmt.Errorf("/api/json : pas de réponse de Jenkins à cette adresse (en-tête X-Jenkins absent)")
+		err = i18n.Errorf("/api/json : pas de réponse de Jenkins à cette adresse (en-tête X-Jenkins absent)")
 	}
 	if err == nil {
 		if e := json.Unmarshal(data, &root); e != nil {
-			err = fmt.Errorf("/api/json : réponse illisible (%v)", e)
+			err = i18n.Errorf("/api/json : réponse illisible (%v)", e)
 		}
 	}
 	if err != nil {
@@ -229,25 +229,25 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			continue // jamais construite, ou désactivée : aucun état à juger
 		}
 		b.Gauge("jenkins.job.last_build.duration", "second", round1(c.Duration/1000), jkv...)
-		st, word := model.CheckOK, "réussi"
+		st, word := model.CheckOK, i18n.F("réussi")
 		switch c.Result {
 		case "FAILURE":
-			st, word = model.CheckCrit, "en échec"
+			st, word = model.CheckCrit, i18n.F("en échec")
 		case "UNSTABLE":
-			st, word = model.CheckWarn, "instable"
+			st, word = model.CheckWarn, i18n.F("instable")
 		case "ABORTED":
-			st, word = model.CheckWarn, "interrompu"
+			st, word = model.CheckWarn, i18n.F("interrompu")
 		case "NOT_BUILT":
-			st, word = model.CheckUnknown, "non construit"
+			st, word = model.CheckUnknown, i18n.F("non construit")
 		}
-		msg := fmt.Sprintf("%s : build n° %d %s", jb.FullName, c.Number, word)
+		msg := i18n.F("%s : build n° %d %s", jb.FullName, c.Number, word)
 		if c.Timestamp > 0 {
-			msg += " (" + time.UnixMilli(int64(c.Timestamp)).UTC().Format("02/01/2006 15:04 UTC") + ")"
+			msg = i18n.F("%s (%s)", msg, time.UnixMilli(int64(c.Timestamp)).UTC().Format("02/01/2006 15:04 UTC"))
 		}
 		if c.URL != "" && st != model.CheckOK {
-			msg += " " + c.URL
+			msg = i18n.F("%s %s", msg, c.URL)
 		}
-		checks = append(checks, model.Check{TS: ts, Name: "jenkins.job.status", Status: st, Message: model.Truncate(msg, 300), Tags: tags(jkv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "jenkins.job.status", Status: st, Message: msg.Truncate(300), Tags: tags(jkv...)})
 	}
 	b.Gauge("jenkins.jobs.total", "count", total, kv...)
 	b.Gauge("jenkins.jobs.failing", "count", failing, kv...)
@@ -259,7 +259,7 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	var q jenkinsQueue
 	if err := j.http.getJSON(ctx, "/queue/api/json?tree=items[id,blocked,buildable,stuck,inQueueSince,why,task[name,fullName]]", &q); err == nil {
 		var blocked, buildable, stuck, oldest float64
-		var stuckNames []string
+		var stuckNames []i18n.Msg
 		for _, it := range q.Items {
 			switch {
 			case it.Blocked:
@@ -271,9 +271,10 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 				stuck++
 				n := firstNonEmpty(it.Task.FullName, it.Task.Name)
 				if it.Why != "" {
-					n += " (" + model.Truncate(it.Why, 120) + ")"
+					stuckNames = append(stuckNames, i18n.F("%s (%s)", n, model.Truncate(it.Why, 120)))
+				} else {
+					stuckNames = append(stuckNames, i18n.Raw(n))
 				}
-				stuckNames = append(stuckNames, n)
 			}
 			if it.InQueueSince > 0 {
 				oldest = max(oldest, float64(ts)/1000-it.InQueueSince/1000)
@@ -284,12 +285,12 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		b.Gauge("jenkins.queue.buildable", "count", buildable, kv...)
 		b.Gauge("jenkins.queue.stuck", "count", stuck, kv...)
 		b.Gauge("jenkins.queue.oldest_age", "second", round1(oldest), kv...)
-		st, msg := model.CheckOK, fmt.Sprintf("%d build(s) en attente, aucun bloqué", len(q.Items))
+		st, msg := model.CheckOK, i18n.F("%d build(s) en attente, aucun bloqué", len(q.Items))
 		if stuck > 0 {
-			sort.Strings(stuckNames)
-			st, msg = model.CheckWarn, fmt.Sprintf("%g build(s) bloqué(s) dans la file : %s", stuck, strings.Join(stuckNames, " ; "))
+			sort.Slice(stuckNames, func(a, c int) bool { return stuckNames[a].String() < stuckNames[c].String() })
+			st, msg = model.CheckWarn, i18n.F("%g build(s) bloqué(s) dans la file : %s", stuck, i18n.Join(stuckNames, " ; "))
 		}
-		checks = append(checks, model.Check{TS: ts, Name: "jenkins.queue", Status: st, Message: model.Truncate(msg, 500), Tags: tags(kv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "jenkins.queue", Status: st, Message: msg.Truncate(500), Tags: tags(kv...)})
 	} else {
 		errs = append(errs, err.Error())
 	}
@@ -308,23 +309,23 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		for _, n := range cp.Computer {
 			nkv := j.kvs("node", n.Name)
 			v := 0.0
-			st, msg := model.CheckOK, n.Name+" en ligne"
+			st, msg := model.CheckOK, i18n.F("%s en ligne", n.Name)
 			switch {
 			case n.Offline && n.TempOffline:
-				v, st, msg = 1, model.CheckWarn, n.Name+" mis hors ligne par un administrateur"
+				v, st, msg = 1, model.CheckWarn, i18n.F("%s mis hors ligne par un administrateur", n.Name)
 			case n.Offline:
-				v, st, msg = 1, model.CheckCrit, n.Name+" hors ligne"
+				v, st, msg = 1, model.CheckCrit, i18n.F("%s hors ligne", n.Name)
 			}
 			if n.Offline {
 				offline++
 				if r := strings.TrimSpace(n.OfflineReason); r != "" {
-					msg += " : " + model.Truncate(r, 200)
+					msg = i18n.F("%s : %s", msg, model.Truncate(r, 200))
 				}
 			}
 			b.Gauge("jenkins.node.offline", "", v, nkv...)
 			b.Gauge("jenkins.node.executors", "count", n.Executors, nkv...)
 			jenkinsMonitors(b, n.Monitor, nkv)
-			checks = append(checks, model.Check{TS: ts, Name: "jenkins.node.status", Status: st, Message: model.Truncate(msg, 300), Tags: tags(nkv...)})
+			checks = append(checks, model.Check{TS: ts, Name: "jenkins.node.status", Status: st, Message: msg.Truncate(300), Tags: tags(nkv...)})
 		}
 		b.Gauge("jenkins.nodes.total", "count", float64(len(cp.Computer)), kv...)
 		b.Gauge("jenkins.nodes.offline", "count", offline, kv...)
@@ -333,7 +334,7 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	}
 
 	// Santé : plugin Metrics (absent = rien), arrêt préparé.
-	var bad []string
+	var bad []i18n.Msg
 	hc := map[string]struct {
 		Healthy bool   `json:"healthy"`
 		Message string `json:"message"`
@@ -350,33 +351,33 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			v := 1.0
 			if !hc[k].Healthy {
 				v = 0
-				m := k
 				if hc[k].Message != "" {
-					m += " (" + model.Truncate(hc[k].Message, 120) + ")"
+					bad = append(bad, i18n.F("%s (%s)", k, model.Truncate(hc[k].Message, 120)))
+				} else {
+					bad = append(bad, i18n.Raw(k))
 				}
-				bad = append(bad, m)
 			}
 			b.Gauge("jenkins.health_check", "", v, j.kvs("check", k)...)
 		}
 	}
-	st, msg := model.CheckOK, "Jenkins "+version+" en service"
+	st, msg := model.CheckOK, i18n.F("Jenkins %s en service", version)
 	if plugin {
-		msg += fmt.Sprintf(", %d contrôles de santé au vert", len(hc))
+		msg = i18n.F("Jenkins %s en service, %d contrôles de santé au vert", version, len(hc))
 	}
 	switch {
 	case len(bad) > 0:
-		st, msg = model.CheckCrit, "contrôles de santé en défaut : "+strings.Join(bad, " ; ")
+		st, msg = model.CheckCrit, i18n.F("contrôles de santé en défaut : %s", i18n.Join(bad, " ; "))
 	case root.QuietingDown:
-		st, msg = model.CheckWarn, "arrêt préparé (quietingDown) : aucun nouveau build ne démarre"
+		st, msg = model.CheckWarn, i18n.F("arrêt préparé (quietingDown) : aucun nouveau build ne démarre")
 	}
-	checks = append(checks, model.Check{TS: ts, Name: "jenkins.health", Status: st, Message: model.Truncate(msg, 500), Tags: tags(kv...)})
+	checks = append(checks, model.Check{TS: ts, Name: "jenkins.health", Status: st, Message: msg.Truncate(500), Tags: tags(kv...)})
 	quiet := 0.0
 	if root.QuietingDown {
 		quiet = 1
 	}
 	b.Gauge("jenkins.quieting_down", "", quiet, kv...)
 
-	ok := fmt.Sprintf("Jenkins %s : %g tâche(s), %g en échec", version, total, failing)
+	ok := i18n.F("Jenkins %s : %g tâche(s), %g en échec", version, total, failing)
 	checks = append(checks, j.okCheck(ts, tags, ok))
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")

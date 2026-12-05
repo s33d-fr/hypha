@@ -3,12 +3,12 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"strconv"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -184,24 +184,24 @@ func (w *wsus) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 	apiErr := ""
 	for _, e := range info.Errors {
 		if strings.HasPrefix(e, "api") {
-			apiErr = e
+			apiErr = strings.TrimPrefix(strings.TrimPrefix(e, "api"), " : ")
 		}
 	}
 	switch {
 	case !up:
-		checks = append(checks, connCheck("wsus.can_connect", ts, false, "service WsusService arrêté : WSUS ne sert plus les clients", tags()))
+		checks = append(checks, connCheck("wsus.can_connect", ts, false, i18n.F("service WsusService arrêté : WSUS ne sert plus les clients"), tags()))
 	case err != nil:
-		checks = append(checks, connCheck("wsus.can_connect", ts, false, model.Truncate("API d'administration illisible : "+err.Error(), 300), tags()))
+		checks = append(checks, connCheck("wsus.can_connect", ts, false, i18n.F("API d'administration illisible : %s", err).Truncate(300), tags()))
 	case apiErr != "":
-		checks = append(checks, connCheck("wsus.can_connect", ts, false, model.Truncate("API d'administration en échec : "+apiErr, 300), tags()))
+		checks = append(checks, connCheck("wsus.can_connect", ts, false, i18n.F("API d'administration en échec : %s", apiErr).Truncate(300), tags()))
 	}
 	if err != nil {
 		return checks, "partiel : " + err.Error()
 	}
 	if info.Pool != "" {
-		st, msg := model.CheckOK, "pool d'applications WsusPool démarré"
+		st, msg := model.CheckOK, i18n.F("pool d'applications WsusPool démarré")
 		if info.Pool != "Started" {
-			st, msg = model.CheckCrit, "pool d'applications WsusPool : "+info.Pool+" (les clients et la console ne joignent plus WSUS)"
+			st, msg = model.CheckCrit, i18n.F("pool d'applications WsusPool : %s (les clients et la console ne joignent plus WSUS)", info.Pool)
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "wsus.app_pool", Status: st, Message: msg, Tags: tags()})
 	}
@@ -224,10 +224,10 @@ func (w *wsus) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 	}
 	// Synchronisation avec le serveur amont (Microsoft Update ou WSUS parent).
 	maxAge := w.cfg.SyncMaxAge.D()
-	st, msg := model.CheckOK, "synchronisation réussie"
+	st, msg := model.CheckOK, i18n.F("synchronisation réussie")
 	if info.SuccessAge != nil && *info.SuccessAge >= 0 {
 		b.Gauge("wsus.sync.age", "second", *info.SuccessAge)
-		msg += " il y a " + (time.Duration(*info.SuccessAge) * time.Second).Round(time.Minute).String()
+		msg = i18n.F("synchronisation réussie il y a %s", (time.Duration(*info.SuccessAge) * time.Second).Round(time.Minute))
 	}
 	if ls := info.LastSync; ls != nil {
 		b.Gauge("wsus.sync.duration", "second", ls.Duration)
@@ -239,37 +239,37 @@ func (w *wsus) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 	}
 	switch {
 	case info.SyncStatus == "Running":
-		st, msg = model.CheckOK, "synchronisation en cours"
+		st, msg = model.CheckOK, i18n.F("synchronisation en cours")
 	case info.LastSync != nil && info.LastSync.Result == "Failed":
-		st, msg = model.CheckCrit, "dernière synchronisation en échec"
+		st, msg = model.CheckCrit, i18n.F("dernière synchronisation en échec")
 		if t := strings.TrimSpace(firstNonEmpty(info.LastSync.ErrorText, info.LastSync.Error)); t != "" {
-			msg += " : " + model.Truncate(t, 250)
+			msg = i18n.F("dernière synchronisation en échec : %s", model.Truncate(t, 250))
 		}
 	case info.SuccessAge == nil || *info.SuccessAge < 0:
-		st, msg = model.CheckWarn, "aucune synchronisation réussie (première synchronisation jamais faite ?)"
+		st, msg = model.CheckWarn, i18n.F("aucune synchronisation réussie (première synchronisation jamais faite ?)")
 	case time.Duration(*info.SuccessAge)*time.Second > maxAge:
-		st, msg = model.CheckWarn, fmt.Sprintf("dernière synchronisation réussie il y a %s (plus de %s)",
-			(time.Duration(*info.SuccessAge) * time.Second).Round(time.Hour), maxAge)
+		st, msg = model.CheckWarn, i18n.F("dernière synchronisation réussie il y a %s (plus de %s)",
+			(time.Duration(*info.SuccessAge)*time.Second).Round(time.Hour), maxAge)
 	case info.LastSync != nil && info.LastSync.Result == "Canceled":
-		st, msg = model.CheckWarn, "dernière synchronisation annulée"
+		st, msg = model.CheckWarn, i18n.F("dernière synchronisation annulée")
 	}
 	if !info.SyncAuto && st == model.CheckOK {
-		msg += " (synchronisation manuelle seulement)"
+		msg = i18n.F("%s (synchronisation manuelle seulement)", msg)
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "wsus.sync", Status: st, Message: msg, Tags: tags()})
 	if up {
-		m := "WSUS " + info.Version + " en service"
+		m := i18n.F("WSUS %s en service", info.Version)
 		if c, ok := info.Status["computers"]; ok {
-			m += fmt.Sprintf(", %g ordinateur(s), %g mise(s) à jour en attente d'approbation", c, info.Status["not_approved"])
+			m = i18n.F("%s, %g ordinateur(s), %g mise(s) à jour en attente d'approbation", m, c, info.Status["not_approved"])
 		}
 		if info.Database != nil {
 			if info.Database.WID {
-				m += ", base interne (WID)"
+				m = i18n.F("%s, base interne (WID)", m)
 			} else {
-				m += ", base " + info.Database.Name + " sur " + info.Database.Server
+				m = i18n.F("%s, base %s sur %s", m, info.Database.Name, info.Database.Server)
 			}
 		}
-		checks = append(checks, connCheck("wsus.can_connect", ts, true, model.Truncate(m, 300), tags()))
+		checks = append(checks, connCheck("wsus.can_connect", ts, true, m.Truncate(300), tags()))
 	}
 	if len(info.Errors) > 0 {
 		return checks, "partiel : " + strings.Join(info.Errors, " ; ")

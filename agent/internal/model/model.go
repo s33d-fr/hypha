@@ -3,11 +3,14 @@
 package model
 
 import (
+	"encoding/json"
 	"math"
 	"sort"
 	"strconv"
 	"time"
 	"unicode/utf8"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // AgentInfo est l'objet "agent" présent dans chaque corps envoyé.
@@ -162,13 +165,22 @@ type Log struct {
 	SpanID     *string           `json:"span_id"`
 }
 
-// Check est le résultat d'un contrôle de service (§ 3.4).
+// Check est le résultat d'un contrôle de service (§ 3.4). Le message part en français, avec sa forme
+// traduisible (message_i18n) quand il en a une.
 type Check struct {
 	TS      int64             `json:"ts"`
 	Name    string            `json:"name"`
 	Status  int               `json:"status"`
-	Message string            `json:"message"`
+	Message i18n.Msg          `json:"message"`
 	Tags    map[string]string `json:"tags"`
+}
+
+func (c Check) MarshalJSON() ([]byte, error) {
+	type plain Check
+	return json.Marshal(struct {
+		plain
+		MessageI18n json.RawMessage `json:"message_i18n,omitempty"`
+	}{plain(c), c.Message.Wire()})
 }
 
 // Statuts des contrôles.
@@ -179,17 +191,26 @@ const (
 	CheckUnknown = 3
 )
 
-// Event est un événement (§ 3.5).
+// Event est un événement (§ 3.5). Titre et texte partent en français, avec leur forme traduisible.
 type Event struct {
 	TS             int64             `json:"ts"`
 	Source         string            `json:"source"`
 	Type           string            `json:"type"`
-	Title          string            `json:"title"`
-	Text           string            `json:"text"`
+	Title          i18n.Msg          `json:"title"`
+	Text           i18n.Msg          `json:"text"`
 	AlertType      string            `json:"alert_type"`
 	Priority       string            `json:"priority"`
 	Tags           map[string]string `json:"tags"`
 	AggregationKey string            `json:"aggregation_key"`
+}
+
+func (e Event) MarshalJSON() ([]byte, error) {
+	type plain Event
+	return json.Marshal(struct {
+		plain
+		TitleI18n json.RawMessage `json:"title_i18n,omitempty"`
+		TextI18n  json.RawMessage `json:"text_i18n,omitempty"`
+	}{plain(e), e.Title.Wire(), e.Text.Wire()})
 }
 
 // Process est une ligne de l'instantané des processus (§ 3.6).

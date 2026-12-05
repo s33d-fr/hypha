@@ -18,6 +18,7 @@ import (
 	"sync"
 	"time"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -188,9 +189,10 @@ func (r *Runner) runOne(ctx context.Context, e *entry) {
 	if out.Details == nil {
 		out.Details = map[string]any{}
 	}
-	if res.Error != "" {
-		msg := res.Error
+	if !res.Error.IsZero() {
+		msg := res.Error.String()
 		out.Error = &msg
+		out.ErrorI18n = res.Error.Wire()
 	}
 	r.mu.Lock()
 	r.results = append(r.results, out)
@@ -216,7 +218,7 @@ type Result struct {
 	OK         bool
 	StatusCode *int
 	LatencyMS  *float64
-	Error      string
+	Error      i18n.Msg
 	Details    map[string]any
 	Skip       string
 }
@@ -253,7 +255,7 @@ func Execute(ctx context.Context, t Test) Result {
 	case "smtp", "imap":
 		return probeMail(ctx, t.Kind, t.Target, cfg)
 	}
-	return Result{Error: "type de test inconnu : " + t.Kind}
+	return Result{Error: i18n.F("type de test inconnu : %s", t.Kind)}
 }
 
 func ptrInt(v int) *int { return &v }

@@ -3,11 +3,11 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -102,7 +102,7 @@ func (c *CouchDB) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	}
 	err := c.http.getJSON(ctx, "/", &welcome)
 	if err == nil && welcome.CouchDB == "" {
-		err = fmt.Errorf("la réponse ne vient pas de CouchDB")
+		err = i18n.Errorf("la réponse ne vient pas de CouchDB")
 	}
 	var raw json.RawMessage
 	if err == nil {
@@ -195,5 +195,5 @@ func (c *CouchDB) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			b.Gauge("couchdb.active_tasks", "task", n, c.kvs("task_type", t)...)
 		}
 	}
-	return []model.Check{c.okCheck(ts, tags, "CouchDB "+welcome.Version+" joignable")}, "ok"
+	return []model.Check{c.okCheck(ts, tags, i18n.F("CouchDB %s joignable", welcome.Version))}, "ok"
 }

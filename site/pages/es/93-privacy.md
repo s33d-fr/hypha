@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /es/privacy/
 title: Política de privacidad de HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Cómo trata S33D los datos personales en el servicio HYPHA: datos de cuenta y facturación, datos de monitorización de los clientes, periodos de retención, encargados del tratamiento, alojamiento en Francia, derechos de los interesados."
-lead: HYPHA está alojado por S33D en su propia infraestructura, en Francia. Esta página explica qué datos tratamos, para qué, durante cuánto tiempo, con quién y cómo ejercer tus derechos. Versión del 19 de noviembre de 2026. Esta traducción al español se ofrece para tu comodidad; prevalece la versión francesa.
+lead: HYPHA está alojado por S33D en su propia infraestructura, en Francia. Esta página explica qué datos tratamos, para qué, durante cuánto tiempo, con quién y cómo ejercer tus derechos. Versión del 4 de diciembre de 2026. Esta traducción al español se ofrece para tu comodidad; prevalece la versión francesa.
 ---
 > Traducción ofrecida para tu comodidad. Solo la versión francesa es vinculante.
 
@@ -26,10 +26,10 @@ Si autoaloja (plan Libre), S33D no recibe ningún dato: todo se queda en el serv
 
 | Datos | Finalidad | Base jurídica | Conservación |
 |---|---|---|---|
-| Cuenta: identificador, dirección de correo, nombre, fecha del último inicio de sesión | crear y proteger el acceso, vincular a los espacios de trabajo | ejecución del contrato | mientras exista la cuenta; borrado previa solicitud |
-| Espacios de trabajo: pertenencia, rol, invitaciones | gestionar los derechos dentro de un espacio de trabajo | ejecución del contrato | mientras exista el espacio de trabajo |
+| Cuenta: identificador, dirección de correo, nombre, fecha del último inicio de sesión | crear y proteger el acceso, vincular a los espacios de trabajo | ejecución del contrato | mientras exista la cuenta; borrado previa solicitud, o en un plazo de 25 horas tras la eliminación de tu cuenta S33D |
+| Espacios de trabajo: pertenencia, rol, invitaciones | gestionar los derechos dentro de un espacio de trabajo | ejecución del contrato | mientras exista el espacio de trabajo; tu pertenencia termina con tu cuenta |
 | Sesión: cookie `hypha_session`, dirección IP y navegador de la sesión | mantener tu sesión iniciada | ejecución del contrato | 7 días |
-| Registro de auditoría: autor, acción, objeto, fecha, dirección IP | seguridad, prueba de los cambios | interés legítimo | 13 meses |
+| Registro de auditoría: autor, acción, objeto, fecha, dirección IP, navegador | seguridad, prueba de los cambios | interés legítimo | 13 meses; tus entradas pierden tu nombre, tu dirección IP y tu navegador cuando eliminas tu cuenta |
 | Facturación: razón social, correo de facturación, país, número de IVA, suscripción, consumo, facturas | facturar los planes de pago | ejecución del contrato, obligación legal | 10 años para los registros contables |
 | Intercambios con el soporte | atender solicitudes | ejecución del contrato, interés legítimo | 3 años tras el último intercambio |
 | Registros técnicos del servidor: dirección IP, fecha, página solicitada, navegador | seguridad y buen funcionamiento del servicio | interés legítimo, obligación legal | 1 año como máximo |
@@ -67,6 +67,8 @@ El periodo de consulta depende del plan; después, los datos se borran cuando se
 | Inventario de hardware y software | último informe de cada host | último informe de cada host | al eliminar el host o el espacio de trabajo |
 
 Los ajustes del espacio de trabajo (monitores, paneles, canales, incidentes) se conservan mientras exista el espacio de trabajo. A petición del propietario, el espacio de trabajo y sus datos se borran sin esperar a estos plazos, sin perjuicio de los registros de facturación.
+
+Cuando eliminas tu cuenta S33D, HYPHA borra en un plazo de 25 horas en condiciones normales tu cuenta y cada espacio de trabajo del que eras el único miembro, con sus datos. Un espacio de trabajo compartido sigue siendo de sus demás miembros: si eras su único propietario, el administrador más antiguo pasa a serlo; las claves de API que creaste se eliminan y tu dirección se sustituye por una mención neutra en los incidentes y en el registro de auditoría. Los canales de notificación se quedan como los configuró el espacio de trabajo. Los justificantes de facturación se conservan 10 años, sin razón social, correo electrónico de facturación ni número de IVA.
 
 ## 4. Destinatarios y encargados del tratamiento
 

@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -60,7 +61,7 @@ func newNvidiaGPU(cfg config.NvidiaGPUConfig) *NvidiaGPU {
 	return n
 }
 
-var errNoNvidiaSMI = errors.New("nvidia-smi introuvable")
+var errNoNvidiaSMI = i18n.Errorf("nvidia-smi introuvable")
 
 // nvidiaSMIPath : chemin de la conf, sinon le PATH, sinon le dossier historique sous Windows.
 func nvidiaSMIPath(configured string) (string, bool) {
@@ -117,7 +118,7 @@ func (n *NvidiaGPU) queryGPUs(ctx context.Context) ([]map[string]string, error) 
 		}
 		return parseGPUCSV(out, n.fields)
 	}
-	return nil, errors.New("nvidia-smi : requête impossible")
+	return nil, i18n.Errorf("nvidia-smi : requête impossible")
 }
 
 // parseGPUCSV : une ligne par GPU, colonnes dans l'ordre des champs demandés.
@@ -132,13 +133,13 @@ func parseGPUCSV(out []byte, fields []string) ([]map[string]string, error) {
 			break
 		}
 		if err != nil {
-			return nil, fmt.Errorf("sortie de nvidia-smi illisible : %v", err)
+			return nil, i18n.Errorf("sortie de nvidia-smi illisible : %v", err)
 		}
 		if len(rec) != len(fields) {
 			if len(rec) == 1 && strings.TrimSpace(rec[0]) == "" {
 				continue
 			}
-			return nil, fmt.Errorf("sortie de nvidia-smi inattendue : %d colonnes pour %d champs", len(rec), len(fields))
+			return nil, i18n.Errorf("sortie de nvidia-smi inattendue : %d colonnes pour %d champs", len(rec), len(fields))
 		}
 		g := map[string]string{}
 		for i, f := range fields {
@@ -223,7 +224,7 @@ func (n *NvidiaGPU) collect(ctx context.Context, now time.Time, b *model.SeriesB
 		if silent, st := n.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "gpu.can_query", Status: model.CheckCrit, Message: err.Error(), Tags: tags()}},
+		return []model.Check{{TS: ts, Name: "gpu.can_query", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags()}},
 			"erreur : " + err.Error()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 40*time.Second)
@@ -233,7 +234,7 @@ func (n *NvidiaGPU) collect(ctx context.Context, now time.Time, b *model.SeriesB
 		return fail(err)
 	}
 	if len(gpus) == 0 {
-		return fail(errors.New("nvidia-smi ne voit aucun GPU"))
+		return fail(i18n.Errorf("nvidia-smi ne voit aucun GPU"))
 	}
 	n.det.ok()
 	b.Gauge("gpu.count", "device", float64(len(gpus)))
@@ -293,14 +294,14 @@ func (n *NvidiaGPU) collect(ctx context.Context, now time.Time, b *model.SeriesB
 			b.Gauge("gpu.throttle.thermal", "", v, kv...)
 		}
 		label := fmt.Sprintf("GPU %s (%s)", g["index"], g["name"])
-		st, msg := model.CheckOK, label+" : sain"
+		st, msg := model.CheckOK, i18n.F("%s : sain", label)
 		switch {
 		case okE && uncorr > 0:
-			st, msg = model.CheckCrit, fmt.Sprintf("%s : %g erreur(s) ECC non corrigée(s) depuis le chargement du pilote", label, uncorr)
+			st, msg = model.CheckCrit, i18n.F("%s : %g erreur(s) ECC non corrigée(s) depuis le chargement du pilote", label, uncorr)
 		case thermal:
-			st, msg = model.CheckWarn, label+" : horloges réduites pour cause de chaleur"
+			st, msg = model.CheckWarn, i18n.F("%s : horloges réduites pour cause de chaleur", label)
 		case corr > 0:
-			msg = fmt.Sprintf("%s : sain (%g erreur(s) ECC corrigée(s))", label, corr)
+			msg = i18n.F("%s : sain (%g erreur(s) ECC corrigée(s))", label, corr)
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "gpu.health", Status: st, Message: msg, Tags: tags(kv...)})
 	}
@@ -338,9 +339,9 @@ func (n *NvidiaGPU) collect(ctx context.Context, now time.Time, b *model.SeriesB
 			}
 		}
 	}
-	msg := fmt.Sprintf("%d GPU NVIDIA lu(s) par nvidia-smi", len(gpus))
+	msg := i18n.F("%d GPU NVIDIA lu(s) par nvidia-smi", len(gpus))
 	if driver != "" {
-		msg += ", pilote " + driver
+		msg = i18n.F("%d GPU NVIDIA lu(s) par nvidia-smi, pilote %s", len(gpus), driver)
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "gpu.can_query", Status: model.CheckOK, Message: msg, Tags: tags()})
 	return checks, state

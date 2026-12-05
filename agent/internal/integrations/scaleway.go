@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -27,26 +28,29 @@ func newScaleway(cfg config.ScalewayConfig, d Deps) *cloudConn {
 	c.poll = func(ctx context.Context) vsSnapshot {
 		start := time.Now()
 		var s vsSnapshot
+		var errMsgs []i18n.Msg
 		servers, metal := 0, 0
 		for _, zone := range cfg.Zones {
 			n, err := scwInstances(ctx, client, base, hdr, zone, cfg.Tags, &s)
 			servers += n
 			if err != nil {
 				s.errs = append(s.errs, zone+" (instances) : "+err.Error())
+				errMsgs = append(errMsgs, i18n.F("%s (instances) : %s", zone, err))
 			}
 			n, err = scwMetal(ctx, client, base, hdr, zone, cfg.Tags, &s)
 			metal += n
 			if err != nil {
 				s.errs = append(s.errs, zone+" (Elastic Metal) : "+err.Error())
+				errMsgs = append(errMsgs, i18n.F("%s (Elastic Metal) : %s", zone, err))
 			}
 		}
 		conn := ovhCheck{"scaleway.can_connect", model.CheckOK,
-			fmt.Sprintf("%d instance(s) et %d serveur(s) Elastic Metal dans %d zone(s)", servers, metal, len(cfg.Zones)), nil}
+			i18n.F("%d instance(s) et %d serveur(s) Elastic Metal dans %d zone(s)", servers, metal, len(cfg.Zones)), nil}
 		switch {
 		case len(s.errs) == 2*len(cfg.Zones):
-			conn.status, conn.msg = model.CheckCrit, model.Truncate(strings.Join(s.errs, " ; "), 400)
+			conn.status, conn.msg = model.CheckCrit, i18n.Join(errMsgs, " ; ").Truncate(400)
 		case len(s.errs) > 0:
-			conn.status, conn.msg = model.CheckWarn, conn.msg+" ; lecture partielle : "+model.Truncate(strings.Join(s.errs, " ; "), 300)
+			conn.status, conn.msg = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.msg, i18n.Join(errMsgs, " ; ").Truncate(300))
 		}
 		s.checks = append(s.checks, conn)
 		s.at, s.took = time.Now(), time.Since(start)
@@ -122,10 +126,10 @@ func scwInstances(ctx context.Context, client *http.Client, base string, hdr map
 			r.version = sv.Image.Name
 		}
 		kv := []string{"scw_zone", zone, "scw_server", sv.Name}
-		st, msg := model.CheckOK, fmt.Sprintf("%s (%s) : %s", sv.Name, sv.CommercialType, sv.State)
+		st, msg := model.CheckOK, i18n.F("%s (%s) : %s", sv.Name, sv.CommercialType, sv.State)
 		switch sv.State {
 		case "locked":
-			st, msg = model.CheckCrit, msg+", verrouillée par Scaleway (abus signalé ou facture impayée)"
+			st, msg = model.CheckCrit, i18n.F("%s (%s) : %s, verrouillée par Scaleway (abus signalé ou facture impayée)", sv.Name, sv.CommercialType, sv.State)
 		case "running", "stopped", "stopped in place", "starting", "stopping":
 		default:
 			st = model.CheckWarn
@@ -135,7 +139,7 @@ func scwInstances(ctx context.Context, client *http.Client, base string, hdr map
 			maint = append(maint, strings.TrimSpace(m.Reason+" "+m.StartDate))
 		}
 		if len(maint) > 0 {
-			msg += " ; maintenance planifiée : " + strings.Join(maint, ", ")
+			msg = i18n.F("%s ; maintenance planifiée : %s", msg, strings.Join(maint, ", "))
 			if st == model.CheckOK {
 				st = model.CheckWarn
 			}
@@ -195,12 +199,12 @@ func scwMetal(ctx context.Context, client *http.Client, base string, hdr map[str
 			PowerState: sv.Status, Model: sv.OfferName, Vendor: "Scaleway"}
 		r.platform = "Scaleway Elastic Metal"
 		kv := []string{"scw_zone", zone, "scw_server", sv.Name}
-		st, msg := model.CheckOK, fmt.Sprintf("%s (%s) : %s", sv.Name, sv.OfferName, sv.Status)
+		st, msg := model.CheckOK, i18n.F("%s (%s) : %s", sv.Name, sv.OfferName, sv.Status)
 		switch {
 		case sv.Status == "error" || sv.Status == "locked":
 			st = model.CheckCrit
 		case sv.Status == "ready" && sv.PingStatus == "ping_status_down":
-			st, msg = model.CheckCrit, msg+", ne répond plus au ping de Scaleway"
+			st, msg = model.CheckCrit, i18n.F("%s (%s) : %s, ne répond plus au ping de Scaleway", sv.Name, sv.OfferName, sv.Status)
 		case sv.Status != "ready" && sv.Status != "stopped":
 			st = model.CheckWarn
 		}
@@ -210,4 +214,3 @@ func scwMetal(ctx context.Context, client *http.Client, base string, hdr map[str
 	s.gauges = append(s.gauges, ovhGauge{name: "scaleway.baremetal.servers", unit: "count", v: float64(len(all)), kv: []string{"scw_zone", zone}})
 	return len(all), nil
 }
-

@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -198,9 +199,9 @@ func (w *webWatch) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		w.alerted[o.addr] = now
 		evs = append(evs, model.Event{TS: model.Ms(now), Source: "defense", Type: "defense_web_burst", AlertType: "warning",
 			Priority: "normal", AggregationKey: "web:" + o.addr, Tags: tags(),
-			Title: model.Truncate(fmt.Sprintf("Sondage web depuis %s (%d requêtes en %s)", o.addr, o.n, w.cfg.Window.D()), 200),
-			Text: model.Truncate(fmt.Sprintf("%d requêtes vers des fichiers sensibles ou du système (%s). Exemples : %s.",
-				o.n, o.services, strings.Join(w.srcs[o.addr].samples, " ; ")), 4000)})
+			Title: i18n.F("Sondage web en provenance de %s (%d requêtes en %s)", o.addr, o.n, w.cfg.Window.D()).Truncate(200),
+			Text: i18n.F("%d requêtes vers des fichiers sensibles ou du système (%s). Exemples : %s.",
+				o.n, o.services, strings.Join(w.srcs[o.addr].samples, " ; ")).Truncate(4000)})
 	}
 	nfiles := len(w.files)
 	w.mu.Unlock()
@@ -217,18 +218,18 @@ func (w *webWatch) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 	c := model.Check{TS: model.Ms(now), Name: "defense.web", Status: model.CheckOK, Tags: tags()}
 	if len(off) > 0 {
 		c.Status = model.CheckWarn
-		parts := make([]string, 0, 5)
+		parts := make([]i18n.Msg, 0, 6)
 		for i, o := range off {
 			if i == 5 {
-				parts = append(parts, fmt.Sprintf("et %d autre(s)", len(off)-5))
+				parts = append(parts, i18n.F("et %d autre(s)", len(off)-5))
 				break
 			}
-			parts = append(parts, fmt.Sprintf("%s : %d (%s)", o.addr, o.n, o.services))
+			parts = append(parts, i18n.F("%s : %d (%s)", o.addr, o.n, o.services))
 		}
-		c.Message = model.Truncate(fmt.Sprintf("%d adresse(s) au-delà de %d sondages en %s : %s", len(off), w.cfg.Threshold,
-			w.cfg.Window.D(), strings.Join(parts, " ; ")), 2000)
+		c.Message = i18n.F("%d adresse(s) au-delà de %d sondages en %s : %s", len(off), w.cfg.Threshold,
+			w.cfg.Window.D(), i18n.Join(parts, " ; ")).Truncate(2000)
 	} else {
-		c.Message = fmt.Sprintf("aucune adresse au-delà de %d sondages en %s (%d journal(aux) d'accès lus)", w.cfg.Threshold, w.cfg.Window.D(), nfiles)
+		c.Message = i18n.F("aucune adresse au-delà de %d sondages en %s (%d journal(aux) d'accès lus)", w.cfg.Threshold, w.cfg.Window.D(), nfiles)
 	}
 	if len(evs) > 0 && w.post != nil {
 		w.post(routeEvents, map[string]any{"events": evs})

@@ -88,7 +88,7 @@ class LoginRefused(Exception):
     pass
 
 
-async def oidc_login(conn, claims: dict, saas: bool) -> tuple[int, int]:
+async def oidc_login(conn, claims: dict, saas: bool, lang: str | None = None) -> tuple[int, int]:
     """Retrouve ou crée l'utilisateur d'un id_token ; rend (user_id, org_id).
 
     SaaS : un utilisateur sans organisation en reçoit une (rôle owner, clé « par défaut »).
@@ -125,7 +125,7 @@ async def oidc_login(conn, claims: dict, saas: bool) -> tuple[int, int]:
     # Pas de clé créée ici : son secret ne s'afficherait nulle part. La page d'installation en crée
     # une et l'insère dans la commande.
     from ..monitors.defaults import provision_org
-    await provision_org(conn, org["id"], user_id, email)
+    await provision_org(conn, org["id"], user_id, email, lang)
     log.info("organisation %s créée à la première connexion de l'utilisateur %s", org["slug"], user_id)
     return user_id, org["id"]
 

@@ -41,7 +41,7 @@ func TestHypervVMs(t *testing.T) {
 		"hyperv.can_connect/":       {model.CheckOK, "5 VM, 2 en marche"},
 	} {
 		c, ok := got[key]
-		if !ok || c.Status != want.st || !strings.Contains(c.Message, want.text) {
+		if !ok || c.Status != want.st || !strings.Contains(c.Message.String(), want.text) {
 			t.Fatalf("%s : %+v (attendu %d %q)", key, c, want.st, want.text)
 		}
 	}

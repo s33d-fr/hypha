@@ -92,10 +92,11 @@ def test_parse_dbm():
 def test_parse_synthetic_results_and_action_result():
     out, dropped = AB.parse_synthetic_results({"results": [
         {"test_id": 3, "ts": NOW, "ok": False, "status_code": 503, "latency_ms": 12.5, "error": "boom",
-         "details": {"steps": []}, "location": "agent:web-01"},
+         "error_i18n": {"k": "0123456789ab"}, "details": {"steps": []}, "location": "agent:web-01"},
         {"test_id": 3, "ok": "oui"}, {"test_id": 0, "ok": True}, {"test_id": 3, "ts": NOW - 30 * 86400_000, "ok": True},
     ]}, WIN)
     assert len(out) == 1 and dropped == 3 and out[0]["status_code"] == 503
+    assert out[0]["error_i18n"] == {"k": "0123456789ab"}
     r = AB.parse_action_result({"status": "succeeded", "exit_code": 0, "output": "é" * 70_000})
     assert r["status"] == "succeeded" and len(r["output"].encode()) <= AB.MAX_OUTPUT
     with pytest.raises(B.BodyError):

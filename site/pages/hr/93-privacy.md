@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /hr/privacy/
 title: Politika privatnosti HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Kako S33D obrađuje osobne podatke u usluzi HYPHA: podaci o računu i naplati, podaci o nadzoru klijenata, razdoblja zadržavanja, izvršitelji obrade, hosting u Francuskoj, prava ispitanika."
-lead: HYPHA hostira S33D na vlastitoj infrastrukturi, u Francuskoj. Ova stranica kaže koje podatke obrađujemo, zašto, koliko dugo, s kim i kako ostvarujete svoja prava. Verzija od 19. studenoga 2026. Ovaj je prijevod namijenjen lakšem razumijevanju. Vrijedi samo francuska verzija.
+lead: HYPHA hostira S33D na vlastitoj infrastrukturi, u Francuskoj. Ova stranica kaže koje podatke obrađujemo, zašto, koliko dugo, s kim i kako ostvarujete svoja prava. Verzija od 4. prosinca 2026. Ovaj je prijevod namijenjen lakšem razumijevanju. Vrijedi samo francuska verzija.
 ---
 
 > Ovaj je prijevod informativne naravi. Pravno obvezujuća je samo francuska verzija.
@@ -27,10 +27,10 @@ Kod vlastitog hostinga (paket Libre) S33D ne prima nikakve podatke: sve ostaje n
 
 | Podaci | Svrha | Pravna osnova | Zadržavanje |
 |---|---|---|---|
-| Račun: identifikator, adresa e-pošte, ime, datum zadnje prijave | stvoriti i osigurati pristup, povezati s prostorima | izvršavanje ugovora | dok račun postoji; brisanje na zahtjev |
-| Prostori: članstvo, uloga, pozivnice | upravljati pravima unutar prostora | izvršavanje ugovora | dok prostor postoji |
+| Račun: identifikator, adresa e-pošte, ime, datum zadnje prijave | stvoriti i osigurati pristup, povezati s prostorima | izvršavanje ugovora | dok račun postoji; brisanje na zahtjev, ili u roku od 25 sati nakon brisanja vašeg računa S33D |
+| Prostori: članstvo, uloga, pozivnice | upravljati pravima unutar prostora | izvršavanje ugovora | dok prostor postoji; vaše članstvo prestaje s vašim računom |
 | Sesija: kolačić `__Host-hypha_session`, IP adresa i preglednik sesije | održavati vašu prijavu | izvršavanje ugovora | 7 dana |
-| Revizijski dnevnik: autor, radnja, objekt, datum, IP adresa | sigurnost, dokaz o promjenama | legitimni interes | 13 mjeseci |
+| Revizijski dnevnik: autor, radnja, objekt, datum, IP adresa, preglednik | sigurnost, dokaz o promjenama | legitimni interes | 13 mjeseci; brisanjem računa vaši zapisi gube vaše ime, IP adresu i preglednik |
 | Naplata: naziv tvrtke, e-adresa za naplatu, država, PDV broj, pretplata, potrošnja, računi | naplaćivati plaćene pakete | izvršavanje ugovora, zakonska obveza | 10 godina za računovodstvene zapise |
 | Razmjene s podrškom | odgovarati na zahtjeve | izvršavanje ugovora, legitimni interes | 3 godine nakon zadnje razmjene |
 | Tehnički dnevnici poslužitelja: IP adresa, datum, tražena stranica, preglednik | sigurnost i ispravan rad usluge | legitimni interes, zakonska obveza | najviše 1 godina |
@@ -68,6 +68,8 @@ Razdoblje pregleda ovisi o paketu; podaci se zatim brišu kad se izvrši redovit
 | Popis hardvera i softvera | zadnje izvješće svakog hosta | zadnje izvješće svakog hosta | kad se obriše host ili prostor |
 
 Postavke prostora (monitori, nadzorne ploče, kanali, incidenti) čuvaju se dok prostor postoji. Na zahtjev vlasnika prostor i njegovi podaci brišu se bez čekanja tih rokova, uz poštovanje računovodstvenih zapisa.
+
+Kada izbrišete svoj račun S33D, HYPHA u normalnim uvjetima u roku od 25 sati briše vaš račun i svaki prostor čiji ste bili jedini član, zajedno s njegovim podacima. Zajednički prostor ostaje ostalim članovima: ako ste bili njegov jedini vlasnik, vlasnik postaje administrator s najdužim stažem; API ključevi koje ste izradili brišu se, a vaša se adresa u incidentima i revizijskom dnevniku zamjenjuje neutralnom oznakom. Kanali obavijesti ostaju kako ih je prostor postavio. Dokumenti o naplati čuvaju se 10 godina, bez naziva tvrtke, e-adrese za račune i PDV broja.
 
 ## 4. Primatelji i izvršitelji obrade
 

@@ -66,20 +66,20 @@ func (f *fakeOVH) handler(t *testing.T, secret, consumer string) http.HandlerFun
 func ovhRoutes(now time.Time) map[string]string {
 	in := func(d int) string { return now.AddDate(0, 0, d).Format("2006-01-02") }
 	return map[string]string{
-		"/dedicated/server":                            `["ns1.example"]`,
-		"/dedicated/server/ns1.example":                `{"name":"ns1.example","state":"ok","powerState":"poweron","datacenter":"gra1","ip":"192.0.2.10","reverse":"mx.example.org.","commercialRange":"KS-13","monitoring":true,"iam":{"displayName":"mx.example.org"}}`,
-		"/dedicated/server/ns1.example/intervention":   `[1,2]`,
-		"/dedicated/server/ns1.example/task":           `[]`,
-		"/dedicated/server/ns1.example/serviceInfos":   `{"expiration":"` + in(5) + `","status":"ok","renew":{"automatic":false}}`,
-		"/ip":                                          `["192.0.2.10/32","2001:db8::/64"]`,
-		"/ip/192.0.2.10%2F32":                          `{"routedTo":{"serviceName":"ns1.example"}}`,
-		"/ip/192.0.2.10%2F32/spam":                     `["192.0.2.10"]`,
-		"/ip/192.0.2.10%2F32/spam/192.0.2.10":          `{"state":"blockedForSpam","time":1795000000}`,
-		"/ip/192.0.2.10%2F32/antihack":                 `[]`,
-		"/ip/192.0.2.10%2F32/mitigation":               `["192.0.2.10"]`,
-		"/ip/192.0.2.10%2F32/mitigation/192.0.2.10":    `{"auto":true,"permanent":false,"state":"ok"}`,
-		"/domain":                                      `["example.org"]`,
-		"/domain/example.org/serviceInfos":             `{"expiration":"` + in(200) + `","status":"ok","renew":{"automatic":true}}`,
+		"/dedicated/server":                          `["ns1.example"]`,
+		"/dedicated/server/ns1.example":              `{"name":"ns1.example","state":"ok","powerState":"poweron","datacenter":"gra1","ip":"192.0.2.10","reverse":"mx.example.org.","commercialRange":"KS-13","monitoring":true,"iam":{"displayName":"mx.example.org"}}`,
+		"/dedicated/server/ns1.example/intervention": `[1,2]`,
+		"/dedicated/server/ns1.example/task":         `[]`,
+		"/dedicated/server/ns1.example/serviceInfos": `{"expiration":"` + in(5) + `","status":"ok","renew":{"automatic":false}}`,
+		"/ip":                                       `["192.0.2.10/32","2001:db8::/64"]`,
+		"/ip/192.0.2.10%2F32":                       `{"routedTo":{"serviceName":"ns1.example"}}`,
+		"/ip/192.0.2.10%2F32/spam":                  `["192.0.2.10"]`,
+		"/ip/192.0.2.10%2F32/spam/192.0.2.10":       `{"state":"blockedForSpam","time":1795000000}`,
+		"/ip/192.0.2.10%2F32/antihack":              `[]`,
+		"/ip/192.0.2.10%2F32/mitigation":            `["192.0.2.10"]`,
+		"/ip/192.0.2.10%2F32/mitigation/192.0.2.10": `{"auto":true,"permanent":false,"state":"ok"}`,
+		"/domain":                          `["example.org"]`,
+		"/domain/example.org/serviceInfos": `{"expiration":"` + in(200) + `","status":"ok","renew":{"automatic":true}}`,
 		"/dedicated/server/ns1.example/intervention/3": `{"interventionId":3,"type":"hardware : disque remplacé","date":"2026-11-18T10:00:00+01:00"}`,
 	}
 }
@@ -130,7 +130,7 @@ func TestOVHCloudPoll(t *testing.T) {
 	if _, ok := c["ovh.dedicated_server.state"]; ok {
 		t.Fatal("l'état du serveur part sous l'identité du serveur, pas de l'agent")
 	}
-	if s := c["ovh.ip.spam"]; s.Status != model.CheckCrit || !strings.Contains(s.Message, "bloquée pour spam") || s.Tags["ovh_service"] != "" {
+	if s := c["ovh.ip.spam"]; s.Status != model.CheckCrit || !strings.Contains(s.Message.String(), "bloquée pour spam") || s.Tags["ovh_service"] != "" {
 		t.Fatalf("spam (routage pas encore connu au premier passage) : %+v", s)
 	}
 	if s := c["ovh.ip.mitigation"]; s.Status != model.CheckWarn {
@@ -173,8 +173,8 @@ func TestOVHCloudPoll(t *testing.T) {
 		t.Fatalf("événements : %d envoi(s)", len(*posted))
 	}
 	evs := (*posted)[0]["events"].([]model.Event)
-	if len(evs) != 1 || evs[0].Type != "ovh_intervention" || !strings.Contains(evs[0].Title, "mx.example.org") ||
-		!strings.Contains(evs[0].Text, "disque remplacé") {
+	if len(evs) != 1 || evs[0].Type != "ovh_intervention" || !strings.Contains(evs[0].Title.String(), "mx.example.org") ||
+		!strings.Contains(evs[0].Text.String(), "disque remplacé") {
 		t.Fatalf("événement : %+v", evs)
 	}
 	checks, _ = o.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
@@ -193,7 +193,7 @@ func TestOVHCloudRefusedAndStale(t *testing.T) {
 	o.poll(context.Background())
 	checks, state := o.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
 	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.HasPrefix(state, "erreur") ||
-		!strings.Contains(checks[0].Message, "identifiants refusés") {
+		!strings.Contains(checks[0].Message.String(), "identifiants refusés") {
 		t.Fatalf("refus : %q %+v", state, checks)
 	}
 	if len(f.paths) != 1 {

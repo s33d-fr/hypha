@@ -17,6 +17,7 @@ import (
 	"golang.org/x/sys/windows/svc/mgr"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -89,6 +90,14 @@ func stateName(s uint32) string {
 	return fmt.Sprintf("état %d", s)
 }
 
+// stateMsg est le texte d'un état de service : identifiant Windows, ou « état N » s'il est inconnu.
+func stateMsg(s uint32) i18n.Msg {
+	if n := stateName(s); !strings.HasPrefix(n, "état ") {
+		return i18n.Raw(n)
+	}
+	return i18n.F("état %d", s)
+}
+
 func (w *winWatcher) collect(ctx context.Context, now time.Time, tags model.TagFunc) ([]model.Check, []model.Event, error) {
 	m, err := mgr.Connect()
 	if err != nil {
@@ -125,7 +134,7 @@ func (w *winWatcher) collect(ctx context.Context, now time.Time, tags model.TagF
 		}
 		if !ok {
 			checks = append(checks, model.Check{TS: ts, Name: "windows.service", Status: model.CheckUnknown,
-				Message: "service introuvable", Tags: tags("windows_service", want)})
+				Message: i18n.F("service introuvable"), Tags: tags("windows_service", want)})
 			continue
 		}
 		state := stateName(s.state)
@@ -136,9 +145,9 @@ func (w *winWatcher) collect(ctx context.Context, now time.Time, tags model.TagF
 		case windows.SERVICE_START_PENDING, windows.SERVICE_STOP_PENDING, windows.SERVICE_CONTINUE_PENDING, windows.SERVICE_PAUSE_PENDING:
 			st = model.CheckWarn
 		}
-		msg := state
+		msg := stateMsg(s.state)
 		if s.state == windows.SERVICE_STOPPED && s.exitCode != 0 {
-			msg = fmt.Sprintf("%s (code de sortie %d)", state, s.exitCode)
+			msg = i18n.F("%s (code de sortie %d)", state, s.exitCode)
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "windows.service", Status: st, Message: msg, Tags: tags("windows_service", s.name)})
 		if old, seen := w.prev[s.name]; seen && old != state && w.started {
@@ -149,7 +158,7 @@ func (w *winWatcher) collect(ctx context.Context, now time.Time, tags model.TagF
 			case "stopped", "paused":
 				alert = "error"
 			}
-			events = append(events, stateEvent(now, "winsvc", s.name, old, state, s.display, alert, tags("windows_service", s.name)))
+			events = append(events, stateEvent(now, "winsvc", s.name, old, state, i18n.Raw(s.display), alert, tags("windows_service", s.name)))
 		}
 		w.prev[s.name] = state
 	}
@@ -171,13 +180,13 @@ func (w *winWatcher) collect(ctx context.Context, now time.Time, tags model.TagF
 			continue
 		}
 		autoNow[s.name] = true
-		msg := "arrêté alors que son démarrage est automatique"
+		msg := i18n.F("arrêté alors que son démarrage est automatique")
 		if s.exitCode != 0 {
-			msg += fmt.Sprintf(" (code de sortie %d)", s.exitCode)
+			msg = i18n.F("arrêté alors que son démarrage est automatique (code de sortie %d)", s.exitCode)
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "windows.service", Status: model.CheckCrit, Message: msg, Tags: tags("windows_service", s.name)})
 		if !w.autoPrev[s.name] && w.started {
-			events = append(events, stateEvent(now, "winsvc", s.name, "", "stopped", s.display+" : "+msg, "error", tags("windows_service", s.name)))
+			events = append(events, stateEvent(now, "winsvc", s.name, "", "stopped", i18n.F("%s : %s", s.display, msg), "error", tags("windows_service", s.name)))
 		}
 	}
 	// Service automatique reparti : un dernier contrôle OK efface l'alerte côté serveur.
@@ -186,8 +195,8 @@ func (w *winWatcher) collect(ctx context.Context, now time.Time, tags model.TagF
 			continue
 		}
 		if s, ok := byName[strings.ToLower(name)]; ok {
-			checks = append(checks, model.Check{TS: ts, Name: "windows.service", Status: model.CheckOK, Message: stateName(s.state), Tags: tags("windows_service", name)})
-			events = append(events, stateEvent(now, "winsvc", name, "stopped", stateName(s.state), s.display, "success", tags("windows_service", name)))
+			checks = append(checks, model.Check{TS: ts, Name: "windows.service", Status: model.CheckOK, Message: stateMsg(s.state), Tags: tags("windows_service", name)})
+			events = append(events, stateEvent(now, "winsvc", name, "stopped", stateName(s.state), i18n.Raw(s.display), "success", tags("windows_service", name)))
 		}
 	}
 	w.autoPrev = autoNow
@@ -218,7 +227,7 @@ func (w *winWatcher) checkOne(_ context.Context, now time.Time, name string, tag
 		case windows.SERVICE_PAUSED:
 			st = model.CheckCrit
 		}
-		return []model.Check{{TS: model.Ms(now), Name: "windows.service", Status: st, Message: stateName(s.state), Tags: tags("windows_service", s.name)}}
+		return []model.Check{{TS: model.Ms(now), Name: "windows.service", Status: st, Message: stateMsg(s.state), Tags: tags("windows_service", s.name)}}
 	}
 	return nil
 }

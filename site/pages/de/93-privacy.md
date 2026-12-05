@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /de/privacy/
 title: Datenschutzerklärung von HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Wie S33D personenbezogene Daten im Dienst HYPHA verarbeitet: Konto- und Abrechnungsdaten, Monitoring-Daten der Kunden, Aufbewahrungsfristen, Auftragsverarbeiter, Hosting in Frankreich, Rechte betroffener Personen."
-lead: HYPHA wird von S33D auf seiner eigenen Infrastruktur in Frankreich gehostet. Diese Seite sagt, welche Daten wir verarbeiten, warum, wie lange, mit wem und wie Sie Ihre Rechte ausüben. Fassung vom 19. November 2026. Diese deutsche Übersetzung dient der Information; maßgeblich ist die französische Fassung.
+lead: HYPHA wird von S33D auf seiner eigenen Infrastruktur in Frankreich gehostet. Diese Seite sagt, welche Daten wir verarbeiten, warum, wie lange, mit wem und wie Sie Ihre Rechte ausüben. Fassung vom 4. Dezember 2026. Diese deutsche Übersetzung dient der Information; maßgeblich ist die französische Fassung.
 ---
 > Diese Übersetzung dient Ihrer Information. Rechtsverbindlich ist allein die französische Fassung.
 
@@ -26,10 +26,10 @@ Beim Selbst-Hosting (Tarif Libre) erhält S33D keine Daten: Alles bleibt auf dem
 
 | Daten | Zweck | Rechtsgrundlage | Aufbewahrung |
 |---|---|---|---|
-| Konto: Kennung, E-Mail-Adresse, Name, Datum der letzten Anmeldung | Zugang anlegen und absichern, mit Workspaces verknüpfen | Vertragserfüllung | solange das Konto besteht; Löschung auf Anfrage |
-| Workspaces: Mitgliedschaft, Rolle, Einladungen | Rechte innerhalb eines Workspace verwalten | Vertragserfüllung | solange der Workspace besteht |
+| Konto: Kennung, E-Mail-Adresse, Name, Datum der letzten Anmeldung | Zugang anlegen und absichern, mit Workspaces verknüpfen | Vertragserfüllung | solange das Konto besteht; Löschung auf Anfrage, oder innerhalb von 25 Stunden nach Löschung Ihres S33D-Kontos |
+| Workspaces: Mitgliedschaft, Rolle, Einladungen | Rechte innerhalb eines Workspace verwalten | Vertragserfüllung | solange der Workspace besteht; Ihre Mitgliedschaft endet mit Ihrem Konto |
 | Sitzung: Cookie `hypha_session`, IP-Adresse und Browser der Sitzung | Sie angemeldet halten | Vertragserfüllung | 7 Tage |
-| Audit-Log: Urheber, Aktion, Objekt, Datum, IP-Adresse | Sicherheit, Nachweis von Änderungen | berechtigtes Interesse | 13 Monate |
+| Audit-Log: Urheber, Aktion, Objekt, Datum, IP-Adresse, Browser | Sicherheit, Nachweis von Änderungen | berechtigtes Interesse | 13 Monate; Ihre Einträge verlieren beim Löschen Ihres Kontos Ihren Namen, Ihre IP-Adresse und Ihren Browser |
 | Abrechnung: Firmenname, Rechnungs-E-Mail, Land, USt-IdNr., Abonnement, Nutzung, Rechnungen | kostenpflichtige Tarife abrechnen | Vertragserfüllung, rechtliche Verpflichtung | 10 Jahre für Buchhaltungsunterlagen |
 | Austausch mit dem Support | Anfragen beantworten | Vertragserfüllung, berechtigtes Interesse | 3 Jahre nach dem letzten Austausch |
 | Technische Server-Logs: IP-Adresse, Datum, angeforderte Seite, Browser | Sicherheit und ordnungsgemäßer Betrieb des Dienstes | berechtigtes Interesse, rechtliche Verpflichtung | höchstens 1 Jahr |
@@ -67,6 +67,8 @@ Die Dauer der Sichtbarkeit hängt vom Tarif ab; die Daten werden danach beim reg
 | Hardware- und Software-Inventar | letzter Bericht jedes Hosts | letzter Bericht jedes Hosts | beim Löschen des Hosts oder Workspace |
 
 Einstellungen des Workspace (Monitore, Dashboards, Kanäle, Incidents) werden aufbewahrt, solange der Workspace besteht. Auf Verlangen des Eigentümers werden der Workspace und seine Daten gelöscht, ohne diese Fristen abzuwarten, vorbehaltlich der Abrechnungsunterlagen.
+
+Wenn Sie Ihr S33D-Konto löschen, löscht HYPHA unter normalen Bedingungen innerhalb von 25 Stunden Ihr Konto und jeden Workspace, dessen einziges Mitglied Sie waren, mit seinen Daten. Ein geteilter Workspace bleibt seinen anderen Mitgliedern: Waren Sie sein einziger Owner, wird der dienstälteste Admin Owner; die von Ihnen erstellten API-Schlüssel werden gelöscht, und Ihre Adresse wird in den Incidents und im Audit-Log durch einen neutralen Vermerk ersetzt. Die Benachrichtigungskanäle bleiben so, wie der Workspace sie eingerichtet hat. Abrechnungsbelege werden 10 Jahre aufbewahrt, ohne Firmennamen, Rechnungs-E-Mail und USt-IdNr.
 
 ## 4. Empfänger und Auftragsverarbeiter
 

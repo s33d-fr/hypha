@@ -2,11 +2,10 @@ package integrations
 
 import (
 	"context"
-	"fmt"
-	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -43,15 +42,15 @@ type adguardStatus struct {
 }
 
 type adguardStats struct {
-	NumDNSQueries          *float64             `json:"num_dns_queries"`
-	NumBlockedFiltering    float64              `json:"num_blocked_filtering"`
-	NumReplacedSafebrowse  float64              `json:"num_replaced_safebrowsing"`
-	NumReplacedSafesearch  float64              `json:"num_replaced_safesearch"`
-	NumReplacedParental    float64              `json:"num_replaced_parental"`
-	AvgProcessingTime      float64              `json:"avg_processing_time"` // secondes
-	TopUpstreamsResponses  []map[string]float64 `json:"top_upstreams_responses"`
-	TopUpstreamsAvgTime    []map[string]float64 `json:"top_upstreams_avg_time"`
-	TopClients             []map[string]float64 `json:"top_clients"`
+	NumDNSQueries         *float64             `json:"num_dns_queries"`
+	NumBlockedFiltering   float64              `json:"num_blocked_filtering"`
+	NumReplacedSafebrowse float64              `json:"num_replaced_safebrowsing"`
+	NumReplacedSafesearch float64              `json:"num_replaced_safesearch"`
+	NumReplacedParental   float64              `json:"num_replaced_parental"`
+	AvgProcessingTime     float64              `json:"avg_processing_time"` // secondes
+	TopUpstreamsResponses []map[string]float64 `json:"top_upstreams_responses"`
+	TopUpstreamsAvgTime   []map[string]float64 `json:"top_upstreams_avg_time"`
+	TopClients            []map[string]float64 `json:"top_clients"`
 }
 
 type adguardFiltering struct {
@@ -77,7 +76,7 @@ func (a *AdGuard) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	var st adguardStatus
 	err := a.http.getJSON(ctx, "/control/status", &st)
 	if err == nil && st.Running == nil {
-		err = fmt.Errorf("/control/status : réponse inattendue (AdGuard Home attendu)")
+		err = i18n.Errorf("/control/status : réponse inattendue (AdGuard Home attendu)")
 	}
 	if err != nil {
 		return a.fail(ts, tags, err)
@@ -86,22 +85,22 @@ func (a *AdGuard) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	kv := a.kvs()
 	b.Gauge("adguard.running", "", boolF(*st.Running), kv...)
 	b.Gauge("adguard.protection_enabled", "", boolF(st.ProtectionEnabled), kv...)
-	pst, pmsg := model.CheckOK, "protection active"
+	pst, pmsg := model.CheckOK, i18n.F("protection active")
 	switch {
 	case !*st.Running:
-		pst, pmsg = model.CheckCrit, "serveur DNS arrêté"
+		pst, pmsg = model.CheckCrit, i18n.F("serveur DNS arrêté")
 	case !st.ProtectionEnabled:
-		pst, pmsg = model.CheckWarn, "protection coupée"
+		pst, pmsg = model.CheckWarn, i18n.F("protection coupée")
 		if st.ProtectionDisabledDuration > 0 {
-			pmsg += fmt.Sprintf(" (reprise dans %.0f s)", st.ProtectionDisabledDuration/1000)
+			pmsg = i18n.F("protection coupée (reprise dans %.0f s)", st.ProtectionDisabledDuration/1000)
 		}
 	}
 	checks := []model.Check{{TS: ts, Name: "adguard.protection", Status: pst, Message: pmsg, Tags: tags(kv...)}}
-	var problems []string
+	var problems []i18n.Msg
 
 	var s adguardStats
 	if err := a.http.getJSON(ctx, "/control/stats", &s); err != nil {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	} else if s.NumDNSQueries != nil {
 		total := *s.NumDNSQueries
 		b.Gauge("adguard.queries", "query", total, kv...)
@@ -134,7 +133,7 @@ func (a *AdGuard) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 
 	var f adguardFiltering
 	if err := a.http.getJSON(ctx, "/control/filtering/status", &f); err != nil {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	} else {
 		b.Gauge("adguard.filtering.enabled", "", boolF(f.Enabled), kv...)
 		var on, rules, empty float64
@@ -167,11 +166,11 @@ func (a *AdGuard) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			b.Gauge("adguard.filters.oldest_update_age", "second", oldest, kv...)
 		}
 	}
-	msg := fmt.Sprintf("AdGuard Home %s : %s", firstNonEmpty(st.Version, "?"), pmsg)
+	msg := i18n.F("AdGuard Home %s : %s", firstNonEmpty(st.Version, "?"), pmsg)
 	conn := a.okCheck(ts, tags, msg)
 	if len(problems) > 0 {
-		conn.Status, conn.Message = model.CheckWarn, msg+" ; lecture partielle : "+model.Truncate(strings.Join(problems, " ; "), 300)
-		return append(checks, conn), "partiel : " + model.Truncate(problems[0], 200)
+		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", msg, i18n.Join(problems, " ; ").Truncate(300))
+		return append(checks, conn), "partiel : " + problems[0].Truncate(200).String()
 	}
 	return append(checks, conn), "ok"
 }

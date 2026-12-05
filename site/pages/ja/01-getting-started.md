@@ -40,7 +40,7 @@ Windows の場合は、管理者として実行した PowerShell で次を実行
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-システムごとの詳細：[Linux](/ja/docs/agent-linux/)、[Windows](/ja/docs/agent-windows/)、[Docker](/ja/docs/agent-docker/)、[Kubernetes](/ja/docs/kubernetes/)。
+システムごとの詳細：[Linux](/ja/docs/agent-linux/)、[Windows](/ja/docs/agent-windows/)、[macOS](/ja/docs/agent-macos/)、[Docker](/ja/docs/agent-docker/)、[Kubernetes](/ja/docs/kubernetes/)。
 
 ## 3. データを確認する
 

@@ -40,7 +40,7 @@ Windows'ta, yönetici olarak çalıştırılan PowerShell'de:
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-Sisteme göre ayrıntılar: [Linux](/tr/docs/agent-linux/), [Windows](/tr/docs/agent-windows/), [Docker](/tr/docs/agent-docker/), [Kubernetes](/tr/docs/kubernetes/).
+Sisteme göre ayrıntılar: [Linux](/tr/docs/agent-linux/), [Windows](/tr/docs/agent-windows/), [macOS](/tr/docs/agent-macos/), [Docker](/tr/docs/agent-docker/), [Kubernetes](/tr/docs/kubernetes/).
 
 ## 3. Verilerinizi görün
 

@@ -10,6 +10,7 @@ import (
 	"github.com/go-sql-driver/mysql"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -83,7 +84,7 @@ func (p *ProxySQL) open() (*sql.DB, error) {
 		return p.db, nil
 	}
 	if p.cfg.DSN == "" {
-		return nil, fmt.Errorf("dsn non renseigné")
+		return nil, i18n.Errorf("dsn non renseigné")
 	}
 	c, err := mysql.ParseDSN(p.cfg.DSN)
 	if err != nil {
@@ -213,16 +214,16 @@ func (p *ProxySQL) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 			}
 			b.Gauge("proxysql.backend.online", "", online, bkv...)
 			checks = append(checks, model.Check{TS: ts, Name: "proxysql.backend.status", Status: st,
-				Message: fmt.Sprintf("serveur %s (groupe %s) : %s", srv, hg, status), Tags: tags(bkv...)})
+				Message: i18n.F("serveur %s (groupe %s) : %s", srv, hg, status), Tags: tags(bkv...)})
 		}
 	}
 	version := ""
 	if v, err := sqlRows(ctx, db, "SELECT variable_value FROM global_variables WHERE variable_name = 'admin-version'"); err == nil && len(v) > 0 {
 		version = str(v[0]["variable_value"])
 	}
-	msg := "interface d'administration lue"
+	msg := i18n.F("interface d'administration lue")
 	if version != "" {
-		msg = "ProxySQL " + strings.SplitN(version, "-", 2)[0] + " joignable"
+		msg = i18n.F("ProxySQL %s joignable", strings.SplitN(version, "-", 2)[0])
 	}
 	checks = append(checks, p.okCheck(ts, tags, msg))
 	return checks, "ok"

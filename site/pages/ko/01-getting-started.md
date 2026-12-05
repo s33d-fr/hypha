@@ -40,7 +40,7 @@ Windows에서는 관리자 권한으로 실행한 PowerShell에서 다음을 실
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-시스템별 자세한 내용: [Linux](/ko/docs/agent-linux/), [Windows](/ko/docs/agent-windows/), [Docker](/ko/docs/agent-docker/), [Kubernetes](/ko/docs/kubernetes/).
+시스템별 자세한 내용: [Linux](/ko/docs/agent-linux/), [Windows](/ko/docs/agent-windows/), [macOS](/ko/docs/agent-macos/), [Docker](/ko/docs/agent-docker/), [Kubernetes](/ko/docs/kubernetes/).
 
 ## 3. 데이터 확인하기
 

@@ -14,6 +14,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -239,16 +240,16 @@ func (g *Gunicorn) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		if a == nil {
 			bad++
 			checks = append(checks, model.Check{TS: ts, Name: "gunicorn.is_running", Status: model.CheckCrit,
-				Message: "maître Gunicorn « " + name + " » absent", Tags: tags(kv...)})
+				Message: i18n.F("maître Gunicorn « %s » absent", name), Tags: tags(kv...)})
 			continue
 		}
 		// gunicorn.workers est déjà pris par la jauge que Gunicorn envoie par StatsD (sans étiquette).
 		b.Gauge("gunicorn.worker_processes", "process", float64(a.working), append(kv, "state", "working")...)
 		b.Gauge("gunicorn.worker_processes", "process", float64(a.idle), append(kv, "state", "idle")...)
 		b.Gauge("gunicorn.master_processes", "process", float64(len(a.masters)), kv...)
-		st, msg := model.CheckOK, fmt.Sprintf("%d worker(s), dont %d occupé(s)", a.working+a.idle, a.working)
+		st, msg := model.CheckOK, i18n.F("%d worker(s), dont %d occupé(s)", a.working+a.idle, a.working)
 		if a.working+a.idle == 0 {
-			st, msg = model.CheckCrit, "maître sans worker"
+			st, msg = model.CheckCrit, i18n.F("maître sans worker")
 			bad++
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "gunicorn.is_running", Status: st, Message: msg, Tags: tags(kv...)})

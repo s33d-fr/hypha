@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -121,7 +122,7 @@ func (t *BackupTool) collect(ctx context.Context, now time.Time, b *model.Series
 		case st.err != nil:
 			problems = append(problems, r.Name+" : "+st.err.Error())
 			checks = append(checks, model.Check{TS: ts, Name: t.check("can_connect"), Status: model.CheckCrit,
-				Message: model.Truncate("dépôt "+r.Name+" illisible : "+st.err.Error(), 500), Tags: tags(kv...)})
+				Message: i18n.F("dépôt %s illisible : %s", r.Name, st.err).Truncate(500), Tags: tags(kv...)})
 			continue
 		case st.borg != nil:
 			checks = append(checks, borgChecks(now, ts, b, tags, kv, r.Name, *st.borg)...)
@@ -173,7 +174,7 @@ func (t *BackupTool) refresh(ctx context.Context, now time.Time, done chan struc
 		}
 		switch {
 		case !found:
-			next.err = fmt.Errorf("%s introuvable", t.cfg.Command[0])
+			next.err = i18n.Errorf("%s introuvable", t.cfg.Command[0])
 		case t.tool == "borg":
 			next.borg, next.err = t.readBorg(ctx, path, r)
 		default:
@@ -221,14 +222,14 @@ func (t *BackupTool) invoke(ctx context.Context, path string, r config.BackupRep
 		if f == "" {
 			continue
 		}
-		if why := secretFileProblem(f); why != "" {
-			return nil, fmt.Errorf("%s", why)
+		if err := secretFileProblem(f); err != nil {
+			return nil, err
 		}
 	}
 	switch t.tool {
 	case "borg":
 		if err := os.MkdirAll(t.baseDir, 0o700); err != nil {
-			return nil, fmt.Errorf("dossier de travail de borg : %v", err)
+			return nil, i18n.Errorf("dossier de travail de borg : %v", err)
 		}
 		env = append(env, "BORG_BASE_DIR="+t.baseDir, "BORG_RELOCATED_REPO_ACCESS_IS_OK=yes",
 			"BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=yes", "BORG_DISPLAY_PASSPHRASE=no")
@@ -238,7 +239,7 @@ func (t *BackupTool) invoke(ctx context.Context, path string, r config.BackupRep
 		if r.PassphraseFile != "" {
 			pass, err := os.ReadFile(r.PassphraseFile)
 			if err != nil {
-				return nil, fmt.Errorf("phrase de passe illisible : %v", err)
+				return nil, i18n.Errorf("phrase de passe illisible : %v", err)
 			}
 			stdin = pass
 			env = append(env, "BORG_PASSPHRASE_FD=0")
@@ -304,18 +305,20 @@ func backupErr(tool string, err error, stderr []byte) error {
 		}
 	}
 	last = strings.Join(strings.Fields(last), " ") // message JSON de restic sur plusieurs lignes
-	msg := err.Error()
+	timeout := strings.Contains(err.Error(), "délai dépassé")
 	switch {
-	case strings.Contains(msg, "délai dépassé") && cause != "":
-		msg = "délai dépassé, dépôt injoignable (" + model.Truncate(strings.TrimSpace(cause), 200) + ")"
-	case strings.Contains(msg, "délai dépassé") && last != "":
-		msg = "délai dépassé (" + model.Truncate(last, 200) + ")"
+	case timeout && cause != "":
+		return i18n.Errorf("%s : délai dépassé, dépôt injoignable (%s)", tool, model.Truncate(strings.TrimSpace(cause), 200))
+	case timeout && last != "":
+		return i18n.Errorf("%s : délai dépassé (%s)", tool, model.Truncate(last, 200))
+	case timeout:
+		return i18n.Errorf("%s : délai dépassé", tool)
 	case last != "":
-		msg = model.Truncate(last, 300)
+		return fmt.Errorf("%s : %s", tool, model.Truncate(last, 300))
 	case cause != "":
-		msg = model.Truncate(cause, 300)
+		return fmt.Errorf("%s : %s", tool, model.Truncate(cause, 300))
 	}
-	return fmt.Errorf("%s : %s", tool, msg)
+	return fmt.Errorf("%s : %s", tool, err)
 }
 
 // ── Borg ────────────────────────────────────────────────────────────────────────────────────
@@ -358,7 +361,7 @@ func (t *BackupTool) readBorg(ctx context.Context, path string, r config.BackupR
 	}
 	var l borgList
 	if err := json.Unmarshal(out, &l); err != nil {
-		return nil, fmt.Errorf("borg list : réponse illisible (borg 1.2 ou plus attendu)")
+		return nil, i18n.Errorf("borg list : réponse illisible (borg 1.2 ou plus attendu)")
 	}
 	return &l, nil
 }
@@ -392,20 +395,20 @@ func borgChecks(now time.Time, ts int64, b *model.SeriesBuilder, tags model.TagF
 	if lm, ok := borgTime(l.Repository.LastModified); ok {
 		b.Gauge("borg.repository.last_modified.age", "second", ageSeconds(now, float64(lm.Unix())), kv...)
 	}
-	st, msg := model.CheckOK, ""
+	st, msg := model.CheckOK, i18n.Msg{}
 	switch {
 	case newestT.IsZero():
-		st, msg = model.CheckCrit, fmt.Sprintf("dépôt %s : aucune archive complète", name)
+		st, msg = model.CheckCrit, i18n.F("dépôt %s : aucune archive complète", name)
 	case newestAnyT.After(newestT) && checkpointRe.MatchString(newestAny.Name):
-		st, msg = model.CheckWarn, fmt.Sprintf("dépôt %s : dernière sauvegarde interrompue (point de reprise %s du %s) ; dernière archive complète %s du %s",
+		st, msg = model.CheckWarn, i18n.F("dépôt %s : dernière sauvegarde interrompue (point de reprise %s du %s) ; dernière archive complète %s du %s",
 			name, newestAny.Name, newestAnyT.Format("02/01 15:04"), newest.Name, newestT.Format("02/01 15:04"))
 	default:
-		msg = fmt.Sprintf("dépôt %s : dernière archive %s du %s", name, newest.Name, newestT.Format("02/01 15:04"))
+		msg = i18n.F("dépôt %s : dernière archive %s du %s", name, newest.Name, newestT.Format("02/01 15:04"))
 	}
 	return []model.Check{
-		{TS: ts, Name: "borg.backup", Status: st, Message: model.Truncate(msg, 500), Tags: tags(kv...)},
+		{TS: ts, Name: "borg.backup", Status: st, Message: msg.Truncate(500), Tags: tags(kv...)},
 		{TS: ts, Name: "borg.can_connect", Status: model.CheckOK,
-			Message: fmt.Sprintf("dépôt %s lu : %.0f archive(s), chiffrement %s", name, complete, firstNonEmpty(l.Encryption.Mode, "?")), Tags: tags(kv...)},
+			Message: i18n.F("dépôt %s lu : %.0f archive(s), chiffrement %s", name, complete, firstNonEmpty(l.Encryption.Mode, "?")), Tags: tags(kv...)},
 	}
 }
 
@@ -433,7 +436,7 @@ func (t *BackupTool) readRestic(ctx context.Context, path string, r config.Backu
 	}
 	list := []resticSnapshot{}
 	if err := json.Unmarshal(out, &list); err != nil {
-		return nil, fmt.Errorf("restic snapshots : réponse illisible")
+		return nil, i18n.Errorf("restic snapshots : réponse illisible")
 	}
 	return list, nil
 }
@@ -484,17 +487,17 @@ func resticChecks(now time.Time, ts int64, b *model.SeriesBuilder, tags model.Ta
 		hkv := append(append([]string{}, kv...), "restic_host", model.Truncate(h, 100))
 		b.Gauge("restic.host.last_snapshot.age", "second", ageSeconds(now, float64(hosts[h].Unix())), hkv...)
 	}
-	st, msg := model.CheckOK, ""
+	st, msg := model.CheckOK, i18n.Msg{}
 	if newestT.IsZero() {
-		st, msg = model.CheckCrit, fmt.Sprintf("dépôt %s : aucun instantané", name)
+		st, msg = model.CheckCrit, i18n.F("dépôt %s : aucun instantané", name)
 	} else {
-		msg = fmt.Sprintf("dépôt %s : dernier instantané %s de %s (%s) du %s", name, newest.ShortID, newest.Hostname,
+		msg = i18n.F("dépôt %s : dernier instantané %s de %s (%s) du %s", name, newest.ShortID, newest.Hostname,
 			model.Truncate(strings.Join(newest.Paths, ", "), 120), newestT.Local().Format("02/01 15:04"))
 	}
 	return []model.Check{
-		{TS: ts, Name: "restic.backup", Status: st, Message: model.Truncate(msg, 500), Tags: tags(kv...)},
+		{TS: ts, Name: "restic.backup", Status: st, Message: msg.Truncate(500), Tags: tags(kv...)},
 		{TS: ts, Name: "restic.can_connect", Status: model.CheckOK,
-			Message: fmt.Sprintf("dépôt %s lu : %d instantané(s)", name, len(list)), Tags: tags(kv...)},
+			Message: i18n.F("dépôt %s lu : %d instantané(s)", name, len(list)), Tags: tags(kv...)},
 	}
 }
 
@@ -571,7 +574,7 @@ func runBackupTool(ctx context.Context, timeout time.Duration, env []string, std
 	start := time.Now()
 	err := cmd.Run()
 	if err != nil && (ctx.Err() != nil || time.Since(start) >= timeout) {
-		err = fmt.Errorf("délai dépassé") // contexte échu, ou unité arrêtée par RuntimeMaxSec
+		err = i18n.Errorf("délai dépassé") // contexte échu, ou unité arrêtée par RuntimeMaxSec
 	}
 	return out.Bytes(), stderr.Bytes(), err
 }

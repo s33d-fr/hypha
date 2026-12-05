@@ -13,6 +13,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -81,7 +82,7 @@ func redisCommand(rw *bufio.ReadWriter, args ...string) (string, error) {
 	}
 	line = strings.TrimRight(line, "\r\n")
 	if line == "" {
-		return "", fmt.Errorf("réponse vide")
+		return "", i18n.Errorf("réponse vide")
 	}
 	switch line[0] {
 	case '+':
@@ -91,7 +92,7 @@ func redisCommand(rw *bufio.ReadWriter, args ...string) (string, error) {
 	case '$':
 		n, err := strconv.Atoi(line[1:])
 		if err != nil || n < 0 || n > 16<<20 {
-			return "", fmt.Errorf("longueur de réponse invalide : %q", line)
+			return "", i18n.Errorf("longueur de réponse invalide : %q", line)
 		}
 		buf := make([]byte, n+2)
 		if _, err := io.ReadFull(rw, buf); err != nil {
@@ -99,7 +100,7 @@ func redisCommand(rw *bufio.ReadWriter, args ...string) (string, error) {
 		}
 		return string(buf[:n]), nil
 	}
-	return "", fmt.Errorf("réponse inattendue : %q", model.Truncate(line, 80))
+	return "", i18n.Errorf("réponse inattendue : %q", model.Truncate(line, 80))
 }
 
 // parseRedisInfo : « clé:valeur » par ligne ; les lignes « # Section » et vides sont ignorées.
@@ -153,7 +154,7 @@ func (r *Redis) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 		if silent, st := r.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "redis.can_connect", Status: model.CheckCrit, Message: err.Error(),
+		return []model.Check{{TS: ts, Name: "redis.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err),
 			Tags: tags(kv...)}}, "erreur : " + err.Error()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 2*redisTimeout)
@@ -171,12 +172,12 @@ func (r *Redis) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 			args = []string{"AUTH", r.cfg.Username, r.cfg.Password}
 		}
 		if _, err := redisCommand(rw, args...); err != nil {
-			return fail(fmt.Errorf("authentification refusée : %s", firstWord(err.Error())))
+			return fail(i18n.Errorf("authentification refusée : %s", firstWord(err.Error())))
 		}
 	}
 	raw, err := redisCommand(rw, "INFO")
 	if err != nil {
-		return fail(fmt.Errorf("INFO : %w", err))
+		return fail(i18n.Errorf("INFO : %w", err))
 	}
 	r.det.ok()
 	info := parseRedisInfo(raw)
@@ -238,11 +239,11 @@ func (r *Redis) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	checks := []model.Check{}
 	role := info["role"]
 	if role == "slave" || role == "replica" {
-		st, msg := model.CheckOK, fmt.Sprintf("réplique de %s:%s, lien %s", info["master_host"], info["master_port"], info["master_link_status"])
+		st, msg := model.CheckOK, i18n.F("réplique de %s:%s, lien %s", info["master_host"], info["master_port"], info["master_link_status"])
 		if info["master_link_status"] != "up" {
 			st = model.CheckCrit
 			if d, ok := num("master_link_down_since_seconds"); ok && d >= 0 {
-				msg += fmt.Sprintf(" depuis %s", (time.Duration(d) * time.Second).String())
+				msg = i18n.F("réplique de %s:%s, lien %s depuis %s", info["master_host"], info["master_port"], info["master_link_status"], time.Duration(d)*time.Second)
 			}
 		}
 		if v, ok := num("master_last_io_seconds_ago"); ok && v >= 0 {
@@ -252,30 +253,31 @@ func (r *Redis) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	} else if v, ok := num("connected_slaves"); ok {
 		b.Gauge("redis.replication.replicas", "replica", v, kv...)
 	}
-	var persist []string
+	var persist []i18n.Msg
 	if s := info["rdb_last_bgsave_status"]; s != "" && s != "ok" {
-		persist = append(persist, "dernière sauvegarde RDB en échec")
+		persist = append(persist, i18n.F("dernière sauvegarde RDB en échec"))
 	}
 	if info["aof_enabled"] == "1" && info["aof_last_write_status"] != "" && info["aof_last_write_status"] != "ok" {
-		persist = append(persist, "écriture AOF en échec")
+		persist = append(persist, i18n.F("écriture AOF en échec"))
 	}
 	if len(persist) > 0 {
-		checks = append(checks, model.Check{TS: ts, Name: "redis.persistence", Status: model.CheckCrit, Message: strings.Join(persist, " ; "), Tags: tags(kv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "redis.persistence", Status: model.CheckCrit, Message: i18n.Join(persist, " ; "), Tags: tags(kv...)})
 	} else {
-		checks = append(checks, model.Check{TS: ts, Name: "redis.persistence", Status: model.CheckOK, Message: "sauvegardes à jour", Tags: tags(kv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "redis.persistence", Status: model.CheckOK, Message: i18n.F("sauvegardes à jour"), Tags: tags(kv...)})
 	}
 	product := "Redis"
 	version := info["redis_version"]
 	if v := info["valkey_version"]; v != "" {
 		product, version = "Valkey", v
 	}
+	roleMsg := i18n.Raw(role) // rôle rendu par le serveur quand il n'est ni principal ni réplique
 	if role == "master" {
-		role = "principal"
+		roleMsg = i18n.F("principal")
 	} else if role == "slave" || role == "replica" {
-		role = "réplique"
+		roleMsg = i18n.F("réplique")
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "redis.can_connect", Status: model.CheckOK,
-		Message: fmt.Sprintf("%s %s joignable (%s)", product, version, role), Tags: tags(kv...)})
+		Message: i18n.F("%s %s joignable (%s)", product, version, roleMsg), Tags: tags(kv...)})
 	return checks, "ok"
 }
 

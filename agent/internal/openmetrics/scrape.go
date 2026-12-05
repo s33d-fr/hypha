@@ -19,6 +19,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/agentlog"
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -83,7 +84,7 @@ func newInstance(c config.OpenMetricsInstance, o Options) *Instance {
 	tr.TLSClientConfig = tc
 	in.client = &http.Client{Transport: tr, Timeout: c.Timeout.D(), CheckRedirect: func(r *http.Request, via []*http.Request) error {
 		if len(via) >= 3 {
-			return errors.New("plus de 3 redirections")
+			return i18n.Errorf("plus de 3 redirections")
 		}
 		return nil
 	}}
@@ -99,14 +100,14 @@ func tlsConfig(c config.OpenMetricsInstance) (*tls.Config, error) {
 		}
 		pool := x509.NewCertPool()
 		if !pool.AppendCertsFromPEM(pem) {
-			return tc, fmt.Errorf("ca_file %s : aucun certificat PEM", c.CAFile)
+			return tc, i18n.Errorf("ca_file %s : aucun certificat PEM", c.CAFile)
 		}
 		tc.RootCAs = pool
 	}
 	if c.CertFile != "" {
 		cert, err := tls.LoadX509KeyPair(c.CertFile, c.KeyFile)
 		if err != nil {
-			return tc, fmt.Errorf("certificat client : %w", err)
+			return tc, i18n.Errorf("certificat client : %w", err)
 		}
 		tc.Certificates = []tls.Certificate{cert}
 	}
@@ -177,14 +178,14 @@ func (in *Instance) fetch(ctx context.Context) ([]byte, error) {
 		return nil, fmt.Errorf("HTTP %d", resp.StatusCode)
 	}
 	if ct := resp.Header.Get("Content-Type"); strings.Contains(ct, "protobuf") {
-		return nil, fmt.Errorf("format protobuf non lu (%s) : exposition texte attendue", ct)
+		return nil, i18n.Errorf("format protobuf non lu (%s) : exposition texte attendue", ct)
 	}
 	body, err := io.ReadAll(io.LimitReader(resp.Body, maxBody+1))
 	if err != nil {
 		return nil, cleanErr(err)
 	}
 	if len(body) > maxBody {
-		return nil, fmt.Errorf("exposition de plus de %d Mio", maxBody>>20)
+		return nil, i18n.Errorf("exposition de plus de %d Mio", maxBody>>20)
 	}
 	return body, nil
 }
@@ -205,18 +206,18 @@ func (in *Instance) Scrape(ctx context.Context, now time.Time) ([]model.Series, 
 	body, err := in.fetch(ctx)
 	check := model.Check{TS: ts, Name: "openmetrics.can_connect", Tags: in.tags()}
 	if err != nil {
-		check.Status, check.Message = model.CheckCrit, fmt.Sprintf("%s : %v", in.endpoint, err)
+		check.Status, check.Message = model.CheckCrit, i18n.F("%s : %v", in.endpoint, err)
 		in.setState("erreur : " + err.Error())
 		return nil, []model.Check{check}
 	}
 	fams, bad, perr := Parse(bytes.NewReader(body))
 	if perr != nil || (len(fams) == 0 && bad > 0) {
-		msg := fmt.Sprintf("exposition illisible (%d lignes refusées)", bad)
+		msg := i18n.F("exposition illisible (%d lignes refusées)", bad)
 		if perr != nil {
-			msg = "exposition illisible : " + perr.Error()
+			msg = i18n.F("exposition illisible : %v", perr)
 		}
-		check.Status, check.Message = model.CheckCrit, in.endpoint+" : "+msg
-		in.setState("erreur : " + msg)
+		check.Status, check.Message = model.CheckCrit, i18n.F("%s : %s", in.endpoint, msg)
+		in.setState("erreur : " + msg.String())
 		return nil, []model.Check{check}
 	}
 	points := in.conv.Convert(fams, now)
@@ -238,11 +239,11 @@ func (in *Instance) Scrape(ctx context.Context, now time.Time) ([]model.Series, 
 	self("openmetrics.series.dropped", "", float64(dropped))
 	self("openmetrics.scrape.duration", "second", time.Since(start).Seconds())
 	check.Status = model.CheckOK
-	check.Message = fmt.Sprintf("%s : %d familles, %d séries envoyées", in.endpoint, len(fams), len(kept))
+	check.Message = i18n.F("%s : %d familles, %d séries envoyées", in.endpoint, len(fams), len(kept))
 	state := "ok"
 	switch {
 	case dropped > 0:
-		check.Message += fmt.Sprintf(", %d écartées (max_series = %d)", dropped, in.cfg.MaxSeries)
+		check.Message = i18n.F("%s : %d familles, %d séries envoyées, %d écartées (max_series = %d)", in.endpoint, len(fams), len(kept), dropped, in.cfg.MaxSeries)
 		state = fmt.Sprintf("partiel : %d séries écartées (max_series = %d)", dropped, in.cfg.MaxSeries)
 		if in.o.Log != nil && in.limiter.Allow("cap") {
 			in.o.Log.Warn("OpenMetrics : plafond de séries atteint, séries écartées", "instance", in.cfg.Name,

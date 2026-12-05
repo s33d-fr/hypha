@@ -5,7 +5,7 @@ title: Monitores y plantillas
 nav: Monitores
 section: Alertar y actuar
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: Tipos de monitores de HYPHA (métrica, host, comprobación, registros, APM, sintético, anomalía, previsión, valor atípico, compuesto, cambio, evento, proceso, errores, SLO), sus umbrales, opciones y el catálogo de plantillas.
 lead: Un monitor evalúa datos cada minuto y cambia de estado. Parte de una plantilla del catálogo, hay más de 90, o escribe la tuya con una vista previa en directo.
 ---
@@ -28,7 +28,7 @@ Un monitor agrupado (`by {host}`) tiene un estado por grupo. Cada cambio de esta
 |---|---|
 | `metric` | una consulta de métrica en una ventana (media, máximo, mínimo, suma, último valor) |
 | `host` | un host cuyo agente no ha enviado nada durante el plazo definido |
-| `service_check` | el peor estado reciente de una comprobación (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | el peor estado reciente de una comprobación (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | el número de líneas de una búsqueda en una ventana, agrupadas por campo o atributo |
 | `apm` | tasa de errores, latencia p95 o rendimiento de un servicio |
 | `synthetic` | N fallos consecutivos de una prueba sintética |
@@ -74,7 +74,7 @@ Variables: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Familia | Ejemplos |
 |---|---|
 | Sistema | CPU o memoria saturadas, espera de E/S de disco, disco casi lleno, disco lleno en 48 h, inodos, swap, carga anormal, host que no informa, reinicio necesario |
-| Servicios | unidad systemd fallida, servicio de Windows detenido, programa de Supervisor fallido |
+| Servicios | unidad systemd fallida, servicio de Windows detenido, demonio launchd detenido, programa de Supervisor fallido |
 | Seguridad | certificado próximo a caducar, actualizaciones de seguridad pendientes, ataque de fuerza bruta por SSH, SSH inaccesible, demonio de Wazuh detenido, agentes de Wazuh desconectados, Suricata en silencio, paquetes descartados por Suricata, alertas de gravedad 1 de Suricata |
 | Aplicaciones | errores HTTP 5xx, latencia p95, nuevo error de aplicación |
 | Bases de datos, Colas de mensajes, Búsqueda | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

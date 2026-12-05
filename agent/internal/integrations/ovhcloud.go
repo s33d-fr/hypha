@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -38,7 +39,7 @@ const (
 type ovhCheck struct {
 	name   string
 	status int
-	msg    string
+	msg    i18n.Msg
 	kv     []string
 }
 
@@ -52,10 +53,11 @@ type ovhSnapshot struct {
 	at        time.Time
 	checks    []ovhCheck
 	resources []*cloudResource // serveurs dédiés, publiés comme hôtes (§ 34)
-	calls  int
-	errs   []string
-	fatal  string
-	took   time.Duration
+	calls     int
+	errs      []string
+	msgs      []i18n.Msg // les mêmes échecs, sous forme traduisible
+	fatal     i18n.Msg
+	took      time.Duration
 }
 
 type ovhSlow struct {
@@ -120,12 +122,12 @@ func (o *OVHCloud) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 	if s.at.IsZero() {
 		return nil, "partiel : premier relevé en cours"
 	}
-	if age := now.Sub(s.at); s.fatal != "" || age > 3*o.cfg.Interval.D() {
+	if age := now.Sub(s.at); !s.fatal.IsZero() || age > 3*o.cfg.Interval.D() {
 		msg := s.fatal
-		if msg == "" {
-			msg = fmt.Sprintf("aucun relevé réussi depuis %s", age.Round(time.Minute))
+		if msg.IsZero() {
+			msg = i18n.F("aucun relevé réussi depuis %s", age.Round(time.Minute))
 		}
-		return []model.Check{canConnect("ovhcloud", ts, false, msg, tags("ovh_endpoint", host))}, "erreur : " + msg
+		return []model.Check{canConnect("ovhcloud", ts, false, msg, tags("ovh_endpoint", host))}, "erreur : " + msg.String()
 	}
 	// Échéances et jours restants d'un serveur dédié : sur sa ressource ; le reste (IP, domaines)
 	// sur l'agent qui interroge OVH.
@@ -157,13 +159,13 @@ func (o *OVHCloud) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		b.Gauge(g.name, g.unit, g.v, g.kv...)
 	}
 	o.pub.publish(now, res, "ovhcloud", "ok")
-	msg := fmt.Sprintf("%d appels à l'API OVH, relevé de %s en %s", s.calls, s.at.Format("15:04"), s.took.Round(time.Second))
+	msg := i18n.F("%d appels à l'API OVH, relevé de %s en %s", s.calls, s.at.Format("15:04"), s.took.Round(time.Second))
 	state := "ok"
 	conn := canConnect("ovhcloud", ts, true, msg, tags("ovh_endpoint", host))
 	if len(s.errs) > 0 {
 		state = fmt.Sprintf("partiel : %d appel(s) en échec", len(s.errs))
 		conn.Status = model.CheckWarn
-		conn.Message = msg + " ; en échec : " + model.Truncate(strings.Join(s.errs, " ; "), 600)
+		conn.Message = i18n.F("%s ; en échec : %s", msg, i18n.Join(s.msgs, " ; ").Truncate(600))
 	}
 	return append(out, conn), state
 }
@@ -190,6 +192,13 @@ type ovhPass struct {
 	ctx   context.Context
 	calls int
 	errs  []string
+	msgs  []i18n.Msg
+}
+
+// note retient l'échec d'un appel sans arrêter le relevé.
+func (p *ovhPass) note(err error) {
+	p.errs = append(p.errs, err.Error())
+	p.msgs = append(p.msgs, i18n.FromErr(err))
 }
 
 type ovhHTTPError struct {
@@ -249,7 +258,7 @@ func (p *ovhPass) get(path string, out any) error {
 		return &ovhHTTPError{path: path, status: resp.StatusCode, msg: model.Truncate(m.Message, 160)}
 	}
 	if err := json.Unmarshal(body, out); err != nil {
-		return fmt.Errorf("GET %s : réponse illisible : %w", path, err)
+		return i18n.Errorf("GET %s : réponse illisible : %w", path, err)
 	}
 	return nil
 }
@@ -257,7 +266,7 @@ func (p *ovhPass) get(path string, out any) error {
 // try : un appel dont l'échec est noté sans arrêter le relevé.
 func (p *ovhPass) try(path string, out any) bool {
 	if err := p.get(path, out); err != nil {
-		p.errs = append(p.errs, err.Error())
+		p.note(err)
 		return false
 	}
 	return true
@@ -324,24 +333,24 @@ func (o *OVHCloud) poll(parent context.Context) {
 	defer cancel()
 	p := &ovhPass{o: o, ctx: ctx}
 	var resources []*cloudResource
-	finish := func(fatal string, checks []ovhCheck) {
+	finish := func(fatal i18n.Msg, checks []ovhCheck) {
 		o.mu.Lock()
-		o.snap = ovhSnapshot{at: o.clock(), checks: checks, resources: resources, calls: p.calls, errs: p.errs, fatal: fatal,
+		o.snap = ovhSnapshot{at: o.clock(), checks: checks, resources: resources, calls: p.calls, errs: p.errs, msgs: p.msgs, fatal: fatal,
 			took: o.clock().Sub(start)}
 		o.mu.Unlock()
 	}
 	if err := o.syncTime(ctx); err != nil {
-		finish("heure de l'API OVH illisible : "+err.Error(), nil)
+		finish(i18n.F("heure de l'API OVH illisible : %s", i18n.FromErr(err)), nil)
 		return
 	}
 	var servers []string
 	if err := p.get("/dedicated/server", &servers); err != nil {
 		var he *ovhHTTPError
 		if asHTTP(err, &he) && (he.status == 401 || he.status == 403) {
-			finish("identifiants refusés par OVH : "+err.Error(), nil)
+			finish(i18n.F("identifiants refusés par OVH : %s", i18n.FromErr(err)), nil)
 			return
 		}
-		p.errs = append(p.errs, err.Error())
+		p.note(err)
 	}
 	sort.Strings(servers)
 	var checks []ovhCheck
@@ -381,7 +390,7 @@ func (o *OVHCloud) poll(parent context.Context) {
 	if slowDue {
 		o.pollSlow(p, servers, names, blocks)
 	}
-	finish("", checks)
+	finish(i18n.Msg{}, checks)
 }
 
 func kvGet(kv []string, key string) string {
@@ -418,9 +427,9 @@ func serverCheck(service, display string, s ovhServer) ovhCheck {
 	case s.State != "ok":
 		st = model.CheckWarn
 	}
-	msg := fmt.Sprintf("%s : état « %s », alimentation « %s », %s (%s)", display, s.State, s.PowerState, s.Datacenter, s.CommercialRange)
+	msg := i18n.F("%s : état « %s », alimentation « %s », %s (%s)", display, s.State, s.PowerState, s.Datacenter, s.CommercialRange)
 	if !s.Monitoring {
-		msg += " ; surveillance OVH désactivée"
+		msg = i18n.F("%s ; surveillance OVH désactivée", msg)
 	}
 	return ovhCheck{name: "ovh.dedicated_server.state", status: st, msg: msg,
 		kv: []string{"ovh_service", service, "ovh_name", display, "ovh_type", "dedicated_server", "ip", s.IP, "datacenter", s.Datacenter}}
@@ -494,12 +503,18 @@ func ovhItemEvent(now time.Time, service, display, kind string, id int64, d map[
 	ev := model.Event{TS: model.Ms(now), Source: "ovhcloud", Tags: t, AggregationKey: fmt.Sprintf("ovh:%s:%s:%d", service, kind, id)}
 	if kind == "intervention" {
 		ev.Type, ev.AlertType, ev.Priority = "ovh_intervention", "warning", "normal"
-		ev.Title = fmt.Sprintf("OVH : intervention sur %s", display)
-		ev.Text = strings.TrimSpace(fmt.Sprintf("%s %s", str("type"), str("date")))
+		ev.Title = i18n.F("OVH : intervention sur %s", display)
+		ev.Text = i18n.Raw(strings.TrimSpace(fmt.Sprintf("%s %s", str("type"), str("date")))) // type et date rendus par l'API OVH
 	} else {
 		ev.Type, ev.AlertType, ev.Priority = "ovh_task", "info", "low"
-		ev.Title = fmt.Sprintf("OVH : tâche « %s » sur %s", str("function"), display)
-		ev.Text = strings.TrimSpace(fmt.Sprintf("état %s %s %s", str("status"), str("startDate"), str("comment")))
+		ev.Title = i18n.F("OVH : tâche « %s » sur %s", str("function"), display)
+		parts := []i18n.Msg{i18n.F("état %s", str("status"))}
+		for _, k := range []string{"startDate", "comment"} {
+			if v := str(k); v != "" {
+				parts = append(parts, i18n.Raw(v)) // date et commentaire rendus par l'API OVH
+			}
+		}
+		ev.Text = i18n.Join(parts, " ")
 	}
 	return ev
 }
@@ -512,38 +527,49 @@ func ipChecks(p *ovhPass, blk, service string) []ovhCheck {
 		kv = append(kv, "ovh_service", service)
 	}
 	var out []ovhCheck
-	for _, c := range []struct{ check, path, bad, pending, label string }{
-		{"ovh.ip.spam", "/ip/" + e + "/spam", "blockedForSpam", "unblocking", "bloquée pour spam"},
-		{"ovh.ip.antihack", "/ip/" + e + "/antihack", "blocked", "unblocking", "bloquée pour piratage"},
+	for _, c := range []struct {
+		check, path, bad, pending string
+		spam                      bool
+	}{
+		{"ovh.ip.spam", "/ip/" + e + "/spam", "blockedForSpam", "unblocking", true},
+		{"ovh.ip.antihack", "/ip/" + e + "/antihack", "blocked", "unblocking", false},
 	} {
 		var ips []string
 		if !p.try(c.path, &ips) {
 			continue
 		}
-		var bad, pending []string
+		var bad []i18n.Msg
+		var pending []string
 		for _, ip := range ips {
 			var s ovhIPState
 			if !p.try(c.path+"/"+url.PathEscape(ip), &s) {
 				continue
 			}
-			since := ""
-			if s.Time > 0 {
-				since = " depuis le " + time.Unix(s.Time, 0).UTC().Format("02/01/2006 15:04")
-			}
 			switch s.State {
 			case c.bad:
-				bad = append(bad, ip+since)
+				if s.Time > 0 {
+					bad = append(bad, i18n.F("%s depuis le %s", ip, time.Unix(s.Time, 0).UTC().Format("02/01/2006 15:04")))
+				} else {
+					bad = append(bad, i18n.Raw(ip))
+				}
 			case c.pending:
 				pending = append(pending, ip)
 			}
 		}
 		switch {
 		case len(bad) > 0:
-			out = append(out, ovhCheck{c.check, model.CheckCrit, blk + " : " + strings.Join(bad, ", ") + " " + c.label, kv})
+			list := i18n.Join(bad, ", ")
+			msg := i18n.F("%s : %s bloquée pour piratage", blk, list)
+			if c.spam {
+				msg = i18n.F("%s : %s bloquée pour spam", blk, list)
+			}
+			out = append(out, ovhCheck{c.check, model.CheckCrit, msg, kv})
 		case len(pending) > 0:
-			out = append(out, ovhCheck{c.check, model.CheckWarn, blk + " : déblocage en cours pour " + strings.Join(pending, ", "), kv})
+			out = append(out, ovhCheck{c.check, model.CheckWarn, i18n.F("%s : déblocage en cours pour %s", blk, i18n.Join(i18n.Strings(pending), ", ")), kv})
+		case c.spam:
+			out = append(out, ovhCheck{c.check, model.CheckOK, i18n.F("%s : aucune adresse bloquée pour spam", blk), kv})
 		default:
-			out = append(out, ovhCheck{c.check, model.CheckOK, blk + " : aucune adresse " + c.label, kv})
+			out = append(out, ovhCheck{c.check, model.CheckOK, i18n.F("%s : aucune adresse bloquée pour piratage", blk), kv})
 		}
 	}
 	var ips []string
@@ -562,11 +588,11 @@ func ipChecks(p *ovhPass, blk, service string) []ovhCheck {
 		}
 		switch {
 		case len(auto) > 0:
-			out = append(out, ovhCheck{"ovh.ip.mitigation", model.CheckWarn, blk + " : mitigation automatique en cours (attaque détectée) pour " + strings.Join(auto, ", "), kv})
+			out = append(out, ovhCheck{"ovh.ip.mitigation", model.CheckWarn, i18n.F("%s : mitigation automatique en cours (attaque détectée) pour %s", blk, i18n.Join(i18n.Strings(auto), ", ")), kv})
 		case len(permanent) > 0:
-			out = append(out, ovhCheck{"ovh.ip.mitigation", model.CheckOK, blk + " : mitigation permanente active pour " + strings.Join(permanent, ", "), kv})
+			out = append(out, ovhCheck{"ovh.ip.mitigation", model.CheckOK, i18n.F("%s : mitigation permanente active pour %s", blk, i18n.Join(i18n.Strings(permanent), ", ")), kv})
 		default:
-			out = append(out, ovhCheck{"ovh.ip.mitigation", model.CheckOK, blk + " : aucune mitigation en cours", kv})
+			out = append(out, ovhCheck{"ovh.ip.mitigation", model.CheckOK, i18n.F("%s : aucune mitigation en cours", blk), kv})
 		}
 	}
 	return out
@@ -623,7 +649,7 @@ func renewalCheck(service, display, kind string, si ovhServiceInfos, now time.Ti
 	kv := []string{"ovh_service", service, "ovh_name", display, "ovh_type", kind}
 	exp, err := time.Parse("2006-01-02", si.Expiration)
 	if err != nil {
-		return ovhCheck{"ovh.service.renewal", model.CheckUnknown, display + " : échéance illisible (" + si.Expiration + ")", kv}, nil
+		return ovhCheck{"ovh.service.renewal", model.CheckUnknown, i18n.F("%s : échéance illisible (%s)", display, si.Expiration), kv}, nil
 	}
 	days := math.Floor(exp.Sub(now).Hours() / 24)
 	g := &ovhGauge{name: "ovh.service.days_left", unit: "day", v: days, kv: kv}
@@ -631,13 +657,13 @@ func renewalCheck(service, display, kind string, si ovhServiceInfos, now time.Ti
 	auto := si.Renew.Automatic && !si.Renew.ManualPayment && !si.Renew.DeleteAtExpiration
 	switch {
 	case si.Status == "expired" || si.Status == "unPaid" || si.Status == "pendingDebt":
-		return ovhCheck{"ovh.service.renewal", model.CheckCrit, fmt.Sprintf("%s : statut « %s », échéance le %s", display, si.Status, date), kv}, g
+		return ovhCheck{"ovh.service.renewal", model.CheckCrit, i18n.F("%s : statut « %s », échéance le %s", display, si.Status, date), kv}, g
 	case auto:
-		return ovhCheck{"ovh.service.renewal", model.CheckOK, fmt.Sprintf("%s : renouvellement automatique, échéance le %s (dans %g j)", display, date, days), kv}, g
+		return ovhCheck{"ovh.service.renewal", model.CheckOK, i18n.F("%s : renouvellement automatique, échéance le %s (dans %g j)", display, date, days), kv}, g
 	}
-	what := "renouvellement manuel"
+	msg := i18n.F("%s : renouvellement manuel, échéance le %s (dans %g j)", display, date, days)
 	if si.Renew.DeleteAtExpiration {
-		what = "résilié à l'échéance"
+		msg = i18n.F("%s : résilié à l'échéance, échéance le %s (dans %g j)", display, date, days)
 	}
 	st := model.CheckOK
 	if days <= 7 {
@@ -645,5 +671,5 @@ func renewalCheck(service, display, kind string, si ovhServiceInfos, now time.Ti
 	} else if days <= 30 {
 		st = model.CheckWarn
 	}
-	return ovhCheck{"ovh.service.renewal", st, fmt.Sprintf("%s : %s, échéance le %s (dans %g j)", display, what, date, days), kv}, g
+	return ovhCheck{"ovh.service.renewal", st, msg, kv}, g
 }

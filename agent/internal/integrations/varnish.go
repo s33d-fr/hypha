@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -73,11 +74,11 @@ func (v *Varnish) period() time.Duration { return 30 * time.Second }
 func parseVarnishstat(data []byte) (map[string]varnishCounter, error) {
 	var top map[string]json.RawMessage
 	if err := json.Unmarshal(data, &top); err != nil {
-		return nil, fmt.Errorf("varnishstat -j illisible : %v", err)
+		return nil, i18n.Errorf("varnishstat -j illisible : %v", err)
 	}
 	if raw, ok := top["counters"]; ok {
 		if err := json.Unmarshal(raw, &top); err != nil {
-			return nil, fmt.Errorf("varnishstat -j illisible : %v", err)
+			return nil, i18n.Errorf("varnishstat -j illisible : %v", err)
 		}
 	}
 	out := map[string]varnishCounter{}
@@ -88,7 +89,7 @@ func parseVarnishstat(data []byte) (map[string]varnishCounter, error) {
 		}
 	}
 	if _, ok := out["MAIN.uptime"]; !ok {
-		return nil, fmt.Errorf("varnishstat -j : MAIN.uptime absent")
+		return nil, i18n.Errorf("varnishstat -j : MAIN.uptime absent")
 	}
 	return out, nil
 }
@@ -113,14 +114,14 @@ type varnishBackend struct {
 func parseBackendList(data []byte) ([]varnishBackend, error) {
 	var arr []json.RawMessage
 	if err := json.Unmarshal(data, &arr); err != nil || len(arr) < 4 {
-		return nil, fmt.Errorf("backend.list -j illisible")
+		return nil, i18n.Errorf("backend.list -j illisible")
 	}
 	var m map[string]struct {
 		AdminHealth  string          `json:"admin_health"`
 		ProbeMessage json.RawMessage `json:"probe_message"`
 	}
 	if err := json.Unmarshal(arr[3], &m); err != nil {
-		return nil, fmt.Errorf("backend.list -j illisible : %v", err)
+		return nil, i18n.Errorf("backend.list -j illisible : %v", err)
 	}
 	var out []varnishBackend
 	for name, x := range m {
@@ -148,13 +149,13 @@ func parseBackendList(data []byte) ([]varnishBackend, error) {
 
 func (v *Varnish) run(ctx context.Context, cmd []string, args ...string) ([]byte, error) {
 	if len(cmd) == 0 {
-		return nil, fmt.Errorf("commande vide")
+		return nil, i18n.Errorf("commande vide")
 	}
 	path := cmd[0]
 	if !filepath.IsAbs(path) {
 		p, ok := findTool(path)
 		if !ok {
-			return nil, fmt.Errorf("%s introuvable", path)
+			return nil, i18n.Errorf("%s introuvable", path)
 		}
 		path = p
 	}
@@ -231,12 +232,12 @@ func (v *Varnish) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if out, err := v.run(ctx, adm, "backend.list", "-j"); err == nil {
 			if list, err := parseBackendList(out); err == nil {
 				for _, be := range list {
-					st, msg := model.CheckOK, "serveur d'origine "+be.health
+					st, msg := model.CheckOK, i18n.F("serveur d'origine %s", be.health)
 					if strings.HasPrefix(be.health, "sick") {
 						st = model.CheckCrit
 					}
 					if be.probe != "" {
-						msg += " (sondes " + be.probe + ")"
+						msg = i18n.F("%s (sondes %s)", msg, be.probe)
 					}
 					healthy := 0.0
 					if st == model.CheckOK {
@@ -249,6 +250,6 @@ func (v *Varnish) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			}
 		}
 	}
-	checks = append(checks, v.okCheck(ts, tags, fmt.Sprintf("varnishstat lu (%d compteurs)", len(c))))
+	checks = append(checks, v.okCheck(ts, tags, i18n.F("varnishstat lu (%d compteurs)", len(c))))
 	return checks, "ok"
 }

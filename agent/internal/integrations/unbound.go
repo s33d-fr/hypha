@@ -12,6 +12,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -72,7 +73,7 @@ func (u *Unbound) run(ctx context.Context, args ...string) ([]byte, error) {
 	if !filepath.IsAbs(path) {
 		p, ok := findTool(path)
 		if !ok {
-			return nil, fmt.Errorf("%s introuvable", path)
+			return nil, i18n.Errorf("%s introuvable", path)
 		}
 		path = p
 	}
@@ -103,7 +104,7 @@ func parseUnboundStats(out []byte) (map[string]float64, error) {
 		}
 	}
 	if _, ok := vals["total.num.queries"]; !ok {
-		return nil, fmt.Errorf("unbound-control stats_noreset : aucune statistique (remote-control actif ?)")
+		return nil, i18n.Errorf("unbound-control stats_noreset : aucune statistique (remote-control actif ?)")
 	}
 	return vals, nil
 }
@@ -156,6 +157,6 @@ func (u *Unbound) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	}
 	u.ratio(b, "unbound.cache.hit_rate", "total.num.cachehits", "total.num.cachemiss", kv...)
 	u.end()
-	msg := fmt.Sprintf("Unbound en service depuis %.0f s, %.0f requêtes", vals["time.up"], vals["total.num.queries"])
+	msg := i18n.F("Unbound en service depuis %.0f s, %.0f requêtes", vals["time.up"], vals["total.num.queries"])
 	return []model.Check{u.okCheck(ts, tags, msg)}, "ok"
 }

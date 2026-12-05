@@ -3,15 +3,15 @@
 package integrations
 
 import (
-	"errors"
-
 	"github.com/jackc/pgx/v5/pgconn"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // DialChildCommand : sous-commande cachée, sans objet hors Linux.
 const DialChildCommand = "__pg-dial"
 
-var errNoPeer = errors.New("connexion par socket locale réservée à Linux : renseigner integrations.postgres.dsn")
+var errNoPeer = i18n.Errorf("connexion par socket locale réservée à Linux : renseigner integrations.postgres.dsn")
 
 // peerDialer : l'authentification peer n'existe que sous Linux ; ailleurs, un dsn est requis.
 func peerDialer(string) (pgconn.DialFunc, error) { return nil, errNoPeer }

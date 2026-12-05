@@ -96,13 +96,13 @@ func TestJenkinsRealResponses(t *testing.T) {
 	if c := checkMap(checks, "node")["jenkins.node.status/agent-hors-ligne"]; c.Status != model.CheckCrit {
 		t.Errorf("nœud hors ligne : %+v", c)
 	}
-	if c, _ := checkBy(checks, "jenkins.queue"); c.Status != model.CheckWarn || !strings.Contains(c.Message, "etiquette-absente") {
+	if c, _ := checkBy(checks, "jenkins.queue"); c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "etiquette-absente") {
 		t.Errorf("file : %+v", c)
 	}
-	if c, _ := checkBy(checks, "jenkins.health"); c.Status != model.CheckOK || !strings.Contains(c.Message, "4 contrôles") {
+	if c, _ := checkBy(checks, "jenkins.health"); c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "4 contrôles") {
 		t.Errorf("santé : %+v", c)
 	}
-	if c, _ := checkBy(checks, "jenkins.can_connect"); c.Status != model.CheckOK || !strings.Contains(c.Message, "2.580.2") {
+	if c, _ := checkBy(checks, "jenkins.can_connect"); c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "2.580.2") {
 		t.Errorf("joignable : %+v", c)
 	}
 
@@ -216,7 +216,7 @@ func TestGitHubConnector(t *testing.T) {
 	for _, ch := range snapChecks(s, "github.workflow.status") {
 		wf[ch.kv[3]] = ch
 	}
-	if wf["agent"].status != model.CheckCrit || !strings.Contains(wf["agent"].msg, "en échec") {
+	if wf["agent"].status != model.CheckCrit || !strings.Contains((wf["agent"].msg).String(), "en échec") {
 		t.Fatalf("workflow agent : %+v", wf)
 	}
 	if wf["dependabot/update-graph"].status != model.CheckOK {
@@ -240,7 +240,7 @@ func TestGitHubConnector(t *testing.T) {
 	if len(snapChecks(s, "github.security")) != 0 {
 		t.Error("alertes lues sans jeton")
 	}
-	if conn := snapChecks(s, "github.can_connect"); len(conn) != 1 || conn[0].status != model.CheckOK || !strings.Contains(conn[0].msg, "sans jeton") {
+	if conn := snapChecks(s, "github.can_connect"); len(conn) != 1 || conn[0].status != model.CheckOK || !strings.Contains(conn[0].msg.String(), "sans jeton") {
 		t.Fatalf("connexion : %+v", conn)
 	}
 
@@ -250,14 +250,14 @@ func TestGitHubConnector(t *testing.T) {
 		Interval: config.Duration(time.Minute), Security: "auto"}, Deps{})
 	s = c.poll(context.Background())
 	sec := snapChecks(s, "github.security")
-	if len(sec) != 1 || sec[0].status != model.CheckCrit || !strings.Contains(sec[0].msg, "1 alerte(s) critique") {
+	if len(sec) != 1 || sec[0].status != model.CheckCrit || !strings.Contains(sec[0].msg.String(), "1 alerte(s) critique") {
 		t.Fatalf("sécurité : %+v", sec)
 	}
 	if v, _ := snapGauge(s, "github.dependabot.alerts", "severity", "medium"); v != 1 {
 		t.Errorf("dependabot moyen : %v", v)
 	}
 	conn := snapChecks(s, "github.can_connect")[0]
-	if conn.status != model.CheckWarn || !strings.Contains(conn.msg, "introuvable") || !strings.Contains(conn.msg, "code scanning, secret scanning") {
+	if conn.status != model.CheckWarn || !strings.Contains(conn.msg.String(), "introuvable") || !strings.Contains(conn.msg.String(), "code scanning, secret scanning") {
 		t.Fatalf("connexion partielle : %+v", conn)
 	}
 	if strings.Contains(fmt.Sprint(s), "Bearer") {
@@ -268,7 +268,7 @@ func TestGitHubConnector(t *testing.T) {
 	c = newGitHub(config.GitHubConfig{Enabled: "true", Token: "faux", Endpoint: srv.URL, Repositories: []string{"s33d-fr/hypha"},
 		Interval: config.Duration(time.Minute)}, Deps{})
 	s = c.poll(context.Background())
-	if conn := snapChecks(s, "github.can_connect")[0]; conn.status != model.CheckCrit || !strings.Contains(conn.msg, "Bad credentials") {
+	if conn := snapChecks(s, "github.can_connect")[0]; conn.status != model.CheckCrit || !strings.Contains(conn.msg.String(), "Bad credentials") {
 		t.Fatalf("jeton refusé : %+v", conn)
 	}
 }
@@ -337,7 +337,7 @@ func TestOdooHealthVersionProcesses(t *testing.T) {
 	if _, ok := got["odoo.response_time{endpoint=xmlrpc,"+kv+"}"]; !ok {
 		t.Error("temps de réponse XML-RPC absent")
 	}
-	if c, _ := checkBy(checks, "odoo.can_connect"); c.Status != model.CheckOK || !strings.Contains(c.Message, "19.0-20261112") {
+	if c, _ := checkBy(checks, "odoo.can_connect"); c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "19.0-20261112") {
 		t.Fatalf("joignable : %+v", c)
 	}
 	if c, _ := checkBy(checks, "odoo.health"); c.Status != model.CheckOK {
@@ -349,7 +349,7 @@ func TestOdooHealthVersionProcesses(t *testing.T) {
 	off := false
 	o = newOdoo(config.OdooConfig{Enabled: "auto", URL: srv.URL, Processes: &off})
 	checks, _, got = run2(t, o)
-	if c, _ := checkBy(checks, "odoo.health"); c.Status != model.CheckCrit || !strings.Contains(c.Message, "PostgreSQL") {
+	if c, _ := checkBy(checks, "odoo.health"); c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "PostgreSQL") {
 		t.Fatalf("base injoignable : %+v", checks)
 	}
 	if _, ok := got["odoo.response_time{endpoint=version_info,instance="+srv.URL+"}"]; !ok {
@@ -382,7 +382,7 @@ func TestWSUS(t *testing.T) {
 	if c, _ := checkBy(checks, "wsus.sync"); c.Status != model.CheckOK {
 		t.Fatalf("synchronisation : %+v", c)
 	}
-	if c, _ := checkBy(checks, "wsus.can_connect"); c.Status != model.CheckOK || !strings.Contains(c.Message, "base interne") {
+	if c, _ := checkBy(checks, "wsus.can_connect"); c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "base interne") {
 		t.Fatalf("joignable : %+v", c)
 	}
 	// Panne : synchronisation en échec, pool arrêté, service arrêté.
@@ -410,7 +410,7 @@ func TestWSUS(t *testing.T) {
 		}
 		got := index(b.Series())
 		expectValue(t, got, "wsus.database.size{}", map[string]float64{wsusJSONAvant: 10682368, wsusJSONEnCours: 20119552, wsusJSONEchec: 33751040}[ps])
-		if c, _ := checkBy(checks, "wsus.sync"); ps == wsusJSONEchec && !strings.Contains(c.Message, "proxy-inexistant") {
+		if c, _ := checkBy(checks, "wsus.sync"); ps == wsusJSONEchec && !strings.Contains(c.Message.String(), "proxy-inexistant") {
 			t.Errorf("message de WSUS absent : %+v", c)
 		}
 		if _, ok := got["wsus.sync.age{}"]; ok {

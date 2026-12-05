@@ -2,13 +2,13 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"sort"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -70,7 +70,7 @@ func (j *Jellyfin) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	body, code, err := j.http.do(ctx, http.MethodGet, "/health", nil, nil)
 	health := strings.TrimSpace(string(body))
 	if err == nil && health != "Healthy" && health != "Degraded" && health != "Unhealthy" {
-		err = fmt.Errorf("/health : réponse inattendue (HTTP %d), est-ce bien Jellyfin ?", code)
+		err = i18n.Errorf("/health : réponse inattendue (HTTP %d), est-ce bien Jellyfin ?", code)
 	}
 	if err != nil {
 		return j.fail(ts, tags, err)
@@ -79,12 +79,12 @@ func (j *Jellyfin) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	kv := j.kvs()
 	var errs []string
 	checks := []model.Check{}
-	st, msg := model.CheckOK, "Jellyfin en bonne santé"
+	st, msg := model.CheckOK, i18n.F("Jellyfin en bonne santé")
 	switch health {
 	case "Degraded":
-		st, msg = model.CheckWarn, "Jellyfin dégradé (/health : Degraded)"
+		st, msg = model.CheckWarn, i18n.F("Jellyfin dégradé (/health : Degraded)")
 	case "Unhealthy":
-		st, msg = model.CheckCrit, "Jellyfin en mauvaise santé (/health : Unhealthy)"
+		st, msg = model.CheckCrit, i18n.F("Jellyfin en mauvaise santé (/health : Unhealthy)")
 	}
 	b.Gauge("jellyfin.healthy", "", boolNum(health == "Healthy"), kv...)
 	checks = append(checks, model.Check{TS: ts, Name: "jellyfin.health", Status: st, Message: msg, Tags: tags(kv...)})
@@ -109,7 +109,7 @@ func (j *Jellyfin) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 		j.http.headers = map[string]string{"Authorization": `MediaBrowser Token="` + key + `"`}
 		errs = append(errs, j.withKey(ctx, ts, b, tags, kv, &checks)...)
 	}
-	checks = append(checks, j.okCheck(ts, tags, "Jellyfin joignable"))
+	checks = append(checks, j.okCheck(ts, tags, i18n.F("Jellyfin joignable")))
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")
 	}
@@ -209,12 +209,12 @@ func (j *Jellyfin) withKey(ctx context.Context, ts int64, b *model.SeriesBuilder
 		}
 		b.Gauge("jellyfin.scheduled_tasks.failed", "task", float64(len(failed)), kv...)
 		b.Gauge("jellyfin.scheduled_tasks.running", "task", running, kv...)
-		st, msg := model.CheckOK, fmt.Sprintf("%d tâches planifiées, aucune en échec", len(tasks))
+		st, msg := model.CheckOK, i18n.F("%d tâches planifiées, aucune en échec", len(tasks))
 		if len(failed) > 0 {
 			sort.Strings(failed)
-			st, msg = model.CheckWarn, "dernière exécution en échec : "+strings.Join(failed, " ; ")
+			st, msg = model.CheckWarn, i18n.F("dernière exécution en échec : %s", strings.Join(failed, " ; "))
 		}
-		*checks = append(*checks, model.Check{TS: ts, Name: "jellyfin.scheduled_tasks", Status: st, Message: model.Truncate(msg, 500), Tags: tags(kv...)})
+		*checks = append(*checks, model.Check{TS: ts, Name: "jellyfin.scheduled_tasks", Status: st, Message: msg.Truncate(500), Tags: tags(kv...)})
 	} else {
 		errs = append(errs, err.Error())
 	}

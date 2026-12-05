@@ -56,22 +56,22 @@ func TestLinkLocalRefused(t *testing.T) {
 	ctx := withLinkLocal(context.Background(), false)
 
 	r := probeHTTP(ctx, srv.URL+"/", map[string]any{})
-	if r.OK || !strings.Contains(r.Error, "lien local refusée") || hits.Load() != 1 {
+	if r.OK || !strings.Contains(r.Error.String(), "lien local refusée") || hits.Load() != 1 {
 		t.Fatalf("redirection vers 169.254.169.254 : %+v (requêtes %d)", r, hits.Load())
 	}
 	r = probeMultistep(ctx, []Step{{Name: "jeton", URL: "http://169.254.169.254/latest/api/token", Method: "PUT"}}, map[string]any{})
-	if r.OK || !strings.Contains(r.Error, "lien local refusée") {
+	if r.OK || !strings.Contains(r.Error.String(), "lien local refusée") {
 		t.Fatalf("multi-étapes : %+v", r)
 	}
 	for kind, target := range map[string]string{"tcp": "169.254.169.254:80", "ssl": "169.254.169.254:443",
 		"icmp": "169.254.169.254", "smtp": "[fe80::1]:25"} {
 		r := Execute(ctx, Test{ID: 1, Kind: kind, Target: target, Config: map[string]any{"timeout_s": 1.0}})
-		if r.OK || !strings.Contains(r.Error, "lien local refusée") {
+		if r.OK || !strings.Contains(r.Error.String(), "lien local refusée") {
 			t.Errorf("%s %s : %+v", kind, target, r)
 		}
 	}
 	r = Execute(ctx, Test{ID: 2, Kind: "dns", Target: "example.org", Config: map[string]any{"nameserver": "169.254.169.254", "timeout_s": 1.0}})
-	if r.OK || !strings.Contains(r.Error, "lien local refusée") {
+	if r.OK || !strings.Contains(r.Error.String(), "lien local refusée") {
 		t.Errorf("nameserver de lien local : %+v", r)
 	}
 	// Une adresse privée reste permise (fonction d'un emplacement privé) : la sonde atteint le serveur.

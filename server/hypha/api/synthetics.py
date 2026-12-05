@@ -1,7 +1,7 @@
 """Tests synthétiques (contrat § 7 ; § 29 : multi-étapes, assertions, emplacements privés)."""
 from fastapi import APIRouter, Body, Depends, Query, Request
 
-from .. import audit, quotas
+from .. import agent_i18n, audit, catalogue_i18n, quotas
 from ..auth.principal import Principal, member, viewer
 from ..db import fetch_all, fetch_one
 from ..errors import bad_request, forbidden, not_found
@@ -91,6 +91,13 @@ async def _load(conn, org_id: int, test_id: int) -> dict:
     return row
 
 
+async def _translate(conn, org_id: int, request: Request, row: dict) -> None:
+    """Erreurs envoyées par un agent, dans la langue de l'interface."""
+    lang = catalogue_i18n.from_request(request)
+    await agent_i18n.translate(conn, org_id, lang, [row], ("last_error",))
+    await agent_i18n.translate(conn, org_id, lang, row.get("by_location") or [], ("last_error",))
+
+
 def _snapshot(row: dict) -> dict:
     return {k: row.get(k) for k in EDITABLE}
 
@@ -103,10 +110,11 @@ def _public(row: dict) -> dict:
 
 
 @router.get("/synthetics")
-async def list_synthetics(p: Principal = Depends(viewer)):
+async def list_synthetics(request: Request, p: Principal = Depends(viewer)):
     async with rt().db.reader() as conn:
         rows = await fetch_all(conn, f"SELECT {FIELDS}, lr.*, upt.* FROM synthetic_tests t {LAST} "
                                      f"WHERE t.org_id = %s ORDER BY t.name, t.id", (p.org_id,))
+        await agent_i18n.translate(conn, p.org_id, catalogue_i18n.from_request(request), rows, ("last_error",))
     return ok([_public(r) for r in rows])
 
 
@@ -126,9 +134,11 @@ async def create_synthetic(request: Request, data: dict = Body(...), p: Principa
 
 
 @router.get("/synthetics/{test_id}")
-async def get_synthetic(test_id: int, p: Principal = Depends(viewer)):
+async def get_synthetic(test_id: int, request: Request, p: Principal = Depends(viewer)):
     async with rt().db.reader() as conn:
-        return ok(_public(await _load(conn, p.org_id, test_id)))
+        row = await _load(conn, p.org_id, test_id)
+        await _translate(conn, p.org_id, request, row)
+        return ok(_public(row))
 
 
 @router.put("/synthetics/{test_id}")
@@ -166,8 +176,8 @@ async def delete_synthetic(test_id: int, request: Request, p: Principal = Depend
 
 
 @router.get("/synthetics/{test_id}/results")
-async def synthetic_results(test_id: int, from_: int | None = Query(None, alias="from"), to: int | None = None,
-                            location: str = "", p: Principal = Depends(viewer)):
+async def synthetic_results(test_id: int, request: Request, from_: int | None = Query(None, alias="from"),
+                            to: int | None = None, location: str = "", p: Principal = Depends(viewer)):
     start, end = time_range(from_, to)
     params: list = [p.org_id, test_id, ms_to_dt(start), ms_to_dt(end)]
     cond = ""
@@ -182,6 +192,7 @@ async def synthetic_results(test_id: int, from_: int | None = Query(None, alias=
             SELECT ts, location, ok, status_code, latency_ms, error, details FROM synthetic_results
              WHERE org_id = %s AND test_id = %s AND ts >= %s AND ts < %s {cond} ORDER BY ts DESC LIMIT 5000
         """, params)
+        await agent_i18n.translate(conn, p.org_id, catalogue_i18n.from_request(request), rows, ("error",))
     return ok(rows)
 
 

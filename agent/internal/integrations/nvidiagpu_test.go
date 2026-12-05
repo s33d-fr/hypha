@@ -98,13 +98,13 @@ func TestNvidiaGPUMetricsAndHealth(t *testing.T) {
 	for _, x := range checks {
 		c[x.Name+"/"+x.Tags["gpu"]] = x
 	}
-	if x := c["gpu.can_query/"]; x.Status != model.CheckOK || !strings.Contains(x.Message, "2 GPU NVIDIA lu(s) par nvidia-smi, pilote 550.54.15") {
+	if x := c["gpu.can_query/"]; x.Status != model.CheckOK || !strings.Contains(x.Message.String(), "2 GPU NVIDIA lu(s) par nvidia-smi, pilote 550.54.15") {
 		t.Fatalf("contrôle de lecture : %+v", x)
 	}
 	if x := c["gpu.health/0"]; x.Status != model.CheckOK {
 		t.Fatalf("GPU 0 : %+v", x)
 	}
-	if x := c["gpu.health/1"]; x.Status != model.CheckCrit || !strings.Contains(x.Message, "2 erreur(s) ECC non corrigée(s)") {
+	if x := c["gpu.health/1"]; x.Status != model.CheckCrit || !strings.Contains(x.Message.String(), "2 erreur(s) ECC non corrigée(s)") {
 		t.Fatalf("GPU 1 : %+v", x)
 	}
 	got := index(b.Series())
@@ -181,7 +181,7 @@ func TestNvidiaGPUAbsentAndDriverFailure(t *testing.T) {
 			errors.New("nvidia-smi : Failed to initialize NVML: Driver/library version mismatch")
 	}
 	c, st := n.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
-	if len(c) != 1 || c[0].Name != "gpu.can_query" || c[0].Status != model.CheckCrit || !strings.Contains(c[0].Message, "version mismatch") ||
+	if len(c) != 1 || c[0].Name != "gpu.can_query" || c[0].Status != model.CheckCrit || !strings.Contains(c[0].Message.String(), "version mismatch") ||
 		!strings.HasPrefix(st, "erreur") {
 		t.Fatalf("pilote : %q %+v", st, c)
 	}

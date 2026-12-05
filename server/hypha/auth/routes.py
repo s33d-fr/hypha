@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
-from .. import audit
+from .. import audit, catalogue_i18n
 from ..db import fetch_one
 from ..errors import ApiError
 from ..runtime import rt
@@ -111,7 +111,8 @@ async def rappel(request: Request, code: str = "", state: str = "", error: str =
         return _fail("echec")
     async with runtime.db.writer() as conn:
         try:
-            user_id, org_id = await accounts.oidc_login(conn, claims, runtime.settings.saas)
+            user_id, org_id = await accounts.oidc_login(conn, claims, runtime.settings.saas,
+                                                       catalogue_i18n.from_request(request))
         except accounts.LoginRefused:
             return _fail("interdite")
         ip = request.client.host if request.client else None

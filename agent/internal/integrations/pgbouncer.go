@@ -11,6 +11,7 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -108,7 +109,7 @@ func (p *PgBouncer) connect(ctx context.Context) (*pgx.Conn, error) {
 		return p.conn, nil
 	}
 	if p.cfg.DSN == "" {
-		return nil, fmt.Errorf("dsn non renseigné")
+		return nil, i18n.Errorf("dsn non renseigné")
 	}
 	cfg, err := pgx.ParseConfig(p.cfg.DSN)
 	if err != nil {
@@ -239,15 +240,15 @@ func (p *PgBouncer) collect(ctx context.Context, now time.Time, b *model.SeriesB
 			paused, _ := anyFloat(r["paused"])
 			disabled, _ := anyFloat(r["disabled"])
 			if paused > 0 || disabled > 0 {
-				what := "en pause (PAUSE)"
+				msg := i18n.F("base %s en pause (PAUSE)", name)
 				if disabled > 0 {
-					what = "désactivée (DISABLE)"
+					msg = i18n.F("base %s désactivée (DISABLE)", name)
 				}
 				checks = append(checks, model.Check{TS: ts, Name: "pgbouncer.database", Status: model.CheckWarn,
-					Message: "base " + name + " " + what, Tags: tags(kv...)})
+					Message: msg, Tags: tags(kv...)})
 			} else {
 				checks = append(checks, model.Check{TS: ts, Name: "pgbouncer.database", Status: model.CheckOK,
-					Message: "base " + name + " active", Tags: tags(kv...)})
+					Message: i18n.F("base %s active", name), Tags: tags(kv...)})
 			}
 		}
 	}
@@ -255,9 +256,9 @@ func (p *PgBouncer) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	if v, err := showRows(ctx, conn, "SHOW VERSION"); err == nil && len(v) > 0 {
 		version = str(v[0]["version"])
 	}
-	msg := "console d'administration lue"
+	msg := i18n.F("console d'administration lue")
 	if version != "" {
-		msg = version + " joignable"
+		msg = i18n.F("%s joignable", version)
 	}
 	checks = append(checks, p.okCheck(ts, tags, msg))
 	return checks, "ok"

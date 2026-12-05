@@ -18,6 +18,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -158,12 +159,12 @@ func fcgiGet(ctx context.Context, address, path, query string) (int, []byte, err
 	for {
 		var h [8]byte
 		if _, err := io.ReadFull(rd, h[:]); err != nil {
-			return 0, nil, fmt.Errorf("réponse FastCGI incomplète : %v", err)
+			return 0, nil, i18n.Errorf("réponse FastCGI incomplète : %v", err)
 		}
 		n := int(h[4])<<8 | int(h[5])
 		buf := make([]byte, n+int(h[6]))
 		if _, err := io.ReadFull(rd, buf); err != nil {
-			return 0, nil, fmt.Errorf("réponse FastCGI incomplète : %v", err)
+			return 0, nil, i18n.Errorf("réponse FastCGI incomplète : %v", err)
 		}
 		switch h[1] {
 		case 6:
@@ -185,7 +186,7 @@ func parseCGI(out []byte) (int, []byte, error) {
 		head, body, ok = bytes.Cut(out, []byte("\n\n"))
 	}
 	if !ok {
-		return 0, nil, fmt.Errorf("réponse FastCGI sans en-têtes")
+		return 0, nil, i18n.Errorf("réponse FastCGI sans en-têtes")
 	}
 	code := 200
 	for _, l := range strings.Split(string(head), "\n") {
@@ -209,30 +210,30 @@ func (p *PHPFPM) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	ts := model.Ms(now)
 	targets := p.targets()
 	if len(targets) == 0 {
-		return p.fail(ts, tags, fmt.Errorf("aucune socket de pool PHP-FPM trouvée"))
+		return p.fail(ts, tags, i18n.Errorf("aucune socket de pool PHP-FPM trouvée"))
 	}
 	ctx, cancel := context.WithTimeout(ctx, 3*phpfpmTimeout)
 	defer cancel()
 	p.begin()
 	defer p.end()
 	var checks []model.Check
-	var errs []string
+	var errs []i18n.Msg
 	read := 0
 	for _, t := range targets {
 		code, body, err := p.fetch(ctx, t, p.cfg.StatusPath, "json")
 		if err == nil && code == 404 {
-			err = fmt.Errorf("%s : page %s introuvable (pm.status_path = %s dans la conf du pool)", t, p.cfg.StatusPath, p.cfg.StatusPath)
+			err = i18n.Errorf("%s : page %s introuvable (pm.status_path = %s dans la conf du pool)", t, p.cfg.StatusPath, p.cfg.StatusPath)
 		} else if err == nil && code != 200 {
 			err = fmt.Errorf("%s : HTTP %d", t, code)
 		}
 		var s phpfpmStatus
 		if err == nil {
 			if jerr := json.Unmarshal(body, &s); jerr != nil || s.Pool == "" {
-				err = fmt.Errorf("%s : page de statut illisible", t)
+				err = i18n.Errorf("%s : page de statut illisible", t)
 			}
 		}
 		if err != nil {
-			errs = append(errs, err.Error())
+			errs = append(errs, i18n.FromErr(err))
 			continue
 		}
 		read++
@@ -254,7 +255,7 @@ func (p *PHPFPM) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		p.count(b, "php_fpm.requests.accepted", "request", s.Pool+"/accepted", s.AcceptedConn, kv...)
 		p.count(b, "php_fpm.requests.slow", "request", s.Pool+"/slow", s.SlowRequests, kv...)
 		p.count(b, "php_fpm.processes.max_reached", "occurrence", s.Pool+"/max_children", s.MaxChildren, kv...)
-		msg := fmt.Sprintf("pool %s joignable (%s, %g processus)", s.Pool, s.ProcessManager, s.TotalProcesses)
+		msg := i18n.F("pool %s joignable (%s, %g processus)", s.Pool, s.ProcessManager, s.TotalProcesses)
 		if p.cfg.PingPath != "" {
 			if code, body, err := p.fetch(ctx, t, p.cfg.PingPath, ""); err == nil && code == 200 {
 				st := model.CheckOK
@@ -262,25 +263,28 @@ func (p *PHPFPM) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 					st = model.CheckWarn
 				}
 				checks = append(checks, model.Check{TS: ts, Name: "php_fpm.can_ping", Status: st,
-					Message: "ping : " + model.Truncate(strings.TrimSpace(string(body)), 60), Tags: tags(kv...)})
+					Message: i18n.F("ping : %s", model.Truncate(strings.TrimSpace(string(body)), 60)), Tags: tags(kv...)})
 			}
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "php_fpm.can_connect", Status: model.CheckOK, Message: msg, Tags: tags(kv...)})
 	}
 	if read == 0 {
-		err := fmt.Errorf("%s", strings.Join(errs, " ; "))
-		if p.det.mode == "auto" && !p.det.seen && strings.Contains(err.Error(), "introuvable") {
-			p.note = "inactif : " + err.Error()
-			p.det.failed(err.Error())
+		msg := i18n.Join(errs, " ; ")
+		if p.det.mode == "auto" && !p.det.seen && strings.Contains(msg.String(), "introuvable") {
+			p.note = "inactif : " + msg.String()
+			p.det.failed(msg.String())
 			return nil, p.note
 		}
-		return p.fail(ts, tags, err)
+		if silent, st := p.det.failed(msg.String()); silent {
+			return nil, st
+		}
+		return []model.Check{{TS: ts, Name: p.can, Status: model.CheckCrit, Message: msg, Tags: tags(p.where...)}}, "erreur : " + msg.String()
 	}
 	p.det.ok()
 	if len(errs) > 0 {
 		checks = append(checks, model.Check{TS: ts, Name: "php_fpm.can_connect", Status: model.CheckCrit,
-			Message: strings.Join(errs, " ; "), Tags: tags(p.where...)})
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+			Message: i18n.Join(errs, " ; "), Tags: tags(p.where...)})
+		return checks, "partiel : " + i18n.Join(errs, " ; ").String()
 	}
 	return checks, "ok"
 }

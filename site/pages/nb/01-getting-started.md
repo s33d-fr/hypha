@@ -40,7 +40,7 @@ På Windows, i PowerShell kjørt som administrator:
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-Detaljer per system: [Linux](/nb/docs/agent-linux/), [Windows](/nb/docs/agent-windows/), [Docker](/nb/docs/agent-docker/), [Kubernetes](/nb/docs/kubernetes/).
+Detaljer per system: [Linux](/nb/docs/agent-linux/), [Windows](/nb/docs/agent-windows/), [macOS](/nb/docs/agent-macos/), [Docker](/nb/docs/agent-docker/), [Kubernetes](/nb/docs/kubernetes/).
 
 ## 3. Se dataene dine
 

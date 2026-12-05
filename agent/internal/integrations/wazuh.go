@@ -3,13 +3,13 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"sort"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -52,7 +52,7 @@ func (w *Wazuh) login(ctx context.Context, now time.Time) error {
 		return err
 	}
 	if code == http.StatusUnauthorized {
-		return fmt.Errorf("compte %q refusé par l'API (HTTP 401)", w.cfg.Username)
+		return i18n.Errorf("compte %q refusé par l'API (HTTP 401)", w.cfg.Username)
 	}
 	if err := httpStatusErr("/security/user/authenticate", code, nil); err != nil {
 		return err
@@ -63,7 +63,7 @@ func (w *Wazuh) login(ctx context.Context, now time.Time) error {
 		} `json:"data"`
 	}
 	if err := json.Unmarshal(body, &r); err != nil || r.Data.Token == "" {
-		return fmt.Errorf("jeton illisible")
+		return i18n.Errorf("jeton illisible")
 	}
 	w.token = r.Data.Token
 	w.tokenEnd = now.Add(14 * time.Minute) // durée par défaut de l'API : 900 s
@@ -130,9 +130,9 @@ func (w *Wazuh) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 			}
 		}
 		b.Gauge("wazuh.manager.daemons.running", "process", running, kv...)
-		cst, msg := model.CheckOK, fmt.Sprintf("%g démons en marche", running)
+		cst, msg := model.CheckOK, i18n.F("%g démons en marche", running)
 		if len(down) > 0 {
-			cst, msg = model.CheckCrit, "démons arrêtés : "+strings.Join(down, ", ")
+			cst, msg = model.CheckCrit, i18n.F("démons arrêtés : %s", strings.Join(down, ", "))
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "wazuh.manager.daemons", Status: cst, Message: msg, Tags: tags(kv...)})
 	} else if err != nil {
@@ -209,7 +209,7 @@ func (w *Wazuh) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 		}
 	}
 
-	checks = append(checks, w.okCheck(ts, tags, "API Wazuh "+info.Data.Version+" joignable"))
+	checks = append(checks, w.okCheck(ts, tags, i18n.F("API Wazuh %s joignable", info.Data.Version)))
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")
 	}

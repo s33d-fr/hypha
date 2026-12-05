@@ -3,13 +3,13 @@ package integrations
 import (
 	"bufio"
 	"context"
-	"fmt"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -54,7 +54,7 @@ func parseLighttpdStatus(text string) (map[string]float64, error) {
 	_, up := out["Uptime"]
 	_, busy := out["BusyServers"]
 	if !up || !busy {
-		return nil, fmt.Errorf("la page ne ressemble pas à server-status?auto de lighttpd")
+		return nil, i18n.Errorf("la page ne ressemble pas à server-status?auto de lighttpd")
 	}
 	return out, nil
 }
@@ -102,5 +102,5 @@ func (l *Lighttpd) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 			b.Gauge("lighttpd.net.bytes_per_s", "byte_per_second", round1(d/dt), kv...)
 		}
 	}
-	return []model.Check{l.okCheck(ts, tags, fmt.Sprintf("server-status lu (%g connexions actives)", s["BusyServers"]))}, "ok"
+	return []model.Check{l.okCheck(ts, tags, i18n.F("server-status lu (%g connexions actives)", s["BusyServers"]))}, "ok"
 }

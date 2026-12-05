@@ -4,12 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"sort"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -157,14 +157,28 @@ func adHealthy(r adInfo) bool {
 }
 
 // serviceCheck : en marche = OK ; démarrage ou arrêt en cours = avertissement (relance) ; sinon critique.
-func serviceCheck(name string, s svcState) (int, string) {
-	switch {
-	case s.State == "running":
-		return model.CheckOK, name + " en marche"
-	case strings.HasPrefix(s.State, "en cours"):
-		return model.CheckWarn, name + " : " + s.State
+func serviceCheck(name string, s svcState) (int, i18n.Msg) {
+	switch s.State {
+	case "running":
+		return model.CheckOK, i18n.F("%s en marche", name)
+	case "en cours de démarrage":
+		return model.CheckWarn, i18n.F("%s : en cours de démarrage", name)
+	case "en cours d'arrêt":
+		return model.CheckWarn, i18n.F("%s : en cours d'arrêt", name)
+	case "arrêté":
+		return model.CheckCrit, i18n.F("%s : arrêté", name)
+	case "en pause":
+		return model.CheckCrit, i18n.F("%s : en pause", name)
+	case "inconnu":
+		return model.CheckCrit, i18n.F("%s : inconnu", name)
 	}
-	return model.CheckCrit, name + " : " + s.State
+	if n, ok := strings.CutPrefix(s.State, "état "); ok {
+		return model.CheckCrit, i18n.F("%s : état %s", name, n)
+	}
+	if strings.HasPrefix(s.State, "en cours") {
+		return model.CheckWarn, i18n.F("%s : %s", name, i18n.Raw(s.State))
+	}
+	return model.CheckCrit, i18n.F("%s : %s", name, i18n.Raw(s.State))
 }
 
 func newActiveDirectory(cfg config.ActiveDirectoryConfig, d winRoleDeps) *activeDirectory {
@@ -253,9 +267,9 @@ func (a *activeDirectory) collect(ctx context.Context, now time.Time, b *model.S
 	}
 	switch {
 	case !ntdsUp:
-		checks = append(checks, connCheck("active_directory.can_connect", ts, false, "service NTDS arrêté : l'annuaire ne répond plus", tags()))
+		checks = append(checks, connCheck("active_directory.can_connect", ts, false, i18n.F("service NTDS arrêté : l'annuaire ne répond plus"), tags()))
 	case err != nil && !errors.Is(err, errNoData):
-		checks = append(checks, connCheck("active_directory.can_connect", ts, false, model.Truncate("compteurs NTDS illisibles : "+err.Error(), 300), tags()))
+		checks = append(checks, connCheck("active_directory.can_connect", ts, false, i18n.F("compteurs NTDS illisibles : %s", err).Truncate(300), tags()))
 	}
 
 	// Réplication, FSMO, partages : PowerShell toutes les 5 min, chaque minute tant qu'un défaut est vu,
@@ -285,16 +299,16 @@ func (a *activeDirectory) collect(ctx context.Context, now time.Time, b *model.S
 	}
 	if perr != nil {
 		checks = append(checks, model.Check{TS: ts, Name: "active_directory.replication", Status: model.CheckUnknown,
-			Message: model.Truncate("état de la réplication illisible : "+perr.Error(), 300), Tags: tags(dom...)})
+			Message: i18n.F("état de la réplication illisible : %s", perr).Truncate(300), Tags: tags(dom...)})
 		if ntdsUp && (err == nil || errors.Is(err, errNoData)) {
-			checks = append(checks, connCheck("active_directory.can_connect", ts, true, "annuaire en marche (compteurs NTDS lus)", tags()))
+			checks = append(checks, connCheck("active_directory.can_connect", ts, true, i18n.F("annuaire en marche (compteurs NTDS lus)"), tags()))
 		}
 		return checks, "partiel : " + perr.Error()
 	}
 	dirErr := ""
 	for _, e := range info.Errors {
 		if strings.HasPrefix(e, "annuaire") {
-			dirErr = e
+			dirErr = strings.TrimPrefix(strings.TrimPrefix(e, "annuaire"), " : ")
 		}
 	}
 	// Partages SYSVOL et NETLOGON.
@@ -313,16 +327,19 @@ func (a *activeDirectory) collect(ctx context.Context, now time.Time, b *model.S
 				missing = append(missing, s)
 			}
 		}
-		st, msg := model.CheckOK, "partages SYSVOL et NETLOGON publiés"
-		if len(missing) > 0 {
-			st, msg = model.CheckCrit, "partage(s) "+strings.Join(missing, " et ")+" absent(s) : stratégies de groupe et scripts d'ouverture de session non servis (réplication SYSVOL initiale non terminée ?)"
+		st, msg := model.CheckOK, i18n.F("partages SYSVOL et NETLOGON publiés")
+		switch len(missing) {
+		case 1:
+			st, msg = model.CheckCrit, i18n.F("partage(s) %s absent(s) : stratégies de groupe et scripts d'ouverture de session non servis (réplication SYSVOL initiale non terminée ?)", missing[0])
+		case 2:
+			st, msg = model.CheckCrit, i18n.F("partage(s) %s et %s absent(s) : stratégies de groupe et scripts d'ouverture de session non servis (réplication SYSVOL initiale non terminée ?)", missing[0], missing[1])
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "active_directory.sysvol", Status: st, Message: msg, Tags: tags(dom...)})
 	}
 	// Partenaires de réplication.
 	if dirErr != "" {
 		checks = append(checks, model.Check{TS: ts, Name: "active_directory.replication", Status: model.CheckUnknown,
-			Message: model.Truncate("lecture de l'annuaire impossible (ADWS arrêté ?) : "+dirErr, 300), Tags: tags(dom...)})
+			Message: i18n.F("lecture de l'annuaire impossible (ADWS arrêté ?) : %s", dirErr).Truncate(300), Tags: tags(dom...)})
 	} else {
 		sort.Slice(info.Partners, func(i, j int) bool {
 			return info.Partners[i].Partner+info.Partners[i].Partition < info.Partners[j].Partner+info.Partners[j].Partition
@@ -331,40 +348,40 @@ func (a *activeDirectory) collect(ctx context.Context, now time.Time, b *model.S
 		for _, p := range info.Partners {
 			kv := append(append([]string{}, dom...), "ad_partner", partnerName(p.Partner), "ad_partition", partitionName(p.Partition))
 			failures += p.Failures
-			st, msg := model.CheckOK, "réplication réussie"
+			st, msg := model.CheckOK, i18n.F("réplication réussie")
 			if p.SuccessAge >= 0 {
 				b.Gauge("active_directory.replication.age", "second", p.SuccessAge, kv...)
 				maxAge = max(maxAge, p.SuccessAge)
-				msg += " il y a " + (time.Duration(p.SuccessAge) * time.Second).String()
+				msg = i18n.F("réplication réussie il y a %s", time.Duration(p.SuccessAge)*time.Second)
 			}
 			switch {
 			case p.SuccessAge < 0:
-				st, msg = model.CheckCrit, fmt.Sprintf("jamais répliqué depuis ce partenaire (dernier résultat %d)", p.LastResult)
+				st, msg = model.CheckCrit, i18n.F("jamais répliqué depuis ce partenaire (dernier résultat %d)", p.LastResult)
 			case p.LastResult != 0 && p.SuccessAge > 86400:
-				st, msg = model.CheckCrit, fmt.Sprintf("%g échec(s) de suite (code %d), dernière réussite il y a plus de 24 h", p.Failures, p.LastResult)
+				st, msg = model.CheckCrit, i18n.F("%g échec(s) de suite (code %d), dernière réussite il y a plus de 24 h", p.Failures, p.LastResult)
 			case p.LastResult != 0:
-				st, msg = model.CheckWarn, fmt.Sprintf("%g échec(s) de suite (code %d)", p.Failures, p.LastResult)
+				st, msg = model.CheckWarn, i18n.F("%g échec(s) de suite (code %d)", p.Failures, p.LastResult)
 			}
 			checks = append(checks, model.Check{TS: ts, Name: "active_directory.replication", Status: st,
-				Message: partnerName(p.Partner) + " / " + partitionName(p.Partition) + " : " + msg, Tags: tags(kv...)})
+				Message: i18n.F("%s / %s : %s", partnerName(p.Partner), partitionName(p.Partition), msg), Tags: tags(kv...)})
 		}
 		b.Gauge("active_directory.replication.partners", "count", float64(len(info.Partners)), dom...)
 		b.Gauge("active_directory.replication.failures", "count", failures, dom...)
 		if len(info.Partners) == 0 {
 			checks = append(checks, model.Check{TS: ts, Name: "active_directory.replication", Status: model.CheckOK,
-				Message: "aucun partenaire de réplication entrante (contrôleur unique du domaine)", Tags: tags(dom...)})
+				Message: i18n.F("aucun partenaire de réplication entrante (contrôleur unique du domaine)"), Tags: tags(dom...)})
 		}
 		b.Gauge("active_directory.fsmo_roles", "count", float64(len(info.Roles)), dom...)
 	}
 	if ntdsUp && (err == nil || errors.Is(err, errNoData)) {
-		msg := "annuaire en marche"
+		msg := i18n.F("annuaire en marche")
 		if info.Domain != "" {
-			msg = fmt.Sprintf("contrôleur du domaine %s (forêt %s, niveau %s), site %s", info.Domain, info.Forest, info.DomainMode, info.Site)
+			msg = i18n.F("contrôleur du domaine %s (forêt %s, niveau %s), site %s", info.Domain, info.Forest, info.DomainMode, info.Site)
 		}
 		if len(info.Roles) > 0 {
-			msg += " ; rôles FSMO : " + strings.Join(info.Roles, ", ")
+			msg = i18n.F("%s ; rôles FSMO : %s", msg, strings.Join(info.Roles, ", "))
 		}
-		checks = append(checks, connCheck("active_directory.can_connect", ts, true, model.Truncate(msg, 300), tags()))
+		checks = append(checks, connCheck("active_directory.can_connect", ts, true, msg.Truncate(300), tags()))
 	}
 	return checks, "ok"
 }

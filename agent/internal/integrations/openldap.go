@@ -4,8 +4,6 @@ import (
 	"bufio"
 	"context"
 	"crypto/tls"
-	"errors"
-	"fmt"
 	"io"
 	"net"
 	"net/url"
@@ -15,6 +13,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -84,7 +83,7 @@ func berRead(r *bufio.Reader) (berElem, error) {
 	if l&0x80 != 0 {
 		k := int(l & 0x7f)
 		if k == 0 || k > 4 {
-			return berElem{}, errors.New("longueur BER invalide")
+			return berElem{}, i18n.Errorf("longueur BER invalide")
 		}
 		n = 0
 		for i := 0; i < k; i++ {
@@ -96,7 +95,7 @@ func berRead(r *bufio.Reader) (berElem, error) {
 		}
 	}
 	if n > 16<<20 {
-		return berElem{}, errors.New("message LDAP trop long")
+		return berElem{}, i18n.Errorf("message LDAP trop long")
 	}
 	buf := make([]byte, n)
 	if _, err := io.ReadFull(r, buf); err != nil {
@@ -110,14 +109,14 @@ func berSplit(data []byte) ([]berElem, error) {
 	var out []berElem
 	for len(data) > 0 {
 		if len(data) < 2 {
-			return nil, errors.New("BER tronqué")
+			return nil, i18n.Errorf("BER tronqué")
 		}
 		tag, l := data[0], int(data[1])
 		off := 2
 		if l&0x80 != 0 {
 			k := l & 0x7f
 			if k == 0 || k > 4 || len(data) < 2+k {
-				return nil, errors.New("longueur BER invalide")
+				return nil, i18n.Errorf("longueur BER invalide")
 			}
 			l = 0
 			for i := 0; i < k; i++ {
@@ -126,7 +125,7 @@ func berSplit(data []byte) ([]berElem, error) {
 			off += k
 		}
 		if len(data) < off+l {
-			return nil, errors.New("BER tronqué")
+			return nil, i18n.Errorf("BER tronqué")
 		}
 		out = append(out, berElem{tag: tag, data: data[off : off+l]})
 		data = data[off+l:]
@@ -220,7 +219,7 @@ func (l *ldapConn) read() (int, berElem, error) {
 	}
 	parts, err := berSplit(msg.data)
 	if err != nil || len(parts) < 2 {
-		return 0, berElem{}, errors.New("message LDAP illisible")
+		return 0, berElem{}, i18n.Errorf("message LDAP illisible")
 	}
 	return berToInt(parts[0].data), parts[1], nil
 }
@@ -250,13 +249,13 @@ func (l *ldapConn) bind(dn, password string, external bool) error {
 		return err
 	}
 	if op.tag != 0x61 {
-		return fmt.Errorf("réponse au bind inattendue")
+		return i18n.Errorf("réponse au bind inattendue")
 	}
 	if code, diag := ldapResult(op); code != 0 {
 		if code == 49 {
-			return fmt.Errorf("bind refusé : identifiants invalides (code 49)")
+			return i18n.Errorf("bind refusé : identifiants invalides (code 49)")
 		}
-		return fmt.Errorf("bind refusé (code %d) %s", code, diag)
+		return i18n.Errorf("bind refusé (code %d) %s", code, diag)
 	}
 	return nil
 }
@@ -286,7 +285,7 @@ func (l *ldapConn) search(base string, scope int, attrs ...string) ([]ldapEntry,
 		case 0x64: // SearchResultEntry
 			parts, err := berSplit(op.data)
 			if err != nil || len(parts) < 2 {
-				return nil, errors.New("entrée LDAP illisible")
+				return nil, i18n.Errorf("entrée LDAP illisible")
 			}
 			e := ldapEntry{dn: string(parts[0].data), attrs: map[string][]string{}}
 			list, _ := berSplit(parts[1].data)
@@ -304,12 +303,12 @@ func (l *ldapConn) search(base string, scope int, attrs ...string) ([]ldapEntry,
 		case 0x65: // SearchResultDone
 			if code, diag := ldapResult(op); code != 0 {
 				if code == 32 {
-					return nil, fmt.Errorf("%s introuvable (base monitor absente, ou invisible pour ce compte)", base)
+					return nil, i18n.Errorf("%s introuvable (base monitor absente, ou invisible pour ce compte)", base)
 				}
 				if code == 50 {
-					return nil, fmt.Errorf("%s : droits insuffisants (code 50)", base)
+					return nil, i18n.Errorf("%s : droits insuffisants (code 50)", base)
 				}
-				return nil, fmt.Errorf("recherche %s : code %d %s", base, code, diag)
+				return nil, i18n.Errorf("recherche %s : code %d %s", base, code, diag)
 			}
 			return out, nil
 		}
@@ -371,7 +370,7 @@ func (o *OpenLDAP) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	}
 	root, err := conn.search("cn=Monitor", 0, "monitoredInfo")
 	if err == nil && len(root) == 0 {
-		err = fmt.Errorf("cn=Monitor vide")
+		err = i18n.Errorf("cn=Monitor vide")
 	}
 	if err != nil {
 		return o.fail(ts, tags, err)
@@ -457,7 +456,7 @@ func (o *OpenLDAP) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 		}
 		version = strings.TrimPrefix(version, "OpenLDAP: ")
 	}
-	checks := []model.Check{o.okCheck(ts, tags, model.Truncate(version, 120)+" joignable")}
+	checks := []model.Check{o.okCheck(ts, tags, i18n.F("%s joignable", model.Truncate(version, 120)))}
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")
 	}

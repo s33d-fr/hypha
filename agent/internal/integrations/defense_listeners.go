@@ -12,6 +12,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/exposure"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -148,7 +149,7 @@ func (l *listeners) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	}
 	if rules.unknown != "" {
 		c := model.Check{TS: model.Ms(now), Name: "defense.listeners", Status: model.CheckUnknown, Tags: tags(),
-			Message: "ports en écoute sur le réseau : " + rules.unknown + " ; relevé non comparé, référence gardée"}
+			Message: i18n.F("ports en écoute sur le réseau : %s ; relevé non comparé, référence gardée", rules.unknown)}
 		return []model.Check{c}, "partiel : " + rules.unknown
 	}
 	items := listenItems(socks, rules, l.ignore)
@@ -167,8 +168,8 @@ func (l *listeners) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	b.Gauge("defense.listeners.exposed", "count", float64(len(res.Current)))
 	b.Gauge("defense.listeners.new", "count", float64(len(res.New)))
 	t := tags()
-	c := exposureCheck(ts, "defense.listeners", "listeners", "ports en écoute sur le réseau", res, t)
-	if evs := exposureEvents(ts, "defense", "defense_listeners", "listeners", "Ports en écoute sur le réseau", res, t); len(evs) > 0 && l.post != nil {
+	c := exposureCheck(ts, "defense.listeners", "listeners", i18n.F("ports en écoute sur le réseau"), res, t)
+	if evs := exposureEvents(ts, "defense", "defense_listeners", "listeners", i18n.F("Ports en écoute sur le réseau"), res, t); len(evs) > 0 && l.post != nil {
 		l.post(routeEvents, map[string]any{"events": evs})
 	}
 	return []model.Check{c}, "ok"
@@ -236,18 +237,17 @@ func listenItems(socks []listenSock, r keyRules, ignore map[string]bool) []expos
 	}
 	out := make([]exposure.Item, 0, len(groups))
 	for _, g := range groups {
-		where := "toutes les adresses"
+		where := i18n.F("toutes les adresses")
 		if !g.addrs["toutes les adresses"] {
 			where = joinFirst(model.SortedKeys(g.addrs), 3)
 		}
-		procs := joinFirst(model.SortedKeys(g.procs), 3)
-		var label string
+		var label i18n.Msg
 		if g.dynamic {
-			label = fmt.Sprintf("%s, port variable de %s (port %d aujourd'hui), sur %s", g.proto, strings.TrimPrefix(g.key, g.proto+"/variable:"), g.port, where)
+			label = i18n.F("%s, port variable de %s (port %d aujourd'hui), sur %s", g.proto, strings.TrimPrefix(g.key, g.proto+"/variable:"), g.port, where)
 		} else {
-			label = fmt.Sprintf("%s/%d sur %s", g.proto, g.port, where)
-			if procs != "" {
-				label += " (" + procs + ")"
+			label = i18n.F("%s/%d sur %s", g.proto, g.port, where)
+			if len(g.procs) > 0 {
+				label = i18n.F("%s (%s)", label, joinFirst(model.SortedKeys(g.procs), 3))
 			}
 		}
 		out = append(out, exposure.Item{Key: g.key, Label: label})
@@ -324,12 +324,12 @@ func staleReserved(k string, it exposure.Item) bool {
 	if !strings.HasPrefix(k, "udp/") || err != nil || p < 512 || p > 1023 {
 		return false
 	}
-	return it.Label == fmt.Sprintf("udp/%d sur toutes les adresses (System)", p)
+	return it.Label.String() == fmt.Sprintf("udp/%d sur toutes les adresses (System)", p)
 }
 
-func joinFirst(l []string, n int) string {
+func joinFirst(l []string, n int) i18n.Msg {
 	if len(l) > n {
-		return strings.Join(l[:n], ", ") + fmt.Sprintf(" et %d autre(s)", len(l)-n)
+		return i18n.F("%s et %d autre(s)", strings.Join(l[:n], ", "), len(l)-n)
 	}
-	return strings.Join(l, ", ")
+	return i18n.Raw(strings.Join(l, ", "))
 }

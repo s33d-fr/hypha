@@ -103,6 +103,8 @@ class Settings:
     # Plafonds d'ingestion par espace (SaaS, hors formule interne ; 0 = sans plafond) : voir CAPS.
     caps: dict = field(default_factory=dict)
     rum_app_events_per_day: int = 0     # par application RUM et par jour UTC (0 = sans plafond)
+    # Passe des comptes S33D supprimés (comptes_supprimes.py) : SaaS seulement, HYPHA_COMPTES_SUPPRIMES=non la coupe.
+    deleted_accounts: bool = False
 
     @property
     def billing_enabled(self) -> bool:
@@ -220,6 +222,7 @@ def get_settings() -> Settings:
         vapid_subject=_env("HYPHA_VAPID_SUBJECT"),
         caps={name: max(0, _int(env, default)) for name, (env, default) in CAPS.items()},
         rum_app_events_per_day=max(0, _int("HYPHA_RUM_APP_EVENTS_PER_DAY", RUM_APP_EVENTS_PER_DAY)),
+        deleted_accounts=mode == "saas" and _bool("HYPHA_COMPTES_SUPPRIMES", True),
     )
 
 

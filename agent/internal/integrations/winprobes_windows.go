@@ -17,6 +17,7 @@ import (
 	"golang.org/x/sys/windows/svc/mgr"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // windowsProbes : sondes Windows de la vague 3 (platform_windows.go).
@@ -47,7 +48,7 @@ func roleDeps(service, script string) winRoleDeps {
 		ps: func(ctx context.Context) ([]byte, error) {
 			ps, ok := findTool("powershell")
 			if !ok {
-				return nil, errors.New("powershell introuvable")
+				return nil, i18n.Errorf("powershell introuvable")
 			}
 			return runTool(ctx, 90*time.Second, ps, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script)
 		},
@@ -187,7 +188,7 @@ func wmiQuery(namespace, wql string, props []string) (rows []map[string]any, err
 	defer locator.Release()
 	sv, err := oleutil.CallMethod(locator, "ConnectServer", nil, namespace)
 	if err != nil {
-		return nil, fmt.Errorf("espace %s : %w", namespace, err)
+		return nil, i18n.Errorf("espace %s : %w", namespace, err)
 	}
 	services := sv.ToIDispatch()
 	defer services.Release()

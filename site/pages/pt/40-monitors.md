@@ -5,7 +5,7 @@ title: Monitores e modelos
 nav: Monitores
 section: Alertar e agir
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: Tipos de monitores do HYPHA (métrica, anfitrião, verificação, registos, APM, sintético, anomalia, previsão, valor atípico, composto, variação, evento, processo, erros, SLO), os seus limiares, opções e o catálogo de modelos.
 lead: Um monitor avalia dados a cada minuto e muda de estado. Parta de um modelo do catálogo, há mais de 90, ou escreva o seu com uma pré-visualização em direto.
 ---
@@ -28,7 +28,7 @@ Um monitor agrupado (`by {host}`) tem um estado por grupo. Cada mudança de esta
 |---|---|
 | `metric` | uma consulta de métrica numa janela (média, máximo, mínimo, soma, último valor) |
 | `host` | um anfitrião cujo agente não enviou nada durante o prazo definido |
-| `service_check` | o pior estado recente de uma verificação (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | o pior estado recente de uma verificação (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | o número de linhas de uma pesquisa numa janela, agrupadas por campo ou atributo |
 | `apm` | taxa de erros, latência p95 ou débito de um serviço |
 | `synthetic` | N falhas consecutivas de um teste sintético |
@@ -74,7 +74,7 @@ Variáveis: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, 
 | Família | Exemplos |
 |---|---|
 | Sistema | CPU ou memória saturadas, espera de E/S de disco, disco quase cheio, disco cheio em 48 h, inodes, swap, carga anormal, anfitrião sem comunicar, reinício necessário |
-| Serviços | unidade systemd em falha, serviço Windows parado, programa Supervisor em falha |
+| Serviços | unidade systemd em falha, serviço Windows parado, daemon launchd parado, programa Supervisor em falha |
 | Segurança | certificado perto de expirar, atualizações de segurança pendentes, ataque de força bruta SSH, SSH inacessível, daemon Wazuh parado, agentes Wazuh desligados, Suricata silencioso, pacotes descartados pelo Suricata, alertas de gravidade 1 do Suricata |
 | Aplicações | erros HTTP 5xx, latência p95, novo erro de aplicação |
 | Bases de dados, Filas de mensagens, Pesquisa | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

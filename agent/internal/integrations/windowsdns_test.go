@@ -45,10 +45,10 @@ func TestWindowsDNS(t *testing.T) {
 		t.Fatalf("%q %s %s", st, askedAddr, askedZone)
 	}
 	got := checkMap(checks, "dns_zone")
-	if c := got["windows_dns.can_connect/"]; c.Status != model.CheckOK || c.Message != "SOA de essai.local rendu en 1.2 ms" {
+	if c := got["windows_dns.can_connect/"]; c.Status != model.CheckOK || c.Message.String() != "SOA de essai.local rendu en 1.2 ms" {
 		t.Fatalf("can_connect : %+v", c)
 	}
-	if c := got["windows_dns.zone/essai.local"]; c.Status != model.CheckOK || !strings.Contains(c.Message, "intégrée à l'annuaire") {
+	if c := got["windows_dns.zone/essai.local"]; c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "intégrée à l'annuaire") {
 		t.Fatalf("zone : %+v", c)
 	}
 	series := seriesByKey(b, "dns_zone")
@@ -85,14 +85,14 @@ func TestWindowsDNS(t *testing.T) {
 		return dnsAnswer{RCode: 5}, nil
 	}
 	checks, _ = w.collect(context.Background(), now.Add(2*time.Minute), model.NewSeriesBuilder(0, testTags), testTags)
-	if c := checkMap(checks, "")["windows_dns.can_connect/"]; c.Status != model.CheckCrit || !strings.Contains(c.Message, "REFUSED") {
+	if c := checkMap(checks, "")["windows_dns.can_connect/"]; c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "REFUSED") {
 		t.Fatalf("REFUSED : %+v", c)
 	}
 	w.query = func(context.Context, string, string, time.Duration) (dnsAnswer, error) {
 		return dnsAnswer{RTT: time.Millisecond}, nil
 	}
 	checks, _ = w.collect(context.Background(), now.Add(3*time.Minute), model.NewSeriesBuilder(0, testTags), testTags)
-	if c := checkMap(checks, "")["windows_dns.can_connect/"]; c.Status != model.CheckCrit || !strings.Contains(c.Message, "non autoritaire") {
+	if c := checkMap(checks, "")["windows_dns.can_connect/"]; c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "non autoritaire") {
 		t.Fatalf("non autoritaire : %+v", c)
 	}
 }
@@ -117,7 +117,7 @@ func TestWindowsDNSZones(t *testing.T) {
 	if _, ok := got["windows_dns.zone/labo.exemple.fr"]; ok {
 		t.Error("zone exclue contrôlée")
 	}
-	if !strings.Contains(got["windows_dns.zone/autre.fr"].Message, "code 5") || !strings.Contains(got["windows_dns.zone/partenaire.fr"].Message, "arrêtée") {
+	if !strings.Contains((got["windows_dns.zone/autre.fr"].Message).String(), "code 5") || !strings.Contains((got["windows_dns.zone/partenaire.fr"].Message).String(), "arrêtée") {
 		t.Fatalf("messages : %+v", got)
 	}
 	// Aucune zone principale en marche hors exclusions et suspendues : pas de question, service jugé seul.

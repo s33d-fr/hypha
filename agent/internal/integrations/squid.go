@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -80,7 +81,7 @@ func (s *Squid) get(ctx context.Context, page string) ([]byte, error) {
 		return nil, err
 	}
 	if code == http.StatusForbidden || code == http.StatusUnauthorized {
-		return nil, fmt.Errorf("%s : accès refusé (HTTP %d : http_access manager, cachemgr_passwd)", path, code)
+		return nil, i18n.Errorf("%s : accès refusé (HTTP %d : http_access manager, cachemgr_passwd)", path, code)
 	}
 	if code != http.StatusOK {
 		return nil, fmt.Errorf("%s : HTTP %d", path, code)
@@ -98,7 +99,7 @@ func (s *Squid) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	if err == nil {
 		c = parseSquidKV(body)
 		if _, ok := c["client_http.requests"]; !ok {
-			err = fmt.Errorf("la page counters ne ressemble pas à celle de Squid")
+			err = i18n.Errorf("la page counters ne ressemble pas à celle de Squid")
 		}
 	}
 	if err != nil {
@@ -141,9 +142,9 @@ func (s *Squid) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 			}
 		}
 	}
-	msg := "gestionnaire de cache lu"
+	msg := i18n.F("gestionnaire de cache lu")
 	if version != "" {
-		msg = "Squid " + version + " joignable"
+		msg = i18n.F("Squid %s joignable", version)
 	}
 	return []model.Check{s.okCheck(ts, tags, msg)}, "ok"
 }

@@ -8,7 +8,6 @@ import (
 	"crypto/x509"
 	"encoding/base64"
 	"errors"
-	"fmt"
 	"io"
 	"net/http"
 	"net/http/cookiejar"
@@ -19,6 +18,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/exposure"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 	"s33d.fr/hypha/agent/internal/state"
 )
@@ -114,10 +114,10 @@ func (b *Box) collect(ctx context.Context, now time.Time, sb *model.SeriesBuilde
 	}
 	if err != nil {
 		return []model.Check{{TS: ts, Name: "box.can_connect", Status: model.CheckCrit, Tags: t(),
-			Message: model.Truncate(fmt.Sprintf("box %s (%s) : %v", b.cfg.Name, b.cfg.URL, err), 2000)}}, "erreur : " + err.Error()
+			Message: i18n.F("box %s (%s) : %v", b.cfg.Name, b.cfg.URL, err).Truncate(2000)}}, "erreur : " + err.Error()
 	}
 	checks := []model.Check{{TS: ts, Name: "box.can_connect", Status: model.CheckOK, Tags: t(),
-		Message: fmt.Sprintf("%s %s joignable (%s, logiciel %s)", boxLabel(b.cfg.Type), b.cfg.Name, snap.Model, snap.Firmware)}}
+		Message: i18n.F("%s %s joignable (%s, logiciel %s)", boxLabel(b.cfg.Type), b.cfg.Name, snap.Model, snap.Firmware)}}
 	st := "ok"
 	if snap.DevicesRead {
 		b.devTotal, b.devActive, b.devKnown, b.lastDevices = snap.DevTotal, snap.DevActive, true, now
@@ -131,12 +131,12 @@ func (b *Box) collect(ctx context.Context, now time.Time, sb *model.SeriesBuilde
 	}
 	if snap.WANKnown {
 		up := 0.0
-		st, msg := model.CheckCrit, "ligne Internet de la box "+b.cfg.Name+" coupée"
+		st, msg := model.CheckCrit, i18n.F("ligne Internet de la box %s coupée", b.cfg.Name)
 		if snap.WANUp {
-			up, st, msg = 1, model.CheckOK, "ligne Internet de la box "+b.cfg.Name+" en service"
+			up, st, msg = 1, model.CheckOK, i18n.F("ligne Internet de la box %s en service", b.cfg.Name)
 		}
 		if snap.Media != "" {
-			msg += " (" + snap.Media + ")"
+			msg = i18n.F("%s (%s)", msg, snap.Media)
 		}
 		sb.Gauge("box.wan.up", "", up)
 		checks = append(checks, model.Check{TS: ts, Name: "box.wan", Status: st, Message: msg, Tags: t()})
@@ -163,10 +163,10 @@ func (b *Box) collect(ctx context.Context, now time.Time, sb *model.SeriesBuilde
 	}
 
 	if len(snap.Partial) > 0 {
-		msg := fmt.Sprintf("%s %s : lecture partielle de ce que la box ouvre (%s) ; dernier relevé complet gardé",
+		msg := i18n.F("%s %s : lecture partielle de ce que la box ouvre (%s) ; dernier relevé complet gardé",
 			boxLabel(b.cfg.Type), b.cfg.Name, strings.Join(snap.Partial, " ; "))
 		checks = append(checks, model.Check{TS: ts, Name: "box.exposure", Status: model.CheckUnknown, Tags: t(),
-			Message: model.Truncate(msg, 2000)})
+			Message: msg.Truncate(2000)})
 		return checks, model.Truncate("partiel : "+strings.Join(snap.Partial, " ; "), 300)
 	}
 	res, err := b.tracker.Update(now, snap.Exposure)
@@ -175,8 +175,9 @@ func (b *Box) collect(ctx context.Context, now time.Time, sb *model.SeriesBuilde
 	}
 	sb.Gauge("box.exposure.items", "count", float64(len(res.Current)))
 	sb.Gauge("box.exposure.new", "count", float64(len(res.New)))
-	checks = append(checks, exposureCheck(ts, "box.exposure", "box-"+b.cfg.Name, boxLabel(b.cfg.Type)+" "+b.cfg.Name, res, t()))
-	b.sendEvents(exposureEvents(ts, "box", "box_exposure", "box-"+b.cfg.Name, boxLabel(b.cfg.Type)+" "+b.cfg.Name, res, t()))
+	what := i18n.Raw(boxLabel(b.cfg.Type) + " " + b.cfg.Name)
+	checks = append(checks, exposureCheck(ts, "box.exposure", "box-"+b.cfg.Name, what, res, t()))
+	b.sendEvents(exposureEvents(ts, "box", "box_exposure", "box-"+b.cfg.Name, what, res, t()))
 	return checks, st
 }
 
@@ -194,30 +195,30 @@ func boxLabel(typ string) string {
 }
 
 // exposureCheck : avertissement tant qu'un élément exposé n'est pas dans la référence acceptée.
-func exposureCheck(ts int64, name, scope, what string, res exposure.Result, tags map[string]string) model.Check {
+func exposureCheck(ts int64, name, scope string, what i18n.Msg, res exposure.Result, tags map[string]string) model.Check {
 	c := model.Check{TS: ts, Name: name, Status: model.CheckOK, Tags: tags}
 	switch {
 	case len(res.New) > 0:
 		c.Status = model.CheckWarn
-		c.Message = model.Truncate(fmt.Sprintf("%s : %d élément(s) ouvert(s) hors de la référence acceptée : %s. Si c'est voulu : "+
-			"« hypha-agent exposition accepter %s » sur l'hôte de l'agent.", what, len(res.New), exposure.Labels(res.New, 8), scope), 2000)
+		c.Message = i18n.F("%s : %d élément(s) ouvert(s) hors de la référence acceptée : %s. Si c'est voulu : "+
+			"« hypha-agent exposition accepter %s » sur l'hôte de l'agent.", what, len(res.New), exposure.Labels(res.New, 8), scope).Truncate(2000)
 	case len(res.Current) == 0:
-		c.Message = what + " : rien d'ouvert"
+		c.Message = i18n.F("%s : rien d'ouvert", what)
 	default:
-		c.Message = model.Truncate(fmt.Sprintf("%s : %d élément(s) ouvert(s), tous acceptés : %s", what, len(res.Current),
-			exposure.Labels(res.Current, 8)), 2000)
+		c.Message = i18n.F("%s : %d élément(s) ouvert(s), tous acceptés : %s", what, len(res.Current),
+			exposure.Labels(res.Current, 8)).Truncate(2000)
 	}
 	return c
 }
 
 // exposureEvents : référence posée (liste complète), puis chaque changement.
-func exposureEvents(ts int64, source, typ, scope, what string, res exposure.Result, tags map[string]string) []model.Event {
+func exposureEvents(ts int64, source, typ, scope string, what i18n.Msg, res exposure.Result, tags map[string]string) []model.Event {
 	var out []model.Event
 	key := "exposition:" + scope
 	if res.First {
-		text := "rien d'ouvert."
+		text := i18n.F("Ouvert au premier relevé, accepté comme référence : rien d'ouvert.")
 		if len(res.Current) > 0 {
-			text = exposure.Labels(res.Current, 50) + "."
+			text = i18n.F("Ouvert au premier relevé, accepté comme référence : %s.", exposure.Labels(res.Current, 50))
 		}
 		alert := "info"
 		for _, it := range res.Current {
@@ -226,19 +227,19 @@ func exposureEvents(ts int64, source, typ, scope, what string, res exposure.Resu
 			}
 		}
 		out = append(out, model.Event{TS: ts, Source: source, Type: typ + "_reference", AlertType: alert, Priority: "normal",
-			Title: model.Truncate(fmt.Sprintf("%s : référence d'exposition posée (%d élément(s))", what, len(res.Current)), 200),
-			Text:  model.Truncate("Ouvert au premier relevé, accepté comme référence : "+text, 4000), Tags: tags, AggregationKey: key})
+			Title: i18n.F("%s : référence d'exposition posée (%d élément(s))", what, len(res.Current)).Truncate(200),
+			Text:  text.Truncate(4000), Tags: tags, AggregationKey: key})
 		return out
 	}
 	if len(res.Added) > 0 {
 		out = append(out, model.Event{TS: ts, Source: source, Type: typ + "_change", AlertType: "warning", Priority: "normal",
-			Title: model.Truncate(fmt.Sprintf("%s : %d nouvel élément ouvert", what, len(res.Added)), 200),
-			Text:  model.Truncate("Ouvert depuis le relevé précédent : "+exposure.Labels(res.Added, 50)+".", 4000), Tags: tags, AggregationKey: key})
+			Title: i18n.F("%s : %d nouvel(s) élément(s) ouvert(s)", what, len(res.Added)).Truncate(200),
+			Text:  i18n.F("Ouvert depuis le relevé précédent : %s.", exposure.Labels(res.Added, 50)).Truncate(4000), Tags: tags, AggregationKey: key})
 	}
 	if len(res.Removed) > 0 {
 		out = append(out, model.Event{TS: ts, Source: source, Type: typ + "_change", AlertType: "info", Priority: "low",
-			Title: model.Truncate(fmt.Sprintf("%s : %d élément fermé", what, len(res.Removed)), 200),
-			Text:  model.Truncate("Fermé depuis le relevé précédent : "+exposure.Labels(res.Removed, 50)+".", 4000), Tags: tags, AggregationKey: key})
+			Title: i18n.F("%s : %d élément(s) fermé(s)", what, len(res.Removed)).Truncate(200),
+			Text:  i18n.F("Fermé depuis le relevé précédent : %s.", exposure.Labels(res.Removed, 50)).Truncate(4000), Tags: tags, AggregationKey: key})
 	}
 	return out
 }
@@ -297,12 +298,12 @@ func spkiPin(c *x509.Certificate) string {
 func (h *boxHTTP) verify(cs tls.ConnectionState) error {
 	certs := cs.PeerCertificates
 	if len(certs) == 0 {
-		return errors.New("aucun certificat présenté")
+		return i18n.Errorf("aucun certificat présenté")
 	}
 	leaf := certs[0]
 	now := time.Now()
 	if now.After(leaf.NotAfter) || now.Before(leaf.NotBefore) {
-		return fmt.Errorf("certificat de la box hors de sa période de validité (%s à %s)",
+		return i18n.Errorf("certificat de la box hors de sa période de validité (%s à %s)",
 			leaf.NotBefore.Format("2006-01-02"), leaf.NotAfter.Format("2006-01-02"))
 	}
 	// Clé retenue : celle de l'autorité qui a signé le certificat de la box, si elle est présentée
@@ -332,10 +333,10 @@ func (h *boxHTTP) verify(cs tls.ConnectionState) error {
 		}
 		return nil
 	case got.Pin != want.Pin:
-		return fmt.Errorf("autorité du certificat de la box changée (%s, retenue %s) : box remplacée ? Si oui, supprimez %s ou posez tls_pin",
+		return i18n.Errorf("autorité du certificat de la box changée (%s, retenue %s) : box remplacée ? Si oui, supprimez %s ou posez tls_pin",
 			got.Pin, want.Pin, h.pinPath())
 	case want.Name != "" && got.Name != want.Name:
-		return fmt.Errorf("nom du certificat de la box changé (%q, retenu %q) : box remplacée ? Si oui, supprimez %s",
+		return i18n.Errorf("nom du certificat de la box changé (%q, retenu %q) : box remplacée ? Si oui, supprimez %s",
 			got.Name, want.Name, h.pinPath())
 	}
 	if want.Name == "" { // tls_pin posé dans la conf : le nom est retenu au premier contact
@@ -363,8 +364,8 @@ func (h *boxHTTP) takeEvents(now time.Time, t func(kv ...string) map[string]stri
 	var out [][]model.Event
 	for _, p := range h.pending {
 		out = append(out, []model.Event{{TS: model.Ms(now), Source: "box", Type: "box_tls_pinned", AlertType: "info", Priority: "low",
-			Title: "Certificat de la box retenu", Tags: t(),
-			Text: fmt.Sprintf("Premier contact en HTTPS : autorité %s, certificat %q. Tout autre certificat sera refusé.", p.Pin, p.Name)}})
+			Title: i18n.F("Certificat de la box retenu"), Tags: t(),
+			Text: i18n.F("Premier contact en HTTPS : autorité %s, certificat %q. Tout autre certificat sera refusé.", p.Pin, p.Name)}})
 	}
 	h.pending = nil
 	return out
@@ -399,7 +400,7 @@ func (h *boxHTTP) doH(ctx context.Context, method, path string, body []byte, hdr
 		return resp.StatusCode, resp.Header, nil, err
 	}
 	if len(data) > boxMaxBody {
-		return resp.StatusCode, resp.Header, nil, fmt.Errorf("réponse de %s au-delà de 4 Mio", path)
+		return resp.StatusCode, resp.Header, nil, i18n.Errorf("réponse de %s au-delà de 4 Mio", path)
 	}
 	return resp.StatusCode, resp.Header, data, nil
 }
@@ -441,15 +442,15 @@ func readFileLimited(path string, n int64) ([]byte, error) {
 		return nil, err
 	}
 	if int64(len(data)) > n {
-		return nil, fmt.Errorf("%s : plus de %d octets", path, n)
+		return nil, i18n.Errorf("%s : plus de %d octets", path, n)
 	}
 	return data, nil
 }
 
 // readBoxSecret lit un fichier de secret (600, root) ; la première ligne non vide.
 func readBoxSecret(path string) (string, error) {
-	if why := secretFileProblem(path); why != "" {
-		return "", errors.New(why)
+	if err := secretFileProblem(path); err != nil {
+		return "", err
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -460,5 +461,5 @@ func readBoxSecret(path string) (string, error) {
 			return s, nil
 		}
 	}
-	return "", fmt.Errorf("%s vide", path)
+	return "", i18n.Errorf("%s vide", path)
 }

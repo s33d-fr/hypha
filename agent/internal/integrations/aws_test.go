@@ -102,16 +102,16 @@ func TestAWSPoll(t *testing.T) {
 		st   int
 		text string
 	}{
-		"aws.can_connect/aws_account,123456789012":                 {model.CheckOK, "compte 123456789012 (arn:aws:iam::123456789012:user/hypha) : 3 instance(s) dans 1 région(s)"},
-		"aws.ec2.status/web":                                       {model.CheckWarn, "événement planifié par AWS : system-reboot à partir du 2026-11-25T02:00:00.000Z"},
-		"aws.ec2.status/i-2":                                       {model.CheckCrit, "contrôles d'état en échec (système impaired"},
-		"aws.ec2.status/i-3":                                       {model.CheckOK, "stopped"},
-		"aws.ebs.volume/aws_region,eu-west-3,aws_volume,vol-2":     {model.CheckCrit, "error"},
+		"aws.can_connect/aws_account,123456789012":                    {model.CheckOK, "compte 123456789012 (arn:aws:iam::123456789012:user/hypha) : 3 instance(s) dans 1 région(s)"},
+		"aws.ec2.status/web":                                          {model.CheckWarn, "événement planifié par AWS : system-reboot à partir du 2026-11-25T02:00:00.000Z"},
+		"aws.ec2.status/i-2":                                          {model.CheckCrit, "contrôles d'état en échec (système impaired"},
+		"aws.ec2.status/i-3":                                          {model.CheckOK, "stopped"},
+		"aws.ebs.volume/aws_region,eu-west-3,aws_volume,vol-2":        {model.CheckCrit, "error"},
 		"aws.cloudwatch.alarm/aws_region,eu-west-3,aws_alarm,cpu-web": {model.CheckCrit, "déclenchée : Threshold Crossed"},
 		"aws.cloudwatch.alarm/aws_region,eu-west-3,aws_alarm,disque":  {model.CheckOK, "OK"},
 	} {
 		c, ok := checks[key]
-		if !ok || c.status != want.st || !strings.Contains(c.msg, want.text) {
+		if !ok || c.status != want.st || !strings.Contains(c.msg.String(), want.text) {
 			t.Fatalf("%s : %+v (attendu %d %q) ; %v", key, c, want.st, want.text, checks)
 		}
 	}
@@ -129,8 +129,8 @@ func TestAWSPoll(t *testing.T) {
 	a = newAWS(config.AWSConfig{Enabled: "auto", AccessKeyID: "AUTRE", SecretAccessKey: "secret-a-ne-pas-voir", Regions: []string{"eu-west-3"},
 		Endpoint: srv.URL, Interval: config.Duration(5 * time.Minute)}, Deps{})
 	s = a.poll(context.Background())
-	if len(s.checks) != 1 || s.checks[0].status != model.CheckCrit || !strings.Contains(s.checks[0].msg, "SignatureDoesNotMatch") ||
-		strings.Contains(s.checks[0].msg, "secret-a-ne-pas-voir") {
+	if len(s.checks) != 1 || s.checks[0].status != model.CheckCrit || !strings.Contains(s.checks[0].msg.String(), "SignatureDoesNotMatch") ||
+		strings.Contains(s.checks[0].msg.String(), "secret-a-ne-pas-voir") {
 		t.Fatalf("refus : %+v", s.checks)
 	}
 }

@@ -279,7 +279,7 @@ func TestAsustor(t *testing.T) {
 	}
 	got := map[string]int{}
 	for _, c := range healthChecks(s, 0, noTags) {
-		got[c.Name+"|"+c.Message] = c.Status
+		got[c.Name+"|"+c.Message.String()] = c.Status
 	}
 	want := map[string]int{
 		"snmp.disk.health|état : Good (Samsung SSD 990 PRO 4TB)": model.CheckOK,
@@ -306,9 +306,9 @@ func TestSynologyAndUPS(t *testing.T) {
 	f.set(oidSynoDiskStatus+".0", gosnmp.Integer, 1)
 	// Net-SNMP : tampons et cache retirés de la mémoire occupée.
 	for idx, v := range map[string][3]any{
-		"1": {"." + hrStorageRAM, "Physical memory", 4000},
-		"6": {".1.3.6.1.2.1.25.2.1.1", "Memory buffers", 500},
-		"7": {".1.3.6.1.2.1.25.2.1.1", "Cached memory", 1500},
+		"1":  {"." + hrStorageRAM, "Physical memory", 4000},
+		"6":  {".1.3.6.1.2.1.25.2.1.1", "Memory buffers", 500},
+		"7":  {".1.3.6.1.2.1.25.2.1.1", "Cached memory", 1500},
 		"31": {"." + hrStorageFixedDisk, "/volume1", 0},
 	} {
 		f.set(oidHrStorageType+"."+idx, gosnmp.ObjectIdentifier, v[0])
@@ -381,20 +381,20 @@ func TestTrapEvent(t *testing.T) {
 		{Name: ".1.3.6.1.2.1.2.2.1.8.3", Type: gosnmp.Integer, Value: 2},
 	}}
 	ev := trapEvent(p, "192.0.2.252", time.Now())
-	if ev.Title != "linkDown" || ev.AlertType != "warning" || ev.Source != "snmp" || ev.Type != "snmp_trap" {
+	if ev.Title.String() != "linkDown" || ev.AlertType != "warning" || ev.Source != "snmp" || ev.Type != "snmp_trap" {
 		t.Fatalf("événement : %+v", ev)
 	}
-	if !strings.Contains(ev.Text, "ifName.3 = ether3") || !strings.Contains(ev.Text, "ifOperStatus.3 = 2") {
+	if !strings.Contains(ev.Text.String(), "ifName.3 = ether3") || !strings.Contains(ev.Text.String(), "ifOperStatus.3 = 2") {
 		t.Fatalf("variables : %q", ev.Text)
 	}
 	v1 := &gosnmp.SnmpPacket{Version: gosnmp.Version1}
 	v1.GenericTrap, v1.Enterprise = 6, ".1.3.6.1.4.1.318"
 	v1.SpecificTrap = 5
-	if ev := trapEvent(v1, "203.0.113.9", time.Now()); ev.Title != "1.3.6.1.4.1.318.0.5" {
+	if ev := trapEvent(v1, "203.0.113.9", time.Now()); ev.Title.String() != "1.3.6.1.4.1.318.0.5" {
 		t.Fatalf("trap v1 propre au fabricant : %q", ev.Title)
 	}
 	v1.GenericTrap = 0
-	if ev := trapEvent(v1, "203.0.113.9", time.Now()); ev.Title != "coldStart" {
+	if ev := trapEvent(v1, "203.0.113.9", time.Now()); ev.Title.String() != "coldStart" {
 		t.Fatalf("trap v1 générique : %q", ev.Title)
 	}
 }

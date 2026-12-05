@@ -120,7 +120,7 @@ func TestSyncthingOnRealResponses(t *testing.T) {
 	if state != "ok" {
 		t.Fatalf("état %q", state)
 	}
-	if c, ok := checkBy(checks, "syncthing.can_connect"); !ok || c.Status != model.CheckOK || !strings.Contains(c.Message, "v2.1.7") {
+	if c, ok := checkBy(checks, "syncthing.can_connect"); !ok || c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "v2.1.7") {
 		t.Errorf("contrôle de joignabilité : %+v", c)
 	}
 	dev, ok := checkWith(checks, "syncthing.device", "device", "st-b")
@@ -166,11 +166,11 @@ func TestSyncthingFolderErrorAndDisconnectedDevice(t *testing.T) {
 	srv := fakeAPI(t, routes, map[string]bool{"/rest/noauth/health": true}, func(r *http.Request) bool { return r.Header.Get("X-API-Key") == "k" })
 	checks, _, series := run2(t, newSyncthing(config.AppAPIConfig{Enabled: "true", URL: srv.URL, APIKey: "k"}))
 	c, _ := checkWith(checks, "syncthing.folder", "folder", "essai")
-	if c.Status != model.CheckCrit || !strings.Contains(c.Message, "folder marker missing") {
+	if c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "folder marker missing") {
 		t.Errorf("dossier sans marqueur : %+v", c)
 	}
 	d, _ := checkWith(checks, "syncthing.device", "device", "st-b")
-	if d.Status != model.CheckWarn || !strings.Contains(d.Message, "vu pour la dernière fois le 21/11/2026") {
+	if d.Status != model.CheckWarn || !strings.Contains(d.Message.String(), "vu pour la dernière fois le 21/11/2026") {
 		t.Errorf("appareil déconnecté : %+v", d)
 	}
 	wantValue(t, series, 1, "syncthing.folder.error", "folder", "essai")
@@ -256,7 +256,7 @@ func TestJellyfinDegradedAndFailedTask(t *testing.T) {
 	if c, _ := checkBy(checks, "jellyfin.health"); c.Status != model.CheckWarn {
 		t.Errorf("Degraded : %+v", c)
 	}
-	if c, _ := checkBy(checks, "jellyfin.scheduled_tasks"); c.Status != model.CheckWarn || !strings.Contains(c.Message, "Audio Normalization (disque plein)") {
+	if c, _ := checkBy(checks, "jellyfin.scheduled_tasks"); c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "Audio Normalization (disque plein)") {
 		t.Errorf("tâche en échec : %+v", c)
 	}
 	wantValue(t, series, 1, "jellyfin.scheduled_tasks.failed")
@@ -287,7 +287,7 @@ func TestNextcloudOnRealResponses(t *testing.T) {
 	if state != "ok" {
 		t.Fatalf("état %q", state)
 	}
-	if c, _ := checkBy(checks, "nextcloud.status"); c.Status != model.CheckOK || !strings.Contains(c.Message, "35.0.3") {
+	if c, _ := checkBy(checks, "nextcloud.status"); c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "35.0.3") {
 		t.Errorf("état de Nextcloud : %+v", c)
 	}
 	wantValue(t, series, 0, "nextcloud.maintenance")
@@ -332,7 +332,7 @@ func TestNextcloudMaintenance(t *testing.T) {
 	}))
 	defer srv.Close()
 	checks, state, series := run2(t, newNextcloud(config.NextcloudConfig{Enabled: "auto", URL: srv.URL, Token: "jeton"}))
-	if c, _ := checkBy(checks, "nextcloud.status"); c.Status != model.CheckCrit || !strings.Contains(c.Message, "mode maintenance") {
+	if c, _ := checkBy(checks, "nextcloud.status"); c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "mode maintenance") {
 		t.Errorf("maintenance : %+v", c)
 	}
 	if c, _ := checkBy(checks, "nextcloud.can_connect"); c.Status != model.CheckOK {
@@ -392,7 +392,7 @@ func TestImmichPausedQueueAndFailures(t *testing.T) {
 	srv := fakeAPI(t, routes, map[string]bool{"/api/server/ping": true, "/api/server/version": true}, immichAuth)
 	checks, _, series := run2(t, newImmich(config.AppAPIConfig{Enabled: "auto", URL: srv.URL, APIKey: "cle"}))
 	c, _ := checkBy(checks, "immich.queues")
-	if c.Status != model.CheckWarn || !strings.Contains(c.Message, "thumbnail_generation") || !strings.Contains(c.Message, "metadata_extraction (4)") {
+	if c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "thumbnail_generation") || !strings.Contains(c.Message.String(), "metadata_extraction (4)") {
 		t.Errorf("files : %+v", c)
 	}
 	wantValue(t, series, 1, "immich.queue.paused", "queue", "thumbnail_generation")

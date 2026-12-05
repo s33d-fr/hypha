@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -12,6 +11,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -34,9 +34,9 @@ func (a *Apache) close()                {}
 func (a *Apache) period() time.Duration { return 15 * time.Second }
 
 type apacheStatus struct {
-	accesses, kbytes            int64
-	busy, idle, conns           int64
-	hasAccess, hasConns         bool
+	accesses, kbytes    int64
+	busy, idle, conns   int64
+	hasAccess, hasConns bool
 }
 
 // parseApacheStatus lit la page « server-status?auto » (Total Accesses, Total kBytes,
@@ -70,7 +70,7 @@ func parseApacheStatus(text string) (apacheStatus, error) {
 		}
 	}
 	if found < 2 {
-		return s, fmt.Errorf("la page ne ressemble pas à server-status?auto")
+		return s, i18n.Errorf("la page ne ressemble pas à server-status?auto")
 	}
 	return s, nil
 }
@@ -89,7 +89,7 @@ func (a *Apache) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := a.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("apache", ts, false, err.Error(), tags("url", a.cfg.URL))}, st
+			return []model.Check{canConnect("apache", ts, false, i18n.FromErr(err), tags("url", a.cfg.URL))}, st
 		}
 	}
 	a.det.ok()
@@ -110,7 +110,7 @@ func (a *Apache) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		}
 	}
 	a.prev, a.prevAt = &s, now
-	return []model.Check{canConnect("apache", ts, true, "server-status lu", tags("url", a.cfg.URL))}, "ok"
+	return []model.Check{canConnect("apache", ts, true, i18n.F("server-status lu"), tags("url", a.cfg.URL))}, "ok"
 }
 
 // ── BIND (canal de statistiques JSON, sinon rndc status) ─────────────────────────────────
@@ -160,10 +160,10 @@ func parseBindJSON(data []byte) (*bindStats, error) {
 		} `json:"views"`
 	}
 	if err := json.Unmarshal(data, &doc); err != nil {
-		return nil, fmt.Errorf("statistiques BIND illisibles : %w", err)
+		return nil, i18n.Errorf("statistiques BIND illisibles : %w", err)
 	}
 	if doc.Qtypes == nil && doc.Nsstats == nil {
-		return nil, fmt.Errorf("statistiques BIND sans qtypes ni nsstats")
+		return nil, i18n.Errorf("statistiques BIND sans qtypes ni nsstats")
 	}
 	s := &bindStats{qtypes: doc.Qtypes, source: "json"}
 	if s.qtypes == nil {
@@ -223,7 +223,7 @@ func (x *Bind) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 		if silent, st := x.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("bind", ts, false, err.Error(), tags())}, st
+			return []model.Check{canConnect("bind", ts, false, i18n.FromErr(err), tags())}, st
 		}
 	}
 	x.det.ok()
@@ -253,10 +253,10 @@ func (x *Bind) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 		b.Gauge("bind.zone.serial", "", float64(z.serial), "zone", z.name, "view", z.view)
 	}
 	x.prev, x.prevAt = s, now
-	msg := "statistiques JSON lues"
+	msg := i18n.F("statistiques JSON lues")
 	state := "ok"
 	if s.source == "rndc" {
-		msg = "rndc status lu (canal de statistiques JSON injoignable : requêtes et zones non relevées)"
+		msg = i18n.F("rndc status lu (canal de statistiques JSON injoignable : requêtes et zones non relevées)")
 		state = "partiel : canal de statistiques JSON injoignable, rndc status seul"
 	}
 	return []model.Check{canConnect("bind", ts, true, msg, tags())}, state

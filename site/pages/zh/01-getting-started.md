@@ -40,7 +40,7 @@ curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_you
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-各系统详情：[Linux](/zh/docs/agent-linux/)、[Windows](/zh/docs/agent-windows/)、[Docker](/zh/docs/agent-docker/)、[Kubernetes](/zh/docs/kubernetes/)。
+各系统详情：[Linux](/zh/docs/agent-linux/)、[Windows](/zh/docs/agent-windows/)、[macOS](/zh/docs/agent-macos/)、[Docker](/zh/docs/agent-docker/)、[Kubernetes](/zh/docs/kubernetes/)。
 
 ## 3. 查看数据
 

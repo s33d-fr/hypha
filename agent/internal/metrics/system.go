@@ -19,6 +19,7 @@ import (
 	gnet "github.com/shirou/gopsutil/v4/net"
 
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -307,8 +308,8 @@ func (s *System) collectDisks(ctx context.Context, b *model.SeriesBuilder, now t
 			s.diskAlerted[p.Mountpoint] = true
 			events = append(events, model.Event{
 				TS: model.Ms(now), Source: "agent", Type: "disk_full",
-				Title:     fmt.Sprintf("Disque %s rempli à %.0f %%", p.Mountpoint, u.UsedPercent),
-				Text:      fmt.Sprintf("%s (%s) : %s libres sur %s.", p.Mountpoint, p.Device, humanBytes(u.Free), humanBytes(u.Total)),
+				Title:     i18n.F("Disque %s rempli à %.0f %%", p.Mountpoint, u.UsedPercent),
+				Text:      i18n.F("%s (%s) : %s libres sur %s.", p.Mountpoint, p.Device, humanBytes(u.Free), humanBytes(u.Total)),
 				AlertType: "warning", Priority: "normal",
 				Tags:           tags("mount", p.Mountpoint, "device", p.Device),
 				AggregationKey: "disk:" + p.Mountpoint,
@@ -317,8 +318,8 @@ func (s *System) collectDisks(ctx context.Context, b *model.SeriesBuilder, now t
 			delete(s.diskAlerted, p.Mountpoint)
 			events = append(events, model.Event{
 				TS: model.Ms(now), Source: "agent", Type: "disk_full",
-				Title:     fmt.Sprintf("Disque %s revenu à %.0f %%", p.Mountpoint, u.UsedPercent),
-				Text:      fmt.Sprintf("%s (%s) : %s libres sur %s.", p.Mountpoint, p.Device, humanBytes(u.Free), humanBytes(u.Total)),
+				Title:     i18n.F("Disque %s revenu à %.0f %%", p.Mountpoint, u.UsedPercent),
+				Text:      i18n.F("%s (%s) : %s libres sur %s.", p.Mountpoint, p.Device, humanBytes(u.Free), humanBytes(u.Total)),
 				AlertType: "success", Priority: "normal",
 				Tags:           tags("mount", p.Mountpoint, "device", p.Device),
 				AggregationKey: "disk:" + p.Mountpoint,
@@ -392,17 +393,17 @@ func clampPct(v float64) float64 {
 	return v
 }
 
-func humanBytes(n uint64) string {
+func humanBytes(n uint64) i18n.Msg {
 	const unit = 1024
 	if n < unit {
-		return fmt.Sprintf("%d o", n)
+		return i18n.F("%d o", n)
 	}
 	div, exp := uint64(unit), 0
 	for m := n / unit; m >= unit; m /= unit {
 		div *= unit
 		exp++
 	}
-	return fmt.Sprintf("%.1f %cio", float64(n)/float64(div), "KMGTPE"[exp])
+	return i18n.F("%.1f %cio", float64(n)/float64(div), "KMGTPE"[exp])
 }
 
 // NormalizeTCPState ramène les noms d'états de Windows, de Linux et de macOS à une seule

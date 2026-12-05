@@ -5,7 +5,6 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -18,6 +17,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -48,7 +48,7 @@ type Kubernetes struct {
 	token   string // fichier du jeton (relu à chaque passage) ou jeton de la conf
 	tokFile bool
 	client  *http.Client
-	initErr string
+	initErr i18n.Msg
 	post    func(route string, fields map[string]any)
 
 	restarts map[string]float64 // uid du pod → redémarrages cumulés au passage précédent
@@ -83,7 +83,7 @@ func newKubernetes(cfg config.KubernetesConfig, d Deps) *Kubernetes {
 		pem, err := os.ReadFile(caFile)
 		pool := x509.NewCertPool()
 		if err != nil || !pool.AppendCertsFromPEM(pem) {
-			k.initErr = "autorité de certification illisible : " + caFile
+			k.initErr = i18n.F("autorité de certification illisible : %s", caFile)
 		}
 		tc.RootCAs = pool
 	}
@@ -102,7 +102,7 @@ func (k *Kubernetes) period() time.Duration {
 }
 func (k *Kubernetes) close() {}
 
-var errKubeAuth = errors.New("jeton refusé (HTTP 401)")
+var errKubeAuth = i18n.Errorf("jeton refusé (HTTP 401)")
 
 func (k *Kubernetes) bearer() (string, error) {
 	if !k.tokFile {
@@ -110,7 +110,7 @@ func (k *Kubernetes) bearer() (string, error) {
 	}
 	b, err := os.ReadFile(k.token)
 	if err != nil {
-		return "", fmt.Errorf("jeton illisible : %s", k.token)
+		return "", i18n.Errorf("jeton illisible : %s", k.token)
 	}
 	return strings.TrimSpace(string(b)), nil
 }
@@ -132,7 +132,7 @@ func (k *Kubernetes) get(ctx context.Context, tok, path string, out any) error {
 	case resp.StatusCode == http.StatusUnauthorized:
 		return errKubeAuth
 	case resp.StatusCode == http.StatusForbidden:
-		return fmt.Errorf("%s : accès refusé (HTTP 403), droits du compte à revoir", strings.SplitN(path, "?", 2)[0])
+		return i18n.Errorf("%s : accès refusé (HTTP 403), droits du compte à revoir", strings.SplitN(path, "?", 2)[0])
 	case resp.StatusCode != http.StatusOK:
 		return fmt.Errorf("%s : HTTP %d", strings.SplitN(path, "?", 2)[0], resp.StatusCode)
 	}
@@ -360,21 +360,21 @@ func (k *Kubernetes) collect(ctx context.Context, now time.Time, b *model.Series
 	ts := model.Ms(now)
 	cluster := firstNonEmpty(k.cfg.Cluster, "kubernetes")
 	base := []string{"kube_cluster", cluster}
-	fail := func(msg string) ([]model.Check, string) {
-		if silent, st := k.det.failed(msg); silent {
+	fail := func(msg i18n.Msg) ([]model.Check, string) {
+		if silent, st := k.det.failed(msg.String()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "kubernetes.can_connect", Status: model.CheckCrit, Message: msg, Tags: tags(base...)}}, "erreur : " + msg
+		return []model.Check{{TS: ts, Name: "kubernetes.can_connect", Status: model.CheckCrit, Message: msg, Tags: tags(base...)}}, "erreur : " + msg.String()
 	}
 	switch {
 	case k.url == "":
-		return fail("url de l'API absente (integrations.kubernetes.url)")
-	case k.initErr != "":
+		return fail(i18n.F("url de l'API absente (integrations.kubernetes.url)"))
+	case !k.initErr.IsZero():
 		return fail(k.initErr)
 	}
 	tok, err := k.bearer()
 	if err != nil {
-		return fail(err.Error())
+		return fail(i18n.FromErr(err))
 	}
 	ctx, cancel := context.WithTimeout(ctx, 45*time.Second)
 	defer cancel()
@@ -382,17 +382,17 @@ func (k *Kubernetes) collect(ctx context.Context, now time.Time, b *model.Series
 		GitVersion string `json:"gitVersion"`
 	}
 	if err := k.get(ctx, tok, "/version", &ver); err != nil {
-		return fail(err.Error())
+		return fail(i18n.FromErr(err))
 	}
 	nodes, err := kubeList[kubeNode](ctx, k, tok, "/api/v1/nodes")
 	if err != nil {
-		return fail(err.Error())
+		return fail(i18n.FromErr(err))
 	}
 	k.det.ok()
-	var problems []string
+	var problems []i18n.Msg
 	pods, err := kubeList[kubePod](ctx, k, tok, "/api/v1/pods")
 	if err != nil {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	}
 	checks := []model.Check{}
 	checks = append(checks, k.nodeChecks(ts, b, tags, base, nodes, pods)...)
@@ -413,36 +413,37 @@ func (k *Kubernetes) collect(ctx context.Context, now time.Time, b *model.Series
 			}
 		}
 	}
-	workload := func(ns, kind, name string, desired, avail float64, extra string, floor int) {
+	workload := func(ns, kind, name string, desired, avail float64, extra i18n.Msg, floor int) {
 		kv := append(append([]string{}, base...), "kube_namespace", ns, "kube_kind", kind, "kube_workload", name)
 		b.Gauge("kubernetes.workload.desired", "pod", desired, kv...)
 		b.Gauge("kubernetes.workload.available", "pod", avail, kv...)
-		st, msg := model.CheckOK, fmt.Sprintf("%g/%g disponible(s)", avail, desired)
+		st, msg := model.CheckOK, i18n.F("%g/%g disponible(s)", avail, desired)
 		switch {
 		case desired == 0:
-			msg = "à l'arrêt (0 réplique demandée)"
+			msg = i18n.F("à l'arrêt (0 réplique demandée)")
 		case avail == 0:
-			st, msg = model.CheckCrit, fmt.Sprintf("aucune réplique disponible sur %g", desired)
+			st, msg = model.CheckCrit, i18n.F("aucune réplique disponible sur %g", desired)
 		case avail < desired:
 			st = model.CheckWarn
 		}
 		if s := stuck[ns+"/"+kind+"/"+name]; len(s) > 0 {
 			sort.Strings(s)
+			parts := i18n.Strings(s)
 			if len(s) > 3 {
-				s = append(s[:3], fmt.Sprintf("et %d autre(s)", len(s)-3))
+				parts = append(parts[:3], i18n.F("et %d autre(s)", len(s)-3))
 			}
-			msg += " ; " + strings.Join(s, ", ")
+			msg = i18n.F("%s ; %s", msg, i18n.Join(parts, ", "))
 			if st == model.CheckOK {
 				st = model.CheckWarn
 			}
 		}
-		if extra != "" {
-			msg += " ; " + extra
+		if !extra.IsZero() {
+			msg = i18n.F("%s ; %s", msg, extra)
 		}
 		if floor > st && st != model.CheckCrit {
 			st = floor
 		}
-		checks = append(checks, model.Check{TS: ts, Name: "kubernetes.workload", Status: st, Message: fmt.Sprintf("%s %s/%s : %s", kind, ns, name, msg), Tags: tags(kv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "kubernetes.workload", Status: st, Message: i18n.F("%s %s/%s : %s", kind, ns, name, msg), Tags: tags(kv...)})
 	}
 	if ds, err := kubeList[kubeDeployment](ctx, k, tok, "/apis/apps/v1/deployments"); err == nil {
 		for _, d := range ds {
@@ -450,14 +451,14 @@ func (k *Kubernetes) collect(ctx context.Context, now time.Time, b *model.Series
 			if d.Spec.Replicas != nil {
 				desired = *d.Spec.Replicas
 			}
-			extra, floor := "", model.CheckOK
+			extra, floor := i18n.Msg{}, model.CheckOK
 			if c := condOf(d.Status.Conditions, "Progressing"); c != nil && c.Status == "False" && c.Reason == "ProgressDeadlineExceeded" {
-				extra, floor = "déploiement bloqué (ProgressDeadlineExceeded)", model.CheckWarn
+				extra, floor = i18n.F("déploiement bloqué (ProgressDeadlineExceeded)"), model.CheckWarn
 			}
 			workload(d.Metadata.Namespace, "deployment", d.Metadata.Name, desired, d.Status.Available, extra, floor)
 		}
 	} else {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	}
 	if ss, err := kubeList[kubeStatefulSet](ctx, k, tok, "/apis/apps/v1/statefulsets"); err == nil {
 		for _, s := range ss {
@@ -469,17 +470,17 @@ func (k *Kubernetes) collect(ctx context.Context, now time.Time, b *model.Series
 			if s.Status.Available != nil {
 				avail = *s.Status.Available
 			}
-			workload(s.Metadata.Namespace, "statefulset", s.Metadata.Name, desired, avail, "", model.CheckOK)
+			workload(s.Metadata.Namespace, "statefulset", s.Metadata.Name, desired, avail, i18n.Msg{}, model.CheckOK)
 		}
 	} else {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	}
 	if ds, err := kubeList[kubeDaemonSet](ctx, k, tok, "/apis/apps/v1/daemonsets"); err == nil {
 		for _, d := range ds {
-			workload(d.Metadata.Namespace, "daemonset", d.Metadata.Name, d.Status.Desired, d.Status.Available, "", model.CheckOK)
+			workload(d.Metadata.Namespace, "daemonset", d.Metadata.Name, d.Status.Desired, d.Status.Available, i18n.Msg{}, model.CheckOK)
 		}
 	} else {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	}
 	// Pods statiques (plan de contrôle d'un kubeadm : apiserver, etcd, ordonnanceur, contrôleurs).
 	for _, p := range pods {
@@ -488,18 +489,18 @@ func (k *Kubernetes) collect(ctx context.Context, now time.Time, b *model.Series
 			if c := condOf(p.Status.Conditions, "Ready"); p.Status.Phase == "Running" && c != nil && c.Status == "True" {
 				ready = 1
 			}
-			workload(p.Metadata.Namespace, kind, name, 1, ready, "nœud "+p.Spec.NodeName, model.CheckOK)
+			workload(p.Metadata.Namespace, kind, name, 1, ready, i18n.F("nœud %s", p.Spec.NodeName), model.CheckOK)
 		}
 	}
 	if err := k.relayEvents(ctx, tok, tags, base); err != nil {
-		problems = append(problems, "événements : "+err.Error())
+		problems = append(problems, i18n.F("événements : %s", err))
 	}
 	conn := model.Check{TS: ts, Name: "kubernetes.can_connect", Status: model.CheckOK,
-		Message: fmt.Sprintf("Kubernetes %s joignable (%d nœud(s), %d pod(s))", ver.GitVersion, len(nodes), len(pods)), Tags: tags(base...)}
+		Message: i18n.F("Kubernetes %s joignable (%d nœud(s), %d pod(s))", ver.GitVersion, len(nodes), len(pods)), Tags: tags(base...)}
 	if len(problems) > 0 {
-		conn.Status, conn.Message = model.CheckWarn, conn.Message+" ; lecture partielle : "+model.Truncate(strings.Join(problems, " ; "), 400)
+		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.Message, i18n.Join(problems, " ; ").Truncate(400))
 		checks = append(checks, conn)
-		return checks, "partiel : " + model.Truncate(problems[0], 200)
+		return checks, "partiel : " + model.Truncate(problems[0].String(), 200)
 	}
 	return append(checks, conn), "ok"
 }
@@ -548,12 +549,14 @@ func (k *Kubernetes) nodeChecks(ts int64, b *model.SeriesBuilder, tags model.Tag
 			b.Gauge("kubernetes.node.mem.requests", "byte", r.mem, kv...)
 			b.Gauge("kubernetes.node.mem.requests_pct", "percent", round1(100*r.mem/v), kv...)
 		}
-		st, msg := model.CheckOK, "prêt"
+		st, msg := model.CheckOK, i18n.F("prêt")
 		switch c := condOf(n.Status.Conditions, "Ready"); {
 		case c == nil || c.Status == "Unknown":
-			st, msg = model.CheckCrit, "état inconnu : le kubelet ne répond plus"
+			st, msg = model.CheckCrit, i18n.F("état inconnu : le kubelet ne répond plus")
+		case c.Status != "True" && c.Reason == "":
+			st, msg = model.CheckCrit, i18n.F("NotReady (sans raison)")
 		case c.Status != "True":
-			st, msg = model.CheckCrit, "NotReady ("+firstNonEmpty(c.Reason, "sans raison")+")"
+			st, msg = model.CheckCrit, i18n.F("NotReady (%s)", c.Reason)
 		default:
 			ready++
 		}
@@ -564,16 +567,16 @@ func (k *Kubernetes) nodeChecks(ts int64, b *model.SeriesBuilder, tags model.Tag
 			}
 		}
 		if len(press) > 0 {
-			msg += " ; " + strings.Join(press, ", ")
+			msg = i18n.F("%s ; %s", msg, strings.Join(press, ", "))
 			if st == model.CheckOK {
 				st = model.CheckWarn
 			}
 		}
 		if n.Spec.Unschedulable {
-			msg += " ; fermé aux nouveaux pods (cordon)"
+			msg = i18n.F("%s ; fermé aux nouveaux pods (cordon)", msg)
 		}
 		out = append(out, model.Check{TS: ts, Name: "kubernetes.node", Status: st,
-			Message: fmt.Sprintf("%s %s (kubelet %s, %g pod(s))", n.Metadata.Name, msg, n.Status.NodeInfo.Kubelet, r.pods), Tags: tags(kv...)})
+			Message: i18n.F("%s %s (kubelet %s, %g pod(s))", n.Metadata.Name, msg, n.Status.NodeInfo.Kubelet, r.pods), Tags: tags(kv...)})
 	}
 	b.Gauge("kubernetes.nodes", "node", float64(len(nodes)), base...)
 	b.Gauge("kubernetes.nodes.ready", "node", ready, base...)
@@ -663,12 +666,12 @@ func (k *Kubernetes) relayEvents(ctx context.Context, tok string, tags model.Tag
 		kind := strings.ToLower(e.Involved.Kind)
 		ns := firstNonEmpty(e.Involved.Namespace, e.Metadata.Namespace)
 		kv := append(append([]string{}, base...), "kube_namespace", ns, "kube_kind", kind, "kube_name", e.Involved.Name)
-		title := fmt.Sprintf("%s %s/%s : %s", kind, ns, e.Involved.Name, e.Reason)
+		title := i18n.F("%s %s/%s : %s", kind, ns, e.Involved.Name, e.Reason)
 		if count > 1 {
-			title += fmt.Sprintf(" (%g fois)", count)
+			title = i18n.F("%s (%g fois)", title, count)
 		}
 		ev := model.Event{TS: e.when().UnixMilli(), Source: "kubernetes", Type: "kubernetes_" + firstNonEmpty(e.Reason, "Warning"),
-			Title: model.Truncate(title, 200), Text: model.Truncate(e.Message, 1000), AlertType: "warning", Priority: "normal",
+			Title: title.Truncate(200), Text: i18n.Raw(model.Truncate(e.Message, 1000)), AlertType: "warning", Priority: "normal",
 			AggregationKey: "kubernetes:" + base[1] + ":" + e.Metadata.UID}
 		if tags != nil {
 			ev.Tags = tags(kv...)

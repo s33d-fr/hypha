@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /en/privacy/
 title: HYPHA privacy policy
-updated: 2026-11-19
+updated: 2026-12-04
 description: How S33D processes personal data in the HYPHA service: account and billing data, customers' monitoring data, retention periods, processors, hosting in France, data subject rights.
-lead: HYPHA is hosted by S33D on its own infrastructure, in France. This page says what data we process, why, for how long, with whom, and how to exercise your rights. Version of 19 November 2026. This English translation is provided for convenience; the French version prevails.
+lead: HYPHA is hosted by S33D on its own infrastructure, in France. This page says what data we process, why, for how long, with whom, and how to exercise your rights. Version of 4 December 2026. This English translation is provided for convenience; the French version prevails.
 ---
 ## 1. Who processes your data
 
@@ -24,10 +24,10 @@ When self-hosting (Libre plan), S33D receives no data: everything stays on the c
 
 | Data | Purpose | Legal basis | Retention |
 |---|---|---|---|
-| Account: identifier, email address, name, last sign-in date | create and secure access, link to workspaces | performance of the contract | as long as the account exists; erasure on request |
-| Workspaces: membership, role, invitations | manage rights within a workspace | performance of the contract | as long as the workspace exists |
+| Account: identifier, email address, name, last sign-in date | create and secure access, link to workspaces | performance of the contract | as long as the account exists; erasure on request, or within 25 hours after you delete your S33D account |
+| Workspaces: membership, role, invitations | manage rights within a workspace | performance of the contract | as long as the workspace exists; your membership ends with your account |
 | Session: `__Host-hypha_session` cookie, IP address and browser of the session | keep you signed in | performance of the contract | 7 days |
-| Audit log: author, action, object, date, IP address | security, proof of changes | legitimate interest | 13 months |
+| Audit log: author, action, object, date, IP address, browser | security, proof of changes | legitimate interest | 13 months; your entries lose your name, IP address and browser when you delete your account |
 | Billing: company name, billing email, country, VAT number, subscription, usage, invoices | bill paid plans | performance of the contract, legal obligation | 10 years for accounting records |
 | Exchanges with support | answer requests | performance of the contract, legitimate interest | 3 years after the last exchange |
 | Server technical logs: IP address, date, requested page, browser | security and proper operation of the service | legitimate interest, legal obligation | 1 year at most |
@@ -65,6 +65,8 @@ The viewing period depends on the plan; data is then erased when the regular dat
 | Hardware and software inventory | latest report of each host | latest report of each host | when the host or workspace is deleted |
 
 Workspace settings (monitors, dashboards, channels, incidents) are kept as long as the workspace exists. At the owner's request, the workspace and its data are erased without waiting for these deadlines, subject to billing records.
+
+When you delete your S33D account, HYPHA erases within 25 hours under normal conditions your account and every workspace of which you were the only member, with its data. A shared workspace stays with its other members: if you were its only owner, the longest-standing admin becomes owner; the API keys you created are deleted, and your address is replaced by a neutral mention in incidents and in the audit log. Notification channels stay as the workspace configured them. Billing records are kept for 10 years, without company name, billing email or VAT number.
 
 ## 4. Recipients and processors
 

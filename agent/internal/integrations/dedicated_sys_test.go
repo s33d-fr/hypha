@@ -50,7 +50,7 @@ func TestZooKeeperMntr(t *testing.T) {
 	expectValue(t, got, "zookeeper.znode_count{"+kv+"}", 42)
 	expectValue(t, got, "zookeeper.packets.received{"+kv+"}", 100)
 	expectValue(t, got, "zookeeper.server_state{"+kv+",mode=standalone}", 1)
-	if c, _ := checkBy(checks, "zookeeper.can_connect"); c.Message != "ZooKeeper 3.9.3 joignable (standalone)" {
+	if c, _ := checkBy(checks, "zookeeper.can_connect"); c.Message.String() != "ZooKeeper 3.9.3 joignable (standalone)" {
 		t.Fatalf("%+v", checks)
 	}
 	if c, ok := checkBy(checks, "zookeeper.ruok"); !ok || c.Status != model.CheckOK {
@@ -102,7 +102,7 @@ echo '[2, ["backend.list", "-j"], 1700000000.0, {"boot.default": {"type": "backe
 	expectValue(t, got, "varnish.n_object{}", 33)
 	expectValue(t, got, "varnish.storage.used{storage=s0}", 2048)
 	expectValue(t, got, "varnish.backend.requests{backend=boot.default}", 5)
-	if c, ok := checkBy(checks, "varnish.backend_healthy"); !ok || c.Status != model.CheckCrit || !strings.Contains(c.Message, "3/8") {
+	if c, ok := checkBy(checks, "varnish.backend_healthy"); !ok || c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "3/8") {
 		t.Fatalf("serveur malade : %+v", checks)
 	}
 	// Forme 6.x et plus ancienne : compteurs au premier niveau.
@@ -138,7 +138,7 @@ esac
 	expectValue(t, got, "ceph.pgs.active_clean_pct{"+kv+"}", 75)
 	expectValue(t, got, "ceph.pool.pct_used{"+kv+",ceph_pool=rbd}", 12.3)
 	st, _ := checkBy(checks, "ceph.overall_status")
-	if st.Status != model.CheckWarn || !strings.Contains(st.Message, "1 osds down") || strings.Contains(st.Message, "replicas") {
+	if st.Status != model.CheckWarn || !strings.Contains(st.Message.String(), "1 osds down") || strings.Contains(st.Message.String(), "replicas") {
 		t.Fatalf("santé : %+v", st)
 	}
 	// Ancien format (Luminous) : osdmap imbriqué.
@@ -231,12 +231,12 @@ func TestOpenLDAPMonitor(t *testing.T) {
 	expectValue(t, got, "openldap.threads{"+kv+",status=active}", 2)
 	expectValue(t, got, "openldap.waiter.read{"+kv+"}", 3)
 	expectValue(t, got, "openldap.uptime{"+kv+"}", 3600)
-	if checks[0].Message != "slapd 2.6.9 joignable" {
+	if checks[0].Message.String() != "slapd 2.6.9 joignable" {
 		t.Fatalf("%+v", checks)
 	}
 	bad := newOpenLDAP(config.OpenLDAPConfig{Enabled: "true", URL: "ldap://" + addr, BindDN: "cn=x", Password: "faux"})
 	if ch, _ := bad.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags); len(ch) != 1 ||
-		!strings.Contains(ch[0].Message, "code 49") {
+		!strings.Contains(ch[0].Message.String(), "code 49") {
 		t.Fatalf("bind refusé : %+v", ch)
 	}
 	for _, n := range []int{0, 3, 127, 128, 255, 256, 70000} {
@@ -351,7 +351,7 @@ func TestBtrfsSysfs(t *testing.T) {
 	expectValue(t, got, "btrfs.size{"+kv+"}", 10240)
 	expectValue(t, got, "btrfs.unallocated{"+kv+"}", 10240-2200)
 	expectValue(t, got, "btrfs.device.errors{btrfs_label=donnees,btrfs_uuid="+uuid+",device=1,error_type=read,mount=/srv/donnees}", 2)
-	if len(checks) != 1 || checks[0].Status != model.CheckWarn || !strings.Contains(checks[0].Message, "disque 1 : 2") {
+	if len(checks) != 1 || checks[0].Status != model.CheckWarn || !strings.Contains(checks[0].Message.String(), "disque 1 : 2") {
 		t.Fatalf("%+v", checks)
 	}
 	w("devinfo/2/missing", "1")
@@ -416,7 +416,7 @@ func TestNFSClientAndServer(t *testing.T) {
 	if c, ok := checkBy(checks, "nfs.mount"); !ok || c.Status != model.CheckOK {
 		t.Fatalf("%+v", checks)
 	}
-	if c, ok := checkBy(checks, "nfs.server"); !ok || c.Status != model.CheckOK || !strings.Contains(c.Message, "8 fils") {
+	if c, ok := checkBy(checks, "nfs.server"); !ok || c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "8 fils") {
 		t.Fatalf("%+v", checks)
 	}
 }
@@ -468,7 +468,7 @@ func TestSSHBanner(t *testing.T) {
 	if !strings.HasPrefix(state, "partiel : 2") {
 		t.Fatal(state)
 	}
-	if c, _ := checkBy(checks, "ssh.can_connect"); !strings.HasPrefix(c.Message, "OpenSSH_9.6p1 Ubuntu-3ubuntu13.5 en ") {
+	if c, _ := checkBy(checks, "ssh.can_connect"); !strings.HasPrefix(c.Message.String(), "OpenSSH_9.6p1 Ubuntu-3ubuntu13.5 en ") {
 		t.Fatalf("%+v", c)
 	}
 }

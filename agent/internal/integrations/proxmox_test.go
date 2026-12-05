@@ -111,7 +111,7 @@ func TestProxmoxCluster(t *testing.T) {
 		"proxmox.can_connect/:":    {model.CheckOK, "Proxmox VE 9.1.1 : 3 nœud(s), 2 invité(s) dont 1 en marche"},
 	} {
 		c, ok := got[key]
-		if !ok || c.Status != want.st || !strings.Contains(c.Message, want.text) {
+		if !ok || c.Status != want.st || !strings.Contains(c.Message.String(), want.text) {
 			t.Fatalf("%s : %+v (attendu %d %q) ; %v", key, c, want.st, want.text, got)
 		}
 	}
@@ -130,13 +130,13 @@ func TestProxmoxCluster(t *testing.T) {
 			t.Fatalf("%s = %v (attendu %v) ; %v", key, series[key], want, series)
 		}
 	}
-	if len(posted) != 1 || !strings.Contains(posted[0].Title, "qmstart 100 sur n1 : start failed") || posted[0].AlertType != "error" {
+	if len(posted) != 1 || !strings.Contains(posted[0].Title.String(), "qmstart 100 sur n1 : start failed") || posted[0].AlertType != "error" {
 		t.Fatalf("événements : %+v", posted)
 	}
 	// Jeton refusé : CRIT sans le secret.
 	p = newProxmox(config.ProxmoxConfig{Enabled: "auto", URL: srv.URL, TokenID: "hypha@pve!lecture", TokenSecret: "mauvais", Interval: config.Duration(time.Minute)}, Deps{})
 	checks, _ = p.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
-	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message, "401") || strings.Contains(checks[0].Message, "mauvais") {
+	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message.String(), "401") || strings.Contains(checks[0].Message.String(), "mauvais") {
 		t.Fatalf("401 : %+v", checks)
 	}
 }

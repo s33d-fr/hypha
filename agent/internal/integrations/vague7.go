@@ -1,11 +1,11 @@
 package integrations
 
 import (
-	"fmt"
 	"os"
 	"strings"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // ── Vague 7 : applications auto-hébergées ──────────────────────────────────────────────────
@@ -48,11 +48,11 @@ func secretOf(inline, file string) (string, error) {
 	}
 	data, err := os.ReadFile(file)
 	if err != nil {
-		return "", fmt.Errorf("fichier de clé illisible : %v", err)
+		return "", i18n.Errorf("fichier de clé illisible : %v", err)
 	}
 	k := strings.TrimSpace(string(data))
 	if k == "" {
-		return "", fmt.Errorf("fichier de clé %s vide", file)
+		return "", i18n.Errorf("fichier de clé %s vide", file)
 	}
 	return k, nil
 }

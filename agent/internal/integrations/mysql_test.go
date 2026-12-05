@@ -42,7 +42,7 @@ func TestMySQLAbsentAndInstance(t *testing.T) {
 	if len(c) != 1 || c[0].Status != model.CheckCrit || st[:6] != "erreur" {
 		t.Fatalf("dsn injoignable : %q %+v", st, c)
 	}
-	for _, x := range []string{c[0].Message, st} {
+	for _, x := range []string{c[0].Message.String(), st} {
 		if containsStr(x, "secret") {
 			t.Fatalf("mot de passe dans le message : %q", x)
 		}

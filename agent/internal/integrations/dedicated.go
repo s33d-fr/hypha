@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -149,12 +150,12 @@ func (p *probe) fail(ts int64, tags model.TagFunc, err error) ([]model.Check, st
 	if silent, st := p.det.failed(err.Error()); silent {
 		return nil, st
 	}
-	return []model.Check{{TS: ts, Name: p.can, Status: model.CheckCrit, Message: err.Error(),
+	return []model.Check{{TS: ts, Name: p.can, Status: model.CheckCrit, Message: i18n.FromErr(err),
 		Tags: tags(p.where...)}}, "erreur : " + err.Error()
 }
 
 // okCheck : contrôle de joignabilité en OK.
-func (p *probe) okCheck(ts int64, tags model.TagFunc, msg string) model.Check {
+func (p *probe) okCheck(ts int64, tags model.TagFunc, msg i18n.Msg) model.Check {
 	return model.Check{TS: ts, Name: p.can, Status: model.CheckOK, Message: msg, Tags: tags(p.where...)}
 }
 
@@ -276,7 +277,7 @@ func (h *httpProbe) getJSON(ctx context.Context, path string, out any) error {
 		return err
 	}
 	if err := json.Unmarshal(data, out); err != nil {
-		return fmt.Errorf("%s : réponse illisible (%v)", path, err)
+		return i18n.Errorf("%s : réponse illisible (%v)", path, err)
 	}
 	return nil
 }
@@ -286,9 +287,9 @@ func httpStatusErr(path string, code int, body []byte) error {
 	case code == http.StatusOK:
 		return nil
 	case code == http.StatusUnauthorized:
-		return fmt.Errorf("%s : identifiants refusés (HTTP 401)", path)
+		return i18n.Errorf("%s : identifiants refusés (HTTP 401)", path)
 	case code == http.StatusForbidden:
-		return fmt.Errorf("%s : droits insuffisants (HTTP 403)", path)
+		return i18n.Errorf("%s : droits insuffisants (HTTP 403)", path)
 	}
 	msg := strings.TrimSpace(string(body))
 	if len(msg) > 120 || strings.ContainsAny(msg, "<{") {
@@ -302,6 +303,9 @@ func httpStatusErr(path string, code int, body []byte) error {
 
 // cleanNetErr retire l'URL de l'erreur du client HTTP (« Get "http://…": dial tcp … »).
 func cleanNetErr(err error) error {
+	if _, ok := err.(*i18n.Error); ok {
+		return err // erreur de l'agent : déjà sans URL, et sa forme traduisible est à garder
+	}
 	msg := err.Error()
 	if i := strings.Index(msg, `": `); i > 0 && strings.Contains(msg[:i], "://") {
 		msg = msg[i+3:]

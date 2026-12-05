@@ -126,7 +126,8 @@ def parse_synthetic_results(body: dict, window: Window) -> tuple[list[dict], int
         out.append({"test_id": test_id, "ts": ms_to_dt(ts), "ok": ok,
                     "status_code": as_int(r.get("status_code"), 0, 999),
                     "latency_ms": latency if latency is None or latency >= 0 else None,
-                    "error": opt_text(r.get("error"), 2000), "details": jdump(details)})
+                    "error": opt_text(r.get("error"), 2000), "error_i18n": r.get("error_i18n"),
+                    "details": jdump(details)})
     dropped += max(0, len(items) - MAX_SYNTHETIC_RESULTS)
     return out, dropped
 

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -66,7 +67,7 @@ func newAzure(cfg config.AzureConfig, d Deps) *cloudConn {
 			if i := strings.Index(desc, "\r\n"); i > 0 {
 				desc = desc[:i]
 			}
-			return "", fmt.Errorf("jeton refusé (HTTP %d %s) %s", resp.StatusCode, r.Error, model.Truncate(desc, 200))
+			return "", i18n.Errorf("jeton refusé (HTTP %d %s) %s", resp.StatusCode, r.Error, model.Truncate(desc, 200))
 		}
 		tk.tok, tk.exp = r.Token, time.Now().Add(time.Duration(r.Expires)*time.Second)
 		return tk.tok, nil
@@ -76,25 +77,27 @@ func newAzure(cfg config.AzureConfig, d Deps) *cloudConn {
 	c.poll = func(ctx context.Context) vsSnapshot {
 		start := time.Now()
 		var s vsSnapshot
+		var errMsgs []i18n.Msg
 		tok, err := token(ctx)
 		if err != nil {
 			s.errs = append(s.errs, err.Error())
-			s.checks = append(s.checks, ovhCheck{"azure.can_connect", model.CheckCrit, err.Error(), nil})
+			s.checks = append(s.checks, ovhCheck{"azure.can_connect", model.CheckCrit, i18n.FromErr(err), nil})
 			s.at, s.took = time.Now(), time.Since(start)
 			return s
 		}
 		hdr := map[string]string{"Authorization": "Bearer " + tok}
 		vms := 0
 		for _, sub := range cfg.Subscriptions {
-			n, err := azSubscription(ctx, client, arm, hdr, sub, cfg.Tags, &s)
+			n, problem := azSubscription(ctx, client, arm, hdr, sub, cfg.Tags, &s)
 			vms += n
-			if err != nil {
-				s.errs = append(s.errs, sub+" : "+err.Error())
+			if !problem.IsZero() {
+				s.errs = append(s.errs, sub+" : "+problem.String())
+				errMsgs = append(errMsgs, i18n.F("%s : %s", sub, problem))
 			}
 		}
-		conn := ovhCheck{"azure.can_connect", model.CheckOK, fmt.Sprintf("%d VM dans %d abonnement(s)", vms, len(cfg.Subscriptions)), nil}
+		conn := ovhCheck{"azure.can_connect", model.CheckOK, i18n.F("%d VM dans %d abonnement(s)", vms, len(cfg.Subscriptions)), nil}
 		if len(s.errs) > 0 {
-			conn.status, conn.msg = model.CheckWarn, conn.msg+" ; lecture partielle : "+model.Truncate(strings.Join(s.errs, " ; "), 300)
+			conn.status, conn.msg = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.msg, i18n.Join(errMsgs, " ; ").Truncate(300))
 			if len(s.errs) == len(cfg.Subscriptions) && vms == 0 {
 				conn.status = model.CheckCrit
 			}
@@ -176,10 +179,10 @@ type azPublicIP struct {
 
 // azAddresses : adresses de chaque VM (identifiant en minuscules), privées puis publiques,
 // interface principale d'abord.
-func azAddresses(ctx context.Context, client *http.Client, base string, hdr map[string]string, problems *[]string) map[string][]string {
+func azAddresses(ctx context.Context, client *http.Client, base string, hdr map[string]string, problems *[]i18n.Msg) map[string][]string {
 	nics, err := azList[azNIC](ctx, client, base+"/providers/Microsoft.Network/networkInterfaces?api-version=2024-05-01", hdr)
 	if err != nil {
-		*problems = append(*problems, "interfaces réseau : "+err.Error())
+		*problems = append(*problems, i18n.F("interfaces réseau : %s", err))
 		return nil
 	}
 	public := map[string]string{}
@@ -190,7 +193,7 @@ func azAddresses(ctx context.Context, client *http.Client, base string, hdr map[
 			}
 		}
 	} else {
-		*problems = append(*problems, "adresses publiques : "+err.Error())
+		*problems = append(*problems, i18n.F("adresses publiques : %s", err))
 	}
 	sort.SliceStable(nics, func(i, j int) bool {
 		if nics[i].Props.Primary != nics[j].Props.Primary {
@@ -255,13 +258,13 @@ type azAlert struct {
 	Name string `json:"name"`
 }
 
-func azSubscription(ctx context.Context, client *http.Client, arm string, hdr map[string]string, sub string, extra map[string]string, s *vsSnapshot) (int, error) {
+func azSubscription(ctx context.Context, client *http.Client, arm string, hdr map[string]string, sub string, extra map[string]string, s *vsSnapshot) (int, i18n.Msg) {
 	base := arm + "/subscriptions/" + url.PathEscape(sub)
 	vms, err := azList[azVM](ctx, client, base+"/providers/Microsoft.Compute/virtualMachines?api-version=2024-07-01", hdr)
 	if err != nil {
-		return 0, err
+		return 0, i18n.FromErr(err)
 	}
-	var problems []string
+	var problems []i18n.Msg
 	// statusOnly=true ne rend que l'état d'exécution (instanceView), sans taille ni système (vu sur
 	// un vrai abonnement le 19/11) : deux listes, fusionnées par identifiant.
 	if st, err := azList[azVM](ctx, client, base+"/providers/Microsoft.Compute/virtualMachines?api-version=2024-07-01&statusOnly=true", hdr); err == nil {
@@ -275,7 +278,7 @@ func azSubscription(ctx context.Context, client *http.Client, arm string, hdr ma
 			}
 		}
 	} else {
-		problems = append(problems, "état des VM : "+err.Error())
+		problems = append(problems, i18n.F("état des VM : %s", err))
 	}
 	addrs := azAddresses(ctx, client, base, hdr, &problems)
 	health := map[string]azHealth{}
@@ -287,7 +290,7 @@ func azSubscription(ctx context.Context, client *http.Client, arm string, hdr ma
 			}
 		}
 	} else {
-		problems = append(problems, "Resource Health : "+err.Error())
+		problems = append(problems, i18n.F("Resource Health : %s", err))
 	}
 	sort.Slice(vms, func(i, j int) bool { return vms[i].Name < vms[j].Name })
 	for _, vm := range vms {
@@ -313,19 +316,23 @@ func azSubscription(ctx context.Context, client *http.Client, arm string, hdr ma
 			r.ips, r.device.IP = ips, ips[0]
 		}
 		kv := []string{"azure_subscription", sub, "azure_vm", vm.Name}
-		st, msg := model.CheckOK, fmt.Sprintf("%s (%s) : %s", vm.Name, vm.Props.Hardware.Size, firstNonEmpty(power, "état inconnu"))
+		powerMsg := i18n.Raw(power)
+		if power == "" {
+			powerMsg = i18n.F("état inconnu")
+		}
+		st, msg := model.CheckOK, i18n.F("%s (%s) : %s", vm.Name, vm.Props.Hardware.Size, powerMsg)
 		if h, ok := health[strings.ToLower(vm.ID)]; ok {
 			switch {
 			case h.Props.State == "Unavailable" && azUserInitiated(h.Props.Reason):
 				// VM arrêtée ou désallouée par son propriétaire : état voulu, comme « stopped » chez AWS
 				// et « TERMINATED » chez Google (vu le 19/11 : « Customer Initiated »).
-				msg += " ; arrêt demandé (Azure : " + model.Truncate(h.Props.Summary, 160) + ")"
+				msg = i18n.F("%s ; arrêt demandé (Azure : %s)", msg, model.Truncate(h.Props.Summary, 160))
 			case h.Props.State == "Unavailable":
-				st, msg = model.CheckCrit, msg+" ; Azure la dit indisponible : "+model.Truncate(h.Props.Summary, 200)
+				st, msg = model.CheckCrit, i18n.F("%s ; Azure la dit indisponible : %s", msg, model.Truncate(h.Props.Summary, 200))
 			case h.Props.State == "Degraded":
-				st, msg = model.CheckWarn, msg+" ; Azure la dit dégradée : "+model.Truncate(h.Props.Summary, 200)
+				st, msg = model.CheckWarn, i18n.F("%s ; Azure la dit dégradée : %s", msg, model.Truncate(h.Props.Summary, 200))
 			case h.Props.State == "Available":
-				msg += " ; santé Azure : disponible"
+				msg = i18n.F("%s ; santé Azure : disponible", msg)
 			}
 		}
 		r.checks = append(r.checks, ovhCheck{"azure.vm.health", st, msg, kv})
@@ -345,7 +352,7 @@ func azSubscription(ctx context.Context, client *http.Client, arm string, hdr ma
 		}
 	} else {
 		groups = nil
-		problems = append(problems, "groupes de ressources : "+err.Error())
+		problems = append(problems, i18n.F("groupes de ressources : %s", err))
 	}
 	vmIDs := map[string]bool{}
 	for _, vm := range vms {
@@ -353,7 +360,7 @@ func azSubscription(ctx context.Context, client *http.Client, arm string, hdr ma
 	}
 	alerts, err := azList[azAlert](ctx, client, base+"/providers/Microsoft.AlertsManagement/alerts?api-version=2019-05-05-preview&monitorCondition=Fired&alertState=New", hdr)
 	if err != nil {
-		problems = append(problems, "alertes : "+err.Error())
+		problems = append(problems, i18n.F("alertes : %s", err))
 	} else {
 		st, worst := model.CheckOK, ""
 		var list []string
@@ -381,20 +388,18 @@ func azSubscription(ctx context.Context, client *http.Client, arm string, hdr ma
 		}
 		sort.Strings(list)
 		fired := len(list)
-		msg := "aucune alerte Azure Monitor déclenchée"
+		msg := i18n.F("aucune alerte Azure Monitor déclenchée")
 		if fired > 0 {
-			if len(list) > 5 {
-				list = append(list[:5], fmt.Sprintf("et %d autre(s)", len(list)-5))
+			items := i18n.Strings(list)
+			if len(items) > 5 {
+				items = append(items[:5], i18n.F("et %d autre(s)", len(items)-5))
 			}
-			msg = fmt.Sprintf("%d alerte(s) Azure Monitor déclenchée(s), la plus grave en %s : %s", fired, worst, strings.Join(list, ", "))
+			msg = i18n.F("%d alerte(s) Azure Monitor déclenchée(s), la plus grave en %s : %s", fired, worst, i18n.Join(items, ", "))
 		}
 		if orphans > 0 {
-			msg += fmt.Sprintf(" ; %d alerte(s) sur des ressources supprimées, ignorée(s)", orphans)
+			msg = i18n.F("%s ; %d alerte(s) sur des ressources supprimées, ignorée(s)", msg, orphans)
 		}
 		s.checks = append(s.checks, ovhCheck{"azure.alerts", st, msg, []string{"azure_subscription", sub}})
 	}
-	if len(problems) > 0 {
-		return len(vms), fmt.Errorf("%s", strings.Join(problems, " ; "))
-	}
-	return len(vms), nil
+	return len(vms), i18n.Join(problems, " ; ")
 }

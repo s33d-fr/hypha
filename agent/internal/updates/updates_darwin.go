@@ -4,12 +4,12 @@ package updates
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"os"
 	"os/exec"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // macOS : mises à jour recommandées que softwareupdated garde après sa vérification de fond, lues
@@ -29,7 +29,7 @@ func extract(ctx context.Context, key, format string) ([]byte, error) {
 func collect(ctx context.Context) Result {
 	r := Result{Source: "softwareupdate", RebootUnknown: true}
 	if _, err := os.Stat(suPlist); err != nil {
-		r.Err = fmt.Errorf("préférences de mise à jour illisibles : %w", err)
+		r.Err = i18n.Errorf("préférences de mise à jour illisibles : %w", err)
 		return r
 	}
 	out, err := extract(ctx, "RecommendedUpdates", "json")
@@ -40,7 +40,7 @@ func collect(ctx context.Context) Result {
 			r.Known = true
 			return r
 		}
-		r.Err = errors.New("aucune vérification des mises à jour relevée par macOS")
+		r.Err = i18n.Errorf("aucune vérification des mises à jour relevée par macOS")
 		return r
 	}
 	list, err := parseRecommendedUpdates(out)

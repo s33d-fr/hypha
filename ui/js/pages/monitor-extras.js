@@ -2,7 +2,7 @@
 // prévision), priorité et options (§ 17), éditeur du message (§ 18), catalogue de modèles (§ 19),
 // expression composite.
 import { h, clear, icon, cssVar } from '../dom.js';
-import { t, tn, has } from '../i18n.js';
+import { t, tn, has, getLang } from '../i18n.js';
 import { get, post, asList, isAbort } from '../api.js';
 import { fmtUnit, fmtDuration, isNum } from '../format.js';
 import { field, select, pills, modal, toast, errorMessage, errorState, badgeState, dropdown, menuItem, searchInput, empty } from '../components/ui.js';
@@ -462,7 +462,7 @@ export function openTemplateCatalog(ctx, { onPrefill }) {
       create.disabled = true;
       err.hidden = true;
       try {
-        const r = await post('/monitors/from-template', { template: tp.key, vars: vals });
+        const r = await post('/monitors/from-template', { template: tp.key, vars: vals, lang: getLang() });
         const mon = r && r.monitor ? r.monitor : r;
         if (mon && mon.id !== undefined && mon.id !== null) {
           m.close();
@@ -479,7 +479,7 @@ export function openTemplateCatalog(ctx, { onPrefill }) {
       }
     });
   }
-  get('/monitors/templates', null, { signal: ctx.signal }).then((r) => {
+  get('/monitors/templates', { lang: getLang() }, { signal: ctx.signal }).then((r) => {
     all = asList(r, 'templates').map(normTemplate).filter((x) => x.key);
     if (!all.length) { clear(body); body.appendChild(empty(t('tpl.none_title'), t('tpl.none_text'))); return; }
     drawList();

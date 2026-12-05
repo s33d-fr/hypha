@@ -5,7 +5,7 @@ title: İzleyiciler ve şablonlar
 nav: İzleyiciler
 section: Uyarı ve müdahale
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: HYPHA izleyici türleri (metrik, ana makine, kontrol, günlükler, APM, sentetik, anomali, tahmin, aykırı değer, bileşik, değişim, olay, süreç, hatalar, SLO), eşikleri, seçenekleri ve şablon kataloğu.
 lead: Bir izleyici verileri her dakika değerlendirir ve durum değiştirir. Katalogdaki bir şablondan başlayın, 90'dan fazlası var, ya da canlı önizlemeyle kendiniz yazın.
 ---
@@ -28,7 +28,7 @@ Gruplanmış bir izleyicinin (`by {host}`) grup başına bir durumu vardır. Her
 |---|---|
 | `metric` | bir pencere üzerinde bir metrik sorgusu (ortalama, maks, min, toplam, son değer) |
 | `host` | ajanı belirlenen süredir hiçbir şey göndermeyen bir ana makine |
-| `service_check` | bir kontrolün en kötü yakın durumu (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | bir kontrolün en kötü yakın durumu (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | bir pencere üzerinde bir aramanın satır sayısı, alana veya özniteliğe göre gruplanmış |
 | `apm` | bir hizmetin hata oranı, p95 gecikmesi veya verimi |
 | `synthetic` | bir sentetik testin art arda N başarısızlığı |
@@ -74,7 +74,7 @@ Değişkenler: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}
 | Aile | Örnekler |
 |---|---|
 | Sistem | CPU veya bellek doygun, disk G/Ç beklemesi, disk neredeyse dolu, disk 48 sa içinde dolacak, inode'lar, swap, anormal yük, rapor vermeyen ana makine, yeniden başlatma gerekli |
-| Hizmetler | systemd birimi başarısız, Windows hizmeti durdu, Supervisor programı başarısız |
+| Hizmetler | systemd birimi başarısız, Windows hizmeti durdu, launchd arka plan programı durdu, Supervisor programı başarısız |
 | Güvenlik | süresi dolmak üzere sertifika, bekleyen güvenlik güncellemeleri, SSH kaba kuvvet saldırısı, SSH erişilemiyor, Wazuh arka plan hizmeti durdu, Wazuh ajanlarının bağlantısı kesildi, Suricata sessiz, Suricata'nın düşürdüğü paketler, önem derecesi 1 olan Suricata alarmları |
 | Uygulamalar | HTTP 5xx hataları, p95 gecikmesi, yeni uygulama hatası |
 | Veritabanları, Mesaj kuyrukları, Arama | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

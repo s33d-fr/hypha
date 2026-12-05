@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 from fastapi import APIRouter, Request
 
-from .. import audit, quotas
+from .. import agent_i18n, audit, quotas
 from ..actions import signing
 from ..api.common import ok
 from ..db import copy_rows, fetch_all, fetch_one
@@ -98,6 +98,8 @@ async def intake_synthetics(request: Request):
                  r["details"]) for r in results if r["test_id"] in mine]
         dropped += len(results) - len(rows)
         written, d = await st.copy(conn, "synthetic_results", AB.SYNTHETIC_COLUMNS, rows, 2)
+        await agent_i18n.remember(conn, key.org_id, [(r["error"], r["error_i18n"], agent_i18n.GARDE_SYNTHETIQUE)
+                                                     for r in results if r["test_id"] in mine and r["error"]])
         await st.touch_key(conn, key)
     return accepted(written, dropped + d)
 

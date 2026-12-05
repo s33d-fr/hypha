@@ -2,10 +2,10 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -110,7 +110,7 @@ func (p *PowerDNS) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	if err == nil {
 		want := map[bool]string{true: "recursor", false: "authoritative"}[p.recursor]
 		if server.DaemonType != want {
-			err = fmt.Errorf("serveur %q trouvé à cette adresse, %q attendu", server.DaemonType, want)
+			err = i18n.Errorf("serveur %q trouvé à cette adresse, %q attendu", server.DaemonType, want)
 		}
 	}
 	var items []pdnsItem
@@ -155,16 +155,16 @@ func (p *PowerDNS) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	} else {
 		p.ratio(b, "powerdns.authoritative.packetcache_hit_rate", "packetcache-hit", "packetcache-miss", kv...)
 	}
-	checks := []model.Check{p.okCheck(ts, tags, fmt.Sprintf("PowerDNS %s %s joignable", map[bool]string{true: "Recursor", false: "Authoritative"}[p.recursor], server.Version))}
+	checks := []model.Check{p.okCheck(ts, tags, i18n.F("PowerDNS %s %s joignable", map[bool]string{true: "Recursor", false: "Authoritative"}[p.recursor], server.Version))}
 	// security-status : 1 à jour, 2 mise à jour conseillée, 3 version vulnérable (0 : jamais
 	// interrogé, interrogation coupée ou sans réseau).
 	if security >= 1 {
-		st, msg := model.CheckOK, "version à jour (security-status 1)"
+		st, msg := model.CheckOK, i18n.F("version à jour (security-status 1)")
 		switch {
 		case security >= 3:
-			st, msg = model.CheckCrit, "version vulnérable : mise à jour de sécurité requise (security-status 3)"
+			st, msg = model.CheckCrit, i18n.F("version vulnérable : mise à jour de sécurité requise (security-status 3)")
 		case security >= 2:
-			st, msg = model.CheckWarn, "mise à jour conseillée par PowerDNS (security-status 2)"
+			st, msg = model.CheckWarn, i18n.F("mise à jour conseillée par PowerDNS (security-status 2)")
 		}
 		name := "powerdns.authoritative.security_status"
 		if p.recursor {

@@ -4,7 +4,7 @@ import json
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
 
-from .. import audit
+from .. import agent_i18n, audit, catalogue_i18n
 from ..auth.principal import Principal, member, viewer
 from ..db import fetch_all, fetch_one
 from ..errors import QueryError, bad_request
@@ -21,8 +21,8 @@ EVENT_FIELDS = """e.id, e.ts, e.host_id, h.hostname, e.source, e.event_type AS t
 
 
 @router.get("/events")
-async def list_events(q: str = "", from_: int | None = Query(None, alias="from"), to: int | None = None,
-                      limit: int = Query(500, ge=1, le=2000), p: Principal = Depends(viewer)):
+async def list_events(request: Request, q: str = "", from_: int | None = Query(None, alias="from"),
+                      to: int | None = None, limit: int = Query(500, ge=1, le=2000), p: Principal = Depends(viewer)):
     start, end = time_range(from_, to)
     try:
         frag, qparams = logs_ql.compile_query(q, logs_ql.EventsResolver())
@@ -35,6 +35,7 @@ async def list_events(q: str = "", from_: int | None = Query(None, alias="from")
              WHERE e.org_id = %s AND e.ts >= %s AND e.ts < %s AND {frag}
              ORDER BY e.ts DESC, e.id DESC LIMIT %s
         """, [p.org_id, ms_to_dt(start), ms_to_dt(end)] + qparams + [limit])
+        await agent_i18n.translate(conn, p.org_id, catalogue_i18n.from_request(request), rows, ("title", "text"))
     return ok(rows)
 
 

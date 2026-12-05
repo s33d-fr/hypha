@@ -75,10 +75,10 @@ func TestHAProxyParseAndSeries(t *testing.T) {
 	for _, c := range checks {
 		byBackend[c.Tags["backend"]] = c
 	}
-	if c := byBackend["bk_web"]; c.Name != "haproxy.backend_up" || c.Status != model.CheckOK || c.Message != "1/2 serveurs en service" {
+	if c := byBackend["bk_web"]; c.Name != "haproxy.backend_up" || c.Status != model.CheckOK || c.Message.String() != "1/2 serveurs en service" {
 		t.Errorf("bk_web : %+v", c)
 	}
-	if c := byBackend["bk_db"]; c.Status != model.CheckCrit || c.Message != "0/2 serveurs en service" {
+	if c := byBackend["bk_db"]; c.Status != model.CheckCrit || c.Message.String() != "0/2 serveurs en service" {
 		t.Errorf("bk_db : %+v", c)
 	}
 

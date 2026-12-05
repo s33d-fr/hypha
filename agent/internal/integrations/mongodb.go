@@ -3,7 +3,6 @@ package integrations
 import (
 	"context"
 	"errors"
-	"fmt"
 	"sort"
 	"strings"
 	"time"
@@ -13,6 +12,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -121,7 +121,7 @@ func (m *MongoDB) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if silent, st := m.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "mongodb.can_connect", Status: model.CheckCrit, Message: model.Truncate(err.Error(), 400),
+		return []model.Check{{TS: ts, Name: "mongodb.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err).Truncate(400),
 			Tags: tags(kv...)}}, "erreur : " + model.Truncate(err.Error(), 200)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
@@ -180,22 +180,22 @@ func (m *MongoDB) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	m.prev = cur
 
 	checks := []model.Check{}
-	role := "autonome"
+	role := i18n.F("autonome")
 	var rs bson.M
 	err = admin.RunCommand(ctx, bson.D{{Key: "replSetGetStatus", Value: 1}}).Decode(&rs)
 	var ce mongo.CommandError
 	switch {
 	case err == nil:
 		r := replicaSetState(rs)
-		role = r.role
+		role = r.roleMsg
 		for name, lag := range r.lags {
 			b.Gauge("mongodb.replication.lag", "second", lag, append(append([]string{}, kv...), "member", name)...)
 		}
-		checks = append(checks, model.Check{TS: ts, Name: "mongodb.replication", Status: r.status, Message: r.msg, Tags: tags(kv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "mongodb.replication", Status: r.status, Message: r.message, Tags: tags(kv...)})
 	case errors.As(err, &ce) && (ce.Code == 76 || ce.Code == 94): // pas de jeu de réplicas, ou pas encore initialisé
 	default:
 		checks = append(checks, model.Check{TS: ts, Name: "mongodb.replication", Status: model.CheckUnknown,
-			Message: "état du jeu de réplicas illisible : " + model.Truncate(err.Error(), 200), Tags: tags(kv...)})
+			Message: i18n.F("état du jeu de réplicas illisible : %s", model.Truncate(err.Error(), 200)), Tags: tags(kv...)})
 	}
 	if now.Sub(m.sizeAt) >= mongoSizeEvery {
 		var ld bson.M
@@ -224,20 +224,22 @@ func (m *MongoDB) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	}
 	version, _ := ss["version"].(string)
 	checks = append(checks, model.Check{TS: ts, Name: "mongodb.can_connect", Status: model.CheckOK,
-		Message: fmt.Sprintf("MongoDB %s joignable (%s)", version, role), Tags: tags(kv...)})
+		Message: i18n.F("MongoDB %s joignable (%s)", version, role), Tags: tags(kv...)})
 	return checks, "ok"
 }
 
 type mongoRS struct {
-	role   string
-	status int
-	msg    string
-	lags   map[string]float64
+	role    string   // rôle en français (lu par les tests)
+	roleMsg i18n.Msg // le même, traduisible
+	status  int
+	msg     string   // texte en français (lu par les tests)
+	message i18n.Msg // le même, traduisible
+	lags    map[string]float64
 }
 
 // replicaSetState : rôle du nœud supervisé, membres en panne, retard des secondaires sur le primaire.
 func replicaSetState(rs bson.M) mongoRS {
-	out := mongoRS{role: "membre", status: model.CheckOK, lags: map[string]float64{}}
+	out := mongoRS{roleMsg: i18n.F("membre"), status: model.CheckOK, lags: map[string]float64{}}
 	set, _ := rs["set"].(string)
 	members, _ := rs["members"].(bson.A)
 	var primary time.Time
@@ -265,12 +267,12 @@ func replicaSetState(rs bson.M) mongoRS {
 			primary = mm.optime
 		}
 		if mm.self {
-			out.role = strings.ToLower(mm.state)
+			out.roleMsg = i18n.Raw(strings.ToLower(mm.state))
 			switch mm.state {
 			case "PRIMARY":
-				out.role = "primaire"
+				out.roleMsg = i18n.F("primaire")
 			case "SECONDARY":
-				out.role = "secondaire"
+				out.roleMsg = i18n.F("secondaire")
 			}
 		}
 		list = append(list, mm)
@@ -290,15 +292,16 @@ func replicaSetState(rs bson.M) mongoRS {
 			out.lags[mm.name] = lag
 		}
 	}
-	out.msg = fmt.Sprintf("jeu %s : %d membre(s), ce nœud %s", set, len(list), out.role)
+	out.message = i18n.F("jeu %s : %d membre(s), ce nœud %s", set, len(list), out.roleMsg)
 	switch {
 	case primary.IsZero():
-		out.status, out.msg = model.CheckCrit, out.msg+" ; aucun primaire"
+		out.status, out.message = model.CheckCrit, i18n.F("%s ; aucun primaire", out.message)
 	case len(down) > 0:
-		out.status, out.msg = model.CheckCrit, out.msg+" ; injoignable(s) : "+strings.Join(down, ", ")
+		out.status, out.message = model.CheckCrit, i18n.F("%s ; injoignable(s) : %s", out.message, strings.Join(down, ", "))
 	case len(odd) > 0:
-		out.status, out.msg = model.CheckWarn, out.msg+" ; "+strings.Join(odd, ", ")
+		out.status, out.message = model.CheckWarn, i18n.F("%s ; %s", out.message, strings.Join(odd, ", "))
 	}
+	out.role, out.msg = out.roleMsg.String(), out.message.String()
 	return out
 }
 

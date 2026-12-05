@@ -5,7 +5,7 @@ title: Agent 配置参考
 nav: Agent 配置
 section: 安装 Agent
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: hypha.yaml 和 conf.d 的所有配置项：密钥、服务器、标签、日志、进程、网络、检查、集成、SNMP、操作、更新。
 lead: 一个主文件，在 conf.d 中追加配置，以及一条在重启前检查全部配置的命令。
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

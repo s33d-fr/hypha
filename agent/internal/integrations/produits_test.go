@@ -50,7 +50,7 @@ func TestMemcachedStats(t *testing.T) {
 	for _, s := range b.Series() {
 		got[s.Metric] = s.Points[0].Value
 	}
-	if len(checks) != 1 || checks[0].Message != "Memcached 1.6.40 joignable" || got["memcached.bytes.usage"] != 25 ||
+	if len(checks) != 1 || checks[0].Message.String() != "Memcached 1.6.40 joignable" || got["memcached.bytes.usage"] != 25 ||
 		got["memcached.get.hit_rate"] != 80 || got["memcached.get.hits"] != 80 {
 		t.Fatalf("memcached : %+v %v", checks, got)
 	}
@@ -79,8 +79,8 @@ func TestRabbitMQAlarmsAndQueues(t *testing.T) {
 	b := model.NewSeriesBuilder(0, testTags)
 	checks, st := r.collect(context.Background(), time.Now(), b, testTags)
 	c := byName(checks)
-	if st != "ok" || c["rabbitmq.node"].Status != model.CheckCrit || !strings.Contains(c["rabbitmq.node"].Message, "alarme disque") ||
-		!strings.Contains(c["rabbitmq.can_connect"].Message, "RabbitMQ 4.0.9") {
+	if st != "ok" || c["rabbitmq.node"].Status != model.CheckCrit || !strings.Contains((c["rabbitmq.node"].Message).String(), "alarme disque") ||
+		!strings.Contains((c["rabbitmq.can_connect"].Message).String(), "RabbitMQ 4.0.9") {
 		t.Fatalf("rabbitmq : %q %+v", st, checks)
 	}
 	got := map[string]float64{}
@@ -93,7 +93,7 @@ func TestRabbitMQAlarmsAndQueues(t *testing.T) {
 	// Mauvais mot de passe : 401 dit, sans le mot de passe.
 	r = newRabbitMQ(config.RabbitMQConfig{Enabled: "auto", URL: srv.URL, Username: "hypha", Password: "mauvais"})
 	checks, _ = r.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
-	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message, "401") || strings.Contains(checks[0].Message, "mauvais") {
+	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message.String(), "401") || strings.Contains(checks[0].Message.String(), "mauvais") {
 		t.Fatalf("401 : %+v", checks)
 	}
 }

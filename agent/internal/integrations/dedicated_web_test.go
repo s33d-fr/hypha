@@ -128,7 +128,7 @@ func TestPHPFPMFastCGI(t *testing.T) {
 	if c, ok := checkBy(checks, "php_fpm.can_ping"); !ok || c.Status != model.CheckOK {
 		t.Fatalf("ping : %+v", checks)
 	}
-	if c, ok := checkBy(checks, "php_fpm.can_connect"); !ok || !strings.Contains(c.Message, "pool www") {
+	if c, ok := checkBy(checks, "php_fpm.can_connect"); !ok || !strings.Contains(c.Message.String(), "pool www") {
 		t.Fatalf("can_connect : %+v", checks)
 	}
 	// Page de statut non réglée : pool trouvé mais muet, état « inactif » en mode auto.
@@ -165,7 +165,7 @@ func TestSquidCounters(t *testing.T) {
 	expectValue(t, got, "squid.cachemgr.client_http.hit_rate"+kv, 25)
 	expectValue(t, got, "squid.fd.used"+kv, 12)
 	expectValue(t, got, "squid.clients"+kv, 2)
-	if len(checks) != 1 || checks[0].Message != "Squid 6.13 joignable" {
+	if len(checks) != 1 || checks[0].Message.String() != "Squid 6.13 joignable" {
 		t.Fatalf("contrôle : %+v", checks)
 	}
 }
@@ -242,7 +242,7 @@ func TestSupervisordXMLRPC(t *testing.T) {
 			t.Fatalf("%s : statut %d (%s)", c.Tags["supervisord_process"], c.Status, c.Message)
 		}
 	}
-	if c, ok := checkBy(checks, "supervisord.can_connect"); !ok || !strings.Contains(c.Message, "4.2.5") {
+	if c, ok := checkBy(checks, "supervisord.can_connect"); !ok || !strings.Contains(c.Message.String(), "4.2.5") {
 		t.Fatalf("can_connect : %+v", checks)
 	}
 	expectValue(t, got, "supervisord.process.uptime{supervisord_process=web}", 900)
@@ -280,7 +280,7 @@ func TestClickHouseHTTP(t *testing.T) {
 	c := newClickHouse(config.ServiceProbe{Enabled: "auto", URL: srv.URL, Username: "lecture", Password: "pw"})
 	checks, state, got := run2(t, c)
 	kv := "{instance=" + srv.URL + "}"
-	if state != "ok" || checks[0].Message != "ClickHouse 25.3.2.39 joignable" {
+	if state != "ok" || checks[0].Message.String() != "ClickHouse 25.3.2.39 joignable" {
 		t.Fatalf("%q %+v", state, checks)
 	}
 	expectValue(t, got, "clickhouse.query.active"+kv, 2)
@@ -290,7 +290,7 @@ func TestClickHouseHTTP(t *testing.T) {
 	expectValue(t, got, "clickhouse.part.max_per_partition"+kv, 12)
 	bad := newClickHouse(config.ServiceProbe{Enabled: "true", URL: srv.URL, Username: "autre"})
 	if ch, _ := bad.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags); len(ch) != 1 ||
-		ch[0].Status != model.CheckCrit || !strings.Contains(ch[0].Message, "identifiants refusés") {
+		ch[0].Status != model.CheckCrit || !strings.Contains(ch[0].Message.String(), "identifiants refusés") {
 		t.Fatalf("mauvais compte : %+v", ch)
 	}
 }
@@ -326,7 +326,7 @@ func TestCouchDBStats(t *testing.T) {
 	expectValue(t, got, "couchdb.couchdb.httpd_status_codes{"+kv+",status_class=4xx}", 10)
 	expectValue(t, got, "couchdb.couch_replicator.jobs.crashed{"+kv+"}", 1)
 	expectValue(t, got, "couchdb.active_tasks{"+kv+",task_type=indexer}", 1)
-	if checks[0].Message != "CouchDB 3.4.2 joignable" {
+	if checks[0].Message.String() != "CouchDB 3.4.2 joignable" {
 		t.Fatalf("%+v", checks)
 	}
 	if _, st := newCouchDB(config.ServiceProbe{Enabled: "auto", URL: srv.URL}).collect(context.Background(), time.Now(),
@@ -400,7 +400,7 @@ func TestPowerDNSRecursor(t *testing.T) {
 	// Le serveur faisant autorité visé à l'adresse d'un Recursor : erreur explicite.
 	a := newPowerDNS(config.PowerDNSConfig{Enabled: "true", URL: srv.URL, APIKey: "cle", ServerID: "localhost"}, false)
 	if ch, _ := a.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags); len(ch) != 1 ||
-		ch[0].Name != "powerdns.authoritative.can_connect" || !strings.Contains(ch[0].Message, "recursor") {
+		ch[0].Name != "powerdns.authoritative.can_connect" || !strings.Contains(ch[0].Message.String(), "recursor") {
 		t.Fatalf("mauvais démon : %+v", ch)
 	}
 }
@@ -484,7 +484,7 @@ func TestNexusREST(t *testing.T) {
 	if c, _ := checkBy(checks, "nexus.writable"); c.Status != model.CheckCrit {
 		t.Fatalf("lecture seule : %+v", checks)
 	}
-	if c, _ := checkBy(checks, "nexus.health"); c.Status != model.CheckWarn || !strings.Contains(c.Message, "Default Admin") {
+	if c, _ := checkBy(checks, "nexus.health"); c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "Default Admin") {
 		t.Fatalf("santé : %+v", checks)
 	}
 }
@@ -509,10 +509,10 @@ func TestHarborREST(t *testing.T) {
 	expectValue(t, got, "harbor.disk.usage{"+kv+"}", 75)
 	expectValue(t, got, "harbor.repos.count{"+kv+"}", 7)
 	expectValue(t, got, "harbor.component.healthy{component=registry,"+kv+"}", 0)
-	if c, _ := checkBy(checks, "harbor.status"); c.Status != model.CheckCrit || !strings.Contains(c.Message, "registry") {
+	if c, _ := checkBy(checks, "harbor.status"); c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "registry") {
 		t.Fatalf("%+v", checks)
 	}
-	if c, _ := checkBy(checks, "harbor.can_connect"); c.Message != "Harbor v2.12.2 joignable" {
+	if c, _ := checkBy(checks, "harbor.can_connect"); c.Message.String() != "Harbor v2.12.2 joignable" {
 		t.Fatalf("%+v", checks)
 	}
 }
@@ -532,7 +532,7 @@ func TestFluentdMonitorAgent(t *testing.T) {
 	expectValue(t, got, "fluentd.buffer_queue_length"+kv, 4)
 	expectValue(t, got, "fluentd.buffer_available_buffer_space_ratios"+kv, 87.5)
 	expectValue(t, got, "fluentd.emit_records"+kv, 10)
-	if !strings.Contains(checks[0].Message, "1 sortie(s) en nouvel essai") {
+	if !strings.Contains(checks[0].Message.String(), "1 sortie(s) en nouvel essai") {
 		t.Fatalf("%+v", checks)
 	}
 }
@@ -580,8 +580,8 @@ func TestWazuhAPI(t *testing.T) {
 	expectValue(t, got, "wazuh.analysisd.alerts_written{"+kv+"}", 7)
 	expectValue(t, got, "wazuh.analysisd.event_queue.usage{"+kv+"}", 50)
 	expectValue(t, got, "wazuh.remoted.queue.usage{"+kv+"}", 10)
-	if c, _ := checkBy(checks, "wazuh.manager.daemons"); c.Status != model.CheckCrit || !strings.Contains(c.Message, "wazuh-remoted") ||
-		strings.Contains(c.Message, "maild") {
+	if c, _ := checkBy(checks, "wazuh.manager.daemons"); c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "wazuh-remoted") ||
+		strings.Contains(c.Message.String(), "maild") {
 		t.Fatalf("démons : %+v", checks)
 	}
 }

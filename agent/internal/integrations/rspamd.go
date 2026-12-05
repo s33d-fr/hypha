@@ -3,13 +3,13 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"sort"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -45,10 +45,10 @@ func (r *Rspamd) period() time.Duration { return 60 * time.Second }
 func parseRspamdStat(body []byte) (*rspamdStat, error) {
 	var s rspamdStat
 	if err := json.Unmarshal(body, &s); err != nil {
-		return nil, fmt.Errorf("réponse illisible : %w", err)
+		return nil, i18n.Errorf("réponse illisible : %w", err)
 	}
 	if s.Version == "" && s.Actions == nil {
-		return nil, fmt.Errorf("la page ne ressemble pas à /stat de rspamd")
+		return nil, i18n.Errorf("la page ne ressemble pas à /stat de rspamd")
 	}
 	return &s, nil
 }
@@ -75,7 +75,7 @@ func (r *Rspamd) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := r.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("rspamd", ts, false, err.Error(), tags("url", r.cfg.URL))}, st
+			return []model.Check{canConnect("rspamd", ts, false, i18n.FromErr(err), tags("url", r.cfg.URL))}, st
 		}
 	}
 	r.det.ok()
@@ -103,5 +103,5 @@ func (r *Rspamd) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		}
 	}
 	r.prev = s
-	return []model.Check{canConnect("rspamd", ts, true, "rspamd "+s.Version+" : statistiques lues", tags("url", r.cfg.URL))}, "ok"
+	return []model.Check{canConnect("rspamd", ts, true, i18n.F("rspamd %s : statistiques lues", s.Version), tags("url", r.cfg.URL))}, "ok"
 }

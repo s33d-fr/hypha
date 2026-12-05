@@ -5,7 +5,7 @@ title: Monitore und Vorlagen
 nav: Monitore
 section: Alarmieren und handeln
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: Die Monitor-Typen von HYPHA (Metrik, Host, Prüfung, Logs, APM, Synthetic, Anomalie, Prognose, Ausreißer, zusammengesetzt, Änderung, Ereignis, Prozess, Fehler, SLO), ihre Schwellenwerte, Optionen und der Vorlagenkatalog.
 lead: Ein Monitor wertet Daten jede Minute aus und ändert seinen Zustand. Beginnen Sie mit einer Vorlage aus dem Katalog, es gibt mehr als 90, oder schreiben Sie Ihre eigene mit Live-Vorschau.
 ---
@@ -28,7 +28,7 @@ Ein gruppierter Monitor (`by {host}`) hat pro Gruppe einen Zustand. Jeder Zustan
 |---|---|
 | `metric` | eine Metrikabfrage über ein Zeitfenster (Mittelwert, Maximum, Minimum, Summe, letzter Wert) |
 | `host` | ein Host, dessen Agent seit der eingestellten Frist nichts gesendet hat |
-| `service_check` | der schlechteste jüngste Zustand einer Prüfung (`systemd.unit`, `windows.service`, `tls.cert.expiry` …) |
+| `service_check` | der schlechteste jüngste Zustand einer Prüfung (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry` …) |
 | `log` | die Zeilenzahl einer Suche über ein Zeitfenster, gruppiert nach Feld oder Attribut |
 | `apm` | Fehlerrate, p95-Latenz oder Durchsatz eines Services |
 | `synthetic` | N aufeinanderfolgende Fehlschläge eines Synthetic-Tests |
@@ -74,7 +74,7 @@ Variablen: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Familie | Beispiele |
 |---|---|
 | System | CPU oder Speicher ausgelastet, E/A-Wartezeit der Datenträger, Datenträger fast voll, Datenträger in 48 h voll, Inodes, Swap, ungewöhnliche Last, Host meldet sich nicht, Neustart erforderlich |
-| Dienste | systemd-Unit fehlgeschlagen, Windows-Dienst beendet, Supervisor-Programm fehlgeschlagen |
+| Dienste | systemd-Unit fehlgeschlagen, Windows-Dienst beendet, launchd-Daemon beendet, Supervisor-Programm fehlgeschlagen |
 | Sicherheit | Zertifikat läuft bald ab, ausstehende Sicherheitsupdates, SSH-Brute-Force-Angriff, SSH nicht erreichbar, Wazuh-Daemon gestoppt, Wazuh-Agents getrennt, Suricata stumm, von Suricata verworfene Pakete, Suricata-Alarme mit Schweregrad 1 |
 | Anwendungen | HTTP-5xx-Fehler, p95-Latenz, neuer Anwendungsfehler |
 | Datenbanken, Message Queues, Suche | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

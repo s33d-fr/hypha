@@ -79,7 +79,7 @@ func TestMeasure(t *testing.T) {
 	}
 	c := &Check{cfg: config.PluginCheck{Name: "disque", Tags: map[string]string{"role": "web"}}, o: Options{Tags: tags}}
 	series, check := c.Measure(Result{Status: 1, Output: "DISK WARNING - / 90%|/=900MB;800;950;0;1000\n", Duration: time.Second}, time.Unix(10, 0))
-	if check.Name != "plugin.check" || check.Status != model.CheckWarn || check.Message != "DISK WARNING - / 90%" ||
+	if check.Name != "plugin.check" || check.Status != model.CheckWarn || check.Message.String() != "DISK WARNING - / 90%" ||
 		check.Tags["plugin"] != "disque" || check.Tags["role"] != "web" {
 		t.Fatalf("contrôle : %+v", check)
 	}
@@ -100,7 +100,7 @@ func TestMeasure(t *testing.T) {
 		t.Fatalf("perfdata: false ignoré : %+v", series)
 	}
 	_, check = c.Measure(Result{Status: 3, Err: "greffon x introuvable"}, time.Unix(10, 0))
-	if check.Status != model.CheckUnknown || check.Message != "greffon x introuvable" {
+	if check.Status != model.CheckUnknown || check.Message.String() != "greffon x introuvable" {
 		t.Fatalf("erreur de lancement : %+v", check)
 	}
 }

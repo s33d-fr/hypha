@@ -5,7 +5,7 @@ title: Referenca konfiguracije agenta
 nav: Konfiguracija agenta
 section: Namestitev agenta
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Vsi ključi hypha.yaml in conf.d: ključ, strežnik, oznake, dnevniki, procesi, omrežje, preverjanja, integracije, SNMP, ukrepi, posodobitve."
 lead: Ena glavna datoteka, dodatki v conf.d in ukaz, ki vse preveri pred ponovnim zagonom.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -224,7 +225,7 @@ func (w *windowsDNS) collect(ctx context.Context, now time.Time, b *model.Series
 	zonesOK := perr == nil
 	if !zonesOK {
 		checks = append(checks, model.Check{TS: ts, Name: "windows_dns.zone", Status: model.CheckUnknown,
-			Message: model.Truncate("zones illisibles : "+perr.Error(), 300), Tags: tags()})
+			Message: i18n.F("zones illisibles : %s", perr).Truncate(300), Tags: tags()})
 	} else {
 		sort.Slice(info.Zones, func(i, j int) bool { return info.Zones[i].Name < info.Zones[j].Name })
 		count := 0
@@ -240,20 +241,20 @@ func (w *windowsDNS) collect(ctx context.Context, now time.Time, b *model.Series
 			if z.TransferSuccessAge != nil {
 				b.Gauge("windows_dns.zone.transfer_age", "second", *z.TransferSuccessAge, kv...)
 			}
-			kind := strings.ToLower(z.Type)
+			kind := i18n.Raw(strings.ToLower(z.Type)) // type de zone rendu par PowerShell (primary, secondary…)
 			if z.DS {
-				kind += ", intégrée à l'annuaire"
+				kind = i18n.F("%s, intégrée à l'annuaire", strings.ToLower(z.Type))
 			}
-			st, msg := model.CheckOK, "zone "+kind+" en service"
+			st, msg := model.CheckOK, i18n.F("zone %s en service", kind)
 			switch {
 			case z.Shutdown:
-				st, msg = model.CheckCrit, "zone "+kind+" arrêtée (zone secondaire expirée, ou chargement impossible) : le serveur ne la sert plus"
+				st, msg = model.CheckCrit, i18n.F("zone %s arrêtée (zone secondaire expirée, ou chargement impossible) : le serveur ne la sert plus", kind)
 			case z.Paused:
-				st, msg = model.CheckWarn, "zone "+kind+" suspendue : le serveur ne répond plus pour elle"
+				st, msg = model.CheckWarn, i18n.F("zone %s suspendue : le serveur ne répond plus pour elle", kind)
 			case z.TransferResult != nil && *z.TransferResult != 0:
-				st, msg = model.CheckWarn, fmt.Sprintf("zone %s : dernier transfert depuis le principal en échec (code %d)", kind, *z.TransferResult)
+				st, msg = model.CheckWarn, i18n.F("zone %s : dernier transfert depuis le principal en échec (code %d)", kind, *z.TransferResult)
 			}
-			checks = append(checks, model.Check{TS: ts, Name: "windows_dns.zone", Status: st, Message: z.Name + " : " + msg, Tags: tags(kv...)})
+			checks = append(checks, model.Check{TS: ts, Name: "windows_dns.zone", Status: st, Message: i18n.F("%s : %s", z.Name, msg), Tags: tags(kv...)})
 		}
 		b.Gauge("windows_dns.zones", "count", float64(count))
 	}
@@ -268,25 +269,25 @@ func (w *windowsDNS) collect(ctx context.Context, now time.Time, b *model.Series
 		if state := svc["DNS"].State; strings.HasPrefix(state, "en cours") {
 			// Relance en cours (le service attend l'annuaire au démarrage d'un contrôleur) : avertissement.
 			checks = append(checks, model.Check{TS: ts, Name: "windows_dns.can_connect", Status: model.CheckWarn,
-				Message: "service DNS " + state + " : le serveur ne répond pas encore", Tags: tags()})
+				Message: i18n.F("service DNS %s : le serveur ne répond pas encore", dnsServiceState(state)), Tags: tags()})
 		} else {
-			checks = append(checks, connCheck("windows_dns.can_connect", ts, false, "service DNS "+state+" : le serveur ne répond plus", tags()))
+			checks = append(checks, connCheck("windows_dns.can_connect", ts, false, i18n.F("service DNS %s : le serveur ne répond plus", dnsServiceState(state)), tags()))
 		}
 	case zone == "":
-		msg := "service DNS en marche (aucune zone principale à interroger)"
-		checks = append(checks, connCheck("windows_dns.can_connect", ts, true, msg, tags()))
+		checks = append(checks, connCheck("windows_dns.can_connect", ts, true, i18n.F("service DNS en marche (aucune zone principale à interroger)"), tags()))
 	default:
 		ans, err := w.query(ctx, w.cfg.Address, zone, 3*time.Second)
 		switch {
 		case err != nil:
-			checks = append(checks, connCheck("windows_dns.can_connect", ts, false, model.Truncate(fmt.Sprintf("pas de réponse de %s au SOA de %s : %v", w.cfg.Address, zone, err), 300), tags()))
+			checks = append(checks, connCheck("windows_dns.can_connect", ts, false, i18n.F("pas de réponse de %s au SOA de %s : %v", w.cfg.Address, zone, err).Truncate(300), tags()))
 		case ans.RCode != 0:
-			checks = append(checks, connCheck("windows_dns.can_connect", ts, false, fmt.Sprintf("%s répond %s au SOA de %s", w.cfg.Address, dnsRCodeName(ans.RCode), zone), tags()))
+			checks = append(checks, connCheck("windows_dns.can_connect", ts, false, i18n.F("%s répond %s au SOA de %s", w.cfg.Address, dnsRCodeName(ans.RCode), zone), tags()))
 		default:
 			b.Gauge("windows_dns.response_time", "millisecond", float64(ans.RTT.Microseconds())/1000)
-			msg := fmt.Sprintf("SOA de %s rendu en %.1f ms", zone, float64(ans.RTT.Microseconds())/1000)
+			ms := float64(ans.RTT.Microseconds()) / 1000
+			msg := i18n.F("SOA de %s rendu en %.1f ms", zone, ms)
 			if !ans.Authoritative {
-				msg += " (réponse non autoritaire : la zone n'est pas chargée ?)"
+				msg = i18n.F("SOA de %s rendu en %.1f ms (réponse non autoritaire : la zone n'est pas chargée ?)", zone, ms)
 			}
 			checks = append(checks, connCheck("windows_dns.can_connect", ts, ans.Authoritative, msg, tags()))
 		}
@@ -304,6 +305,23 @@ type dnsAnswer struct {
 	Authoritative bool
 	Answers       int
 	RTT           time.Duration
+}
+
+// dnsServiceState rend l'état du service DNS tel que la sonde Windows le nomme, traduisible.
+func dnsServiceState(state string) i18n.Msg {
+	switch state {
+	case "arrêté":
+		return i18n.F("arrêté")
+	case "en cours de démarrage":
+		return i18n.F("en cours de démarrage")
+	case "en cours d'arrêt":
+		return i18n.F("en cours d'arrêt")
+	case "en pause":
+		return i18n.F("en pause")
+	case "inconnu":
+		return i18n.F("inconnu")
+	}
+	return i18n.Raw(state) // running, état numérique inconnu
 }
 
 func dnsRCodeName(c int) string {
@@ -329,7 +347,7 @@ func dnsPacket(id uint16, zone string) ([]byte, error) {
 	binary.BigEndian.PutUint16(msg[4:], 1) // une question
 	for _, label := range strings.Split(strings.TrimSuffix(zone, "."), ".") {
 		if label == "" || len(label) > 63 {
-			return nil, fmt.Errorf("nom de zone %q invalide", zone)
+			return nil, i18n.Errorf("nom de zone %q invalide", zone)
 		}
 		msg = append(msg, byte(len(label)))
 		msg = append(msg, label...)

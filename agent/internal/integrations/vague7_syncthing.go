@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -66,7 +67,7 @@ func (s *Syncthing) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	}
 	err := s.http.getJSON(ctx, "/rest/noauth/health", &health)
 	if err == nil && health.Status != "OK" {
-		err = fmt.Errorf("/rest/noauth/health : état %q, est-ce bien Syncthing ?", health.Status)
+		err = i18n.Errorf("/rest/noauth/health : état %q, est-ce bien Syncthing ?", health.Status)
 	}
 	if err != nil {
 		return s.fail(ts, tags, err)
@@ -79,7 +80,7 @@ func (s *Syncthing) collect(ctx context.Context, now time.Time, b *model.SeriesB
 		if kerr != nil {
 			reason = kerr.Error()
 		}
-		return []model.Check{s.okCheck(ts, tags, "Syncthing joignable")}, "partiel : " + reason
+		return []model.Check{s.okCheck(ts, tags, i18n.F("Syncthing joignable"))}, "partiel : " + reason
 	}
 	s.http.headers = map[string]string{"X-API-Key": key}
 	var checks []model.Check
@@ -90,7 +91,7 @@ func (s *Syncthing) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	}
 	if err := s.http.getJSON(ctx, "/rest/system/version", &ver); err != nil {
 		// La clé est vérifiée ici : sans elle, rien d'autre ne se lit.
-		checks = append(checks, s.okCheck(ts, tags, "Syncthing joignable"))
+		checks = append(checks, s.okCheck(ts, tags, i18n.F("Syncthing joignable")))
 		return checks, "partiel : " + err.Error()
 	}
 	b.Gauge("syncthing.info", "", 1, append(append([]string{}, kv...), "version", ver.Version)...)
@@ -139,7 +140,7 @@ func (s *Syncthing) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	} else {
 		errs = append(errs, err.Error())
 	}
-	checks = append(checks, s.okCheck(ts, tags, "Syncthing "+ver.Version+" joignable"))
+	checks = append(checks, s.okCheck(ts, tags, i18n.F("Syncthing %s joignable", ver.Version)))
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")
 	}
@@ -219,24 +220,23 @@ func (s *Syncthing) devices(ctx context.Context, now time.Time, ts int64, b *mod
 			}
 		}
 		var st int
-		var msg string
+		var msg i18n.Msg
 		switch {
 		case paused:
 			byState["paused"]++
-			st, msg = model.CheckOK, "appareil "+name+" en pause"
+			st, msg = model.CheckOK, i18n.F("appareil %s en pause", name)
 		case connected:
 			byState["connected"]++
-			st, msg = model.CheckOK, "appareil "+name+" connecté"
+			st, msg = model.CheckOK, i18n.F("appareil %s connecté", name)
 			if c.ClientVersion != "" {
-				msg += " (" + c.ClientVersion + ")"
+				msg = i18n.F("appareil %s connecté (%s)", name, c.ClientVersion)
 			}
 		default:
 			byState["disconnected"]++
-			st, msg = model.CheckWarn, "appareil "+name+" déconnecté"
 			if last != "" {
-				msg += ", vu pour la dernière fois le " + last
+				st, msg = model.CheckWarn, i18n.F("appareil %s déconnecté, vu pour la dernière fois le %s", name, last)
 			} else {
-				msg += ", jamais vu"
+				st, msg = model.CheckWarn, i18n.F("appareil %s déconnecté, jamais vu", name)
 			}
 		}
 		*checks = append(*checks, model.Check{TS: ts, Name: "syncthing.device", Status: st, Message: msg, Tags: tags(dkv...)})
@@ -273,7 +273,7 @@ func (s *Syncthing) folders(ctx context.Context, ts int64, b *model.SeriesBuilde
 		if f.Paused {
 			byState["paused"]++
 			*checks = append(*checks, model.Check{TS: ts, Name: "syncthing.folder", Status: model.CheckOK,
-				Message: "dossier " + label + " en pause", Tags: tags(fkv...)})
+				Message: i18n.F("dossier %s en pause", label), Tags: tags(fkv...)})
 			continue
 		}
 		var st stFolderStatus
@@ -299,16 +299,16 @@ func (s *Syncthing) folders(ctx context.Context, ts int64, b *model.SeriesBuilde
 			completion = round1(100 * st.InSyncBytes / st.GlobalBytes)
 		}
 		b.Gauge("syncthing.folder.completion", "percent", completion, fkv...)
-		cst, msg := model.CheckOK, "dossier "+label+" : "+state
+		cst, msg := model.CheckOK, i18n.F("dossier %s : %s", label, state)
 		switch {
 		case st.State == "error" || st.Error != "":
-			cst, msg = model.CheckCrit, "dossier "+label+" en erreur : "+model.Truncate(st.Error, 300)
+			cst, msg = model.CheckCrit, i18n.F("dossier %s en erreur : %s", label, model.Truncate(st.Error, 300))
 		case st.PullErrors > 0:
-			cst, msg = model.CheckWarn, fmt.Sprintf("dossier %s : %d fichier(s) impossibles à recevoir", label, int(st.PullErrors))
+			cst, msg = model.CheckWarn, i18n.F("dossier %s : %d fichier(s) impossibles à recevoir", label, int(st.PullErrors))
 		case st.WatchError != "":
-			cst, msg = model.CheckWarn, "dossier "+label+" : surveillance des changements en échec ("+model.Truncate(st.WatchError, 200)+")"
+			cst, msg = model.CheckWarn, i18n.F("dossier %s : surveillance des changements en échec (%s)", label, model.Truncate(st.WatchError, 200))
 		case st.NeedFiles > 0:
-			msg = fmt.Sprintf("dossier %s : %s, %d fichier(s) à recevoir", label, state, int(st.NeedFiles))
+			msg = i18n.F("dossier %s : %s, %d fichier(s) à recevoir", label, state, int(st.NeedFiles))
 		}
 		*checks = append(*checks, model.Check{TS: ts, Name: "syncthing.folder", Status: cst, Message: msg, Tags: tags(fkv...)})
 	}

@@ -5,7 +5,7 @@ title: Övervakare och mallar
 nav: Övervakare
 section: Larma och agera
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: "HYPHA:s övervakartyper (mätvärde, värd, kontroll, loggar, APM, syntetisk, anomali, prognos, avvikare, sammansatt, förändring, händelse, process, fel, SLO), deras trösklar, alternativ och mallkatalogen."
 lead: "En övervakare utvärderar data varje minut och ändrar tillstånd. Börja med en mall ur katalogen, det finns över 90, eller skriv din egen med en live-förhandsvisning."
 ---
@@ -28,7 +28,7 @@ En grupperad övervakare (`by {host}`) har ett tillstånd per grupp. Varje tills
 |---|---|
 | `metric` | en mätvärdesfråga över ett fönster (medelvärde, max, min, summa, senaste värde) |
 | `host` | en värd vars agent inte har skickat något under den angivna fördröjningen |
-| `service_check` | det sämsta senaste tillståndet för en kontroll (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | det sämsta senaste tillståndet för en kontroll (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | antalet rader i en sökning över ett fönster, grupperade per fält eller attribut |
 | `apm` | felfrekvens, latens p95 eller genomströmning för en tjänst |
 | `synthetic` | N på varandra följande misslyckanden i ett syntetiskt test |
@@ -74,7 +74,7 @@ Variabler: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Familj | Exempel |
 |---|---|
 | System | cpu eller minne mättat, disk-I/O-väntetid, disk nästan full, disk full inom 48 h, inoder, swap, onormal belastning, värd rapporterar inte, omstart krävs |
-| Tjänster | systemd-enhet misslyckad, Windows-tjänst stoppad, Supervisor-program misslyckat |
+| Tjänster | systemd-enhet misslyckad, Windows-tjänst stoppad, launchd-daemon stoppad, Supervisor-program misslyckat |
 | Säkerhet | certifikat nära utgång, väntande säkerhetsuppdateringar, SSH-brute force-attack, SSH onåbar, Wazuh-daemon stoppad, Wazuh-agenter frånkopplade, Suricata tyst, paket som Suricata kastat, Suricata-larm av allvarlighetsgrad 1 |
 | Applikationer | HTTP 5xx-fel, latens p95, nytt applikationsfel |
 | Databaser, Meddelandeköer, Sök | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

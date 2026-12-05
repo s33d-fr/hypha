@@ -5,7 +5,7 @@ title: Overvåkere og maler
 nav: Overvåkere
 section: Varsle og handle
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: Typene overvåkere i HYPHA (metrikk, vert, kontroll, logger, APM, syntetisk, anomali, prognose, avviker, sammensatt, endring, hendelse, prosess, feil, SLO), terskler, alternativer og malkatalogen.
 lead: En overvåker evaluerer data hvert minutt og endrer tilstand. Start fra en mal i katalogen, det finnes mer enn 90, eller skriv din egen med forhåndsvisning direkte.
 ---
@@ -28,7 +28,7 @@ En gruppert overvåker (`by {host}`) har én tilstand per gruppe. Hver tilstands
 |---|---|
 | `metric` | en metrikkspørring over et vindu (gjennomsnitt, maks, min, sum, siste verdi) |
 | `host` | en vert hvis agent ikke har sendt noe på den fastsatte tiden |
-| `service_check` | den verste nylige tilstanden til en kontroll (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | den verste nylige tilstanden til en kontroll (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | antall linjer i et søk over et vindu, gruppert etter felt eller attributt |
 | `apm` | feilrate, ventetid p95 eller gjennomstrømning for en tjeneste |
 | `synthetic` | N feil på rad i en syntetisk test |
@@ -74,7 +74,7 @@ Variabler: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Familie | Eksempler |
 |---|---|
 | System | CPU eller minne mettet, I/O-venting på disk, disk nesten full, disk full innen 48 t, inoder, swap, unormal last, vert som ikke rapporterer, omstart nødvendig |
-| Tjenester | systemd-enhet feilet, Windows-tjeneste stoppet, Supervisor-program feilet |
+| Tjenester | systemd-enhet feilet, Windows-tjeneste stoppet, launchd-daemon stoppet, Supervisor-program feilet |
 | Sikkerhet | sertifikat nær utløp, ventende sikkerhetsoppdateringer, brute force-angrep mot SSH, SSH utilgjengelig, Wazuh-daemon stoppet, Wazuh-agenter frakoblet, Suricata stille, pakker forkastet av Suricata, Suricata-alarmer med alvorlighet 1 |
 | Applikasjoner | HTTP 5xx-feil, ventetid p95, ny applikasjonsfeil |
 | Databaser, Meldingskøer, Søk | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

@@ -71,15 +71,15 @@ func TestHTTPProbe(t *testing.T) {
 		t.Fatalf("test http : %+v", r)
 	}
 	r = Execute(ctx, Test{Kind: "http", Target: srv.URL + "/absent", Config: cfgOf(t, `{"expect_status":200}`)})
-	if r.OK || !strings.Contains(r.Error, "statut 404 (attendu 200)") {
+	if r.OK || !strings.Contains(r.Error.String(), "statut 404 (attendu 200)") {
 		t.Fatalf("statut inattendu : %+v", r)
 	}
 	r = Execute(ctx, Test{Kind: "http", Target: srv.URL + "/ok", Config: cfgOf(t, `{"assertions":[{"type":"json_path","path":"status","op":"eq","value":"ko"}]}`)})
-	if r.OK || !strings.Contains(r.Error, "assertion json_path status eq ko (obtenu ok)") {
+	if r.OK || !strings.Contains(r.Error.String(), "assertion json_path status eq ko (obtenu ok)") {
 		t.Fatalf("assertion fausse : %+v", r.Error)
 	}
 	r = Execute(ctx, Test{Kind: "http", Target: "http://127.0.0.1:1/", Config: cfgOf(t, `{"timeout_s":2}`)})
-	if r.OK || !strings.Contains(r.Error, "connexion impossible") {
+	if r.OK || !strings.Contains(r.Error.String(), "connexion impossible") {
 		t.Fatalf("port fermé : %+v", r)
 	}
 }
@@ -105,7 +105,7 @@ func TestMultistep(t *testing.T) {
 	cfg["variables"].(map[string]any)["user"] = "intrus"
 	r = Execute(context.Background(), Test{Kind: "multistep", Steps: steps, Config: cfg})
 	sd = r.Details["steps"].([]map[string]any)
-	if r.OK || !strings.HasPrefix(r.Error, "connexion") || sd[1]["skipped"] != true {
+	if r.OK || !strings.HasPrefix(r.Error.String(), "connexion") || sd[1]["skipped"] != true {
 		t.Fatalf("échec de la première étape : %s %+v", r.Error, sd)
 	}
 }
@@ -114,7 +114,7 @@ func TestSSLProbe(t *testing.T) {
 	srv := httptest.NewTLSServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
 	defer srv.Close()
 	r := Execute(context.Background(), Test{Kind: "ssl", Target: strings.TrimPrefix(srv.URL, "https://"), Config: cfgOf(t, `{"timeout_s":5}`)})
-	if r.OK || !strings.Contains(r.Error, "certificat refusé") {
+	if r.OK || !strings.Contains(r.Error.String(), "certificat refusé") {
 		t.Fatalf("certificat auto-signé accepté : %+v", r)
 	}
 	if _, ok := r.Details["ssl_days_left"]; !ok {
@@ -184,11 +184,11 @@ func TestDNSProbe(t *testing.T) {
 		t.Fatalf("dns MX : %+v", r)
 	}
 	r = Execute(ctx, Test{Kind: "dns", Target: "absent.test", Config: map[string]any{"nameserver": ns, "timeout_s": 3.0}})
-	if r.OK || r.Error != "NXDOMAIN : nom inexistant" {
+	if r.OK || r.Error.String() != "NXDOMAIN : nom inexistant" {
 		t.Fatalf("dns NXDOMAIN : %+v", r)
 	}
 	r = Execute(ctx, Test{Kind: "dns", Target: "exemple.test", Config: map[string]any{"nameserver": ns, "record_type": "TXT", "timeout_s": 3.0}})
-	if r.OK || r.Error != "aucun enregistrement TXT" {
+	if r.OK || r.Error.String() != "aucun enregistrement TXT" {
 		t.Fatalf("dns sans réponse : %+v", r)
 	}
 }
@@ -217,7 +217,7 @@ func TestHelpers(t *testing.T) {
 	if ok, _ := compare(200.0, "lt", "300"); !ok {
 		t.Error("comparaison numérique de texte")
 	}
-	if ok, why := compare("abc", "gt", 1.0); ok || why == "" {
+	if ok, why := compare("abc", "gt", 1.0); ok || why.IsZero() {
 		t.Error("comparaison numérique impossible acceptée")
 	}
 	if render("{{a}}-{{ b }}-{{c}}", map[string]string{"a": "1", "b": "2"}) != "1-2-{{c}}" {

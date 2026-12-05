@@ -4,7 +4,7 @@ import logging
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, Response
 
-from .. import quotas
+from .. import agent_i18n, quotas
 from ..auth.csrf import origin_of
 from ..db import fetch_one
 from ..errors import ApiError
@@ -200,6 +200,8 @@ async def intake_checks(request: Request):
         rows, dropped = B.parse_checks(items, window, key.org_id, host_id)
         await quotas.admit_daily(conn, key.org_id, "checks", len(rows), extras.state_of(rt()).usage)
         written, d = await st.copy(conn, "check_runs", B.CHECK_COLUMNS, rows, 2)
+        await agent_i18n.remember(conn, key.org_id, agent_i18n.forms_of(
+            items, rows, B.CHECK_COLUMNS, {"message": "message_i18n"}, agent_i18n.GARDE_CONTROLE))
         route = await tenants.route_for(conn, rt(), key.org_id, agent.hostname) if agent.via else None
         if route:
             n = await tenants.copy_checks(conn, rt(), st, key.org_id, route, agent, items, window)
@@ -221,6 +223,8 @@ async def intake_events(request: Request):
         await quotas.admit_daily(conn, key.org_id, "events", len(rows), usage)
         rows = await extras.mask_columns(conn, rt(), key.org_id, rows, text=_EVENT_TEXT)
         written, d = await st.copy(conn, "events", B.EVENT_COLUMNS, rows, 1)
+        await agent_i18n.remember(conn, key.org_id, agent_i18n.forms_of(
+            items, rows, B.EVENT_COLUMNS, {"title": "title_i18n", "text": "text_i18n"}, agent_i18n.GARDE_EVENEMENT))
         usage.add(key.org_id, events=written)
         await extras.flush_due(conn, rt(), st)
         await st.touch_key(conn, key)

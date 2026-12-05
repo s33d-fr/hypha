@@ -162,14 +162,14 @@ func TestPiHoleOnRealResponses(t *testing.T) {
 	v8Expect(t, series, "pihole.messages", 0)
 	v8Expect(t, series, "pihole.updates_available", 0)
 	c := v8Check(t, checks, "pihole.can_connect", model.CheckOK)
-	if !strings.Contains(c.Message, "core v6.6") || !strings.Contains(c.Message, "FTL v6.9") {
+	if !strings.Contains(c.Message.String(), "core v6.6") || !strings.Contains(c.Message.String(), "FTL v6.9") {
 		t.Errorf("message : %s", c.Message)
 	}
 	v8Check(t, checks, "pihole.blocking", model.CheckOK)
 	// Blocage coupé pour 250 s : avertissement ; la session est réutilisée (aucune nouvelle connexion).
 	blocking = "disabled"
 	checks, _, series = v8Collect(t, p, time.Now().Add(time.Minute))
-	if c := v8Check(t, checks, "pihole.blocking", model.CheckWarn); !strings.Contains(c.Message, "250") {
+	if c := v8Check(t, checks, "pihole.blocking", model.CheckWarn); !strings.Contains(c.Message.String(), "250") {
 		t.Errorf("message : %s", c.Message)
 	}
 	v8Expect(t, series, "pihole.blocking.enabled", 0)
@@ -180,7 +180,7 @@ func TestPiHoleOnRealResponses(t *testing.T) {
 	// Mot de passe refusé : contrôle critique (intention posée).
 	bad := newPiHole(config.PiHoleConfig{Enabled: "auto", URL: srv.URL, Password: "faux"})
 	checks, state, _ = v8Collect(t, bad, time.Now())
-	if c := v8Check(t, checks, "pihole.can_connect", model.CheckCrit); !strings.Contains(c.Message, "mot de passe refusé") {
+	if c := v8Check(t, checks, "pihole.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "mot de passe refusé") {
 		t.Errorf("message : %s (%s)", c.Message, state)
 	}
 }
@@ -221,7 +221,7 @@ func TestAdGuardOnRealResponses(t *testing.T) {
 	v8Expect(t, series, "adguard.filters.oldest_update_age", -1)
 	v8Expect(t, series, "adguard.protection_enabled", 1)
 	v8Check(t, checks, "adguard.protection", model.CheckOK)
-	if c := v8Check(t, checks, "adguard.can_connect", model.CheckOK); !strings.Contains(c.Message, "v1.0.0") {
+	if c := v8Check(t, checks, "adguard.can_connect", model.CheckOK); !strings.Contains(c.Message.String(), "v1.0.0") {
 		t.Errorf("message : %s", c.Message)
 	}
 	// Sans compte en mode auto : absent, aucun appel.
@@ -229,7 +229,7 @@ func TestAdGuardOnRealResponses(t *testing.T) {
 		t.Errorf("sans compte : %q", st)
 	}
 	checks, _, _ = v8Collect(t, newAdGuard(config.AdGuardConfig{Enabled: "true", URL: srv.URL, Username: "hypha", Password: "x"}), time.Now())
-	if c := v8Check(t, checks, "adguard.can_connect", model.CheckCrit); !strings.Contains(c.Message, "401") {
+	if c := v8Check(t, checks, "adguard.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "401") {
 		t.Errorf("message : %s", c.Message)
 	}
 }
@@ -273,7 +273,7 @@ func TestUnboundStats(t *testing.T) {
 	// remote-control coupé : la sortie d'erreur d'unbound-control devient un contrôle critique.
 	os.WriteFile(script, []byte("#!/bin/sh\necho 'error: connect: No such file or directory for /run/unbound.ctl'; exit 1\n"), 0o755)
 	checks, _, _ = v8Collect(t, u, now.Add(62*time.Second))
-	if c := v8Check(t, checks, "unbound.can_connect", model.CheckCrit); !strings.Contains(c.Message, "unbound.ctl") {
+	if c := v8Check(t, checks, "unbound.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "unbound.ctl") {
 		t.Errorf("message : %s", c.Message)
 	}
 }
@@ -419,7 +419,7 @@ func TestMosquittoSys(t *testing.T) {
 	v8Expect(t, series, "mosquitto.heap.current", 833991)
 	v8Expect(t, series, "mosquitto.uptime", 133)
 	v8Expect(t, series, "mosquitto.load.connections.1min", 0.92)
-	if c := v8Check(t, checks, "mosquitto.can_connect", model.CheckOK); !strings.Contains(c.Message, "2.1.4") {
+	if c := v8Check(t, checks, "mosquitto.can_connect", model.CheckOK); !strings.Contains(c.Message.String(), "2.1.4") {
 		t.Errorf("message : %s", c.Message)
 	}
 	m.det.triedAt = time.Time{}
@@ -431,13 +431,13 @@ func TestMosquittoSys(t *testing.T) {
 	// Mauvais compte : CONNACK 5 ; ACL sans $SYS : abonnement refusé.
 	checks, _, _ = v8Collect(t, newMosquitto(config.MosquittoConfig{Enabled: "true", URL: "mqtt://" + addr, Username: "hypha", Password: "x",
 		Timeout: config.Duration(2 * time.Second)}), now)
-	if c := v8Check(t, checks, "mosquitto.can_connect", model.CheckCrit); !strings.Contains(c.Message, "CONNACK 5") {
+	if c := v8Check(t, checks, "mosquitto.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "CONNACK 5") {
 		t.Errorf("message : %s", c.Message)
 	}
 	acl := fakeBroker(t, "hypha", "mdp", 0x80, &published)
 	checks, _, _ = v8Collect(t, newMosquitto(config.MosquittoConfig{Enabled: "true", URL: "mqtt://" + acl, Username: "hypha", Password: "mdp",
 		Timeout: config.Duration(2 * time.Second)}), now)
-	if c := v8Check(t, checks, "mosquitto.can_connect", model.CheckCrit); !strings.Contains(c.Message, "ACL") {
+	if c := v8Check(t, checks, "mosquitto.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "ACL") {
 		t.Errorf("message : %s", c.Message)
 	}
 }
@@ -509,16 +509,16 @@ func TestPBSOnRealResponses(t *testing.T) {
 	v8Expect(t, series, "proxmox_backup.datastore.snapshots", 2, "datastore", "essai")
 	v8Expect(t, series, "proxmox_backup.node.memory.total", 8321568768)
 	v8Check(t, checks, "proxmox_backup.datastore", model.CheckOK, "datastore", "essai")
-	if c := v8Check(t, checks, "proxmox_backup.job", model.CheckCrit, "job_type", "verify", "job_id", "v-essai"); !strings.Contains(c.Message, "verification failed") {
+	if c := v8Check(t, checks, "proxmox_backup.job", model.CheckCrit, "job_type", "verify", "job_id", "v-essai"); !strings.Contains(c.Message.String(), "verification failed") {
 		t.Errorf("message : %s", c.Message)
 	}
 	v8Check(t, checks, "proxmox_backup.job", model.CheckOK, "job_type", "prune", "job_id", "p-essai")
 	v8Check(t, checks, "proxmox_backup.job", model.CheckOK, "job_type", "garbage_collection", "job_id", "essai")
-	if c := v8Check(t, checks, "proxmox_backup.backup", model.CheckCrit, "backup_id", "interrompue"); !strings.Contains(c.Message, "connection error") {
+	if c := v8Check(t, checks, "proxmox_backup.backup", model.CheckCrit, "backup_id", "interrompue"); !strings.Contains(c.Message.String(), "connection error") {
 		t.Errorf("message : %s", c.Message)
 	}
 	v8Check(t, checks, "proxmox_backup.backup", model.CheckOK, "backup_type", "host", "backup_id", "pbs-essai", "datastore", "essai")
-	if c := v8Check(t, checks, "proxmox_backup.can_connect", model.CheckOK); !strings.Contains(c.Message, "4.2.14") {
+	if c := v8Check(t, checks, "proxmox_backup.can_connect", model.CheckOK); !strings.Contains(c.Message.String(), "4.2.14") {
 		t.Errorf("message : %s", c.Message)
 	}
 	if len(posted) != 0 {
@@ -534,7 +534,7 @@ func TestPBSOnRealResponses(t *testing.T) {
 	// Empreinte fausse : refus TLS, contrôle critique.
 	cfg.Fingerprint = strings.Repeat("00", 32)
 	checks, _, _ = v8Collect(t, newPBS(cfg, d), now)
-	if c := v8Check(t, checks, "proxmox_backup.can_connect", model.CheckCrit); !strings.Contains(c.Message, "empreinte") {
+	if c := v8Check(t, checks, "proxmox_backup.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "empreinte") {
 		t.Errorf("message : %s", c.Message)
 	}
 	// Jeton sans droit sur les magasins : liste vide, avertissement explicite.
@@ -542,7 +542,7 @@ func TestPBSOnRealResponses(t *testing.T) {
 	defer empty.Close()
 	cfg.URL, cfg.Fingerprint, cfg.Insecure = empty.URL, "", true
 	checks, _, _ = v8Collect(t, newPBS(cfg, d), now)
-	if c := v8Check(t, checks, "proxmox_backup.can_connect", model.CheckWarn); !strings.Contains(c.Message, "aucun magasin visible") {
+	if c := v8Check(t, checks, "proxmox_backup.can_connect", model.CheckWarn); !strings.Contains(c.Message.String(), "aucun magasin visible") {
 		t.Errorf("message : %s", c.Message)
 	}
 	if s, ns, typ, id := pbsWorkerID(`essai:prod/vm/100`); s != "essai" || ns != "prod" || typ != "vm" || id != "100" {
@@ -583,7 +583,7 @@ func TestBorgListAndCheckpoint(t *testing.T) {
 	v8Expect(t, series, "borg.archives", 1, "repository", "serveur", "site", "lab")
 	v8Expect(t, series, "borg.checkpoints", 1, "repository", "serveur")
 	v8Expect(t, series, "borg.last_archive.age", 600, "repository", "serveur")
-	if c := v8Check(t, checks, "borg.backup", model.CheckWarn, "repository", "serveur"); !strings.Contains(c.Message, "interrompue") {
+	if c := v8Check(t, checks, "borg.backup", model.CheckWarn, "repository", "serveur"); !strings.Contains(c.Message.String(), "interrompue") {
 		t.Errorf("message : %s", c.Message)
 	}
 	v8Check(t, checks, "borg.can_connect", model.CheckOK, "repository", "serveur")
@@ -593,7 +593,7 @@ func TestBorgListAndCheckpoint(t *testing.T) {
 	}
 	b.nextRun = time.Time{}
 	checks, state, _ = v8Collect(t, b, now)
-	if c := v8Check(t, checks, "borg.can_connect", model.CheckCrit); !strings.Contains(c.Message, "is incorrect") || !strings.HasPrefix(state, "erreur") {
+	if c := v8Check(t, checks, "borg.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "is incorrect") || !strings.HasPrefix(state, "erreur") {
 		t.Errorf("message : %s (%s)", c.Message, state)
 	}
 	// Fichier ouvert à tous : refusé avant tout lancement.
@@ -601,7 +601,7 @@ func TestBorgListAndCheckpoint(t *testing.T) {
 		os.Chmod(pass, 0o644)
 		b.nextRun = time.Time{}
 		checks, _, _ = v8Collect(t, b, now)
-		if c := v8Check(t, checks, "borg.can_connect", model.CheckCrit); !strings.Contains(c.Message, "refusé") {
+		if c := v8Check(t, checks, "borg.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "refusé") {
 			t.Errorf("message : %s", c.Message)
 		}
 	}
@@ -644,7 +644,7 @@ func TestResticSnapshots(t *testing.T) {
 	}
 	r.nextRun = time.Time{}
 	checks, _, _ = v8Collect(t, r, now)
-	if c := v8Check(t, checks, "restic.can_connect", model.CheckCrit); !strings.Contains(c.Message, "wrong password") || strings.Contains(c.Message, "message_type") {
+	if c := v8Check(t, checks, "restic.can_connect", model.CheckCrit); !strings.Contains(c.Message.String(), "wrong password") || strings.Contains(c.Message.String(), "message_type") {
 		t.Errorf("message : %s", c.Message)
 	}
 	// Dépôt injoignable : restic réessaie, l'agent l'arrête au délai ; la cause vient des réessais.

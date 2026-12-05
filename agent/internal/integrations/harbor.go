@@ -2,12 +2,12 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"sort"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -48,7 +48,7 @@ func (h *Harbor) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	}
 	err := h.http.getJSON(ctx, "/api/v2.0/health", &health)
 	if err == nil && health.Status == "" {
-		err = fmt.Errorf("/api/v2.0/health : réponse inattendue")
+		err = i18n.Errorf("/api/v2.0/health : réponse inattendue")
 	}
 	if err != nil {
 		return h.fail(ts, tags, err)
@@ -57,24 +57,24 @@ func (h *Harbor) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	kv := h.kvs()
 	var checks []model.Check
 	sort.Slice(health.Components, func(i, j int) bool { return health.Components[i].Name < health.Components[j].Name })
-	var bad []string
+	var bad []string // noms des composants en défaut
 	for _, c := range health.Components {
 		ckv := append(append([]string{}, kv...), "component", c.Name)
 		st, v := model.CheckOK, 1.0
-		msg := c.Name + " : " + c.Status
+		msg := i18n.F("%s : %s", c.Name, c.Status)
 		if c.Status != "healthy" {
 			st, v = model.CheckCrit, 0
 			if c.Error != "" {
-				msg += " (" + model.Truncate(c.Error, 200) + ")"
+				msg = i18n.F("%s (%s)", msg, model.Truncate(c.Error, 200))
 			}
 			bad = append(bad, c.Name)
 		}
 		b.Gauge("harbor.component.healthy", "", v, ckv...)
 		checks = append(checks, model.Check{TS: ts, Name: "harbor.component", Status: st, Message: msg, Tags: tags(ckv...)})
 	}
-	st, msg := model.CheckOK, "tous les composants en bonne santé"
+	st, msg := model.CheckOK, i18n.F("tous les composants en bonne santé")
 	if health.Status != "healthy" {
-		st, msg = model.CheckCrit, "composants en défaut : "+strings.Join(bad, ", ")
+		st, msg = model.CheckCrit, i18n.F("composants en défaut : %s", i18n.Join(i18n.Strings(bad), ", "))
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "harbor.status", Status: st, Message: msg, Tags: tags(kv...)})
 	var info struct {
@@ -128,9 +128,9 @@ func (h *Harbor) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 			errs = append(errs, err.Error())
 		}
 	}
-	msg = "Harbor joignable"
+	msg = i18n.F("Harbor joignable")
 	if version != "" {
-		msg = "Harbor " + version + " joignable"
+		msg = i18n.F("Harbor %s joignable", version)
 	}
 	checks = append(checks, h.okCheck(ts, tags, msg))
 	if len(errs) > 0 {

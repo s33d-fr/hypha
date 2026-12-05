@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /nb/privacy/
 title: Personvernerklæring for HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Hvordan S33D behandler personopplysninger i tjenesten HYPHA: konto- og faktureringsdata, kundenes overvåkingsdata, oppbevaringstider, databehandlere, drift i Frankrike, de registrertes rettigheter."
-lead: HYPHA drives av S33D på egen infrastruktur, i Frankrike. Denne siden forteller hvilke data vi behandler, hvorfor, hvor lenge, med hvem, og hvordan du utøver rettighetene dine. Versjon av 19. november 2026. Denne norske oversettelsen er gitt for å gjøre det enklere; den franske versjonen gjelder foran.
+lead: HYPHA drives av S33D på egen infrastruktur, i Frankrike. Denne siden forteller hvilke data vi behandler, hvorfor, hvor lenge, med hvem, og hvordan du utøver rettighetene dine. Versjon av 4. desember 2026. Denne norske oversettelsen er gitt for å gjøre det enklere; den franske versjonen gjelder foran.
 ---
 
 > Denne oversettelsen er ment som informasjon. Kun den franske versjonen er juridisk bindende.
@@ -27,10 +27,10 @@ Ved egendrift (abonnementet Libre) mottar S33D ingen data: alt blir på kundens 
 
 | Data | Formål | Rettslig grunnlag | Oppbevaring |
 |---|---|---|---|
-| Konto: identifikator, e-postadresse, navn, dato for siste pålogging | opprette og sikre tilgang, knytte til arbeidsområder | oppfyllelse av avtalen | så lenge kontoen finnes; sletting på forespørsel |
-| Arbeidsområder: medlemskap, rolle, invitasjoner | administrere rettigheter i et arbeidsområde | oppfyllelse av avtalen | så lenge arbeidsområdet finnes |
+| Konto: identifikator, e-postadresse, navn, dato for siste pålogging | opprette og sikre tilgang, knytte til arbeidsområder | oppfyllelse av avtalen | så lenge kontoen finnes; sletting på forespørsel, eller innen 25 timer etter at du har slettet S33D-kontoen din |
+| Arbeidsområder: medlemskap, rolle, invitasjoner | administrere rettigheter i et arbeidsområde | oppfyllelse av avtalen | så lenge arbeidsområdet finnes; medlemskapet ditt opphører med kontoen din |
 | Økt: informasjonskapselen `__Host-hypha_session`, IP-adresse og nettleser for økten | holde deg pålogget | oppfyllelse av avtalen | 7 dager |
-| Revisjonslogg: forfatter, handling, objekt, dato, IP-adresse | sikkerhet, bevis for endringer | berettiget interesse | 13 måneder |
+| Revisjonslogg: forfatter, handling, objekt, dato, IP-adresse, nettleser | sikkerhet, bevis for endringer | berettiget interesse | 13 måneder; når du sletter kontoen din, mister oppføringene dine navnet, IP-adressen og nettleseren din |
 | Fakturering: firmanavn, fakturerings-e-post, land, mva.-nummer, abonnement, forbruk, fakturaer | fakturere betalte abonnementer | oppfyllelse av avtalen, rettslig forpliktelse | 10 år for regnskapsdokumenter |
 | Henvendelser til support | besvare forespørsler | oppfyllelse av avtalen, berettiget interesse | 3 år etter siste henvendelse |
 | Tekniske serverlogger: IP-adresse, dato, forespurt side, nettleser | sikkerhet og forsvarlig drift av tjenesten | berettiget interesse, rettslig forpliktelse | 1 år på det meste |
@@ -68,6 +68,8 @@ Visningstiden avhenger av abonnementet; dataene slettes deretter når den regelm
 | Inventar over maskinvare og programvare | siste rapport fra hver vert | siste rapport fra hver vert | når verten eller arbeidsområdet slettes |
 
 Innstillingene i arbeidsområdet (overvåkere, dashbord, kanaler, incidenter) oppbevares så lenge arbeidsområdet finnes. På eierens forespørsel slettes arbeidsområdet og dataene i det uten å vente på disse fristene, med forbehold for faktureringsdokumenter.
+
+Når du sletter S33D-kontoen din, sletter HYPHA under normale forhold innen 25 timer kontoen din og hvert arbeidsområde der du var det eneste medlemmet, med dataene. Et delt arbeidsområde blir værende hos de andre medlemmene: var du eneste eier, blir administratoren som har vært med lengst, eier; API-nøklene du har opprettet, slettes, og adressen din erstattes med en nøytral merknad i incidentene og revisjonsloggen. Varslingskanalene forblir slik arbeidsområdet har satt dem opp. Faktureringsbilag oppbevares i 10 år, uten firmanavn, faktura-e-post eller MVA-nummer.
 
 ## 4. Mottakere og databehandlere
 

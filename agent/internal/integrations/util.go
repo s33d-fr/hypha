@@ -3,7 +3,6 @@ package integrations
 import (
 	"bytes"
 	"context"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -13,6 +12,8 @@ import (
 	"runtime"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // findTool cherche un outil dans le PATH, puis dans les dossiers d'administration (le PATH
@@ -47,15 +48,15 @@ func runTool(ctx context.Context, timeout time.Duration, path string, args ...st
 	err := cmd.Run()
 	if err != nil {
 		msg := strings.TrimSpace(stderr.String())
-		if ctx.Err() != nil {
-			msg = "délai dépassé"
-		}
 		if i := strings.IndexByte(msg, '\n'); i > 0 {
 			msg = msg[:i]
 		}
-		if msg != "" {
+		switch {
+		case ctx.Err() != nil:
+			err = i18n.Errorf("%s : délai dépassé", filepath.Base(path))
+		case msg != "":
 			err = fmt.Errorf("%s : %s", filepath.Base(path), msg)
-		} else {
+		default:
 			err = fmt.Errorf("%s : %w", filepath.Base(path), err)
 		}
 	}
@@ -97,7 +98,7 @@ func httpGet(ctx context.Context, client *http.Client, url string) ([]byte, erro
 	return io.ReadAll(io.LimitReader(resp.Body, 16<<20))
 }
 
-var errNoData = errors.New("aucune donnée")
+var errNoData = i18n.Errorf("aucune donnée")
 
 // cache garde le dernier relevé d'une intégration chère (lu toutes les refresh, rendu à
 // chaque passage).

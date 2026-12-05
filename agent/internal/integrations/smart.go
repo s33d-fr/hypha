@@ -3,12 +3,12 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"path/filepath"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -27,11 +27,11 @@ type smartScan struct {
 }
 
 type smartDisk struct {
-	device                         string
-	passed                         *bool
-	temp, realloc, hours, wear     float64
-	hasTemp, hasRealloc, hasHours  bool
-	hasWear, standby               bool
+	device                        string
+	passed                        *bool
+	temp, realloc, hours, wear    float64
+	hasTemp, hasRealloc, hasHours bool
+	hasWear, standby              bool
 }
 
 func newSMART(cfg config.IntegrationToggle) *SMART {
@@ -169,7 +169,7 @@ func (s *SMART) scan(ctx context.Context, tool string) (smartScan, error) {
 		res.disks = append(res.disks, disk)
 	}
 	if len(res.disks) == 0 {
-		return res, fmt.Errorf("aucun disque ne publie de données SMART")
+		return res, i18n.Errorf("aucun disque ne publie de données SMART")
 	}
 	return res, nil
 }
@@ -188,7 +188,7 @@ func (s *SMART) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 		if silent, st := s.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("smart", model.Ms(now), false, err.Error(), tags())}, st
+			return []model.Check{canConnect("smart", model.Ms(now), false, i18n.FromErr(err), tags())}, st
 		}
 	}
 	s.det.ok()
@@ -217,7 +217,7 @@ func (s *SMART) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 			b.Gauge("smart.wear_level", "percent", d.wear, "device", d.device)
 		}
 	}
-	return []model.Check{canConnect("smart", model.Ms(now), true, fmt.Sprintf("%d disque(s) lus", len(res.disks)), tags())}, "ok"
+	return []model.Check{canConnect("smart", model.Ms(now), true, i18n.F("%d disque(s) lus", len(res.disks)), tags())}, "ok"
 }
 
 func b2f(v bool) float64 {

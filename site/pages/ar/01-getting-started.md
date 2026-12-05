@@ -40,7 +40,7 @@ curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_you
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-التفاصيل لكل نظام: [Linux](/ar/docs/agent-linux/)، [Windows](/ar/docs/agent-windows/)، [Docker](/ar/docs/agent-docker/)، [Kubernetes](/ar/docs/kubernetes/).
+التفاصيل لكل نظام: [Linux](/ar/docs/agent-linux/)، [Windows](/ar/docs/agent-windows/)، [macOS](/ar/docs/agent-macos/)، [Docker](/ar/docs/agent-docker/)، [Kubernetes](/ar/docs/kubernetes/).
 
 ## 3. رؤية بياناتك
 

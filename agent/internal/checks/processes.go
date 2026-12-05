@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -96,13 +97,13 @@ func (w *procWatch) run(ctx context.Context, now time.Time, tags model.TagFunc) 
 		if n < lo || (hi >= 0 && n > hi) {
 			st = model.CheckCrit
 		}
-		want := fmt.Sprintf("au moins %d", lo)
+		msg := i18n.F("%d processus %s (attendu : au moins %d)", n, c.Name, lo)
 		if hi >= 0 {
-			want = fmt.Sprintf("entre %d et %d", lo, hi)
+			msg = i18n.F("%d processus %s (attendu : entre %d et %d)", n, c.Name, lo, hi)
 		}
 		b.Gauge("process.count", "count", float64(n), "process", c.Name)
 		out = append(out, model.Check{TS: ts, Name: "process.up", Status: st,
-			Message: fmt.Sprintf("%d processus %s (attendu : %s)", n, c.Name, want), Tags: tags("process", c.Name)})
+			Message: msg, Tags: tags("process", c.Name)})
 	}
 	return b.Series(), out, nil
 }

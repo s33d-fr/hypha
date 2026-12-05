@@ -3,7 +3,6 @@ package integrations
 import (
 	"bufio"
 	"context"
-	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -14,6 +13,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -110,7 +110,7 @@ func parseOpenVPNStatus(text string) ([]vpnClient, error) {
 		}
 	}
 	if !known {
-		return nil, fmt.Errorf("fichier de statut OpenVPN non reconnu")
+		return nil, i18n.Errorf("fichier de statut OpenVPN non reconnu")
 	}
 	return out, nil
 }
@@ -171,13 +171,13 @@ func (o *OpenVPN) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			}
 		}
 		if err != nil {
-			checks = append(checks, canConnect("openvpn", ts, false, err.Error(), tags("instance", inst)))
+			checks = append(checks, canConnect("openvpn", ts, false, i18n.FromErr(err), tags("instance", inst)))
 			state = "partiel : " + err.Error()
 			continue
 		}
 		fi, _ := os.Stat(f)
 		if fi != nil && now.Sub(fi.ModTime()) > 10*time.Minute {
-			msg := fmt.Sprintf("fichier de statut figé depuis %s : OpenVPN arrêté ?", now.Sub(fi.ModTime()).Round(time.Minute))
+			msg := i18n.F("fichier de statut figé depuis %s : OpenVPN arrêté ?", now.Sub(fi.ModTime()).Round(time.Minute))
 			checks = append(checks, canConnect("openvpn", ts, false, msg, tags("instance", inst)))
 			continue
 		}
@@ -196,9 +196,9 @@ func (o *OpenVPN) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 				}
 			}
 		}
-		msg := fmt.Sprintf("%d client(s) connecté(s)", len(clients))
+		msg := i18n.F("%d client(s) connecté(s)", len(clients))
 		if clientMode {
-			msg = "tunnel client, statut à jour"
+			msg = i18n.F("tunnel client, statut à jour")
 		}
 		checks = append(checks, canConnect("openvpn", ts, true, msg, tags("instance", inst)))
 	}
@@ -289,7 +289,7 @@ func (f *Fail2ban) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 		if silent, st := f.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("fail2ban", ts, false, err.Error(), tags())}, st
+			return []model.Check{canConnect("fail2ban", ts, false, i18n.FromErr(err), tags())}, st
 		}
 	}
 	f.det.ok()
@@ -297,5 +297,5 @@ func (f *Fail2ban) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 		b.Gauge("fail2ban.banned", "count", float64(jails[j].banned), "jail", j)
 		b.Gauge("fail2ban.failed", "count", float64(jails[j].failed), "jail", j)
 	}
-	return []model.Check{canConnect("fail2ban", ts, true, fmt.Sprintf("%d prison(s)", len(jails)), tags())}, "ok"
+	return []model.Check{canConnect("fail2ban", ts, true, i18n.F("%d prison(s)", len(jails)), tags())}, "ok"
 }

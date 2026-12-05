@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -42,7 +43,7 @@ type Check struct {
 	cfg  config.PluginCheck
 	o    Options
 	sem  chan struct{}
-	deny string // motif de refus calculé au démarrage (conf modifiable par un autre compte)
+	deny i18n.Msg // motif de refus calculé au démarrage (conf modifiable par un autre compte)
 
 	mu    sync.Mutex
 	state string
@@ -56,9 +57,9 @@ type Manager struct {
 // New prépare les greffons ; si un fichier de conf qui en déclare n'est pas sûr, aucun de ses
 // greffons ne sera lancé (état d'erreur et contrôle UNKNOWN qui le disent).
 func New(cfgs []config.PluginCheck, o Options) *Manager {
-	deny := ""
+	var deny i18n.Msg
 	for _, f := range o.ConfigFiles {
-		if why := unsafeConfig(f); why != "" {
+		if why := unsafeConfig(f); !why.IsZero() {
 			deny = why
 			break
 		}
@@ -100,7 +101,7 @@ func Resolve(name string) (string, error) {
 		return name, nil
 	}
 	if runtime.GOOS == "windows" || strings.ContainsAny(name, `/\`) {
-		return "", fmt.Errorf("%s : chemin absolu attendu", name)
+		return "", i18n.Errorf("%s : chemin absolu attendu", name)
 	}
 	for _, d := range config.PluginDirs {
 		p := filepath.Join(d, name)
@@ -108,7 +109,7 @@ func Resolve(name string) (string, error) {
 			return p, nil
 		}
 	}
-	return "", fmt.Errorf("greffon %s introuvable : indiquer son chemin absolu", name)
+	return "", i18n.Errorf("greffon %s introuvable : indiquer son chemin absolu", name)
 }
 
 // limited garde le début d'une sortie et compte le reste.
@@ -131,7 +132,22 @@ type Result struct {
 	Output   string
 	Stderr   string
 	Duration time.Duration
-	Err      string // le greffon n'a pas pu tourner (introuvable, refusé, délai)
+	Err      string   // le greffon n'a pas pu tourner (introuvable, refusé, délai)
+	Cause    i18n.Msg // Err sous forme traduisible
+	Dropped  int      // octets de sortie jetés au-delà de la limite
+}
+
+// failure : le greffon n'a pas tourné.
+func failure(status int, cause i18n.Msg) Result {
+	return Result{Status: status, Err: cause.String(), Cause: cause}
+}
+
+// reason : la raison de l'échec en texte traduisible ; un Result sans Cause n'a que son Err.
+func (r Result) reason() i18n.Msg {
+	if !r.Cause.IsZero() {
+		return r.Cause
+	}
+	return i18n.Raw(r.Err)
 }
 
 func (c *Check) env() []string {
@@ -153,15 +169,15 @@ func (c *Check) env() []string {
 
 // Exec lance le greffon une fois.
 func (c *Check) Exec(ctx context.Context) Result {
-	if c.deny != "" {
-		return Result{Status: model.CheckUnknown, Err: c.deny}
+	if !c.deny.IsZero() {
+		return failure(model.CheckUnknown, c.deny)
 	}
 	exe, err := Resolve(c.cfg.Command[0])
 	if err != nil {
-		return Result{Status: model.CheckUnknown, Err: err.Error()}
+		return failure(model.CheckUnknown, i18n.FromErr(err))
 	}
-	if why := unsafeExecutable(exe); why != "" {
-		return Result{Status: model.CheckUnknown, Err: why}
+	if why := unsafeExecutable(exe); !why.IsZero() {
+		return failure(model.CheckUnknown, why)
 	}
 	ctx, cancel := context.WithTimeout(ctx, c.cfg.Timeout.D())
 	defer cancel()
@@ -169,7 +185,7 @@ func (c *Check) Exec(ctx context.Context) Result {
 	cmd.Env = c.env()
 	cmd.Dir = os.TempDir()
 	if err := prepareCmd(cmd, c.cfg.User); err != nil {
-		return Result{Status: model.CheckUnknown, Err: err.Error()}
+		return failure(model.CheckUnknown, i18n.FromErr(err))
 	}
 	cmd.WaitDelay = 2 * time.Second
 	stdout, stderr := &limited{max: maxStdout}, &limited{max: maxStderr}
@@ -181,7 +197,7 @@ func (c *Check) Exec(ctx context.Context) Result {
 	var ee *exec.ExitError
 	switch {
 	case ctx.Err() == context.DeadlineExceeded:
-		r.Status, r.Err = model.CheckCrit, fmt.Sprintf("délai de %s dépassé : greffon arrêté", c.cfg.Timeout.D())
+		r = r.with(failure(model.CheckCrit, i18n.F("délai de %s dépassé : greffon arrêté", c.cfg.Timeout.D())))
 	case err == nil:
 		r.Status = model.CheckOK
 	case errors.As(err, &ee) && ee.ExitCode() >= 0:
@@ -192,11 +208,15 @@ func (c *Check) Exec(ctx context.Context) Result {
 			r.Status = model.CheckUnknown // code hors convention (0 à 3) : UNKNOWN
 		}
 	default:
-		r.Status, r.Err = model.CheckUnknown, err.Error()
+		r = r.with(failure(model.CheckUnknown, i18n.FromErr(err)))
 	}
-	if stdout.dropped > 0 {
-		r.Output += fmt.Sprintf("\n[sortie coupée : %d octets de plus]", stdout.dropped)
-	}
+	r.Dropped = stdout.dropped
+	return r
+}
+
+// with reprend le statut et la raison d'un échec en gardant la sortie déjà lue.
+func (r Result) with(f Result) Result {
+	r.Status, r.Err, r.Cause = f.Status, f.Err, f.Cause
 	return r
 }
 
@@ -206,22 +226,29 @@ var spaceRe = regexp.MustCompile(`\s+`)
 func (c *Check) Measure(r Result, now time.Time) ([]model.Series, model.Check) {
 	ts := model.Ms(now)
 	text, long, perf := SplitOutput(r.Output)
-	msg := text
+	msg := i18n.Raw(text) // sortie du greffon
 	switch {
 	case r.Err != "":
-		msg = r.Err
+		msg = r.reason()
 		if text != "" {
-			msg += " ; " + text
+			msg = i18n.Join([]i18n.Msg{msg, i18n.Raw(text)}, " ; ")
 		}
-	case msg == "" && strings.TrimSpace(r.Stderr) != "":
-		msg = "(aucune sortie) " + strings.TrimSpace(r.Stderr)
-	case msg == "":
-		msg = "(aucune sortie)"
+	case msg.String() == "" && strings.TrimSpace(r.Stderr) != "":
+		msg = i18n.F("(aucune sortie) %s", strings.TrimSpace(r.Stderr))
+	case msg.String() == "":
+		msg = i18n.F("(aucune sortie)")
 	}
+	var more []i18n.Msg
 	if long != "" {
-		msg += "\n" + long
+		more = append(more, i18n.Raw(long))
 	}
-	check := model.Check{TS: ts, Name: "plugin.check", Status: r.Status, Message: model.Truncate(msg, maxMessage), Tags: c.tags()}
+	if r.Dropped > 0 {
+		more = append(more, i18n.F("[sortie coupée : %d octets de plus]", r.Dropped))
+	}
+	if len(more) > 0 {
+		msg = i18n.Join(append([]i18n.Msg{msg}, more...), "\n")
+	}
+	check := model.Check{TS: ts, Name: "plugin.check", Status: r.Status, Message: msg.Truncate(maxMessage), Tags: c.tags()}
 	var series []model.Series
 	add := func(name, unit string, v float64, kv ...string) {
 		series = append(series, model.Series{Metric: name, Type: model.TypeGauge, Unit: unit, Tags: c.tags(kv...),
@@ -303,10 +330,10 @@ func (c *Check) run(ctx context.Context) {
 func (m *Manager) Run(ctx context.Context) {
 	var wg sync.WaitGroup
 	for _, c := range m.list {
-		if c.deny != "" {
-			c.setState("erreur : " + c.deny)
+		if !c.deny.IsZero() {
+			c.setState("erreur : " + c.deny.String())
 			if c.o.Log != nil {
-				c.o.Log.Warn("greffon refusé", "greffon", c.cfg.Name, "motif", c.deny)
+				c.o.Log.Warn("greffon refusé", "greffon", c.cfg.Name, "motif", c.deny.String())
 			}
 		} else {
 			c.setState("ok")

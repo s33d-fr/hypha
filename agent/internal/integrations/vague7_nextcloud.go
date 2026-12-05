@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -95,7 +96,7 @@ func (n *Nextcloud) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	}
 	err := n.http.getJSON(ctx, "/status.php", &status)
 	if err == nil && status.Installed == nil {
-		err = fmt.Errorf("/status.php : réponse sans « installed », est-ce bien Nextcloud ?")
+		err = i18n.Errorf("/status.php : réponse sans « installed », est-ce bien Nextcloud ?")
 	}
 	if err != nil {
 		return n.fail(ts, tags, err)
@@ -111,14 +112,14 @@ func (n *Nextcloud) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	if product == "" {
 		product = "Nextcloud"
 	}
-	st, msg := model.CheckOK, product+" "+status.VersionString+" en service"
+	st, msg := model.CheckOK, i18n.F("%s %s en service", product, status.VersionString)
 	switch {
 	case !*status.Installed:
-		st, msg = model.CheckCrit, product+" n'est pas installé (assistant d'installation en attente)"
+		st, msg = model.CheckCrit, i18n.F("%s n'est pas installé (assistant d'installation en attente)", product)
 	case status.Maintenance:
-		st, msg = model.CheckCrit, product+" en mode maintenance (occ maintenance:mode --off pour le lever)"
+		st, msg = model.CheckCrit, i18n.F("%s en mode maintenance (occ maintenance:mode --off pour le lever)", product)
 	case status.NeedsDBUpgrade:
-		st, msg = model.CheckCrit, product+" attend la mise à niveau de sa base (occ upgrade)"
+		st, msg = model.CheckCrit, i18n.F("%s attend la mise à niveau de sa base (occ upgrade)", product)
 	}
 	checks := []model.Check{{TS: ts, Name: "nextcloud.status", Status: st, Message: msg, Tags: tags(kv...)}}
 	var errs []string
@@ -135,7 +136,7 @@ func (n *Nextcloud) collect(ctx context.Context, now time.Time, b *model.SeriesB
 			errs = append(errs, err.Error())
 		}
 	}
-	checks = append(checks, n.okCheck(ts, tags, product+" joignable"))
+	checks = append(checks, n.okCheck(ts, tags, i18n.F("%s joignable", product)))
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")
 	}

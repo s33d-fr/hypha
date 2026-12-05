@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Body, Depends, Request
 
-from .. import audit
+from .. import audit, catalogue_i18n
 from ..auth.principal import Principal, admin, member, viewer
 from ..db import fetch_all, fetch_one
 from ..errors import QueryError, bad_request, not_found
@@ -247,17 +247,22 @@ async def import_dashboard(request: Request, data: dict = Body(...), p: Principa
 # Catalogue des tableaux prêts (0.5.0) : routes fixes avant /dashboards/{dashboard_id}.
 
 @router.get("/dashboards/catalogue")
-async def dashboard_catalogue(p: Principal = Depends(viewer)):
-    return ok(CAT.catalogue())
+async def dashboard_catalogue(request: Request, lang: str | None = None, p: Principal = Depends(viewer)):
+    lg = catalogue_i18n.from_request(request, lang if lang and len(lang) <= 20 else None)
+    return ok([catalogue_i18n.board_summary(b, lg) for b in CAT.catalogue()])
 
 
 @router.post("/dashboards/catalogue/{catalogue_id}")
-async def install_from_catalogue(catalogue_id: str, request: Request, p: Principal = Depends(member)):
+async def install_from_catalogue(catalogue_id: str, request: Request, data: dict | None = Body(None),
+                                 p: Principal = Depends(member)):
     """Installe un tableau du catalogue : il devient un tableau ordinaire de l'espace (modifiable,
-    clonable, exportable) ; installer deux fois donne deux tableaux."""
+    clonable, exportable) ; installer deux fois donne deux tableaux. Titres dans la langue demandée
+    (`lang` du corps, sinon celle du navigateur)."""
     src = CAT.get(catalogue_id)
     if src is None:
         raise not_found("tableau du catalogue introuvable")
+    lang = (data or {}).get("lang")
+    src = catalogue_i18n.board(src, catalogue_i18n.from_request(request, lang if isinstance(lang, str) else None))
     d = _validated(copy.deepcopy({k: src[k] for k in EXPORT_KEYS if k in src}))
     async with rt().db.writer() as conn:
         row = await _insert(conn, p.org_id, p.user_id, d)

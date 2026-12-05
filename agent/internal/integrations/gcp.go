@@ -10,7 +10,6 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"encoding/pem"
-	"fmt"
 	"io"
 	"net/http"
 	"net/url"
@@ -21,6 +20,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -42,19 +42,19 @@ type gcpKey struct {
 func gcpAssertion(k gcpKey, scope string, now time.Time) (string, error) {
 	block, _ := pem.Decode([]byte(k.PrivateKey))
 	if block == nil {
-		return "", fmt.Errorf("clé privée du compte de service illisible")
+		return "", i18n.Errorf("clé privée du compte de service illisible")
 	}
 	parsed, err := x509.ParsePKCS8PrivateKey(block.Bytes)
 	if err != nil {
 		if rk, err2 := x509.ParsePKCS1PrivateKey(block.Bytes); err2 == nil {
 			parsed = rk
 		} else {
-			return "", fmt.Errorf("clé privée du compte de service illisible : %v", err)
+			return "", i18n.Errorf("clé privée du compte de service illisible : %v", err)
 		}
 	}
 	key, ok := parsed.(*rsa.PrivateKey)
 	if !ok {
-		return "", fmt.Errorf("clé privée du compte de service : RSA attendue")
+		return "", i18n.Errorf("clé privée du compte de service : RSA attendue")
 	}
 	enc := base64.RawURLEncoding
 	head := enc.EncodeToString([]byte(`{"alg":"RS256","typ":"JWT"}`))
@@ -82,11 +82,11 @@ func newGCP(cfg config.GCPConfig, d Deps) *cloudConn {
 		}
 		raw, err := os.ReadFile(cfg.CredentialsFile)
 		if err != nil {
-			return "", fmt.Errorf("clé du compte de service illisible : %s", cfg.CredentialsFile)
+			return "", i18n.Errorf("clé du compte de service illisible : %s", cfg.CredentialsFile)
 		}
 		var k gcpKey
 		if err := json.Unmarshal(raw, &k); err != nil || k.Email == "" || k.PrivateKey == "" {
-			return "", fmt.Errorf("clé du compte de service invalide : %s", cfg.CredentialsFile)
+			return "", i18n.Errorf("clé du compte de service invalide : %s", cfg.CredentialsFile)
 		}
 		k.TokenURI = firstNonEmpty(cfg.TokenEndpoint, k.TokenURI, "https://oauth2.googleapis.com/token")
 		jwt, err := gcpAssertion(k, "https://www.googleapis.com/auth/compute.readonly", time.Now())
@@ -112,7 +112,7 @@ func newGCP(cfg config.GCPConfig, d Deps) *cloudConn {
 		}
 		_ = json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&r)
 		if resp.StatusCode != http.StatusOK || r.Token == "" {
-			return "", fmt.Errorf("jeton refusé (HTTP %d %s) %s", resp.StatusCode, r.Error, model.Truncate(r.Desc, 200))
+			return "", i18n.Errorf("jeton refusé (HTTP %d %s) %s", resp.StatusCode, r.Error, model.Truncate(r.Desc, 200))
 		}
 		tok, exp = r.Token, time.Now().Add(time.Duration(r.Expires)*time.Second)
 		return tok, nil
@@ -124,8 +124,8 @@ func newGCP(cfg config.GCPConfig, d Deps) *cloudConn {
 		var s vsSnapshot
 		t, err := token(ctx)
 		if err != nil {
-			s.errs = append(s.errs, err.Error())
-			s.checks = append(s.checks, ovhCheck{"gcp.can_connect", model.CheckCrit, err.Error(), nil})
+			s.fail("", err)
+			s.checks = append(s.checks, ovhCheck{"gcp.can_connect", model.CheckCrit, i18n.FromErr(err), nil})
 			s.at, s.took = time.Now(), time.Since(start)
 			return s
 		}
@@ -135,12 +135,12 @@ func newGCP(cfg config.GCPConfig, d Deps) *cloudConn {
 			n, err := gcpProject(ctx, client, api, hdr, p, cfg.Tags, &s)
 			total += n
 			if err != nil {
-				s.errs = append(s.errs, p+" : "+err.Error())
+				s.fail(p, err)
 			}
 		}
-		conn := ovhCheck{"gcp.can_connect", model.CheckOK, fmt.Sprintf("%d instance(s) dans %d projet(s)", total, len(cfg.Projects)), nil}
+		conn := ovhCheck{"gcp.can_connect", model.CheckOK, i18n.F("%d instance(s) dans %d projet(s)", total, len(cfg.Projects)), nil}
 		if len(s.errs) > 0 {
-			conn.status, conn.msg = model.CheckWarn, conn.msg+" ; lecture partielle : "+model.Truncate(strings.Join(s.errs, " ; "), 300)
+			conn.status, conn.msg = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.msg, s.failures(300))
 			if len(s.errs) == len(cfg.Projects) {
 				conn.status = model.CheckCrit
 			}
@@ -230,16 +230,16 @@ func gcpProject(ctx context.Context, client *http.Client, api string, hdr map[st
 			r.bootTime = t.UnixMilli()
 		}
 		kv := []string{"gcp_project", project, "gcp_instance", in.Name}
-		st, msg := model.CheckOK, fmt.Sprintf("%s (%s, %s) : %s", in.Name, mt, zone, in.Status)
+		st, msg := model.CheckOK, i18n.F("%s (%s, %s) : %s", in.Name, mt, zone, in.Status)
 		switch in.Status {
 		case "REPAIRING":
-			st, msg = model.CheckCrit, msg+", Google répare l'hôte de l'instance"
+			st, msg = model.CheckCrit, i18n.F("%s, Google répare l'hôte de l'instance", msg)
 		case "RUNNING", "TERMINATED", "STOPPED", "SUSPENDED", "PROVISIONING", "STAGING", "STOPPING", "SUSPENDING":
 		default:
 			st = model.CheckWarn
 		}
 		if in.Scheduling.Preemptible {
-			msg += " (préemptible)"
+			msg = i18n.F("%s (préemptible)", msg)
 		}
 		r.checks = append(r.checks, ovhCheck{"gcp.instance.status", st, msg, kv})
 		s.resources = append(s.resources, r)

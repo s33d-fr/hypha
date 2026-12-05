@@ -5,7 +5,7 @@ title: Monitory i szablony
 nav: Monitory
 section: Alerty i działania
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Typy monitorów HYPHA (metryka, host, kontrola, logi, APM, syntetyczny, anomalia, prognoza, outlier, złożony, zmiana, zdarzenie, proces, błędy, SLO), ich progi, opcje i katalog szablonów."
 lead: Monitor co minutę ocenia dane i zmienia stan. Zacznij od szablonu z katalogu, jest ich ponad 90, albo napisz własny z podglądem na żywo.
 ---
@@ -28,7 +28,7 @@ Monitor pogrupowany (`by {host}`) ma jeden stan na grupę. Każda zmiana stanu j
 |---|---|
 | `metric` | zapytanie o metrykę w oknie (średnia, maks., min., suma, ostatnia wartość) |
 | `host` | host, którego agent nic nie wysłał przez ustalony czas |
-| `service_check` | najgorszy niedawny stan kontroli (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | najgorszy niedawny stan kontroli (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | liczbę wierszy wyszukiwania w oknie, pogrupowaną według pola lub atrybutu |
 | `apm` | odsetek błędów, opóźnienie p95 lub przepustowość usługi |
 | `synthetic` | N kolejnych niepowodzeń testu syntetycznego |
@@ -74,7 +74,7 @@ Zmienne: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `{{
 | Rodzina | Przykłady |
 |---|---|
 | System | CPU lub pamięć nasycone, oczekiwanie I/O dysku, dysk prawie pełny, zapełnienie dysku w ciągu 48 h, inody, swap, nietypowe obciążenie, host nie raportuje, wymagany restart |
-| Usługi | jednostka systemd w błędzie, usługa Windows zatrzymana, program Supervisor w błędzie |
+| Usługi | jednostka systemd w błędzie, usługa Windows zatrzymana, demon launchd zatrzymany, program Supervisor w błędzie |
 | Bezpieczeństwo | certyfikat bliski wygaśnięcia, oczekujące aktualizacje bezpieczeństwa, atak brute-force na SSH, SSH nieosiągalny, demon Wazuh zatrzymany, agenci Wazuh rozłączeni, Suricata milczy, pakiety odrzucone przez Suricatę, alerty Suricata o ważności 1 |
 | Aplikacje | błędy HTTP 5xx, opóźnienie p95, nowy błąd aplikacji |
 | Bazy danych, Kolejki wiadomości, Wyszukiwanie | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

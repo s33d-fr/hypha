@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // errICMPUnavailable : l'écho ICMP est impossible sur cet hôte ; le test est ignoré (motif
@@ -19,14 +21,14 @@ func probeICMP(ctx context.Context, target string, cfg map[string]any) Result {
 	count = min(max(count, 1), 10)
 	host, _, err := splitHostPort(target, 0)
 	if err != nil {
-		return Result{Error: "écho ICMP impossible : " + err.Error()}
+		return Result{Error: i18n.F("écho ICMP impossible : %s", errMsg(err))}
 	}
 	addr, dnsMS, err := resolveFirst(ctx, host)
 	if err != nil {
-		return Result{Error: err.Error()}
+		return Result{Error: errMsg(err)}
 	}
 	if err := checkAddr(ctx, addr); err != nil {
-		return Result{Error: err.Error()}
+		return Result{Error: errMsg(err)}
 	}
 	ip := net.ParseIP(addr)
 	rtts, err := ping(ctx, ip, count, timeout)
@@ -34,12 +36,12 @@ func probeICMP(ctx context.Context, target string, cfg map[string]any) Result {
 		return Result{Skip: err.Error()}
 	}
 	if err != nil {
-		return Result{Error: "écho ICMP impossible : " + err.Error()}
+		return Result{Error: i18n.F("écho ICMP impossible : %s", errMsg(err))}
 	}
 	details := map[string]any{"dns_ms": dnsMS, "address": addr, "packets_sent": count, "packets_received": len(rtts),
 		"packet_loss_pct": round1(100 * float64(count-len(rtts)) / float64(count))}
 	if len(rtts) == 0 {
-		return Result{Error: "aucune réponse à l'écho ICMP", Details: details}
+		return Result{Error: i18n.F("aucune réponse à l'écho ICMP"), Details: details}
 	}
 	lo, hi, sum := rtts[0], rtts[0], 0.0
 	for _, r := range rtts {

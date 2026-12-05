@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -49,7 +50,7 @@ func (im *Immich) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	}
 	err := im.http.getJSON(ctx, "/api/server/ping", &ping)
 	if err == nil && ping.Res != "pong" {
-		err = fmt.Errorf("/api/server/ping : réponse %q, est-ce bien Immich ?", ping.Res)
+		err = i18n.Errorf("/api/server/ping : réponse %q, est-ce bien Immich ?", ping.Res)
 	}
 	if err != nil {
 		return im.fail(ts, tags, err)
@@ -76,7 +77,7 @@ func (im *Immich) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		im.http.headers = map[string]string{"x-api-key": key}
 		errs = append(errs, im.withKey(ctx, ts, b, tags, kv, &checks)...)
 	}
-	checks = append(checks, im.okCheck(ts, tags, "Immich joignable"))
+	checks = append(checks, im.okCheck(ts, tags, i18n.F("Immich joignable")))
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")
 	}
@@ -154,7 +155,8 @@ func (im *Immich) withKey(ctx context.Context, ts int64, b *model.SeriesBuilder,
 		names = append(names, q)
 	}
 	sort.Strings(names)
-	var paused, failed []string
+	var paused []string
+	var failed []i18n.Msg
 	for _, q := range names {
 		j := jobs[q]
 		qkv := append(append([]string{}, kv...), "queue", snakeCamel(q))
@@ -166,20 +168,20 @@ func (im *Immich) withKey(ctx context.Context, ts int64, b *model.SeriesBuilder,
 			paused = append(paused, snakeCamel(q))
 		}
 		if j.Counts["failed"] > 0 {
-			failed = append(failed, fmt.Sprintf("%s (%d)", snakeCamel(q), int(j.Counts["failed"])))
+			failed = append(failed, i18n.F("%s (%d)", snakeCamel(q), int(j.Counts["failed"])))
 		}
 	}
-	st, msg := model.CheckOK, fmt.Sprintf("%d files de tâches, aucune en pause ni en échec", len(names))
+	st, msg := model.CheckOK, i18n.F("%d files de tâches, aucune en pause ni en échec", len(names))
 	switch {
 	case len(paused) > 0:
-		st, msg = model.CheckWarn, "files en pause : "+strings.Join(paused, ", ")
+		st, msg = model.CheckWarn, i18n.F("files en pause : %s", i18n.Join(i18n.Strings(paused), ", "))
 		if len(failed) > 0 {
-			msg += " ; tâches en échec : " + strings.Join(failed, ", ")
+			msg = i18n.F("%s ; tâches en échec : %s", msg, i18n.Join(failed, ", "))
 		}
 	case len(failed) > 0:
-		st, msg = model.CheckWarn, "tâches en échec : "+strings.Join(failed, ", ")
+		st, msg = model.CheckWarn, i18n.F("tâches en échec : %s", i18n.Join(failed, ", "))
 	}
-	*checks = append(*checks, model.Check{TS: ts, Name: "immich.queues", Status: st, Message: model.Truncate(msg, 500), Tags: tags(kv...)})
+	*checks = append(*checks, model.Check{TS: ts, Name: "immich.queues", Status: st, Message: msg.Truncate(500), Tags: tags(kv...)})
 	return errs
 }
 

@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -145,21 +146,21 @@ func alertFor(active string) string {
 // unitStatus : active → OK ; en transition → WARN ; failed → CRIT ; inactive → CRIT pour
 // une unité suivie (elle devrait tourner), sauf tâche ponctuelle (oneshot) terminée sans
 // erreur ; unité inconnue → UNKNOWN.
-func unitStatus(p unitProps, monitored bool) (int, string) {
+func unitStatus(p unitProps, monitored bool) (int, i18n.Msg) {
 	if p.LoadState == "not-found" {
-		return model.CheckUnknown, "unité introuvable"
+		return model.CheckUnknown, i18n.F("unité introuvable")
 	}
-	msg := fmt.Sprintf("%s (%s)", p.ActiveState, p.SubState)
+	msg := i18n.Raw(fmt.Sprintf("%s (%s)", p.ActiveState, p.SubState)) // états systemd
 	switch p.ActiveState {
 	case "active":
 		return model.CheckOK, msg
 	case "activating", "deactivating", "reloading", "refreshing":
 		return model.CheckWarn, msg
 	case "failed":
-		return model.CheckCrit, fmt.Sprintf("failed (Result: %s)", p.Result)
+		return model.CheckCrit, i18n.Raw(fmt.Sprintf("failed (Result: %s)", p.Result))
 	case "inactive":
 		if p.Type == "oneshot" && (p.Result == "success" || p.Result == "") {
-			return model.CheckOK, msg + ", tâche ponctuelle terminée"
+			return model.CheckOK, i18n.F("%s (%s), tâche ponctuelle terminée", p.ActiveState, p.SubState)
 		}
 		if !monitored {
 			return model.CheckOK, msg // ancienne unité en échec, arrêtée proprement depuis

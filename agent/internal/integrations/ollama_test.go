@@ -60,7 +60,7 @@ func TestOllamaModelsAndLoaded(t *testing.T) {
 	now := time.Date(2024, 6, 4, 21, 30, 0, 0, time.UTC) // 8 min 31 s avant l'échéance de mistral
 	checks, st := o.collect(context.Background(), now, b, testTags)
 	if st != "ok" || len(checks) != 1 || checks[0].Status != model.CheckOK ||
-		!strings.Contains(checks[0].Message, "Ollama 0.5.1 joignable : 2 modèle(s) installé(s), 1 chargé(s)") {
+		!strings.Contains(checks[0].Message.String(), "Ollama 0.5.1 joignable : 2 modèle(s) installé(s), 1 chargé(s)") {
 		t.Fatalf("contrôle : %q %+v", st, checks)
 	}
 	got := index(b.Series())
@@ -134,7 +134,7 @@ func TestOllamaAbsentAndDown(t *testing.T) {
 	srv.Close()
 	c, st := o.collect(context.Background(), now.Add(time.Minute), model.NewSeriesBuilder(0, testTags), testTags)
 	if len(c) != 1 || c[0].Status != model.CheckCrit || c[0].Name != "ollama.can_connect" || !strings.HasPrefix(st, "erreur") ||
-		strings.Contains(c[0].Message, "http://") {
+		strings.Contains(c[0].Message.String(), "http://") {
 		t.Fatalf("arrêté : %q %+v", st, c)
 	}
 }
@@ -174,7 +174,7 @@ func TestOllamaRealCapture(t *testing.T) {
 	b := model.NewSeriesBuilder(0, testTags)
 	now := time.Date(2026, 11, 20, 3, 1, 0, 0, time.UTC)
 	checks, st := o.collect(context.Background(), now, b, testTags)
-	if st != "ok" || !strings.Contains(checks[0].Message, "Ollama 0.40.16 joignable : 1 modèle(s) installé(s), 1 chargé(s)") {
+	if st != "ok" || !strings.Contains(checks[0].Message.String(), "Ollama 0.40.16 joignable : 1 modèle(s) installé(s), 1 chargé(s)") {
 		t.Fatalf("%q %+v", st, checks)
 	}
 	got := index(b.Series())

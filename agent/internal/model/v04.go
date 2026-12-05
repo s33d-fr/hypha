@@ -1,5 +1,7 @@
 package model
 
+import "encoding/json"
+
 // Corps de la 0.4.0 (docs/CONTRAT-04.md).
 
 // Inventory : corps de /api/v1/intake/inventory (§ 15), hors objet agent et ts.
@@ -87,14 +89,15 @@ type Package struct {
 
 // SyntheticResult : un résultat de /api/v1/intake/synthetics (§ 29).
 type SyntheticResult struct {
-	TestID     int64          `json:"test_id"`
-	TS         int64          `json:"ts"`
-	OK         bool           `json:"ok"`
-	StatusCode *int           `json:"status_code"`
-	LatencyMS  *float64       `json:"latency_ms"`
-	Error      *string        `json:"error"`
-	Details    map[string]any `json:"details"`
-	Location   string         `json:"location"`
+	TestID     int64           `json:"test_id"`
+	TS         int64           `json:"ts"`
+	OK         bool            `json:"ok"`
+	StatusCode *int            `json:"status_code"`
+	LatencyMS  *float64        `json:"latency_ms"`
+	Error      *string         `json:"error"`
+	ErrorI18n  json.RawMessage `json:"error_i18n,omitempty"`
+	Details    map[string]any  `json:"details"`
+	Location   string          `json:"location"`
 }
 
 // DBMQuery : une requête de /api/v1/intake/dbm (§ 30), écarts depuis l'échantillon précédent.

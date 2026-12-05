@@ -2,11 +2,11 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -140,7 +140,7 @@ func (c *Couchbase) collect(ctx context.Context, now time.Time, b *model.SeriesB
 				b.Gauge(metric, "", v, nkv...)
 			}
 		}
-		st, msg := model.CheckOK, fmt.Sprintf("nœud %s : %s, %s", n.Hostname, n.Status, n.ClusterMembership)
+		st, msg := model.CheckOK, i18n.F("nœud %s : %s, %s", n.Hostname, n.Status, n.ClusterMembership)
 		switch {
 		case n.ClusterMembership != "active" && n.ClusterMembership != "inactiveAdded":
 			st = model.CheckCrit
@@ -178,7 +178,7 @@ func (c *Couchbase) collect(ctx context.Context, now time.Time, b *model.SeriesB
 			b.Gauge("couchbase.by_bucket.ram_quota", "byte", bk.Quota.RAM, bkv...)
 		}
 	}
-	msg := fmt.Sprintf("Couchbase %s joignable (%d nœud(s), %g actif(s))", version, len(pool.Nodes), active)
+	msg := i18n.F("Couchbase %s joignable (%d nœud(s), %g actif(s))", version, len(pool.Nodes), active)
 	checks = append(checks, model.Check{TS: ts, Name: "couchbase.can_connect", Status: model.CheckOK, Message: msg, Tags: tags(kv...)})
 	return checks, "ok"
 }

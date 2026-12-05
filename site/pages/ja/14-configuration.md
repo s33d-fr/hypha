@@ -5,7 +5,7 @@ title: エージェント設定リファレンス
 nav: エージェントの設定
 section: エージェントのインストール
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: "hypha.yaml と conf.d のすべてのキーを説明します。キー、サーバー、タグ、ログ、プロセス、ネットワーク、チェック、インテグレーション、SNMP、アクション、更新です。"
 lead: 1 つのメインファイルと conf.d の追加ファイル、そして再起動の前にすべてを検証するコマンドがあります。
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

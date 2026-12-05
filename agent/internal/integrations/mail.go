@@ -14,6 +14,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -134,7 +135,7 @@ func (p *Postfix) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if silent, st := p.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("postfix", ts, false, err.Error(), tags())}, st
+			return []model.Check{canConnect("postfix", ts, false, i18n.FromErr(err), tags())}, st
 		}
 	}
 	p.det.ok()
@@ -147,17 +148,17 @@ func (p *Postfix) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		b.Add("postfix.delivery.deferred", model.TypeCount, "count", float64(p.defd.Swap(0)))
 		b.Add("postfix.delivery.bounced", model.TypeCount, "count", float64(p.bnc.Swap(0)))
 	}
-	return []model.Check{canConnect("postfix", ts, true, "files d'attente lues", tags())}, "ok"
+	return []model.Check{canConnect("postfix", ts, true, i18n.F("files d'attente lues"), tags())}, "ok"
 }
 
 // ── Dovecot : doveadm stats dump (2.3 et 2.2) et doveadm who ────────────────────────────
 
 type Dovecot struct {
-	cfg        config.IntegrationToggle
-	det        detector
-	prevOK     int64
-	prevFail   int64
-	havePrev   bool
+	cfg      config.IntegrationToggle
+	det      detector
+	prevOK   int64
+	prevFail int64
+	havePrev bool
 }
 
 func newDovecot(cfg config.IntegrationToggle) *Dovecot {
@@ -264,7 +265,7 @@ func (d *Dovecot) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if silent, st := d.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("dovecot", ts, false, err.Error(), tags())}, st
+			return []model.Check{canConnect("dovecot", ts, false, i18n.FromErr(err), tags())}, st
 		}
 	}
 	d.det.ok()
@@ -281,5 +282,5 @@ func (d *Dovecot) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		b.Add("dovecot.auth.failures", model.TypeCount, "count", float64(failN-d.prevFail))
 	}
 	d.prevOK, d.prevFail, d.havePrev = okN, failN, true
-	return []model.Check{canConnect("dovecot", ts, true, "statistiques lues", tags())}, "ok"
+	return []model.Check{canConnect("dovecot", ts, true, i18n.F("statistiques lues"), tags())}, "ok"
 }

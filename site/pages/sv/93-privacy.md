@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /sv/privacy/
 title: HYPHA:s integritetspolicy
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Hur S33D behandlar personuppgifter i tjänsten HYPHA: konto- och faktureringsdata, kunders övervakningsdata, lagringstider, biträden, hosting i Frankrike, de registrerades rättigheter."
-lead: HYPHA hostas av S33D på den egna infrastrukturen, i Frankrike. Den här sidan anger vilka data vi behandlar, varför, hur länge, med vem och hur du utövar dina rättigheter. Version från den 19 november 2026. Denna svenska översättning tillhandahålls för information; den franska versionen har företräde.
+lead: HYPHA hostas av S33D på den egna infrastrukturen, i Frankrike. Den här sidan anger vilka data vi behandlar, varför, hur länge, med vem och hur du utövar dina rättigheter. Version från den 4 december 2026. Denna svenska översättning tillhandahålls för information; den franska versionen har företräde.
 ---
 
 > Denna översättning är avsedd som information. Endast den franska versionen är juridiskt bindande.
@@ -27,10 +27,10 @@ Vid egen drift (planen Libre) tar S33D inte emot några data: allt stannar på k
 
 | Data | Ändamål | Rättslig grund | Lagringstid |
 |---|---|---|---|
-| Konto: identifierare, e-postadress, namn, datum för senaste inloggning | skapa och säkra åtkomst, koppla till miljöer | fullgörande av avtal | så länge kontot finns; radering på begäran |
-| Miljöer: medlemskap, roll, inbjudningar | hantera rättigheter inom en miljö | fullgörande av avtal | så länge miljön finns |
+| Konto: identifierare, e-postadress, namn, datum för senaste inloggning | skapa och säkra åtkomst, koppla till miljöer | fullgörande av avtal | så länge kontot finns; radering på begäran, eller inom 25 timmar efter att du raderat ditt S33D-konto |
+| Miljöer: medlemskap, roll, inbjudningar | hantera rättigheter inom en miljö | fullgörande av avtal | så länge miljön finns; ditt medlemskap upphör med ditt konto |
 | Session: cookien `__Host-hypha_session`, IP-adress och webbläsare för sessionen | hålla dig inloggad | fullgörande av avtal | 7 dagar |
-| Granskningslogg: upphovsperson, åtgärd, objekt, datum, IP-adress | säkerhet, bevis för ändringar | berättigat intresse | 13 månader |
+| Granskningslogg: upphovsperson, åtgärd, objekt, datum, IP-adress, webbläsare | säkerhet, bevis för ändringar | berättigat intresse | 13 månader; när du raderar ditt konto förlorar dina poster ditt namn, din IP-adress och din webbläsare |
 | Fakturering: företagsnamn, e-postadress för fakturor, land, momsnummer, prenumeration, användning, fakturor | fakturera betalda planer | fullgörande av avtal, rättslig förpliktelse | 10 år för bokföringshandlingar |
 | Kontakter med supporten | besvara förfrågningar | fullgörande av avtal, berättigat intresse | 3 år efter den senaste kontakten |
 | Tekniska serverloggar: IP-adress, datum, begärd sida, webbläsare | säkerhet och tjänstens korrekta funktion | berättigat intresse, rättslig förpliktelse | högst 1 år |
@@ -68,6 +68,8 @@ Visningstiden beror på planen; data raderas sedan när den regelbundna rensning
 | Hårdvaru- och mjukvaruinventering | senaste rapporten för varje värd | senaste rapporten för varje värd | när värden eller miljön tas bort |
 
 Miljöns inställningar (övervakare, instrumentpaneler, kanaler, incidenter) sparas så länge miljön finns. På ägarens begäran raderas miljön och dess data utan att vänta på dessa tidsfrister, med förbehåll för faktureringshandlingar.
+
+När du raderar ditt S33D-konto raderar HYPHA under normala förhållanden inom 25 timmar ditt konto och varje miljö där du var den enda medlemmen, med dess data. En delad miljö stannar hos de andra medlemmarna: om du var dess enda ägare blir den administratör som funnits längst ägare; API-nycklarna du skapat raderas och din adress ersätts med en neutral markering i incidenterna och granskningsloggen. Aviseringskanalerna förblir som miljön har ställt in dem. Faktureringsunderlag sparas i 10 år, utan företagsnamn, faktura-e-post eller momsregistreringsnummer.
 
 ## 4. Mottagare och biträden
 

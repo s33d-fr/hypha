@@ -40,7 +40,7 @@ V Windows, v PowerShellu, zagnanem kot skrbnik:
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-Podrobnosti po sistemih: [Linux](/sl/docs/agent-linux/), [Windows](/sl/docs/agent-windows/), [Docker](/sl/docs/agent-docker/), [Kubernetes](/sl/docs/kubernetes/).
+Podrobnosti po sistemih: [Linux](/sl/docs/agent-linux/), [Windows](/sl/docs/agent-windows/), [macOS](/sl/docs/agent-macos/), [Docker](/sl/docs/agent-docker/), [Kubernetes](/sl/docs/kubernetes/).
 
 ## 3. Oglejte si svoje podatke
 

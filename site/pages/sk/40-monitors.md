@@ -5,7 +5,7 @@ title: Monitory a šablóny
 nav: Monitory
 section: Výstrahy a akcie
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Typy monitorov HYPHA (metrika, hostiteľ, kontrola, záznamy, APM, syntetický test, anomálie, predpoveď, odľahlá hodnota, zložený, zmena, udalosť, proces, chyby, SLO), ich prahové hodnoty, voľby a katalóg šablón."
 lead: Monitor vyhodnocuje údaje každú minútu a mení stav. Začnite šablónou z katalógu, je ich viac ako 90, alebo napíšte vlastnú so živým náhľadom.
 ---
@@ -28,7 +28,7 @@ Zoskupený monitor (`by {host}`) má jeden stav na skupinu. Každá zmena stavu 
 |---|---|
 | `metric` | dopyt na metriku v okne (priemer, maximum, minimum, súčet, posledná hodnota) |
 | `host` | hostiteľ, ktorého agent nič neposlal po stanovenú dobu |
-| `service_check` | najhorší nedávny stav kontroly (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | najhorší nedávny stav kontroly (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | počet riadkov vyhľadávania v okne, zoskupený podľa poľa alebo atribútu |
 | `apm` | miera chýb, latencia p95 alebo priepustnosť služby |
 | `synthetic` | N po sebe idúcich zlyhaní syntetického testu |
@@ -74,7 +74,7 @@ Premenné: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Rodina | Príklady |
 |---|---|
 | Systém | CPU alebo pamäť nasýtená, čakanie na V/V disku, disk takmer plný, disk plný do 48 h, inody, swap, abnormálna záťaž, hostiteľ nehlási, vyžadovaný reštart |
-| Služby | zlyhala jednotka systemd, zastavená služba Windows, zlyhal program Supervisoru |
+| Služby | zlyhala jednotka systemd, zastavená služba Windows, zastavený démon launchd, zlyhal program Supervisoru |
 | Zabezpečenie | certifikát pred vypršaním, čakajúce bezpečnostné aktualizácie, útok hrubou silou na SSH, SSH nedostupné, zastavený démon Wazuh, odpojení agenti Wazuh, mlčiaca Suricata, pakety zahodené Suricatou, výstrahy Suricaty so závažnosťou 1 |
 | Aplikácie | chyby HTTP 5xx, latencia p95, nová chyba aplikácie |
 | Databázy, Fronty správ, Vyhľadávanie | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

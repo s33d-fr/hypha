@@ -62,11 +62,11 @@ func TestProbeSMTP(t *testing.T) {
 		t.Fatalf("capacités : %v", caps)
 	}
 	r = probeMail(context.Background(), "smtp", addr, map[string]any{"tls": "starttls"})
-	if r.OK || !strings.Contains(r.Error, "STARTTLS non proposé") {
+	if r.OK || !strings.Contains(r.Error.String(), "STARTTLS non proposé") {
 		t.Fatalf("STARTTLS absent non signalé : %+v", r)
 	}
 	r = probeSSL(context.Background(), addr, map[string]any{"starttls": "smtp"})
-	if r.OK || !strings.Contains(r.Error, "STARTTLS non proposé") {
+	if r.OK || !strings.Contains(r.Error.String(), "STARTTLS non proposé") {
 		t.Fatalf("ssl + starttls : %+v", r)
 	}
 }

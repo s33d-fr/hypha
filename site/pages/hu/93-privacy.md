@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /hu/privacy/
 title: A HYPHA adatvédelmi tájékoztatója
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Hogyan kezeli az S33D a személyes adatokat a HYPHA szolgáltatásban: fiók- és számlázási adatok, az ügyfelek megfigyelési adatai, megőrzési idők, adatfeldolgozók, franciaországi üzemeltetés, az érintettek jogai."
-lead: "A HYPHA-t az S33D a saját infrastruktúráján üzemelteti, Franciaországban. Ez az oldal megmondja, milyen adatokat kezelünk, miért, mennyi ideig, kikkel, és hogyan gyakorolhatod a jogaidat. A 2026. november 19-i változat. Ez a magyar fordítás tájékoztató jellegű; a francia változat az irányadó."
+lead: "A HYPHA-t az S33D a saját infrastruktúráján üzemelteti, Franciaországban. Ez az oldal megmondja, milyen adatokat kezelünk, miért, mennyi ideig, kikkel, és hogyan gyakorolhatod a jogaidat. A 2026. december 4-i változat. Ez a magyar fordítás tájékoztató jellegű; a francia változat az irányadó."
 ---
 > Ez a fordítás tájékoztató jellegű. Kizárólag a francia változat az irányadó.
 
@@ -26,10 +26,10 @@ Saját üzemeltetésnél (Libre csomag) az S33D semmilyen adatot nem kap: minden
 
 | Adatok | Cél | Jogalap | Megőrzés |
 |---|---|---|---|
-| Fiók: azonosító, e-mail-cím, név, az utolsó bejelentkezés dátuma | a hozzáférés létrehozása és védelme, összekapcsolás a munkaterületekkel | szerződés teljesítése | amíg a fiók létezik; kérésre törlés |
-| Munkaterületek: tagság, szerep, meghívások | a jogok kezelése egy munkaterületen belül | szerződés teljesítése | amíg a munkaterület létezik |
+| Fiók: azonosító, e-mail-cím, név, az utolsó bejelentkezés dátuma | a hozzáférés létrehozása és védelme, összekapcsolás a munkaterületekkel | szerződés teljesítése | amíg a fiók létezik; kérésre törlés, vagy az S33D-fiókod törlése után 25 órán belül |
+| Munkaterületek: tagság, szerep, meghívások | a jogok kezelése egy munkaterületen belül | szerződés teljesítése | amíg a munkaterület létezik; a tagságod a fiókoddal együtt megszűnik |
 | Munkamenet: `__Host-hypha_session` süti, a munkamenet IP-címe és böngészője | bejelentkezve tartani | szerződés teljesítése | 7 nap |
-| Auditnapló: szerző, művelet, objektum, dátum, IP-cím | biztonság, a módosítások bizonyítása | jogos érdek | 13 hónap |
+| Auditnapló: szerző, művelet, objektum, dátum, IP-cím, böngésző | biztonság, a módosítások bizonyítása | jogos érdek | 13 hónap; a fiókod törlésekor a bejegyzéseidből törlődik a neved, az IP-címed és a böngésződ |
 | Számlázás: cégnév, számlázási e-mail-cím, ország, adószám, előfizetés, használat, számlák | a fizetős csomagok számlázása | szerződés teljesítése, jogi kötelezettség | 10 év a számviteli bizonylatokra |
 | Kapcsolattartás a támogatással | a kérések megválaszolása | szerződés teljesítése, jogos érdek | 3 év az utolsó kapcsolattartás után |
 | A szerver műszaki naplói: IP-cím, dátum, kért oldal, böngésző | a szolgáltatás biztonsága és megfelelő működése | jogos érdek, jogi kötelezettség | legfeljebb 1 év |
@@ -67,6 +67,8 @@ A megtekinthetőség ideje a csomagtól függ; az adatokat ezután az adatbázis
 | Hardver- és szoftverleltár | minden gazdagép legutóbbi jelentése | minden gazdagép legutóbbi jelentése | a gazdagép vagy a munkaterület törlésekor |
 
 A munkaterület beállításait (monitorok, irányítópultok, csatornák, incidensek) addig őrzik, amíg a munkaterület létezik. A tulajdonos kérésére a munkaterületet és adatait ezeknek a határidőknek a megvárása nélkül törlik, a számlázási bizonylatok kivételével.
+
+Amikor törlöd az S33D-fiókodat, a HYPHA normál körülmények között 25 órán belül törli a fiókodat és minden olyan munkaterületet, amelynek egyedüli tagja voltál, az adataival együtt. A megosztott munkaterület a többi tagnál marad: ha te voltál az egyetlen tulajdonosa, a legrégebbi adminisztrátor lesz a tulajdonos; az általad létrehozott API-kulcsok törlődnek, a címed pedig az incidensekben és az auditnaplóban semleges jelölésre cserélődik. Az értesítési csatornák úgy maradnak, ahogy a munkaterület beállította őket. A számlázási bizonylatokat 10 évig őrizzük, cégnév, számlázási e-mail-cím és adószám nélkül.
 
 ## 4. Címzettek és adatfeldolgozók
 

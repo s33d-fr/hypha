@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -60,7 +61,7 @@ func (k *Keycloak) login(ctx context.Context, now time.Time) error {
 		return err
 	}
 	if code == http.StatusUnauthorized || code == http.StatusBadRequest {
-		return fmt.Errorf("jeton refusé (HTTP %d) : client_id, client_secret, « Service accounts roles » du client", code)
+		return i18n.Errorf("jeton refusé (HTTP %d) : client_id, client_secret, « Service accounts roles » du client", code)
 	}
 	if err := httpStatusErr("jeton", code, nil); err != nil {
 		return err
@@ -70,7 +71,7 @@ func (k *Keycloak) login(ctx context.Context, now time.Time) error {
 		ExpiresIn   float64 `json:"expires_in"`
 	}
 	if err := json.Unmarshal(body, &tok); err != nil || tok.AccessToken == "" {
-		return fmt.Errorf("jeton illisible")
+		return i18n.Errorf("jeton illisible")
 	}
 	k.token = tok.AccessToken
 	k.tokenEnd = now.Add(time.Duration(tok.ExpiresIn)*time.Second - 30*time.Second)
@@ -110,7 +111,7 @@ func (k *Keycloak) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 		if err == nil {
 			if jerr := json.Unmarshal(body, &h); jerr != nil || h.Status == "" {
 				if code == http.StatusNotFound {
-					err = fmt.Errorf("/health/ready introuvable (KC_HEALTH_ENABLED=true, port de gestion 9000)")
+					err = i18n.Errorf("/health/ready introuvable (KC_HEALTH_ENABLED=true, port de gestion 9000)")
 				} else {
 					err = fmt.Errorf("/health/ready : HTTP %d", code)
 				}
@@ -134,7 +135,7 @@ func (k *Keycloak) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 				}
 			}
 			return []model.Check{{TS: ts, Name: "keycloak.can_connect", Status: model.CheckCrit,
-				Message: "Keycloak pas prêt : " + firstNonEmpty(strings.Join(down, ", "), h.Status), Tags: tags(kv...)}}, "erreur : pas prêt"
+				Message: i18n.F("Keycloak pas prêt : %s", firstNonEmpty(strings.Join(down, ", "), h.Status)), Tags: tags(kv...)}}, "erreur : pas prêt"
 		}
 	}
 	state := "ok"
@@ -160,12 +161,12 @@ func (k *Keycloak) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 			if k.health == nil {
 				return k.fail(ts, tags, err)
 			}
-			checks = append(checks, model.Check{TS: ts, Name: "keycloak.admin_api", Status: model.CheckCrit, Message: err.Error(), Tags: tags(kv...)})
+			checks = append(checks, model.Check{TS: ts, Name: "keycloak.admin_api", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)})
 			state = "partiel : " + err.Error()
 		} else {
 			k.det.ok()
 			sort.Slice(realms, func(i, j int) bool { return realms[i].Realm < realms[j].Realm })
-			var errs []string
+			var errs []i18n.Msg
 			for i, r := range realms {
 				if i >= keycloakMaxRealms || !r.Enabled {
 					continue
@@ -177,7 +178,7 @@ func (k *Keycloak) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 					Offline  any    `json:"offline"`
 				}
 				if err := k.adminGet(ctx, "/admin/realms/"+url.PathEscape(r.Realm)+"/client-session-stats", &stats); err != nil {
-					errs = append(errs, r.Realm+" : "+err.Error())
+					errs = append(errs, i18n.F("%s : %s", r.Realm, err))
 					continue
 				}
 				var act, off float64
@@ -199,17 +200,17 @@ func (k *Keycloak) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 					}
 				}
 			}
-			st, msg := model.CheckOK, fmt.Sprintf("API d'administration lue (%d royaume(s))", len(realms))
+			st, msg := model.CheckOK, i18n.F("API d'administration lue (%d royaume(s))", len(realms))
 			if len(errs) > 0 {
-				st, msg = model.CheckWarn, strings.Join(errs, " ; ")
-				state = "partiel : " + msg
+				st, msg = model.CheckWarn, i18n.Join(errs, " ; ")
+				state = "partiel : " + msg.String()
 			}
-			checks = append(checks, model.Check{TS: ts, Name: "keycloak.admin_api", Status: st, Message: model.Truncate(msg, 400), Tags: tags(kv...)})
+			checks = append(checks, model.Check{TS: ts, Name: "keycloak.admin_api", Status: st, Message: msg.Truncate(400), Tags: tags(kv...)})
 		}
 	}
-	msg := "Keycloak joignable"
+	msg := i18n.F("Keycloak joignable")
 	if status != "" {
-		msg = "Keycloak prêt (" + status + ")"
+		msg = i18n.F("Keycloak prêt (%s)", status)
 	}
 	checks = append(checks, k.okCheck(ts, tags, msg))
 	return checks, state

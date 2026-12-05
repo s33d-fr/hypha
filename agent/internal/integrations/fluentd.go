@@ -2,11 +2,10 @@ package integrations
 
 import (
 	"context"
-	"fmt"
-	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -61,7 +60,7 @@ func (f *Fluentd) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	}
 	err := f.http.getJSON(ctx, "/api/plugins.json", &resp)
 	if err == nil && resp.Plugins == nil {
-		err = fmt.Errorf("/api/plugins.json : réponse inattendue")
+		err = i18n.Errorf("/api/plugins.json : réponse inattendue")
 	}
 	if err != nil {
 		return f.fail(ts, tags, err)
@@ -95,9 +94,9 @@ func (f *Fluentd) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			}
 		}
 	}
-	msg := fmt.Sprintf("monitor_agent lu (%d greffons, %d sorties)", len(resp.Plugins), outputs)
+	msg := i18n.F("monitor_agent lu (%d greffons, %d sorties)", len(resp.Plugins), outputs)
 	if retrying > 0 {
-		msg += fmt.Sprintf(", %d sortie(s) en nouvel essai", retrying)
+		msg = i18n.F("monitor_agent lu (%d greffons, %d sorties), %d sortie(s) en nouvel essai", len(resp.Plugins), outputs, retrying)
 	}
-	return []model.Check{f.okCheck(ts, tags, strings.TrimSpace(msg))}, "ok"
+	return []model.Check{f.okCheck(ts, tags, msg)}, "ok"
 }

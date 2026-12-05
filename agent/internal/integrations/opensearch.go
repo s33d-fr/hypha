@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -98,7 +99,7 @@ func (o *OpenSearch) collect(ctx context.Context, now time.Time, b *model.Series
 			return nil, st
 		}
 		// Déjà vu sur cette machine : le service s'est arrêté, la dernière adresse porte l'alerte.
-		return []model.Check{{TS: ts, Name: "opensearch.can_connect", Status: model.CheckCrit, Message: msg, Tags: tags("instance", o.url)}},
+		return []model.Check{{TS: ts, Name: "opensearch.can_connect", Status: model.CheckCrit, Message: i18n.F("OpenSearch n'écoute plus sur le port 9200"), Tags: tags("instance", o.url)}},
 			"erreur : " + msg
 	}
 	o.url = url
@@ -117,7 +118,7 @@ func (o *OpenSearch) collect(ctx context.Context, now time.Time, b *model.Series
 		if silent, st := o.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "opensearch.can_connect", Status: model.CheckCrit, Message: err.Error(), Tags: tags(kv...)}},
+		return []model.Check{{TS: ts, Name: "opensearch.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)}},
 			"erreur : " + err.Error()
 	}
 	o.det.ok()
@@ -143,9 +144,9 @@ func (o *OpenSearch) collect(ctx context.Context, now time.Time, b *model.Series
 		if _, known := map[string]bool{"green": true, "yellow": true, "red": true}[h.Status]; !known {
 			st = model.CheckUnknown
 		}
-		msg := fmt.Sprintf("grappe %s %s : %g nœud(s), %g fragment(s) actif(s)", h.Cluster, h.Status, h.Nodes, h.ActiveShards)
+		msg := i18n.F("grappe %s %s : %g nœud(s), %g fragment(s) actif(s)", h.Cluster, h.Status, h.Nodes, h.ActiveShards)
 		if h.Unassigned > 0 {
-			msg += fmt.Sprintf(", %g non attribué(s)", h.Unassigned)
+			msg = i18n.F("%s, %g non attribué(s)", msg, h.Unassigned)
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "opensearch.cluster_health", Status: st, Message: msg, Tags: tags(ckv...)})
 	}
@@ -159,7 +160,7 @@ func (o *OpenSearch) collect(ctx context.Context, now time.Time, b *model.Series
 		}
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "opensearch.can_connect", Status: model.CheckOK,
-		Message: fmt.Sprintf("%s %s joignable (nœud %s, grappe %s)", product, root.Version.Number, root.Name, root.Cluster), Tags: tags(kv...)})
+		Message: i18n.F("%s %s joignable (nœud %s, grappe %s)", product, root.Version.Number, root.Name, root.Cluster), Tags: tags(kv...)})
 	return checks, "ok"
 }
 
@@ -210,8 +211,8 @@ func (o *OpenSearch) nodeSeries(b *model.SeriesBuilder, raw json.RawMessage, kv 
 	for k, keys := range map[string][]string{
 		"index_total": {"indices", "indexing", "index_total"}, "index_ms": {"indices", "indexing", "index_time_in_millis"},
 		"query_total": {"indices", "search", "query_total"}, "query_ms": {"indices", "search", "query_time_in_millis"},
-		"gc_young": {"jvm", "gc", "collectors", "young", "collection_time_in_millis"},
-		"gc_old": {"jvm", "gc", "collectors", "old", "collection_time_in_millis"},
+		"gc_young":       {"jvm", "gc", "collectors", "young", "collection_time_in_millis"},
+		"gc_old":         {"jvm", "gc", "collectors", "old", "collection_time_in_millis"},
 		"rejected_write": {"thread_pool", "write", "rejected"}, "rejected_search": {"thread_pool", "search", "rejected"},
 		"breaker_tripped": {"breakers", "parent", "tripped"},
 	} {

@@ -2,7 +2,6 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"net"
 	"regexp"
 	"runtime"
@@ -13,6 +12,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -273,9 +273,9 @@ func (a *authWatch) success(now time.Time, key, service, user string) {
 	a.crit[key] = authCrit{until: now.Add(a.cfg.Window.D()), service: service, user: user, failures: f}
 	a.pendingEv = append(a.pendingEv, model.Event{TS: model.Ms(now), Source: "defense", Type: "defense_auth_success_after_failures",
 		AlertType: "error", Priority: "normal", AggregationKey: "auth-ok:" + key,
-		Title: model.Truncate(fmt.Sprintf("Connexion réussie depuis %s après %d échecs (%s)", key, f, service), 200),
-		Text: model.Truncate(fmt.Sprintf("Compte %q, service %s : %d échecs depuis cette adresse dans les %s précédentes, puis une connexion réussie. "+
-			"À vérifier : mot de passe deviné, ou utilisateur légitime qui s'est trompé.", user, service, f, a.cfg.Window.D()), 4000)})
+		Title: i18n.F("Connexion réussie en provenance de %s après %d échecs (%s)", key, f, service).Truncate(200),
+		Text: i18n.F("Compte %q, service %s : %d échecs depuis cette adresse dans les %s précédentes, puis une connexion réussie. "+
+			"À vérifier : mot de passe deviné, ou utilisateur légitime qui s'est trompé.", user, service, f, a.cfg.Window.D()).Truncate(4000)})
 }
 
 type authOffender struct {
@@ -343,14 +343,14 @@ func (a *authWatch) collect(_ context.Context, now time.Time, b *model.SeriesBui
 		a.alerted[o.addr] = now
 		evs = append(evs, model.Event{TS: model.Ms(now), Source: "defense", Type: "defense_auth_burst", AlertType: "warning",
 			Priority: "normal", AggregationKey: "auth:" + o.addr,
-			Title: model.Truncate(fmt.Sprintf("Rafale d'échecs d'authentification depuis %s (%d en %s)", o.addr, o.n, a.cfg.Window.D()), 200),
-			Text:  fmt.Sprintf("%d échecs depuis %s (%s) dans les %s écoulées.", o.n, o.addr, o.services, a.cfg.Window.D())})
+			Title: i18n.F("Rafale d'échecs d'authentification en provenance de %s (%d en %s)", o.addr, o.n, a.cfg.Window.D()).Truncate(200),
+			Text:  i18n.F("%d échecs en provenance de %s (%s) dans les %s écoulées.", o.n, o.addr, o.services, a.cfg.Window.D())})
 	}
-	crit := make([]string, 0, len(a.crit))
-	for k, c := range a.crit {
-		crit = append(crit, fmt.Sprintf("%s (%s, compte %q, après %d échecs)", k, c.service, c.user, c.failures))
+	crit := make([]i18n.Msg, 0, len(a.crit))
+	for _, k := range model.SortedKeys(a.crit) {
+		c := a.crit[k]
+		crit = append(crit, i18n.F("%s (%s, compte %q, après %d échecs)", k, c.service, c.user, c.failures))
 	}
-	sort.Strings(crit)
 	security := a.security
 	a.mu.Unlock()
 
@@ -370,31 +370,31 @@ func (a *authWatch) collect(_ context.Context, now time.Time, b *model.SeriesBui
 	switch {
 	case len(crit) > 0:
 		c.Status = model.CheckCrit
-		c.Message = "connexion réussie après une rafale d'échecs : " + strings.Join(crit, " ; ")
+		c.Message = i18n.F("connexion réussie après une rafale d'échecs : %s", i18n.Join(crit, " ; "))
 	case len(off) > 0:
 		c.Status = model.CheckWarn
-		parts := make([]string, 0, 5)
+		parts := make([]i18n.Msg, 0, 6)
 		for i, o := range off {
 			if i == 5 {
-				parts = append(parts, fmt.Sprintf("et %d autre(s)", len(off)-5))
+				parts = append(parts, i18n.F("et %d autre(s)", len(off)-5))
 				break
 			}
-			parts = append(parts, fmt.Sprintf("%s : %d (%s)", o.addr, o.n, o.services))
+			parts = append(parts, i18n.F("%s : %d (%s)", o.addr, o.n, o.services))
 		}
-		c.Message = fmt.Sprintf("%d adresse(s) au-delà de %d échecs en %s : %s", len(off), a.cfg.Threshold, win, strings.Join(parts, " ; "))
+		c.Message = i18n.F("%d adresse(s) au-delà de %d échecs en %s : %s", len(off), a.cfg.Threshold, win, i18n.Join(parts, " ; "))
 	case total >= a.cfg.TotalThreshold:
 		c.Status = model.CheckWarn
-		c.Message = fmt.Sprintf("attaque répartie : %d échecs en %s depuis %d adresses", total, win, sources)
+		c.Message = i18n.F("attaque répartie : %d échecs en %s, en provenance de %d adresses", total, win, sources)
 	default:
-		c.Message = fmt.Sprintf("%d échec(s) d'authentification en %s depuis %d adresse(s)", total, win, sources)
+		c.Message = i18n.F("%d échec(s) d'authentification en %s, en provenance de %d adresse(s)", total, win, sources)
 	}
 	if anon > 0 && c.Status != model.CheckCrit {
-		c.Message += fmt.Sprintf(" (dont %d sans adresse d'origine : %s)", anon, anonSvc)
+		c.Message = i18n.F("%s (dont %d sans adresse d'origine : %s)", c.Message, anon, anonSvc)
 	}
 	if runtime.GOOS == "windows" && !security {
-		c.Message += " ; canal Security non collecté : les échecs d'ouverture de session Windows ne sont pas vus"
+		c.Message = i18n.F("%s ; canal Security non collecté : les échecs d'ouverture de session Windows ne sont pas vus", c.Message)
 	}
-	c.Message = model.Truncate(c.Message, 2000)
+	c.Message = c.Message.Truncate(2000)
 	if len(evs) > 0 && a.post != nil {
 		for i := range evs {
 			evs[i].Tags = tags()

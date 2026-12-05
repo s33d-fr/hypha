@@ -14,6 +14,7 @@ import (
 	"github.com/go-ole/go-ole/oleutil"
 	"golang.org/x/sys/windows/registry"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -23,7 +24,7 @@ import (
 func collect(ctx context.Context) Result {
 	r := Result{Source: "windows_update"}
 	if !searching.CompareAndSwap(false, true) {
-		r.Err = errors.New("recherche Windows Update précédente toujours en cours")
+		r.Err = i18n.Errorf("recherche Windows Update précédente toujours en cours")
 		return r
 	}
 	done := make(chan Result, 1)
@@ -36,7 +37,7 @@ func collect(ctx context.Context) Result {
 		res.Source = r.Source
 		return res
 	case <-ctx.Done():
-		r.Err = errors.New("Windows Update ne répond pas")
+		r.Err = i18n.Errorf("Windows Update ne répond pas")
 		return r
 	}
 }

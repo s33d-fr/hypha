@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -58,7 +59,7 @@ func sshBanner(ctx context.Context, address string, timeout time.Duration) (stri
 		line, err := rd.ReadString('\n')
 		if err != nil {
 			if line == "" {
-				return "", 0, fmt.Errorf("aucune bannière SSH reçue")
+				return "", 0, i18n.Errorf("aucune bannière SSH reçue")
 			}
 		}
 		line = strings.TrimRight(line, "\r\n")
@@ -71,7 +72,7 @@ func sshBanner(ctx context.Context, address string, timeout time.Duration) (stri
 			break
 		}
 	}
-	return "", 0, fmt.Errorf("le service ne parle pas SSH")
+	return "", 0, i18n.Errorf("le service ne parle pas SSH")
 }
 
 func (s *SSHProbe) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder, tags model.TagFunc) ([]model.Check, string) {
@@ -95,17 +96,17 @@ func (s *SSHProbe) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 			failed++
 			b.Gauge("ssh.up", "", 0, kv...)
 			checks = append(checks, model.Check{TS: ts, Name: "ssh.can_connect", Status: model.CheckCrit,
-				Message: fmt.Sprintf("%s : %v", t.Address, cleanNetErr(err)), Tags: tags(kv...)})
+				Message: i18n.F("%s : %v", t.Address, cleanNetErr(err)), Tags: tags(kv...)})
 			continue
 		}
 		b.Gauge("ssh.up", "", 1, kv...)
 		b.Gauge("ssh.response_time", "second", rt.Seconds(), kv...)
-		st, msg := model.CheckOK, fmt.Sprintf("%s en %d ms", strings.TrimPrefix(banner, "SSH-2.0-"), rt.Milliseconds())
+		st, msg := model.CheckOK, i18n.F("%s en %d ms", strings.TrimPrefix(banner, "SSH-2.0-"), rt.Milliseconds())
 		switch {
 		case !strings.HasPrefix(banner, "SSH-2.0-") && !strings.HasPrefix(banner, "SSH-1.99-"):
-			st, msg = model.CheckWarn, "protocole SSH 1 annoncé : "+banner
+			st, msg = model.CheckWarn, i18n.F("protocole SSH 1 annoncé : %s", banner)
 		case s.res[i] != nil && !s.res[i].MatchString(banner):
-			st, msg = model.CheckWarn, "bannière inattendue : "+banner
+			st, msg = model.CheckWarn, i18n.F("bannière inattendue : %s", banner)
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "ssh.can_connect", Status: st, Message: msg, Tags: tags(kv...)})
 	}

@@ -5,7 +5,7 @@ title: Monitori i predlošci
 nav: Monitori
 section: Alarmi i djelovanje
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: Vrste monitora HYPHA-e (metrika, host, provjera, dnevnici, APM, sintetički, anomalija, prognoza, outlier, složeni, promjena, događaj, proces, pogreške, SLO), njihovi pragovi, opcije i katalog predložaka.
 lead: Monitor svake minute procjenjuje podatke i mijenja stanje. Počnite s predloškom iz kataloga, njih je više od 90, ili napišite vlastiti uz pregled uživo.
 ---
@@ -28,7 +28,7 @@ Grupirani monitor (`by {host}`) ima jedno stanje po grupi. Svaka promjena stanja
 |---|---|
 | `metric` | upit nad metrikom u prozoru (prosjek, maksimum, minimum, suma, zadnja vrijednost) |
 | `host` | host čiji agent nije ništa poslao u zadanoj odgodi |
-| `service_check` | najgore nedavno stanje provjere (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | najgore nedavno stanje provjere (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | broj redaka pretrage u prozoru, grupiranih po polju ili atributu |
 | `apm` | stopa pogrešaka, latencija p95 ili propusnost servisa |
 | `synthetic` | N uzastopnih neuspjeha sintetičkog testa |
@@ -74,7 +74,7 @@ Varijable: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Obitelj | Primjeri |
 |---|---|
 | Sustav | CPU ili memorija zasićeni, čekanje na I/O diska, disk gotovo pun, disk pun za 48 h, inodeovi, swap, neuobičajeno opterećenje, host ne javlja, potrebno ponovno pokretanje |
-| Servisi | systemd jedinica propala, Windows servis zaustavljen, Supervisor program propao |
+| Servisi | systemd jedinica propala, Windows servis zaustavljen, launchd daemon zaustavljen, Supervisor program propao |
 | Sigurnost | certifikat pred istekom, sigurnosna ažuriranja na čekanju, brute-force napad na SSH, SSH nedostupan, Wazuh daemon zaustavljen, Wazuh agenti prekinuti, Suricata šuti, paketi koje je Suricata odbacila, Suricata alarmi ozbiljnosti 1 |
 | Aplikacije | HTTP 5xx pogreške, latencija p95, nova pogreška aplikacije |
 | Baze podataka, Redovi poruka, Pretraživanje | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

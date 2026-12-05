@@ -110,7 +110,7 @@ func TestKubernetesCluster(t *testing.T) {
 	expect := func(key string, status int, text string) {
 		t.Helper()
 		c, ok := got[key]
-		if !ok || c.Status != status || !strings.Contains(c.Message, text) {
+		if !ok || c.Status != status || !strings.Contains(c.Message.String(), text) {
 			t.Fatalf("%s : %+v (attendu %d, %q) ; tous : %v", key, c, status, text, got)
 		}
 	}
@@ -136,7 +136,7 @@ func TestKubernetesCluster(t *testing.T) {
 			t.Fatalf("%s = %v (attendu %v) ; %v", key, v, want, series)
 		}
 	}
-	if len(posted) != 1 || !strings.Contains(posted[0].Title, "pod app/lourd : FailedScheduling") || posted[0].Tags["kube_cluster"] != "essai" {
+	if len(posted) != 1 || !strings.Contains(posted[0].Title.String(), "pod app/lourd : FailedScheduling") || posted[0].Tags["kube_cluster"] != "essai" {
 		t.Fatalf("événements : %+v", posted)
 	}
 	// Droit manquant : lecture partielle, dite sur le contrôle de connexion.
@@ -144,13 +144,13 @@ func TestKubernetesCluster(t *testing.T) {
 	forbidSTS = true
 	mu.Unlock()
 	checks, st = k.collect(context.Background(), time.Now().Add(3*time.Minute), model.NewSeriesBuilder(0, testTags), testTags)
-	if c := byName(checks)["kubernetes.can_connect"]; !strings.HasPrefix(st, "partiel") || c.Status != model.CheckWarn || !strings.Contains(c.Message, "statefulsets : accès refusé (HTTP 403)") {
+	if c := byName(checks)["kubernetes.can_connect"]; !strings.HasPrefix(st, "partiel") || c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "statefulsets : accès refusé (HTTP 403)") {
 		t.Fatalf("403 : %q %+v", st, c)
 	}
 	// Jeton refusé : CRIT, sans le jeton dans le message.
 	os.WriteFile(tok, []byte("mauvais-jeton"), 0o600)
 	checks, _ = k.collect(context.Background(), time.Now().Add(4*time.Minute), model.NewSeriesBuilder(0, testTags), testTags)
-	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message, "401") || strings.Contains(checks[0].Message, "mauvais") {
+	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message.String(), "401") || strings.Contains(checks[0].Message.String(), "mauvais") {
 		t.Fatalf("401 : %+v", checks)
 	}
 }

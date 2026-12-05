@@ -2,7 +2,6 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"net/url"
 	"sort"
@@ -11,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -69,20 +69,20 @@ func ghTime(s string) time.Time {
 }
 
 // ghRunState : état d'une exécution terminée.
-func ghRunState(conclusion string) (int, string) {
+func ghRunState(conclusion string) (int, i18n.Msg) {
 	switch conclusion {
 	case "success", "neutral", "skipped":
-		return model.CheckOK, "réussie"
+		return model.CheckOK, i18n.F("réussie")
 	case "failure", "startup_failure":
-		return model.CheckCrit, "en échec"
+		return model.CheckCrit, i18n.F("en échec")
 	case "timed_out":
-		return model.CheckCrit, "arrêtée par le délai"
+		return model.CheckCrit, i18n.F("arrêtée par le délai")
 	case "cancelled":
-		return model.CheckWarn, "annulée"
+		return model.CheckWarn, i18n.F("annulée")
 	case "action_required":
-		return model.CheckWarn, "en attente d'une action"
+		return model.CheckWarn, i18n.F("en attente d'une action")
 	}
-	return model.CheckUnknown, conclusion
+	return model.CheckUnknown, i18n.Raw(conclusion)
 }
 
 var ghQueued = map[string]bool{"queued": true, "waiting": true, "requested": true, "pending": true}
@@ -130,21 +130,21 @@ func (g *github) poll(ctx context.Context) vsSnapshot {
 	start := time.Now()
 	var s vsSnapshot
 	read, failing := 0, 0
-	var notes []string
+	var notes []i18n.Msg
 	for _, repo := range g.cfg.Repositories {
 		n, note, err := g.repo(ctx, repo, start, &s)
 		if err != nil {
-			s.errs = append(s.errs, repo+" : "+err.Error())
+			s.fail(repo, err)
 			continue
 		}
 		read++
 		failing += n
-		if note != "" {
-			notes = append(notes, repo+" : "+note)
+		if !note.IsZero() {
+			notes = append(notes, i18n.F("%s : %s", repo, note))
 		}
 	}
 	// Quota de l'API (/rate_limit ne compte pas dans le quota).
-	quota := ""
+	var quota i18n.Msg
 	var rl struct {
 		Resources struct {
 			Core struct {
@@ -161,45 +161,44 @@ func (g *github) poll(ctx context.Context) vsSnapshot {
 		s.gauges = append(s.gauges, ovhGauge{"github.rate_limit.limit", "count", c.Limit, kv},
 			ovhGauge{"github.rate_limit.remaining", "count", c.Remaining, kv},
 			ovhGauge{"github.rate_limit.used_percent", "percent", round1(100 * c.Used / c.Limit), kv})
-		quota = fmt.Sprintf("quota %g/%g", c.Remaining, c.Limit)
-		st, msg := model.CheckOK, fmt.Sprintf("%g requêtes restantes sur %g", c.Remaining, c.Limit)
+		quota = i18n.F("quota %g/%g", c.Remaining, c.Limit)
+		st, msg := model.CheckOK, i18n.F("%g requêtes restantes sur %g", c.Remaining, c.Limit)
 		reset := time.Unix(c.Reset, 0).UTC().Format("15:04 UTC")
 		switch {
 		case c.Remaining == 0:
-			st, msg = model.CheckCrit, fmt.Sprintf("quota de l'API épuisé (%g requêtes), retour à %s", c.Limit, reset)
+			st, msg = model.CheckCrit, i18n.F("quota de l'API épuisé (%g requêtes), retour à %s", c.Limit, reset)
 		case c.Remaining < c.Limit/10:
-			st, msg = model.CheckWarn, fmt.Sprintf("%g requêtes restantes sur %g, retour à %s", c.Remaining, c.Limit, reset)
+			st, msg = model.CheckWarn, i18n.F("%g requêtes restantes sur %g, retour à %s", c.Remaining, c.Limit, reset)
 		}
 		s.checks = append(s.checks, ovhCheck{"github.rate_limit", st, msg, g.kv()})
 	} else if err != nil {
-		s.errs = append(s.errs, "rate_limit : "+err.Error())
-	}
-	token := "sans jeton"
-	if g.cfg.Token != "" {
-		token = "avec jeton"
+		s.fail("rate_limit", err)
 	}
 	conn := ovhCheck{"github.can_connect", model.CheckOK,
-		fmt.Sprintf("%d dépôt(s) lu(s) %s, %d workflow(s) en échec", read, token, failing), g.kv()}
-	if quota != "" {
-		conn.msg += ", " + quota
+		i18n.F("%d dépôt(s) lu(s) sans jeton, %d workflow(s) en échec", read, failing), g.kv()}
+	if g.cfg.Token != "" {
+		conn.msg = i18n.F("%d dépôt(s) lu(s) avec jeton, %d workflow(s) en échec", read, failing)
+	}
+	if !quota.IsZero() {
+		conn.msg = i18n.F("%s, %s", conn.msg, quota)
 	}
 	if len(notes) > 0 {
-		conn.msg += " ; " + strings.Join(notes, " ; ")
+		conn.msg = i18n.F("%s ; %s", conn.msg, i18n.Join(notes, " ; "))
 	}
 	switch {
 	case read == 0 && len(g.cfg.Repositories) > 0:
-		conn.status, conn.msg = model.CheckCrit, model.Truncate(strings.Join(s.errs, " ; "), 400)
+		conn.status, conn.msg = model.CheckCrit, s.failures(400)
 	case len(s.errs) > 0:
-		conn.status, conn.msg = model.CheckWarn, conn.msg+" ; lecture partielle : "+model.Truncate(strings.Join(s.errs, " ; "), 300)
+		conn.status, conn.msg = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.msg, s.failures(300))
 	}
-	conn.msg = model.Truncate(conn.msg, 500)
+	conn.msg = conn.msg.Truncate(500)
 	s.checks = append(s.checks, conn)
 	s.at, s.took = time.Now(), time.Since(start)
 	return s
 }
 
 // repo lit un dépôt ; rend le nombre de workflows en échec et une remarque (alertes non lisibles).
-func (g *github) repo(ctx context.Context, repo string, now time.Time, s *vsSnapshot) (int, string, error) {
+func (g *github) repo(ctx context.Context, repo string, now time.Time, s *vsSnapshot) (int, i18n.Msg, error) {
 	esc := url.PathEscape(strings.SplitN(repo, "/", 2)[0]) + "/" + url.PathEscape(strings.SplitN(repo, "/", 2)[1])
 	g.mu.Lock()
 	info, ok := g.repos[repo]
@@ -209,9 +208,9 @@ func (g *github) repo(ctx context.Context, repo string, now time.Time, s *vsSnap
 		code, err := g.get(ctx, "/repos/"+esc, &r)
 		if err != nil {
 			if code == http.StatusNotFound {
-				return 0, "", fmt.Errorf("dépôt introuvable (ou privé et invisible pour ce jeton)")
+				return 0, i18n.Msg{}, i18n.Errorf("dépôt introuvable (ou privé et invisible pour ce jeton)")
 			}
-			return 0, "", err
+			return 0, i18n.Msg{}, err
 		}
 		r.at = now
 		info = r
@@ -226,7 +225,7 @@ func (g *github) repo(ctx context.Context, repo string, now time.Time, s *vsSnap
 	}
 	code, err := g.get(ctx, "/repos/"+esc+"/actions/runs?per_page=100&exclude_pull_requests=true", &runs)
 	if err != nil && code != http.StatusNotFound {
-		return 0, "", fmt.Errorf("exécutions : %v", err)
+		return 0, i18n.Msg{}, i18n.Errorf("exécutions : %v", err)
 	}
 	queued, running, oldest := 0.0, 0.0, 0.0
 	latest := map[int64]ghRun{}
@@ -268,17 +267,17 @@ func (g *github) repo(ctx context.Context, repo string, now time.Time, s *vsSnap
 		if d := ghTime(r.UpdatedAt).Sub(ghTime(r.RunStartedAt)); d > 0 && !ghTime(r.RunStartedAt).IsZero() {
 			s.gauges = append(s.gauges, ovhGauge{"github.workflow.run.duration", "second", round1(d.Seconds()), wkv})
 		}
-		msg := fmt.Sprintf("%s, %s n° %d sur %s : %s (%s)", repo, name, r.RunNumber, info.DefaultBranch, word,
+		msg := i18n.F("%s, %s n° %d sur %s : %s (%s)", repo, name, r.RunNumber, info.DefaultBranch, word,
 			ghTime(r.CreatedAt).UTC().Format("02/01/2006 15:04 UTC"))
 		if st != model.CheckOK && r.HTMLURL != "" {
-			msg += " " + r.HTMLURL
+			msg = i18n.F("%s %s", msg, r.HTMLURL)
 		}
-		s.checks = append(s.checks, ovhCheck{"github.workflow.status", st, model.Truncate(msg, 300), wkv})
+		s.checks = append(s.checks, ovhCheck{"github.workflow.status", st, msg.Truncate(300), wkv})
 	}
 	s.gauges = append(s.gauges, ovhGauge{"github.workflows.failing", "count", float64(failing), rkv})
 
 	// Alertes de sécurité : seulement avec un jeton qui le permet.
-	note := ""
+	var note i18n.Msg
 	if g.cfg.Token != "" && g.cfg.Security != "false" {
 		note = g.security(ctx, repo, esc, rkv, s)
 	}
@@ -286,8 +285,8 @@ func (g *github) repo(ctx context.Context, repo string, now time.Time, s *vsSnap
 }
 
 // security : alertes ouvertes (100 au plus par type) ; un type non permis par le jeton est sauté.
-func (g *github) security(ctx context.Context, repo, esc string, rkv []string, s *vsSnapshot) string {
-	var denied []string
+func (g *github) security(ctx context.Context, repo, esc string, rkv []string, s *vsSnapshot) i18n.Msg {
+	var denied []string // noms des types d'alertes que le jeton ne permet pas de lire
 	counts := map[string]float64{}
 	readable := false
 	var dep []struct {
@@ -310,7 +309,7 @@ func (g *github) security(ctx context.Context, repo, esc string, rkv []string, s
 	case code == http.StatusForbidden || code == http.StatusNotFound || code == http.StatusUnauthorized:
 		denied = append(denied, "Dependabot")
 	default:
-		s.errs = append(s.errs, repo+" (Dependabot) : "+err.Error())
+		s.fail(repo+" (Dependabot)", err)
 	}
 	var cs []struct {
 		Rule struct {
@@ -340,7 +339,7 @@ func (g *github) security(ctx context.Context, repo, esc string, rkv []string, s
 	case code == http.StatusForbidden || code == http.StatusNotFound || code == http.StatusUnauthorized:
 		denied = append(denied, "code scanning") // 404 : aucune analyse configurée
 	default:
-		s.errs = append(s.errs, repo+" (code scanning) : "+err.Error())
+		s.fail(repo+" (code scanning)", err)
 	}
 	var ss []struct {
 		Number int64 `json:"number"`
@@ -354,22 +353,22 @@ func (g *github) security(ctx context.Context, repo, esc string, rkv []string, s
 	case code == http.StatusForbidden || code == http.StatusNotFound || code == http.StatusUnauthorized:
 		denied = append(denied, "secret scanning")
 	default:
-		s.errs = append(s.errs, repo+" (secret scanning) : "+err.Error())
+		s.fail(repo+" (secret scanning)", err)
 	}
 	if readable {
 		crit := counts["dependabot:critical"] + counts["code:critical"]
 		high := counts["dependabot:high"] + counts["code:high"]
-		st, msg := model.CheckOK, fmt.Sprintf("%s : aucune alerte critique ni haute ouverte", repo)
+		st, msg := model.CheckOK, i18n.F("%s : aucune alerte critique ni haute ouverte", repo)
 		switch {
 		case crit > 0 || counts["secret"] > 0:
-			st, msg = model.CheckCrit, fmt.Sprintf("%s : %g alerte(s) critique(s), %g haute(s), %g secret(s) exposé(s)", repo, crit, high, counts["secret"])
+			st, msg = model.CheckCrit, i18n.F("%s : %g alerte(s) critique(s), %g haute(s), %g secret(s) exposé(s)", repo, crit, high, counts["secret"])
 		case high > 0:
-			st, msg = model.CheckWarn, fmt.Sprintf("%s : %g alerte(s) de gravité haute ouverte(s)", repo, high)
+			st, msg = model.CheckWarn, i18n.F("%s : %g alerte(s) de gravité haute ouverte(s)", repo, high)
 		}
 		s.checks = append(s.checks, ovhCheck{"github.security", st, msg, rkv})
 	}
 	if len(denied) > 0 {
-		return "alertes non lisibles avec ce jeton : " + strings.Join(denied, ", ")
+		return i18n.F("alertes non lisibles avec ce jeton : %s", i18n.Join(i18n.Strings(denied), ", "))
 	}
-	return ""
+	return i18n.Msg{}
 }

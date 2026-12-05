@@ -13,6 +13,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -263,7 +264,7 @@ func (x *Btrfs) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 		if len(errs) == 0 {
 			errs = btrfsDevStats(ctx, fs.mount)
 		}
-		var withErrors []string
+		var withErrors []i18n.Msg
 		devs := make([]string, 0, len(errs))
 		for d := range errs {
 			devs = append(devs, d)
@@ -276,16 +277,16 @@ func (x *Btrfs) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 				sum += v
 			}
 			if sum > 0 {
-				withErrors = append(withErrors, fmt.Sprintf("disque %s : %g", d, sum))
+				withErrors = append(withErrors, i18n.F("disque %s : %g", d, sum))
 			}
 		}
-		st, msg := model.CheckOK, fmt.Sprintf("%d disque(s), aucune erreur", len(fs.devices))
+		st, msg := model.CheckOK, i18n.F("%d disque(s), aucune erreur", len(fs.devices))
 		switch {
 		case missing > 0:
-			st, msg = model.CheckCrit, fmt.Sprintf("%d disque(s) manquant(s) : volume dégradé", missing)
+			st, msg = model.CheckCrit, i18n.F("%d disque(s) manquant(s) : volume dégradé", missing)
 		case len(withErrors) > 0:
-			st, msg = model.CheckWarn, "compteurs d'erreurs non nuls ("+strings.Join(withErrors, ", ")+
-				") ; après examen : btrfs device stats -z "+fs.mount
+			st, msg = model.CheckWarn, i18n.F("compteurs d'erreurs non nuls (%s) ; après examen : btrfs device stats -z %s",
+				i18n.Join(withErrors, ", "), fs.mount)
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "btrfs.health", Status: st, Message: msg, Tags: tags(kv...)})
 	}

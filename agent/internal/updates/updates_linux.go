@@ -9,6 +9,7 @@ import (
 	"os/exec"
 
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func lookPath(name string) bool {
@@ -58,7 +59,7 @@ func collect(ctx context.Context) Result {
 			r.RebootRequired = errors.As(err, &ee) && ee.ExitCode() == 1
 		}
 	default:
-		r.Err = errors.New("ni apt ni dnf")
+		r.Err = i18n.Errorf("ni apt ni dnf")
 		return r
 	}
 	r.Pending, r.Security = len(r.List), countSecurity(r.List)

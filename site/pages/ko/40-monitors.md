@@ -5,7 +5,7 @@ title: 모니터와 템플릿
 nav: 모니터
 section: 알림 및 대응
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: HYPHA 모니터의 유형(메트릭, 호스트, 점검, 로그, APM, 신서틱, 이상 탐지, 예측, 이상치, 복합, 변경, 이벤트, 프로세스, 오류, SLO)과 임계값, 옵션, 템플릿 카탈로그를 설명해요.
 lead: 모니터는 데이터를 1분마다 평가하고 상태를 바꿔요. 90개가 넘는 카탈로그 템플릿에서 시작하거나, 라이브 미리 보기를 보면서 직접 만들 수 있어요.
 ---
@@ -28,7 +28,7 @@ lead: 모니터는 데이터를 1분마다 평가하고 상태를 바꿔요. 90�
 |---|---|
 | `metric` | 윈도우 안의 메트릭 쿼리(평균, 최댓값, 최솟값, 합계, 마지막 값) |
 | `host` | 정해진 시간 동안 에이전트가 아무것도 보내지 않은 호스트 |
-| `service_check` | 점검(`systemd.unit`, `windows.service`, `tls.cert.expiry`…)의 최근 가장 나쁜 상태 |
+| `service_check` | 점검(`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…)의 최근 가장 나쁜 상태 |
 | `log` | 윈도우 안에서 검색에 일치한 줄 수. 필드나 속성으로 그룹화할 수 있어요 |
 | `apm` | 서비스의 오류율, p95 지연 시간, 처리량 |
 | `synthetic` | 신서틱 테스트의 N번 연속 실패 |
@@ -74,7 +74,7 @@ lead: 모니터는 데이터를 1분마다 평가하고 상태를 바꿔요. 90�
 | 패밀리 | 예시 |
 |---|---|
 | 시스템 | CPU나 메모리 포화, 디스크 I/O 대기, 디스크 거의 가득 참, 48시간 안에 디스크 가득 참, inode, 스왑, 비정상 부하, 호스트가 보고하지 않음, 재부팅 필요 |
-| 서비스 | systemd 유닛 실패, Windows 서비스 중지, Supervisor 프로그램 실패 |
+| 서비스 | systemd 유닛 실패, Windows 서비스 중지, launchd 데몬 중지, Supervisor 프로그램 실패 |
 | 보안 | 인증서 만료 임박, 대기 중인 보안 업데이트, SSH 무차별 대입 공격, SSH 도달 불가, Wazuh 데몬 중지, Wazuh 에이전트 연결 끊김, Suricata 무응답, Suricata가 버린 패킷, Suricata 심각도 1 경보 |
 | 애플리케이션 | HTTP 5xx 오류, p95 지연 시간, 새 애플리케이션 오류 |
 | 데이터베이스, 메시지 큐, 검색 | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

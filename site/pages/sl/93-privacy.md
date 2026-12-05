@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /sl/privacy/
 title: Politika zasebnosti HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Kako S33D obdeluje osebne podatke v storitvi HYPHA: podatki o računu in obračunu, podatki o nadzoru strank, obdobja hrambe, obdelovalci, gostovanje v Franciji, pravice posameznikov, na katere se podatki nanašajo."
-lead: HYPHA gosti S33D na lastni infrastrukturi, v Franciji. Ta stran pove, katere podatke obdelujemo, zakaj, kako dolgo, s kom in kako uveljavljate svoje pravice. Različica z dne 19. novembra 2026. Ta prevod je namenjen lažjemu razumevanju. Velja samo francoska različica.
+lead: HYPHA gosti S33D na lastni infrastrukturi, v Franciji. Ta stran pove, katere podatke obdelujemo, zakaj, kako dolgo, s kom in kako uveljavljate svoje pravice. Različica z dne 4. decembra 2026. Ta prevod je namenjen lažjemu razumevanju. Velja samo francoska različica.
 ---
 
 > Ta prevod je zgolj informativen. Pravno zavezujoča je samo francoska različica.
@@ -27,10 +27,10 @@ Pri lastnem gostovanju (paket Libre) S33D ne prejme nobenih podatkov: vse ostane
 
 | Podatki | Namen | Pravna podlaga | Hramba |
 |---|---|---|---|
-| Račun: identifikator, e-poštni naslov, ime, datum zadnje prijave | ustvariti in zavarovati dostop, povezati s prostori | izvajanje pogodbe | dokler račun obstaja; izbris na zahtevo |
-| Prostori: članstvo, vloga, vabila | upravljati pravice znotraj prostora | izvajanje pogodbe | dokler prostor obstaja |
+| Račun: identifikator, e-poštni naslov, ime, datum zadnje prijave | ustvariti in zavarovati dostop, povezati s prostori | izvajanje pogodbe | dokler račun obstaja; izbris na zahtevo, ali v 25 urah po izbrisu vašega računa S33D |
+| Prostori: članstvo, vloga, vabila | upravljati pravice znotraj prostora | izvajanje pogodbe | dokler prostor obstaja; vaše članstvo preneha z vašim računom |
 | Seja: piškotek `__Host-hypha_session`, naslov IP in brskalnik seje | ohranjati vašo prijavo | izvajanje pogodbe | 7 dni |
-| Dnevnik revizije: avtor, dejanje, predmet, datum, naslov IP | varnost, dokaz o spremembah | zakoniti interes | 13 mesecev |
+| Dnevnik revizije: avtor, dejanje, predmet, datum, naslov IP, brskalnik | varnost, dokaz o spremembah | zakoniti interes | 13 mesecev; ob izbrisu računa vaši zapisi izgubijo vaše ime, naslov IP in brskalnik |
 | Obračun: ime podjetja, e-poštni naslov za obračun, država, DDV številka, naročnina, poraba, računi | zaračunavati plačljive pakete | izvajanje pogodbe, zakonska obveznost | 10 let za računovodske zapise |
 | Izmenjave s podporo | odgovarjati na zahteve | izvajanje pogodbe, zakoniti interes | 3 leta po zadnji izmenjavi |
 | Tehnični dnevniki strežnika: naslov IP, datum, zahtevana stran, brskalnik | varnost in pravilno delovanje storitve | zakoniti interes, zakonska obveznost | največ 1 leto |
@@ -68,6 +68,8 @@ Obdobje ogleda je odvisno od paketa; podatki se nato izbrišejo, ko se izvede re
 | Popis strojne in programske opreme | zadnje poročilo vsakega gostitelja | zadnje poročilo vsakega gostitelja | ko se izbriše gostitelj ali prostor |
 
 Nastavitve prostora (monitorji, nadzorne plošče, kanali, incidenti) se hranijo, dokler prostor obstaja. Na zahtevo lastnika se prostor in njegovi podatki izbrišejo, ne da bi čakali na te roke, ob upoštevanju obračunskih zapisov.
+
+Ko izbrišete svoj račun S33D, HYPHA v običajnih okoliščinah v 25 urah izbriše vaš račun in vsak prostor, katerega edini član ste bili, skupaj z njegovimi podatki. Skupni prostor ostane drugim članom: če ste bili njegov edini lastnik, lastnik postane skrbnik z najdaljšim stažem; ključi API, ki ste jih ustvarili, se izbrišejo, vaš naslov pa se v incidentih in dnevniku revizije nadomesti z nevtralno oznako. Kanali za obvestila ostanejo, kot jih je nastavil prostor. Dokumenti za obračun se hranijo 10 let, brez imena podjetja, e-naslova za račune in davčne številke.
 
 ## 4. Prejemniki in obdelovalci
 

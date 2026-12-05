@@ -12,6 +12,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -100,14 +101,14 @@ func (p *PiHole) login(ctx context.Context) error {
 	_ = json.Unmarshal(data, &r)
 	switch {
 	case code == http.StatusUnauthorized || (code == http.StatusOK && !r.Session.Valid):
-		return fmt.Errorf("/api/auth : mot de passe refusé (HTTP %d)", code)
+		return i18n.Errorf("/api/auth : mot de passe refusé (HTTP %d)", code)
 	case code == http.StatusTooManyRequests:
-		return fmt.Errorf("/api/auth : trop de sessions ou de tentatives (HTTP 429)")
+		return i18n.Errorf("/api/auth : trop de sessions ou de tentatives (HTTP 429)")
 	case code != http.StatusOK:
 		if r.Error.Message != "" {
 			return fmt.Errorf("/api/auth : HTTP %d (%s)", code, model.Truncate(r.Error.Message, 120))
 		}
-		return fmt.Errorf("/api/auth : HTTP %d (Pi-hole 6 attendu)", code)
+		return i18n.Errorf("/api/auth : HTTP %d (Pi-hole 6 attendu)", code)
 	}
 	p.sid = ""
 	if r.Session.SID != nil {
@@ -137,11 +138,11 @@ func (p *PiHole) get(ctx context.Context, path string, out any) error {
 			return err
 		}
 		if err := json.Unmarshal(data, out); err != nil {
-			return fmt.Errorf("%s : réponse illisible (%v)", path, err)
+			return i18n.Errorf("%s : réponse illisible (%v)", path, err)
 		}
 		return nil
 	}
-	return fmt.Errorf("%s : session refusée", path)
+	return i18n.Errorf("%s : session refusée", path)
 }
 
 func (p *PiHole) close() {
@@ -165,7 +166,7 @@ func (p *PiHole) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	var s piholeSummary
 	err := p.get(ctx, "/api/stats/summary", &s)
 	if err == nil && s.Queries.Total == nil {
-		err = fmt.Errorf("/api/stats/summary : réponse inattendue (Pi-hole 6 attendu)")
+		err = i18n.Errorf("/api/stats/summary : réponse inattendue (Pi-hole 6 attendu)")
 	}
 	if err != nil {
 		return p.fail(ts, tags, err)
@@ -197,29 +198,29 @@ func (p *PiHole) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		b.Gauge("pihole.gravity.age", "second", ageSeconds(now, s.Gravity.LastUpdate), kv...)
 	}
 	checks := []model.Check{}
-	var problems []string
+	var problems []i18n.Msg
 
 	var bl struct {
 		Blocking string   `json:"blocking"`
 		Timer    *float64 `json:"timer"`
 	}
 	if err := p.get(ctx, "/api/dns/blocking", &bl); err != nil {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	} else {
 		on := 0.0
-		st, msg := model.CheckOK, "blocage actif"
+		st, msg := model.CheckOK, i18n.F("blocage actif")
 		switch bl.Blocking {
 		case "enabled":
 			on = 1
 		case "disabled":
-			st, msg = model.CheckWarn, "blocage coupé"
+			st, msg = model.CheckWarn, i18n.F("blocage coupé")
 			if bl.Timer != nil && *bl.Timer > 0 {
-				msg += fmt.Sprintf(" (reprise dans %.0f s)", *bl.Timer)
+				msg = i18n.F("blocage coupé (reprise dans %.0f s)", *bl.Timer)
 			}
 		case "failed":
-			st, msg = model.CheckCrit, "blocage en échec (FTL n'a pas pu appliquer les listes)"
+			st, msg = model.CheckCrit, i18n.F("blocage en échec (FTL n'a pas pu appliquer les listes)")
 		default:
-			st, msg = model.CheckUnknown, "état du blocage inconnu : "+model.Truncate(bl.Blocking, 40)
+			st, msg = model.CheckUnknown, i18n.F("état du blocage inconnu : %s", model.Truncate(bl.Blocking, 40))
 		}
 		b.Gauge("pihole.blocking.enabled", "", on, kv...)
 		checks = append(checks, model.Check{TS: ts, Name: "pihole.blocking", Status: st, Message: msg, Tags: tags(kv...)})
@@ -231,7 +232,7 @@ func (p *PiHole) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		} `json:"messages"`
 	}
 	if err := p.get(ctx, "/api/info/messages", &msgs); err != nil {
-		problems = append(problems, err.Error())
+		problems = append(problems, i18n.FromErr(err))
 	} else {
 		by := map[string]float64{}
 		for _, m := range msgs.Messages {
@@ -258,12 +259,12 @@ func (p *PiHole) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	if p.version != "" {
 		b.Gauge("pihole.updates_available", "component", p.updates, kv...)
 	}
-	msg := fmt.Sprintf("Pi-hole %s : %.0f requêtes sur 24 h, %.1f %% bloquées, %.0f domaines en liste",
+	msg := i18n.F("Pi-hole %s : %.0f requêtes sur 24 h, %.1f %% bloquées, %.0f domaines en liste",
 		firstNonEmpty(p.version, "6"), *q.Total, q.PercentBlocked, s.Gravity.DomainsBeingBlocked)
 	conn := p.okCheck(ts, tags, msg)
 	if len(problems) > 0 {
-		conn.Status, conn.Message = model.CheckWarn, msg+" ; lecture partielle : "+model.Truncate(strings.Join(problems, " ; "), 300)
-		return append(checks, conn), "partiel : " + model.Truncate(problems[0], 200)
+		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", msg, i18n.Join(problems, " ; ").Truncate(300))
+		return append(checks, conn), "partiel : " + problems[0].Truncate(200).String()
 	}
 	return append(checks, conn), "ok"
 }

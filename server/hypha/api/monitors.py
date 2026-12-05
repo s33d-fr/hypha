@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Body, Depends, Query, Request
 
-from .. import audit
+from .. import audit, catalogue_i18n
 from ..auth.principal import Principal, member, viewer
 from ..db import fetch_all, fetch_one
 from ..errors import ApiError, bad_request, not_found
@@ -143,8 +143,10 @@ async def _insert(conn, p: Principal, mon: dict, request: Request, summary: str)
 # Routes fixes avant /monitors/{monitor_id} : « templates » ne doit pas être lu comme un identifiant.
 
 @router.get("/monitors/templates")
-async def monitor_templates(p: Principal = Depends(viewer)):
-    return ok(templates.catalogue())
+async def monitor_templates(request: Request, lang: str | None = Query(None, max_length=20),
+                            p: Principal = Depends(viewer)):
+    lg = catalogue_i18n.from_request(request, lang)
+    return ok([catalogue_i18n.template(t, lg) for t in templates.catalogue()])
 
 
 @router.post("/monitors/from-template")
@@ -153,6 +155,9 @@ async def monitor_from_template(request: Request, data: dict = Body(...), p: Pri
         definition = templates.build(data.get("template"), data.get("vars"))
     except ValueError as e:
         raise bad_request(str(e), "invalid_template")
+    lang = data.get("lang")
+    definition = catalogue_i18n.monitor(definition, catalogue_i18n.from_request(
+        request, lang if isinstance(lang, str) else None))
     for key in ("name", "channel_ids", "priority", "message", "tags", "options", "renotify_s"):
         if key in data:
             definition[key] = data[key]

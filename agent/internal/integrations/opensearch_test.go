@@ -54,8 +54,8 @@ func TestOpenSearchClusterAndNode(t *testing.T) {
 		checks, st = o.collect(context.Background(), time.Now().Add(time.Duration(i)*31*time.Second), b, testTags)
 	}
 	c := byName(checks)
-	if st != "ok" || c["opensearch.cluster_health"].Status != model.CheckWarn || !strings.Contains(c["opensearch.cluster_health"].Message, "3 non attribué") ||
-		!strings.Contains(c["opensearch.can_connect"].Message, "OpenSearch 2.19.7") || c["opensearch.cluster_health"].Tags["cluster"] != "search-cluster" {
+	if st != "ok" || c["opensearch.cluster_health"].Status != model.CheckWarn || !strings.Contains((c["opensearch.cluster_health"].Message).String(), "3 non attribué") ||
+		!strings.Contains((c["opensearch.can_connect"].Message).String(), "OpenSearch 2.19.7") || c["opensearch.cluster_health"].Tags["cluster"] != "search-cluster" {
 		t.Fatalf("contrôles : %q %+v", st, checks)
 	}
 	got := map[string]float64{}
@@ -76,7 +76,7 @@ func TestOpenSearchClusterAndNode(t *testing.T) {
 	// Mauvais mot de passe : CRIT sur la connexion, sans le mot de passe dans le message.
 	o = newOpenSearch(config.OpenSearchConfig{Enabled: "auto", URL: srv.URL, Username: "hypha", Password: "mauvais"})
 	checks, _ = o.collect(context.Background(), time.Now(), model.NewSeriesBuilder(0, testTags), testTags)
-	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message, "401") || strings.Contains(checks[0].Message, "mauvais") {
+	if len(checks) != 1 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message.String(), "401") || strings.Contains(checks[0].Message.String(), "mauvais") {
 		t.Fatalf("401 : %+v", checks)
 	}
 }

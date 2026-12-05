@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -57,7 +58,7 @@ func (r *RabbitMQ) get(ctx context.Context, path string, out any) error {
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode == http.StatusUnauthorized {
-		return fmt.Errorf("compte %q refusé (HTTP 401)", user)
+		return i18n.Errorf("compte %q refusé (HTTP 401)", user)
 	}
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("%s : HTTP %d", path, resp.StatusCode)
@@ -84,11 +85,11 @@ type rabbitOverview struct {
 		Unacked  float64 `json:"messages_unacknowledged"`
 	} `json:"queue_totals"`
 	Stats struct {
-		Publish     rabbitRate `json:"publish_details"`
-		DeliverGet  rabbitRate `json:"deliver_get_details"`
-		Ack         rabbitRate `json:"ack_details"`
-		Redeliver   rabbitRate `json:"redeliver_details"`
-		Unroutable  rabbitRate `json:"drop_unroutable_details"`
+		Publish    rabbitRate `json:"publish_details"`
+		DeliverGet rabbitRate `json:"deliver_get_details"`
+		Ack        rabbitRate `json:"ack_details"`
+		Redeliver  rabbitRate `json:"redeliver_details"`
+		Unroutable rabbitRate `json:"drop_unroutable_details"`
 	} `json:"message_stats"`
 }
 
@@ -129,7 +130,7 @@ func (r *RabbitMQ) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 		if silent, st := r.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "rabbitmq.can_connect", Status: model.CheckCrit, Message: err.Error(), Tags: tags(kv...)}},
+		return []model.Check{{TS: ts, Name: "rabbitmq.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)}},
 			"erreur : " + err.Error()
 	}
 	r.det.ok()
@@ -161,23 +162,23 @@ func (r *RabbitMQ) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 			if n.FDTotal > 0 {
 				b.Gauge("rabbitmq.node.fd.usage", "percent", round1(100*n.FDUsed/n.FDTotal), nkv...)
 			}
-			st, msg := model.CheckOK, "nœud en marche"
-			var alarms []string
+			st, msg := model.CheckOK, i18n.F("nœud en marche")
+			var alarms []i18n.Msg
 			if n.MemAlarm {
-				alarms = append(alarms, "alarme mémoire")
+				alarms = append(alarms, i18n.F("alarme mémoire"))
 			}
 			if n.DiskAlarm {
-				alarms = append(alarms, "alarme disque")
+				alarms = append(alarms, i18n.F("alarme disque"))
 			}
 			switch {
 			case !n.Running:
-				st, msg = model.CheckCrit, "nœud arrêté"
+				st, msg = model.CheckCrit, i18n.F("nœud arrêté")
 			case len(alarms) > 0:
-				st, msg = model.CheckCrit, strings.Join(alarms, ", ")+" : publications bloquées"
+				st, msg = model.CheckCrit, i18n.F("%s : publications bloquées", i18n.Join(alarms, ", "))
 			case len(n.Partitions) > 0:
-				st, msg = model.CheckCrit, fmt.Sprintf("partition réseau avec %d nœud(s)", len(n.Partitions))
+				st, msg = model.CheckCrit, i18n.F("partition réseau avec %d nœud(s)", len(n.Partitions))
 			}
-			checks = append(checks, model.Check{TS: ts, Name: "rabbitmq.node", Status: st, Message: n.Name + " : " + msg, Tags: tags(nkv...)})
+			checks = append(checks, model.Check{TS: ts, Name: "rabbitmq.node", Status: st, Message: i18n.F("%s : %s", n.Name, msg), Tags: tags(nkv...)})
 		}
 	}
 	var queues []rabbitQueue
@@ -199,6 +200,6 @@ func (r *RabbitMQ) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 		name = "RabbitMQ"
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "rabbitmq.can_connect", Status: model.CheckOK,
-		Message: fmt.Sprintf("RabbitMQ %s joignable (%s)", ov.Version, name), Tags: tags(kv...)})
+		Message: i18n.F("RabbitMQ %s joignable (%s)", ov.Version, name), Tags: tags(kv...)})
 	return checks, "ok"
 }

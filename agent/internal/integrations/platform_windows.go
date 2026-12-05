@@ -15,6 +15,7 @@ import (
 	"golang.org/x/sys/windows/registry"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -67,7 +68,7 @@ func openPDH(paths []string) (*pdhQuery, error) {
 		var c uintptr
 		if r, _, _ := procPdhAddEnglishCounter.Call(q.h, uintptr(unsafe.Pointer(ptr)), 0, uintptr(unsafe.Pointer(&c))); r != 0 {
 			q.close()
-			return nil, fmt.Errorf("compteur %s absent (0x%x)", p, r)
+			return nil, i18n.Errorf("compteur %s absent (0x%x)", p, r)
 		}
 		q.counters[p] = c
 	}
@@ -115,7 +116,9 @@ type IIS struct {
 	q   *pdhQuery
 }
 
-func newIIS(cfg config.IntegrationToggle) *IIS { return &IIS{cfg: cfg, det: detector{mode: cfg.Enabled}} }
+func newIIS(cfg config.IntegrationToggle) *IIS {
+	return &IIS{cfg: cfg, det: detector{mode: cfg.Enabled}}
+}
 
 func (i *IIS) name() string          { return "iis" }
 func (i *IIS) close()                { i.q.close(); i.q = nil }
@@ -139,7 +142,7 @@ func (i *IIS) collect(_ context.Context, now time.Time, b *model.SeriesBuilder, 
 		if silent, st := i.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("iis", ts, false, err.Error(), tags())}, st
+			return []model.Check{canConnect("iis", ts, false, i18n.FromErr(err), tags())}, st
 		}
 	}
 	i.det.ok()
@@ -149,7 +152,7 @@ func (i *IIS) collect(_ context.Context, now time.Time, b *model.SeriesBuilder, 
 	if x, ok := v[iisConnections]; ok {
 		b.Gauge("iis.current_connections", "count", x)
 	}
-	return []model.Check{canConnect("iis", ts, true, "compteurs Web Service lus", tags())}, "ok"
+	return []model.Check{canConnect("iis", ts, true, i18n.F("compteurs Web Service lus"), tags())}, "ok"
 }
 
 // ── SQL Server ───────────────────────────────────────────────────────────────────────────
@@ -232,7 +235,7 @@ func (m *MSSQL) collect(_ context.Context, now time.Time, b *model.SeriesBuilder
 			q.close()
 			delete(m.q, inst)
 			state = "partiel : " + inst + " : " + err.Error()
-			checks = append(checks, canConnect("mssql", ts, false, "compteurs de l'instance illisibles (service arrêté ?) : "+err.Error(), tags("instance", inst)))
+			checks = append(checks, canConnect("mssql", ts, false, i18n.F("compteurs de l'instance illisibles (service arrêté ?) : %s", err), tags("instance", inst)))
 			continue
 		}
 		if x, ok := v[p[0]]; ok {
@@ -244,7 +247,7 @@ func (m *MSSQL) collect(_ context.Context, now time.Time, b *model.SeriesBuilder
 		if x, ok := v[p[2]]; ok {
 			b.Gauge("mssql.user_connections", "count", x, "instance", inst)
 		}
-		checks = append(checks, canConnect("mssql", ts, true, "compteurs de performance lus", tags("instance", inst)))
+		checks = append(checks, canConnect("mssql", ts, true, i18n.F("compteurs de performance lus"), tags("instance", inst)))
 	}
 	return checks, state
 }
@@ -280,7 +283,7 @@ func openPDHAny(paths []string) (*pdhQuery, error) {
 	}
 	if len(q.counters) == 0 {
 		q.close()
-		return nil, errors.New("aucun des compteurs n'existe")
+		return nil, i18n.Errorf("aucun des compteurs n'existe")
 	}
 	return q, nil
 }
@@ -375,7 +378,7 @@ func (e *Exchange) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := e.det.failed(err.Error()); silent {
 			return nil, st
 		} else {
-			return []model.Check{canConnect("exchange", ts, false, "compteurs Exchange illisibles : "+err.Error(), tags())}, st
+			return []model.Check{canConnect("exchange", ts, false, i18n.F("compteurs Exchange illisibles : %s", err), tags())}, st
 		}
 	}
 	e.det.ok()
@@ -384,9 +387,9 @@ func (e *Exchange) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 	for _, db := range sortedInstances(mounted) {
 		v := mounted[db]
 		b.Gauge("exchange.database.mounted", "count", v, "database", db)
-		st, msg := model.CheckOK, "base montée"
+		st, msg := model.CheckOK, i18n.F("base montée")
 		if v < 1 {
-			st, msg = model.CheckCrit, "base démontée : les boîtes qu'elle porte ne reçoivent plus rien"
+			st, msg = model.CheckCrit, i18n.F("base démontée : les boîtes qu'elle porte ne reçoivent plus rien")
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "exchange.database.mounted", Status: st, Message: msg, Tags: tags("database", db)})
 	}
@@ -398,18 +401,24 @@ func (e *Exchange) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 			totals[s.metric] += vals[inst]
 		}
 	}
-	for _, c := range []struct{ metric, what string }{{"poison", "en quarantaine (poison)"}, {"suspended", "suspendu(s)"}} {
+	for _, c := range []struct {
+		metric string
+		msg    func(n float64) i18n.Msg
+	}{
+		{"poison", func(n float64) i18n.Msg { return i18n.F("%g message(s) en quarantaine (poison)", n) }},
+		{"suspended", func(n float64) i18n.Msg { return i18n.F("%g message(s) suspendu(s)", n) }},
+	} {
 		n := totals[c.metric]
 		st := model.CheckOK
 		if n > 0 {
 			st = model.CheckWarn
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "exchange.queue." + c.metric, Status: st,
-			Message: fmt.Sprintf("%g message(s) %s", n, c.what), Tags: tags()})
+			Message: c.msg(n), Tags: tags()})
 	}
 	if v, ok := scalars[exImap]; ok {
 		b.Gauge("exchange.imap.connections", "count", v)
 	}
-	checks = append(checks, canConnect("exchange", ts, true, "compteurs Exchange lus", tags()))
+	checks = append(checks, canConnect("exchange", ts, true, i18n.F("compteurs Exchange lus"), tags()))
 	return checks, "ok"
 }

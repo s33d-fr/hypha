@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /pl/privacy/
 title: Polityka prywatności HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Jak S33D przetwarza dane osobowe w usłudze HYPHA: dane konta i rozliczeń, dane monitorowania klientów, okresy retencji, podmioty przetwarzające, hosting we Francji, prawa osób, których dane dotyczą."
-lead: "HYPHA jest hostowana przez S33D na własnej infrastrukturze, we Francji. Ta strona mówi, jakie dane przetwarzamy, po co, jak długo, z kim i jak skorzystać ze swoich praw. Wersja z 19 listopada 2026. To tłumaczenie na język polski udostępniono dla wygody; wiążąca jest wersja francuska."
+lead: "HYPHA jest hostowana przez S33D na własnej infrastrukturze, we Francji. Ta strona mówi, jakie dane przetwarzamy, po co, jak długo, z kim i jak skorzystać ze swoich praw. Wersja z 4 grudnia 2026. To tłumaczenie na język polski udostępniono dla wygody; wiążąca jest wersja francuska."
 ---
 > Tłumaczenie udostępnione dla wygody. Wiążąca jest wyłącznie wersja francuska.
 
@@ -26,10 +26,10 @@ Przy własnym hostingu (formuła Libre) S33D nie otrzymuje żadnych danych: wszy
 
 | Dane | Cel | Podstawa prawna | Retencja |
 |---|---|---|---|
-| Konto: identyfikator, adres e-mail, nazwa, data ostatniego logowania | utworzenie i zabezpieczenie dostępu, powiązanie z przestrzeniami roboczymi | wykonanie umowy | dopóki istnieje konto; usunięcie na żądanie |
-| Przestrzenie robocze: członkostwo, rola, zaproszenia | zarządzanie uprawnieniami w przestrzeni roboczej | wykonanie umowy | dopóki istnieje przestrzeń robocza |
+| Konto: identyfikator, adres e-mail, nazwa, data ostatniego logowania | utworzenie i zabezpieczenie dostępu, powiązanie z przestrzeniami roboczymi | wykonanie umowy | dopóki istnieje konto; usunięcie na żądanie, albo w ciągu 25 godzin od usunięcia Twojego konta S33D |
+| Przestrzenie robocze: członkostwo, rola, zaproszenia | zarządzanie uprawnieniami w przestrzeni roboczej | wykonanie umowy | dopóki istnieje przestrzeń robocza; Twoje członkostwo kończy się wraz z kontem |
 | Sesja: ciasteczko `hypha_session`, adres IP i przeglądarka sesji | utrzymanie zalogowania | wykonanie umowy | 7 dni |
-| Dziennik audytu: autor, działanie, obiekt, data, adres IP | bezpieczeństwo, dowód zmian | prawnie uzasadniony interes | 13 miesięcy |
+| Dziennik audytu: autor, działanie, obiekt, data, adres IP, przeglądarka | bezpieczeństwo, dowód zmian | prawnie uzasadniony interes | 13 miesięcy; po usunięciu konta Twoje wpisy tracą Twoje imię i nazwisko, adres IP i przeglądarkę |
 | Rozliczenia: nazwa firmy, e-mail rozliczeniowy, kraj, numer VAT, subskrypcja, zużycie, faktury | rozliczanie formuł płatnych | wykonanie umowy, obowiązek prawny | 10 lat dla dokumentów księgowych |
 | Korespondencja ze wsparciem | odpowiadanie na zgłoszenia | wykonanie umowy, prawnie uzasadniony interes | 3 lata od ostatniej wymiany |
 | Techniczne logi serwera: adres IP, data, żądana strona, przeglądarka | bezpieczeństwo i prawidłowe działanie usługi | prawnie uzasadniony interes, obowiązek prawny | najwyżej 1 rok |
@@ -67,6 +67,8 @@ Okres wyświetlania zależy od formuły; dane są następnie usuwane przy regula
 | Inwentarz sprzętu i oprogramowania | ostatni raport każdego hosta | ostatni raport każdego hosta | po usunięciu hosta lub przestrzeni roboczej |
 
 Ustawienia przestrzeni roboczej (monitory, pulpity, kanały, incydenty) są przechowywane, dopóki istnieje przestrzeń robocza. Na żądanie właściciela przestrzeń robocza i jej dane są usuwane bez czekania na te terminy, z zastrzeżeniem dokumentów rozliczeniowych.
+
+Gdy usuniesz swoje konto S33D, HYPHA w normalnych warunkach w ciągu 25 godzin usuwa Twoje konto i każdą przestrzeń roboczą bez innych członków, wraz z jej danymi. Przestrzeń wspólna zostaje dla pozostałych członków: jeśli nie ma innego właściciela, staje się nim najdłużej obecny administrator; utworzone przez Ciebie klucze API są usuwane, a Twój adres zostaje zastąpiony neutralną wzmianką w incydentach i w dzienniku audytu. Kanały powiadomień pozostają takie, jak skonfigurowano je w przestrzeni. Dokumenty rozliczeniowe są przechowywane 10 lat, bez nazwy firmy, adresu e-mail do faktur ani numeru VAT.
 
 ## 4. Odbiorcy i podmioty przetwarzające
 

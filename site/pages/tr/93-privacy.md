@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /tr/privacy/
 title: HYPHA gizlilik politikası
-updated: 2026-11-19
+updated: 2026-12-04
 description: "S33D'nin HYPHA hizmetinde kişisel verileri nasıl işlediği: hesap ve faturalandırma verileri, müşterilerin izleme verileri, saklama süreleri, veri işleyenler, Fransa'da barındırma, ilgili kişilerin hakları."
-lead: HYPHA, S33D tarafından kendi altyapısında, Fransa'da barındırılır. Bu sayfa hangi verileri, neden, ne kadar süreyle, kimlerle işlediğimizi ve haklarınızı nasıl kullanacağınızı anlatır. 19 Kasım 2026 tarihli sürüm. Bu Türkçe çeviri kolaylık sağlamak amacıyla sunulmuştur; Fransızca sürüm geçerlidir.
+lead: HYPHA, S33D tarafından kendi altyapısında, Fransa'da barındırılır. Bu sayfa hangi verileri, neden, ne kadar süreyle, kimlerle işlediğimizi ve haklarınızı nasıl kullanacağınızı anlatır. 4 Aralık 2026 tarihli sürüm. Bu Türkçe çeviri kolaylık sağlamak amacıyla sunulmuştur; Fransızca sürüm geçerlidir.
 ---
 
 > Bu çeviri bilgi amaçlıdır. Yalnızca Fransızca sürüm hukuken bağlayıcıdır.
@@ -27,10 +27,10 @@ Kendi sunucunuzda barındırırken (Libre planı) S33D hiçbir veri almaz: her �
 
 | Veriler | Amaç | Hukuki dayanak | Saklama |
 |---|---|---|---|
-| Hesap: tanımlayıcı, e-posta adresi, ad, son oturum açma tarihi | erişimi oluşturmak ve güvenceye almak, çalışma alanlarına bağlamak | sözleşmenin ifası | hesap var olduğu sürece; talep üzerine silme |
-| Çalışma alanları: üyelik, rol, davetler | bir çalışma alanı içindeki hakları yönetmek | sözleşmenin ifası | çalışma alanı var olduğu sürece |
+| Hesap: tanımlayıcı, e-posta adresi, ad, son oturum açma tarihi | erişimi oluşturmak ve güvenceye almak, çalışma alanlarına bağlamak | sözleşmenin ifası | hesap var olduğu sürece; talep üzerine silme; ya da S33D hesabınızı silmenizden sonraki 25 saat içinde |
+| Çalışma alanları: üyelik, rol, davetler | bir çalışma alanı içindeki hakları yönetmek | sözleşmenin ifası | çalışma alanı var olduğu sürece; üyeliğiniz hesabınızla birlikte sona erer |
 | Oturum: `__Host-hypha_session` çerezi, oturumun IP adresi ve tarayıcısı | oturumunuzu açık tutmak | sözleşmenin ifası | 7 gün |
-| Denetim kaydı: yazar, işlem, nesne, tarih, IP adresi | güvenlik, değişikliklerin kanıtı | meşru menfaat | 13 ay |
+| Denetim kaydı: yazar, işlem, nesne, tarih, IP adresi, tarayıcı | güvenlik, değişikliklerin kanıtı | meşru menfaat | 13 ay; hesabınızı sildiğinizde kayıtlarınızdan adınız, IP adresiniz ve tarayıcınız kaldırılır |
 | Faturalandırma: şirket adı, fatura e-postası, ülke, KDV numarası, abonelik, kullanım, faturalar | ücretli planları faturalandırmak | sözleşmenin ifası, hukuki yükümlülük | muhasebe kayıtları için 10 yıl |
 | Destekle yazışmalar | talepleri yanıtlamak | sözleşmenin ifası, meşru menfaat | son yazışmadan 3 yıl sonra |
 | Sunucu teknik günlükleri: IP adresi, tarih, istenen sayfa, tarayıcı | hizmetin güvenliği ve düzgün işleyişi | meşru menfaat, hukuki yükümlülük | en fazla 1 yıl |
@@ -68,6 +68,8 @@ Görüntüleme süresi plana bağlıdır; veriler ardından, son sütunda göste
 | Donanım ve yazılım envanteri | her ana makinenin son raporu | her ana makinenin son raporu | ana makine veya çalışma alanı silindiğinde |
 
 Çalışma alanı ayarları (izleyiciler, panolar, kanallar, olaylar) çalışma alanı var olduğu sürece saklanır. Sahibinin talebi üzerine çalışma alanı ve verileri, faturalandırma kayıtları saklı kalmak üzere, bu sürelerin dolması beklenmeden silinir.
+
+S33D hesabınızı sildiğinizde HYPHA, normal koşullarda 25 saat içinde hesabınızı ve tek üyesi olduğunuz her çalışma alanını verileriyle birlikte siler. Paylaşılan bir çalışma alanı diğer üyelerinde kalır: tek sahibi sizseniz, en eski yönetici sahip olur; oluşturduğunuz API anahtarları silinir ve adresiniz olaylarda ve denetim kaydında tarafsız bir ifadeyle değiştirilir. Bildirim kanalları, çalışma alanının ayarladığı gibi kalır. Faturalama belgeleri 10 yıl boyunca şirket adı, fatura e-postası ve vergi numarası olmadan saklanır.
 
 ## 4. Alıcılar ve veri işleyenler
 

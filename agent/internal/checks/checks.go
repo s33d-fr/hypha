@@ -6,7 +6,6 @@ package checks
 import (
 	"context"
 	"crypto/tls"
-	"fmt"
 	"io"
 	"log/slog"
 	"net"
@@ -15,6 +14,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -41,7 +41,7 @@ func NewRunner(cfg config.ChecksConfig, log *slog.Logger) *Runner {
 // Run fait un cycle ; err signale un échec de la surveillance des services elle-même.
 func (r *Runner) Run(ctx context.Context, now time.Time, tags model.TagFunc) ([]model.Check, []model.Event, error) {
 	ts := model.Ms(now)
-	checks := []model.Check{{TS: ts, Name: "hypha.agent.up", Status: model.CheckOK, Message: "ok", Tags: tags()}}
+	checks := []model.Check{{TS: ts, Name: "hypha.agent.up", Status: model.CheckOK, Message: i18n.F("ok"), Tags: tags()}}
 
 	var svcErr error
 	var events []model.Event
@@ -79,7 +79,7 @@ func (r *Runner) Run(ctx context.Context, now time.Time, tags model.TagFunc) ([]
 // httpCheck : statut attendu → OK, autre statut ou erreur → CRIT. Les redirections sont
 // suivies (comparaison sur la réponse finale) ; le mandataire de l'agent n'est pas utilisé,
 // le contrôle vise des services joignables depuis l'hôte.
-func httpCheck(ctx context.Context, h config.HTTPCheck) (int, string) {
+func httpCheck(ctx context.Context, h config.HTTPCheck) (int, i18n.Msg) {
 	ctx, cancel := context.WithTimeout(ctx, h.Timeout.D())
 	defer cancel()
 	client := &http.Client{Transport: &http.Transport{
@@ -89,41 +89,41 @@ func httpCheck(ctx context.Context, h config.HTTPCheck) (int, string) {
 	}}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, h.URL, nil)
 	if err != nil {
-		return model.CheckUnknown, err.Error()
+		return model.CheckUnknown, i18n.FromErr(err)
 	}
 	req.Header.Set("User-Agent", "hypha-agent (contrôle)")
 	start := time.Now()
 	resp, err := client.Do(req)
 	elapsed := time.Since(start).Milliseconds()
 	if err != nil {
-		return model.CheckCrit, fmt.Sprintf("injoignable en %d ms : %v", elapsed, err)
+		return model.CheckCrit, i18n.F("injoignable en %d ms : %v", elapsed, err)
 	}
 	io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
 	resp.Body.Close()
 	if resp.StatusCode != h.ExpectStatus {
-		return model.CheckCrit, fmt.Sprintf("HTTP %d (attendu %d) en %d ms", resp.StatusCode, h.ExpectStatus, elapsed)
+		return model.CheckCrit, i18n.F("HTTP %d (attendu %d) en %d ms", resp.StatusCode, h.ExpectStatus, elapsed)
 	}
-	return model.CheckOK, fmt.Sprintf("HTTP %d en %d ms", resp.StatusCode, elapsed)
+	return model.CheckOK, i18n.F("HTTP %d en %d ms", resp.StatusCode, elapsed)
 }
 
 // tcpCheck : connexion établie → OK, refus ou délai dépassé → CRIT.
-func tcpCheck(ctx context.Context, t config.TCPCheck) (int, string) {
+func tcpCheck(ctx context.Context, t config.TCPCheck) (int, i18n.Msg) {
 	d := net.Dialer{Timeout: t.Timeout.D()}
 	start := time.Now()
 	c, err := d.DialContext(ctx, "tcp", t.Address)
 	elapsed := time.Since(start).Milliseconds()
 	if err != nil {
-		return model.CheckCrit, fmt.Sprintf("connexion impossible en %d ms : %v", elapsed, err)
+		return model.CheckCrit, i18n.F("connexion impossible en %d ms : %v", elapsed, err)
 	}
 	c.Close()
-	return model.CheckOK, fmt.Sprintf("connexion établie en %d ms", elapsed)
+	return model.CheckOK, i18n.F("connexion établie en %d ms", elapsed)
 }
 
 // stateEvent construit l'événement « X : ancien → nouveau ».
-func stateEvent(now time.Time, kind, name, from, to, text, alert string, tags map[string]string) model.Event {
-	title := fmt.Sprintf("%s : %s → %s", name, from, to)
+func stateEvent(now time.Time, kind, name, from, to string, text i18n.Msg, alert string, tags map[string]string) model.Event {
+	title := i18n.F("%s : %s → %s", name, from, to)
 	if from == "" {
-		title = fmt.Sprintf("%s : %s", name, to)
+		title = i18n.F("%s : %s", name, to)
 	}
 	return model.Event{
 		TS: model.Ms(now), Source: "agent", Type: "service_state",

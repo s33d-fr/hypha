@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -58,7 +59,7 @@ func (c *cloudConn) collect(_ context.Context, now time.Time, b *model.SeriesBui
 	}
 	ts := model.Ms(now)
 	if now.Sub(s.at) > 3*c.interval+time.Minute {
-		return []model.Check{canConnect(c.id, ts, false, "aucun relevé depuis "+now.Sub(s.at).Round(time.Second).String(), tags())}, "erreur : relevé périmé"
+		return []model.Check{canConnect(c.id, ts, false, i18n.F("aucun relevé depuis %s", now.Sub(s.at).Round(time.Second)), tags())}, "erreur : relevé périmé"
 	}
 	out := make([]model.Check, 0, len(s.checks))
 	for _, ch := range s.checks {

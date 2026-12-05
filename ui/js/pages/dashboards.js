@@ -2,7 +2,7 @@
 // grille de 12 colonnes, édition (ajout, déplacement, taille, réglages), variables de modèle à valeurs
 // multiples, rafraîchissement automatique, mode TV avec rotation, comparaison avec la période précédente.
 import { h, clear, icon, on } from '../dom.js';
-import { t, tn } from '../i18n.js';
+import { t, tn, getLang } from '../i18n.js';
 import { get, post, put, del, asList, isAbort } from '../api.js';
 import { fmtRel, fmtHM, toMs } from '../format.js';
 import { section, empty, panel, modal, field, select, toast, confirmDialog, errorMessage, errorState, loading, searchInput, dropdown, menuItem, pills, copyButton } from '../components/ui.js';
@@ -175,7 +175,7 @@ function catalogueDialog(ctx) {
           btn.addEventListener('click', async () => {
             btn.disabled = true;
             try {
-              const r = await post('/dashboards/catalogue/' + encodeURIComponent(x.id), {});
+              const r = await post('/dashboards/catalogue/' + encodeURIComponent(x.id), { lang: getLang() });
               const id = r && (r.id || (r.dashboard && r.dashboard.id));
               m.close();
               toast(t('dash.cat.installed', { title: x.title }), 'ok');
@@ -193,7 +193,7 @@ function catalogueDialog(ctx) {
     drawCards();
     setTimeout(() => search.input.focus(), 0);
   }
-  get('/dashboards/catalogue', null, { signal: ctx.signal }).then((r) => {
+  get('/dashboards/catalogue', { lang: getLang() }, { signal: ctx.signal }).then((r) => {
     all = asList(r, 'dashboards');
     if (!all.length) { clear(body); body.appendChild(empty(null, t('dash.cat.none'))); return; }
     draw();

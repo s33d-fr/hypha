@@ -5,7 +5,7 @@ title: Ajan yapılandırma başvurusu
 nav: Ajan yapılandırması
 section: Ajanı kurun
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: hypha.yaml ve conf.d içindeki her anahtar: anahtar, sunucu, etiketler, günlükler, süreçler, ağ, kontroller, entegrasyonlar, SNMP, eylemler, güncellemeler.
 lead: Bir ana dosya, conf.d içinde eklemeler ve yeniden başlatmadan önce her şeyi denetleyen bir komut.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

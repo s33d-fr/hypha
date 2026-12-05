@@ -27,6 +27,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/exposure"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 	"s33d.fr/hypha/agent/internal/state"
 )
@@ -240,12 +241,12 @@ func TestFreeboxExposure(t *testing.T) {
 	if c := checkByName(cs, "box.can_connect"); c == nil || c.Status != model.CheckOK {
 		t.Fatalf("box.can_connect : %+v", c)
 	}
-	if c := checkByName(cs, "box.wan"); c == nil || c.Status != model.CheckOK || !strings.Contains(c.Message, "ftth") {
+	if c := checkByName(cs, "box.wan"); c == nil || c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "ftth") {
 		t.Fatalf("box.wan : %+v", c)
 	}
 	c := checkByName(cs, "box.exposure")
-	if c == nil || c.Status != model.CheckOK || !strings.Contains(c.Message, "redirection tcp/443 → 172.24.77.3:443 (HTTPS)") ||
-		!strings.Contains(c.Message, "accès à distance à Freebox OS en HTTPS sur tcp/16000") || strings.Contains(c.Message, "tcp/22") {
+	if c == nil || c.Status != model.CheckOK || !strings.Contains(c.Message.String(), "redirection tcp/443 → 172.24.77.3:443 (HTTPS)") ||
+		!strings.Contains(c.Message.String(), "accès à distance à Freebox OS en HTTPS sur tcp/16000") || strings.Contains(c.Message.String(), "tcp/22") {
 		t.Fatalf("box.exposure au premier relevé : %+v", c)
 	}
 	for metric, want := range map[string]float64{"box.wan.up": 1, "box.wan.rate_in": 2232317, "box.wan.bandwidth_out": 900000000,
@@ -260,8 +261,8 @@ func TestFreeboxExposure(t *testing.T) {
 	evs := sink.take()
 	var ref, pin bool
 	for _, e := range evs {
-		ref = ref || e.Type == "box_exposure_reference" && strings.Contains(e.Text, "tcp/443")
-		pin = pin || e.Type == "box_tls_pinned" && strings.Contains(e.Text, "abcd1234.fbxos.example")
+		ref = ref || e.Type == "box_exposure_reference" && strings.Contains(e.Text.String(), "tcp/443")
+		pin = pin || e.Type == "box_tls_pinned" && strings.Contains(e.Text.String(), "abcd1234.fbxos.example")
 	}
 	if !ref || !pin {
 		t.Fatalf("événements du premier relevé : %+v", evs)
@@ -280,8 +281,8 @@ func TestFreeboxExposure(t *testing.T) {
 	now = now.Add(time.Minute)
 	ss, cs, _ = run()
 	c = checkByName(cs, "box.exposure")
-	if c == nil || c.Status != model.CheckWarn || !strings.Contains(c.Message, "redirection udp/5000-5010 → 172.24.77.5:5000 (jeu) depuis 203.0.113.7 seulement") ||
-		!strings.Contains(c.Message, "zone exposée (DMZ) vers 172.24.77.9") || !strings.Contains(c.Message, "exposition accepter box-freebox") {
+	if c == nil || c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "redirection udp/5000-5010 → 172.24.77.5:5000 (jeu), réservé à la source 203.0.113.7") ||
+		!strings.Contains(c.Message.String(), "zone exposée (DMZ) vers 172.24.77.9") || !strings.Contains(c.Message.String(), "exposition accepter box-freebox") {
 		t.Fatalf("box.exposure après ouverture : %+v", c)
 	}
 	if v, _ := seriesValue(ss, "box.exposure.new"); v != 2 {
@@ -313,7 +314,7 @@ func TestFreeboxExposure(t *testing.T) {
 	fb.mu.Unlock()
 	now = now.Add(time.Minute)
 	_, cs, st = run()
-	if c := checkByName(cs, "box.exposure"); c == nil || c.Status != model.CheckUnknown || !strings.Contains(c.Message, "lecture partielle") ||
+	if c := checkByName(cs, "box.exposure"); c == nil || c.Status != model.CheckUnknown || !strings.Contains(c.Message.String(), "lecture partielle") ||
 		!strings.HasPrefix(st, "partiel") {
 		t.Fatalf("lecture partielle : %+v %q", c, st)
 	}
@@ -338,7 +339,7 @@ func TestFreeboxExposure(t *testing.T) {
 	b2.http.base = other.URL
 	sb := model.NewSeriesBuilder(model.Ms(now), defTags)
 	cs, st = b2.collect(context.Background(), now, sb, defTags)
-	if c := checkByName(cs, "box.can_connect"); c == nil || c.Status != model.CheckCrit || !strings.Contains(c.Message, "autorité du certificat de la box changée") {
+	if c := checkByName(cs, "box.can_connect"); c == nil || c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "autorité du certificat de la box changée") {
 		t.Fatalf("certificat changé : %+v %q", c, st)
 	}
 }
@@ -355,7 +356,7 @@ func TestFreeboxBadToken(t *testing.T) {
 	b := newBox(cfg, Deps{})
 	sb := model.NewSeriesBuilder(0, defTags)
 	cs, _ := b.collect(context.Background(), time.Now(), sb, defTags)
-	if c := checkByName(cs, "box.can_connect"); c == nil || c.Status != model.CheckCrit || !strings.Contains(c.Message, "jeton d'application refusé") {
+	if c := checkByName(cs, "box.can_connect"); c == nil || c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), "jeton d'application refusé") {
 		t.Fatalf("%+v", cs)
 	}
 }
@@ -460,8 +461,8 @@ func TestLiveboxExposure(t *testing.T) {
 		t.Fatalf("état %q : %+v", st, cs)
 	}
 	c := checkByName(cs, "box.exposure")
-	if c == nil || !strings.Contains(c.Message, "redirection tcp/993 → 172.24.77.106:993 (IMAPS)") ||
-		!strings.Contains(c.Message, "pare-feu IPv6 de la Livebox coupé") || strings.Contains(c.Message, "udp/53") {
+	if c == nil || !strings.Contains(c.Message.String(), "redirection tcp/993 → 172.24.77.106:993 (IMAPS)") ||
+		!strings.Contains(c.Message.String(), "pare-feu IPv6 de la Livebox coupé") || strings.Contains(c.Message.String(), "udp/53") {
 		t.Fatalf("box.exposure : %+v", c)
 	}
 	if c := checkByName(cs, "box.wan"); c == nil || c.Status != model.CheckOK {
@@ -481,7 +482,7 @@ func TestLiveboxExposure(t *testing.T) {
 	lb.mu.Unlock()
 	now = now.Add(time.Minute)
 	cs, _ = b.collect(context.Background(), now, model.NewSeriesBuilder(model.Ms(now), defTags), defTags)
-	if c := checkByName(cs, "box.exposure"); c.Status != model.CheckWarn || !strings.Contains(c.Message, "UPnP actif") {
+	if c := checkByName(cs, "box.exposure"); c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "UPnP actif") {
 		t.Fatalf("UPnP : %+v", c)
 	}
 	// Mot de passe refusé : une seule tentative, puis pause.
@@ -492,7 +493,7 @@ func TestLiveboxExposure(t *testing.T) {
 	for i := 0; i < 3; i++ {
 		cs, _ = b2.collect(context.Background(), now, model.NewSeriesBuilder(0, defTags), defTags)
 	}
-	if lb2.logins != 1 || !strings.Contains(checkByName(cs, "box.can_connect").Message, "nouvel essai après") {
+	if lb2.logins != 1 || !strings.Contains((checkByName(cs, "box.can_connect").Message).String(), "nouvel essai après") {
 		t.Fatalf("pause après refus : %d connexions, %+v", lb2.logins, cs)
 	}
 }
@@ -568,8 +569,8 @@ func TestExposureTracker(t *testing.T) {
 	store := &state.Store{Dir: dir}
 	tr := exposure.New(store, "listeners")
 	now := time.Now()
-	a := exposure.Item{Key: "tcp/22", Label: "tcp/22"}
-	b := exposure.Item{Key: "tcp/8080", Label: "tcp/8080"}
+	a := exposure.Item{Key: "tcp/22", Label: i18n.Todo("tcp/22")}
+	b := exposure.Item{Key: "tcp/8080", Label: i18n.Todo("tcp/8080")}
 	res, err := tr.Update(now, []exposure.Item{a})
 	if err != nil || !res.First || len(res.Current) != 1 || len(res.New) != 0 {
 		t.Fatalf("premier relevé : %+v %v", res, err)
@@ -628,7 +629,7 @@ func TestListenItems(t *testing.T) {
 	items := listenItems(socks, r, map[string]bool{"udp/5353": true})
 	got := map[string]string{}
 	for _, it := range items {
-		got[it.Key] = it.Label
+		got[it.Key] = it.Label.String()
 	}
 	want := map[string]string{
 		"tcp/22":                 "tcp/22 sur toutes les adresses (sshd)",
@@ -649,7 +650,7 @@ func TestListenItems(t *testing.T) {
 	items = listenItems(socks, r, nil)
 	got = map[string]string{}
 	for _, it := range items {
-		got[it.Key] = it.Label
+		got[it.Key] = it.Label.String()
 	}
 	if got[windowsReservedKey] != "udp, port variable de System (port 955 aujourd'hui), sur toutes les adresses" || got["udp/955"] != "" {
 		t.Errorf("port réservé de System : %v", got)
@@ -699,8 +700,8 @@ func migrationCases() []migrationCase {
 		}, accepted: func(m map[string]exposure.Item) { // la référence date du démarrage précédent
 			delete(m, "udp/955")
 			delete(m, "udp/983")
-			m["udp/957"] = exposure.Item{Key: "udp/957", Label: "udp/957 sur toutes les adresses (System)"}
-			m["udp/966"] = exposure.Item{Key: "udp/966", Label: "udp/966 sur toutes les adresses (System)"}
+			m["udp/957"] = exposure.Item{Key: "udp/957", Label: i18n.Todo("udp/957 sur toutes les adresses (System)")}
+			m["udp/966"] = exposure.Item{Key: "udp/966", Label: i18n.Todo("udp/966 sur toutes les adresses (System)")}
 		}, extra: listenSock{Proto: "tcp", Addr: any4, Port: 8080, Process: "nouveau.exe"}, newKey: "tcp/8080",
 			variant: listenSock{Proto: "udp", Addr: any6, Port: 1001, Process: "System"}},
 	}
@@ -904,7 +905,7 @@ func TestAuthWatch(t *testing.T) {
 	sb := model.NewSeriesBuilder(model.Ms(now), defTags)
 	cs, _ := a.collect(context.Background(), now, sb, defTags)
 	c := checkByName(cs, "defense.auth")
-	if c == nil || c.Status != model.CheckWarn || !strings.Contains(c.Message, "203.0.113.5 : 30 (ssh)") || strings.Contains(c.Message, "172.24.77.20") {
+	if c == nil || c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "203.0.113.5 : 30 (ssh)") || strings.Contains(c.Message.String(), "172.24.77.20") {
 		t.Fatalf("rafale : %+v", c)
 	}
 	if v, _ := seriesValue(sb.Series(), "defense.auth.failures", "service", "ssh"); v != 30 {
@@ -920,13 +921,13 @@ func TestAuthWatch(t *testing.T) {
 		t.Errorf("fenêtre = %v", v)
 	}
 	evs := sink.take()
-	if len(evs) != 1 || evs[0].Type != "defense_auth_burst" || !strings.Contains(evs[0].Title, "203.0.113.5") {
+	if len(evs) != 1 || evs[0].Type != "defense_auth_burst" || !strings.Contains(evs[0].Title.String(), "203.0.113.5") {
 		t.Fatalf("événement de rafale : %+v", evs)
 	}
 	// Connexion réussie depuis l'adresse de la rafale : critique.
 	a.observe(line("sshd", "Accepted password for deploy from 203.0.113.5 port 40100 ssh2"))
 	cs, _ = a.collect(context.Background(), now, model.NewSeriesBuilder(0, defTags), defTags)
-	if c := checkByName(cs, "defense.auth"); c.Status != model.CheckCrit || !strings.Contains(c.Message, `compte "deploy"`) {
+	if c := checkByName(cs, "defense.auth"); c.Status != model.CheckCrit || !strings.Contains(c.Message.String(), `compte "deploy"`) {
 		t.Fatalf("réussite après rafale : %+v", c)
 	}
 	if evs := sink.take(); len(evs) != 1 || evs[0].Type != "defense_auth_success_after_failures" {
@@ -964,8 +965,8 @@ func TestAuthWatchWindowsSansAdresse(t *testing.T) {
 	sb := model.NewSeriesBuilder(model.Ms(now), defTags)
 	cs, _ := a.collect(context.Background(), now, sb, defTags)
 	c := checkByName(cs, "defense.auth")
-	if c == nil || c.Status != model.CheckWarn || !strings.Contains(c.Message, "attaque répartie : 210 échecs") ||
-		!strings.Contains(c.Message, "dont 210 sans adresse d'origine : imap, smtp") || strings.Contains(c.Message, "canal Security") {
+	if c == nil || c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "attaque répartie : 210 échecs") ||
+		!strings.Contains(c.Message.String(), "dont 210 sans adresse d'origine : imap, smtp") || strings.Contains(c.Message.String(), "canal Security") {
 		t.Fatalf("sans adresse : %+v", c)
 	}
 	if v, _ := seriesValue(sb.Series(), "defense.auth.failures", "service", "smtp"); v != 150 {
@@ -979,7 +980,7 @@ func TestAuthWatchWindowsSansAdresse(t *testing.T) {
 	}
 	now = now.Add(11 * time.Minute)
 	cs, _ = a.collect(context.Background(), now, model.NewSeriesBuilder(0, defTags), defTags)
-	if c := checkByName(cs, "defense.auth"); c.Status != model.CheckOK || strings.Contains(c.Message, "sans adresse") {
+	if c := checkByName(cs, "defense.auth"); c.Status != model.CheckOK || strings.Contains(c.Message.String(), "sans adresse") {
 		t.Fatalf("après la fenêtre : %+v", c)
 	}
 }
@@ -1046,7 +1047,7 @@ func TestWebWatch(t *testing.T) {
 	f.Close()
 	ss, cs := collect()
 	c := checkByName(cs, "defense.web")
-	if c == nil || c.Status != model.CheckWarn || !strings.Contains(c.Message, "198.51.100.66 : 5") {
+	if c == nil || c.Status != model.CheckWarn || !strings.Contains(c.Message.String(), "198.51.100.66 : 5") {
 		t.Fatalf("sondage : %+v", c)
 	}
 	if v, _ := seriesValue(ss, "defense.web.lines"); v != 6 {
@@ -1056,7 +1057,7 @@ func TestWebWatch(t *testing.T) {
 		t.Errorf("remontées = %v", v)
 	}
 	evs := sink.take()
-	if len(evs) != 1 || !strings.Contains(evs[0].Text, "/.git/HEAD") {
+	if len(evs) != 1 || !strings.Contains(evs[0].Text.String(), "/.git/HEAD") {
 		t.Fatalf("événement : %+v", evs)
 	}
 	// Rotation : nouveau fichier lu depuis son début.
@@ -1096,8 +1097,8 @@ func TestSuricataAlertEvents(t *testing.T) {
 	now = now.Add(30 * time.Second)
 	s.collect(context.Background(), now, model.NewSeriesBuilder(0, defTags), defTags)
 	evs := sink.take()
-	if len(evs) != 1 || evs[0].AlertType != "error" || !strings.Contains(evs[0].Text, "Flux ouvert par 172.24.77.2 vers 198.51.100.53:53") ||
-		!strings.Contains(evs[0].Text, "3 alerte(s)") {
+	if len(evs) != 1 || evs[0].AlertType != "error" || !strings.Contains(evs[0].Text.String(), "Flux ouvert par 172.24.77.2 vers 198.51.100.53:53") ||
+		!strings.Contains(evs[0].Text.String(), "3 alerte(s)") {
 		t.Fatalf("%+v", evs)
 	}
 	// Même groupe dans l'heure : compté, pas d'événement.
@@ -1113,7 +1114,7 @@ func TestSuricataAlertEvents(t *testing.T) {
 	now = now.Add(time.Hour)
 	_ = os.WriteFile(eve, []byte(stats), 0o644)
 	s.collect(context.Background(), now, model.NewSeriesBuilder(0, defTags), defTags)
-	if evs := sink.take(); len(evs) != 1 || !strings.Contains(evs[0].Text, "1 alerte(s)") {
+	if evs := sink.take(); len(evs) != 1 || !strings.Contains(evs[0].Text.String(), "1 alerte(s)") {
 		t.Fatalf("une heure après : %+v", evs)
 	}
 }

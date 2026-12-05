@@ -5,7 +5,7 @@ title: Αναφορά ρυθμίσεων του agent
 nav: Ρυθμίσεις του agent
 section: Εγκατάσταση του agent
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Όλα τα κλειδιά των hypha.yaml και conf.d: κλειδί, διακομιστής, ετικέτες, αρχεία καταγραφής, διεργασίες, δίκτυο, έλεγχοι, ενσωματώσεις, SNMP, ενέργειες, ενημερώσεις."
 lead: Ένα κύριο αρχείο, προσθήκες στο conf.d και μια εντολή που τα ελέγχει όλα πριν από μια επανεκκίνηση.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

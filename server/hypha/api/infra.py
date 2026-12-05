@@ -1,8 +1,9 @@
 """Infrastructure (contrat § 7) : hôtes, processus, connexions, conteneurs, contrôles, agents."""
 import json
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 
+from .. import agent_i18n, catalogue_i18n
 from ..auth.principal import Principal, viewer
 from ..db import fetch_all, fetch_one
 from ..errors import bad_request, not_found
@@ -91,7 +92,8 @@ async def list_hosts(q: str = "", tag: list[str] = Query(default=[]), kind: str 
 
 
 @router.get("/hosts/{host_id}")
-async def get_host(host_id: int, p: Principal = Depends(viewer)):
+async def get_host(host_id: int, request: Request, p: Principal = Depends(viewer)):
+    lang = catalogue_i18n.from_request(request)
     async with rt().db.reader() as conn:
         host = await fetch_one(conn, f"""
             SELECT {HOST_COLUMNS}, h.kernel, h.cpu_model, h.boot_time, h.meta, h.first_seen, h.agent_id
@@ -114,6 +116,7 @@ async def get_host(host_id: int, p: Principal = Depends(viewer)):
              WHERE org_id = %s AND host_id = %s AND ts > now() - interval '15 minutes'
              ORDER BY check_name, tags, ts DESC
         """, (p.org_id, host_id))
+        await agent_i18n.translate(conn, p.org_id, lang, host["checks"])
         # § 51 : la même machine vue par un connecteur (ou, pour une ressource, par son agent).
         links, index = await load_twins(conn, p.org_id)
         annotate([host], links, index)
@@ -124,6 +127,7 @@ async def get_host(host_id: int, p: Principal = Depends(viewer)):
                  WHERE org_id = %s AND host_id = %s AND ts > now() - interval '15 minutes'
                  ORDER BY check_name, tags, ts DESC
             """, (p.org_id, twin["id"]))
+            await agent_i18n.translate(conn, p.org_id, lang, twin["checks"])
     return ok(host)
 
 
@@ -210,7 +214,7 @@ async def list_connections(host_id: int | None = None, from_: int | None = Query
 
 
 @router.get("/checks")
-async def list_checks(host_id: int | None = None, name: str = "", p: Principal = Depends(viewer)):
+async def list_checks(request: Request, host_id: int | None = None, name: str = "", p: Principal = Depends(viewer)):
     where, params = ["c.org_id = %s", "c.ts > now() - interval '15 minutes'"], [p.org_id]
     if host_id is not None:
         where.append("c.host_id = %s")
@@ -226,6 +230,7 @@ async def list_checks(host_id: int | None = None, name: str = "", p: Principal =
              WHERE {' AND '.join(where)}
              ORDER BY c.host_id, c.check_name, c.tags, c.ts DESC
         """, params)
+        await agent_i18n.translate(conn, p.org_id, catalogue_i18n.from_request(request), rows)
     return ok(rows)
 
 

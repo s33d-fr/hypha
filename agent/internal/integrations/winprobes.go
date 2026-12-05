@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -27,7 +28,7 @@ import (
 // s'empiler.
 type guard struct{ busy atomic.Bool }
 
-var errBusy = errors.New("relevé précédent toujours en cours (bloqué au-delà de son délai)")
+var errBusy = i18n.Errorf("relevé précédent toujours en cours (bloqué au-delà de son délai)")
 
 func guardRun[T any](g *guard, timeout time.Duration, fn func() (T, error)) (T, error) {
 	var zero T
@@ -43,7 +44,7 @@ func guardRun[T any](g *guard, timeout time.Duration, fn func() (T, error)) (T, 
 		defer g.busy.Store(false)
 		defer func() {
 			if p := recover(); p != nil {
-				ch <- res{err: fmt.Errorf("panique : %v", p)}
+				ch <- res{err: i18n.Errorf("panique : %v", p)}
 			}
 		}()
 		v, err := fn()
@@ -55,7 +56,7 @@ func guardRun[T any](g *guard, timeout time.Duration, fn func() (T, error)) (T, 
 	case r := <-ch:
 		return r.v, r.err
 	case <-t.C:
-		return zero, fmt.Errorf("délai de %s dépassé", timeout)
+		return zero, i18n.Errorf("délai de %s dépassé", timeout)
 	}
 }
 
@@ -138,7 +139,7 @@ func (p *perfSet) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 			p.close() // requête PDH rouverte au prochain relevé
 		}
 		return []model.Check{{TS: ts, Name: "perf_counters.can_collect", Status: model.CheckCrit,
-			Message: model.Truncate("compteurs illisibles : "+err.Error(), 300), Tags: t()}}, "erreur : " + err.Error()
+			Message: i18n.F("compteurs illisibles : %s", err).Truncate(300), Tags: t()}}, "erreur : " + err.Error()
 	}
 	sb.Gauge("perf_counters.duration", "millisecond", float64(time.Since(start).Milliseconds()))
 	kept, dropped := 0, 0
@@ -164,22 +165,22 @@ func (p *perfSet) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 	}
 	sb.Gauge("perf_counters.series", "count", float64(kept))
 	sb.Gauge("perf_counters.series.dropped", "count", float64(dropped))
-	st, msg := model.CheckOK, fmt.Sprintf("%d série(s) relevée(s)", kept)
+	st, msg := model.CheckOK, i18n.F("%d série(s) relevée(s)", kept)
 	switch {
 	case len(res.missing) == len(paths):
-		st, msg = model.CheckCrit, "aucun des compteurs n'existe sur cet hôte (noms anglais attendus) : "+strings.Join(res.missing, ", ")
+		st, msg = model.CheckCrit, i18n.F("aucun des compteurs n'existe sur cet hôte (noms anglais attendus) : %s", strings.Join(res.missing, ", "))
 	case len(res.missing) > 0:
-		st, msg = model.CheckWarn, fmt.Sprintf("%s ; compteur(s) absent(s) : %s", msg, strings.Join(res.missing, ", "))
+		st, msg = model.CheckWarn, i18n.F("%s ; compteur(s) absent(s) : %s", msg, strings.Join(res.missing, ", "))
 	}
 	if dropped > 0 {
 		st = max(st, model.CheckWarn)
-		msg += fmt.Sprintf(" ; %d série(s) écartée(s) au-delà de max_series (%d)", dropped, p.cfg.MaxSeries)
+		msg = i18n.F("%s ; %d série(s) écartée(s) au-delà de max_series (%d)", msg, dropped, p.cfg.MaxSeries)
 	}
 	state := "ok"
 	if st != model.CheckOK {
-		state = "partiel : " + msg
+		state = "partiel : " + msg.String()
 	}
-	return []model.Check{{TS: ts, Name: "perf_counters.can_collect", Status: st, Message: model.Truncate(msg, 300), Tags: t()}}, state
+	return []model.Check{{TS: ts, Name: "perf_counters.can_collect", Status: st, Message: msg.Truncate(300), Tags: t()}}, state
 }
 
 // ── requêtes WMI (integrations.wmi) ───────────────────────────────────────────────────────
@@ -282,7 +283,7 @@ func (w *wmiSet) collect(_ context.Context, now time.Time, b *model.SeriesBuilde
 	})
 	if err != nil {
 		return []model.Check{{TS: ts, Name: "wmi.can_query", Status: model.CheckCrit,
-			Message: model.Truncate("requête « "+q+" » en échec : "+err.Error(), 300), Tags: t()}}, "erreur : " + err.Error()
+			Message: i18n.F("requête « %s » en échec : %s", q, err).Truncate(300), Tags: t()}}, "erreur : " + err.Error()
 	}
 	sb.Gauge("wmi.duration", "millisecond", float64(time.Since(start).Milliseconds()))
 	sb.Gauge("wmi.rows", "count", float64(len(rows)))
@@ -317,23 +318,23 @@ func (w *wmiSet) collect(_ context.Context, now time.Time, b *model.SeriesBuilde
 	}
 	sb.Gauge("wmi.series", "count", float64(kept))
 	sb.Gauge("wmi.series.dropped", "count", float64(dropped))
-	st, msg := model.CheckOK, fmt.Sprintf("%d ligne(s), %d série(s)", len(rows), kept)
+	st, msg := model.CheckOK, i18n.F("%d ligne(s), %d série(s)", len(rows), kept)
 	if len(rows) == 0 {
-		st, msg = model.CheckWarn, "aucune ligne rendue par « "+q+" » (filtre trop étroit, ou objet absent)"
+		st, msg = model.CheckWarn, i18n.F("aucune ligne rendue par « %s » (filtre trop étroit, ou objet absent)", q)
 	}
 	if len(nonNumeric) > 0 {
 		st = max(st, model.CheckWarn)
-		msg += " ; propriété(s) non numérique(s), à mettre dans tag_by : " + strings.Join(model.SortedKeys(nonNumeric), ", ")
+		msg = i18n.F("%s ; propriété(s) non numérique(s), à mettre dans tag_by : %s", msg, strings.Join(model.SortedKeys(nonNumeric), ", "))
 	}
 	if dropped > 0 {
 		st = max(st, model.CheckWarn)
-		msg += fmt.Sprintf(" ; %d série(s) écartée(s) au-delà de max_series (%d)", dropped, w.cfg.MaxSeries)
+		msg = i18n.F("%s ; %d série(s) écartée(s) au-delà de max_series (%d)", msg, dropped, w.cfg.MaxSeries)
 	}
 	state := "ok"
 	if st != model.CheckOK {
-		state = "partiel : " + msg
+		state = "partiel : " + msg.String()
 	}
-	return []model.Check{{TS: ts, Name: "wmi.can_query", Status: st, Message: model.Truncate(msg, 300), Tags: t()}}, state
+	return []model.Check{{TS: ts, Name: "wmi.can_query", Status: st, Message: msg.Truncate(300), Tags: t()}}, state
 }
 
 // ── comptage des événements Windows collectés (windows_eventlog) ──────────────────────────
@@ -386,7 +387,7 @@ func (e *eventlogCounter) collect(_ context.Context, _ time.Time, b *model.Serie
 
 // connCheck : comme canConnect, nom complet en littéral (le catalogue des tableaux vérifie les noms
 // de contrôles contre le code de l'agent).
-func connCheck(name string, ts int64, ok bool, msg string, tags map[string]string) model.Check {
+func connCheck(name string, ts int64, ok bool, msg i18n.Msg, tags map[string]string) model.Check {
 	c := canConnect("", ts, ok, msg, tags)
 	c.Name = name
 	return c

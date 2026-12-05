@@ -16,6 +16,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -240,9 +241,9 @@ func (s *Suricata) alertEvents(now time.Time, tags map[string]string) []model.Ev
 		}
 		out = append(out, model.Event{TS: model.Ms(now), Source: "suricata", Type: "suricata_alert", AlertType: alert, Priority: "normal",
 			AggregationKey: "suricata:" + k, Tags: tags,
-			Title: model.Truncate(fmt.Sprintf("Suricata : %s (gravité %d)", a.signature, a.severity), 200),
-			Text: model.Truncate(fmt.Sprintf("Signature %q (sid %d, catégorie %q). Flux ouvert par %s vers %s (%s). %d alerte(s) depuis %s.",
-				a.signature, a.sid, a.category, a.initiator, a.target, a.prot, a.count, a.first.Format("02/01 15:04:05")), 4000)})
+			Title: i18n.F("Suricata : %s (gravité %d)", a.signature, a.severity).Truncate(200),
+			Text: i18n.F("Signature %q (sid %d, catégorie %q). Flux ouvert par %s vers %s (%s). %d alerte(s) depuis %s.",
+				a.signature, a.sid, a.category, a.initiator, a.target, a.prot, a.count, a.first.Format("02/01 15:04:05")).Truncate(4000)})
 		s.emitted[k] = now
 		delete(s.alerts, k)
 	}
@@ -314,7 +315,7 @@ func (s *Suricata) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 				return nil, st
 			}
 		}
-		return s.fail(ts, tags, fmt.Errorf("aucun relevé « stats » dans %s (eve-log : types : - stats)", s.cfg.EveFile))
+		return s.fail(ts, tags, i18n.Errorf("aucun relevé « stats » dans %s (eve-log : types : - stats)", s.cfg.EveFile))
 	}
 	s.det.ok()
 	kv := s.kvs()
@@ -361,8 +362,8 @@ func (s *Suricata) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 	age := now.Sub(s.lastAt)
 	if s.lastAt.IsZero() || age > s.cfg.StaleAfter.D() {
 		return []model.Check{{TS: ts, Name: "suricata.can_read", Status: model.CheckCrit,
-			Message: fmt.Sprintf("dernier relevé stats vieux de %s : Suricata arrêté ?", age.Round(time.Second)), Tags: tags(kv...)}}, "ok"
+			Message: i18n.F("dernier relevé stats vieux de %s : Suricata arrêté ?", age.Round(time.Second)), Tags: tags(kv...)}}, "ok"
 	}
-	return []model.Check{s.okCheck(ts, tags, fmt.Sprintf("relevé stats de %s (en marche depuis %s)",
+	return []model.Check{s.okCheck(ts, tags, i18n.F("relevé stats de %s (durée de marche : %s)",
 		s.lastAt.Format("15:04:05"), (time.Duration(uptime)*time.Second).String()))}, "ok"
 }

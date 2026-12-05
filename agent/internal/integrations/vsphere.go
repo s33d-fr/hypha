@@ -21,6 +21,7 @@ import (
 	"github.com/vmware/govmomi/vim25/types"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -38,17 +39,32 @@ type vsTarget struct {
 	cfg    config.VSphereTarget
 	client *govmomi.Client
 	since  time.Time // date du dernier événement relayé
-	evErr  string    // dernière lecture des événements en échec
+	evErr  i18n.Msg  // dernière lecture des événements en échec
 }
 
 type vsSnapshot struct {
 	at        time.Time
 	checks    []ovhCheck
 	resources []*cloudResource // hôtes ESXi et VM, publiés comme hôtes (§ 35)
-	gauges []ovhGauge
-	errs   []string
-	took   time.Duration
+	gauges    []ovhGauge
+	errs      []string
+	msgs      []i18n.Msg // les mêmes échecs, sous forme traduisible
+	took      time.Duration
 }
+
+// fail note une lecture en échec, avec sa provenance (région, projet, dépôt) si elle est connue.
+func (s *vsSnapshot) fail(where string, err error) {
+	if where == "" {
+		s.errs = append(s.errs, err.Error())
+		s.msgs = append(s.msgs, i18n.FromErr(err))
+		return
+	}
+	s.errs = append(s.errs, where+" : "+err.Error())
+	s.msgs = append(s.msgs, i18n.F("%s : %s", where, i18n.FromErr(err)))
+}
+
+// failures rend les échecs notés par fail, coupés à n octets.
+func (s *vsSnapshot) failures(n int) i18n.Msg { return i18n.Join(s.msgs, " ; ").Truncate(n) }
 
 type VSphere struct {
 	cfg  config.VSphereConfig
@@ -102,7 +118,7 @@ func (v *VSphere) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 	if now.Sub(s.at) > 3*v.cfg.Interval.D()+time.Minute {
 		var out []model.Check
 		for _, t := range v.targets {
-			out = append(out, canConnect("vsphere", ts, false, "aucun relevé depuis "+now.Sub(s.at).Round(time.Second).String(),
+			out = append(out, canConnect("vsphere", ts, false, i18n.F("aucun relevé depuis %s", now.Sub(s.at).Round(time.Second)),
 				tags("vsphere_target", t.cfg.Name)))
 		}
 		return out, "erreur : relevé périmé"
@@ -158,14 +174,14 @@ func (v *VSphere) poll(parent context.Context) {
 				c()
 				t.client = nil
 			}
-			s.errs = append(s.errs, t.cfg.Name+" : "+err.Error())
-			s.checks = append(s.checks, ovhCheck{"vsphere.can_connect", model.CheckCrit, err.Error(), kv})
+			s.fail(t.cfg.Name, err)
+			s.checks = append(s.checks, ovhCheck{"vsphere.can_connect", model.CheckCrit, i18n.FromErr(err), kv})
 			continue
 		}
 		s.checks = append(s.checks, checks...)
-		conn := ovhCheck{"vsphere.can_connect", model.CheckOK, fmt.Sprintf("%s lu (%d contrôles)", t.cfg.URL, len(checks)), kv}
-		if t.evErr != "" {
-			conn.status, conn.msg = model.CheckWarn, conn.msg+" ; événements illisibles : "+t.evErr
+		conn := ovhCheck{"vsphere.can_connect", model.CheckOK, i18n.F("%s lu (%d contrôles)", t.cfg.URL, len(checks)), kv}
+		if !t.evErr.IsZero() {
+			conn.status, conn.msg = model.CheckWarn, i18n.F("%s ; événements illisibles : %s", conn.msg, t.evErr)
 		}
 		s.checks = append(s.checks, conn)
 		s.gauges = append(s.gauges, gauges...)
@@ -186,7 +202,7 @@ func (t *vsTarget) connect(ctx context.Context) (*govmomi.Client, error) {
 	}
 	u, err := soap.ParseURL(t.cfg.URL)
 	if err != nil || u == nil {
-		return nil, fmt.Errorf("url invalide : %q", t.cfg.URL)
+		return nil, i18n.Errorf("url invalide : %q", t.cfg.URL)
 	}
 	sc := soap.NewClient(u, t.cfg.Insecure && t.cfg.Thumbprint == "")
 	if t.cfg.Thumbprint != "" {
@@ -194,11 +210,11 @@ func (t *vsTarget) connect(ctx context.Context) (*govmomi.Client, error) {
 	}
 	vc, err := vim25.NewClient(ctx, sc)
 	if err != nil {
-		return nil, fmt.Errorf("connexion : %w", err)
+		return nil, i18n.Errorf("connexion : %w", err)
 	}
 	c := &govmomi.Client{Client: vc, SessionManager: session.NewManager(vc)}
 	if err := c.Login(ctx, url.UserPassword(t.cfg.Username, t.cfg.Password)); err != nil {
-		return nil, fmt.Errorf("authentification : %w", err)
+		return nil, i18n.Errorf("authentification : %w", err)
 	}
 	t.client = c
 	return c, nil
@@ -224,14 +240,14 @@ func (v *VSphere) pollTarget(ctx context.Context, t *vsTarget) ([]ovhCheck, []ov
 	m := view.NewManager(c.Client)
 	cv, err := m.CreateContainerView(ctx, c.ServiceContent.RootFolder, []string{"HostSystem", "Datastore", "VirtualMachine"}, true)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("vue de l'inventaire : %w", err)
+		return nil, nil, nil, i18n.Errorf("vue de l'inventaire : %w", err)
 	}
 	defer cv.Destroy(context.Background())
 	var hosts []mo.HostSystem
 	if err := cv.Retrieve(ctx, []string{"HostSystem"}, []string{"name", "summary.hardware", "summary.quickStats",
 		"summary.config.product", "runtime.connectionState", "runtime.inMaintenanceMode", "overallStatus",
 		"triggeredAlarmState"}, &hosts); err != nil {
-		return nil, nil, nil, fmt.Errorf("hôtes : %w", err)
+		return nil, nil, nil, i18n.Errorf("hôtes : %w", err)
 	}
 	var dss []mo.Datastore
 	if err := cv.Retrieve(ctx, []string{"Datastore"}, []string{"name", "summary", "overallStatus"}, &dss); err != nil {
@@ -276,17 +292,17 @@ func (v *VSphere) pollTarget(ctx context.Context, t *vsTarget) ([]ovhCheck, []ov
 	sort.Slice(hosts, func(i, j int) bool { return hosts[i].Name < hosts[j].Name })
 	for _, h := range hosts {
 		kv := []string{"vsphere_target", target, "vsphere_host", h.Name}
-		st, msg := statusOf(h.OverallStatus), "état « "+string(h.OverallStatus)+" »"
+		st, msg := statusOf(h.OverallStatus), i18n.F("état « %s »", string(h.OverallStatus))
 		if h.Runtime.ConnectionState != types.HostSystemConnectionStateConnected {
-			st, msg = model.CheckCrit, "hôte « "+string(h.Runtime.ConnectionState)+" »"
+			st, msg = model.CheckCrit, i18n.F("hôte « %s »", string(h.Runtime.ConnectionState))
 		} else if h.Runtime.InMaintenanceMode && st == model.CheckOK {
-			st, msg = model.CheckWarn, "en maintenance"
+			st, msg = model.CheckWarn, i18n.F("en maintenance")
 		}
 		if names := alarmList(h.TriggeredAlarmState, alarms); names != "" {
-			msg += " ; alarmes : " + names
+			msg = i18n.F("%s ; alarmes : %s", msg, names)
 		}
 		if p := h.Summary.Config.Product; p != nil {
-			msg += " ; " + p.FullName
+			msg = i18n.F("%s ; %s", msg, p.FullName)
 		}
 		r := newRes("host:"+h.Self.Value, h.Name, model.Device{Type: "esxi_host", DisplayName: h.Name, Vendor: "VMware",
 			PowerState: string(h.Runtime.ConnectionState)})
@@ -294,7 +310,7 @@ func (v *VSphere) pollTarget(ctx context.Context, t *vsTarget) ([]ovhCheck, []ov
 		if p := h.Summary.Config.Product; p != nil {
 			r.version = p.Version + " (" + p.Build + ")"
 		}
-		r.checks = append(r.checks, ovhCheck{"vsphere.host.status", st, h.Name + " : " + msg, kv})
+		r.checks = append(r.checks, ovhCheck{"vsphere.host.status", st, i18n.F("%s : %s", h.Name, msg), kv})
 		rg := func(name, unit string, val float64) {
 			r.gauges = append(r.gauges, ovhGauge{name: name, unit: unit, v: val, kv: kv})
 		}
@@ -315,9 +331,9 @@ func (v *VSphere) pollTarget(ctx context.Context, t *vsTarget) ([]ovhCheck, []ov
 	sort.Slice(dss, func(i, j int) bool { return dss[i].Name < dss[j].Name })
 	for _, d := range dss {
 		kv := []string{"vsphere_target", target, "vsphere_datastore", d.Name}
-		st, msg := statusOf(d.OverallStatus), fmt.Sprintf("%s : %s, état « %s »", d.Name, d.Summary.Type, d.OverallStatus)
+		st, msg := statusOf(d.OverallStatus), i18n.F("%s : %s, état « %s »", d.Name, d.Summary.Type, d.OverallStatus)
 		if !d.Summary.Accessible {
-			st, msg = model.CheckCrit, d.Name+" : inaccessible"
+			st, msg = model.CheckCrit, i18n.F("%s : inaccessible", d.Name)
 		}
 		checks = append(checks, ovhCheck{"vsphere.datastore.status", st, msg, kv})
 		if cap := d.Summary.Capacity; cap > 0 {
@@ -367,24 +383,24 @@ func (v *VSphere) pollTarget(ctx context.Context, t *vsTarget) ([]ovhCheck, []ov
 		rg("vsphere.vm.cpu.usage", "megahertz", float64(q.OverallCpuUsage))
 		rg("vsphere.vm.mem.guest", "megabyte", float64(q.GuestMemoryUsage))
 		rg("vsphere.vm.uptime", "second", float64(q.UptimeSeconds))
-		st, msg := statusOf(vm.OverallStatus), "état « "+string(vm.OverallStatus)+" »"
+		st, msg := statusOf(vm.OverallStatus), i18n.F("état « %s »", string(vm.OverallStatus))
 		tools := ""
 		if vm.Guest != nil {
 			tools = vm.Guest.ToolsRunningStatus
 		}
 		if tools == string(types.VirtualMachineToolsRunningStatusGuestToolsRunning) && vm.GuestHeartbeatStatus == types.ManagedEntityStatusRed {
-			st, msg = model.CheckCrit, "le système invité ne répond plus (VMware Tools)"
+			st, msg = model.CheckCrit, i18n.F("le système invité ne répond plus (VMware Tools)")
 		}
 		if names := alarmList(vm.TriggeredAlarmState, alarms); names != "" {
-			msg += " ; alarmes : " + names
+			msg = i18n.F("%s ; alarmes : %s", msg, names)
 		}
 		if vm.Guest != nil && vm.Guest.IpAddress != "" {
-			msg += " ; " + vm.Guest.IpAddress
+			msg = i18n.F("%s ; %s", msg, vm.Guest.IpAddress)
 		}
 		if st == model.CheckUnknown { // gris : rien de connu, pas une panne
 			st = model.CheckOK
 		}
-		r.checks = append(r.checks, ovhCheck{"vsphere.vm.status", st, vm.Name + " : " + msg, kv})
+		r.checks = append(r.checks, ovhCheck{"vsphere.vm.status", st, i18n.F("%s : %s", vm.Name, msg), kv})
 	}
 	for _, p := range []string{"poweredOn", "poweredOff", "suspended"} {
 		g("vsphere.vm.count", "count", float64(byPower[p]), "vsphere_target", target, "power_state", p)
@@ -464,9 +480,9 @@ func (v *VSphere) relayEvents(ctx context.Context, c *vim25.Client, t *vsTarget)
 	}
 	begin := t.since.Add(time.Millisecond)
 	evs, err := readEvents(ctx, c, begin)
-	t.evErr = ""
+	t.evErr = i18n.Msg{}
 	if err != nil {
-		t.evErr = model.Truncate(err.Error(), 200)
+		t.evErr = i18n.FromErr(err).Truncate(200)
 		return
 	}
 	if len(evs) == 0 {
@@ -495,7 +511,7 @@ func (v *VSphere) relayEvents(ctx context.Context, c *vim25.Client, t *vsTarget)
 		typ := fmt.Sprintf("%T", be)
 		typ = strings.TrimPrefix(typ, "*types.")
 		ev := model.Event{TS: e.CreatedTime.UnixMilli(), Source: "vsphere", Type: "vsphere_" + typ,
-			Title: model.Truncate(firstNonEmpty(e.FullFormattedMessage, typ), 200), Text: typ,
+			Title: i18n.Raw(model.Truncate(firstNonEmpty(e.FullFormattedMessage, typ), 200)), Text: i18n.Raw(typ), // texte et type rendus par vCenter
 			AlertType: vsphereSeverity(be), Priority: "normal", AggregationKey: fmt.Sprintf("vsphere:%s:%d", t.cfg.Name, e.Key)}
 		if tags != nil {
 			ev.Tags = tags(kv...)

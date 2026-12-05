@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -84,7 +85,7 @@ func newPBS(cfg config.PBSConfig, d Deps) *PBS {
 	case cfg.CAFile != "":
 		pool := x509.NewCertPool()
 		if pem, err := os.ReadFile(cfg.CAFile); err != nil || !pool.AppendCertsFromPEM(pem) {
-			p.err = fmt.Errorf("autorité de certification illisible : %s", cfg.CAFile)
+			p.err = i18n.Errorf("autorité de certification illisible : %s", cfg.CAFile)
 		}
 		tc.RootCAs = pool
 	}
@@ -94,10 +95,10 @@ func newPBS(cfg config.PBSConfig, d Deps) *PBS {
 	return p
 }
 
-func (p *PBS) name() string           { return "proxmox_backup" }
-func (p *PBS) close()                 {}
-func (p *PBS) period() time.Duration  { return p.cfg.Interval.D() }
-func (p *PBS) where() []string        { return []string{"instance", p.cfg.URL} }
+func (p *PBS) name() string              { return "proxmox_backup" }
+func (p *PBS) close()                    {}
+func (p *PBS) period() time.Duration     { return p.cfg.Interval.D() }
+func (p *PBS) where() []string           { return []string{"instance", p.cfg.URL} }
 func (p *PBS) kvs(kv ...string) []string { return append(p.where(), kv...) }
 
 // get lit une ressource ; out reçoit le champ « data » de la réponse.
@@ -125,9 +126,9 @@ func (p *PBS) get(ctx context.Context, path string, out any) error {
 	switch resp.StatusCode {
 	case http.StatusOK:
 	case http.StatusUnauthorized:
-		return fmt.Errorf("jeton refusé (HTTP 401)")
+		return i18n.Errorf("jeton refusé (HTTP 401)")
 	case http.StatusForbidden:
-		return fmt.Errorf("%s : accès refusé (HTTP 403), rôle Audit attendu pour l'utilisateur et le jeton", path)
+		return i18n.Errorf("%s : accès refusé (HTTP 403), rôle Audit attendu pour l'utilisateur et le jeton", path)
 	default:
 		msg := strings.TrimSpace(string(bytes.TrimSpace(body)))
 		if len(msg) > 120 || strings.ContainsAny(msg, "<{") {
@@ -142,7 +143,7 @@ func (p *PBS) get(ctx context.Context, path string, out any) error {
 		Data json.RawMessage `json:"data"`
 	}
 	if err := json.Unmarshal(body, &env); err != nil {
-		return fmt.Errorf("%s : réponse illisible", path)
+		return i18n.Errorf("%s : réponse illisible", path)
 	}
 	if out == nil {
 		return nil
@@ -207,13 +208,13 @@ func (p *PBS) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 		if silent, st := p.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "proxmox_backup.can_connect", Status: model.CheckCrit, Message: err.Error(),
+		return []model.Check{{TS: ts, Name: "proxmox_backup.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err),
 			Tags: tags(p.where()...)}}, "erreur : " + err.Error()
 	}
 	p.det.ok()
 	kv := p.where()
 	var checks []model.Check
-	var problems []string
+	var problems []i18n.Msg
 	stores := 0
 	for i, u := range usage {
 		if i >= pbsMaxStores {
@@ -222,9 +223,12 @@ func (p *PBS) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 		stores++
 		skv := p.kvs("datastore", u.Store)
 		if u.Error != "" || u.Total == nil {
-			msg := firstNonEmpty(u.Error, "occupation inconnue")
+			why := i18n.Raw(u.Error)
+			if u.Error == "" {
+				why = i18n.F("occupation inconnue")
+			}
 			checks = append(checks, model.Check{TS: ts, Name: "proxmox_backup.datastore", Status: model.CheckCrit,
-				Message: model.Truncate("magasin "+u.Store+" : "+msg, 300), Tags: tags(skv...)})
+				Message: i18n.F("magasin %s : %s", u.Store, why).Truncate(300), Tags: tags(skv...)})
 			continue
 		}
 		total := *u.Total
@@ -249,28 +253,28 @@ func (p *PBS) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 				b.Gauge("proxmox_backup.datastore.dedup_factor", "", round1(g.IndexBytes/g.DiskBytes), skv...)
 			}
 		}
-		msg := fmt.Sprintf("magasin %s : %.1f %% occupés", u.Store, pct(u.Used, total))
+		msg := i18n.F("magasin %s : %.1f %% occupés", u.Store, pct(u.Used, total))
 		if u.MountStatus != "" && u.MountStatus != "nonremovable" {
-			msg += " (" + u.MountStatus + ")"
+			msg = i18n.F("magasin %s : %.1f %% occupés (%s)", u.Store, pct(u.Used, total), u.MountStatus)
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "proxmox_backup.datastore", Status: model.CheckOK, Message: msg, Tags: tags(skv...)})
 		if err := p.groups(ctx, now, b, u.Store); err != nil {
-			problems = append(problems, "groupes de "+u.Store+" : "+err.Error())
+			problems = append(problems, i18n.F("groupes de %s : %s", u.Store, err))
 		}
 	}
 	b.Gauge("proxmox_backup.datastores", "", float64(stores), kv...)
 
 	jobs, err := p.jobs(ctx, ts, tags)
 	if err != nil {
-		problems = append(problems, "travaux : "+err.Error())
+		problems = append(problems, i18n.F("travaux : %s", err))
 	}
 	checks = append(checks, jobs...)
 	if err := p.failedTasks(ctx, now, b, tags); err != nil {
-		problems = append(problems, "tâches : "+err.Error())
+		problems = append(problems, i18n.F("tâches : %s", err))
 	}
 	if p.backupsAt.IsZero() || now.Sub(p.backupsAt) >= 5*time.Minute-time.Second {
 		if bk, err := p.lastBackups(ctx, now, ts, tags); err != nil {
-			problems = append(problems, "sauvegardes : "+err.Error())
+			problems = append(problems, i18n.F("sauvegardes : %s", err))
 		} else {
 			p.backups, p.backupsAt = bk, now
 		}
@@ -299,14 +303,14 @@ func (p *PBS) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 		}
 	}
 	conn := model.Check{TS: ts, Name: "proxmox_backup.can_connect", Status: model.CheckOK,
-		Message: fmt.Sprintf("Proxmox Backup Server %s : %d magasin(s)", firstNonEmpty(p.version, "?"), stores), Tags: tags(kv...)}
+		Message: i18n.F("Proxmox Backup Server %s : %d magasin(s)", firstNonEmpty(p.version, "?"), stores), Tags: tags(kv...)}
 	if stores == 0 {
 		// Un jeton sans Datastore.Audit voit une liste vide, sans erreur : à dire.
-		problems = append(problems, "aucun magasin visible (rôle Audit sur / attendu pour l'utilisateur et le jeton)")
+		problems = append(problems, i18n.F("aucun magasin visible (rôle Audit sur / attendu pour l'utilisateur et le jeton)"))
 	}
 	if len(problems) > 0 {
-		conn.Status, conn.Message = model.CheckWarn, conn.Message+" ; lecture partielle : "+model.Truncate(strings.Join(problems, " ; "), 300)
-		return append(checks, conn), "partiel : " + model.Truncate(problems[0], 200)
+		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.Message, i18n.Join(problems, " ; ").Truncate(300))
+		return append(checks, conn), "partiel : " + problems[0].Truncate(200).String()
 	}
 	return append(checks, conn), "ok"
 }
@@ -376,9 +380,12 @@ func (p *PBS) groups(ctx context.Context, now time.Time, b *model.SeriesBuilder,
 func (p *PBS) jobs(ctx context.Context, ts int64, tags model.TagFunc) ([]model.Check, error) {
 	var out []model.Check
 	var firstErr error
-	for _, j := range []struct{ path, kind, label string }{
-		{"/admin/verify", "verify", "vérification"}, {"/admin/prune", "prune", "élagage"},
-		{"/admin/sync", "sync", "synchronisation"}, {"/admin/gc", "garbage_collection", "ramasse-miettes"},
+	for _, j := range []struct {
+		path, kind string
+		label      i18n.Msg
+	}{
+		{"/admin/verify", "verify", i18n.F("vérification")}, {"/admin/prune", "prune", i18n.F("élagage")},
+		{"/admin/sync", "sync", i18n.F("synchronisation")}, {"/admin/gc", "garbage_collection", i18n.F("ramasse-miettes")},
 	} {
 		var list []pbsJob
 		if err := p.get(ctx, j.path, &list); err != nil {
@@ -397,15 +404,24 @@ func (p *PBS) jobs(ctx context.Context, ts int64, tags model.TagFunc) ([]model.C
 			id := firstNonEmpty(job.ID, job.Store)
 			when := ""
 			if job.LastRunEnd > 0 {
-				when = " le " + time.Unix(int64(job.LastRunEnd), 0).Format("02/01 15:04")
+				when = time.Unix(int64(job.LastRunEnd), 0).Format("02/01 15:04")
 			}
-			st, msg := model.CheckOK, fmt.Sprintf("%s %s réussi%s", j.label, id, when)
+			st, msg := model.CheckOK, i18n.F("%s %s réussi", j.label, id)
+			if when != "" {
+				msg = i18n.F("%s %s réussi le %s", j.label, id, when)
+			}
 			switch s := job.LastRunState; {
 			case s == "OK":
 			case strings.HasPrefix(s, "WARNINGS"):
-				st, msg = model.CheckWarn, fmt.Sprintf("%s %s%s avec avertissements (%s)", j.label, id, when, s)
+				st, msg = model.CheckWarn, i18n.F("%s %s avec avertissements (%s)", j.label, id, s)
+				if when != "" {
+					msg = i18n.F("%s %s le %s avec avertissements (%s)", j.label, id, when, s)
+				}
 			default:
-				st, msg = model.CheckCrit, fmt.Sprintf("%s %s%s en échec : %s", j.label, id, when, model.Truncate(s, 200))
+				st, msg = model.CheckCrit, i18n.F("%s %s en échec : %s", j.label, id, model.Truncate(s, 200))
+				if when != "" {
+					msg = i18n.F("%s %s le %s en échec : %s", j.label, id, when, model.Truncate(s, 200))
+				}
 			}
 			jkv := p.kvs("job_type", j.kind, "job_id", model.Truncate(id, 64))
 			if job.Store != "" {
@@ -448,9 +464,9 @@ func (p *PBS) failedTasks(ctx context.Context, now time.Time, b *model.SeriesBui
 		if strings.HasPrefix(t.Status, "WARNINGS") {
 			alert = "warning"
 		}
-		title := fmt.Sprintf("tâche %s %s : %s", t.WorkerType, t.WorkerID, t.Status)
+		title := i18n.F("tâche %s %s : %s", t.WorkerType, t.WorkerID, t.Status)
 		ev := model.Event{TS: end * 1000, Source: "proxmox_backup", Type: "proxmox_backup_task_" + t.WorkerType,
-			Title: model.Truncate(title, 200), Text: model.Truncate(fmt.Sprintf("%s, lancée par %s", t.UPID, t.User), 1000),
+			Title: title.Truncate(200), Text: i18n.F("%s, lancée par %s", t.UPID, t.User).Truncate(1000),
 			AlertType: alert, Priority: "normal", AggregationKey: "proxmox_backup:" + t.UPID}
 		if tags != nil {
 			ev.Tags = tags(p.kvs("pbs_task", t.WorkerType)...)
@@ -500,13 +516,13 @@ func (p *PBS) lastBackups(ctx context.Context, now time.Time, ts int64, tags mod
 		store, ns, typ, bid := pbsWorkerID(id)
 		when := time.Unix(int64(t.EndTime), 0).Format("02/01 15:04")
 		name := typ + "/" + bid
-		st, msg := model.CheckOK, fmt.Sprintf("dernière sauvegarde de %s réussie le %s", name, when)
+		st, msg := model.CheckOK, i18n.F("dernière sauvegarde de %s réussie le %s", name, when)
 		switch s := t.Status; {
 		case s == "OK":
 		case strings.HasPrefix(s, "WARNINGS"):
-			st, msg = model.CheckWarn, fmt.Sprintf("dernière sauvegarde de %s du %s avec avertissements (%s)", name, when, s)
+			st, msg = model.CheckWarn, i18n.F("dernière sauvegarde de %s du %s avec avertissements (%s)", name, when, s)
 		default:
-			st, msg = model.CheckCrit, fmt.Sprintf("dernière sauvegarde de %s du %s en échec : %s", name, when, model.Truncate(s, 200))
+			st, msg = model.CheckCrit, i18n.F("dernière sauvegarde de %s du %s en échec : %s", name, when, model.Truncate(s, 200))
 		}
 		kv := p.kvs("datastore", store, "backup_type", typ, "backup_id", model.Truncate(bid, 100))
 		if ns != "" {

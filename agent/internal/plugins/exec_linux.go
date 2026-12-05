@@ -3,12 +3,13 @@
 package plugins
 
 import (
-	"fmt"
 	"os"
 	"os/exec"
 	"os/user"
 	"strconv"
 	"syscall"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // prepareCmd : le greffon et ses enfants forment un groupe, tué en entier au délai dépassé ;
@@ -18,12 +19,12 @@ func prepareCmd(cmd *exec.Cmd, account string) error {
 	if account != "" {
 		u, err := user.Lookup(account)
 		if err != nil {
-			return fmt.Errorf("compte %s introuvable", account)
+			return i18n.Errorf("compte %s introuvable", account)
 		}
 		uid, _ := strconv.ParseUint(u.Uid, 10, 32)
 		gid, _ := strconv.ParseUint(u.Gid, 10, 32)
 		if os.Geteuid() != 0 && uint32(uid) != uint32(os.Geteuid()) {
-			return fmt.Errorf("user %s : l'agent ne tourne pas en root, il ne peut pas changer de compte", account)
+			return i18n.Errorf("user %s : l'agent ne tourne pas en root, il ne peut pas changer de compte", account)
 		}
 		attr.Credential = &syscall.Credential{Uid: uint32(uid), Gid: uint32(gid), NoSetGroups: true}
 	}
@@ -37,33 +38,43 @@ func prepareCmd(cmd *exec.Cmd, account string) error {
 	return nil
 }
 
-// unsafeFile : fichier qu'un autre compte que root pourrait modifier (l'agent tourne en root).
-func unsafeFile(p, what string) string {
+// unsafeFile : fichier qu'un autre compte que root pourrait modifier (l'agent tourne en root) ;
+// conf vrai pour un fichier de conf, faux pour un greffon. Texte vide si le fichier est sûr.
+func unsafeFile(p string, conf bool) i18n.Msg {
 	fi, err := os.Stat(p)
 	if err != nil {
-		return fmt.Sprintf("%s %s illisible : %v", what, p, err)
+		if conf {
+			return i18n.F("fichier de conf %s illisible : %v", p, err)
+		}
+		return i18n.F("greffon %s illisible : %v", p, err)
 	}
 	if fi.Mode().Perm()&0o022 != 0 {
-		return fmt.Sprintf("%s %s modifiable par le groupe ou par tous (droits %o) : refusé", what, p, fi.Mode().Perm())
+		if conf {
+			return i18n.F("fichier de conf %s modifiable par le groupe ou par tous (droits %o) : refusé", p, fi.Mode().Perm())
+		}
+		return i18n.F("greffon %s modifiable par le groupe ou par tous (droits %o) : refusé", p, fi.Mode().Perm())
 	}
 	if st, ok := fi.Sys().(*syscall.Stat_t); ok && st.Uid != 0 && os.Geteuid() == 0 {
-		return fmt.Sprintf("%s %s : propriétaire uid %d, root attendu : refusé", what, p, st.Uid)
+		if conf {
+			return i18n.F("fichier de conf %s : propriétaire uid %d, root attendu : refusé", p, st.Uid)
+		}
+		return i18n.F("greffon %s : propriétaire uid %d, root attendu : refusé", p, st.Uid)
 	}
-	return ""
+	return i18n.Msg{}
 }
 
-func unsafeConfig(p string) string { return unsafeFile(p, "fichier de conf") }
+func unsafeConfig(p string) i18n.Msg { return unsafeFile(p, true) }
 
-func unsafeExecutable(p string) string {
-	if why := unsafeFile(p, "greffon"); why != "" {
+func unsafeExecutable(p string) i18n.Msg {
+	if why := unsafeFile(p, false); !why.IsZero() {
 		return why
 	}
 	fi, _ := os.Stat(p)
 	if !fi.Mode().IsRegular() {
-		return fmt.Sprintf("greffon %s : fichier ordinaire attendu", p)
+		return i18n.F("greffon %s : fichier ordinaire attendu", p)
 	}
 	if fi.Mode().Perm()&0o111 == 0 {
-		return fmt.Sprintf("greffon %s non exécutable", p)
+		return i18n.F("greffon %s non exécutable", p)
 	}
-	return ""
+	return i18n.Msg{}
 }

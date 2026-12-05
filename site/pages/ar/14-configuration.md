@@ -5,7 +5,7 @@ title: مرجع إعدادات الوكيل
 nav: إعدادات الوكيل
 section: تثبيت الوكيل
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: كل مفاتيح hypha.yaml وconf.d: المفتاح، والخادم، والوسوم، والسجلات، والعمليات، والشبكة، والفحوص، والتكاملات، وSNMP، والإجراءات، والتحديثات.
 lead: ملف رئيسي واحد، وإضافات في conf.d، وأمر يتحقق من كل شيء قبل إعادة التشغيل.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

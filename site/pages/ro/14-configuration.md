@@ -5,7 +5,7 @@ title: Referința de configurare a agentului
 nav: Configurarea agentului
 section: Instalarea agentului
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: Toate cheile din hypha.yaml și conf.d: cheie, server, etichete, jurnale, procese, rețea, verificări, integrări, SNMP, acțiuni, actualizări.
 lead: Un fișier principal, completări în conf.d și o comandă care verifică totul înainte de repornire.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

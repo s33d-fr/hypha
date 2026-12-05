@@ -14,6 +14,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -131,7 +132,7 @@ func (m *MySQL) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 		if silent, st := m.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "mysql.can_connect", Status: model.CheckCrit, Message: err.Error(),
+		return []model.Check{{TS: ts, Name: "mysql.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err),
 			Tags: tags("instance", inst)}}, "erreur : " + err.Error()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 3*mysqlTimeout)
@@ -142,7 +143,7 @@ func (m *MySQL) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	}
 	status, err := keyValues(ctx, db, "SHOW GLOBAL STATUS")
 	if err != nil {
-		return fail(fmt.Errorf("connexion : %w", err))
+		return fail(i18n.Errorf("connexion : %w", err))
 	}
 	vars, err := keyValues(ctx, db, "SHOW GLOBAL VARIABLES WHERE Variable_name IN "+
 		"('max_connections','version','version_comment','innodb_buffer_pool_size','read_only')")
@@ -204,23 +205,23 @@ func (m *MySQL) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	m.prev = cur
 
 	checks := []model.Check{}
-	role := "primaire"
+	role, primary := i18n.F("primaire"), true
 	repl, rerr := replication(ctx, db)
 	switch {
 	case rerr != nil:
 		checks = append(checks, model.Check{TS: ts, Name: "mysql.replication", Status: model.CheckUnknown,
-			Message: "état de la réplication illisible : " + rerr.Error(), Tags: tags(kv...)})
+			Message: i18n.F("état de la réplication illisible : %s", i18n.FromErr(rerr)), Tags: tags(kv...)})
 	case repl != nil:
-		role = "réplique"
+		role, primary = i18n.F("réplique"), false
 		if repl.lag >= 0 {
 			b.Gauge("mysql.replication.lag", "second", repl.lag, kv...)
 		}
-		st, msg := model.CheckOK, fmt.Sprintf("réplique de %s, retard %s", repl.source, lagText(repl.lag))
+		st, msg := model.CheckOK, i18n.F("réplique de %s, retard %s", repl.source, lagText(repl.lag))
 		if !repl.io || !repl.sql {
 			st = model.CheckCrit
-			msg = fmt.Sprintf("réplication arrêtée (lecture %s, application %s)", yesNo(repl.io), yesNo(repl.sql))
+			msg = i18n.F("réplication arrêtée (lecture %s, application %s)", yesNo(repl.io), yesNo(repl.sql))
 			if repl.err != "" {
-				msg += " : " + model.Truncate(repl.err, 300)
+				msg = i18n.F("%s : %s", msg, model.Truncate(repl.err, 300))
 			}
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "mysql.replication", Status: st, Message: msg, Tags: tags(kv...)})
@@ -242,11 +243,11 @@ func (m *MySQL) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	if strings.Contains(strings.ToLower(vars["version"]+" "+vars["version_comment"]), "mariadb") {
 		product = "MariaDB"
 	}
-	if strings.EqualFold(vars["read_only"], "ON") && role == "primaire" {
-		role = "lecture seule"
+	if strings.EqualFold(vars["read_only"], "ON") && primary {
+		role = i18n.F("lecture seule")
 	}
 	checks = append(checks, model.Check{TS: ts, Name: "mysql.can_connect", Status: model.CheckOK,
-		Message: fmt.Sprintf("%s %s joignable (%s)", product, strings.SplitN(vars["version"], "-", 2)[0], role), Tags: tags(kv...)})
+		Message: i18n.F("%s %s joignable (%s)", product, strings.SplitN(vars["version"], "-", 2)[0], role), Tags: tags(kv...)})
 	return checks, "ok"
 }
 
@@ -257,18 +258,18 @@ func deltaF(cur, prev float64) (float64, bool) {
 	return cur - prev, true
 }
 
-func yesNo(b bool) string {
+func yesNo(b bool) i18n.Msg {
 	if b {
-		return "oui"
+		return i18n.F("oui")
 	}
-	return "non"
+	return i18n.F("non")
 }
 
-func lagText(s float64) string {
+func lagText(s float64) i18n.Msg {
 	if s < 0 {
-		return "inconnu"
+		return i18n.F("inconnu")
 	}
-	return strconv.FormatFloat(s, 'f', 0, 64) + " s"
+	return i18n.F("%.0f s", s)
 }
 
 // keyValues : requête à deux colonnes (Variable_name, Value).

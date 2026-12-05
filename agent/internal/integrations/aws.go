@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -75,7 +76,7 @@ func (a *AWS) collect(_ context.Context, now time.Time, b *model.SeriesBuilder, 
 	}
 	ts := model.Ms(now)
 	if now.Sub(s.at) > 3*a.cfg.Interval.D()+time.Minute {
-		return []model.Check{canConnect("aws", ts, false, "aucun relevé depuis "+now.Sub(s.at).Round(time.Second).String(), tags())}, "erreur : relevé périmé"
+		return []model.Check{canConnect("aws", ts, false, i18n.F("aucun relevé depuis %s", now.Sub(s.at).Round(time.Second)), tags())}, "erreur : relevé périmé"
 	}
 	out := make([]model.Check, 0, len(s.checks))
 	for _, c := range s.checks {
@@ -267,10 +268,10 @@ type ec2Status struct {
 }
 
 type ebsVolume struct {
-	ID     string `xml:"volumeId"`
-	Size   string `xml:"size"`
-	Status string `xml:"status"`
-	AZ     string `xml:"availabilityZone"`
+	ID     string   `xml:"volumeId"`
+	Size   string   `xml:"size"`
+	Status string   `xml:"status"`
+	AZ     string   `xml:"availabilityZone"`
 	Tags   []awsTag `xml:"tagSet>item"`
 }
 
@@ -300,8 +301,8 @@ func (a *AWS) poll(ctx context.Context) vsSnapshot {
 		Arn     string `xml:"GetCallerIdentityResult>Arn"`
 	}
 	if err := a.call(ctx, "sts", regions[0], "2011-06-15", url.Values{"Action": {"GetCallerIdentity"}}, &id); err != nil {
-		s.errs = append(s.errs, err.Error())
-		s.checks = append(s.checks, ovhCheck{"aws.can_connect", model.CheckCrit, err.Error(), nil})
+		s.fail("", err)
+		s.checks = append(s.checks, ovhCheck{"aws.can_connect", model.CheckCrit, i18n.FromErr(err), nil})
 		s.at, s.took = time.Now(), time.Since(start)
 		return s
 	}
@@ -311,13 +312,13 @@ func (a *AWS) poll(ctx context.Context) vsSnapshot {
 		n, err := a.pollRegion(ctx, account, region, &s)
 		instances += n
 		if err != nil {
-			s.errs = append(s.errs, region+" : "+err.Error())
+			s.fail(region, err)
 		}
 	}
-	conn := ovhCheck{"aws.can_connect", model.CheckOK, fmt.Sprintf("compte %s (%s) : %d instance(s) dans %d région(s)", account, id.Arn, instances, len(regions)),
+	conn := ovhCheck{"aws.can_connect", model.CheckOK, i18n.F("compte %s (%s) : %d instance(s) dans %d région(s)", account, id.Arn, instances, len(regions)),
 		[]string{"aws_account", account}}
 	if len(s.errs) > 0 {
-		conn.status, conn.msg = model.CheckWarn, conn.msg+" ; lecture partielle : "+model.Truncate(strings.Join(s.errs, " ; "), 300)
+		conn.status, conn.msg = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.msg, s.failures(300))
 	}
 	s.checks = append(s.checks, conn)
 	s.at, s.took = time.Now(), time.Since(start)
@@ -417,23 +418,23 @@ func (a *AWS) pollRegion(ctx context.Context, account, region string, s *vsSnaps
 		if t, err := time.Parse(time.RFC3339, in.Launch); err == nil && in.State == "running" {
 			r.bootTime = t.UnixMilli()
 		}
-		st, msg := model.CheckOK, fmt.Sprintf("%s (%s) : %s", name, in.Type, in.State)
+		st, msg := model.CheckOK, i18n.F("%s (%s) : %s", name, in.Type, in.State)
 		if x, ok := status[in.ID]; ok {
 			switch {
 			case x.System == "impaired" || x.Instance == "impaired":
-				st, msg = model.CheckCrit, msg+fmt.Sprintf(", contrôles d'état en échec (système %s, instance %s)", x.System, x.Instance)
+				st, msg = model.CheckCrit, i18n.F("%s, contrôles d'état en échec (système %s, instance %s)", msg, x.System, x.Instance)
 			case x.System == "ok" && x.Instance == "ok":
-				msg += ", contrôles d'état réussis"
+				msg = i18n.F("%s, contrôles d'état réussis", msg)
 			}
-			var evs []string
+			var evs []i18n.Msg
 			for _, e := range x.Events {
 				if strings.HasPrefix(e.Description, "[Completed]") || strings.HasPrefix(e.Description, "[Canceled]") {
 					continue
 				}
-				evs = append(evs, e.Code+" à partir du "+e.NotBefore)
+				evs = append(evs, i18n.F("%s à partir du %s", e.Code, e.NotBefore))
 			}
 			if len(evs) > 0 {
-				msg += " ; événement planifié par AWS : " + strings.Join(evs, ", ")
+				msg = i18n.F("%s ; événement planifié par AWS : %s", msg, i18n.Join(evs, ", "))
 				if st == model.CheckOK {
 					st = model.CheckWarn
 				}
@@ -462,7 +463,7 @@ func (a *AWS) pollRegion(ctx context.Context, account, region string, s *vsSnaps
 			if v.Status == "error" {
 				st = model.CheckCrit
 			}
-			s.checks = append(s.checks, ovhCheck{"aws.ebs.volume", st, fmt.Sprintf("volume %s (%s Gio, %s) : %s", name, v.Size, v.AZ, v.Status), kv})
+			s.checks = append(s.checks, ovhCheck{"aws.ebs.volume", st, i18n.F("volume %s (%s Gio, %s) : %s", name, v.Size, v.AZ, v.Status), kv})
 		}
 		return r.Next, nil
 	}); err != nil {
@@ -479,15 +480,15 @@ func (a *AWS) pollRegion(ctx context.Context, account, region string, s *vsSnaps
 		}
 		for _, al := range r.Alarms {
 			kv := []string{"aws_region", region, "aws_alarm", al.Name}
-			st, msg := model.CheckOK, "alarme "+al.Name+" : OK"
+			st, msg := model.CheckOK, i18n.F("alarme %s : OK", al.Name)
 			switch al.State {
 			case "ALARM":
-				st, msg = model.CheckCrit, "alarme "+al.Name+" déclenchée : "+model.Truncate(al.Reason, 300)
+				st, msg = model.CheckCrit, i18n.F("alarme %s déclenchée : %s", al.Name, model.Truncate(al.Reason, 300))
 			case "INSUFFICIENT_DATA":
-				msg = "alarme " + al.Name + " : données insuffisantes"
+				msg = i18n.F("alarme %s : données insuffisantes", al.Name)
 			}
 			if al.Metric != "" {
-				msg += " (" + al.Namespace + "/" + al.Metric + ")"
+				msg = i18n.F("%s (%s)", msg, al.Namespace+"/"+al.Metric)
 			}
 			s.checks = append(s.checks, ovhCheck{"aws.cloudwatch.alarm", st, msg, kv})
 		}

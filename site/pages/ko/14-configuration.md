@@ -5,7 +5,7 @@ title: 에이전트 설정 레퍼런스
 nav: 에이전트 설정
 section: 에이전트 설치
 order: 14
-updated: 2026-11-20
+updated: 2026-12-04
 description: "hypha.yaml과 conf.d의 모든 키를 설명해요. 키, 서버, 태그, 로그, 프로세스, 네트워크, 점검, 통합, SNMP, 조치, 업데이트예요."
 lead: 메인 파일 하나와 conf.d의 추가 파일, 그리고 재시작 전에 모든 것을 검사하는 명령이 있어요.
 ---
@@ -79,6 +79,7 @@ checks:
   systemd_units: [nginx.service]    # followed; a failed unit is ALWAYS reported
   windows_services: [W3SVC]         # followed; a stopped automatic service is reported
   windows_services_exclude: ["^Veeam"]
+  launchd_jobs: [com.example.backup]  # macOS: followed; a stopped third-party KeepAlive daemon is reported
   windows_auto_services: auto       # auto, always, never
   http:
     - {name: site, url: "https://example.com/", expect_status: 200, timeout: 5s}

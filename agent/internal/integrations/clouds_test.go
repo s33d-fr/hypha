@@ -44,7 +44,7 @@ func expectChecks(t *testing.T, got map[string]ovhCheck, want map[string]struct 
 	t.Helper()
 	for key, w := range want {
 		c, ok := got[key]
-		if !ok || c.status != w.st || !strings.Contains(c.msg, w.text) {
+		if !ok || c.status != w.st || !strings.Contains(c.msg.String(), w.text) {
 			t.Fatalf("%s : %+v (attendu %d %q) ; %v", key, c, w.st, w.text, got)
 		}
 	}
@@ -92,7 +92,7 @@ func TestScalewayPoll(t *testing.T) {
 	c = newScaleway(config.ScalewayConfig{Enabled: "auto", SecretKey: "mauvaise", Zones: []string{"fr-par-1"}, Endpoint: srv.URL,
 		Interval: config.Duration(5 * time.Minute)}, Deps{})
 	s = c.poll(context.Background())
-	if conn := cloudChecks(s)["scaleway.can_connect/"]; conn.status != model.CheckCrit || !strings.Contains(conn.msg, "authentication is denied") || strings.Contains(conn.msg, "mauvaise") {
+	if conn := cloudChecks(s)["scaleway.can_connect/"]; conn.status != model.CheckCrit || !strings.Contains(conn.msg.String(), "authentication is denied") || strings.Contains(conn.msg.String(), "mauvaise") {
 		t.Fatalf("refus : %+v", conn)
 	}
 }
@@ -165,8 +165,8 @@ func TestAzurePoll(t *testing.T) {
 	}
 	cfg.ClientSecret = "mauvais"
 	s = newAzure(cfg, Deps{}).poll(context.Background())
-	if conn := cloudChecks(s)["azure.can_connect/"]; conn.status != model.CheckCrit || !strings.Contains(conn.msg, "AADSTS7000215") ||
-		strings.Contains(conn.msg, "Trace ID") || strings.Contains(conn.msg, "mauvais") {
+	if conn := cloudChecks(s)["azure.can_connect/"]; conn.status != model.CheckCrit || !strings.Contains(conn.msg.String(), "AADSTS7000215") ||
+		strings.Contains(conn.msg.String(), "Trace ID") || strings.Contains(conn.msg.String(), "mauvais") {
 		t.Fatalf("refus : %+v", conn)
 	}
 }

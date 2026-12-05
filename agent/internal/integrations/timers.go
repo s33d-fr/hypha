@@ -2,7 +2,6 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"regexp"
 	"runtime"
 	"strconv"
@@ -12,6 +11,7 @@ import (
 	"github.com/shirou/gopsutil/v4/host"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -36,10 +36,10 @@ func (s *SystemdTimers) close()                {}
 func (s *SystemdTimers) period() time.Duration { return 60 * time.Second }
 
 type timerProps struct {
-	id, active, unit         string
-	lastTrigger              int64 // µs depuis l'époque, 0 = jamais
-	calendar, monotonic      string
-	unitResult, unitActive   string
+	id, active, unit       string
+	lastTrigger            int64 // µs depuis l'époque, 0 = jamais
+	calendar, monotonic    string
+	unitResult, unitActive string
 }
 
 // parseShowBlocks lit la sortie de « systemctl show » de plusieurs unités (blocs séparés par
@@ -117,25 +117,25 @@ func calendarPeriodOf(text string) time.Duration {
 }
 
 // timerCheck décide de l'état d'un timer.
-func timerCheck(t timerProps, period time.Duration, now time.Time) (int, string) {
+func timerCheck(t timerProps, period time.Duration, now time.Time) (int, i18n.Msg) {
 	switch t.unitResult {
 	case "", "success":
 	default:
-		return model.CheckCrit, fmt.Sprintf("dernier passage de %s en échec (Result: %s)", t.unit, t.unitResult)
+		return model.CheckCrit, i18n.F("dernier passage de %s en échec (Result: %s)", t.unit, t.unitResult)
 	}
 	if t.unitActive == "failed" {
-		return model.CheckCrit, fmt.Sprintf("%s en échec", t.unit)
+		return model.CheckCrit, i18n.F("%s en échec", t.unit)
 	}
 	if t.lastTrigger == 0 {
-		return model.CheckOK, "pas encore déclenché"
+		return model.CheckOK, i18n.F("pas encore déclenché")
 	}
 	last := time.UnixMicro(t.lastTrigger)
 	ago := now.Sub(last)
-	msg := fmt.Sprintf("dernier passage il y a %s", ago.Round(time.Minute))
+	msg := i18n.F("dernier passage il y a %s", ago.Round(time.Minute))
 	if period > 0 {
-		msg += fmt.Sprintf(" (période %s)", period)
+		msg = i18n.F("dernier passage il y a %s (période %s)", ago.Round(time.Minute), period)
 		if ago > 2*period+10*time.Minute {
-			return model.CheckWarn, "n'a pas tourné depuis deux périodes : " + msg
+			return model.CheckWarn, i18n.F("n'a pas tourné depuis deux périodes : %s", msg)
 		}
 	}
 	return model.CheckOK, msg
@@ -183,7 +183,7 @@ func (s *SystemdTimers) collect(ctx context.Context, now time.Time, _ *model.Ser
 		tout, err = runTool(ctx, 10*time.Second, sc, append(append(base, "--"), timers...)...)
 	}
 	if err != nil {
-		return []model.Check{canConnect("systemd_timers", model.Ms(now), false, err.Error(), tags())}, "erreur : " + err.Error()
+		return []model.Check{canConnect("systemd_timers", model.Ms(now), false, i18n.FromErr(err), tags())}, "erreur : " + err.Error()
 	}
 	boot, _ := host.BootTimeWithContext(ctx)
 	var list []timerProps
@@ -209,7 +209,7 @@ func (s *SystemdTimers) collect(ctx context.Context, now time.Time, _ *model.Ser
 			continue
 		}
 		var st int
-		var msg string
+		var msg i18n.Msg
 		if period := monotonicPeriod(t.monotonic); period > 0 {
 			st, msg = timerCheck(t, period, now)
 		} else {
@@ -224,7 +224,7 @@ func (s *SystemdTimers) collect(ctx context.Context, now time.Time, _ *model.Ser
 		}
 		checks = append(checks, model.Check{TS: ts, Name: "systemd.timer", Status: st, Message: msg, Tags: tags("timer", t.id, "unit", t.unit)})
 	}
-	checks = append(checks, canConnect("systemd_timers", ts, true, fmt.Sprintf("%d timer(s) actif(s)", len(checks)), tags()))
+	checks = append(checks, canConnect("systemd_timers", ts, true, i18n.F("%d timer(s) actif(s)", len(checks)), tags()))
 	return checks, "ok"
 }
 
@@ -252,13 +252,13 @@ func lastTrigger(real, mono string, boot uint64) int64 {
 
 // timerCheckDue : timer à calendrier dont le deuxième passage prévu après le dernier
 // déclenchement est connu ; WARN dix minutes après ce passage s'il n'a pas eu lieu.
-func timerCheckDue(t timerProps, due time.Time, now time.Time) (int, string) {
+func timerCheckDue(t timerProps, due time.Time, now time.Time) (int, i18n.Msg) {
 	st, msg := timerCheck(t, 0, now)
 	if st != model.CheckOK || t.lastTrigger == 0 {
 		return st, msg
 	}
 	if now.After(due.Add(10 * time.Minute)) {
-		return model.CheckWarn, fmt.Sprintf("n'a pas tourné depuis deux passages prévus : %s, deuxième passage attendu le %s",
+		return model.CheckWarn, i18n.F("n'a pas tourné depuis deux passages prévus : %s, deuxième passage attendu le %s",
 			msg, due.Local().Format("02/01 15:04"))
 	}
 	return model.CheckOK, msg

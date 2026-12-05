@@ -51,7 +51,7 @@ func TestExecCodes(t *testing.T) {
 		t.Fatalf("délai : %+v en %s", r, time.Since(start))
 	}
 	big := plugin(t, `i=0; while [ $i -lt 20000 ]; do echo "ligne numéro $i de la sortie"; i=$((i+1)); done`)
-	if r := run(t, []string{big}, 10*time.Second); len(r.Output) > maxStdout+100 || !strings.Contains(r.Output, "sortie coupée") {
+	if r := run(t, []string{big}, 10*time.Second); len(r.Output) > maxStdout+100 || r.Dropped == 0 {
 		t.Fatalf("sortie non bornée : %d octets", len(r.Output))
 	}
 	if r := run(t, []string{"check_qui_n_existe_pas"}, time.Second); r.Status != model.CheckUnknown || !strings.Contains(r.Err, "introuvable") {

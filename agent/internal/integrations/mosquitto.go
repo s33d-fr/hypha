@@ -20,6 +20,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -107,7 +108,7 @@ func (m *Mosquitto) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	b.Gauge("mosquitto.uptime", "second", up, kv...)
 	ver := strings.TrimPrefix(sys["$SYS/broker/version"], "mosquitto version ")
 	clients, _ := sysNumber(sys["$SYS/broker/clients/connected"])
-	msg := fmt.Sprintf("Mosquitto %s : %.0f client(s) connecté(s), en service depuis %.0f s", firstNonEmpty(ver, "?"), clients, up)
+	msg := i18n.F("Mosquitto %s : %.0f client(s) connecté(s), en service depuis %.0f s", firstNonEmpty(ver, "?"), clients, up)
 	return []model.Check{m.okCheck(ts, tags, msg)}, "ok"
 }
 
@@ -146,7 +147,7 @@ func (m *Mosquitto) readSys(ctx context.Context) (map[string]string, error) {
 			pool := x509.NewCertPool()
 			if err != nil || !pool.AppendCertsFromPEM(pem) {
 				conn.Close()
-				return nil, fmt.Errorf("autorité de certification illisible : %s", m.cfg.CAFile)
+				return nil, i18n.Errorf("autorité de certification illisible : %s", m.cfg.CAFile)
 			}
 			tc.RootCAs = pool
 		}
@@ -167,7 +168,7 @@ func (m *Mosquitto) readSys(ctx context.Context) (map[string]string, error) {
 func cleanDialErr(err error) error {
 	var op *net.OpError
 	if errors.As(err, &op) && op.Err != nil {
-		return fmt.Errorf("connexion impossible : %v", op.Err)
+		return i18n.Errorf("connexion impossible : %v", op.Err)
 	}
 	return err
 }
@@ -182,21 +183,21 @@ func mqttReadSys(conn net.Conn, user, pass string, timeout time.Duration) (map[s
 	}
 	typ, body, err := mqttRead(rd)
 	if err != nil {
-		return nil, fmt.Errorf("pas de réponse MQTT (%v)", err)
+		return nil, i18n.Errorf("pas de réponse MQTT (%v)", err)
 	}
 	if typ != 2 || len(body) < 2 {
-		return nil, fmt.Errorf("réponse MQTT inattendue (paquet %d au lieu de CONNACK)", typ)
+		return nil, i18n.Errorf("réponse MQTT inattendue (paquet %d au lieu de CONNACK)", typ)
 	}
 	switch body[1] {
 	case 0:
 	case 1:
-		return nil, fmt.Errorf("courtier refuse MQTT 3.1.1 (CONNACK 1)")
+		return nil, i18n.Errorf("courtier refuse MQTT 3.1.1 (CONNACK 1)")
 	case 4:
-		return nil, fmt.Errorf("identifiants refusés (CONNACK 4)")
+		return nil, i18n.Errorf("identifiants refusés (CONNACK 4)")
 	case 5:
-		return nil, fmt.Errorf("connexion non autorisée (CONNACK 5 : compte attendu ?)")
+		return nil, i18n.Errorf("connexion non autorisée (CONNACK 5 : compte attendu ?)")
 	default:
-		return nil, fmt.Errorf("connexion refusée (CONNACK %d)", body[1])
+		return nil, i18n.Errorf("connexion refusée (CONNACK %d)", body[1])
 	}
 	if _, err := conn.Write(mqttSubscribe(1, "$SYS/broker/#")); err != nil {
 		return nil, err
@@ -226,13 +227,13 @@ func mqttReadSys(conn net.Conn, user, pass string, timeout time.Duration) (map[s
 			if len(out) > 0 {
 				break
 			}
-			return nil, fmt.Errorf("lecture MQTT : %v", err)
+			return nil, i18n.Errorf("lecture MQTT : %v", err)
 		}
 		switch typ {
 		case 9: // SUBACK
 			subacked = true
 			if len(body) >= 3 && body[2] == 0x80 {
-				return nil, fmt.Errorf("abonnement à $SYS/# refusé (ACL : topic read $SYS/# attendu)")
+				return nil, i18n.Errorf("abonnement à $SYS/# refusé (ACL : topic read $SYS/# attendu)")
 			}
 		case 3: // PUBLISH
 			if topic, payload, ok := mqttPublish(body); ok && strings.HasPrefix(topic, "$SYS/") {
@@ -243,13 +244,13 @@ func mqttReadSys(conn net.Conn, user, pass string, timeout time.Duration) (map[s
 	_, _ = conn.Write([]byte{0xE0, 0x00}) // DISCONNECT
 	if len(out) == 0 {
 		if !subacked {
-			return nil, fmt.Errorf("abonnement sans réponse")
+			return nil, i18n.Errorf("abonnement sans réponse")
 		}
-		return nil, fmt.Errorf("aucun sujet $SYS reçu (sys_interval à 0, ou ACL sans « topic read $SYS/# »)")
+		return nil, i18n.Errorf("aucun sujet $SYS reçu (sys_interval à 0, ou ACL sans « topic read $SYS/# »)")
 	}
 	if _, ok := out["$SYS/broker/version"]; !ok {
 		if _, ok := out["$SYS/broker/uptime"]; !ok {
-			return nil, fmt.Errorf("sujets $SYS reçus sans version ni durée de service (courtier autre que Mosquitto ?)")
+			return nil, i18n.Errorf("sujets $SYS reçus sans version ni durée de service (courtier autre que Mosquitto ?)")
 		}
 	}
 	return out, nil
@@ -320,12 +321,12 @@ func mqttRead(rd *bufio.Reader) (byte, []byte, error) {
 			break
 		}
 		if i >= 3 {
-			return 0, nil, fmt.Errorf("longueur de paquet invalide")
+			return 0, nil, i18n.Errorf("longueur de paquet invalide")
 		}
 		mult *= 128
 	}
 	if n > mqttMaxPacket {
-		return 0, nil, fmt.Errorf("paquet de %d octets refusé", n)
+		return 0, nil, i18n.Errorf("paquet de %d octets refusé", n)
 	}
 	body := make([]byte, n)
 	if _, err := io.ReadFull(rd, body); err != nil {

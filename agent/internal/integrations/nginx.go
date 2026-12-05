@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -49,27 +50,27 @@ func parseStubStatus(text string) (stubStatus, error) {
 		case strings.HasPrefix(line, "Active connections:"):
 			v, err := strconv.ParseInt(strings.TrimSpace(strings.TrimPrefix(line, "Active connections:")), 10, 64)
 			if err != nil {
-				return s, fmt.Errorf("stub_status : %q illisible", line)
+				return s, i18n.Errorf("stub_status : %q illisible", line)
 			}
 			s.active = v
 			found++
 		case strings.HasPrefix(line, "server accepts handled requests") && i+1 < len(lines):
 			f := strings.Fields(lines[i+1])
 			if len(f) < 3 {
-				return s, fmt.Errorf("stub_status : compteurs illisibles")
+				return s, i18n.Errorf("stub_status : compteurs illisibles")
 			}
 			var err1, err2, err3 error
 			s.accepts, err1 = strconv.ParseInt(f[0], 10, 64)
 			s.handled, err2 = strconv.ParseInt(f[1], 10, 64)
 			s.requests, err3 = strconv.ParseInt(f[2], 10, 64)
 			if err1 != nil || err2 != nil || err3 != nil {
-				return s, fmt.Errorf("stub_status : compteurs illisibles")
+				return s, i18n.Errorf("stub_status : compteurs illisibles")
 			}
 			found++
 		case strings.HasPrefix(line, "Reading:"):
 			f := strings.Fields(line) // Reading: 6 Writing: 179 Waiting: 106
 			if len(f) < 6 {
-				return s, fmt.Errorf("stub_status : %q illisible", line)
+				return s, i18n.Errorf("stub_status : %q illisible", line)
 			}
 			s.reading, _ = strconv.ParseInt(f[1], 10, 64)
 			s.writing, _ = strconv.ParseInt(f[3], 10, 64)
@@ -78,7 +79,7 @@ func parseStubStatus(text string) (stubStatus, error) {
 		}
 	}
 	if found < 3 {
-		return s, fmt.Errorf("la page ne ressemble pas à stub_status")
+		return s, i18n.Errorf("la page ne ressemble pas à stub_status")
 	}
 	return s, nil
 }

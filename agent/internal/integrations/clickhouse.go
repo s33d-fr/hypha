@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -109,7 +110,7 @@ func (c *ClickHouse) query(ctx context.Context, q string) ([][]string, error) {
 			msg = msg[:i]
 		}
 		if code == http.StatusUnauthorized || code == http.StatusForbidden || strings.Contains(msg, "Authentication failed") {
-			return nil, fmt.Errorf("identifiants refusés (HTTP %d)", code)
+			return nil, i18n.Errorf("identifiants refusés (HTTP %d)", code)
 		}
 		return nil, fmt.Errorf("HTTP %d : %s", code, model.Truncate(msg, 160))
 	}
@@ -144,7 +145,7 @@ func (c *ClickHouse) collect(ctx context.Context, now time.Time, b *model.Series
 	defer cancel()
 	ver, err := c.query(ctx, "SELECT version()")
 	if err == nil && (len(ver) != 1 || len(ver[0]) != 1) {
-		err = fmt.Errorf("réponse inattendue à SELECT version()")
+		err = i18n.Errorf("réponse inattendue à SELECT version()")
 	}
 	if err != nil {
 		return c.fail(ts, tags, err)
@@ -186,7 +187,7 @@ func (c *ClickHouse) collect(ctx context.Context, now time.Time, b *model.Series
 			b.Gauge("clickhouse.query.time.avg", "millisecond", round1(t/n/1000), kv...)
 		}
 	}
-	checks := []model.Check{c.okCheck(ts, tags, "ClickHouse "+ver[0][0]+" joignable")}
+	checks := []model.Check{c.okCheck(ts, tags, i18n.F("ClickHouse %s joignable", ver[0][0]))}
 	if len(errs) > 0 {
 		return checks, "partiel : " + strings.Join(errs, " ; ")
 	}

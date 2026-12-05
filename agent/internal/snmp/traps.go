@@ -11,6 +11,7 @@ import (
 
 	"github.com/gosnmp/gosnmp"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -107,8 +108,10 @@ func trapEvent(p *gosnmp.SnmpPacket, ip string, now time.Time) model.Event {
 		lines = append(lines, fmt.Sprintf("%s = %s", oidLabel(name), trapValue(v)))
 	}
 	title := oidLabel(trapOID)
+	titleMsg := i18n.Raw(title) // nom de l'OID du trap
 	if title == "" {
 		title = "trap SNMP"
+		titleMsg = i18n.F("trap SNMP")
 	}
 	alert := "info"
 	switch title {
@@ -119,13 +122,13 @@ func trapEvent(p *gosnmp.SnmpPacket, ip string, now time.Time) model.Event {
 	case "linkUp", "upsTrapAlarmEntryRemoved":
 		alert = "success"
 	}
-	text := strings.Join(lines, "\n")
-	if text == "" {
-		text = "trap " + trapOID + " reçu de " + ip
+	text := i18n.Raw(strings.Join(lines, "\n")) // variables du trap
+	if len(lines) == 0 {
+		text = i18n.F("trap %s reçu de %s", trapOID, ip)
 	}
 	return model.Event{
-		TS: model.Ms(now), Source: "snmp", Type: "snmp_trap", Title: model.Truncate(title, 200),
-		Text: model.Truncate(text, 4096), AlertType: alert, Priority: "normal",
+		TS: model.Ms(now), Source: "snmp", Type: "snmp_trap", Title: titleMsg.Truncate(200),
+		Text: text.Truncate(4096), AlertType: alert, Priority: "normal",
 		AggregationKey: "snmp_trap:" + ip + ":" + trapOID,
 	}
 }

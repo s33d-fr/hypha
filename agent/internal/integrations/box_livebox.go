@@ -3,13 +3,13 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"net/http"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/exposure"
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // ── Livebox (Orange) : interface « sah » (/ws) ───────────────────────────────────────────────
@@ -52,7 +52,7 @@ func (l *livebox) secret() (string, error) {
 
 func (l *livebox) login(ctx context.Context, h *boxHTTP) error {
 	if l.loginErr != nil && time.Since(l.loginErrAt) < liveboxLoginBackoff {
-		return fmt.Errorf("%w (nouvel essai après %s)", l.loginErr, l.loginErrAt.Add(liveboxLoginBackoff).Format("15:04"))
+		return i18n.Errorf("%w (nouvel essai après %s)", l.loginErr, l.loginErrAt.Add(liveboxLoginBackoff).Format("15:04"))
 	}
 	pw, err := l.secret()
 	if err != nil {
@@ -71,10 +71,10 @@ func (l *livebox) login(ctx context.Context, h *boxHTTP) error {
 		} `json:"data"`
 	}
 	if err := json.Unmarshal(data, &r); err != nil {
-		return fmt.Errorf("ouverture de session : HTTP %d, réponse illisible (est-ce une Livebox ?)", code)
+		return i18n.Errorf("ouverture de session : HTTP %d, réponse illisible (est-ce une Livebox ?)", code)
 	}
 	if r.Data.ContextID == "" {
-		l.loginErr, l.loginErrAt = fmt.Errorf("ouverture de session refusée (HTTP %d) : compte %s ou mot de passe faux", code, l.username), time.Now()
+		l.loginErr, l.loginErrAt = i18n.Errorf("ouverture de session refusée (HTTP %d) : compte %s ou mot de passe faux", code, l.username), time.Now()
 		return l.loginErr
 	}
 	l.loginErr, l.ctxID, l.cookie = nil, r.Data.ContextID, rawCookies(hdr)
@@ -119,7 +119,7 @@ func (l *livebox) call(ctx context.Context, h *boxHTTP, service, method string, 
 			continue
 		}
 		if err := json.Unmarshal(data, &r); err != nil {
-			return fmt.Errorf("%s.%s : HTTP %d, réponse illisible", service, method, code)
+			return i18n.Errorf("%s.%s : HTTP %d, réponse illisible", service, method, code)
 		}
 		if len(r.Result.Errors) > 0 {
 			e := r.Result.Errors[0]
@@ -137,7 +137,7 @@ func (l *livebox) call(ctx context.Context, h *boxHTTP, service, method string, 
 			return nil
 		}
 		if err := json.Unmarshal(raw, out); err != nil {
-			return fmt.Errorf("%s.%s : résultat illisible : %v", service, method, err)
+			return i18n.Errorf("%s.%s : résultat illisible : %v", service, method, err)
 		}
 		return nil
 	}
@@ -241,16 +241,15 @@ func (l *livebox) exposure(ctx context.Context, h *boxHTTP) ([]exposure.Item, []
 				continue
 			}
 			p := lbProto(r.Protocol)
-			kind, key := "redirection", "redir"
+			label, key := i18n.F("redirection %s/%s → %s:%s", p, r.ExternalPort, r.DestIP, r.InternalPort), "redir"
 			if upnp || strings.EqualFold(r.Origin, "upnp") {
-				kind, key = "ouverture UPnP", "upnp"
+				label, key = i18n.F("ouverture UPnP %s/%s → %s:%s", p, r.ExternalPort, r.DestIP, r.InternalPort), "upnp"
 			}
-			label := fmt.Sprintf("%s %s/%s → %s:%s", kind, p, r.ExternalPort, r.DestIP, r.InternalPort)
 			if r.Description != "" {
-				label += " (" + r.Description + ")"
+				label = i18n.F("%s (%s)", label, r.Description)
 			}
 			if r.SourcePrefix != "" {
-				label += " depuis " + r.SourcePrefix + " seulement"
+				label = i18n.F("%s, réservé à la source %s", label, r.SourcePrefix)
 			}
 			items = append(items, exposure.Item{Key: fmt.Sprintf("%s:%s/%s>%s:%s", key, p, r.ExternalPort, r.DestIP, r.InternalPort), Label: label})
 		}
@@ -278,7 +277,7 @@ func (l *livebox) exposure(ctx context.Context, h *boxHTTP) ([]exposure.Item, []
 		for _, d := range dmz {
 			if d.Enable && d.DestIP != "" {
 				items = append(items, exposure.Item{Key: "dmz>" + d.DestIP, Risky: true,
-					Label: "zone exposée (DMZ) vers " + d.DestIP + " : tout port non redirigé arrive sur cet appareil"})
+					Label: i18n.F("zone exposée (DMZ) vers %s : tout port non redirigé arrive sur cet appareil", d.DestIP)})
 			}
 		}
 	}
@@ -289,27 +288,27 @@ func (l *livebox) exposure(ctx context.Context, h *boxHTTP) ([]exposure.Item, []
 				continue
 			}
 			p := lbProto(ph.Protocol)
-			label := fmt.Sprintf("ouverture IPv6 %s/%s → %s", p, ph.DestPort, ph.DestIP)
+			label := i18n.F("ouverture IPv6 %s/%s → %s", p, ph.DestPort, ph.DestIP)
 			if ph.Description != "" {
-				label += " (" + ph.Description + ")"
+				label = i18n.F("%s (%s)", label, ph.Description)
 			}
 			items = append(items, exposure.Item{Key: fmt.Sprintf("pinhole:%s/%s>%s", p, ph.DestPort, ph.DestIP), Label: label})
 		}
 	}
 	var lvl4, lvl6 string
 	if err := l.call(ctx, h, "Firewall", "getFirewallLevel", nil, &lvl4); !miss(err) && strings.EqualFold(lvl4, "Off") {
-		items = append(items, exposure.Item{Key: "pare-feu-coupe", Risky: true, Label: "pare-feu IPv4 de la Livebox coupé"})
+		items = append(items, exposure.Item{Key: "pare-feu-coupe", Risky: true, Label: i18n.F("pare-feu IPv4 de la Livebox coupé")})
 	}
 	if err := l.call(ctx, h, "Firewall", "getFirewallIPv6Level", nil, &lvl6); !miss(err) && strings.EqualFold(lvl6, "Off") {
 		items = append(items, exposure.Item{Key: "ipv6-sans-pare-feu", Risky: true,
-			Label: "pare-feu IPv6 de la Livebox coupé : chaque appareil joignable en IPv6 l'est depuis Internet"})
+			Label: i18n.F("pare-feu IPv6 de la Livebox coupé : chaque appareil joignable en IPv6 l'est depuis Internet")})
 	}
 	var upnp struct {
 		Enable bool `json:"Enable"`
 	}
 	if err := l.call(ctx, h, "UPnP-IGD", "get", nil, &upnp); !miss(err) && upnp.Enable {
 		items = append(items, exposure.Item{Key: "upnp", Risky: true,
-			Label: "UPnP actif : tout appareil du réseau peut ouvrir un port sans le demander à personne"})
+			Label: i18n.F("UPnP actif : tout appareil du réseau peut ouvrir un port sans le demander à personne")})
 	}
 	var ra struct {
 		Enable   bool   `json:"Enable"`
@@ -322,10 +321,10 @@ func (l *livebox) exposure(ctx context.Context, h *boxHTTP) ([]exposure.Item, []
 			proto = "https"
 		}
 		items = append(items, exposure.Item{Key: fmt.Sprintf("admin-distance:%s/%d", proto, ra.Port), Risky: proto != "https",
-			Label: fmt.Sprintf("accès à distance à l'interface de la Livebox (%s, port %d)", strings.ToUpper(proto), ra.Port)})
+			Label: i18n.F("accès à distance à l'interface de la Livebox (%s, port %d)", strings.ToUpper(proto), ra.Port)})
 	}
 	if len(items) == 0 && rules == nil {
-		return nil, nil, errors.New("Firewall.getPortForwarding : aucune réponse")
+		return nil, nil, i18n.Errorf("Firewall.getPortForwarding : aucune réponse")
 	}
 	return items, partial, nil
 }

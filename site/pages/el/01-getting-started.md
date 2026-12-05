@@ -40,7 +40,7 @@ curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_you
 $env:HYPHA_API_KEY='hph_your_key'; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex
 ```
 
-Λεπτομέρειες ανά σύστημα: [Linux](/el/docs/agent-linux/), [Windows](/el/docs/agent-windows/), [Docker](/el/docs/agent-docker/), [Kubernetes](/el/docs/kubernetes/).
+Λεπτομέρειες ανά σύστημα: [Linux](/el/docs/agent-linux/), [Windows](/el/docs/agent-windows/), [macOS](/el/docs/agent-macos/), [Docker](/el/docs/agent-docker/), [Kubernetes](/el/docs/kubernetes/).
 
 ## 3. Δείτε τα δεδομένα σας
 

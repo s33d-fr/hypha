@@ -5,7 +5,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/xml"
-	"fmt"
 	"io"
 	"os"
 	vpath "path"
@@ -20,6 +19,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -265,7 +265,7 @@ for u do
   "$VBM" debugvm "$u" statistics --pattern '/Public/Storage/*|/Public/NetAdapter/*' 2>/dev/null || echo "@@hypha-err"
 done`
 
-var errNoVBoxManage = fmt.Errorf("VBoxManage introuvable")
+var errNoVBoxManage = i18n.Errorf("VBoxManage introuvable")
 
 func runVBoxManage(ctx context.Context, user, home string, keys []string) ([]byte, error) {
 	vbm, ok := findTool("VBoxManage")
@@ -276,7 +276,7 @@ func runVBoxManage(ctx context.Context, user, home string, keys []string) ([]byt
 	}
 	sh, ok := findTool("sh")
 	if !ok {
-		return nil, fmt.Errorf("sh introuvable")
+		return nil, i18n.Errorf("sh introuvable")
 	}
 	args := append([]string{"-c", vboxScript, "hypha-vbox", vbm}, keys...)
 	tool := sh
@@ -458,7 +458,7 @@ func splitVBoxOutput(out []byte) (list []byte, stats map[string][]byte) {
 // ── état d'une VM ──────────────────────────────────────────────────────────────────────────
 
 // vmState : état lu (VBoxManage pour une VM en marche, .vbox sinon) et verdict du contrôle.
-func vmState(vm vbVM, live *vbLive, running bool) (state string, st int, msg string) {
+func vmState(vm vbVM, live *vbLive, running bool) (state string, st int, msg i18n.Msg) {
 	switch {
 	case live != nil:
 		state = live.state
@@ -473,24 +473,24 @@ func vmState(vm vbVM, live *vbLive, running bool) (state string, st int, msg str
 	}
 	switch state {
 	case "running":
-		return state, model.CheckOK, "en marche"
+		return state, model.CheckOK, i18n.F("en marche")
 	case "paused":
-		return state, model.CheckCrit, "en pause : la VM ne s'exécute plus"
+		return state, model.CheckCrit, i18n.F("en pause : la VM ne s'exécute plus")
 	case "stuck", "guru meditation", "gurumeditation":
-		return state, model.CheckCrit, "bloquée par une erreur de l'hyperviseur"
+		return state, model.CheckCrit, i18n.F("bloquée par une erreur de l'hyperviseur")
 	case "aborted":
-		return state, model.CheckCrit, "arrêtée brutalement"
+		return state, model.CheckCrit, i18n.F("arrêtée brutalement")
 	case "saved":
-		return state, model.CheckWarn, "suspendue (état sauvegardé)"
+		return state, model.CheckWarn, i18n.F("suspendue (état sauvegardé)")
 	case "poweroff", "powered off":
 		if vm.autostart {
-			return "poweroff", model.CheckWarn, "arrêtée alors que son démarrage automatique est actif (extinction depuis le système ?)"
+			return "poweroff", model.CheckWarn, i18n.F("arrêtée alors que son démarrage automatique est actif (extinction depuis le système ?)")
 		}
-		return "poweroff", model.CheckOK, "arrêtée à la demande"
+		return "poweroff", model.CheckOK, i18n.F("arrêtée à la demande")
 	case "starting", "stopping", "saving", "restoring", "live snapshotting", "snapshotting":
-		return state, model.CheckOK, "en transition (" + state + ")"
+		return state, model.CheckOK, i18n.F("en transition (%s)", state)
 	}
-	return state, model.CheckWarn, "état « " + state + " »"
+	return state, model.CheckWarn, i18n.F("état « %s »", state)
 }
 
 func (v *VirtualBox) isResource(name string) bool {
@@ -538,11 +538,11 @@ func (v *VirtualBox) collect(ctx context.Context, now time.Time, b *model.Series
 	}
 	b.Gauge("virtualbox.vms.total", "count", float64(len(vms)))
 	b.Gauge("virtualbox.vms.running", "count", float64(running))
-	msg := fmt.Sprintf("%d VM déclarée(s), %d en marche", len(vms), running)
+	msg := i18n.F("%d VM déclarée(s), %d en marche", len(vms), running)
 
 	lives := map[string]vbLive{}
 	stats := map[string][]byte{}
-	readErr := ""
+	var readErr i18n.Msg
 	if perVM && running > 0 {
 		byUser := map[string][]string{}
 		homeOf := map[string]string{}
@@ -560,7 +560,7 @@ func (v *VirtualBox) collect(ctx context.Context, now time.Time, b *model.Series
 		for _, u := range users {
 			out, err := v.run(ctx, u, homeOf[u], byUser[u])
 			if err != nil {
-				readErr = model.Truncate(err.Error(), 200)
+				readErr = i18n.FromErr(err).Truncate(200)
 				continue
 			}
 			list, st := splitVBoxOutput(out)
@@ -572,8 +572,8 @@ func (v *VirtualBox) collect(ctx context.Context, now time.Time, b *model.Series
 			}
 		}
 	}
-	if readErr != "" {
-		msg += " ; mesures par VM illisibles : " + readErr
+	if !readErr.IsZero() {
+		msg = i18n.F("%s ; mesures par VM illisibles : %s", msg, readErr)
 	}
 	checks := []model.Check{canConnect("virtualbox", ts, true, msg, tags())}
 
@@ -583,9 +583,9 @@ func (v *VirtualBox) collect(ctx context.Context, now time.Time, b *model.Series
 		key, isUp := keyOf(vm)
 		asRes := perVM && v.isResource(vm.name)
 		if !asRes && vm.autostart {
-			st, m := model.CheckOK, "en marche"
+			st, m := model.CheckOK, i18n.F("en marche")
 			if !isUp {
-				st, m = model.CheckCrit, "arrêtée alors que son démarrage automatique est actif"
+				st, m = model.CheckCrit, i18n.F("arrêtée alors que son démarrage automatique est actif")
 			} else if l, ok := lives[vm.uuid]; ok && l.state != "running" {
 				_, st, m = vmState(vm, &l, true)
 			}

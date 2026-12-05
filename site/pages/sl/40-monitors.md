@@ -5,7 +5,7 @@ title: Monitorji in predloge
 nav: Monitorji
 section: Alarmi in ukrepanje
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: Vrste monitorjev HYPHA (metrika, gostitelj, preverjanje, dnevniki, APM, sintetični, anomalija, napoved, osamelec, sestavljeni, sprememba, dogodek, proces, napake, SLO), njihovi pragovi, možnosti in katalog predlog.
 lead: Monitor vsako minuto ovrednoti podatke in spremeni stanje. Začnite s predlogo iz kataloga, teh je več kot 90, ali napišite svojega z živim predogledom.
 ---
@@ -28,7 +28,7 @@ Združeni monitor (`by {host}`) ima eno stanje na skupino. Vsaka sprememba stanj
 |---|---|
 | `metric` | poizvedba po metriki v oknu (povprečje, največ, najmanj, vsota, zadnja vrednost) |
 | `host` | gostitelj, katerega agent ni nič poslal v določenem zamiku |
-| `service_check` | najslabše nedavno stanje preverjanja (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | najslabše nedavno stanje preverjanja (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | število vrstic iskanja v oknu, združenih po polju ali atributu |
 | `apm` | stopnja napak, zakasnitev p95 ali prepustnost storitve |
 | `synthetic` | N zaporednih neuspehov sintetičnega testa |
@@ -74,7 +74,7 @@ Spremenljivke: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}
 | Družina | Primeri |
 |---|---|
 | Sistem | CPU ali pomnilnik nasičen, čakanje na V/I diska, disk skoraj poln, disk poln v 48 h, inodi, izmenjava (swap), nenavadna obremenitev, gostitelj ne poroča, potreben ponovni zagon |
-| Storitve | enota systemd spodletela, storitev Windows ustavljena, program Supervisor spodletel |
+| Storitve | enota systemd spodletela, storitev Windows ustavljena, demon launchd ustavljen, program Supervisor spodletel |
 | Varnost | certifikat tik pred potekom, čakajoče varnostne posodobitve, napad s surovo silo na SSH, SSH nedosegljiv, demon Wazuh ustavljen, agenti Wazuh prekinjeni, Suricata molči, paketi, ki jih je zavrgla Suricata, alarmi resnosti 1 Suricata |
 | Aplikacije | napake HTTP 5xx, zakasnitev p95, nova napaka aplikacije |
 | Zbirke podatkov, Čakalne vrste sporočil, Iskanje | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

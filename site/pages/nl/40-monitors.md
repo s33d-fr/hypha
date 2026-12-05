@@ -5,7 +5,7 @@ title: Monitoren en sjablonen
 nav: Monitoren
 section: Alarmeren en handelen
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: "Monitortypen van HYPHA (metriek, host, controle, logboeken, APM, synthetisch, anomalie, voorspelling, uitschieter, samengesteld, verandering, gebeurtenis, proces, fouten, SLO), hun drempels, opties en de sjablooncatalogus."
 lead: "Een monitor evalueert elke minuut gegevens en verandert van status. Begin bij een sjabloon uit de catalogus, er zijn er meer dan 90, of schrijf je eigen monitor met een live voorvertoning."
 ---
@@ -28,7 +28,7 @@ Een gegroepeerde monitor (`by {host}`) heeft één status per groep. Elke status
 |---|---|
 | `metric` | een metriekquery over een venster (gemiddelde, max, min, som, laatste waarde) |
 | `host` | een host waarvan de agent gedurende de ingestelde vertraging niets heeft verstuurd |
-| `service_check` | de slechtste recente status van een controle (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | de slechtste recente status van een controle (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | het aantal regels van een zoekopdracht over een venster, gegroepeerd per veld of attribuut |
 | `apm` | foutpercentage, latentie p95 of doorvoer van een service |
 | `synthetic` | N opeenvolgende mislukkingen van een synthetische test |
@@ -74,7 +74,7 @@ Variabelen: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, 
 | Familie | Voorbeelden |
 |---|---|
 | Systeem | cpu of geheugen verzadigd, I/O-wachttijd van schijven, schijf bijna vol, schijf vol binnen 48 u, inodes, swap, abnormale belasting, host meldt zich niet, herstart vereist |
-| Services | systemd-unit mislukt, Windows-service gestopt, Supervisor-programma mislukt |
+| Services | systemd-unit mislukt, Windows-service gestopt, launchd-daemon gestopt, Supervisor-programma mislukt |
 | Beveiliging | certificaat bijna verlopen, openstaande beveiligingsupdates, SSH-brute-forceaanval, SSH onbereikbaar, Wazuh-daemon gestopt, Wazuh-agents losgekoppeld, Suricata zwijgt, door Suricata weggegooide pakketten, Suricata-alarmen van ernst 1 |
 | Applicaties | HTTP 5xx-fouten, latentie p95, nieuwe applicatiefout |
 | Databases, Berichtenwachtrijen, Zoeken | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

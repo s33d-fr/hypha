@@ -5,7 +5,7 @@ title: Monitorok és sablonok
 nav: Monitorok
 section: Riasztás és beavatkozás
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: "A HYPHA monitortípusai (metrika, gazdagép, ellenőrzés, naplók, APM, szintetikus, anomália, előrejelzés, kiugró érték, összetett, változás, esemény, folyamat, hibák, SLO), küszöbeik, beállításaik és a sablonkatalógus."
 lead: Egy monitor percenként kiértékeli az adatokat, és állapotot vált. Indulj egy katalógussablonból, több mint 90 van, vagy írd meg a sajátodat élő előnézettel.
 ---
@@ -28,7 +28,7 @@ A csoportosított monitornak (`by {host}`) csoportonként egy állapota van. Min
 |---|---|
 | `metric` | egy metrikalekérdezés egy ablakon (átlag, maximum, minimum, összeg, utolsó érték) |
 | `host` | egy gazdagép, amelynek ügynöke a megadott késleltetés óta nem küldött semmit |
-| `service_check` | egy ellenőrzés legrosszabb friss állapota (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | egy ellenőrzés legrosszabb friss állapota (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | egy keresés sorainak száma egy ablakon, mező vagy attribútum szerint csoportosítva |
 | `apm` | egy szolgáltatás hibaaránya, p95 késleltetése vagy átbocsátása |
 | `synthetic` | egy szintetikus teszt N egymást követő hibája |
@@ -74,7 +74,7 @@ Változók: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, 
 | Család | Példák |
 |---|---|
 | Rendszer | CPU vagy memória telített, lemez I/O-várakozás, a lemez majdnem megtelt, a lemez 48 órán belül megtelik, inode-ok, swap, szokatlan terhelés, a gazdagép nem jelentkezik, újraindítás szükséges |
-| Szolgáltatások | systemd egység hibás, Windows-szolgáltatás leállt, Supervisor-program hibás |
+| Szolgáltatások | systemd egység hibás, Windows-szolgáltatás leállt, launchd démon leállt, Supervisor-program hibás |
 | Biztonság | lejárathoz közeli tanúsítvány, függőben lévő biztonsági frissítések, SSH brute-force támadás, SSH nem elérhető, Wazuh démon leállt, Wazuh ügynökök lecsatlakoztak, Suricata néma, a Suricata által eldobott csomagok, Suricata 1-es súlyosságú riasztásai |
 | Alkalmazások | HTTP 5xx hibák, p95 késleltetés, új alkalmazáshiba |
 | Adatbázisok, Üzenetsorok, Keresés | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

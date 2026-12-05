@@ -13,6 +13,7 @@ import (
 	"github.com/google/uuid"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 	"s33d.fr/hypha/agent/internal/state"
 )
@@ -239,7 +240,7 @@ func (m *Manager) pollOne(ctx context.Context, d *device, now time.Time) {
 			m.postHost(d, nil, now, "erreur : "+err.Error())
 		}
 		m.o.Post(routeChecks, map[string]any{"agent": agent, "checks": []model.Check{{TS: ts, Name: "snmp.can_poll",
-			Status: model.CheckCrit, Message: "équipement injoignable : " + err.Error(), Tags: tags()}}})
+			Status: model.CheckCrit, Message: i18n.F("équipement injoignable : %v", err), Tags: tags()}}})
 		if wasUp {
 			m.o.Log.Warn("équipement SNMP injoignable", "équipement", d.cfg.Name, "adresse", d.cfg.Address, "err", err)
 		}
@@ -252,7 +253,7 @@ func (m *Manager) pollOne(ctx context.Context, d *device, now time.Time) {
 	d.prev = s
 	before := len(d.seen)
 	checks := []model.Check{{TS: ts, Name: "snmp.can_poll", Status: model.CheckOK,
-		Message: "relevé en " + strconv.Itoa(int(dur.Milliseconds())) + " ms (profil " + s.profile + ")", Tags: tags()}}
+		Message: i18n.F("relevé en %d ms (profil %s)", dur.Milliseconds(), s.profile), Tags: tags()}}
 	checks = append(checks, interfaceChecks(s, ts, tags, d.cfg.InterfacesExclude, d.cfg.InterfaceDown == "always", d.seen)...)
 	checks = append(checks, healthChecks(s, ts, tags)...)
 	if len(d.seen) != before {

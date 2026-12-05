@@ -5,7 +5,7 @@ title: Monitor e modelli
 nav: Monitor
 section: Avvisare e agire
 order: 40
-updated: 2026-11-20
+updated: 2026-12-04
 description: I tipi di monitor di HYPHA (metrica, host, controllo, log, APM, sintetico, anomalia, previsione, outlier, composito, variazione, evento, processo, errori, SLO), le loro soglie, opzioni e il catalogo di modelli.
 lead: Un monitor valuta i dati ogni minuto e cambia stato. Parti da un modello del catalogo, ce ne sono più di 90, oppure scrivi il tuo con un’anteprima in tempo reale.
 ---
@@ -28,7 +28,7 @@ Un monitor raggruppato (`by {host}`) ha uno stato per gruppo. Ogni cambio di sta
 |---|---|
 | `metric` | una query di metrica su una finestra (media, massimo, minimo, somma, ultimo valore) |
 | `host` | un host il cui agente non ha inviato nulla per il ritardo impostato |
-| `service_check` | il peggiore stato recente di un controllo (`systemd.unit`, `windows.service`, `tls.cert.expiry`…) |
+| `service_check` | il peggiore stato recente di un controllo (`systemd.unit`, `windows.service`, `launchd.job`, `tls.cert.expiry`…) |
 | `log` | il numero di righe di una ricerca su una finestra, raggruppate per campo o attributo |
 | `apm` | tasso di errore, latenza p95 o throughput di un servizio |
 | `synthetic` | N errori consecutivi di un test sintetico |
@@ -74,7 +74,7 @@ Variabili: `{{name}}`, `{{group}}`, `{{host}}`, `{{value}}`, `{{last_value}}`, `
 | Famiglia | Esempi |
 |---|---|
 | Sistema | CPU o memoria sature, attesa I/O del disco, disco quasi pieno, disco pieno entro 48 h, inode, swap, carico anomalo, host che non risponde, riavvio necessario |
-| Servizi | unit systemd in errore, servizio Windows arrestato, programma Supervisor in errore |
+| Servizi | unit systemd in errore, servizio Windows arrestato, demone launchd arrestato, programma Supervisor in errore |
 | Sicurezza | certificato in scadenza, aggiornamenti di sicurezza in sospeso, attacco brute-force SSH, SSH irraggiungibile, demone Wazuh fermo, agenti Wazuh disconnessi, Suricata silenzioso, pacchetti scartati da Suricata, avvisi di gravità 1 di Suricata |
 | Applicazioni | errori HTTP 5xx, latenza p95, nuovo errore applicativo |
 | Database, Code di messaggi, Ricerca | PostgreSQL, MySQL, Redis, Memcached, MongoDB, RabbitMQ, OpenSearch, PgBouncer, ProxySQL, ClickHouse, CouchDB, Couchbase |

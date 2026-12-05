@@ -15,6 +15,7 @@ import (
 	"sync"
 	"time"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -239,7 +240,7 @@ func (s *Server) handleServiceCheck(line string) {
 		case strings.HasPrefix(p, "#"):
 			c.Tags = parseTags(p[1:])
 		case strings.HasPrefix(p, "m:"):
-			c.Message = p[2:]
+			c.Message = i18n.Raw(p[2:]) // message du client StatsD
 		}
 	}
 	s.mu.Lock()
@@ -266,7 +267,7 @@ func (s *Server) handleEvent(line string) {
 	}
 	e := model.Event{
 		TS: time.Now().UnixMilli(), Source: "statsd", Type: "custom",
-		Title: body[:tl], Text: strings.ReplaceAll(body[tl+1:tl+1+xl], `\n`, "\n"),
+		Title: i18n.Raw(body[:tl]), Text: i18n.Raw(strings.ReplaceAll(body[tl+1:tl+1+xl], `\n`, "\n")), // textes du client StatsD
 		AlertType: "info", Priority: "normal",
 	}
 	for _, p := range strings.Split(body[tl+1+xl:], "|") {

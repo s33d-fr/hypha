@@ -3,7 +3,6 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -11,6 +10,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -103,7 +103,7 @@ func (c *Ceph) run(ctx context.Context, args ...string) ([]byte, error) {
 	if !filepath.IsAbs(path) {
 		p, ok := findTool(path)
 		if !ok {
-			return nil, fmt.Errorf("%s introuvable", path)
+			return nil, i18n.Errorf("%s introuvable", path)
 		}
 		path = p
 	}
@@ -136,7 +136,7 @@ func (c *Ceph) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 	var s cephStatus
 	if err == nil {
 		if jerr := json.Unmarshal(out, &s); jerr != nil || s.Health.Status == "" {
-			err = fmt.Errorf("ceph status illisible")
+			err = i18n.Errorf("ceph status illisible")
 		}
 	}
 	if err != nil {
@@ -223,9 +223,9 @@ func (c *Ceph) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 		msg += " — " + strings.Join(parts, " ; ")
 	}
 	checks := []model.Check{
-		{TS: ts, Name: "ceph.overall_status", Status: st, Message: model.Truncate(msg, 500), Tags: tags(kv...)},
+		{TS: ts, Name: "ceph.overall_status", Status: st, Message: i18n.Raw(model.Truncate(msg, 500)), Tags: tags(kv...)},
 		{TS: ts, Name: "ceph.can_connect", Status: model.CheckOK,
-			Message: fmt.Sprintf("grappe %s lue (%g OSD, %g en service)", s.FSID, osd.NumOSDs, osd.NumUpOSDs), Tags: tags(kv...)},
+			Message: i18n.F("grappe %s lue (%g OSD, %g en service)", s.FSID, osd.NumOSDs, osd.NumUpOSDs), Tags: tags(kv...)},
 	}
 	return checks, "ok"
 }

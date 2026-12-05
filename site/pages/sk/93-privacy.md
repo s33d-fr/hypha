@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /sk/privacy/
 title: Zásady ochrany osobných údajov HYPHA
-updated: 2026-11-19
+updated: 2026-12-04
 description: "Ako S33D spracúva osobné údaje v službe HYPHA: údaje o účte a fakturácii, monitorovacie údaje zákazníkov, doby uchovávania, sprostredkovatelia, hostovanie vo Francúzsku, práva dotknutých osôb."
-lead: "HYPHA je hostovaná spoločnosťou S33D na jej vlastnej infraštruktúre vo Francúzsku. Táto stránka hovorí, aké údaje spracúvame, prečo, ako dlho, s kým a ako uplatniť svoje práva. Znenie z 19. novembra 2026. Tento preklad sa poskytuje pre pohodlie; rozhodujúca je francúzska verzia."
+lead: "HYPHA je hostovaná spoločnosťou S33D na jej vlastnej infraštruktúre vo Francúzsku. Táto stránka hovorí, aké údaje spracúvame, prečo, ako dlho, s kým a ako uplatniť svoje práva. Znenie z 4. decembra 2026. Tento preklad sa poskytuje pre pohodlie; rozhodujúca je francúzska verzia."
 ---
 
 > Tento preklad má informatívny charakter. Právne záväzná je iba francúzska verzia.
@@ -27,10 +27,10 @@ Pri vlastnom hostovaní (plán Libre) S33D neprijíma žiadne údaje: všetko zo
 
 | Údaje | Účel | Právny základ | Uchovávanie |
 |---|---|---|---|
-| Účet: identifikátor, e-mailová adresa, meno, dátum posledného prihlásenia | vytvorenie a zabezpečenie prístupu, prepojenie s priestormi | plnenie zmluvy | kým účet existuje; vymazanie na žiadosť |
-| Priestory: členstvo, rola, pozvania | správa práv v rámci priestoru | plnenie zmluvy | kým priestor existuje |
+| Účet: identifikátor, e-mailová adresa, meno, dátum posledného prihlásenia | vytvorenie a zabezpečenie prístupu, prepojenie s priestormi | plnenie zmluvy | kým účet existuje; vymazanie na žiadosť, alebo do 25 hodín po vymazaní vášho účtu S33D |
+| Priestory: členstvo, rola, pozvania | správa práv v rámci priestoru | plnenie zmluvy | kým priestor existuje; vaše členstvo zaniká s vaším účtom |
 | Relácia: cookie `__Host-hypha_session`, adresa IP a prehliadač relácie | udržanie vášho prihlásenia | plnenie zmluvy | 7 dní |
-| Protokol auditu: autor, akcia, objekt, dátum, adresa IP | bezpečnosť, dôkaz o zmenách | oprávnený záujem | 13 mesiacov |
+| Protokol auditu: autor, akcia, objekt, dátum, adresa IP, prehliadač | bezpečnosť, dôkaz o zmenách | oprávnený záujem | 13 mesiacov; po vymazaní účtu vaše záznamy stratia vaše meno, adresu IP a prehliadač |
 | Fakturácia: názov firmy, e-mail na fakturáciu, krajina, číslo DPH, predplatné, spotreba, faktúry | fakturácia platených plánov | plnenie zmluvy, zákonná povinnosť | 10 rokov pre účtovné doklady |
 | Komunikácia s podporou | vybavovanie žiadostí | plnenie zmluvy, oprávnený záujem | 3 roky po poslednej komunikácii |
 | Technické záznamy servera: adresa IP, dátum, požadovaná stránka, prehliadač | bezpečnosť a riadne fungovanie služby | oprávnený záujem, zákonná povinnosť | najviac 1 rok |
@@ -68,6 +68,8 @@ Doba zobrazenia závisí od plánu; údaje sa potom vymažú pri pravidelnom či
 | Inventár hardvéru a softvéru | posledné hlásenie každého hostiteľa | posledné hlásenie každého hostiteľa | pri odstránení hostiteľa alebo priestoru |
 
 Nastavenia priestoru (monitory, prístrojové panely, kanály, incidenty) sa uchovávajú, kým priestor existuje. Na žiadosť vlastníka sa priestor a jeho údaje vymažú, bez čakania na tieto lehoty, s výhradou fakturačných dokladov.
+
+Keď vymažete svoj účet S33D, HYPHA za bežných podmienok do 25 hodín vymaže váš účet a každý priestor, ktorého ste boli jediným členom, aj s jeho údajmi. Zdieľaný priestor zostáva ostatným členom: ak ste boli jeho jediným vlastníkom, vlastníkom sa stane najdlhšie pôsobiaci správca; kľúče API, ktoré ste vytvorili, sa vymažú a vaša adresa sa v incidentoch a v protokole auditu nahradí neutrálnym označením. Kanály oznámení zostanú tak, ako ich priestor nastavil. Fakturačné doklady sa uchovávajú 10 rokov, bez obchodného mena, fakturačného e-mailu a IČ DPH.
 
 ## 4. Príjemcovia a sprostredkovatelia
 

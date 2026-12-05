@@ -11,6 +11,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -104,5 +105,5 @@ func (h *Hwmon) collect(_ context.Context, now time.Time, b *model.SeriesBuilder
 			b.Gauge("system.fan.rpm", "rpm", r.value, "sensor", r.sensor)
 		}
 	}
-	return []model.Check{canConnect("hwmon", model.Ms(now), true, strconv.Itoa(len(rs))+" capteur(s) lus", tags())}, "ok"
+	return []model.Check{canConnect("hwmon", model.Ms(now), true, i18n.F("%d capteur(s) lus", len(rs)), tags())}, "ok"
 }

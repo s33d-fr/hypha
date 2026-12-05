@@ -3,12 +3,12 @@ package integrations
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"sort"
 	"strings"
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -48,7 +48,7 @@ func newHyperv(cfg config.IntegrationToggle) *Hyperv {
 	h.run = func(ctx context.Context) ([]byte, error) {
 		ps, ok := findTool("powershell")
 		if !ok {
-			return nil, fmt.Errorf("powershell introuvable")
+			return nil, i18n.Errorf("powershell introuvable")
 		}
 		return runTool(ctx, 45*time.Second, ps, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", hypervScript)
 	}
@@ -76,25 +76,26 @@ type hvVM struct {
 	OldestCP    float64 `json:"oldest_checkpoint_s"`
 }
 
-// hypervVMState : contrôle d'une VM selon son état, son démarrage automatique et son signal de vie.
-func hypervVMState(v hvVM) (int, string) {
+// hypervVMState : contrôle d'une VM selon son état, son démarrage automatique et son signal de vie ;
+// le message commence par le nom de la VM.
+func hypervVMState(v hvVM) (int, i18n.Msg) {
 	switch {
 	case strings.HasSuffix(v.State, "Critical"):
-		return model.CheckCrit, fmt.Sprintf("état critique (%s) : stockage de la VM injoignable ou plein", v.State)
+		return model.CheckCrit, i18n.F("%s état critique (%s) : stockage de la VM injoignable ou plein", v.Name, v.State)
 	case v.State == "Paused":
-		return model.CheckWarn, "en pause"
+		return model.CheckWarn, i18n.F("%s en pause", v.Name)
 	case (v.State == "Off" || v.State == "Saved") && v.StartAction == "Start":
-		return model.CheckCrit, "arrêtée alors que son démarrage automatique est « toujours »"
+		return model.CheckCrit, i18n.F("%s arrêtée alors que son démarrage automatique est « toujours »", v.Name)
 	case v.State == "Off":
-		return model.CheckOK, "arrêtée"
+		return model.CheckOK, i18n.F("%s arrêtée", v.Name)
 	case v.State == "Saved":
-		return model.CheckOK, "état enregistré"
+		return model.CheckOK, i18n.F("%s état enregistré", v.Name)
 	case v.State == "Running" && (v.Heartbeat == "LostCommunication" || v.Heartbeat == "Error"):
-		return model.CheckWarn, "en marche, mais le système invité ne répond plus (signal de vie perdu)"
+		return model.CheckWarn, i18n.F("%s en marche, mais le système invité ne répond plus (signal de vie perdu)", v.Name)
 	case v.State == "Running":
-		return model.CheckOK, "en marche"
+		return model.CheckOK, i18n.F("%s en marche", v.Name)
 	}
-	return model.CheckOK, strings.ToLower(v.State)
+	return model.CheckOK, i18n.Raw(v.Name + " " + strings.ToLower(v.State))
 }
 
 func (h *Hyperv) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder, tags model.TagFunc) ([]model.Check, string) {
@@ -120,7 +121,7 @@ func (h *Hyperv) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := h.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{canConnect("hyperv", ts, false, model.Truncate(err.Error(), 300), tags())}, "erreur : " + err.Error()
+		return []model.Check{canConnect("hyperv", ts, false, i18n.FromErr(err).Truncate(300), tags())}, "erreur : " + err.Error()
 	}
 	h.det.ok()
 	sort.Slice(r.VMs, func(i, j int) bool { return r.VMs[i].Name < r.VMs[j].Name })
@@ -142,22 +143,22 @@ func (h *Hyperv) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		b.Gauge("hyperv.vm.checkpoints", "count", v.Checkpoints, kv...)
 		if v.Checkpoints > 0 {
 			b.Gauge("hyperv.vm.checkpoint.age", "day", round1(v.OldestCP/86400), kv...)
-			msg += fmt.Sprintf(" ; %g point(s) de contrôle, le plus ancien de %s", v.Checkpoints, (time.Duration(v.OldestCP) * time.Second).Round(time.Hour))
+			msg = i18n.F("%s ; %g point(s) de contrôle, le plus ancien de %s", msg, v.Checkpoints, (time.Duration(v.OldestCP) * time.Second).Round(time.Hour))
 		}
-		checks = append(checks, model.Check{TS: ts, Name: "hyperv.vm", Status: st, Message: v.Name + " " + msg, Tags: tags(kv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "hyperv.vm", Status: st, Message: msg, Tags: tags(kv...)})
 		if v.ReplState != "" && v.ReplState != "Disabled" {
-			rst, rmsg := model.CheckOK, "réplication saine ("+v.ReplState+")"
+			rst, rmsg := model.CheckOK, i18n.F("%s : réplication saine (%s)", v.Name, v.ReplState)
 			switch v.ReplHealth {
 			case "Critical":
-				rst, rmsg = model.CheckCrit, "réplication en état critique ("+v.ReplState+")"
+				rst, rmsg = model.CheckCrit, i18n.F("%s : réplication en état critique (%s)", v.Name, v.ReplState)
 			case "Warning":
-				rst, rmsg = model.CheckWarn, "réplication en avertissement ("+v.ReplState+")"
+				rst, rmsg = model.CheckWarn, i18n.F("%s : réplication en avertissement (%s)", v.Name, v.ReplState)
 			}
-			checks = append(checks, model.Check{TS: ts, Name: "hyperv.vm.replication", Status: rst, Message: v.Name + " : " + rmsg, Tags: tags(kv...)})
+			checks = append(checks, model.Check{TS: ts, Name: "hyperv.vm.replication", Status: rst, Message: rmsg, Tags: tags(kv...)})
 		}
 	}
 	b.Gauge("hyperv.vms.total", "count", float64(len(r.VMs)))
 	b.Gauge("hyperv.vms.running", "count", float64(running))
-	checks = append(checks, canConnect("hyperv", ts, true, fmt.Sprintf("Hyper-V : %d VM, %d en marche", len(r.VMs), running), tags()))
+	checks = append(checks, canConnect("hyperv", ts, true, i18n.F("Hyper-V : %d VM, %d en marche", len(r.VMs), running), tags()))
 	return checks, "ok"
 }

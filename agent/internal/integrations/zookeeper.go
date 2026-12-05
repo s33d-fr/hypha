@@ -3,7 +3,6 @@ package integrations
 import (
 	"bufio"
 	"context"
-	"fmt"
 	"io"
 	"net"
 	"strconv"
@@ -11,6 +10,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -79,7 +79,7 @@ func fourLetter(ctx context.Context, address, cmd string) (string, error) {
 	}
 	s := string(data)
 	if strings.Contains(s, "is not executed because it is not in the whitelist") {
-		return "", fmt.Errorf("%s refusée : l'ajouter à 4lw.commands.whitelist", cmd)
+		return "", i18n.Errorf("%s refusée : l'ajouter à 4lw.commands.whitelist", cmd)
 	}
 	return s, nil
 }
@@ -104,7 +104,7 @@ func (z *ZooKeeper) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	out, err := fourLetter(ctx, z.cfg.Address, "mntr")
 	m := parseMntr(out)
 	if err == nil && m["zk_server_state"] == "" {
-		err = fmt.Errorf("réponse à mntr inattendue")
+		err = i18n.Errorf("réponse à mntr inattendue")
 	}
 	if err != nil {
 		return z.fail(ts, tags, err)
@@ -137,9 +137,9 @@ func (z *ZooKeeper) collect(ctx context.Context, now time.Time, b *model.SeriesB
 		if strings.TrimSpace(r) != "imok" {
 			st = model.CheckCrit
 		}
-		checks = append(checks, model.Check{TS: ts, Name: "zookeeper.ruok", Status: st, Message: "ruok : " + model.Truncate(strings.TrimSpace(r), 80), Tags: tags(kv...)})
+		checks = append(checks, model.Check{TS: ts, Name: "zookeeper.ruok", Status: st, Message: i18n.F("ruok : %s", model.Truncate(strings.TrimSpace(r), 80)), Tags: tags(kv...)})
 	}
 	version := strings.SplitN(m["zk_version"], "-", 2)[0]
-	checks = append(checks, z.okCheck(ts, tags, fmt.Sprintf("ZooKeeper %s joignable (%s)", version, state)))
+	checks = append(checks, z.okCheck(ts, tags, i18n.F("ZooKeeper %s joignable (%s)", version, state)))
 	return checks, "ok"
 }

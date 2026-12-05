@@ -299,7 +299,7 @@ func TestScrapeEndToEnd(t *testing.T) {
 	cfg.URL = srv.URL + "/panne"
 	in = newInstance(cfg, Options{Version: "0.5.0", Tags: base, SetStatus: func(_, s string) { states = append(states, s) }})
 	series, checks = in.Scrape(context.Background(), time.Now())
-	if len(series) != 0 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message, "HTTP 500") {
+	if len(series) != 0 || checks[0].Status != model.CheckCrit || !strings.Contains(checks[0].Message.String(), "HTTP 500") {
 		t.Fatalf("cible en panne : %+v", checks)
 	}
 }

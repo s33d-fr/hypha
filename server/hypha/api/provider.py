@@ -54,6 +54,9 @@ class TenantBody(BaseModel):
     name: str | None = Field(None, max_length=200)
     org_name: str = Field("S33D Hosting", min_length=1, max_length=200)
     lang: str = Field("fr", pattern=LANGS)
+    # Adresse vérifiée par le fournisseur d'identité (claim email_verified relayé par le fournisseur) :
+    # seule une adresse vérifiée reprend une invitation. Absente = non vérifiée.
+    email_verified: bool = False
 
 
 @router.post("/provider/tenants")
@@ -69,10 +72,12 @@ async def ensure_tenant(body: TenantBody, request: Request, k: ProviderKey = Dep
             # Deux nœuds qui servent le même client en même temps ne créent pas deux espaces.
             await conn.execute("SELECT pg_advisory_xact_lock(7268053, hashtext(%s))", (f"{k.org_id}:{body.sub}",))
             user = await fetch_one(conn, "SELECT id FROM users WHERE sub = %s", (body.sub,))
-            if user is None and email:
+            if user is None and email and body.email_verified is True:
                 # Invité par e-mail avant sa première connexion : le compte réservé prend le vrai sujet,
-                # seulement si chaque espace qui l'a invité est géré par ce fournisseur. Sinon un compte
-                # neuf : une clé « provider » ne s'approprie jamais l'invitation d'un autre espace.
+                # seulement si l'adresse est vérifiée et si chaque espace qui l'a invité est géré par ce
+                # fournisseur. Sinon un compte neuf : une clé « provider » ne s'approprie jamais
+                # l'invitation d'un autre espace, et une adresse non vérifiée ne prend aucune invitation
+                # (elle reste à prendre à la connexion OIDC, adresse vérifiée, par claim_invitations).
                 user = await fetch_one(conn, TAKE_INVITE, (body.sub, "invite:" + email, k.org_id))
             if user is None:
                 user = await fetch_one(conn, """

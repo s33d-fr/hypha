@@ -12,6 +12,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -110,7 +111,7 @@ func (p *Postgres) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	if err != nil {
 		p.close()
 		return []model.Check{{TS: ts, Name: "postgres.can_connect", Status: model.CheckCrit,
-			Message: err.Error(), Tags: tags("instance", p.instance)}}, "erreur : " + err.Error()
+			Message: i18n.FromErr(err), Tags: tags("instance", p.instance)}}, "erreur : " + err.Error()
 	}
 	dt := 0.0
 	if p.prev != nil {
@@ -119,12 +120,12 @@ func (p *Postgres) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	pgSeries(b, snap, p.prev, dt)
 	p.prev, p.prevAt = snap, now
 	p.collectDBM(ctx, now)
-	role := "primaire"
+	role := i18n.F("primaire")
 	if snap.inRecovery {
-		role = "secondaire"
+		role = i18n.F("secondaire")
 	}
 	return []model.Check{{TS: ts, Name: "postgres.can_connect", Status: model.CheckOK,
-		Message: fmt.Sprintf("PostgreSQL %s joignable (%s)", snap.versionText, role), Tags: tags("instance", p.instance)}}, "ok"
+		Message: i18n.F("PostgreSQL %s joignable (%s)", snap.versionText, role), Tags: tags("instance", p.instance)}}, "ok"
 }
 
 func (p *Postgres) connect(ctx context.Context) (*pgx.Conn, error) {
@@ -201,7 +202,7 @@ func (p *Postgres) snapshot(ctx context.Context, now time.Time) (*pgSnapshot, er
 	if p.conn == nil || p.conn.IsClosed() {
 		conn, err := p.connect(ctx)
 		if err != nil {
-			return nil, fmt.Errorf("connexion impossible : %w", err)
+			return nil, i18n.Errorf("connexion impossible : %w", err)
 		}
 		p.conn = conn
 	}
@@ -210,7 +211,7 @@ func (p *Postgres) snapshot(ctx context.Context, now time.Time) (*pgSnapshot, er
 		return nil, err
 	}
 	if s.version < 100000 {
-		return nil, fmt.Errorf("PostgreSQL %s non pris en charge (version 10 au moins)", s.versionText)
+		return nil, i18n.Errorf("PostgreSQL %s non pris en charge (version 10 au moins)", s.versionText)
 	}
 
 	batch := &pgx.Batch{}
