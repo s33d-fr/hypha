@@ -64,6 +64,7 @@ type System struct {
 	prevIO  map[string]ioCounters
 	prevNet map[string]gnet.IOCountersStat
 	prevTCP *tcpCounters
+	tcpWin  []tcpDelta
 	osPrev  osState
 
 	diskAlerted map[string]bool
@@ -390,11 +391,22 @@ type tcpCounters struct {
 	outSegs, retransSegs uint64
 }
 
-// tcpPctMinSegs : en dessous de ce nombre de segments émis dans le cycle, la part retransmise
-// n'est pas rendue (une retransmission sur dix segments ferait 10 % sans rien dire du lien).
-const tcpPctMinSegs = 200
+// La part retransmise se calcule sur une fenêtre glissante (somme des retransmis / somme des
+// émis), pas cycle par cycle : un cycle de 15 s à peine au-dessus du plancher fait 3 % avec sept
+// retransmissions, et la moyenne de parts clairsemées qu'en tire un moniteur ne dit rien du lien.
+// En dessous de tcpPctMinSegs segments émis sur la fenêtre, la part n'est pas rendue.
+const (
+	tcpPctWindowS = 300.0
+	tcpPctMinSegs = 2000
+)
 
-// tcpRates rend les segments émis et retransmis par seconde, et la part retransmise.
+// tcpDelta : segments émis et retransmis pendant un cycle de dt secondes.
+type tcpDelta struct {
+	out, re uint64
+	dt      float64
+}
+
+// tcpRates rend les segments émis et retransmis par seconde, et la part retransmise sur la fenêtre.
 func (s *System) tcpRates(b *model.SeriesBuilder, cur tcpCounters, dt float64) {
 	if p := s.prevTCP; p != nil {
 		out, okOut := rate(cur.outSegs, p.outSegs, dt)
@@ -402,9 +414,25 @@ func (s *System) tcpRates(b *model.SeriesBuilder, cur tcpCounters, dt float64) {
 		if okOut && okRe {
 			b.Gauge("system.net.tcp.out_segs", "packet_per_second", out)
 			b.Gauge("system.net.tcp.retrans_segs", "packet_per_second", re)
-			if hasTCPDataRetrans && cur.outSegs-p.outSegs >= tcpPctMinSegs {
-				b.Gauge("system.net.tcp.retrans_pct", "percent", clampPct(re/out*100))
+			s.tcpWin = append(s.tcpWin, tcpDelta{cur.outSegs - p.outSegs, cur.retransSegs - p.retransSegs, dt})
+			var span float64
+			for _, d := range s.tcpWin {
+				span += d.dt
 			}
+			for len(s.tcpWin) > 1 && span-s.tcpWin[0].dt >= tcpPctWindowS {
+				span -= s.tcpWin[0].dt
+				s.tcpWin = s.tcpWin[1:]
+			}
+			var sumOut, sumRe uint64
+			for _, d := range s.tcpWin {
+				sumOut += d.out
+				sumRe += d.re
+			}
+			if hasTCPDataRetrans && sumOut >= tcpPctMinSegs {
+				b.Gauge("system.net.tcp.retrans_pct", "percent", clampPct(float64(sumRe)/float64(sumOut)*100))
+			}
+		} else {
+			s.tcpWin = nil // compteur reparti de zéro : la fenêtre repart avec lui
 		}
 	}
 	s.prevTCP = &cur
