@@ -38,6 +38,7 @@ sudo hypha-agent check-config
 | `api_key` | (필수) | 수집 키. `hph_` 뒤에 40자가 와요 |
 | `url` | `https://hypha.s33d.fr` | 수집 서버. 자체 호스팅이면 내 주소 |
 | `hostname` | 시스템 이름 | HYPHA에서 쓰는 호스트 이름 |
+| `language` | `fr` | 로컬 로그, `hypha-agent status` 및 기타 명령어의 언어: 22개 인터페이스 코드(`en`, `de`, `ja`…) 중 하나; `HYPHA_LANG`가 이를 재정의합니다. HYPHA로 전송되는 텍스트는 각 사용자의 언어를 따릅니다 |
 | `tags` | `{}` | 에이전트가 보내는 모든 데이터에 붙는 태그. 키에 쓸 수 있는 문자는 `a-z 0-9 _ . - /` |
 | `interval` | `15s` | 메트릭과 점검 간격(최소 1초) |
 | `tls_skip_verify` | `false` | 사내 인증서를 쓰는 자체 호스팅 서버에서만 인증서 검증을 꺼요 |

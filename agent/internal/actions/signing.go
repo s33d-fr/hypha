@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Actions signées (revue de sécurité A2). Chaque action approuvée est signée (Ed25519) par la clé
@@ -59,10 +61,10 @@ func KeyID(pub ed25519.PublicKey) string {
 func ParsePublicKey(v string) (ed25519.PublicKey, error) {
 	raw, err := base64.StdEncoding.DecodeString(strings.TrimSpace(v))
 	if err != nil {
-		return nil, fmt.Errorf("clé publique illisible (base64 attendu) : %w", err)
+		return nil, i18n.Errorf("clé publique illisible (base64 attendu) : %w", err)
 	}
 	if len(raw) != ed25519.PublicKeySize {
-		return nil, fmt.Errorf("clé publique de %d octets (%d attendus)", len(raw), ed25519.PublicKeySize)
+		return nil, i18n.Errorf("clé publique de %d octets (%d attendus)", len(raw), ed25519.PublicKeySize)
 	}
 	return ed25519.PublicKey(raw), nil
 }

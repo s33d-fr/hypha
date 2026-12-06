@@ -83,7 +83,7 @@ func TestRedisReplicaAndPersistence(t *testing.T) {
 	if c["redis.can_connect"].Status != model.CheckOK || !strings.Contains((c["redis.can_connect"].Message).String(), "Redis 7.4.12 joignable (réplique)") {
 		t.Fatalf("connexion : %+v", c["redis.can_connect"])
 	}
-	if s := c["redis.replication"]; s.Status != model.CheckCrit || !strings.Contains(s.Message.String(), "lien down depuis 42s") {
+	if s := c["redis.replication"]; s.Status != model.CheckCrit || !strings.Contains(s.Message.String(), "lien down depuis 42 s") {
 		t.Fatalf("réplication : %+v", s)
 	}
 	if s := c["redis.persistence"]; s.Status != model.CheckCrit || !strings.Contains(s.Message.String(), "RDB") {

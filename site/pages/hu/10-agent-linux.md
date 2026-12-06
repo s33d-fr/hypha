@@ -31,6 +31,7 @@ Elfogadott változók:
 | `HYPHA_URL` | célszerver, alapértelmezés szerint `https://hypha.s33d.fr`; saját üzemeltetésnél a saját címed |
 | `HYPHA_TAGS` | az ügynök által küldött mindenhez hozzáadott címkék: `env:prod,role:web` vagy `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | a gazdagép neve a HYPHA-ban (alapértelmezés szerint a rendszer neve) |
+| `HYPHA_LANG` | A helyi napló és az ügynök parancssorának nyelve (`en`, `de`, `ja`…), a fájl létrehozakor beállítva; a **Beállítások › Ügynök telepítése** menüpontban megjelenített parancs a felület nyelvét használja; alapértelmezés szerint `fr` |
 | `HYPHA_FORCE_CONF` | az `1` érték felülírja az `api_key` és az `url` értékét egy meglévő konfigurációban |
 | `HYPHA_TLS_PIN` | saját üzemeltetésű szerver önaláírt vagy belső hitelesítésszolgáltatótól származó tanúsítvánnyal: a nyilvános kulcs `sha256//…` ujjlenyomata, amelyet a **Beállítások › Ügynök telepítése** oldal mutat; a letöltések ellenőrzik, a konfiguráció pedig megőrzi (`tls_pin`) |
 

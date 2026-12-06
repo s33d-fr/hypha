@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Skrivskyddat: uppdateringen startas av en administratör.',
   'fleet.update': 'Uppdatering',
   'fleet.upd.idle': 'uppdaterad',
+  'fleet.coll.disabled': 'inaktiverad',
+  'fleet.coll.absent': 'saknas',
   'fleet.upd.queued': 'begärd',
   'fleet.upd.downloading': 'nedladdning',
   'fleet.upd.verifying': 'kontroll av signaturen',

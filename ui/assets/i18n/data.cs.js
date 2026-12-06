@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Pouze pro čtení: aktualizaci spouští správce.',
   'fleet.update': 'Aktualizace',
   'fleet.upd.idle': 'aktuální',
+  'fleet.coll.disabled': 'vypnuto',
+  'fleet.coll.absent': 'chybí',
   'fleet.upd.queued': 'vyžádáno',
   'fleet.upd.downloading': 'stahování',
   'fleet.upd.verifying': 'ověřování podpisu',

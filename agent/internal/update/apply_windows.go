@@ -3,12 +3,13 @@
 package update
 
 import (
-	"fmt"
 	"os"
 	"os/exec"
 	"syscall"
 
 	"golang.org/x/sys/windows"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // RestartHelperCommand : sous-commande cachée qui relance le service une fois arrêté.
@@ -21,16 +22,16 @@ func install(p installPlan) error {
 	_ = os.Remove(old)
 	tmp := p.exe + ".new"
 	if err := copyFile(p.newPath, tmp, 0o755); err != nil {
-		return fmt.Errorf("écriture de %s : %w", tmp, err)
+		return i18n.Errorf("écriture de %s : %w", tmp, err)
 	}
 	if err := os.Rename(p.exe, old); err != nil {
 		os.Remove(tmp)
-		return fmt.Errorf("renommage de l'exécutable en cours : %w", err)
+		return i18n.Errorf("renommage de l'exécutable en cours : %w", err)
 	}
 	if err := os.Rename(tmp, p.exe); err != nil {
 		_ = os.Rename(old, p.exe)
 		os.Remove(tmp)
-		return fmt.Errorf("pose du nouvel exécutable : %w", err)
+		return i18n.Errorf("pose du nouvel exécutable : %w", err)
 	}
 	return nil
 }

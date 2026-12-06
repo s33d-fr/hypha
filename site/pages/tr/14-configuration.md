@@ -38,6 +38,7 @@ Komut, sırları maskelenmiş birleştirilmiş yapılandırmayı gösterir ve he
 | `api_key` | (zorunlu) | alım anahtarı, `hph_` ve ardından 40 karakter |
 | `url` | `https://hypha.s33d.fr` | alım sunucusu; kendi sunucunuzda barındırıyorsanız kendi adresiniz |
 | `hostname` | sistem adı | HYPHA'daki ana makine adı |
+| `language` | `fr` | Yerel günlüğün, `hypha-agent status` ve diğer komutların dili: 22 arayüz kodundan biri (`en`, `de`, `ja`…); `HYPHA_LANG` bunu geçersiz kılar. HYPHA'ya gönderilen metinler her kullanıcının dilini izler |
 | `tags` | `{}` | ajanın gönderdiği her şeye eklenen etiketler; anahtarlar `a-z 0-9 _ . - /` |
 | `interval` | `15s` | metrik ve kontrol aralığı (en az 1 sn) |
 | `tls_skip_verify` | `false` | sertifika denetimlerini yalnızca dahili sertifikalı, kendi sunucunuzda barındırılan bir sunucu için kapatın |

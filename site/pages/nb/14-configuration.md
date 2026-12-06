@@ -38,6 +38,7 @@ Kommandoen viser den sammenslåtte konfigurasjonen med maskerte hemmeligheter, o
 | `api_key` | (påkrevd) | innsamlingsnøkkel, `hph_` etterfulgt av 40 tegn |
 | `url` | `https://hypha.s33d.fr` | innsamlingsserver; din egen adresse ved egendrift |
 | `hostname` | systemets navn | vertsnavn i HYPHA |
+| `language` | `fr` | språk for lokal logg, `hypha-agent status` og andre kommandoer: én av de 22 grensesnittkodene (`en`, `de`, `ja`…); `HYPHA_LANG` overstyrer den. Tekster sendt til HYPHA følger språket til hver enkelt bruker |
 | `tags` | `{}` | tagger som legges til alt agenten sender; nøkler `a-z 0-9 _ . - /` |
 | `interval` | `15s` | intervall for metrikker og kontroller (minst 1 s) |
 | `tls_skip_verify` | `false` | slå bare av sertifikatkontrollen for en egendriftet server med internt sertifikat |

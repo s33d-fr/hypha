@@ -22,7 +22,7 @@ lead: Isti agent, kao launchd daemon, za Mac računala s Apple čipom i s Intelo
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-Skripta preuzima izvršnu datoteku, provjerava njezin SHA-256 zbroj, zapisuje `/etc/hypha/hypha.yaml` (način 600), instalira daemon `fr.s33d.hypha-agent` u `/Library/LaunchDaemons`, a zatim ga pokreće. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` i `HYPHA_TLS_PIN` rade kao na [Linuxu](/hr/docs/agent-linux/).
+Skripta preuzima izvršnu datoteku, provjerava njezin SHA-256 zbroj, zapisuje `/etc/hypha/hypha.yaml` (način 600), instalira daemon `fr.s33d.hypha-agent` u `/Library/LaunchDaemons`, a zatim ga pokreće. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` i `HYPHA_TLS_PIN` rade kao na [Linuxu](/hr/docs/agent-linux/).
 
 | Putanja | Sadržaj |
 |---|---|

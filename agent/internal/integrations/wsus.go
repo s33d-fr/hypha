@@ -151,7 +151,7 @@ func (w *wsus) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 	}
 	if !w.d.present() {
 		if w.cfg.Enabled == "true" {
-			return nil, "erreur : rôle WSUS absent (service WsusService)"
+			return nil, i18n.F("erreur : rôle WSUS absent (service WsusService)").String()
 		}
 		_, st := w.det.failed("rôle WSUS absent")
 		return nil, st
@@ -196,7 +196,7 @@ func (w *wsus) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 		checks = append(checks, connCheck("wsus.can_connect", ts, false, i18n.F("API d'administration en échec : %s", apiErr).Truncate(300), tags()))
 	}
 	if err != nil {
-		return checks, "partiel : " + err.Error()
+		return checks, i18n.F("partiel : %v", err).String()
 	}
 	if info.Pool != "" {
 		st, msg := model.CheckOK, i18n.F("pool d'applications WsusPool démarré")
@@ -206,7 +206,7 @@ func (w *wsus) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 		checks = append(checks, model.Check{TS: ts, Name: "wsus.app_pool", Status: st, Message: msg, Tags: tags()})
 	}
 	if apiErr != "" {
-		return checks, "partiel : " + apiErr
+		return checks, i18n.F("partiel : %s", apiErr).String()
 	}
 	for _, m := range wsusStatusMetrics {
 		if v, ok := info.Status[m.key]; ok {
@@ -272,7 +272,7 @@ func (w *wsus) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 		checks = append(checks, connCheck("wsus.can_connect", ts, true, m.Truncate(300), tags()))
 	}
 	if len(info.Errors) > 0 {
-		return checks, "partiel : " + strings.Join(info.Errors, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(info.Errors, " ; ")).String()
 	}
 	return checks, "ok"
 }

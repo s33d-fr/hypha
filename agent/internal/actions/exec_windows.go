@@ -15,6 +15,8 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/svc"
 	"golang.org/x/sys/windows/svc/mgr"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func prepareCmd(*exec.Cmd) {}
@@ -43,7 +45,7 @@ func serviceAction(ctx context.Context, verb, name string) (int, string) {
 			return nil
 		}
 		if _, err := s.Control(svc.Stop); err != nil && !errors.Is(err, windows.ERROR_SERVICE_NOT_ACTIVE) {
-			return fmt.Errorf("arrêt : %w", err)
+			return i18n.Errorf("arrêt : %w", err)
 		}
 		if err := wait(ctx, s, svc.Stopped); err != nil {
 			return err
@@ -53,7 +55,7 @@ func serviceAction(ctx context.Context, verb, name string) (int, string) {
 	}
 	start := func() error {
 		if err := s.Start(); err != nil && !errors.Is(err, windows.ERROR_SERVICE_ALREADY_RUNNING) {
-			return fmt.Errorf("démarrage : %w", err)
+			return i18n.Errorf("démarrage : %w", err)
 		}
 		if err := wait(ctx, s, svc.Running); err != nil {
 			return err
@@ -71,7 +73,7 @@ func serviceAction(ctx context.Context, verb, name string) (int, string) {
 			err = start()
 		}
 	default:
-		err = fmt.Errorf("geste %s inconnu", verb)
+		err = i18n.Errorf("geste %s inconnu", verb)
 	}
 	out := fmt.Sprintf("service %s : %s", real, strings.Join(steps, ", "))
 	if err != nil {
@@ -86,7 +88,7 @@ func serviceAction(ctx context.Context, verb, name string) (int, string) {
 func platformResolveService(name string) (string, error) {
 	m, err := mgr.Connect()
 	if err != nil {
-		return "", fmt.Errorf("gestionnaire de services : %w", err)
+		return "", i18n.Errorf("gestionnaire de services : %w", err)
 	}
 	defer m.Disconnect()
 	if s, err := m.OpenService(name); err == nil {
@@ -108,14 +110,14 @@ func platformResolveService(name string) (string, error) {
 			return n, nil
 		}
 	}
-	return "", fmt.Errorf("service %s introuvable", name)
+	return "", i18n.Errorf("service %s introuvable", name)
 }
 
 // openService ouvre un service par son nom réel, résolu par decide.
 func openService(m *mgr.Mgr, name string) (*mgr.Service, string, error) {
 	s, err := m.OpenService(name)
 	if err != nil {
-		return nil, "", fmt.Errorf("service %s introuvable : %w", name, err)
+		return nil, "", i18n.Errorf("service %s introuvable : %w", name, err)
 	}
 	return s, name, nil
 }
@@ -131,7 +133,7 @@ func wait(ctx context.Context, s *mgr.Service, want svc.State) error {
 		}
 		select {
 		case <-ctx.Done():
-			return fmt.Errorf("délai dépassé en attendant l'état %d (état %d)", want, st.State)
+			return i18n.Errorf("délai dépassé en attendant l'état %d (état %d)", want, st.State)
 		case <-time.After(300 * time.Millisecond):
 		}
 	}

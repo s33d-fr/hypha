@@ -5,6 +5,8 @@
 //	hypha-agent check-config [--config FICHIER]
 //	hypha-agent version
 //	hypha-agent install|uninstall|start|stop     (Windows : service « Hypha Agent »)
+//
+// Langue des textes : clé language de la conf, ou HYPHA_LANG ; français par défaut (texte.go).
 package main
 
 import (
@@ -25,6 +27,7 @@ import (
 	"s33d.fr/hypha/agent/internal/agent"
 	"s33d.fr/hypha/agent/internal/agentlog"
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/integrations"
 	"s33d.fr/hypha/agent/internal/update"
 	"s33d.fr/hypha/agent/internal/winsvc"
@@ -44,6 +47,9 @@ func main() {
 		}
 		return
 	}
+	// HYPHA_LANG est lue avant tout, même quand la conf est illisible ; la conf la précise ensuite.
+	i18n.SetLang(os.Getenv("HYPHA_LANG"))
+	initConsole()
 	if len(os.Args) < 2 {
 		usage(os.Stderr)
 		os.Exit(2)
@@ -62,21 +68,24 @@ func main() {
 	case "install":
 		code = cmdInstall(args)
 	case "uninstall":
-		code = report("désinstallation du service", winsvc.Uninstall())
+		code = report(i18n.F("désinstallation du service"), winsvc.Uninstall())
 	case "start":
-		code = report("démarrage du service", winsvc.Start())
+		code = report(i18n.F("démarrage du service"), winsvc.Start())
 	case "stop":
-		code = report("arrêt du service", winsvc.Stop())
+		code = report(i18n.F("arrêt du service"), winsvc.Stop())
 	case "apply-update":
 		// Lancée par l'unité systemd avant l'agent (ExecStartPre=-+…) : pose un binaire
 		// préparé et vérifié par l'agent, après nouvelle vérification de sa signature.
+		// La langue vient de HYPHA_LANG, puis de la clé language de la conf si elle se lit ; jamais d'échec
+		// à cause d'elle.
+		langueSansEchec(config.DefaultPath())
 		if err := update.ApplyStaged(config.StateDir()); err != nil {
-			fmt.Fprintf(os.Stderr, "mise à jour non posée : %v\n", err)
+			say(os.Stderr, i18n.F("mise à jour non posée : %v", err))
 		}
 	case restartHelper:
 		// Processus détaché lancé par le service Windows qui vient de poser une nouvelle version.
 		if err := winsvc.RestartWhenStopped(60 * time.Second); err != nil {
-			fmt.Fprintln(os.Stderr, err)
+			say(os.Stderr, i18n.FromErr(err))
 			code = 1
 		}
 	case integrations.DialChildCommand:
@@ -85,7 +94,7 @@ func main() {
 		if len(args) != 1 {
 			code = 2
 		} else if err := integrations.RunDialChild(args[0]); err != nil {
-			fmt.Fprintln(os.Stderr, err)
+			say(os.Stderr, i18n.FromErr(err))
 			code = 1
 		}
 	case "exposition":
@@ -95,7 +104,8 @@ func main() {
 	case "help", "-h", "--help":
 		usage(os.Stdout)
 	default:
-		fmt.Fprintf(os.Stderr, "commande inconnue : %s\n\n", cmd)
+		say(os.Stderr, i18n.F("commande inconnue : %s", cmd))
+		fmt.Fprintln(os.Stderr)
 		usage(os.Stderr)
 		code = 2
 	}
@@ -103,10 +113,10 @@ func main() {
 }
 
 func usage(w io.Writer) {
-	fmt.Fprintf(w, `hypha-agent %s : agent de collecte HYPHA
-
-Commandes :
-  run [--config F] [--dry-run] [--once] [--debug] [--log-file F]
+	say(w, i18n.F("hypha-agent %s : agent de collecte HYPHA", version))
+	fmt.Fprintln(w)
+	say(w, i18n.F("Commandes :"))
+	say(w, i18n.F(`  run [--config F] [--dry-run] [--once] [--debug] [--log-file F]
                      collecte au premier plan ; --dry-run affiche les corps JSON au lieu
                      de les envoyer (et n'écrit rien sur disque) ; --once fait un seul cycle ;
                      --log-file écrit le journal dans F (tourné à 10 Mo) au lieu de stderr
@@ -121,20 +131,21 @@ Commandes :
   exposition accepter [portée…]
                      accepte le dernier relevé comme référence (toutes les portées par défaut)
   freebox-autoriser [--url U] [--sortie F]
-                     demande un jeton de lecture à la Freebox (validation sur la box)
-
-Configuration par défaut : %s, puis conf.d/*.yaml du même dossier
+                     demande un jeton de lecture à la Freebox (validation sur la box)`))
+	fmt.Fprintln(w)
+	say(w, i18n.F(`Configuration par défaut : %s, puis conf.d/*.yaml du même dossier
 (ordre alphabétique, fusion par clé).
-Variables d'environnement : HYPHA_API_KEY et HYPHA_URL l'emportent sur les fichiers.
-`, version, config.DefaultPath())
+Variables d'environnement : HYPHA_API_KEY et HYPHA_URL l'emportent sur les fichiers.`, config.DefaultPath()))
+	say(w, i18n.F("Langue des textes : clé language de la conf, ou variable HYPHA_LANG (%s) ; français par défaut.",
+		strings.Join(i18n.Langs, ", ")))
 }
 
-func report(what string, err error) int {
+func report(what i18n.Msg, err error) int {
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "%s : %v\n", what, err)
+		say(os.Stderr, i18n.F("%s : %v", what, err))
 		return 1
 	}
-	fmt.Printf("%s : fait\n", what)
+	say(os.Stdout, i18n.F("%s : fait", what))
 	return 0
 }
 
@@ -142,26 +153,27 @@ func report(what string, err error) int {
 func loadConfig(path string, requireKey bool) (*config.Config, bool) {
 	cfg, err := config.Load(path)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "configuration : %v\n", err)
+		say(os.Stderr, i18n.F("configuration : %v", err))
 		return nil, false
 	}
+	langueDeLaConf(cfg.Language)
 	errs := cfg.Validate(requireKey)
 	for _, w := range cfg.Warnings {
-		fmt.Fprintf(os.Stderr, "avertissement : %s\n", w)
+		say(os.Stderr, i18n.F("avertissement : %s", w))
 	}
 	for _, e := range errs {
-		fmt.Fprintf(os.Stderr, "erreur : %s\n", e)
+		say(os.Stderr, i18n.F("erreur : %s", e))
 	}
 	return cfg, len(errs) == 0
 }
 
 func cmdRun(args []string) int {
 	fs := flag.NewFlagSet("run", flag.ContinueOnError)
-	cfgPath := fs.String("config", config.DefaultPath(), "fichier de configuration")
-	dry := fs.Bool("dry-run", false, "afficher les corps JSON au lieu de les envoyer")
-	once := fs.Bool("once", false, "un seul cycle de collecte, puis sortie")
-	debug := fs.Bool("debug", false, "journal détaillé")
-	logFile := fs.String("log-file", "", "journal dans ce fichier, tourné à 10 Mo (service launchd de macOS)")
+	cfgPath := fs.String("config", config.DefaultPath(), txt(i18n.F("fichier de configuration")))
+	dry := fs.Bool("dry-run", false, txt(i18n.F("afficher les corps JSON au lieu de les envoyer")))
+	once := fs.Bool("once", false, txt(i18n.F("un seul cycle de collecte, puis sortie")))
+	debug := fs.Bool("debug", false, txt(i18n.F("journal détaillé")))
+	logFile := fs.String("log-file", "", txt(i18n.F("journal dans ce fichier, tourné à 10 Mo (service launchd de macOS)")))
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -175,7 +187,7 @@ func cmdRun(args []string) int {
 		// tronquer en place : l'agent tourne lui-même son journal.
 		rf, err := agentlog.OpenRotating(*logFile, 10<<20)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "journal %s : %v\n", *logFile, err)
+			say(os.Stderr, i18n.F("journal %s : %v", *logFile, err))
 			return 1
 		}
 		defer rf.Close()
@@ -222,11 +234,12 @@ func runService(ctx context.Context) error {
 		logger.Error("configuration illisible", "fichier", cfgPath, "err", err)
 		return err
 	}
+	langueDeLaConf(cfg.Language)
 	if errs := cfg.Validate(true); len(errs) > 0 {
 		for _, e := range errs {
 			logger.Error("configuration invalide", "fichier", cfgPath, "err", e)
 		}
-		return errors.New("configuration invalide")
+		return i18n.Errorf("configuration invalide")
 	}
 	for _, wmsg := range cfg.Warnings {
 		logger.Warn("configuration", "avertissement", wmsg)
@@ -251,23 +264,23 @@ func runService(ctx context.Context) error {
 
 func cmdInstall(args []string) int {
 	fs := flag.NewFlagSet("install", flag.ContinueOnError)
-	cfgPath := fs.String("config", config.DefaultPath(), "fichier de configuration du service")
+	cfgPath := fs.String("config", config.DefaultPath(), txt(i18n.F("fichier de configuration du service")))
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
 	exe, err := os.Executable()
 	if err != nil {
-		return report("installation du service", err)
+		return report(i18n.F("installation du service"), err)
 	}
 	if exe, err = filepath.Abs(exe); err != nil {
-		return report("installation du service", err)
+		return report(i18n.F("installation du service"), err)
 	}
-	return report("installation du service "+winsvc.Name, winsvc.Install(exe, "run", "--config", *cfgPath))
+	return report(i18n.F("installation du service %s", winsvc.Name), winsvc.Install(exe, "run", "--config", *cfgPath))
 }
 
 func cmdCheckConfig(args []string) int {
 	fs := flag.NewFlagSet("check-config", flag.ContinueOnError)
-	cfgPath := fs.String("config", config.DefaultPath(), "fichier de configuration")
+	cfgPath := fs.String("config", config.DefaultPath(), txt(i18n.F("fichier de configuration")))
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -275,21 +288,23 @@ func cmdCheckConfig(args []string) int {
 	if cfg == nil {
 		return 1
 	}
-	fmt.Printf("Fichier        : %s\n", cfg.Path)
+	row(i18n.F("Fichier"), i18n.Raw(cfg.Path))
 	if len(cfg.Files) > 1 {
-		fmt.Printf("Fusionnés      : %s\n", strings.Join(cfg.Files[1:], ", "))
+		row(i18n.F("Fusionnés"), i18n.Raw(strings.Join(cfg.Files[1:], ", ")))
 	}
-	fmt.Printf("Serveur        : %s\n", cfg.URL)
-	fmt.Printf("Clé            : %s\n", cfg.MaskedKey())
+	row(i18n.F("Serveur"), i18n.Raw(cfg.URL))
+	row(i18n.F("Clé"), i18n.Raw(cfg.MaskedKey()))
+	row(i18n.F("Langue"), i18n.Raw(cfg.Language))
 	if len(cfg.FromEnv) > 0 {
-		fmt.Printf("Environnement  : %s\n", strings.Join(cfg.FromEnv, ", "))
+		row(i18n.F("Environnement"), i18n.Raw(strings.Join(cfg.FromEnv, ", ")))
 	}
 	host := cfg.Hostname
 	if host == "" {
 		h, _ := os.Hostname()
-		host = strings.ToLower(h) + " (nom système)"
+		row(i18n.F("Hôte"), i18n.F("%s (nom système)", strings.ToLower(h)))
+	} else {
+		row(i18n.F("Hôte"), i18n.Raw(host))
 	}
-	fmt.Printf("Hôte           : %s\n", host)
 	keys := make([]string, 0, len(cfg.Tags))
 	for k := range cfg.Tags {
 		keys = append(keys, k)
@@ -299,15 +314,15 @@ func cmdCheckConfig(args []string) int {
 	for _, k := range keys {
 		tags = append(tags, k+":"+cfg.Tags[k])
 	}
-	fmt.Printf("Étiquettes     : %s\n", strings.Join(tags, ", "))
-	fmt.Printf("Intervalle     : %s\n", cfg.Interval.D())
-	fmt.Printf("Tampon disque  : %s (%d Mo au plus)\n", cfg.Buffer.Dir, cfg.Buffer.MaxMB)
-	fmt.Printf("Journaux       : actifs=%v journald=%v eventlog=%v fichiers=%d exclusions=%d\n",
-		cfg.Logs.Enabled, cfg.Logs.Journald, config.EventlogNames(cfg.Logs.WindowsEventlog), len(cfg.Logs.Files), len(cfg.Logs.ExcludePatterns))
-	fmt.Printf("Contrôles      : systemd=%d services Windows=%d launchd=%d http=%d tcp=%d\n",
-		len(cfg.Checks.SystemdUnits), len(cfg.Checks.WindowsServices), len(cfg.Checks.LaunchdJobs), len(cfg.Checks.HTTP), len(cfg.Checks.TCP))
-	fmt.Printf("StatsD         : %v %s ; OTLP : %v %s\n", cfg.StatsD.Enabled, cfg.StatsD.Listen, cfg.OTLP.Enabled, cfg.OTLP.Listen)
-	fmt.Printf("Conteneurs     : %s ; processus : %v ; réseau : %v\n", cfg.Containers.Enabled, cfg.Processes.Enabled, cfg.Network.Enabled)
+	row(i18n.F("Étiquettes"), i18n.Raw(strings.Join(tags, ", ")))
+	row(i18n.F("Intervalle"), i18n.Dur(cfg.Interval.D()))
+	row(i18n.F("Tampon disque"), i18n.F("%s (%d Mo au plus)", cfg.Buffer.Dir, cfg.Buffer.MaxMB))
+	row(i18n.F("Journaux"), i18n.F("actifs=%v journald=%v eventlog=%v fichiers=%d exclusions=%d",
+		cfg.Logs.Enabled, cfg.Logs.Journald, config.EventlogNames(cfg.Logs.WindowsEventlog), len(cfg.Logs.Files), len(cfg.Logs.ExcludePatterns)))
+	row(i18n.F("Contrôles"), i18n.F("systemd=%d services Windows=%d launchd=%d http=%d tcp=%d",
+		len(cfg.Checks.SystemdUnits), len(cfg.Checks.WindowsServices), len(cfg.Checks.LaunchdJobs), len(cfg.Checks.HTTP), len(cfg.Checks.TCP)))
+	row(i18n.F("StatsD"), i18n.F("%v %s ; OTLP : %v %s", cfg.StatsD.Enabled, cfg.StatsD.Listen, cfg.OTLP.Enabled, cfg.OTLP.Listen))
+	row(i18n.F("Conteneurs"), i18n.F("%s ; processus : %v ; réseau : %v", cfg.Containers.Enabled, cfg.Processes.Enabled, cfg.Network.Enabled))
 	var om, ng []string
 	for _, o := range cfg.Integrations.OpenMetrics {
 		om = append(om, o.Name+" "+o.URL)
@@ -315,87 +330,130 @@ func cmdCheckConfig(args []string) int {
 	for _, n := range cfg.Integrations.Plugins {
 		ng = append(ng, n.Name)
 	}
-	fmt.Printf("OpenMetrics    : %d cible(s) %v ; greffons : %d %v\n", len(om), om, len(ng), ng)
+	row(i18n.F("OpenMetrics"), i18n.F("%d cible(s) %v ; greffons : %d %v", len(om), om, len(ng), ng))
 	if cfg.Syslog.Enabled {
-		fmt.Printf("Syslog         : actif, udp=%q tcp=%q, %d lignes/s au plus\n", cfg.Syslog.UDP, cfg.Syslog.TCP, cfg.Syslog.RateLimit)
+		row(i18n.F("Syslog"), i18n.F("actif, udp=%q tcp=%q, %d lignes/s au plus", cfg.Syslog.UDP, cfg.Syslog.TCP, cfg.Syslog.RateLimit))
 	} else {
-		fmt.Printf("Syslog         : coupé\n")
+		row(i18n.F("Syslog"), i18n.F("coupé"))
 	}
-	fmt.Printf("Contrôle       : canal=%v (%s) ; mise à jour automatique=%v\n", cfg.Control.Enabled, cfg.Control.Interval.D(), cfg.AutoUpdate)
+	row(i18n.F("Contrôle"), i18n.F("canal=%v (%s) ; mise à jour automatique=%v", cfg.Control.Enabled, cfg.Control.Interval.D(), cfg.AutoUpdate))
 	if cfg.Actions.Enabled {
-		fmt.Printf("Actions        : actives, gestes %s, services %v, interdits %v, scripts %v, délai %s\n",
+		row(i18n.F("Actions"), i18n.F("actives, gestes %s, services %v, interdits %v, scripts %v, délai %s",
 			strings.Join(cfg.Actions.Allow, ", "), cfg.Actions.Services, cfg.Actions.DenyServices,
-			config.SortedScriptNames(cfg.Actions.Scripts), cfg.Actions.Timeout.D())
+			config.SortedScriptNames(cfg.Actions.Scripts), cfg.Actions.Timeout.D()))
 	} else {
-		fmt.Printf("Actions        : coupées\n")
+		row(i18n.F("Actions"), i18n.F("coupées"))
 	}
-	fmt.Printf("Synthétiques   : %v ; inventaire : %v (%s) ; SNMP : %v, %d équipement(s), traps %v\n",
-		cfg.Synthetics.Enabled, cfg.Inventory.Enabled, cfg.Inventory.Interval.D(), cfg.SNMP.Enabled, len(cfg.SNMP.Devices), cfg.SNMP.Traps.Enabled)
-	fmt.Printf("Contrôles 0.4  : processus=%d\n", len(cfg.Checks.Processes))
+	row(i18n.F("Synthétiques"), i18n.F("%v ; inventaire : %v (%s) ; SNMP : %v, %d équipement(s), traps %v",
+		cfg.Synthetics.Enabled, cfg.Inventory.Enabled, cfg.Inventory.Interval.D(), cfg.SNMP.Enabled, len(cfg.SNMP.Devices), cfg.SNMP.Traps.Enabled))
+	row(i18n.F("Contrôles 0.4"), i18n.F("processus=%d", len(cfg.Checks.Processes)))
 	if y, err := cfg.RedactedYAML(); err == nil {
-		fmt.Printf("\nConf fusionnée (secrets masqués) :\n%s", y)
+		fmt.Println()
+		say(os.Stdout, i18n.F("Conf fusionnée (secrets masqués) :"))
+		fmt.Print(y)
 	}
 	if !ok {
-		fmt.Println("\nConfiguration INVALIDE (détail ci-dessus, sur la sortie d'erreur).")
+		fmt.Println()
+		say(os.Stdout, i18n.F("Configuration INVALIDE (détail ci-dessus, sur la sortie d'erreur)."))
 		return 1
 	}
-	fmt.Println("\nConfiguration valide.")
+	fmt.Println()
+	say(os.Stdout, i18n.F("Configuration valide."))
 	return 0
+}
+
+// etatService traduit l'état du service rendu par winsvc.State (en français, comparé tel quel plus bas).
+func etatService(s string) i18n.Msg {
+	switch s {
+	case "actif":
+		return i18n.F("actif")
+	case "arrêté":
+		return i18n.F("arrêté")
+	case "en démarrage":
+		return i18n.F("en démarrage")
+	case "en arrêt":
+		return i18n.F("en arrêt")
+	case "non installé":
+		return i18n.F("non installé")
+	case "inconnu":
+		return i18n.F("inconnu")
+	}
+	return i18n.Raw(s)
+}
+
+// etatCollecteur rend l'état d'un collecteur : les trois codes du fichier d'état sont traduits, une phrase
+// l'a déjà été par l'agent dans sa langue.
+func etatCollecteur(v any) string {
+	switch fmt.Sprint(v) {
+	case "ok":
+		return txt(i18n.F("ok"))
+	case "disabled":
+		return txt(i18n.F("disabled"))
+	case "absent":
+		return txt(i18n.F("absent"))
+	}
+	return fmt.Sprint(v)
+}
+
+// ilYA : « 02/01/2006 15:04:05 (il y a 3 min) ».
+func ilYA(t time.Time) i18n.Msg {
+	return i18n.F("%s (il y a %s)", t.Local().Format("02/01/2006 15:04:05"), time.Since(t).Round(time.Second))
 }
 
 func cmdStatus(args []string) int {
 	fs := flag.NewFlagSet("status", flag.ContinueOnError)
-	cfgPath := fs.String("config", config.DefaultPath(), "fichier de configuration")
+	cfgPath := fs.String("config", config.DefaultPath(), txt(i18n.F("fichier de configuration")))
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
 	fmt.Printf("hypha-agent %s\n", version)
 	svcState := winsvc.State()
-	fmt.Printf("Service        : %s\n", svcState)
+	row(i18n.F("Service"), etatService(svcState))
 	if cfg, err := config.Load(*cfgPath); err == nil {
-		fmt.Printf("Configuration  : %s (serveur %s, clé %s)\n", cfg.Path, cfg.URL, cfg.MaskedKey())
+		langueDeLaConf(cfg.Language)
+		row(i18n.F("Configuration"), i18n.F("%s (serveur %s, clé %s)", cfg.Path, cfg.URL, cfg.MaskedKey()))
 		if n, b := bufferUsage(cfg.Buffer.Dir); n > 0 {
-			fmt.Printf("Tampon disque  : %d envoi(s) en attente, %.1f Mo\n", n, float64(b)/(1<<20))
+			row(i18n.F("Tampon disque"), i18n.F("%d envoi(s) en attente, %.1f Mo", n, float64(b)/(1<<20)))
 		} else {
-			fmt.Printf("Tampon disque  : vide\n")
+			row(i18n.F("Tampon disque"), i18n.F("vide"))
 		}
 	} else {
-		fmt.Printf("Configuration  : %v\n", err)
+		row(i18n.F("Configuration"), i18n.FromErr(err))
 	}
 	st, err := agent.ReadStatusFile(config.StateDir())
 	if err != nil {
-		fmt.Printf("État           : %v\n", err)
+		row(i18n.F("État"), i18n.FromErr(err))
 		return 1
 	}
 	if v, ok := st["agent_id"].(string); ok {
-		fmt.Printf("Identifiant    : %s\n", v)
+		row(i18n.F("Identifiant"), i18n.Raw(v))
 	}
 	fresh := false
 	if v, ok := st["updated"].(string); ok {
 		if t, err := time.Parse(time.RFC3339Nano, v); err == nil {
 			fresh = time.Since(t) < 3*time.Minute
-			fmt.Printf("État écrit le  : %s (il y a %s)\n", t.Local().Format("02/01/2006 15:04:05"), time.Since(t).Round(time.Second))
+			row(i18n.F("État écrit le"), ilYA(t))
 		}
 	}
 	if v, ok := st["last_send_ok"].(string); ok {
 		if t, err := time.Parse(time.RFC3339Nano, v); err == nil {
-			fmt.Printf("Dernier envoi  : %s (il y a %s)\n", t.Local().Format("02/01/2006 15:04:05"), time.Since(t).Round(time.Second))
+			row(i18n.F("Dernier envoi"), ilYA(t))
 		}
 	} else {
-		fmt.Printf("Dernier envoi  : aucun envoi réussi\n")
+		row(i18n.F("Dernier envoi"), i18n.F("aucun envoi réussi"))
 	}
 	if v, ok := st["last_error"].(string); ok && v != "" {
-		fmt.Printf("Dernière erreur: %s\n", v)
+		row(i18n.F("Dernière erreur"), i18n.Raw(v))
 	}
 	if c, ok := st["collectors"].(map[string]any); ok {
-		fmt.Println("Collecteurs    :")
+		head(i18n.F("Collecteurs"))
 		keys := make([]string, 0, len(c))
 		for k := range c {
 			keys = append(keys, k)
 		}
 		sort.Strings(keys)
 		for _, k := range keys {
-			fmt.Printf("  %-10s %v\n", k, c[k])
+			fmt.Printf("  %-10s %s\n", k, etatCollecteur(c[k]))
 		}
 	}
 	if u, ok := st["update"].(map[string]any); ok {
@@ -406,13 +464,13 @@ func cmdStatus(args []string) int {
 		if e, _ := u["error"].(string); e != "" {
 			line += " : " + e
 		}
-		fmt.Printf("Mise à jour    : %s\n", line)
+		row(i18n.F("Mise à jour"), i18n.Raw(line))
 	}
 	if f, ok := st["config_files"].([]any); ok && len(f) > 1 {
-		fmt.Printf("Conf lue       : %v\n", f)
+		row(i18n.F("Conf lue"), i18n.Raw(fmt.Sprint(f)))
 	}
 	if e, ok := st["errors"].([]any); ok && len(e) > 0 {
-		fmt.Println("Erreurs récentes :")
+		say(os.Stdout, i18n.F("Erreurs récentes :"))
 		for _, x := range e {
 			fmt.Printf("  %v\n", x)
 		}

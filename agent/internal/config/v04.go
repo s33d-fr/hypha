@@ -15,6 +15,8 @@ import (
 	"time"
 
 	"gopkg.in/yaml.v3"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Blocs de la 0.4.0 (docs/CONTRAT-04.md §§ 14, 15, 27, 28, 29, 31).
@@ -133,7 +135,7 @@ func (v *SNMPVersion) UnmarshalYAML(n *yaml.Node) error {
 	case "3":
 		*v = "3"
 	default:
-		return fmt.Errorf("ligne %d : version SNMP %q inattendue (1, 2c ou 3)", n.Line, n.Value)
+		return i18n.Errorf("ligne %d : version SNMP %q inattendue (1, 2c ou 3)", n.Line, n.Value)
 	}
 	return nil
 }
@@ -526,7 +528,7 @@ var scriptNameRe = regexp.MustCompile(`^[a-z0-9][a-z0-9_.\-]{0,63}$`)
 // awsRegionRe : nom de région AWS (eu-west-3, us-gov-west-1, ap-southeast-2).
 var awsRegionRe = regexp.MustCompile(`^[a-z]{2}(-[a-z]+)+-[0-9]$`)
 
-func (c *Config) validateV04(add, warn func(string, ...any)) {
+func (c *Config) validateV04(add, warn vfn) {
 	if c.Control.Interval.D() < 10*time.Second || c.Control.Interval.D() > 10*time.Minute {
 		add("control.interval : %s hors de 10s à 10m (30s conseillé)", c.Control.Interval.D())
 	}
@@ -820,7 +822,7 @@ func (c *Config) validateV04(add, warn func(string, ...any)) {
 	}
 }
 
-func validateV3(d SNMPDevice, at string, add func(string, ...any)) {
+func validateV3(d SNMPDevice, at string, add vfn) {
 	if d.User == "" {
 		add("%s : user manquant (SNMP v3)", at)
 	}

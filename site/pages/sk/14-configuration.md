@@ -38,6 +38,7 @@ Príkaz zobrazí zlúčenú konfiguráciu s maskovanými tajnými údajmi a pri 
 | `api_key` | (povinný) | kľúč na príjem údajov, `hph_` nasledované 40 znakmi |
 | `url` | `https://hypha.s33d.fr` | server na príjem; pri vlastnom hostovaní vaša adresa |
 | `hostname` | názov systému | názov hostiteľa v HYPHA |
+| `language` | `fr` | Jazyk miestneho denníka, `hypha-agent status` a ostatných príkazov: jeden z 22 kódov rozhrania (`en`, `de`, `ja`…); `HYPHA_LANG` ho prepisuje. Texty odosielané do HYPHA sa riadia jazykom každého používateľa |
 | `tags` | `{}` | štítky pridané ku všetkému, čo agent odošle; kľúče `a-z 0-9 _ . - /` |
 | `interval` | `15s` | interval metrík a kontrol (minimálne 1 s) |
 | `tls_skip_verify` | `false` | kontrolu certifikátov vypnite len pri vlastnom serveri s interným certifikátom |

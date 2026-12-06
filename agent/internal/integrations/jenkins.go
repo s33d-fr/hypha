@@ -380,7 +380,7 @@ func (j *Jenkins) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	ok := i18n.F("Jenkins %s : %g tâche(s), %g en échec", version, total, failing)
 	checks = append(checks, j.okCheck(ts, tags, ok))
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(errs, " ; ")).String()
 	}
 	return checks, "ok"
 }

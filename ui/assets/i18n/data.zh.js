@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': '只读：更新由管理员发起。',
   'fleet.update': '更新',
   'fleet.upd.idle': '已是最新',
+  'fleet.coll.disabled': '已停用',
+  'fleet.coll.absent': '不存在',
   'fleet.upd.queued': '已请求',
   'fleet.upd.downloading': '下载中',
   'fleet.upd.verifying': '校验签名中',

@@ -131,7 +131,7 @@ func (r *RabbitMQ) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 			return nil, st
 		}
 		return []model.Check{{TS: ts, Name: "rabbitmq.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)}},
-			"erreur : " + err.Error()
+			i18n.F("erreur : %v", err).String()
 	}
 	r.det.ok()
 	g := func(name, unit string, v float64, extra ...string) {

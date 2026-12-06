@@ -7,6 +7,8 @@ import (
 	"strings"
 
 	"gopkg.in/yaml.v3"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Instances d'une intégration (§ 50) : plusieurs cibles pour un même connecteur ou un même
@@ -51,8 +53,8 @@ var instanceNameRe = regexp.MustCompile(`^[a-z0-9][a-z0-9_\-]{0,31}$`)
 func (c *Config) normalizeInstances() {
 	in := &c.Integrations
 	d := func() IntegrationsConfig { return Default().Integrations }
-	warn := func(s string) { c.Warnings = append(c.Warnings, s) }
-	fail := func(s string) { c.instErrs = append(c.instErrs, s) }
+	warn := func(m i18n.Msg) { c.Warnings = append(c.Warnings, m) }
+	fail := func(m i18n.Msg) { c.instErrs = append(c.instErrs, m) }
 	x := &in.Extra
 	x.OVHCloud = decodeInstances("ovhcloud", in.OVHCloud.Raw, func() OVHCloudConfig { v := d().OVHCloud; v.Enabled = "true"; return v },
 		func(v *OVHCloudConfig) *Multi { return &v.Multi }, warn, fail)
@@ -86,18 +88,18 @@ func (c *Config) normalizeInstances() {
 
 // decodeInstances décode chaque entrée par-dessus def() ; une clé inconnue devient un
 // avertissement (comme ailleurs dans la conf), une entrée illisible une erreur de Validate.
-func decodeInstances[T any](key string, raw []yaml.Node, def func() T, multi func(*T) *Multi, warn, fail func(string)) []T {
+func decodeInstances[T any](key string, raw []yaml.Node, def func() T, multi func(*T) *Multi, warn, fail func(i18n.Msg)) []T {
 	var out []T
 	for i := range raw {
 		at := fmt.Sprintf("integrations.%s.instances[%d]", key, i)
 		n := raw[i]
 		if n.Kind != yaml.MappingNode {
-			fail(at + " : un objet (clé: valeur) est attendu")
+			fail(i18n.F("%s : un objet (clé: valeur) est attendu", at))
 			continue
 		}
 		data, err := yaml.Marshal(&n)
 		if err != nil {
-			fail(at + " : " + err.Error())
+			fail(i18n.F("%s : %v", at, err))
 			continue
 		}
 		v := def()
@@ -105,19 +107,19 @@ func decodeInstances[T any](key string, raw []yaml.Node, def func() T, multi fun
 		dec.KnownFields(true)
 		if err := dec.Decode(&v); err != nil {
 			if !strings.Contains(err.Error(), "not found in type") {
-				fail(at + " : " + strings.TrimPrefix(err.Error(), "yaml: "))
+				fail(i18n.F("%s : %s", at, strings.TrimPrefix(err.Error(), "yaml: ")))
 				continue
 			}
-			warn(at + " : clé inconnue ignorée : " + strings.TrimPrefix(err.Error(), "yaml: "))
+			warn(i18n.F("%s : clé inconnue ignorée : %s", at, strings.TrimPrefix(err.Error(), "yaml: ")))
 			v = def()
 			if err := yaml.Unmarshal(data, &v); err != nil {
-				fail(at + " : " + strings.TrimPrefix(err.Error(), "yaml: "))
+				fail(i18n.F("%s : %s", at, strings.TrimPrefix(err.Error(), "yaml: ")))
 				continue
 			}
 		}
 		m := multi(&v)
 		if len(m.Raw) > 0 {
-			fail(at + " : une instance ne peut pas avoir ses propres instances")
+			fail(i18n.F("%s : une instance ne peut pas avoir ses propres instances", at))
 			continue
 		}
 		m.idx = i
@@ -126,7 +128,7 @@ func decodeInstances[T any](key string, raw []yaml.Node, def func() T, multi fun
 	return out
 }
 
-func (c *Config) validateInstances(add, warn func(string, ...any)) {
+func (c *Config) validateInstances(add, warn vfn) {
 	for _, e := range c.instErrs {
 		add("%s", e)
 	}
@@ -163,7 +165,7 @@ func (c *Config) validateInstances(add, warn func(string, ...any)) {
 
 // checkInstances : noms valides et distincts, puis chaque instance passe la validation de
 // l'intégration elle-même (dans une conf par défaut), messages renommés à son chemin.
-func checkInstances[T any](add, warn func(string, ...any), key, mainName string, list []T, multi func(*T) *Multi,
+func checkInstances[T any](add, warn vfn, key, mainName string, list []T, multi func(*T) *Multi,
 	put func(*IntegrationsConfig, T)) {
 	seen := map[string]bool{}
 	if mainName != "" {
@@ -190,11 +192,12 @@ func checkInstances[T any](add, warn func(string, ...any), key, mainName string,
 		if name != "" {
 			label = fmt.Sprintf("%s (%s)", at, name)
 		}
-		rename := func(f func(string, ...any)) func(string, ...any) {
-			return func(format string, a ...any) {
-				msg := fmt.Sprintf(format, a...)
-				if strings.HasPrefix(msg, prefix+".") || strings.HasPrefix(msg, prefix+" ") {
-					f("%s", label+strings.TrimPrefix(msg, prefix))
+		rename := func(f vfn) vfn {
+			return func(format i18n.Format, a ...any) {
+				msg := i18n.F(format, a...)
+				if strings.HasPrefix(msg.String(), prefix+".") || strings.HasPrefix(msg.String(), prefix+" ") {
+					r, _ := msg.ReplacePrefix(prefix, label)
+					f("%s", r)
 				}
 			}
 		}

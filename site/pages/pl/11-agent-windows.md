@@ -26,7 +26,7 @@ Początek wiersza włącza TLS 1.2, którego PowerShell 5.1 domyślnie nie ma w 
 
 Skrypt pobiera `hypha-agent.exe` do `C:\Program Files\Hypha`, sprawdza jego sumę SHA-256, zapisuje `C:\ProgramData\Hypha\hypha.yaml`, a następnie instaluje i uruchamia usługę **Hypha Agent** (nazwa krótka `HyphaAgent`), z automatycznym startem, na koncie LocalSystem, uruchamianą ponownie po awarii.
 
-Zmienne `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` i `HYPHA_TLS_PIN` (przez `curl.exe`, Windows Server 2019 i nowszy) działają tak jak w [Linuksie](/pl/docs/agent-linux/#instalacja-jednym-poleceniem).
+Zmienne `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` i `HYPHA_TLS_PIN` (przez `curl.exe`, Windows Server 2019 i nowszy) działają tak jak w [Linuksie](/pl/docs/agent-linux/#instalacja-jednym-poleceniem).
 
 ## Sprawdzenie
 

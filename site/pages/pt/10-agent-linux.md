@@ -31,6 +31,7 @@ Variáveis aceites:
 | `HYPHA_URL` | servidor de destino, `https://hypha.s33d.fr` por omissão; o seu endereço em alojamento próprio |
 | `HYPHA_TAGS` | etiquetas acrescentadas a tudo o que o agente envia: `env:prod,role:web` ou `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | nome do anfitrião no HYPHA (nome do sistema por omissão) |
+| `HYPHA_LANG` | Idioma do registo local e da linha de comandos do agente (`en`, `de`, `ja`…), definido na criação do ficheiro; o comando apresentado em **Definições › Instalar o agente** utiliza o da interface; `fr` por predefinição |
 | `HYPHA_FORCE_CONF` | `1` reescreve `api_key` e `url` numa configuração existente |
 | `HYPHA_TLS_PIN` | servidor em alojamento próprio com certificado autoassinado ou de autoridade interna: impressão digital `sha256//…` da sua chave pública, indicada em **Definições › Instalar o agente**; as transferências verificam-na e a configuração conserva-a (`tls_pin`) |
 

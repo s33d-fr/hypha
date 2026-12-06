@@ -26,7 +26,7 @@ lead: خدمة Windows باسم "Hypha Agent" تقرأ عدّادات الأدا
 
 ينزّل النص البرمجي `hypha-agent.exe` إلى `C:\Program Files\Hypha`، ويتحقق من مجموعه SHA-256، ويكتب `C:\ProgramData\Hypha\hypha.yaml`، ثم يثبّت خدمة **Hypha Agent** (الاسم المختصر `HyphaAgent`) ويشغّلها، بتشغيل تلقائي وحساب LocalSystem، وتُعاد عند الفشل.
 
-تعمل المتغيرات `HYPHA_URL` و`HYPHA_TAGS` و`HYPHA_HOSTNAME` و`HYPHA_FORCE_CONF` و`HYPHA_TLS_PIN` (عبر `curl.exe`، على Windows Server 2019 وما بعده) كما على [Linux](/ar/docs/agent-linux/).
+تعمل المتغيرات `HYPHA_URL` و`HYPHA_TAGS` و`HYPHA_HOSTNAME` و`HYPHA_LANG` و`HYPHA_FORCE_CONF` و`HYPHA_TLS_PIN` (عبر `curl.exe`، على Windows Server 2019 وما بعده) كما على [Linux](/ar/docs/agent-linux/).
 
 ## التحقق
 

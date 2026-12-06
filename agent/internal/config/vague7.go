@@ -3,6 +3,8 @@ package config
 import (
 	"fmt"
 	"strings"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Vague 7 des intégrations (applications auto-hébergées) : Nextcloud, Jellyfin, Syncthing et Immich
@@ -76,8 +78,8 @@ func defaultsV7(c *Config) {
 func (c *Config) normalizeV7() {
 	in := &c.Integrations.IntegrationsV7
 	d := func() IntegrationsV7 { return Default().Integrations.IntegrationsV7 }
-	warn := func(s string) { c.Warnings = append(c.Warnings, s) }
-	fail := func(s string) { c.instErrs = append(c.instErrs, s) }
+	warn := func(m i18n.Msg) { c.Warnings = append(c.Warnings, m) }
+	fail := func(m i18n.Msg) { c.instErrs = append(c.instErrs, m) }
 	trim := func(a *AppAPIConfig) {
 		a.URL, a.APIKey, a.APIKeyFile = strings.TrimSpace(a.URL), strings.TrimSpace(a.APIKey), strings.TrimSpace(a.APIKeyFile)
 	}

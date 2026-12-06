@@ -278,13 +278,13 @@ func (p *PHPFPM) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := p.det.failed(msg.String()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: p.can, Status: model.CheckCrit, Message: msg, Tags: tags(p.where...)}}, "erreur : " + msg.String()
+		return []model.Check{{TS: ts, Name: p.can, Status: model.CheckCrit, Message: msg, Tags: tags(p.where...)}}, i18n.F("erreur : %s", msg.String()).String()
 	}
 	p.det.ok()
 	if len(errs) > 0 {
 		checks = append(checks, model.Check{TS: ts, Name: "php_fpm.can_connect", Status: model.CheckCrit,
 			Message: i18n.Join(errs, " ; "), Tags: tags(p.where...)})
-		return checks, "partiel : " + i18n.Join(errs, " ; ").String()
+		return checks, i18n.F("partiel : %s", i18n.Join(errs, " ; ").String()).String()
 	}
 	return checks, "ok"
 }

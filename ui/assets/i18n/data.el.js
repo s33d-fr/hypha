@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Μόνο ανάγνωση: οι ενημερώσεις ξεκινούν από διαχειριστή.',
   'fleet.update': 'Ενημέρωση',
   'fleet.upd.idle': 'ενημερωμένος',
+  'fleet.coll.disabled': 'απενεργοποιημένο',
+  'fleet.coll.absent': 'απουσιάζει',
   'fleet.upd.queued': 'ζητήθηκε',
   'fleet.upd.downloading': 'λήψη',
   'fleet.upd.verifying': 'έλεγχος υπογραφής',

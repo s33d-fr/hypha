@@ -5,8 +5,6 @@ package integrations
 import (
 	"bytes"
 	"context"
-	"errors"
-	"fmt"
 	"net"
 	"os"
 	"os/exec"
@@ -40,7 +38,7 @@ func peerDialer(user string) (pgconn.DialFunc, error) {
 	}
 	return func(ctx context.Context, network, addr string) (net.Conn, error) {
 		if network != "unix" {
-			return nil, fmt.Errorf("connexion %s inattendue (socket Unix attendue)", network)
+			return nil, i18n.Errorf("connexion %s inattendue (socket Unix attendue)", network)
 		}
 		if os.Geteuid() == uid {
 			var d net.Dialer
@@ -80,7 +78,7 @@ func dialAs(ctx context.Context, uid, gid int, path string) (net.Conn, error) {
 		if msg == "" {
 			msg = err.Error()
 		}
-		return nil, fmt.Errorf("ouverture de %s sous l'uid %d : %s", path, uid, msg)
+		return nil, i18n.Errorf("ouverture de %s sous l'uid %d : %s", path, uid, msg)
 	}
 	// Le sous-processus a écrit avant de sortir : la lecture ne bloque pas. S'il n'a rien
 	// envoyé, sa sortie a fermé la socket et la lecture rend 0 octet.
@@ -88,15 +86,15 @@ func dialAs(ctx context.Context, uid, gid int, path string) (net.Conn, error) {
 	oob := make([]byte, unix.CmsgSpace(4))
 	_, oobn, _, _, err := unix.Recvmsg(int(parent.Fd()), buf, oob, 0)
 	if err != nil {
-		return nil, fmt.Errorf("réception de la connexion : %w", err)
+		return nil, i18n.Errorf("réception de la connexion : %w", err)
 	}
 	msgs, err := unix.ParseSocketControlMessage(oob[:oobn])
 	if err != nil || len(msgs) == 0 {
-		return nil, errors.New("aucune connexion reçue du sous-processus")
+		return nil, i18n.Errorf("aucune connexion reçue du sous-processus")
 	}
 	fds, err := unix.ParseUnixRights(&msgs[0])
 	if err != nil || len(fds) == 0 {
-		return nil, errors.New("aucune connexion reçue du sous-processus")
+		return nil, i18n.Errorf("aucune connexion reçue du sous-processus")
 	}
 	f := os.NewFile(uintptr(fds[0]), path)
 	defer f.Close()

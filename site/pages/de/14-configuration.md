@@ -38,6 +38,7 @@ Der Befehl zeigt die zusammengeführte Konfiguration mit maskierten Secrets und 
 | `api_key` | (erforderlich) | Ingestion-Schlüssel, `hph_` gefolgt von 40 Zeichen |
 | `url` | `https://hypha.s33d.fr` | Eingangsserver; bei Selbst-Hosting Ihre eigene Adresse |
 | `hostname` | Systemname | Hostname in HYPHA |
+| `language` | `fr` | Sprache des lokalen Protokolls, von `hypha-agent status` und anderen Befehlen: einer der 22 Schnittstellencodes (`en`, `de`, `ja`…); `HYPHA_LANG` überschreibt ihn. An HYPHA gesendete Texte folgen der jeweiligen Sprache jedes Benutzers |
 | `tags` | `{}` | Tags, die an alles angehängt werden, was der Agent sendet; Schlüssel `a-z 0-9 _ . - /` |
 | `interval` | `15s` | Intervall für Metriken und Prüfungen (mindestens 1 s) |
 | `tls_skip_verify` | `false` | Zertifikatsprüfung nur für einen selbst gehosteten Server mit internem Zertifikat deaktivieren |

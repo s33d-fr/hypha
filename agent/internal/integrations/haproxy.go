@@ -68,7 +68,7 @@ func (h *HAProxy) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if h.cfg.Enabled == "auto" {
 			return nil, "absent"
 		}
-		return nil, "erreur : ni socket " + h.cfg.Socket + " ni url"
+		return nil, i18n.F("erreur : ni socket %s ni url", h.cfg.Socket).String()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
@@ -80,11 +80,11 @@ func (h *HAProxy) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		data, err = h.fromURL(ctx)
 	}
 	if err != nil {
-		return nil, "erreur : " + err.Error()
+		return nil, i18n.F("erreur : %v", err).String()
 	}
 	rows, err := parseHAProxyStat(data)
 	if err != nil {
-		return nil, "erreur : " + err.Error()
+		return nil, i18n.F("erreur : %v", err).String()
 	}
 	dt := 0.0
 	if !h.prevAt.IsZero() {

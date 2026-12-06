@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"os"
 	"syscall"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // openShared ouvre un journal en lecture. Sous Linux et macOS, garder le fichier ouvert n'empêche
@@ -33,7 +35,7 @@ func pathIdentity(path string) (string, error) {
 func statID(fi os.FileInfo) (string, error) {
 	st, ok := fi.Sys().(*syscall.Stat_t)
 	if !ok {
-		return "", fmt.Errorf("identité de fichier indisponible")
+		return "", i18n.Errorf("identité de fichier indisponible")
 	}
 	return fmt.Sprintf("%d:%d", st.Dev, st.Ino), nil
 }

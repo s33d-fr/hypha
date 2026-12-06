@@ -201,7 +201,7 @@ func (m *Manager) summary(now time.Time) {
 	if down == 0 {
 		m.o.SetStatus("ok")
 	} else {
-		m.o.SetStatus("partiel : " + strconv.Itoa(down) + " équipement(s) injoignable(s)")
+		m.o.SetStatus(i18n.F("partiel : %s équipement(s) injoignable(s)", strconv.Itoa(down)).String())
 	}
 	if m.dirty.Swap(false) {
 		m.saveSeen()
@@ -237,7 +237,7 @@ func (m *Manager) pollOne(ctx context.Context, d *device, now time.Time) {
 		d.close()
 		wasUp := d.up.Swap(false)
 		if wasUp || d.lastHost.IsZero() {
-			m.postHost(d, nil, now, "erreur : "+err.Error())
+			m.postHost(d, nil, now, i18n.F("erreur : %v", err).String())
 		}
 		m.o.Post(routeChecks, map[string]any{"agent": agent, "checks": []model.Check{{TS: ts, Name: "snmp.can_poll",
 			Status: model.CheckCrit, Message: i18n.F("équipement injoignable : %v", err), Tags: tags()}}})
@@ -265,7 +265,7 @@ func (m *Manager) pollOne(ctx context.Context, d *device, now time.Time) {
 		d.ident = s.ident
 		state := "ok"
 		if len(s.warnings) > 0 {
-			state = "partiel : " + s.warnings[0]
+			state = i18n.F("partiel : %s", s.warnings[0]).String()
 		}
 		m.postHost(d, s, now, state)
 	}

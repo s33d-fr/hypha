@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"net/http"
 	"os"
 	"runtime"
@@ -14,6 +13,7 @@ import (
 	"s33d.fr/hypha/agent/internal/actions"
 	"s33d.fr/hypha/agent/internal/cmdb"
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 	"s33d.fr/hypha/agent/internal/sender"
 	"s33d.fr/hypha/agent/internal/snmp"
@@ -23,7 +23,7 @@ import (
 )
 
 // ErrRestart : l'agent s'est arrêté pour laisser place à un nouveau binaire (§ 27).
-var ErrRestart = errors.New("relance après mise à jour")
+var ErrRestart = i18n.Errorf("relance après mise à jour")
 
 // controlResponse : réponse de GET /api/v1/agent/control (§ 27).
 type controlResponse struct {
@@ -67,17 +67,17 @@ func (a *Agent) adoptAgentSecret(s string) {
 func updateOffReason(opt Options) string {
 	switch {
 	case opt.DryRun:
-		return "mise à jour impossible en --dry-run"
+		return i18n.F("mise à jour impossible en --dry-run").String()
 	case os.Getenv("HOST_PROC") != "" || fileExists("/.dockerenv"):
-		return "agent en conteneur : mettre à jour l'image (registre-vm.s33d.fr/hypha/agent)"
+		return i18n.F("agent en conteneur : mettre à jour l'image (registre-vm.s33d.fr/hypha/agent)").String()
 	case runtime.GOOS == "windows" && !winsvc.IsService():
-		return "agent lancé hors du service Windows : mise à jour par le service seulement"
+		return i18n.F("agent lancé hors du service Windows : mise à jour par le service seulement").String()
 	}
 	if _, err := update.AssetName(runtime.GOOS, runtime.GOARCH); err != nil {
-		return err.Error()
+		return i18n.FromErr(err).String()
 	}
 	if _, err := update.EmbeddedPublicKey(); err != nil {
-		return err.Error()
+		return i18n.FromErr(err).String()
 	}
 	return ""
 }
@@ -163,7 +163,7 @@ func (a *Agent) startV04(ctx context.Context, every func(string, time.Duration, 
 			goRun(func() {
 				a.status.Set("snmp_traps", "ok")
 				if err := a.snmp.ListenTraps(ctx); err != nil {
-					a.status.Set("snmp_traps", "erreur : "+err.Error())
+					a.status.SetMsg("snmp_traps", i18n.F("erreur : %v", err))
 					a.log.Warn("réception des traps SNMP impossible", "adresse", a.cfg.SNMP.Traps.Listen, "err", err)
 				}
 			})
@@ -216,25 +216,24 @@ func (a *Agent) controlCycle(ctx context.Context, now time.Time) {
 	code, body, err := a.sender.Do(cctx, http.MethodGet, sender.RouteControl, nil)
 	switch {
 	case err != nil:
-		a.controlFail(now, "erreur : "+err.Error(), time.Duration(min(a.controlFails+1, 10))*30*time.Second)
+		a.controlFail(now, i18n.F("erreur : %v", err).String(), time.Duration(min(a.controlFails+1, 10))*30*time.Second)
 		return
 	case code == http.StatusNotFound:
 		a.controlFail(now, "absent : serveur sans canal de contrôle (antérieur à la 0.4.0)", 10*time.Minute)
 		return
 	case code == http.StatusForbidden && strings.Contains(string(body), "agent_secret"):
-		a.controlFail(now, "erreur : HTTP 403 (identité de l'agent refusée : secret absent ou faux ; "+
-			"Réglages › Agents › Réinitialiser l'identité si l'agent a perdu son dossier d'état)", 5*time.Minute)
+		a.controlFail(now, i18n.F("erreur : HTTP 403 (identité de l'agent refusée : secret absent ou faux ; Réglages › Agents › Réinitialiser l'identité si l'agent a perdu son dossier d'état)").String(), 5*time.Minute)
 		return
 	case code == http.StatusUnauthorized || code == http.StatusForbidden:
-		a.controlFail(now, fmt.Sprintf("erreur : HTTP %d (clé refusée)", code), 5*time.Minute)
+		a.controlFail(now, i18n.F("erreur : HTTP %d (clé refusée)", code).String(), 5*time.Minute)
 		return
 	case code/100 != 2:
-		a.controlFail(now, fmt.Sprintf("erreur : HTTP %d", code), time.Duration(min(a.controlFails+1, 10))*30*time.Second)
+		a.controlFail(now, i18n.F("erreur : HTTP %d", code).String(), time.Duration(min(a.controlFails+1, 10))*30*time.Second)
 		return
 	}
 	var r controlResponse
 	if err := json.Unmarshal(body, &r); err != nil {
-		a.controlFail(now, "erreur : réponse illisible : "+err.Error(), time.Minute)
+		a.controlFail(now, i18n.F("erreur : réponse illisible : %v", err).String(), time.Minute)
 		return
 	}
 	a.controlFails = 0

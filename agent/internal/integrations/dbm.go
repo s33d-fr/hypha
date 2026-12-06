@@ -10,6 +10,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -67,7 +68,7 @@ func (p *Postgres) collectDBM(ctx context.Context, now time.Time) {
 	}
 	rows, err := p.readStatements(ctx, st.version)
 	if err != nil {
-		setStatus("erreur : " + err.Error())
+		setStatus(i18n.F("erreur : %v", err).String())
 		return
 	}
 	prev, prevAt := st.prev, st.at

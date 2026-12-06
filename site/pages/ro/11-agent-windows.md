@@ -26,7 +26,7 @@ lead: Un serviciu Windows, „Hypha Agent”, care citește contoare de performa
 
 Scriptul descarcă `hypha-agent.exe` în `C:\Program Files\Hypha`, îi verifică suma SHA-256, scrie `C:\ProgramData\Hypha\hypha.yaml`, apoi instalează și pornește serviciul **Hypha Agent** (nume scurt `HyphaAgent`), cu pornire automată, cont LocalSystem, repornit în caz de eroare.
 
-Variabilele `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` și `HYPHA_TLS_PIN` (prin `curl.exe`, Windows Server 2019 și mai nou) funcționează ca pe [Linux](/ro/docs/agent-linux/#install-in-one-command).
+Variabilele `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` și `HYPHA_TLS_PIN` (prin `curl.exe`, Windows Server 2019 și mai nou) funcționează ca pe [Linux](/ro/docs/agent-linux/#install-in-one-command).
 
 ## Verificare
 

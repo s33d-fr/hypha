@@ -5,7 +5,6 @@ package cmdb
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"os"
 	"os/exec"
 	"strings"
@@ -15,6 +14,7 @@ import (
 	"github.com/shirou/gopsutil/v4/host"
 
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/inventory"
 	"s33d.fr/hypha/agent/internal/model"
 )
@@ -142,5 +142,5 @@ func listPackages(ctx context.Context) ([]model.Package, error) {
 	if out, err := run(ctx, "rpm", "-qa", "--qf", "%{NAME}\t%{EPOCHNUM}\t%{VERSION}-%{RELEASE}\t%{ARCH}\n"); err == nil {
 		return parseRPM(string(out)), nil
 	}
-	return []model.Package{}, errors.New("ni dpkg-query ni rpm : paquets non listés")
+	return []model.Package{}, i18n.Errorf("ni dpkg-query ni rpm : paquets non listés")
 }

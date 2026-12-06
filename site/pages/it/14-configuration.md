@@ -38,6 +38,7 @@ Il comando mostra la configurazione unita, con i segreti mascherati, e indica il
 | `api_key` | (obbligatoria) | chiave di acquisizione, `hph_` seguito da 40 caratteri |
 | `url` | `https://hypha.s33d.fr` | server di acquisizione; il tuo indirizzo in self-hosting |
 | `hostname` | nome di sistema | nome dell’host in HYPHA |
+| `language` | `fr` | Lingua del log locale, di `hypha-agent status` e degli altri comandi: uno dei 22 codici dell'interfaccia (`en`, `de`, `ja`…); `HYPHA_LANG` lo sostituisce. I testi inviati a HYPHA seguono la lingua di ciascun utente |
 | `tags` | `{}` | tag aggiunti a tutto ciò che l’agente invia; chiavi `a-z 0-9 _ . - /` |
 | `interval` | `15s` | intervallo di metriche e controlli (minimo 1 s) |
 | `tls_skip_verify` | `false` | disattiva la verifica dei certificati solo per un server self-hosted con certificato interno |

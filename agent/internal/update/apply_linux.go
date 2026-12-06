@@ -13,6 +13,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Unité systemd de l'agent et sa commande de pose (contrat § 27 ; packaging/hypha-agent.service).
@@ -33,16 +35,16 @@ func install(p installPlan) error {
 	if err == nil {
 		if err := os.Rename(tmp, p.exe); err != nil {
 			os.Remove(tmp)
-			return fmt.Errorf("remplacement de %s : %w", p.exe, err)
+			return i18n.Errorf("remplacement de %s : %w", p.exe, err)
 		}
 		syncDir(dir)
 		return nil
 	}
 	if !errors.Is(err, syscall.EROFS) && !errors.Is(err, os.ErrPermission) {
-		return fmt.Errorf("écriture de %s : %w", tmp, err)
+		return i18n.Errorf("écriture de %s : %w", tmp, err)
 	}
 	if os.Getenv("INVOCATION_ID") == "" || !hasApplyHook() {
-		return fmt.Errorf("%s en lecture seule pour l'agent et unité sans « ExecStartPre=-+%s %s » : poser l'unité de la 0.4.0 (paquet ou install.sh)", dir, p.exe, applyHook)
+		return i18n.Errorf("%s en lecture seule pour l'agent et unité sans « ExecStartPre=-+%s %s » : poser l'unité de la 0.4.0 (paquet ou install.sh)", dir, p.exe, applyHook)
 	}
 	return stage(p)
 }
@@ -108,10 +110,10 @@ func applyStaged(d string) error {
 	var info stagedInfo
 	raw, err := os.ReadFile(filepath.Join(d, "staged.json"))
 	if err != nil {
-		return fmt.Errorf("préparation illisible : %w", err)
+		return i18n.Errorf("préparation illisible : %w", err)
 	}
 	if err := json.Unmarshal(raw, &info); err != nil || info.Asset == "" || strings.ContainsAny(info.Asset, `/\`) {
-		return errors.New("préparation illisible : staged.json")
+		return i18n.Errorf("préparation illisible : staged.json")
 	}
 	sums, err := os.ReadFile(filepath.Join(d, "SHA256SUMS"))
 	if err != nil {
@@ -119,7 +121,7 @@ func applyStaged(d string) error {
 	}
 	sig, err := os.ReadFile(filepath.Join(d, "SHA256SUMS.sig"))
 	if err != nil {
-		return errors.New("signature absente de la préparation")
+		return i18n.Errorf("signature absente de la préparation")
 	}
 	pub, err := stagedPublicKey()
 	if err != nil {
@@ -138,7 +140,7 @@ func applyStaged(d string) error {
 		return err
 	}
 	if want := table[info.Asset]; want == "" || want != got {
-		return fmt.Errorf("somme SHA-256 du binaire préparé fausse")
+		return i18n.Errorf("somme SHA-256 du binaire préparé fausse")
 	}
 	exe, err := stagedExecutable()
 	if err != nil {
@@ -150,11 +152,11 @@ func applyStaged(d string) error {
 	dir := filepath.Dir(exe)
 	tmp := filepath.Join(dir, ".hypha-agent.new")
 	if err := copyFile(bin, tmp, 0o755); err != nil {
-		return fmt.Errorf("écriture de %s : %w", tmp, err)
+		return i18n.Errorf("écriture de %s : %w", tmp, err)
 	}
 	if err := os.Rename(tmp, exe); err != nil {
 		os.Remove(tmp)
-		return fmt.Errorf("remplacement de %s : %w", exe, err)
+		return i18n.Errorf("remplacement de %s : %w", exe, err)
 	}
 	syncDir(dir)
 	return nil

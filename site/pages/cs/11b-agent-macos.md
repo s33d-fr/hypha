@@ -22,7 +22,7 @@ lead: Tentýž agent jako démon launchd, pro Macy s čipem Apple i s procesorem
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-Skript stáhne binární soubor, ověří jeho součet SHA-256, zapíše `/etc/hypha/hypha.yaml` (režim 600), nainstaluje démona `fr.s33d.hypha-agent` do `/Library/LaunchDaemons` a poté ho spustí. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` a `HYPHA_TLS_PIN` fungují stejně jako v [Linuxu](/cs/docs/agent-linux/).
+Skript stáhne binární soubor, ověří jeho součet SHA-256, zapíše `/etc/hypha/hypha.yaml` (režim 600), nainstaluje démona `fr.s33d.hypha-agent` do `/Library/LaunchDaemons` a poté ho spustí. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` a `HYPHA_TLS_PIN` fungují stejně jako v [Linuxu](/cs/docs/agent-linux/).
 
 | Cesta | Obsah |
 |---|---|

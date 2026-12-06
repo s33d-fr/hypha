@@ -122,7 +122,7 @@ func (m *MongoDB) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 			return nil, st
 		}
 		return []model.Check{{TS: ts, Name: "mongodb.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err).Truncate(400),
-			Tags: tags(kv...)}}, "erreur : " + model.Truncate(err.Error(), 200)
+			Tags: tags(kv...)}}, i18n.F("erreur : %s", model.Truncate(err.Error(), 200)).String()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()

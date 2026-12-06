@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func TestWindowsEventlogChannels(t *testing.T) {
@@ -29,7 +31,7 @@ logs:
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
 	ev := c.Logs.WindowsEventlog
@@ -45,7 +47,7 @@ logs:
 		t.Fatalf("identifiants : %v %v", ids, err)
 	}
 	warned := false
-	for _, w := range c.Warnings {
+	for _, w := range i18n.Texts(c.Warnings) {
 		warned = warned || strings.Contains(w, "clé inconnue ignorée : event_id")
 	}
 	if !warned {
@@ -92,7 +94,7 @@ func TestWindowsValidation(t *testing.T) {
 	c.Integrations.WindowsDNS.ExcludeZones = []string{"["}
 	c.Integrations.WindowsDNS.Address = "127.0.0.1"
 	c.normalize()
-	errs := strings.Join(c.Validate(true), "\n")
+	errs := strings.Join(i18n.Texts(c.Validate(true)), "\n")
 	for _, want := range []string{
 		"logs.windows_eventlog[1] (system) : canal en double",
 		"logs.windows_eventlog[2] : channel manquant",
@@ -109,7 +111,7 @@ func TestWindowsValidation(t *testing.T) {
 		"integrations.perf_counters[1] (disques) : name en double",
 		"integrations.perf_counters[1] (disques) : counters vide",
 		"integrations.perf_counters[2] (Majuscules) : name invalide",
-		"interval 1s hors de 10s à 1h",
+		"interval 1 s hors de 10 s à 1h",
 		`class "Win32 Service;" invalide`,
 		`wmi_namespace "root\\cimv2;x" invalide`,
 		"filter invalide",
@@ -129,7 +131,7 @@ func TestWindowsValidation(t *testing.T) {
 	if t.Failed() {
 		t.Logf("erreurs rendues :\n%s", errs)
 	}
-	ws := strings.Join(c.Warnings, "\n")
+	ws := strings.Join(i18n.Texts(c.Warnings), "\n")
 	if runtime.GOOS != "windows" && !strings.Contains(ws, "ignorés sur cet hôte") {
 		t.Fatalf("avertissement hors Windows absent : %s", ws)
 	}
@@ -174,7 +176,7 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
 	pc := c.Integrations.PerfCounters
@@ -261,16 +263,16 @@ logs:
 	if strings.Join(sec.LocalEventIDs, ",") != "4624,4740,x" || sec.Plain() {
 		t.Fatalf("Security : %+v", sec)
 	}
-	errs := strings.Join(c.Validate(true), "\n")
+	errs := strings.Join(i18n.Texts(c.Validate(true)), "\n")
 	if !strings.Contains(errs, `identifiant "x"`) {
 		t.Fatalf("identifiant invalide non signalé : %s", errs)
 	}
 	c.Logs.WindowsEventlog[1].LocalEventIDs = []string{"4624", "4740"}
 	c.Warnings = nil
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
-	if w := strings.Join(c.Warnings, "\n"); !strings.Contains(w, "local_event_ids 4740 hors de event_ids") || strings.Contains(w, "4624 hors") {
+	if w := strings.Join(i18n.Texts(c.Warnings), "\n"); !strings.Contains(w, "local_event_ids 4740 hors de event_ids") || strings.Contains(w, "4624 hors") {
 		t.Fatalf("avertissements : %s", w)
 	}
 

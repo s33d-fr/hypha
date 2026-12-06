@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 	"unicode/utf8"
 )
 
@@ -27,6 +28,11 @@ const MaxWire = 8192
 
 type format string
 
+// Format est le type du format d'F et d'Errorf, exporté pour qu'une fonction d'aide (add, warn…) le
+// reçoive et le passe : seule une constante littérale peut le fournir, et l'extracteur relève les appels
+// de ces fonctions comme ceux d'F.
+type Format = format
+
 // Msg est un texte destiné à l'utilisateur. La valeur zéro est le texte vide.
 type Msg struct {
 	fr   string
@@ -34,6 +40,12 @@ type Msg struct {
 	args []Msg
 	sep  string // séparateur d'une liste (Join)
 	list bool
+	// Durée brute (verbe %s ou %v d'un time.Duration) : le français et la langue locale la rendent avec
+	// Duree ; send, sa forme Go (« 14m0s »), est ce qui part au serveur, qui sait la rendre aussi.
+	dur   time.Duration
+	isDur bool
+	send  string
+	lead0 bool // le texte commence par sa première valeur (le gabarit commence par {0})
 }
 
 // F met en forme un texte français à partir d'un format constant, comme fmt.Sprintf.
@@ -42,7 +54,7 @@ func F(f format, args ...any) Msg {
 	if !ok || n != len(args) {
 		return Raw(fmt.Sprintf(string(f), args...))
 	}
-	m := Msg{key: Key(tpl), args: make([]Msg, len(args))}
+	m := Msg{key: Key(tpl), args: make([]Msg, len(args)), lead0: len(segs) > 0 && segs[0].arg == 0}
 	var b strings.Builder
 	for _, seg := range segs {
 		if seg.arg < 0 {
@@ -60,6 +72,9 @@ func F(f format, args ...any) Msg {
 // Raw est un texte qui ne se traduit pas : nom, sortie d'un outil tiers, erreur d'une bibliothèque.
 func Raw(s string) Msg { return Msg{fr: s} }
 
+// Dur est une durée seule : le français l'écrit avec Duree, le serveur reçoit sa forme Go.
+func Dur(d time.Duration) Msg { return Msg{fr: Duree(d, "fr"), dur: d, isDur: true, send: d.String()} }
+
 // Todo marque un texte français pas encore converti ; il part comme Raw.
 func Todo(s string) Msg { return Msg{fr: s} }
 
@@ -75,6 +90,32 @@ func Join(items []Msg, sep string) Msg {
 		return Raw(strings.Join(frs, sep))
 	}
 	return Msg{fr: strings.Join(frs, sep), args: append([]Msg(nil), items...), sep: sep, list: true}
+}
+
+// Texts rend le français d'une liste de textes.
+func Texts(items []Msg) []string {
+	out := make([]string, len(items))
+	for i, it := range items {
+		out[i] = it.fr
+	}
+	return out
+}
+
+// ReplacePrefix remplace le début old du texte par new ; ok faux si le texte ne commence pas par old.
+// Quand old est le début de la première valeur brute d'un gabarit qui commence par elle (un chemin de
+// conf), la forme traduisible reste ; sinon le texte devient brut.
+func (m Msg) ReplacePrefix(old, new string) (Msg, bool) {
+	if !strings.HasPrefix(m.fr, old) {
+		return m, false
+	}
+	if m.key != "" && m.lead0 && len(m.args) > 0 && !m.args[0].translatable() && strings.HasPrefix(m.args[0].fr, old) {
+		out := m
+		out.args = append([]Msg(nil), m.args...)
+		out.args[0] = Raw(new + m.args[0].fr[len(old):])
+		out.fr = new + m.fr[len(old):]
+		return out, true
+	}
+	return Raw(new + m.fr[len(old):]), true
 }
 
 // Strings fait une liste de textes bruts (noms d'hôtes, de services…).
@@ -100,7 +141,7 @@ func (m Msg) Truncate(n int) Msg {
 	return Raw(truncate(m.fr, n))
 }
 
-func (m Msg) translatable() bool { return m.key != "" || m.list }
+func (m Msg) translatable() bool { return m.key != "" || m.list || m.isDur }
 
 // Wire rend la forme traduisible : {"k": clé, "a": [valeurs]}, {"j": séparateur, "a": [textes]},
 // une valeur brute étant une chaîne. Nil pour un texte brut ou une forme trop grande.
@@ -116,6 +157,9 @@ func (m Msg) Wire() json.RawMessage {
 }
 
 func (m Msg) wire() any {
+	if m.isDur {
+		return m.send
+	}
 	if !m.translatable() {
 		return m.fr
 	}
@@ -130,6 +174,76 @@ func (m Msg) wire() any {
 		return map[string]any{"k": m.key}
 	}
 	return map[string]any{"k": m.key, "a": a}
+}
+
+// In rend le texte dans la langue, comme le serveur (render de server/hypha/agent_i18n.py) : le gabarit
+// de la langue, ses places remplacées, les séparateurs d'une liste adaptés à la typographie, une durée
+// dans les unités de la langue. Une clé absente de la langue donne le français entier.
+func (m Msg) In(lang string) string {
+	if lang == "" || lang == "fr" {
+		return m.fr
+	}
+	if s, ok := m.render(lang); ok {
+		return s
+	}
+	return m.fr
+}
+
+var identKey = Key("{0}")
+
+// Séparateurs d'une liste selon la typographie de la langue (_SEPS du serveur).
+var (
+	sepsCJK = map[string]string{" ; ": "；", " : ": "：", ", ": "、"}
+	seps    = map[string]map[string]string{
+		"ja": sepsCJK, "zh": sepsCJK,
+		"ar": {" ; ": "؛ ", " : ": ": ", ", ": "، "},
+	}
+	sepsAutres = map[string]string{" ; ": "; ", " : ": ": "}
+)
+
+func (m Msg) render(lang string) (string, bool) {
+	if m.isDur {
+		return Duree(m.dur, lang), true
+	}
+	if !m.translatable() {
+		return m.fr, true
+	}
+	args := make([]string, len(m.args))
+	for i, a := range m.args {
+		s, ok := a.render(lang)
+		if !ok {
+			return "", false
+		}
+		args[i] = s
+	}
+	if m.list {
+		sep := m.sep
+		t, ok := seps[lang]
+		if !ok {
+			t = sepsAutres
+		}
+		if r, ok := t[sep]; ok {
+			sep = r
+		}
+		return strings.Join(args, sep), true
+	}
+	if m.key == identKey && len(args) == 1 {
+		return args[0], true // F("%s", texte) : le texte passe tel quel, sans ligne de table
+	}
+	tpl, ok := Table(lang)[m.key]
+	if !ok {
+		return "", false
+	}
+	bad := false
+	out := place.ReplaceAllStringFunc(tpl, func(p string) string {
+		n, err := strconv.Atoi(p[1 : len(p)-1])
+		if err != nil || n >= len(args) {
+			bad = true
+			return ""
+		}
+		return args[n]
+	})
+	return out, !bad
 }
 
 // MarshalJSON écrit le français : un Msg dans une structure JSON reste une chaîne.
@@ -212,6 +326,10 @@ func Template(f string) (string, bool) {
 func value(verb string, arg any) Msg {
 	simple := verb == "%s" || verb == "%v" || verb == "%w"
 	switch x := arg.(type) {
+	case time.Duration:
+		if verb == "%s" || verb == "%v" {
+			return Dur(x)
+		}
 	case Msg:
 		if simple {
 			return x

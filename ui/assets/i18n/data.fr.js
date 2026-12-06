@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Lecture seule : la mise à jour se lance par un administrateur.',
   'fleet.update': 'Mise à jour',
   'fleet.upd.idle': 'à jour',
+  'fleet.coll.disabled': 'désactivé',
+  'fleet.coll.absent': 'absent',
   'fleet.upd.queued': 'demandée',
   'fleet.upd.downloading': 'téléchargement',
   'fleet.upd.verifying': 'vérification de la signature',

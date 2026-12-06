@@ -105,7 +105,7 @@ func (o *OVHCloud) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 	}
 	if !o.cfg.Configured() {
 		if o.cfg.Enabled == "true" {
-			return nil, "erreur : identifiants OVH incomplets"
+			return nil, i18n.F("erreur : identifiants OVH incomplets").String()
 		}
 		return nil, "absent"
 	}
@@ -120,14 +120,14 @@ func (o *OVHCloud) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		host = u.Host
 	}
 	if s.at.IsZero() {
-		return nil, "partiel : premier relevé en cours"
+		return nil, i18n.F("partiel : premier relevé en cours").String()
 	}
 	if age := now.Sub(s.at); !s.fatal.IsZero() || age > 3*o.cfg.Interval.D() {
 		msg := s.fatal
 		if msg.IsZero() {
 			msg = i18n.F("aucun relevé réussi depuis %s", age.Round(time.Minute))
 		}
-		return []model.Check{canConnect("ovhcloud", ts, false, msg, tags("ovh_endpoint", host))}, "erreur : " + msg.String()
+		return []model.Check{canConnect("ovhcloud", ts, false, msg, tags("ovh_endpoint", host))}, i18n.F("erreur : %s", msg.String()).String()
 	}
 	// Échéances et jours restants d'un serveur dédié : sur sa ressource ; le reste (IP, domaines)
 	// sur l'agent qui interroge OVH.
@@ -163,7 +163,7 @@ func (o *OVHCloud) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 	state := "ok"
 	conn := canConnect("ovhcloud", ts, true, msg, tags("ovh_endpoint", host))
 	if len(s.errs) > 0 {
-		state = fmt.Sprintf("partiel : %d appel(s) en échec", len(s.errs))
+		state = i18n.F("partiel : %d appel(s) en échec", len(s.errs)).String()
 		conn.Status = model.CheckWarn
 		conn.Message = i18n.F("%s ; en échec : %s", msg, i18n.Join(s.msgs, " ; ").Truncate(600))
 	}

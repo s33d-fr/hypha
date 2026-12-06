@@ -155,7 +155,7 @@ func (r *Redis) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 			return nil, st
 		}
 		return []model.Check{{TS: ts, Name: "redis.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err),
-			Tags: tags(kv...)}}, "erreur : " + err.Error()
+			Tags: tags(kv...)}}, i18n.F("erreur : %v", err).String()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 2*redisTimeout)
 	defer cancel()

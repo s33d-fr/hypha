@@ -2,7 +2,6 @@ package checks
 
 import (
 	"context"
-	"fmt"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -78,7 +77,7 @@ func (w *procWatch) run(ctx context.Context, now time.Time, tags model.TagFunc) 
 	if w.list == nil || now.Sub(w.listAt) >= 30*time.Second {
 		list, err := listProcesses(ctx, w.needCL)
 		if err != nil {
-			return nil, nil, fmt.Errorf("liste des processus : %w", err)
+			return nil, nil, i18n.Errorf("liste des processus : %w", err)
 		}
 		w.list, w.listAt = list, now
 	}

@@ -6,7 +6,6 @@ import (
 	"crypto/sha1" //nolint:gosec // imposé par Freebox OS (mot de passe de session = HMAC-SHA1 du défi)
 	"encoding/hex"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -446,7 +445,7 @@ func (f *freebox) devices(get func(string, any) error) (total, active int, ids [
 // l'empreinte de l'autorité du certificat (à comparer, ou à poser en tls_pin).
 func FreeboxAuthorize(ctx context.Context, rawURL, appID, deviceName, version string, out io.Writer) (tokenJSON []byte, pin string, err error) {
 	if u, err := url.Parse(rawURL); err != nil || u.Host == "" || (u.Scheme != "https" && u.Scheme != "http") {
-		return nil, "", fmt.Errorf("url invalide %q (https://mafreebox.freebox.fr)", rawURL)
+		return nil, "", i18n.Errorf("url invalide %q (https://mafreebox.freebox.fr)", rawURL)
 	}
 	h := newBoxHTTP(config.BoxConfig{URL: strings.TrimRight(rawURL, "/"), Timeout: config.Duration(10 * time.Second)}, nil)
 	base, model, err := fbxDiscover(ctx, h)
@@ -454,7 +453,7 @@ func FreeboxAuthorize(ctx context.Context, rawURL, appID, deviceName, version st
 		return nil, "", err
 	}
 	pin = h.pin.Pin
-	fmt.Fprintf(out, "Box : %s, certificat %q, autorité %s\n", model, h.pin.Name, pin)
+	fmt.Fprintln(out, i18n.F("Box : %s, certificat %q, autorité %s", model, h.pin.Name, pin).In(i18n.Lang()))
 	f := &freebox{base: base}
 	body, _ := json.Marshal(map[string]string{"app_id": appID, "app_name": "HYPHA", "app_version": version, "device_name": deviceName})
 	var auth struct {
@@ -465,9 +464,9 @@ func FreeboxAuthorize(ctx context.Context, rawURL, appID, deviceName, version st
 		return nil, "", err
 	}
 	if auth.AppToken == "" {
-		return nil, "", errors.New("la box n'a rendu aucun jeton")
+		return nil, "", i18n.Errorf("la box n'a rendu aucun jeton")
 	}
-	fmt.Fprintln(out, "Validez la demande sur la box (flèche droite de l'afficheur, ou écran de la Freebox) : 2 minutes au plus.")
+	fmt.Fprintln(out, i18n.F("Validez la demande sur la box (flèche droite de l'afficheur, ou écran de la Freebox) : 2 minutes au plus.").In(i18n.Lang()))
 	deadline := time.Now().Add(2 * time.Minute)
 	for time.Now().Before(deadline) {
 		var st struct {
@@ -481,11 +480,11 @@ func FreeboxAuthorize(ctx context.Context, rawURL, appID, deviceName, version st
 			data, _ := json.MarshalIndent(map[string]string{"app_id": appID, "app_token": auth.AppToken}, "", "  ")
 			return append(data, '\n'), pin, nil
 		case "denied":
-			return nil, "", errors.New("demande refusée sur la box")
+			return nil, "", i18n.Errorf("demande refusée sur la box")
 		case "timeout":
-			return nil, "", errors.New("demande expirée sur la box")
+			return nil, "", i18n.Errorf("demande expirée sur la box")
 		case "unknown":
-			return nil, "", errors.New("demande inconnue de la box (jeton révoqué ?)")
+			return nil, "", i18n.Errorf("demande inconnue de la box (jeton révoqué ?)")
 		}
 		select {
 		case <-ctx.Done():
@@ -493,5 +492,5 @@ func FreeboxAuthorize(ctx context.Context, rawURL, appID, deviceName, version st
 		case <-time.After(2 * time.Second):
 		}
 	}
-	return nil, "", errors.New("aucune validation sur la box en 2 minutes")
+	return nil, "", i18n.Errorf("aucune validation sur la box en 2 minutes")
 }

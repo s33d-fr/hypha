@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Samo branje: posodobitev zažene skrbnik.',
   'fleet.update': 'Posodobitev',
   'fleet.upd.idle': 'posodobljen',
+  'fleet.coll.disabled': 'onemogočeno',
+  'fleet.coll.absent': 'manjka',
   'fleet.upd.queued': 'zahtevana',
   'fleet.upd.downloading': 'prenos',
   'fleet.upd.verifying': 'preverjanje podpisa',

@@ -74,11 +74,11 @@ func newPBS(cfg config.PBSConfig, d Deps) *PBS {
 		tc.InsecureSkipVerify = true //nolint:gosec // remplacé par la comparaison d'empreinte ci-dessous
 		tc.VerifyPeerCertificate = func(raw [][]byte, _ [][]*x509.Certificate) error {
 			if len(raw) == 0 {
-				return fmt.Errorf("aucun certificat présenté")
+				return i18n.Errorf("aucun certificat présenté")
 			}
 			sum := sha256.Sum256(raw[0])
 			if hex.EncodeToString(sum[:]) != want {
-				return fmt.Errorf("empreinte du certificat différente de fingerprint")
+				return i18n.Errorf("empreinte du certificat différente de fingerprint")
 			}
 			return nil
 		}
@@ -209,7 +209,7 @@ func (p *PBS) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 			return nil, st
 		}
 		return []model.Check{{TS: ts, Name: "proxmox_backup.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err),
-			Tags: tags(p.where()...)}}, "erreur : " + err.Error()
+			Tags: tags(p.where()...)}}, i18n.F("erreur : %v", err).String()
 	}
 	p.det.ok()
 	kv := p.where()
@@ -310,7 +310,7 @@ func (p *PBS) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder
 	}
 	if len(problems) > 0 {
 		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.Message, i18n.Join(problems, " ; ").Truncate(300))
-		return append(checks, conn), "partiel : " + problems[0].Truncate(200).String()
+		return append(checks, conn), i18n.F("partiel : %s", problems[0].Truncate(200).String()).String()
 	}
 	return append(checks, conn), "ok"
 }

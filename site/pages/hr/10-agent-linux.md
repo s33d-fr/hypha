@@ -31,6 +31,7 @@ Prihvaćene varijable:
 | `HYPHA_URL` | ciljni poslužitelj, prema zadanim postavkama `https://hypha.s33d.fr`; vaša vlastita adresa pri vlastitom hostingu |
 | `HYPHA_TAGS` | oznake dodane svemu što agent šalje: `env:prod,role:web` ili `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | naziv hosta u HYPHA (prema zadanim postavkama naziv sustava) |
+| `HYPHA_LANG` | Jezik lokalnog zapisa i naredbenog retka agenta (`en`, `de`, `ja`…), postavljen pri stvaranju datoteke; naredba prikazana u **Postavke › Instaliraj agenta** koristi jezik sučelja; `fr` zadano |
 | `HYPHA_FORCE_CONF` | `1` prepisuje `api_key` i `url` u postojećoj konfiguraciji |
 | `HYPHA_TLS_PIN` | vlastiti poslužitelj sa samopotpisanim certifikatom ili certifikatom interne ustanove: otisak `sha256//…` njegova javnog ključa, prikazan u **Postavke › Instalirajte agenta**; preuzimanja ga provjeravaju, a konfiguracija ga čuva (`tls_pin`) |
 

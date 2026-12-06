@@ -100,7 +100,7 @@ func (o *OpenSearch) collect(ctx context.Context, now time.Time, b *model.Series
 		}
 		// Déjà vu sur cette machine : le service s'est arrêté, la dernière adresse porte l'alerte.
 		return []model.Check{{TS: ts, Name: "opensearch.can_connect", Status: model.CheckCrit, Message: i18n.F("OpenSearch n'écoute plus sur le port 9200"), Tags: tags("instance", o.url)}},
-			"erreur : " + msg
+			i18n.F("erreur : %s", msg).String()
 	}
 	o.url = url
 	kv := []string{"instance", url}
@@ -119,7 +119,7 @@ func (o *OpenSearch) collect(ctx context.Context, now time.Time, b *model.Series
 			return nil, st
 		}
 		return []model.Check{{TS: ts, Name: "opensearch.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)}},
-			"erreur : " + err.Error()
+			i18n.F("erreur : %v", err).String()
 	}
 	o.det.ok()
 	product := "Elasticsearch"

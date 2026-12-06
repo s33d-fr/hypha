@@ -22,7 +22,7 @@ lead: Ten sam agent, jako demon launchd, dla komputerów Mac z czipem Apple i z 
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-Skrypt pobiera plik binarny, sprawdza jego sumę SHA-256, zapisuje `/etc/hypha/hypha.yaml` (tryb 600), instaluje demona `fr.s33d.hypha-agent` w `/Library/LaunchDaemons`, a następnie go uruchamia. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` i `HYPHA_TLS_PIN` działają tak jak w [Linuksie](/pl/docs/agent-linux/).
+Skrypt pobiera plik binarny, sprawdza jego sumę SHA-256, zapisuje `/etc/hypha/hypha.yaml` (tryb 600), instaluje demona `fr.s33d.hypha-agent` w `/Library/LaunchDaemons`, a następnie go uruchamia. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` i `HYPHA_TLS_PIN` działają tak jak w [Linuksie](/pl/docs/agent-linux/).
 
 | Ścieżka | Zawartość |
 |---|---|

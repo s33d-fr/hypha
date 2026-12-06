@@ -26,7 +26,7 @@ Začátek řádku zapíná TLS 1.2, které PowerShellu 5.1 ve Windows Serveru 20
 
 Skript stáhne `hypha-agent.exe` do `C:\Program Files\Hypha`, ověří jeho součet SHA-256, zapíše `C:\ProgramData\Hypha\hypha.yaml`, poté nainstaluje a spustí službu **Hypha Agent** (krátký název `HyphaAgent`) s automatickým spouštěním, účtem LocalSystem a restartem při selhání.
 
-Proměnné `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` a `HYPHA_TLS_PIN` (přes `curl.exe`, Windows Server 2019 a novější) fungují stejně jako v [Linuxu](/cs/docs/agent-linux/#install-in-one-command).
+Proměnné `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` a `HYPHA_TLS_PIN` (přes `curl.exe`, Windows Server 2019 a novější) fungují stejně jako v [Linuxu](/cs/docs/agent-linux/#install-in-one-command).
 
 ## Ověření
 

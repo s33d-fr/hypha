@@ -78,7 +78,7 @@ func (c *Caddy) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	if err := c.http.getJSON(ctx, "/reverse_proxy/upstreams", &ups); err != nil {
 		conn := c.okCheck(ts, tags, i18n.F("API d'administration : %d serveur(s) HTTP", len(servers)))
 		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; serveurs amont illisibles : %s", conn.Message, i18n.FromErr(err).Truncate(200))
-		return []model.Check{conn}, "partiel : " + model.Truncate(err.Error(), 200)
+		return []model.Check{conn}, i18n.F("partiel : %s", model.Truncate(err.Error(), 200)).String()
 	}
 	failing := 0
 	for i, u := range ups {

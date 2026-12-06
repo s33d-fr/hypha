@@ -31,6 +31,7 @@ Godtatte variabler:
 | `HYPHA_URL` | målserver, som standard `https://hypha.s33d.fr`; din egen adresse ved egendrift |
 | `HYPHA_TAGS` | tagger som legges til alt agenten sender: `env:prod,role:web` eller `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | vertsnavn i HYPHA (som standard systemets navn) |
+| `HYPHA_LANG` | Språk for den lokale loggen og for agentens kommandolinje (`en`, `de`, `ja`…), satt da filen opprettes; kommandoen som vises i **Innstillinger › Installere agenten** bruker språket til grensesnittet; `fr` som standard |
 | `HYPHA_FORCE_CONF` | `1` skriver om `api_key` og `url` i en eksisterende konfigurasjon |
 | `HYPHA_TLS_PIN` | egendriftet server med selvsignert sertifikat eller sertifikat fra en intern autoritet: `sha256//…`-fingeravtrykket til den offentlige nøkkelen, vist i **Innstillinger › Installer agenten**; nedlastingene kontrollerer det, og konfigurasjonen beholder det (`tls_pin`) |
 

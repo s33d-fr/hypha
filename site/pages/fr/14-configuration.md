@@ -38,6 +38,7 @@ La commande affiche la configuration fusionnée, secrets masqués, et nomme le f
 | `api_key` | (obligatoire) | clé d'ingestion, `hph_` suivi de 40 caractères |
 | `url` | `https://hypha.s33d.fr` | serveur de collecte ; votre adresse en auto-hébergement |
 | `hostname` | nom système | nom de l'hôte dans HYPHA |
+| `language` | `fr` | langue du journal local, de `hypha-agent status` et des autres commandes : un des 22 codes de l'interface (`en`, `de`, `ja`…) ; `HYPHA_LANG` la remplace. Les textes envoyés à HYPHA suivent la langue de chaque utilisateur |
 | `tags` | `{}` | étiquettes ajoutées à tout ce que l'agent envoie ; clés `a-z 0-9 _ . - /` |
 | `interval` | `15s` | cadence des mesures et des contrôles (1 s au moins) |
 | `tls_skip_verify` | `false` | ne coupez la vérification du certificat que pour un serveur auto-hébergé à certificat interne |

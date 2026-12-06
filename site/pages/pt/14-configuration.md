@@ -38,6 +38,7 @@ O comando mostra a configuração fundida, com os segredos ocultados, e indica o
 | `api_key` | (obrigatória) | chave de ingestão, `hph_` seguido de 40 carateres |
 | `url` | `https://hypha.s33d.fr` | servidor de receção; o seu endereço em alojamento próprio |
 | `hostname` | nome do sistema | nome do anfitrião no HYPHA |
+| `language` | `fr` | Idioma do registo local, de `hypha-agent status` e das restantes comandos: um dos 22 códigos da interface (`en`, `de`, `ja`…); `HYPHA_LANG` substitui-o. Os textos enviados para a HYPHA seguem o idioma de cada utilizador |
 | `tags` | `{}` | etiquetas acrescentadas a tudo o que o agente envia; chaves `a-z 0-9 _ . - /` |
 | `interval` | `15s` | intervalo das métricas e das verificações (mínimo 1 s) |
 | `tls_skip_verify` | `false` | só desativar a verificação de certificados para um servidor em alojamento próprio com certificado interno |

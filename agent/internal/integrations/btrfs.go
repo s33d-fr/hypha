@@ -3,7 +3,6 @@ package integrations
 import (
 	"bufio"
 	"context"
-	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -186,14 +185,14 @@ func (x *Btrfs) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	ts := model.Ms(now)
 	list, err := btrfsList()
 	if err == nil && len(list) == 0 {
-		err = fmt.Errorf("aucun système de fichiers Btrfs monté")
+		err = i18n.Errorf("aucun système de fichiers Btrfs monté")
 	}
 	if err != nil {
 		if silent, st := x.det.failed(err.Error()); silent {
 			return nil, st
 		}
 		if len(x.seen) == 0 {
-			return nil, "erreur : " + err.Error()
+			return nil, i18n.F("erreur : %v", err).String()
 		}
 		list = nil
 	}

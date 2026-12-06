@@ -181,7 +181,7 @@ func (n *Nexus) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	}
 	checks = append(checks, n.okCheck(ts, tags, i18n.F("Nexus disponible")))
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(errs, " ; ")).String()
 	}
 	return checks, "ok"
 }

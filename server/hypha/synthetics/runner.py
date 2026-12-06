@@ -1,4 +1,5 @@
 """Exécuter un test et ranger son résultat (worker et `POST /synthetics/{id}/run`)."""
+from .. import agent_i18n
 from ..config import Settings
 from ..db import fetch_all, fetch_one
 from ..util import jdump
@@ -46,12 +47,15 @@ async def dnsbl_cache(conn, org_id: int) -> dict:
 
 
 async def record(conn, org_id: int, test_id: int, location: str, r: ProbeResult) -> dict:
-    return await fetch_one(conn, """
+    row = await fetch_one(conn, """
         INSERT INTO synthetic_results (org_id, test_id, ts, location, ok, status_code, latency_ms, error, details)
         VALUES (%s, %s, now(), %s, %s, %s, %s, %s, %s::jsonb)
         RETURNING ts, location, ok, status_code, latency_ms, error, details
     """, (org_id, test_id, location, r.ok, r.status_code, r.latency_ms, (r.error or None) and r.error[:2000],
           jdump(r.details)))
+    if row and row.get("error"):  # forme traduisible reconnue d'après les gabarits des sondes (gabarits_serveur)
+        await agent_i18n.remember(conn, org_id, [(row["error"], None, agent_i18n.GARDE_SYNTHETIQUE)])
+    return row
 
 
 async def execute(settings: Settings, test: dict, org_settings: dict | None, dnsbl: dict | None = None) -> ProbeResult:

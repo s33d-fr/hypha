@@ -10,7 +10,6 @@ package agent
 import (
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"log/slog"
 	"os"
@@ -126,7 +125,7 @@ func New(cfg *config.Config, opt Options) (*Agent, error) {
 	if hostname == "" {
 		h, err := os.Hostname()
 		if err != nil {
-			return nil, fmt.Errorf("nom d'hôte : %w", err)
+			return nil, i18n.Errorf("nom d'hôte : %w", err)
 		}
 		// Nom court en minuscules : « WEB-01 » et « web-01 » désignent la même machine, et les
 		// requêtes host:web-01 ne doivent pas dépendre de la casse choisie par l'installateur.
@@ -140,7 +139,7 @@ func New(cfg *config.Config, opt Options) (*Agent, error) {
 		started: time.Now(),
 	}
 	if err := a.store.Ensure(); err != nil {
-		return nil, fmt.Errorf("répertoire d'état %s : %w", a.store.Dir, err)
+		return nil, i18n.Errorf("répertoire d'état %s : %w", a.store.Dir, err)
 	}
 	id, ephemeral, err := a.store.AgentID()
 	if err != nil {
@@ -184,7 +183,7 @@ func New(cfg *config.Config, opt Options) (*Agent, error) {
 		a.docker = docker.New(docker.DefaultSocket)
 		a.status.Set("docker", "ok")
 	case cfg.Containers.Enabled == "true":
-		a.status.Set("docker", "erreur : "+docker.DefaultSocket+" introuvable")
+		a.status.SetMsg("docker", i18n.F("erreur : %s introuvable", docker.DefaultSocket))
 	default:
 		a.status.Set("docker", "absent")
 	}
@@ -393,7 +392,7 @@ func (a *Agent) loop(ctx context.Context, name string, first, period time.Durati
 func (a *Agent) safe(name string, fn func()) {
 	defer func() {
 		if r := recover(); r != nil {
-			err := fmt.Errorf("panique : %v", r)
+			err := i18n.Errorf("panique : %v", r)
 			a.status.Error(name, err)
 			a.log.Error("collecteur en panique, cycle abandonné", "collecteur", name, "err", r, "pile", string(debug.Stack()))
 		}
@@ -412,7 +411,7 @@ func (a *Agent) startListeners(ctx context.Context) {
 	if a.cfg.StatsD.Enabled {
 		s := statsd.New(a.cfg.StatsD.Listen, a.log)
 		if err := s.Start(ctx); err != nil {
-			a.status.Set("statsd", "erreur : "+err.Error())
+			a.status.SetMsg("statsd", i18n.F("erreur : %v", err))
 			a.log.Warn("écoute StatsD impossible", "adresse", a.cfg.StatsD.Listen, "err", err)
 		} else {
 			a.statsd = s
@@ -428,7 +427,7 @@ func (a *Agent) startListeners(ctx context.Context) {
 			err = r.Start(ctx)
 		}
 		if err != nil {
-			a.status.Set("otlp", "erreur : "+err.Error())
+			a.status.SetMsg("otlp", i18n.F("erreur : %v", err))
 			a.log.Warn("relais OTLP impossible", "adresse", a.cfg.OTLP.Listen, "err", err)
 		} else {
 			a.status.Set("otlp", "ok")
@@ -448,7 +447,7 @@ func (a *Agent) metricsCycle(ctx context.Context, now time.Time) {
 		a.status.Set("metrics", "ok")
 		a.status.Clear("metrics")
 	} else {
-		a.status.Set("metrics", fmt.Sprintf("partiel : %d erreur(s)", len(res.Errors)))
+		a.status.SetMsg("metrics", i18n.F("partiel : %d erreur(s)", len(res.Errors)))
 	}
 	series, events := res.Series, res.Events
 
@@ -487,7 +486,7 @@ func (a *Agent) metricsCycle(ctx context.Context, now time.Time) {
 	cs, ce, err := a.checks.Run(ctx, now, a.tags)
 	if err != nil {
 		a.collectorError("checks", err)
-		a.status.Set("checks", "partiel : "+err.Error())
+		a.status.SetMsg("checks", i18n.F("partiel : %v", err))
 	} else {
 		a.status.Set("checks", "ok")
 		a.status.Clear("checks")
@@ -581,7 +580,7 @@ func (a *Agent) processesCycle(_ context.Context, now time.Time) {
 	list, err := a.procs.Collect(now, a.totalMem.Load())
 	if err != nil {
 		a.collectorError("processes", err)
-		a.status.Set("processes", "erreur : "+err.Error())
+		a.status.SetMsg("processes", i18n.F("erreur : %v", err))
 		return
 	}
 	a.status.Set("processes", "ok")
@@ -595,7 +594,7 @@ func (a *Agent) connectionsCycle(ctx context.Context, now time.Time) {
 	list, err := netconn.Collect(ctx, procs.NewNameResolver())
 	if err != nil {
 		a.collectorError("network", err)
-		a.status.Set("network", "erreur : "+err.Error())
+		a.status.SetMsg("network", i18n.F("erreur : %v", err))
 		return
 	}
 	// En conteneur, rattacher une socket à son processus demande de lire /proc/<pid>/fd des
@@ -609,7 +608,7 @@ func (a *Agent) connectionsCycle(ctx context.Context, now time.Time) {
 		}
 	}
 	if os.Getenv("HOST_PROC") != "" && sockets > 0 && named == 0 {
-		a.status.Set("network", "partiel : processus des connexions illisibles (lancer le conteneur avec --cap-add SYS_PTRACE --security-opt apparmor=unconfined)")
+		a.status.SetMsg("network", i18n.F("partiel : processus des connexions illisibles (lancer le conteneur avec --cap-add SYS_PTRACE --security-opt apparmor=unconfined)"))
 	} else {
 		a.status.Set("network", "ok")
 	}
@@ -620,7 +619,7 @@ func (a *Agent) containersCycle(ctx context.Context, now time.Time) {
 	cts, series, err := a.docker.Collect(ctx, now, a.totalMem.Load(), a.tags)
 	if err != nil {
 		a.collectorError("docker", err)
-		a.status.Set("docker", "erreur : "+err.Error())
+		a.status.SetMsg("docker", i18n.F("erreur : %v", err))
 		return
 	}
 	a.status.Set("docker", "ok")
@@ -639,7 +638,7 @@ func (a *Agent) startLogs(ctx context.Context, once bool) <-chan struct{} {
 	if !lc.Enabled {
 		a.status.Set("logs", "disabled")
 		if a.cfg.Syslog.Enabled {
-			a.status.Set("syslog", "erreur : logs.enabled est faux, les lignes reçues n'auraient nulle part où aller")
+			a.status.SetMsg("syslog", i18n.F("erreur : logs.enabled est faux, les lignes reçues n'auraient nulle part où aller"))
 		}
 		close(done)
 		return done
@@ -744,7 +743,7 @@ func ReadStatusFile(dir string) (map[string]any, error) {
 	var v map[string]any
 	err := (&state.Store{Dir: dir}).ReadJSON(StatusFile, &v)
 	if errors.Is(err, os.ErrNotExist) {
-		return nil, fmt.Errorf("%s absent : l'agent n'a jamais tourné en service sur cet hôte", StatusFile)
+		return nil, i18n.Errorf("%s absent : l'agent n'a jamais tourné en service sur cet hôte", StatusFile)
 	}
 	return v, err
 }
@@ -753,12 +752,12 @@ func (a *Agent) writeStatusFile() {
 	a.mu.Lock()
 	st := a.lastStats
 	a.mu.Unlock()
-	snap := a.status.Snapshot()
+	collectors, errs := a.status.Local(i18n.Lang())
 	sf := statusFile{
 		PID: os.Getpid(), Version: a.opt.Version, AgentID: a.agentID, Hostname: a.hostname, URL: a.cfg.URL,
-		Started: a.started, Updated: time.Now(), LastError: st.LastError,
+		Started: a.started, Updated: time.Now(), LastError: st.LastError.In(i18n.Lang()),
 		BufferedCount: st.BufferedCount, BufferedBytes: st.BufferedBytes,
-		Collectors: snap.Collectors, Errors: snap.Errors, ConfigFiles: a.cfg.Files,
+		Collectors: collectors, Errors: errs, ConfigFiles: a.cfg.Files,
 	}
 	us := a.updater.Status()
 	sf.Update = &us

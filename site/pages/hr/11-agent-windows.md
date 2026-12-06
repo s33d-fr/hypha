@@ -26,7 +26,7 @@ Početak retka uključuje TLS 1.2, kojeg PowerShell 5.1 na Windows Serveru 2016 
 
 Skripta preuzima `hypha-agent.exe` u `C:\Program Files\Hypha`, provjerava njegov SHA-256 zbroj, zapisuje `C:\ProgramData\Hypha\hypha.yaml`, zatim instalira i pokreće servis **Hypha Agent** (kratki naziv `HyphaAgent`), automatsko pokretanje, račun LocalSystem, ponovno pokretanje u slučaju pada.
 
-Varijable `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` i `HYPHA_TLS_PIN` (preko `curl.exe`, Windows Server 2019 i noviji) rade kao na [Linuxu](/hr/docs/agent-linux/#install-in-one-command).
+Varijable `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` i `HYPHA_TLS_PIN` (preko `curl.exe`, Windows Server 2019 i noviji) rade kao na [Linuxu](/hr/docs/agent-linux/#install-in-one-command).
 
 ## Provjera
 

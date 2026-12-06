@@ -4,20 +4,85 @@
 package agentlog
 
 import (
+	"context"
 	"io"
 	"log/slog"
 	"os"
 	"sync"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
-// New crée le journal de l'agent.
+// New crée le journal de l'agent, dans la langue d'i18n.Lang() (lue à chaque ligne : le journal d'un
+// service est ouvert avant la lecture de la conf). En français la sortie est celle du handler texte de
+// slog, durées exceptées (« 14 min », pas « 14m0s »).
 func New(w io.Writer, debug bool) *slog.Logger {
 	level := slog.LevelInfo
 	if debug {
 		level = slog.LevelDebug
 	}
-	return slog.New(slog.NewTextHandler(w, &slog.HandlerOptions{Level: level}))
+	return slog.New(&langHandler{inner: slog.NewTextHandler(w, &slog.HandlerOptions{Level: level})})
+}
+
+// langHandler traduit ce qui part dans le journal : le message (constante) et les noms d'attributs par la
+// clé de leur gabarit (cmd/i18n-gabarits les relève), une erreur par FromErr, un i18n.Msg par In, une
+// durée par Duree. Un texte sans traduction reste en français.
+type langHandler struct{ inner slog.Handler }
+
+func (h *langHandler) Enabled(ctx context.Context, l slog.Level) bool { return h.inner.Enabled(ctx, l) }
+
+func (h *langHandler) Handle(ctx context.Context, r slog.Record) error {
+	lang := i18n.Lang()
+	out := slog.NewRecord(r.Time, r.Level, i18n.Lit(r.Message, lang), r.PC)
+	r.Attrs(func(a slog.Attr) bool {
+		out.AddAttrs(trAttr(a, lang))
+		return true
+	})
+	return h.inner.Handle(ctx, out)
+}
+
+// WithAttrs traduit tout de suite, dans la langue du moment.
+func (h *langHandler) WithAttrs(attrs []slog.Attr) slog.Handler {
+	lang := i18n.Lang()
+	tr := make([]slog.Attr, len(attrs))
+	for i, a := range attrs {
+		tr[i] = trAttr(a, lang)
+	}
+	return &langHandler{inner: h.inner.WithAttrs(tr)}
+}
+
+func (h *langHandler) WithGroup(name string) slog.Handler {
+	return &langHandler{inner: h.inner.WithGroup(i18n.Lit(name, i18n.Lang()))}
+}
+
+func trAttr(a slog.Attr, lang string) slog.Attr {
+	a.Key = i18n.Lit(a.Key, lang)
+	a.Value = trValue(a.Value, lang)
+	return a
+}
+
+func trValue(v slog.Value, lang string) slog.Value {
+	v = v.Resolve()
+	switch v.Kind() {
+	case slog.KindDuration:
+		return slog.StringValue(i18n.Duree(v.Duration(), lang))
+	case slog.KindGroup:
+		g := v.Group()
+		tr := make([]slog.Attr, len(g))
+		for i, a := range g {
+			tr[i] = trAttr(a, lang)
+		}
+		return slog.GroupValue(tr...)
+	case slog.KindAny:
+		switch x := v.Any().(type) {
+		case i18n.Msg:
+			return slog.StringValue(x.In(lang))
+		case error:
+			return slog.StringValue(i18n.FromErr(x).In(lang))
+		}
+	}
+	return v
 }
 
 // RotatingFile est un fichier journal à rotation simple : au-delà de max octets,

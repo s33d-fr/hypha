@@ -79,7 +79,7 @@ func (im *Immich) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	}
 	checks = append(checks, im.okCheck(ts, tags, i18n.F("Immich joignable")))
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(errs, " ; ")).String()
 	}
 	return checks, "ok"
 }

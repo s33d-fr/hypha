@@ -168,6 +168,9 @@ function tile(label, value, sub) {
   return h('div', { class: 'tile' }, h('div', { class: 't-label' }, label), h('div', { class: 't-value num', style: { fontSize: 'var(--fs-xl)' } }, value), sub ? h('div', { class: 't-sub' }, sub) : null);
 }
 
+// État d'un collecteur : codes de l'agent traduits, phrases déjà rendues par le serveur.
+function collState(v) { return v === 'disabled' || v === 'absent' ? t('fleet.coll.' + v) : String(v); }
+
 function metaView(host) {
   const agent = host.agent && typeof host.agent === 'object' ? host.agent : {};
   const status = agent.status && typeof agent.status === 'object' ? agent.status : {};
@@ -195,7 +198,7 @@ function metaView(host) {
           [t('host.meta.agent_seen'), fmtDateTime(agent.last_seen)],
         ]),
         Object.keys(collectors).length ? h('div', { class: 'mt-2' }, h('h4', { class: 'mb-2' }, t('host.meta.collectors')),
-          h('div', { class: 'tags' }, Object.entries(collectors).map(([k, v]) => h('span', { class: ['badge', v === 'ok' ? 'ok' : v === 'absent' || v === 'disabled' ? 'muted' : 'warn'] }, k + ' : ' + v)))) : null,
+          h('div', { class: 'tags' }, Object.entries(collectors).map(([k, v]) => h('span', { class: ['badge', v === 'ok' ? 'ok' : v === 'absent' || v === 'disabled' ? 'muted' : 'warn'] }, k + ' : ' + collState(v))))) : null,
         errors.length ? h('div', { class: 'mt-2' }, h('h4', { class: 'mb-2' }, t('host.meta.agent_errors')),
           h('ul', { class: 'list-plain' }, errors.slice(0, 20).map((e) => h('li', { class: 'mono small' }, String(e))))) : null))),
     h('div', { class: 'grid c2 mt-3' },

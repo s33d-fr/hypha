@@ -264,7 +264,7 @@ func (p *PiHole) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	conn := p.okCheck(ts, tags, msg)
 	if len(problems) > 0 {
 		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", msg, i18n.Join(problems, " ; ").Truncate(300))
-		return append(checks, conn), "partiel : " + problems[0].Truncate(200).String()
+		return append(checks, conn), i18n.F("partiel : %s", problems[0].Truncate(200).String()).String()
 	}
 	return append(checks, conn), "ok"
 }

@@ -14,16 +14,16 @@ import (
 	_ "embed"
 	"encoding/base64"
 	"encoding/hex"
-	"errors"
-	"fmt"
 	"strings"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 //go:embed release_pubkey.txt
 var releasePubKey string
 
 // ErrNoPublicKey : binaire construit sans clé publique ; toute mise à jour est refusée.
-var ErrNoPublicKey = errors.New("clé publique de publication absente du binaire : mise à jour refusée")
+var ErrNoPublicKey = i18n.Errorf("clé publique de publication absente du binaire : mise à jour refusée")
 
 // ParsePublicKey lit une clé publique ed25519 écrite en base64 (32 octets).
 func ParsePublicKey(text string) (ed25519.PublicKey, error) {
@@ -33,10 +33,10 @@ func ParsePublicKey(text string) (ed25519.PublicKey, error) {
 	}
 	raw, err := base64.StdEncoding.DecodeString(text)
 	if err != nil {
-		return nil, fmt.Errorf("clé publique illisible (base64 attendu) : %w", err)
+		return nil, i18n.Errorf("clé publique illisible (base64 attendu) : %w", err)
 	}
 	if len(raw) != ed25519.PublicKeySize {
-		return nil, fmt.Errorf("clé publique de %d octets (%d attendus)", len(raw), ed25519.PublicKeySize)
+		return nil, i18n.Errorf("clé publique de %d octets (%d attendus)", len(raw), ed25519.PublicKeySize)
 	}
 	return ed25519.PublicKey(raw), nil
 }
@@ -52,17 +52,17 @@ func VerifySums(pub ed25519.PublicKey, sums, sig []byte) error {
 	}
 	s := strings.TrimSpace(string(sig))
 	if s == "" {
-		return errors.New("signature SHA256SUMS.sig absente")
+		return i18n.Errorf("signature SHA256SUMS.sig absente")
 	}
 	raw, err := base64.StdEncoding.DecodeString(s)
 	if err != nil {
-		return fmt.Errorf("signature illisible (base64 attendu) : %w", err)
+		return i18n.Errorf("signature illisible (base64 attendu) : %w", err)
 	}
 	if len(raw) != ed25519.SignatureSize {
-		return fmt.Errorf("signature de %d octets (%d attendus)", len(raw), ed25519.SignatureSize)
+		return i18n.Errorf("signature de %d octets (%d attendus)", len(raw), ed25519.SignatureSize)
 	}
 	if !ed25519.Verify(pub, sums, raw) {
-		return errors.New("signature de SHA256SUMS fausse : fichiers non publiés par HYPHA ou altérés")
+		return i18n.Errorf("signature de SHA256SUMS fausse : fichiers non publiés par HYPHA ou altérés")
 	}
 	return nil
 }
@@ -78,11 +78,11 @@ func ParseSums(data []byte) (map[string]string, error) {
 		}
 		sum, name, ok := strings.Cut(line, " ")
 		if !ok {
-			return nil, fmt.Errorf("ligne de SHA256SUMS illisible : %q", line)
+			return nil, i18n.Errorf("ligne de SHA256SUMS illisible : %q", line)
 		}
 		name = strings.TrimPrefix(strings.TrimSpace(name), "*")
 		if _, err := hex.DecodeString(sum); err != nil || len(sum) != 64 {
-			return nil, fmt.Errorf("somme illisible pour %q", name)
+			return nil, i18n.Errorf("somme illisible pour %q", name)
 		}
 		out[name] = strings.ToLower(sum)
 	}
@@ -90,7 +90,7 @@ func ParseSums(data []byte) (map[string]string, error) {
 		return nil, err
 	}
 	if len(out) == 0 {
-		return nil, errors.New("SHA256SUMS vide")
+		return nil, i18n.Errorf("SHA256SUMS vide")
 	}
 	return out, nil
 }
@@ -103,7 +103,7 @@ func AssetName(goos, goarch string) (string, error) {
 	case "windows/amd64":
 		return "hypha-agent-windows-amd64.exe", nil
 	}
-	return "", fmt.Errorf("aucun binaire publié pour %s/%s", goos, goarch)
+	return "", i18n.Errorf("aucun binaire publié pour %s/%s", goos, goarch)
 }
 
 // ParseVersionOutput lit la sortie de « hypha-agent version » : « hypha-agent 0.4.0 (…) ».

@@ -31,6 +31,7 @@ Akceptowane zmienne:
 | `HYPHA_URL` | serwer docelowy, domyślnie `https://hypha.s33d.fr`; przy własnym hostingu Twój własny adres |
 | `HYPHA_TAGS` | tagi dodawane do wszystkiego, co wysyła agent: `env:prod,role:web` lub `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | nazwa hosta w HYPHA (domyślnie nazwa systemowa) |
+| `HYPHA_LANG` | Język loga lokalnego i wiersza poleceń agenta (`en`, `de`, `ja`…), ustawiany przy tworzeniu pliku; polecenie wyświetlane w **Ustawienia › Zainstaluj agenta** używa języka interfejsu; domyślnie `fr` |
 | `HYPHA_FORCE_CONF` | `1` nadpisuje `api_key` i `url` w istniejącej konfiguracji |
 | `HYPHA_TLS_PIN` | serwer na własnym hostingu z certyfikatem samopodpisanym lub z wewnętrznego urzędu: odcisk `sha256//…` jego klucza publicznego, widoczny w **Ustawienia › Instalacja agenta**; pobieranie go sprawdza, a konfiguracja go zachowuje (`tls_pin`) |
 

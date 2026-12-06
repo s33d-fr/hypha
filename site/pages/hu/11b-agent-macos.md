@@ -22,7 +22,7 @@ lead: Ugyanaz az ügynök launchd démonként, Apple chipes és Intel processzor
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-A szkript letölti a binárist, ellenőrzi az SHA-256 összegét, megírja a `/etc/hypha/hypha.yaml` fájlt (600-as módban), telepíti a `fr.s33d.hypha-agent` démont a `/Library/LaunchDaemons` mappába, majd elindítja. A `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` és `HYPHA_TLS_PIN` ugyanúgy működik, mint [Linuxon](/hu/docs/agent-linux/).
+A szkript letölti a binárist, ellenőrzi az SHA-256 összegét, megírja a `/etc/hypha/hypha.yaml` fájlt (600-as módban), telepíti a `fr.s33d.hypha-agent` démont a `/Library/LaunchDaemons` mappába, majd elindítja. A `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` és `HYPHA_TLS_PIN` ugyanúgy működik, mint [Linuxon](/hu/docs/agent-linux/).
 
 | Útvonal | Tartalom |
 |---|---|

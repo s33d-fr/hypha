@@ -14,6 +14,7 @@ import (
 	"github.com/shirou/gopsutil/v4/mem"
 	"golang.org/x/sys/unix"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -49,7 +50,7 @@ func readCPU() (cpuTimes, error) {
 		return cpuTimes{}, err
 	}
 	if len(t) == 0 {
-		return cpuTimes{}, fmt.Errorf("aucun compteur processeur")
+		return cpuTimes{}, i18n.Errorf("aucun compteur processeur")
 	}
 	c := t[0]
 	user := c.User + c.Nice
@@ -107,7 +108,7 @@ func (s *System) collectOS(b *model.SeriesBuilder, _ float64, cores int) []error
 	// Pas de « running » : macOS tient l'état par fil d'exécution, celui du processus (p_stat)
 	// vaut SRUN pour presque tous.
 	if procs, err := unix.SysctlKinfoProcSlice("kern.proc.all"); err != nil {
-		errs = append(errs, fmt.Errorf("processus : %w", err))
+		errs = append(errs, i18n.Errorf("processus : %w", err))
 	} else {
 		zombie := 0
 		for i := range procs {

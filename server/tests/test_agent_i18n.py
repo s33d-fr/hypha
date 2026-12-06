@@ -35,7 +35,11 @@ def tables(monkeypatch):
                 "cccccccccccc": "reading {0}: {1}"},
          "ja": {"aaaaaaaaaaaa": "{0}：開いている項目 {1} 件", "bbbbbbbbbbbb": "停止"}}
     monkeypatch.setattr(A, "table", lambda lang: t.get(lang, {}))
-    return t
+    A._catalogue.cache_clear()
+    A.reconnaitre.cache_clear()
+    yield t
+    A._catalogue.cache_clear()
+    A.reconnaitre.cache_clear()
 
 
 FORME = {"k": "aaaaaaaaaaaa", "a": ["box1", {"j": " ; ", "a": [{"k": "bbbbbbbbbbbb"}, "443/tcp"]}]}
@@ -76,11 +80,11 @@ def test_formes_des_lignes_gardees_telles_quelles(tables):
     rows, _ = B.parse_checks(items, B.Window.around(), 1, 2)
     rows[2] = rows[2][:5] + ("secret ****",) + rows[2][6:]        # texte changé à la réception
     got = A.forms_of(items, rows, B.CHECK_COLUMNS, {"message": "message_i18n"}, A.GARDE_CONTROLE)
-    assert got == [(FR, FORME, A.GARDE_CONTROLE)]
+    assert got == [(FR, FORME, A.GARDE_CONTROLE), ("sans forme", None, A.GARDE_CONTROLE)]   # sans forme : à reconnaître
     ev = [{"title": "arrêté", "title_i18n": {"k": "bbbbbbbbbbbb"}, "text": "t", "ts": None}]
     erows, _ = B.parse_events(ev, B.Window.around(), 1, 2)
     assert A.forms_of(ev, erows, B.EVENT_COLUMNS, {"title": "title_i18n", "text": "text_i18n"}, 400) == \
-        [("arrêté", {"k": "bbbbbbbbbbbb"}, 400)]
+        [("arrêté", {"k": "bbbbbbbbbbbb"}, 400), ("t", None, 400)]
 
 
 class _Cur:
@@ -125,7 +129,7 @@ async def _lecture():
     assert conn.sql[0][1][0] == 7
     rows = [{"message": FR}]
     await A.translate(conn, 7, "fr", rows)
-    assert rows[0]["message"] == FR and len(conn.sql) == 1                # français : aucune lecture
+    assert rows[0]["message"] == FR and len(conn.sql) == 2                # français : rendu aussi (durées)
     await A.translate(conn, 7, "ko", rows)
     assert rows[0]["message"] == FR                                       # clé absente en coréen : français
 

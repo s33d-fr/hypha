@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func TestV6Defaults(t *testing.T) {
@@ -84,7 +86,7 @@ func TestV6ConfigAndValidation(t *testing.T) {
 	}
 	// Sans jeton, au-delà du quota de 60 requêtes par heure : avertissement.
 	c, _ = loadV5(t, "integrations:\n  github:\n    repositories: [a/b, a/c, a/d]\n")
-	if !strings.Contains(strings.Join(c.Warnings, "\n"), "requêtes par heure") {
+	if !strings.Contains(strings.Join(i18n.Texts(c.Warnings), "\n"), "requêtes par heure") {
 		t.Errorf("avertissement de quota absent : %v", c.Warnings)
 	}
 }

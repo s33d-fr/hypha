@@ -31,6 +31,7 @@ curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_you
 | `HYPHA_URL` | 대상 서버. 기본값은 `https://hypha.s33d.fr`이고, 자체 호스팅이면 내 주소를 지정해요 |
 | `HYPHA_TAGS` | 에이전트가 보내는 모든 데이터에 붙는 태그: `env:prod,role:web` 또는 `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | HYPHA에서 쓰는 호스트 이름(기본값은 시스템 이름) |
+| `HYPHA_LANG` | 에이전트의 로컬 로그 및 명령줄 언어(`en`, `de`, `ja`…), 파일 생성 시 설정; **설정 › 에이전트 설치**에 표시되는 명령에는 인터페이스의 언어가 적용됨; 기본값은 `fr` |
 | `HYPHA_FORCE_CONF` | `1`이면 기존 설정의 `api_key`와 `url`을 다시 써요 |
 | `HYPHA_TLS_PIN` | 자체 서명 인증서나 사내 인증 기관 인증서를 쓰는 자체 호스팅 서버용: 공개 키의 `sha256//…` 지문이고 **설정 › 에이전트 설치**에 표시돼요. 내려받을 때 이 값을 확인하고, 설정에도 저장돼요(`tls_pin`) |
 

@@ -46,7 +46,7 @@ func (c *cloudConn) collect(_ context.Context, now time.Time, b *model.SeriesBui
 	}
 	if !c.configured {
 		if c.enabled == "true" {
-			return nil, "erreur : " + c.missing
+			return nil, i18n.F("erreur : %s", c.missing).String()
 		}
 		return nil, "absent"
 	}
@@ -55,11 +55,11 @@ func (c *cloudConn) collect(_ context.Context, now time.Time, b *model.SeriesBui
 	s := c.snap
 	c.mu.Unlock()
 	if s.at.IsZero() {
-		return nil, "partiel : premier relevé en cours"
+		return nil, i18n.F("partiel : premier relevé en cours").String()
 	}
 	ts := model.Ms(now)
 	if now.Sub(s.at) > 3*c.interval+time.Minute {
-		return []model.Check{canConnect(c.id, ts, false, i18n.F("aucun relevé depuis %s", now.Sub(s.at).Round(time.Second)), tags())}, "erreur : relevé périmé"
+		return []model.Check{canConnect(c.id, ts, false, i18n.F("aucun relevé depuis %s", now.Sub(s.at).Round(time.Second)), tags())}, i18n.F("erreur : relevé périmé").String()
 	}
 	out := make([]model.Check, 0, len(s.checks))
 	for _, ch := range s.checks {
@@ -70,7 +70,7 @@ func (c *cloudConn) collect(_ context.Context, now time.Time, b *model.SeriesBui
 	}
 	c.pub.publish(now, s.resources, c.id, "ok")
 	if len(s.errs) > 0 {
-		return out, fmt.Sprintf("partiel : %d lecture(s) en échec", len(s.errs))
+		return out, i18n.F("partiel : %d lecture(s) en échec", len(s.errs)).String()
 	}
 	return out, "ok"
 }

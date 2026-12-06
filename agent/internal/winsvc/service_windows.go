@@ -14,6 +14,8 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/svc"
 	"golang.org/x/sys/windows/svc/mgr"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Name est le nom court du service (sc query HyphaAgent) ; DisplayName celui des consoles.
@@ -76,7 +78,7 @@ func (h *handler) Execute(_ []string, req <-chan svc.ChangeRequest, status chan<
 func Install(exe string, args ...string) error {
 	m, err := mgr.Connect()
 	if err != nil {
-		return fmt.Errorf("gestionnaire de services (droits d'administrateur requis) : %w", err)
+		return i18n.Errorf("gestionnaire de services (droits d'administrateur requis) : %w", err)
 	}
 	defer m.Disconnect()
 	if s, err := m.OpenService(Name); err == nil {
@@ -90,7 +92,7 @@ func Install(exe string, args ...string) error {
 		ErrorControl: mgr.ErrorNormal,
 	}, args...)
 	if err != nil {
-		return fmt.Errorf("création du service : %w", err)
+		return i18n.Errorf("création du service : %w", err)
 	}
 	defer s.Close()
 	// Relance après 10 s, puis 30 s, puis 60 s ; compteur remis à zéro après un jour sans échec.
@@ -100,11 +102,11 @@ func Install(exe string, args ...string) error {
 		{Type: mgr.ServiceRestart, Delay: 60 * time.Second},
 	}
 	if err := s.SetRecoveryActions(actions, 86400); err != nil {
-		return fmt.Errorf("relance sur échec : %w", err)
+		return i18n.Errorf("relance sur échec : %w", err)
 	}
 	// Relancer aussi quand l'agent s'arrête seul avec un code d'erreur (pas seulement sur plantage).
 	if err := s.SetRecoveryActionsOnNonCrashFailures(true); err != nil {
-		return fmt.Errorf("relance sur échec : %w", err)
+		return i18n.Errorf("relance sur échec : %w", err)
 	}
 	return nil
 }
@@ -134,7 +136,7 @@ func Start() error {
 	defer m.Disconnect()
 	s, err := m.OpenService(Name)
 	if err != nil {
-		return fmt.Errorf("service %s absent : lancer d'abord « hypha-agent install »", Name)
+		return i18n.Errorf("service %s absent : lancer d'abord « hypha-agent install »", Name)
 	}
 	defer s.Close()
 	if st, err := s.Query(); err == nil && st.State == svc.Running {
@@ -180,7 +182,7 @@ func waitState(s *mgr.Service, want svc.State, timeout time.Duration) error {
 		}
 		time.Sleep(300 * time.Millisecond)
 	}
-	return fmt.Errorf("le service n'a pas atteint l'état attendu en %s", timeout)
+	return i18n.Errorf("le service n'a pas atteint l'état attendu en %s", timeout)
 }
 
 // RestartWhenStopped attend l'arrêt du service (timeout au plus) puis le démarre : relance

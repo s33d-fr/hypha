@@ -13,7 +13,7 @@ import uuid
 
 from fastapi import APIRouter, Body, Depends, Request
 
-from .. import audit
+from .. import agent_i18n, audit, catalogue_i18n
 from ..auth.principal import Principal, admin_session, viewer
 from ..db import fetch_all, fetch_one
 from ..errors import bad_request, not_found
@@ -42,13 +42,17 @@ FLEET_SQL = """
 
 
 @router.get("/fleet")
-async def fleet(p: Principal = Depends(viewer)):
+async def fleet(request: Request, p: Principal = Depends(viewer)):
     async with rt().db.reader() as conn:
         rows = await fetch_all(conn, FLEET_SQL, (HOST_DOWN_S, p.org_id))
+    lang = catalogue_i18n.norm(catalogue_i18n.from_request(request)) or "fr"
     for r in rows:
-        r["collectors"] = r["collectors"] or {}
+        st = agent_i18n.etat_agent({"collectors": r["collectors"] or {}, "errors": r.get("errors")}, lang)
+        r["collectors"], r["errors"] = st["collectors"], st["errors"]
         r["capabilities"] = r["capabilities"] or {}
         r["update_status"] = r["update_status"] or {}
+        if r["update_status"].get("error"):
+            r["update_status"]["error"] = agent_i18n.texte(r["update_status"]["error"], lang)
     return ok(rows)
 
 

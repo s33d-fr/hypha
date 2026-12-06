@@ -31,6 +31,7 @@ Variabile acceptate:
 | `HYPHA_URL` | serverul țintă, implicit `https://hypha.s33d.fr`; adresa ta, dacă îl găzduiești singur |
 | `HYPHA_TAGS` | etichete adăugate la tot ce trimite agentul: `env:prod,role:web` sau `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | numele gazdei în HYPHA (implicit numele sistemului) |
+| `HYPHA_LANG` | limba jurnalului local și a liniei de comandă a agentului (`en`, `de`, `ja`…), setată la crearea fișierului; comanda afișată în **Setări › Instalare agent** folosește limba interfeței; `fr` în mod prestabilit |
 | `HYPHA_FORCE_CONF` | `1` rescrie `api_key` și `url` într-o configurație existentă |
 | `HYPHA_TLS_PIN` | server autogăzduit cu certificat autosemnat sau emis de o autoritate internă: amprenta `sha256//…` a cheii sale publice, afișată în **Setări › Instalează agentul**; descărcările o verifică, iar configurația o păstrează (`tls_pin`) |
 

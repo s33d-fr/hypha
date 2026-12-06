@@ -354,7 +354,7 @@ func (s *System) excludedIface(name string) bool {
 	return false
 }
 
-var errUsageTimeout = fmt.Errorf("statfs sans réponse en 2 s (montage figé ?)")
+var errUsageTimeout = i18n.Errorf("statfs sans réponse en 2 s (montage figé ?)")
 
 // usageWithTimeout borne l'appel statfs, qui peut rester bloqué sur un montage NFS mort.
 func usageWithTimeout(path string, d time.Duration) (*disk.UsageStat, error) {

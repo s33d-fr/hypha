@@ -26,7 +26,7 @@ lead: 一个名为“Hypha Agent”的 Windows 服务，读取性能计数器、
 
 脚本会把 `hypha-agent.exe` 下载到 `C:\Program Files\Hypha`，校验其 SHA-256 值，写入 `C:\ProgramData\Hypha\hypha.yaml`，然后安装并启动 **Hypha Agent** 服务（短名称 `HyphaAgent`），自动启动，使用 LocalSystem 账户，失败时自动重启。
 
-变量 `HYPHA_URL`、`HYPHA_TAGS`、`HYPHA_HOSTNAME`、`HYPHA_FORCE_CONF` 和 `HYPHA_TLS_PIN`（通过 `curl.exe`，Windows Server 2019 及更高版本）的用法与 [Linux](/zh/docs/agent-linux/#install-in-one-command) 相同。
+变量 `HYPHA_URL`、`HYPHA_TAGS`、`HYPHA_HOSTNAME`、`HYPHA_LANG`、`HYPHA_FORCE_CONF` 和 `HYPHA_TLS_PIN`（通过 `curl.exe`，Windows Server 2019 及更高版本）的用法与 [Linux](/zh/docs/agent-linux/#install-in-one-command) 相同。
 
 ## 检查
 

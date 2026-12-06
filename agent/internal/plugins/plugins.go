@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"fmt"
 	"log/slog"
 	"math/rand/v2"
 	"os"
@@ -284,7 +283,7 @@ func (c *Check) Measure(r Result, now time.Time) ([]model.Series, model.Check) {
 func (c *Check) once(ctx context.Context, now time.Time) {
 	defer func() {
 		if r := recover(); r != nil {
-			c.setState(fmt.Sprintf("erreur : panique : %v", r))
+			c.setState(i18n.F("erreur : panique : %v", r).String())
 		}
 	}()
 	select {
@@ -300,7 +299,7 @@ func (c *Check) once(ctx context.Context, now time.Time) {
 	series, check := c.Measure(r, now)
 	switch {
 	case r.Err != "":
-		c.setState("erreur : " + r.Err)
+		c.setState(i18n.F("erreur : %s", r.Err).String())
 	default:
 		c.setState("ok")
 	}
@@ -331,7 +330,7 @@ func (m *Manager) Run(ctx context.Context) {
 	var wg sync.WaitGroup
 	for _, c := range m.list {
 		if !c.deny.IsZero() {
-			c.setState("erreur : " + c.deny.String())
+			c.setState(i18n.F("erreur : %s", c.deny.String()).String())
 			if c.o.Log != nil {
 				c.o.Log.Warn("greffon refusé", "greffon", c.cfg.Name, "motif", c.deny.String())
 			}

@@ -18,6 +18,7 @@ import (
 	"golang.org/x/sys/windows"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/state"
 )
 
@@ -150,7 +151,7 @@ func (e *Eventlog) Run(ctx context.Context) {
 			}
 		}
 		if len(errs) > 0 {
-			e.setStat("erreur : " + strings.Join(errs, " ; "))
+			e.setStat(i18n.F("erreur : %s", strings.Join(errs, " ; ")).String())
 		} else {
 			e.setStat("ok")
 		}
@@ -342,7 +343,7 @@ func evtRender(ev uintptr) (string, error) {
 		return "", fmt.Errorf("EvtRender : %w", callErr)
 	}
 	if used == 0 {
-		return "", errors.New("EvtRender : rendu vide")
+		return "", i18n.Errorf("EvtRender : rendu vide")
 	}
 	buf := make([]uint16, used/2+1)
 	ok, _, callErr = procEvtRender.Call(0, ev, evtRenderEventXML, uintptr(len(buf)*2), uintptr(unsafe.Pointer(&buf[0])), uintptr(unsafe.Pointer(&used)), uintptr(unsafe.Pointer(&props)))
@@ -360,7 +361,7 @@ func evtFormatXML(pub windows.Handle, ev uintptr) (string, error) {
 		return "", callErr
 	}
 	if used == 0 {
-		return "", errors.New("EvtFormatMessage : rendu vide")
+		return "", i18n.Errorf("EvtFormatMessage : rendu vide")
 	}
 	buf := make([]uint16, used+1)
 	ok, _, callErr = procEvtFormatMessage.Call(uintptr(pub), ev, 0, 0, 0, evtFormatMessageXML, uintptr(len(buf)), uintptr(unsafe.Pointer(&buf[0])), uintptr(unsafe.Pointer(&used)))

@@ -13,6 +13,7 @@ import (
 
 	"s33d.fr/hypha/agent/internal/config"
 	"s33d.fr/hypha/agent/internal/exposure"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/integrations"
 )
 
@@ -28,20 +29,20 @@ func cmdExposition(args []string) int {
 	}
 	files, err := exposure.List(dir)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "lecture de %s : %v\n", dir, err)
+		say(os.Stderr, i18n.F("lecture de %s : %v", dir, err))
 		return 1
 	}
 	switch sub {
 	case "liste", "list":
 		if len(files) == 0 {
-			fmt.Printf("aucune portée suivie dans %s (l'agent n'a encore fait aucun relevé)\n", dir)
+			say(os.Stdout, i18n.F("aucune portée suivie dans %s (l'agent n'a encore fait aucun relevé)", dir))
 			return 0
 		}
 		for _, f := range files {
 			pending := f.Pending()
-			fmt.Printf("%s : %d élément(s) ouvert(s), %d hors de la référence (relevé du %s, référence du %s)\n", f.Scope,
+			say(os.Stdout, i18n.F("%s : %d élément(s) ouvert(s), %d hors de la référence (relevé du %s, référence du %s)", f.Scope,
 				len(f.Observed), len(pending), time.Unix(f.ObservedAt, 0).Format("02/01/2006 15:04"),
-				time.Unix(f.AcceptedAt, 0).Format("02/01/2006 15:04"))
+				time.Unix(f.AcceptedAt, 0).Format("02/01/2006 15:04")))
 			for _, k := range sortedKeys(f.Observed) {
 				mark := "  "
 				if _, ok := f.Accepted[k]; !ok {
@@ -50,7 +51,7 @@ func cmdExposition(args []string) int {
 				fmt.Printf("  %s%s\n", mark, f.Observed[k].Label)
 			}
 		}
-		fmt.Println("« + » : hors de la référence acceptée ; « hypha-agent exposition accepter <portée> » l'accepte.")
+		say(os.Stdout, i18n.F("« + » : hors de la référence acceptée ; « hypha-agent exposition accepter <portée> » l'accepte."))
 		return 0
 	case "accepter", "accept":
 		scopes := args
@@ -60,29 +61,29 @@ func cmdExposition(args []string) int {
 			}
 		}
 		if len(scopes) == 0 {
-			fmt.Fprintln(os.Stderr, "aucune portée à accepter")
+			say(os.Stderr, i18n.F("aucune portée à accepter"))
 			return 1
 		}
 		code := 0
 		for _, s := range scopes {
 			acc, err := exposure.Accept(dir, s, time.Now())
 			if err != nil {
-				fmt.Fprintf(os.Stderr, "%s : %v\n", s, err)
+				say(os.Stderr, i18n.F("%s : %v", s, err))
 				code = 1
 				continue
 			}
 			if len(acc) == 0 {
-				fmt.Printf("%s : rien de nouveau, référence reposée sur le dernier relevé\n", s)
+				say(os.Stdout, i18n.F("%s : rien de nouveau, référence reposée sur le dernier relevé", s))
 				continue
 			}
-			fmt.Printf("%s : accepté(s) :\n", s)
+			say(os.Stdout, i18n.F("%s : accepté(s) :", s))
 			for _, it := range acc {
 				fmt.Printf("  %s\n", it.Label)
 			}
 		}
 		return code
 	default:
-		fmt.Fprintf(os.Stderr, "exposition : sous-commande inconnue %q (liste, accepter)\n", sub)
+		say(os.Stderr, i18n.F("exposition : sous-commande inconnue %q (liste, accepter)", sub))
 		return 2
 	}
 }
@@ -104,14 +105,14 @@ func sortedKeys(m map[string]exposure.Item) []string {
 // demande un jeton d'application à la Freebox (validation sur la box) et l'écrit dans F (600).
 func cmdFreeboxAuthorize(args []string) int {
 	fs := flag.NewFlagSet("freebox-autoriser", flag.ContinueOnError)
-	rawURL := fs.String("url", "https://mafreebox.freebox.fr", "adresse de la Freebox sur le réseau local")
-	appID := fs.String("app-id", "fr.s33d.hypha", "identifiant de l'application demandée")
-	out := fs.String("sortie", filepath.Join(filepath.Dir(config.DefaultPath()), "freebox.token"), "fichier du jeton (600)")
+	rawURL := fs.String("url", "https://mafreebox.freebox.fr", txt(i18n.F("adresse de la Freebox sur le réseau local")))
+	appID := fs.String("app-id", "fr.s33d.hypha", txt(i18n.F("identifiant de l'application demandée")))
+	out := fs.String("sortie", filepath.Join(filepath.Dir(config.DefaultPath()), "freebox.token"), txt(i18n.F("fichier du jeton (600)")))
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
 	if _, err := os.Stat(*out); err == nil {
-		fmt.Fprintf(os.Stderr, "%s existe déjà : supprimez-le d'abord (un jeton en place sert peut-être à l'agent)\n", *out)
+		say(os.Stderr, i18n.F("%s existe déjà : supprimez-le d'abord (un jeton en place sert peut-être à l'agent)", *out))
 		return 1
 	}
 	host, _ := os.Hostname()
@@ -119,19 +120,21 @@ func cmdFreeboxAuthorize(args []string) int {
 	defer stop()
 	data, pin, err := integrations.FreeboxAuthorize(ctx, strings.TrimSpace(*rawURL), *appID, "HYPHA sur "+host, version, os.Stdout)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "autorisation : %v\n", err)
+		say(os.Stderr, i18n.F("autorisation : %v", err))
 		return 1
 	}
 	if err := writeSecretFile(*out, data); err != nil {
-		fmt.Fprintf(os.Stderr, "écriture de %s : %v\n", *out, err)
+		say(os.Stderr, i18n.F("écriture de %s : %v", *out, err))
 		return 1
 	}
-	fmt.Printf("Jeton écrit dans %s. À déclarer dans la conf :\n\nintegrations:\n  boxes:\n    - name: freebox\n      type: freebox\n"+
-		"      url: %s\n      app_token_file: %s\n", *out, strings.TrimRight(*rawURL, "/"), *out)
+	say(os.Stdout, i18n.F("Jeton écrit dans %s. À déclarer dans la conf :", *out))
+	fmt.Printf("\nintegrations:\n  boxes:\n    - name: freebox\n      type: freebox\n      url: %s\n      app_token_file: %s\n",
+		strings.TrimRight(*rawURL, "/"), *out)
 	if pin != "" {
-		fmt.Printf("      tls_pin: %s   # facultatif : sinon retenu au premier relevé\n", pin)
+		fmt.Printf("      tls_pin: %s   # %s\n", pin, txt(i18n.F("facultatif : sinon retenu au premier relevé")))
 	}
-	fmt.Println("\nDans Freebox OS (Paramètres › Gestion des accès › Applications), l'application doit garder le droit « Modification des réglages de la Freebox » coupé : la lecture suffit.")
+	fmt.Println()
+	say(os.Stdout, i18n.F("Dans Freebox OS (Paramètres › Gestion des accès › Applications), l'application doit garder le droit « Modification des réglages de la Freebox » coupé : la lecture suffit."))
 	return 0
 }
 

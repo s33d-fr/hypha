@@ -26,7 +26,7 @@ Satırın başı, PowerShell 5.1'in Windows Server 2016 ve 2019'da varsayılan o
 
 Betik `hypha-agent.exe` dosyasını `C:\Program Files\Hypha` klasörüne indirir, SHA-256 toplamını denetler, `C:\ProgramData\Hypha\hypha.yaml` dosyasını yazar, ardından **Hypha Agent** hizmetini (kısa adı `HyphaAgent`) kurar ve başlatır: otomatik başlatma, LocalSystem hesabı, arıza durumunda yeniden başlatma.
 
-`HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` ve `HYPHA_TLS_PIN` değişkenleri (`curl.exe` üzerinden, Windows Server 2019 ve üstü) [Linux](/tr/docs/agent-linux/#install-in-one-command)'taki gibi çalışır.
+`HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` ve `HYPHA_TLS_PIN` değişkenleri (`curl.exe` üzerinden, Windows Server 2019 ve üstü) [Linux](/tr/docs/agent-linux/#install-in-one-command)'taki gibi çalışır.
 
 ## Denetleme
 

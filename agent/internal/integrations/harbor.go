@@ -134,7 +134,7 @@ func (h *Harbor) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	}
 	checks = append(checks, h.okCheck(ts, tags, msg))
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(errs, " ; ")).String()
 	}
 	return checks, "ok"
 }

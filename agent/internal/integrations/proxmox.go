@@ -186,7 +186,7 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if silent, st := p.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{canConnect("proxmox", ts, false, i18n.FromErr(err).Truncate(300), tags())}, "erreur : " + err.Error()
+		return []model.Check{canConnect("proxmox", ts, false, i18n.FromErr(err).Truncate(300), tags())}, i18n.F("erreur : %v", err).String()
 	}
 	p.det.ok()
 	cluster, quorate, hasCluster := "", 0.0, false
@@ -355,7 +355,7 @@ func (p *Proxmox) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		firstNonEmpty(p.version, "?"), nodes, guests, running), tags(base...))
 	if len(problems) > 0 {
 		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.Message, i18n.Join(problems, " ; ").Truncate(300))
-		return append(checks, conn), "partiel : " + problems[0].Truncate(200).String()
+		return append(checks, conn), i18n.F("partiel : %s", problems[0].Truncate(200).String()).String()
 	}
 	return append(checks, conn), "ok"
 }

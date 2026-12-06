@@ -258,13 +258,13 @@ func (f File) Pending() []Item {
 // Accept pose le dernier relevé d'une portée comme référence ; rend ce qui vient d'être accepté.
 func Accept(dir, scope string, now time.Time) ([]Item, error) {
 	if !scopeRe.MatchString(scope) {
-		return nil, fmt.Errorf("portée invalide %q", scope)
+		return nil, i18n.Errorf("portée invalide %q", scope)
 	}
 	st := &state.Store{Dir: dir}
 	var f File
 	if err := st.ReadJSON(FileName(scope), &f); err != nil {
 		if errors.Is(err, fs.ErrNotExist) {
-			return nil, fmt.Errorf("portée %q inconnue (aucun relevé dans %s)", scope, dir)
+			return nil, i18n.Errorf("portée %q inconnue (aucun relevé dans %s)", scope, dir)
 		}
 		return nil, err
 	}

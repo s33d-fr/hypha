@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Salt okunur: güncellemeyi bir yönetici başlatır.',
   'fleet.update': 'Güncelleme',
   'fleet.upd.idle': 'güncel',
+  'fleet.coll.disabled': 'devre dışı',
+  'fleet.coll.absent': 'yok',
   'fleet.upd.queued': 'istendi',
   'fleet.upd.downloading': 'indiriliyor',
   'fleet.upd.verifying': 'imza doğrulanıyor',

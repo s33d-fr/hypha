@@ -101,7 +101,7 @@ func stateMsg(s uint32) i18n.Msg {
 func (w *winWatcher) collect(ctx context.Context, now time.Time, tags model.TagFunc) ([]model.Check, []model.Event, error) {
 	m, err := mgr.Connect()
 	if err != nil {
-		return nil, nil, fmt.Errorf("gestionnaire de services : %w", err)
+		return nil, nil, i18n.Errorf("gestionnaire de services : %w", err)
 	}
 	defer m.Disconnect()
 	all, err := enumServices(m.Handle)

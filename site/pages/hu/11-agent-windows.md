@@ -26,7 +26,7 @@ A sor eleje bekapcsolja a TLS 1.2-t, amely a PowerShell 5.1-ből alapértelmezé
 
 A szkript letölti a `hypha-agent.exe` fájlt a `C:\Program Files\Hypha` mappába, ellenőrzi az SHA-256 összegét, megírja a `C:\ProgramData\Hypha\hypha.yaml` fájlt, majd telepíti és elindítja a **Hypha Agent** szolgáltatást (rövid neve `HyphaAgent`), automatikus indítással, LocalSystem fiókkal, hiba esetén újraindítva.
 
-A `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` és `HYPHA_TLS_PIN` változók (a `curl.exe` segítségével, Windows Server 2019-től) ugyanúgy működnek, mint [Linuxon](/hu/docs/agent-linux/#install-in-one-command).
+A `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` és `HYPHA_TLS_PIN` változók (a `curl.exe` segítségével, Windows Server 2019-től) ugyanúgy működnek, mint [Linuxon](/hu/docs/agent-linux/#install-in-one-command).
 
 ## Ellenőrzés
 

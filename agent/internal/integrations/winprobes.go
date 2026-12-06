@@ -139,7 +139,7 @@ func (p *perfSet) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 			p.close() // requête PDH rouverte au prochain relevé
 		}
 		return []model.Check{{TS: ts, Name: "perf_counters.can_collect", Status: model.CheckCrit,
-			Message: i18n.F("compteurs illisibles : %s", err).Truncate(300), Tags: t()}}, "erreur : " + err.Error()
+			Message: i18n.F("compteurs illisibles : %s", err).Truncate(300), Tags: t()}}, i18n.F("erreur : %v", err).String()
 	}
 	sb.Gauge("perf_counters.duration", "millisecond", float64(time.Since(start).Milliseconds()))
 	kept, dropped := 0, 0
@@ -178,7 +178,7 @@ func (p *perfSet) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 	}
 	state := "ok"
 	if st != model.CheckOK {
-		state = "partiel : " + msg.String()
+		state = i18n.F("partiel : %s", msg.String()).String()
 	}
 	return []model.Check{{TS: ts, Name: "perf_counters.can_collect", Status: st, Message: msg.Truncate(300), Tags: t()}}, state
 }
@@ -283,7 +283,7 @@ func (w *wmiSet) collect(_ context.Context, now time.Time, b *model.SeriesBuilde
 	})
 	if err != nil {
 		return []model.Check{{TS: ts, Name: "wmi.can_query", Status: model.CheckCrit,
-			Message: i18n.F("requête « %s » en échec : %s", q, err).Truncate(300), Tags: t()}}, "erreur : " + err.Error()
+			Message: i18n.F("requête « %s » en échec : %s", q, err).Truncate(300), Tags: t()}}, i18n.F("erreur : %v", err).String()
 	}
 	sb.Gauge("wmi.duration", "millisecond", float64(time.Since(start).Milliseconds()))
 	sb.Gauge("wmi.rows", "count", float64(len(rows)))
@@ -332,7 +332,7 @@ func (w *wmiSet) collect(_ context.Context, now time.Time, b *model.SeriesBuilde
 	}
 	state := "ok"
 	if st != model.CheckOK {
-		state = "partiel : " + msg.String()
+		state = i18n.F("partiel : %s", msg.String()).String()
 	}
 	return []model.Check{{TS: ts, Name: "wmi.can_query", Status: st, Message: msg.Truncate(300), Tags: t()}}, state
 }

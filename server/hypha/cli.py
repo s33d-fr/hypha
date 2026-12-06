@@ -144,6 +144,44 @@ def _facturation(args) -> None:
     asyncio.run(run())
 
 
+_RATTRAPAGE = (  # (table, colonne, filtre, garde en jours)
+    ("events", "title", "source = 'agent'", "GARDE_EVENEMENT"),
+    ("events", "text", "source = 'agent'", "GARDE_EVENEMENT"),
+    ("synthetic_results", "error", "true", "GARDE_SYNTHETIQUE"),
+    ("check_runs", "message", "ts > now() - interval '2 days'", "GARDE_CONTROLE"),
+)
+
+
+def _textes_rattrapage(args) -> None:
+    """Formes traduisibles des textes stockés sans forme (lignes d'avant la 0.18.0, erreurs des sondes du
+    serveur, sorties de greffons), reconnues d'après les gabarits ; --essai compte sans rien écrire."""
+    from . import agent_i18n as A
+
+    async def go(conn):
+        total = {}
+        for table, col, filtre, garde in _RATTRAPAGE:
+            cur = await conn.execute(f"""
+                SELECT DISTINCT x.org_id, x.{col} AS t FROM {table} x
+                 WHERE {filtre} AND coalesce(x.{col}, '') <> ''
+                   AND NOT EXISTS (SELECT 1 FROM textes_i18n ti WHERE ti.org_id = x.org_id AND ti.h = md5(x.{col})::uuid)""")
+            rows = await cur.fetchall()
+            par_org, vus = {}, 0
+            for r in rows:
+                if A.reconnaitre(r["t"]) is not None:
+                    vus += 1
+                    par_org.setdefault(r["org_id"], []).append((r["t"], None, getattr(A, garde)))
+            ecrits = 0
+            if not args.essai:
+                for org, items in par_org.items():
+                    for i in range(0, len(items), 500):
+                        ecrits += await A.remember(conn, org, items[i:i + 500])
+            total[f"{table}.{col}"] = (len(rows), vus, ecrits)
+            print(f"{table}.{col} : {len(rows)} textes sans forme, {vus} reconnus, {ecrits} formes écrites", flush=True)
+        return total
+
+    asyncio.run(_with_conn(go))
+
+
 def _vapid(args) -> None:
     """Nouvelle clé VAPID (notifications push) : la ligne à poser dans le .env, sur la sortie standard."""
     from .push.webpush import generate_vapid
@@ -181,6 +219,9 @@ def main(argv=None) -> None:
     p.add_argument("--email")
     p.add_argument("--name")
     p.set_defaults(fn=_create_user)
+    p = sub.add_parser("textes-rattrapage", help="formes traduisibles des textes stockés sans forme (une fois)")
+    p.add_argument("--essai", action="store_true", help="compter sans rien écrire")
+    p.set_defaults(fn=_textes_rattrapage)
     p = sub.add_parser("vapid-key", help="génère la clé des notifications push (ligne HYPHA_VAPID_PRIVATE_KEY du .env)")
     p.set_defaults(fn=_vapid)
     args = parser.parse_args(argv)

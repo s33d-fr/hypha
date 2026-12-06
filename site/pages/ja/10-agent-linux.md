@@ -31,6 +31,7 @@ curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_you
 | `HYPHA_URL` | 送信先のサーバー。既定は `https://hypha.s33d.fr` で、セルフホストの場合は自分のアドレスを指定します |
 | `HYPHA_TAGS` | エージェントが送信するすべてに付けるタグ：`env:prod,role:web` または `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | HYPHA でのホスト名（既定ではシステムの名前） |
+| `HYPHA_LANG` | エージェントのローカルログおよびコマンドラインの言語(`en`、`de`、`ja`…)。ファイル作成時に設定されます。**設定 › エージェントのインストール**に表示されるコマンドにはインターフェースの言語が使用されます。デフォルトは `fr` |
 | `HYPHA_FORCE_CONF` | `1` を指定すると、既存の設定の `api_key` と `url` を書き換えます |
 | `HYPHA_TLS_PIN` | 自己署名証明書や社内認証局の証明書を使うセルフホストのサーバー向け：公開鍵の `sha256//…` フィンガープリントで、**設定 › エージェントのインストール**に表示されます。ダウンロード時に検証し、設定にも保存されます（`tls_pin`） |
 

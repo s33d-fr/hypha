@@ -22,7 +22,7 @@ lead: 同一个 Agent，以 launchd 守护进程运行，适用于搭载 Apple �
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-脚本会下载二进制文件，校验其 SHA-256 值，写入 `/etc/hypha/hypha.yaml`（权限 600），将 `fr.s33d.hypha-agent` 守护进程安装到 `/Library/LaunchDaemons`，然后启动它。`HYPHA_URL`、`HYPHA_TAGS`、`HYPHA_HOSTNAME`、`HYPHA_FORCE_CONF` 和 `HYPHA_TLS_PIN` 的用法与 [Linux](/zh/docs/agent-linux/) 相同。
+脚本会下载二进制文件，校验其 SHA-256 值，写入 `/etc/hypha/hypha.yaml`（权限 600），将 `fr.s33d.hypha-agent` 守护进程安装到 `/Library/LaunchDaemons`，然后启动它。`HYPHA_URL`、`HYPHA_TAGS`、`HYPHA_HOSTNAME`、`HYPHA_LANG`、`HYPHA_FORCE_CONF` 和 `HYPHA_TLS_PIN` 的用法与 [Linux](/zh/docs/agent-linux/) 相同。
 
 | 路径 | 内容 |
 |---|---|

@@ -6,6 +6,8 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Vague 8 des intégrations : réseau, stockage et sauvegardes auto-hébergés. Pi-hole (API v6),
@@ -175,8 +177,8 @@ func defaultsV8(c *Config) {
 func (c *Config) normalizeV8() {
 	in := &c.Integrations.IntegrationsV8
 	d := func() IntegrationsV8 { return Default().Integrations.IntegrationsV8 }
-	warn := func(s string) { c.Warnings = append(c.Warnings, s) }
-	fail := func(s string) { c.instErrs = append(c.instErrs, s) }
+	warn := func(m i18n.Msg) { c.Warnings = append(c.Warnings, m) }
+	fail := func(m i18n.Msg) { c.instErrs = append(c.instErrs, m) }
 	x := &in.V8Extra
 	x.PiHole = decodeInstances("pihole", in.PiHole.Raw, func() PiHoleConfig { v := d().PiHole; v.Enabled = "true"; return v },
 		func(v *PiHoleConfig) *Multi { return &v.Multi }, warn, fail)

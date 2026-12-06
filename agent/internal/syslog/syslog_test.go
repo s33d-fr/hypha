@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/logs"
 	"s33d.fr/hypha/agent/internal/model"
 )
@@ -213,7 +214,7 @@ func TestSyslogValidation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	errs := strings.Join(c.Validate(true), "\n")
+	errs := strings.Join(i18n.Texts(c.Validate(true)), "\n")
 	for _, want := range []string{"port 80 est interdit", "parser \"Fortinet!\" invalide", "match \"x[\""} {
 		if !strings.Contains(errs, want) {
 			t.Errorf("%q absent de :\n%s", want, errs)

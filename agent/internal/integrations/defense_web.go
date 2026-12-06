@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"context"
 	_ "embed"
-	"fmt"
 	"io"
 	"net"
 	"net/url"
@@ -144,7 +143,7 @@ func (w *webWatch) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := w.det.failed("aucun journal d'accès trouvé"); silent {
 			return nil, st
 		}
-		return nil, "erreur : aucun journal d'accès trouvé (" + strings.Join(w.cfg.AccessLogs, ", ") + ")"
+		return nil, i18n.F("erreur : aucun journal d'accès trouvé (%s)", strings.Join(w.cfg.AccessLogs, ", ")).String()
 	}
 	w.det.ok()
 	cnt := webCounts{kinds: map[string]float64{}}
@@ -236,7 +235,7 @@ func (w *webWatch) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 	}
 	state := "ok"
 	if cnt.skipped > 0 {
-		state = fmt.Sprintf("partiel : %d octets sautés (max_read_mb atteint)", cnt.skipped)
+		state = i18n.F("partiel : %d octets sautés (max_read_mb atteint)", cnt.skipped).String()
 	}
 	return []model.Check{c}, state
 }

@@ -2,7 +2,6 @@ package integrations
 
 import (
 	"context"
-	"fmt"
 	"io"
 	"net/http"
 	"strconv"
@@ -92,20 +91,20 @@ func (n *Nginx) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, n.cfg.URL, nil)
 	if err != nil {
-		return nil, "erreur : " + err.Error()
+		return nil, i18n.F("erreur : %v", err).String()
 	}
 	resp, err := n.client.Do(req)
 	if err != nil {
-		return nil, "erreur : " + err.Error()
+		return nil, i18n.F("erreur : %v", err).String()
 	}
 	body, _ := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
 	resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Sprintf("erreur : %s : HTTP %d", n.cfg.URL, resp.StatusCode)
+		return nil, i18n.F("erreur : %s : HTTP %d", n.cfg.URL, resp.StatusCode).String()
 	}
 	s, err := parseStubStatus(string(body))
 	if err != nil {
-		return nil, "erreur : " + err.Error()
+		return nil, i18n.F("erreur : %v", err).String()
 	}
 	nginxSeries(b, s, n.prevReq, n.havePrev, now.Sub(n.prevAt).Seconds())
 	n.prevReq, n.prevAt, n.havePrev = s.requests, now, true

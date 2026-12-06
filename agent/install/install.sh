@@ -13,18 +13,22 @@
 #   HYPHA_URL         serveur (défaut https://hypha.s33d.fr ; auto-hébergé : son adresse)
 #   HYPHA_TAGS        étiquettes, « env:prod,role:web » ou JSON {"env":"prod"}
 #   HYPHA_HOSTNAME    nom de l'hôte dans HYPHA (défaut : nom système)
+#   HYPHA_LANG        langue du journal local et de la ligne de commande de l'agent, parmi
+#                     fr en de es it pt pl el ar zh nl sv nb cs hu ro sk hr sl tr ja ko
+#                     (défaut fr ; jamais déduite de la langue du système)
 #   HYPHA_FORCE_CONF  1 = réécrire api_key et url d'une conf existante (rien d'autre)
 #   HYPHA_TLS_PIN     serveur auto-hébergé à certificat autosigné ou d'autorité interne :
 #                     empreinte « sha256//… » de sa clé publique (Réglages › Installer l'agent).
 #                     Les téléchargements la vérifient (curl --pinnedpubkey), la conf la garde
 #                     (tls_pin) : la clé du serveur est vérifiée à chaque connexion de l'agent.
-# HYPHA_TAGS et HYPHA_HOSTNAME ne sont écrits qu'à la création de la conf : une conf
+# HYPHA_TAGS, HYPHA_HOSTNAME et HYPHA_LANG ne sont écrits qu'à la création de la conf : une conf
 # existante n'est jamais réécrite, sauf api_key et url avec HYPHA_FORCE_CONF=1.
 set -euo pipefail
 
 URL="${HYPHA_URL:-https://hypha.s33d.fr}"
 URL="${URL%/}"
 PIN="${HYPHA_TLS_PIN:-}"
+LANG_AGENT="${HYPHA_LANG:-}"
 BIN=/usr/bin/hypha-agent
 CONF_DIR=/etc/hypha
 CONF="$CONF_DIR/hypha.yaml"
@@ -34,6 +38,11 @@ SERVICE=hypha-agent.service
 
 die() { echo "hypha-agent : ERREUR : $*" >&2; echo "hypha-agent : échec de l'installation : $*"; exit 1; }
 info() { echo "hypha-agent : $*"; }
+
+case "$LANG_AGENT" in
+    "" | fr | en | de | es | it | pt | pl | el | ar | zh | nl | sv | nb | cs | hu | ro | sk | hr | sl | tr | ja | ko) ;;
+    *) die "HYPHA_LANG : « $LANG_AGENT » hors de fr en de es it pt pl el ar zh nl sv nb cs hu ro sk hr sl tr ja ko" ;;
+esac
 
 # macOS : binaire hors de /usr (protégé par SIP), démon launchd, journal tourné par l'agent.
 # Tout ce qui sert sous macOS reste lisible par le bash 3.2 du système.
@@ -193,6 +202,7 @@ api_key: $(yaml_quote "$HYPHA_API_KEY")
 url: $(yaml_quote "$URL")
 $( [ -z "$PIN" ] || printf 'tls_pin: %s' "$(yaml_quote "$PIN")" )
 hostname: $(yaml_quote "${HYPHA_HOSTNAME:-}")
+$( [ -z "$LANG_AGENT" ] || printf 'language: %s' "$LANG_AGENT" )
 tags: $TAGS_YAML
 interval: 15s
 buffer: {dir: $STATE_DIR/buffer, max_mb: 256}

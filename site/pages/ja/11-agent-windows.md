@@ -26,7 +26,7 @@ lead: 「Hypha Agent」という Windows サービスで、パフォーマンス
 
 スクリプトは `hypha-agent.exe` を `C:\Program Files\Hypha` にダウンロードして SHA-256 を検証し、`C:\ProgramData\Hypha\hypha.yaml` を書き込み、**Hypha Agent** サービス（短い名前は `HyphaAgent`）をインストールして起動します。自動起動、LocalSystem アカウントで動作し、失敗時は再起動されます。
 
-変数 `HYPHA_URL`、`HYPHA_TAGS`、`HYPHA_HOSTNAME`、`HYPHA_FORCE_CONF`、`HYPHA_TLS_PIN`（`curl.exe` 経由で、Windows Server 2019 以降）は、[Linux](/ja/docs/agent-linux/#install-in-one-command) と同じように使えます。
+変数 `HYPHA_URL`、`HYPHA_TAGS`、`HYPHA_HOSTNAME`、`HYPHA_LANG`、`HYPHA_FORCE_CONF`、`HYPHA_TLS_PIN`（`curl.exe` 経由で、Windows Server 2019 以降）は、[Linux](/ja/docs/agent-linux/#install-in-one-command) と同じように使えます。
 
 ## 動作を確認する
 

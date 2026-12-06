@@ -6,16 +6,17 @@ package winsvc
 
 import (
 	"context"
-	"errors"
 	"os/exec"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Name : nom de l'unité systemd.
 const Name = "hypha-agent"
 
-var errLinux = errors.New("commande réservée à Windows ; sous Linux : systemctl enable --now hypha-agent (ou install.sh)")
+var errLinux = i18n.Errorf("commande réservée à Windows ; sous Linux : systemctl enable --now hypha-agent (ou install.sh)")
 
 // IsService : jamais sous Linux (systemd lance « hypha-agent run »).
 func IsService() bool { return false }

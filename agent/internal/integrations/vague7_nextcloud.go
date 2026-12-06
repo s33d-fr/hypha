@@ -138,7 +138,7 @@ func (n *Nextcloud) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	}
 	checks = append(checks, n.okCheck(ts, tags, i18n.F("%s joignable", product)))
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(errs, " ; ")).String()
 	}
 	return checks, "ok"
 }
@@ -154,14 +154,14 @@ func (n *Nextcloud) serverInfo(ctx context.Context, token string, b *model.Serie
 		return err
 	}
 	if code == http.StatusUnauthorized {
-		return fmt.Errorf("serverinfo : jeton ou compte refusé (HTTP 401)")
+		return i18n.Errorf("serverinfo : jeton ou compte refusé (HTTP 401)")
 	}
 	if err := httpStatusErr("serverinfo", code, data); err != nil {
 		return err
 	}
 	var si ncServerInfo
 	if err := json.Unmarshal(data, &si); err != nil {
-		return fmt.Errorf("serverinfo : réponse illisible (%v)", err)
+		return i18n.Errorf("serverinfo : réponse illisible (%v)", err)
 	}
 	if si.OCS.Meta.Status != "ok" {
 		return fmt.Errorf("serverinfo : %s (%d)", si.OCS.Meta.Message, si.OCS.Meta.StatusCode)

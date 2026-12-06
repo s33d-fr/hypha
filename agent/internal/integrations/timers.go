@@ -183,7 +183,7 @@ func (s *SystemdTimers) collect(ctx context.Context, now time.Time, _ *model.Ser
 		tout, err = runTool(ctx, 10*time.Second, sc, append(append(base, "--"), timers...)...)
 	}
 	if err != nil {
-		return []model.Check{canConnect("systemd_timers", model.Ms(now), false, i18n.FromErr(err), tags())}, "erreur : " + err.Error()
+		return []model.Check{canConnect("systemd_timers", model.Ms(now), false, i18n.FromErr(err), tags())}, i18n.F("erreur : %v", err).String()
 	}
 	boot, _ := host.BootTimeWithContext(ctx)
 	var list []timerProps

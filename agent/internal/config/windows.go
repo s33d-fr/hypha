@@ -11,6 +11,8 @@ import (
 	"time"
 
 	"gopkg.in/yaml.v3"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Sondes Windows (vague 3 des intégrations) :
@@ -53,7 +55,7 @@ func (e *EventlogChannel) UnmarshalYAML(n *yaml.Node) error {
 		return nil
 	}
 	if n.Kind != yaml.MappingNode {
-		return fmt.Errorf("ligne %d : canal attendu en texte (System) ou en objet (channel: …)", n.Line)
+		return i18n.Errorf("ligne %d : canal attendu en texte (System) ou en objet (channel: …)", n.Line)
 	}
 	type plain EventlogChannel
 	var p plain
@@ -124,7 +126,7 @@ func ParseEventIDs(list []string) ([]IDRange, error) {
 			b, err2 = strconv.ParseUint(strings.TrimSpace(hi), 10, 16)
 		}
 		if err1 != nil || err2 != nil || b < a {
-			return nil, fmt.Errorf("identifiant %q : nombre de 0 à 65535, ou plage « début-fin »", s)
+			return nil, i18n.Errorf("identifiant %q : nombre de 0 à 65535, ou plage « début-fin »", s)
 		}
 		out = append(out, IDRange{uint32(a), uint32(b)})
 	}
@@ -400,7 +402,7 @@ func MetricName(s string) string {
 	return s
 }
 
-func (c *Config) validateWindows(add, warn func(string, ...any)) {
+func (c *Config) validateWindows(add, warn vfn) {
 	seen := map[string]bool{}
 	for i, e := range c.Logs.WindowsEventlog {
 		at := fmt.Sprintf("logs.windows_eventlog[%d]", i)
@@ -572,7 +574,7 @@ func (c *Config) validateWindows(add, warn func(string, ...any)) {
 }
 
 func (c *Config) validateProbeCommon(at, ns string, interval, timeout Duration, maxSeries int, tags map[string]string,
-	minInterval time.Duration, add func(string, ...any)) {
+	minInterval time.Duration, add vfn) {
 	if !omNamespaceRe.MatchString(ns) {
 		add("%s : namespace invalide %q", at, ns)
 	}

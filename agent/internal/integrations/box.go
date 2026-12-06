@@ -114,7 +114,7 @@ func (b *Box) collect(ctx context.Context, now time.Time, sb *model.SeriesBuilde
 	}
 	if err != nil {
 		return []model.Check{{TS: ts, Name: "box.can_connect", Status: model.CheckCrit, Tags: t(),
-			Message: i18n.F("box %s (%s) : %v", b.cfg.Name, b.cfg.URL, err).Truncate(2000)}}, "erreur : " + err.Error()
+			Message: i18n.F("box %s (%s) : %v", b.cfg.Name, b.cfg.URL, err).Truncate(2000)}}, i18n.F("erreur : %v", err).String()
 	}
 	checks := []model.Check{{TS: ts, Name: "box.can_connect", Status: model.CheckOK, Tags: t(),
 		Message: i18n.F("%s %s joignable (%s, logiciel %s)", boxLabel(b.cfg.Type), b.cfg.Name, snap.Model, snap.Firmware)}}
@@ -122,7 +122,7 @@ func (b *Box) collect(ctx context.Context, now time.Time, sb *model.SeriesBuilde
 	if snap.DevicesRead {
 		b.devTotal, b.devActive, b.devKnown, b.lastDevices = snap.DevTotal, snap.DevActive, true, now
 		if err := b.seen.observe(now, snap.DevIDs); err != nil {
-			st = "partiel : liste des appareils vus non écrite : " + err.Error()
+			st = i18n.F("partiel : liste des appareils vus non écrite : %v", err).String()
 		}
 	}
 
@@ -167,11 +167,11 @@ func (b *Box) collect(ctx context.Context, now time.Time, sb *model.SeriesBuilde
 			boxLabel(b.cfg.Type), b.cfg.Name, strings.Join(snap.Partial, " ; "))
 		checks = append(checks, model.Check{TS: ts, Name: "box.exposure", Status: model.CheckUnknown, Tags: t(),
 			Message: msg.Truncate(2000)})
-		return checks, model.Truncate("partiel : "+strings.Join(snap.Partial, " ; "), 300)
+		return checks, model.Truncate(i18n.F("partiel : %s", strings.Join(snap.Partial, " ; ")).String(), 300)
 	}
 	res, err := b.tracker.Update(now, snap.Exposure)
 	if err != nil {
-		return checks, "partiel : référence d'exposition non écrite : " + err.Error()
+		return checks, i18n.F("partiel : référence d'exposition non écrite : %v", err).String()
 	}
 	sb.Gauge("box.exposure.items", "count", float64(len(res.Current)))
 	sb.Gauge("box.exposure.new", "count", float64(len(res.New)))

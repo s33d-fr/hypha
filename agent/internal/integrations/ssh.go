@@ -3,7 +3,6 @@ package integrations
 import (
 	"bufio"
 	"context"
-	"fmt"
 	"net"
 	"regexp"
 	"strings"
@@ -111,7 +110,7 @@ func (s *SSHProbe) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 		checks = append(checks, model.Check{TS: ts, Name: "ssh.can_connect", Status: st, Message: msg, Tags: tags(kv...)})
 	}
 	if failed > 0 {
-		return checks, fmt.Sprintf("partiel : %d cible(s) injoignable(s)", failed)
+		return checks, i18n.F("partiel : %d cible(s) injoignable(s)", failed).String()
 	}
 	return checks, "ok"
 }

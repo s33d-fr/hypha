@@ -179,7 +179,7 @@ func (r *Runner) runOne(ctx context.Context, e *entry) {
 		if first {
 			r.log.Warn("test synthétique ignoré sur cet agent", "test", e.t.ID, "type", e.t.Kind, "motif", res.Skip)
 		}
-		r.setState("partiel : " + res.Skip)
+		r.setState(i18n.F("partiel : %s", res.Skip).String())
 		return
 	}
 	out := model.SyntheticResult{

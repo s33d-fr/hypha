@@ -165,7 +165,7 @@ func (o *Odoo) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 	}
 	checks = append(checks, o.okCheck(ts, tags, ok))
 	if len(errs) > 0 {
-		return checks, "partiel : " + i18n.Join(errs, " ; ").String()
+		return checks, i18n.F("partiel : %s", i18n.Join(errs, " ; ").String()).String()
 	}
 	return checks, "ok"
 }

@@ -5,6 +5,8 @@ import (
 	"net/url"
 	"path/filepath"
 	"strings"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Vague 5 des intégrations (IA et GPU) : Ollama par son API locale et GPU NVIDIA par nvidia-smi.
@@ -56,8 +58,8 @@ func (c *Config) normalizeV5() {
 		in.Ollama.URL = DefaultOllamaURL
 	}
 	in.NvidiaGPU.Path = strings.TrimSpace(in.NvidiaGPU.Path)
-	warn := func(s string) { c.Warnings = append(c.Warnings, s) }
-	fail := func(s string) { c.instErrs = append(c.instErrs, s) }
+	warn := func(m i18n.Msg) { c.Warnings = append(c.Warnings, m) }
+	fail := func(m i18n.Msg) { c.instErrs = append(c.instErrs, m) }
 	in.OllamaInstances = decodeInstances("ollama", in.Ollama.Raw,
 		func() OllamaConfig { v := Default().Integrations.Ollama; v.Enabled = "true"; return v },
 		func(v *OllamaConfig) *Multi { return &v.Multi }, warn, fail)
@@ -66,7 +68,7 @@ func (c *Config) normalizeV5() {
 	}
 }
 
-func (c *Config) validateV5(add, warn func(string, ...any)) {
+func (c *Config) validateV5(add, warn vfn) {
 	in := c.Integrations
 	checkOllama := func(at string, o OllamaConfig) {
 		u, err := url.Parse(o.URL)

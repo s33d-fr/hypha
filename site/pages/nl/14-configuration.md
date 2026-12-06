@@ -38,6 +38,7 @@ De opdracht toont de samengevoegde configuratie, met gemaskeerde geheimen, en no
 | `api_key` | (vereist) | ingestiesleutel, `hph_` gevolgd door 40 tekens |
 | `url` | `https://hypha.s33d.fr` | invoerserver; je eigen adres bij zelf hosten |
 | `hostname` | systeemnaam | hostnaam in HYPHA |
+| `language` | `fr` | Taal van het lokale logboek, `hypha-agent status` en de andere commando's: een van de 22 interfacecodes (`en`, `de`, `ja`…); `HYPHA_LANG` overschrijft dit. Teksten verzonden naar HYPHA volgen de taal van elke gebruiker |
 | `tags` | `{}` | tags die worden toegevoegd aan alles wat de agent verstuurt; sleutels `a-z 0-9 _ . - /` |
 | `interval` | `15s` | interval van metrieken en controles (minimaal 1 s) |
 | `tls_skip_verify` | `false` | schakel de certificaatcontrole alleen uit voor een zelf gehoste server met een intern certificaat |

@@ -111,7 +111,7 @@ func (p *Postgres) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	if err != nil {
 		p.close()
 		return []model.Check{{TS: ts, Name: "postgres.can_connect", Status: model.CheckCrit,
-			Message: i18n.FromErr(err), Tags: tags("instance", p.instance)}}, "erreur : " + err.Error()
+			Message: i18n.FromErr(err), Tags: tags("instance", p.instance)}}, i18n.F("erreur : %v", err).String()
 	}
 	dt := 0.0
 	if p.prev != nil {

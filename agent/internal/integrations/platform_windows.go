@@ -234,7 +234,7 @@ func (m *MSSQL) collect(_ context.Context, now time.Time, b *model.SeriesBuilder
 		if err != nil && !errors.Is(err, errNoData) {
 			q.close()
 			delete(m.q, inst)
-			state = "partiel : " + inst + " : " + err.Error()
+			state = i18n.F("partiel : %s : %v", inst, err).String()
 			checks = append(checks, canConnect("mssql", ts, false, i18n.F("compteurs de l'instance illisibles (service arrêté ?) : %s", err), tags("instance", inst)))
 			continue
 		}

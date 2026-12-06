@@ -20,6 +20,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -164,7 +165,7 @@ func (u *Updater) Startup() {
 		u.status = model.UpdateStatus{State: StateIdle, From: u.st.From, To: u.st.Target, TS: time.Now().UnixMilli()}
 		u.o.Log.Info("mise à jour réussie", "de", u.st.From, "vers", u.st.Target)
 	case u.st.Phase == "installing":
-		msg := "binaire non remplacé après la relance"
+		msg := i18n.F("binaire non remplacé après la relance").String()
 		if applyErr != "" {
 			msg = applyErr
 		}
@@ -211,15 +212,15 @@ func (u *Updater) Want(ctx context.Context, target string, restart func()) {
 		u.setStatus(model.UpdateStatus{State: StateIdle, From: u.o.Version, To: target, Error: u.o.Disabled})
 		return
 	case !u.o.Enabled:
-		u.setStatus(model.UpdateStatus{State: StateIdle, From: u.o.Version, To: target, Error: "mise à jour automatique coupée (auto_update: false)"})
+		u.setStatus(model.UpdateStatus{State: StateIdle, From: u.o.Version, To: target, Error: i18n.F("mise à jour automatique coupée (auto_update: false)").String()})
 		return
 	}
 	// Revue A6 : la mise à jour automatique ne rétrograde jamais. Une cible plus ancienne (ou
 	// illisible) n'est posée que par une action update_agent approuvée (Prepare, plus bas).
 	if c, ok := CompareVersions(target, u.o.Version); !ok || c < 0 {
-		msg := fmt.Sprintf("cible %s plus ancienne que la version en place %s : rétrogradation refusée en mise à jour automatique (action update_agent approuvée seulement)", target, u.o.Version)
+		msg := i18n.F("cible %s plus ancienne que la version en place %s : rétrogradation refusée en mise à jour automatique (action update_agent approuvée seulement)", target, u.o.Version).String()
 		if !ok {
-			msg = fmt.Sprintf("cible %q ou version en place %q illisible : mise à jour automatique refusée", target, u.o.Version)
+			msg = i18n.F("cible %q ou version en place %q illisible : mise à jour automatique refusée", target, u.o.Version).String()
 		}
 		u.mu.Lock()
 		first := u.downgradeSeen != target
@@ -263,7 +264,7 @@ func (u *Updater) Prepare(ctx context.Context, target string) error {
 		return errors.New(u.o.Disabled)
 	}
 	if !u.busy.CompareAndSwap(false, true) {
-		return errors.New("une mise à jour est déjà en cours")
+		return i18n.Errorf("une mise à jour est déjà en cours")
 	}
 	defer u.busy.Store(false)
 	u.mu.Lock()
@@ -287,7 +288,7 @@ func (u *Updater) Prepare(ctx context.Context, target string) error {
 	u.mu.Unlock()
 	if err != nil {
 		u.o.Log.Error("mise à jour refusée ou en échec", "vers", target, "code", code, "err", err)
-		u.setStatus(model.UpdateStatus{State: StateFailed, From: u.o.Version, To: target, Error: err.Error(), Code: code})
+		u.setStatus(model.UpdateStatus{State: StateFailed, From: u.o.Version, To: target, Error: i18n.FromErr(err).String(), Code: code})
 		_ = os.RemoveAll(u.workDir())
 		return err
 	}
@@ -318,7 +319,7 @@ func (u *Updater) prepare(ctx context.Context, target string) error {
 	}
 	sig, err := u.fetch(ctx, "SHA256SUMS.sig", maxSigBytes)
 	if err != nil {
-		return fmt.Errorf("signature absente : %w", err)
+		return i18n.Errorf("signature absente : %w", err)
 	}
 	status(StateVerifying)
 	if err := VerifySums(pub, sums, sig); err != nil {
@@ -330,24 +331,24 @@ func (u *Updater) prepare(ctx context.Context, target string) error {
 	}
 	want, ok := table[asset]
 	if !ok {
-		return fmt.Errorf("%s absent de SHA256SUMS", asset)
+		return i18n.Errorf("%s absent de SHA256SUMS", asset)
 	}
 	// version.txt, obligatoire dans SHA256SUMS signé (revue A6) : la version publiée est garantie
 	// par la signature, et une publication d'une autre version est refusée avant de télécharger le
 	// binaire. Une publication ancienne sans cette ligne est refusée.
 	vsum, ok := table["version.txt"]
 	if !ok {
-		return errors.New("version.txt absent de SHA256SUMS signé : version publiée non garantie, rien n'est posé")
+		return i18n.Errorf("version.txt absent de SHA256SUMS signé : version publiée non garantie, rien n'est posé")
 	}
 	v, err := u.fetch(ctx, "version.txt", 1024)
 	if err != nil {
 		return err
 	}
 	if got := sha256Hex(v); got != vsum {
-		return errors.New("somme de version.txt fausse")
+		return i18n.Errorf("somme de version.txt fausse")
 	}
 	if pv := strings.TrimSpace(string(v)); pv != target {
-		return fmt.Errorf("version publiée %s, cible %s : rien n'est posé", pv, target)
+		return i18n.Errorf("version publiée %s, cible %s : rien n'est posé", pv, target)
 	}
 
 	if err := os.MkdirAll(u.workDir(), 0o700); err != nil {
@@ -361,7 +362,7 @@ func (u *Updater) prepare(ctx context.Context, target string) error {
 	}
 	status(StateVerifying)
 	if got != want {
-		return fmt.Errorf("somme SHA-256 de %s fausse (attendue %s, obtenue %s)", asset, want, got)
+		return i18n.Errorf("somme SHA-256 de %s fausse (attendue %s, obtenue %s)", asset, want, got)
 	}
 	if err := u.checkBinary(ctx, newPath, target); err != nil {
 		return err
@@ -395,10 +396,10 @@ func (u *Updater) checkBinary(ctx context.Context, path, target string) error {
 		if b := u.blocked(vctx, path, err); b != nil {
 			return b
 		}
-		return fmt.Errorf("le binaire téléchargé ne s'exécute pas : %w", err)
+		return i18n.Errorf("le binaire téléchargé ne s'exécute pas : %w", err)
 	}
 	if v := ParseVersionOutput(string(out)); v != target {
-		return fmt.Errorf("le binaire téléchargé est la version %q, cible %s", v, target)
+		return i18n.Errorf("le binaire téléchargé est la version %q, cible %s", v, target)
 	}
 	cctx, cancel2 := context.WithTimeout(ctx, checkTimeout)
 	defer cancel2()
@@ -407,7 +408,7 @@ func (u *Updater) checkBinary(ctx context.Context, path, target string) error {
 		if b := u.blocked(cctx, path, err); b != nil {
 			return b
 		}
-		return fmt.Errorf("la version %s refuse la conf en place : %s", target, lastLines(string(out), 3))
+		return i18n.Errorf("la version %s refuse la conf en place : %s", target, lastLines(string(out), 3))
 	}
 	return nil
 }
@@ -467,11 +468,11 @@ func (u *Updater) get(ctx context.Context, name string) (*http.Response, error) 
 	req.Header.Set("User-Agent", "hypha-agent/"+u.o.Version)
 	resp, err := u.client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("téléchargement de %s : %w", name, err)
+		return nil, i18n.Errorf("téléchargement de %s : %w", name, err)
 	}
 	if resp.StatusCode != http.StatusOK {
 		resp.Body.Close()
-		return nil, fmt.Errorf("téléchargement de %s : HTTP %d", name, resp.StatusCode)
+		return nil, i18n.Errorf("téléchargement de %s : HTTP %d", name, resp.StatusCode)
 	}
 	return resp, nil
 }
@@ -484,10 +485,10 @@ func (u *Updater) fetch(ctx context.Context, name string, limit int64) ([]byte, 
 	defer resp.Body.Close()
 	data, err := io.ReadAll(io.LimitReader(resp.Body, limit+1))
 	if err != nil {
-		return nil, fmt.Errorf("téléchargement de %s : %w", name, err)
+		return nil, i18n.Errorf("téléchargement de %s : %w", name, err)
 	}
 	if int64(len(data)) > limit {
-		return nil, fmt.Errorf("%s dépasse %d octets", name, limit)
+		return nil, i18n.Errorf("%s dépasse %d octets", name, limit)
 	}
 	return data, nil
 }
@@ -508,10 +509,10 @@ func (u *Updater) download(ctx context.Context, name, dst string) (string, error
 		err = cerr
 	}
 	if err != nil {
-		return "", fmt.Errorf("téléchargement de %s : %w", name, err)
+		return "", i18n.Errorf("téléchargement de %s : %w", name, err)
 	}
 	if n > maxBinaryBytes {
-		return "", fmt.Errorf("%s dépasse %d octets", name, int64(maxBinaryBytes))
+		return "", i18n.Errorf("%s dépasse %d octets", name, int64(maxBinaryBytes))
 	}
 	return hex.EncodeToString(h.Sum(nil)), nil
 }

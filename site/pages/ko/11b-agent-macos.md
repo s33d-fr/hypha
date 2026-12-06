@@ -22,7 +22,7 @@ lead: 같은 에이전트를 launchd 데몬으로, Apple 실리콘 Mac과 Intel 
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-스크립트는 바이너리를 내려받아 SHA-256 합계를 확인하고, `/etc/hypha/hypha.yaml`(모드 600)을 쓴 다음, `fr.s33d.hypha-agent` 데몬을 `/Library/LaunchDaemons`에 설치하고 시작해요. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF`, `HYPHA_TLS_PIN`은 [Linux](/ko/docs/agent-linux/)에서와 똑같이 동작해요.
+스크립트는 바이너리를 내려받아 SHA-256 합계를 확인하고, `/etc/hypha/hypha.yaml`(모드 600)을 쓴 다음, `fr.s33d.hypha-agent` 데몬을 `/Library/LaunchDaemons`에 설치하고 시작해요. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF`, `HYPHA_TLS_PIN`은 [Linux](/ko/docs/agent-linux/)에서와 똑같이 동작해요.
 
 | 경로 | 내용 |
 |---|---|

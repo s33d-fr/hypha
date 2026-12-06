@@ -38,6 +38,7 @@ Ukaz prikaže združeno konfiguracijo s prikritimi skrivnostmi in za vsako napak
 | `api_key` | (obvezen) | ključ za zajem, `hph_` in 40 znakov |
 | `url` | `https://hypha.s33d.fr` | strežnik za sprejem; vaš lasten naslov pri lastnem gostovanju |
 | `hostname` | sistemsko ime | ime gostitelja v HYPHA |
+| `language` | `fr` | Jezik lokalnega dnevnika, `hypha-agent status` in drugih ukazov: ena od 22 kod vmesnika (`en`, `de`, `ja`…); `HYPHA_LANG` ga prekine. Besedila, poslana v HYPHA, sledijo jeziku vsakega uporabnika. |
 | `tags` | `{}` | oznake, dodane vsemu, kar agent pošlje; ključi `a-z 0-9 _ . - /` |
 | `interval` | `15s` | interval metrik in preverjanj (najmanj 1 s) |
 | `tls_skip_verify` | `false` | preverjanje potrdil izključite le za lastni strežnik z notranjim potrdilom |

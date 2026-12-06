@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Csak olvasható: a frissítést rendszergazda indítja.',
   'fleet.update': 'Frissítés',
   'fleet.upd.idle': 'naprakész',
+  'fleet.coll.disabled': 'kikapcsolva',
+  'fleet.coll.absent': 'hiányzik',
   'fleet.upd.queued': 'kérve',
   'fleet.upd.downloading': 'letöltés',
   'fleet.upd.verifying': 'aláírás ellenőrzése',

@@ -144,7 +144,7 @@ func (r *Runner) Collect(ctx context.Context, now time.Time, tags model.TagFunc)
 func (r *Runner) safeCollect(ctx context.Context, it integration, now time.Time, b *model.SeriesBuilder, tags model.TagFunc) (c []model.Check, state string) {
 	defer func() {
 		if p := recover(); p != nil {
-			c, state = nil, "erreur : panique de l'intégration"
+			c, state = nil, i18n.F("erreur : panique de l'intégration").String()
 		}
 	}()
 	return it.collect(ctx, now, b, tags)
@@ -226,7 +226,7 @@ func (d *detector) failed(err string) (silent bool, state string) {
 	if d.mode == "auto" && !d.seen {
 		return true, "absent"
 	}
-	return false, "erreur : " + err
+	return false, i18n.F("erreur : %s", err).String()
 }
 
 func (d *detector) ok() { d.seen = true }

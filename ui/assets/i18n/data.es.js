@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Solo lectura: las actualizaciones las inicia un administrador.',
   'fleet.update': 'Actualización',
   'fleet.upd.idle': 'al día',
+  'fleet.coll.disabled': 'desactivado',
+  'fleet.coll.absent': 'ausente',
   'fleet.upd.queued': 'solicitada',
   'fleet.upd.downloading': 'descargando',
   'fleet.upd.verifying': 'comprobando la firma',

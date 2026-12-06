@@ -207,7 +207,7 @@ func (in *Instance) Scrape(ctx context.Context, now time.Time) ([]model.Series, 
 	check := model.Check{TS: ts, Name: "openmetrics.can_connect", Tags: in.tags()}
 	if err != nil {
 		check.Status, check.Message = model.CheckCrit, i18n.F("%s : %v", in.endpoint, err)
-		in.setState("erreur : " + err.Error())
+		in.setState(i18n.F("erreur : %v", err).String())
 		return nil, []model.Check{check}
 	}
 	fams, bad, perr := Parse(bytes.NewReader(body))
@@ -217,7 +217,7 @@ func (in *Instance) Scrape(ctx context.Context, now time.Time) ([]model.Series, 
 			msg = i18n.F("exposition illisible : %v", perr)
 		}
 		check.Status, check.Message = model.CheckCrit, i18n.F("%s : %s", in.endpoint, msg)
-		in.setState("erreur : " + msg.String())
+		in.setState(i18n.F("erreur : %s", msg.String()).String())
 		return nil, []model.Check{check}
 	}
 	points := in.conv.Convert(fams, now)
@@ -244,14 +244,14 @@ func (in *Instance) Scrape(ctx context.Context, now time.Time) ([]model.Series, 
 	switch {
 	case dropped > 0:
 		check.Message = i18n.F("%s : %d familles, %d séries envoyées, %d écartées (max_series = %d)", in.endpoint, len(fams), len(kept), dropped, in.cfg.MaxSeries)
-		state = fmt.Sprintf("partiel : %d séries écartées (max_series = %d)", dropped, in.cfg.MaxSeries)
+		state = i18n.F("partiel : %d séries écartées (max_series = %d)", dropped, in.cfg.MaxSeries).String()
 		if in.o.Log != nil && in.limiter.Allow("cap") {
 			in.o.Log.Warn("OpenMetrics : plafond de séries atteint, séries écartées", "instance", in.cfg.Name,
 				"séries", len(points), "plafond", in.cfg.MaxSeries, "écartées", dropped,
 				"remède", "restreindre metrics / labels, ou relever max_series")
 		}
 	case bad > 0:
-		state = fmt.Sprintf("partiel : %d lignes illisibles", bad)
+		state = i18n.F("partiel : %d lignes illisibles", bad).String()
 	}
 	in.setState(state)
 	return out, []model.Check{check}
@@ -280,7 +280,7 @@ func (in *Instance) run(ctx context.Context) {
 func (in *Instance) once(ctx context.Context, now time.Time) {
 	defer func() {
 		if r := recover(); r != nil {
-			in.setState(fmt.Sprintf("erreur : panique : %v", r))
+			in.setState(i18n.F("erreur : panique : %v", r).String())
 		}
 	}()
 	sctx, cancel := context.WithTimeout(ctx, in.cfg.Timeout.D()+5*time.Second)

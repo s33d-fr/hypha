@@ -140,11 +140,11 @@ func (t *BackupTool) collect(ctx context.Context, now time.Time, b *model.Series
 	n := len(t.cfg.Repositories)
 	switch {
 	case len(problems) == n:
-		return checks, "erreur : " + model.Truncate(problems[0], 200)
+		return checks, i18n.F("erreur : %s", model.Truncate(problems[0], 200)).String()
 	case len(problems) > 0:
-		return checks, fmt.Sprintf("partiel : %d dépôt(s) sur %d en erreur (%s)", len(problems), n, model.Truncate(problems[0], 150))
+		return checks, i18n.F("partiel : %d dépôt(s) sur %d en erreur (%s)", len(problems), n, model.Truncate(problems[0], 150)).String()
 	case pending == n:
-		return checks, "partiel : premier relevé en cours"
+		return checks, i18n.F("partiel : premier relevé en cours").String()
 	}
 	return checks, "ok"
 }

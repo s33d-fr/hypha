@@ -162,14 +162,14 @@ func (l *Libvirt) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 	if err != nil {
 		if err == errNoVirsh { // pas de libvirt sur cette machine
 			if l.cfg.Enabled == "true" {
-				return nil, "erreur : " + err.Error()
+				return nil, i18n.F("erreur : %v", err).String()
 			}
 			return nil, "absent"
 		}
 		if silent, st := l.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{canConnect("libvirt", ts, false, i18n.FromErr(err).Truncate(300), tags("libvirt_uri", l.cfg.URI))}, "erreur : " + err.Error()
+		return []model.Check{canConnect("libvirt", ts, false, i18n.FromErr(err).Truncate(300), tags("libvirt_uri", l.cfg.URI))}, i18n.F("erreur : %v", err).String()
 	}
 	l.det.ok()
 	doms, order := parseDomstats(out)

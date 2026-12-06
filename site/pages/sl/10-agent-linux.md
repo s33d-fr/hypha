@@ -31,6 +31,7 @@ Sprejete spremenljivke:
 | `HYPHA_URL` | ciljni strežnik, privzeto `https://hypha.s33d.fr`; vaš lasten naslov pri lastnem gostovanju |
 | `HYPHA_TAGS` | oznake, dodane vsemu, kar agent pošlje: `env:prod,role:web` ali `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | ime gostitelja v HYPHA (privzeto sistemsko ime) |
+| `HYPHA_LANG` | Jezik lokalnega dnevnika in ukazne vrstice agenta (`en`, `de`, `ja`…), določen ob ustvarjanju datoteke; ukaz, prikazan v **Nastavitve › Namestitev agenta**, uporablja jezik vmesnika; privzeto `fr` |
 | `HYPHA_FORCE_CONF` | `1` prepiše `api_key` in `url` v obstoječi konfiguraciji |
 | `HYPHA_TLS_PIN` | lastni strežnik s samopodpisanim potrdilom ali potrdilom notranjega overitelja: prstni odtis `sha256//…` njegovega javnega ključa, prikazan v **Nastavitve › Namestite agenta**; prenosi ga preverjajo, konfiguracija pa ga ohrani (`tls_pin`) |
 

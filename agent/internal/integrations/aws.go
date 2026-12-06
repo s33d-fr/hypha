@@ -63,7 +63,7 @@ func (a *AWS) collect(_ context.Context, now time.Time, b *model.SeriesBuilder, 
 	}
 	if !a.cfg.Configured() {
 		if a.cfg.Enabled == "true" {
-			return nil, "erreur : access_key_id, secret_access_key et regions sont nécessaires"
+			return nil, i18n.F("erreur : access_key_id, secret_access_key et regions sont nécessaires").String()
 		}
 		return nil, "absent"
 	}
@@ -72,11 +72,11 @@ func (a *AWS) collect(_ context.Context, now time.Time, b *model.SeriesBuilder, 
 	s := a.snap
 	a.mu.Unlock()
 	if s.at.IsZero() {
-		return nil, "partiel : premier relevé en cours"
+		return nil, i18n.F("partiel : premier relevé en cours").String()
 	}
 	ts := model.Ms(now)
 	if now.Sub(s.at) > 3*a.cfg.Interval.D()+time.Minute {
-		return []model.Check{canConnect("aws", ts, false, i18n.F("aucun relevé depuis %s", now.Sub(s.at).Round(time.Second)), tags())}, "erreur : relevé périmé"
+		return []model.Check{canConnect("aws", ts, false, i18n.F("aucun relevé depuis %s", now.Sub(s.at).Round(time.Second)), tags())}, i18n.F("erreur : relevé périmé").String()
 	}
 	out := make([]model.Check, 0, len(s.checks))
 	for _, c := range s.checks {
@@ -87,7 +87,7 @@ func (a *AWS) collect(_ context.Context, now time.Time, b *model.SeriesBuilder, 
 	}
 	a.pub.publish(now, s.resources, "aws", "ok")
 	if len(s.errs) > 0 {
-		return out, fmt.Sprintf("partiel : %d région(s) en échec", len(s.errs))
+		return out, i18n.F("partiel : %d région(s) en échec", len(s.errs)).String()
 	}
 	return out, "ok"
 }

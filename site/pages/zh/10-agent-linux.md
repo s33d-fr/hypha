@@ -31,6 +31,7 @@ curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_you
 | `HYPHA_URL` | 目标服务器，默认为 `https://hypha.s33d.fr`；自托管时填你自己的地址 |
 | `HYPHA_TAGS` | 添加到 Agent 发送的所有数据上的标签：`env:prod,role:web` 或 `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | 在 HYPHA 中显示的主机名（默认为系统名称） |
+| `HYPHA_LANG` | 本地日志和代理命令行的语言（`en`、`de`、`ja`…），在创建文件时设定；**设置 › 安装代理**中显示命令使用界面的语言；默认为 `fr` |
 | `HYPHA_FORCE_CONF` | `1` 表示重写现有配置中的 `api_key` 和 `url` |
 | `HYPHA_TLS_PIN` | 使用自签名证书或内部 CA 证书的自托管服务器：其公钥的 `sha256//…` 指纹，显示在**设置 › 安装 Agent** 中；下载时会校验该指纹，配置中也会保留它（`tls_pin`） |
 

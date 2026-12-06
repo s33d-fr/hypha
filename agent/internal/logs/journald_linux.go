@@ -19,6 +19,7 @@ import (
 	"syscall"
 	"time"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 	"s33d.fr/hypha/agent/internal/state"
 )
@@ -85,7 +86,7 @@ func (j *Journald) Run(ctx context.Context) {
 		if ctx.Err() != nil {
 			return
 		}
-		j.setStat(fmt.Sprintf("erreur : journalctl arrêté (%v), relance", err))
+		j.setStat(i18n.F("erreur : journalctl arrêté (%v), relance", err).String())
 		j.log.Warn("journalctl s'est arrêté, relance", "err", err, "attente", backoff)
 		if time.Since(start) > time.Minute {
 			backoff = time.Second

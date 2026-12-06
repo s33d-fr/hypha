@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"syscall"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // install pose le binaire vérifié à la place de l'exécutable en cours : copie à côté puis
@@ -20,11 +22,11 @@ func install(p installPlan) error {
 	dir := filepath.Dir(exe)
 	tmp := filepath.Join(dir, ".hypha-agent.new")
 	if err := copyFile(p.newPath, tmp, 0o755); err != nil {
-		return fmt.Errorf("écriture de %s : %w", tmp, err)
+		return i18n.Errorf("écriture de %s : %w", tmp, err)
 	}
 	if err := os.Rename(tmp, exe); err != nil {
 		os.Remove(tmp)
-		return fmt.Errorf("remplacement de %s : %w", exe, err)
+		return i18n.Errorf("remplacement de %s : %w", exe, err)
 	}
 	if f, err := os.Open(dir); err == nil {
 		_ = f.Sync()

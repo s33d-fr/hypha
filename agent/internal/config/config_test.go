@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func TestLoadDefaultsEnvAndWarnings(t *testing.T) {
@@ -31,7 +33,7 @@ containers: {enabled: true}
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs inattendues : %v", errs)
 	}
 	switch {
@@ -50,7 +52,7 @@ containers: {enabled: true}
 	case !c.StatsD.Enabled || c.StatsD.Listen != "127.0.0.1:8125":
 		t.Errorf("statsd par défaut : %+v", c.StatsD)
 	}
-	if len(c.Warnings) == 0 || !strings.Contains(strings.Join(c.Warnings, " "), "cle_inconnue") {
+	if len(c.Warnings) == 0 || !strings.Contains(strings.Join(i18n.Texts(c.Warnings), " "), "cle_inconnue") {
 		t.Errorf("clé inconnue non signalée : %v", c.Warnings)
 	}
 }
@@ -62,7 +64,7 @@ func TestValidateErrors(t *testing.T) {
 	c.Logs.ExcludePatterns = []string{"("}
 	c.Checks.TCP = []TCPCheck{{Name: "b", Address: "sans-port"}}
 	c.Checks.WindowsServicesExclude = []string{"^Google", "[z-a]"}
-	errs := c.Validate(true)
+	errs := i18n.Texts(c.Validate(true))
 	if len(errs) != 6 { // clé absente, url, étiquette, motif de journal, adresse, motif de service
 		t.Fatalf("attendu 6 erreurs : %v", errs)
 	}

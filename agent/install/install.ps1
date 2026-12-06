@@ -13,12 +13,15 @@
 #   HYPHA_URL         serveur (défaut https://hypha.s33d.fr ; auto-hébergé : son adresse)
 #   HYPHA_TAGS        étiquettes, « env:prod,role:web » ou JSON {"env":"prod"}
 #   HYPHA_HOSTNAME    nom de l'hôte dans HYPHA (défaut : nom système)
+#   HYPHA_LANG        langue du journal local et de la ligne de commande de l'agent, parmi
+#                     fr en de es it pt pl el ar zh nl sv nb cs hu ro sk hr sl tr ja ko
+#                     (défaut fr ; jamais déduite de la langue de Windows)
 #   HYPHA_FORCE_CONF  1 = réécrire api_key et url d'une conf existante (rien d'autre)
 #   HYPHA_TLS_PIN     serveur auto-hébergé à certificat autosigné ou d'autorité interne :
 #                     empreinte « sha256//… » de sa clé publique (Réglages › Installer l'agent).
 #                     Les téléchargements la vérifient (curl.exe --pinnedpubkey), la conf la
 #                     garde (tls_pin). Windows Server 2019, Windows 10 1803 et suivants.
-# HYPHA_TAGS et HYPHA_HOSTNAME ne sont écrits qu'à la création de la conf.
+# HYPHA_TAGS, HYPHA_HOSTNAME et HYPHA_LANG ne sont écrits qu'à la création de la conf.
 param([switch]$Uninstall)
 
 $ErrorActionPreference = 'Stop'
@@ -61,6 +64,17 @@ if (-not [string]::IsNullOrWhiteSpace($Pin)) {
     }
 } else {
     $Pin = ''
+}
+
+# Langue des textes de l'agent : un des 22 codes des tables, jamais celle de Windows.
+$AgentLang = Get-EnvValue 'HYPHA_LANG'
+if ([string]::IsNullOrWhiteSpace($AgentLang)) {
+    $AgentLang = ''
+} else {
+    $AgentLang = $AgentLang.Trim()
+    if ($AgentLang -cnotmatch '^(fr|en|de|es|it|pt|pl|el|ar|zh|nl|sv|nb|cs|hu|ro|sk|hr|sl|tr|ja|ko)$') {
+        Stop-Install "HYPHA_LANG : « $AgentLang » hors de fr en de es it pt pl el ar zh nl sv nb cs hu ro sk hr sl tr ja ko"
+    }
 }
 
 function Get-File([string]$Uri, [string]$OutFile) {
@@ -193,6 +207,7 @@ api_key: $(ConvertTo-YamlString $key.Trim())
 url: $(ConvertTo-YamlString $Url)
 $(if ($Pin) { "tls_pin: $(ConvertTo-YamlString $Pin)" })
 hostname: $(ConvertTo-YamlString $hostname)
+$(if ($AgentLang) { "language: $AgentLang" })
 tags: $(Get-TagsYaml)
 interval: 15s
 buffer: {dir: "$buffer", max_mb: 256}

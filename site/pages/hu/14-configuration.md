@@ -38,6 +38,7 @@ A parancs megmutatja az egyesített konfigurációt, a titkokat elfedve, és meg
 | `api_key` | (kötelező) | betöltési kulcs, `hph_` és utána 40 karakter |
 | `url` | `https://hypha.s33d.fr` | befogadó szerver; saját üzemeltetésnél a saját címed |
 | `hostname` | a rendszer neve | a gazdagép neve a HYPHA-ban |
+| `language` | `fr` | A helyi napló, a `hypha-agent status` és a többi parancs nyelve: a 22 interfész kód egyike (`en`, `de`, `ja`…); a `HYPHA_LANG` felülírja. A HYPHA-hoz küldött szövegek az egyes felhasználók nyelvét követik |
 | `tags` | `{}` | az ügynök által küldött mindenhez hozzáadott címkék; a kulcsok `a-z 0-9 _ . - /` |
 | `interval` | `15s` | metrika- és ellenőrzési időköz (legalább 1 s) |
 | `tls_skip_verify` | `false` | a tanúsítványellenőrzést csak belső tanúsítványú, saját üzemeltetésű szerver esetén kapcsold ki |

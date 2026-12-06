@@ -133,7 +133,7 @@ func (m *MySQL) collect(ctx context.Context, now time.Time, b *model.SeriesBuild
 			return nil, st
 		}
 		return []model.Check{{TS: ts, Name: "mysql.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err),
-			Tags: tags("instance", inst)}}, "erreur : " + err.Error()
+			Tags: tags("instance", inst)}}, i18n.F("erreur : %v", err).String()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 3*mysqlTimeout)
 	defer cancel()

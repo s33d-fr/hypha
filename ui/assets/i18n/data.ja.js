@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': '読み取り専用：アップデートは管理者が開始します。',
   'fleet.update': 'アップデート',
   'fleet.upd.idle': '最新',
+  'fleet.coll.disabled': '無効',
+  'fleet.coll.absent': 'なし',
   'fleet.upd.queued': '要求済み',
   'fleet.upd.downloading': 'ダウンロード中',
   'fleet.upd.verifying': '署名を検証中',

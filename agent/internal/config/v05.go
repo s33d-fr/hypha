@@ -13,6 +13,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/omprofiles"
 )
 
@@ -72,12 +73,12 @@ func (c *CommandLine) UnmarshalYAML(n *yaml.Node) error {
 	case yaml.ScalarNode:
 		words, err := SplitCommand(n.Value)
 		if err != nil {
-			return fmt.Errorf("ligne %d : %v", n.Line, err)
+			return i18n.Errorf("ligne %d : %v", n.Line, err)
 		}
 		*c = words
 		return nil
 	}
-	return fmt.Errorf("ligne %d : commande attendue en texte ou en liste", n.Line)
+	return i18n.Errorf("ligne %d : commande attendue en texte ou en liste", n.Line)
 }
 
 // SplitCommand découpe une ligne de commande comme un shell POSIX le ferait pour des mots
@@ -124,10 +125,10 @@ func SplitCommand(s string) ([]string, error) {
 		}
 	}
 	if quote != 0 {
-		return nil, fmt.Errorf("guillemet non fermé dans %q", s)
+		return nil, i18n.Errorf("guillemet non fermé dans %q", s)
 	}
 	if escaped {
-		return nil, fmt.Errorf("barre oblique inverse en fin de commande dans %q", s)
+		return nil, i18n.Errorf("barre oblique inverse en fin de commande dans %q", s)
 	}
 	if inWord {
 		out = append(out, cur.String())
@@ -310,13 +311,13 @@ func ValidMetricPattern(p string) error {
 		return err
 	}
 	if !metricPatternRe.MatchString(p) {
-		return fmt.Errorf("caractères admis : lettres, chiffres, _ : * ? [ ] -")
+		return i18n.Errorf("caractères admis : lettres, chiffres, _ : * ? [ ] -")
 	}
 	_, err := path.Match(p, "")
 	return err
 }
 
-func (c *Config) validateV05(add, warn func(string, ...any)) {
+func (c *Config) validateV05(add, warn vfn) {
 	names := map[string]bool{}
 	for i, o := range c.Integrations.OpenMetrics {
 		at := fmt.Sprintf("integrations.openmetrics[%d]", i)

@@ -31,6 +31,7 @@ Prijímané premenné:
 | `HYPHA_URL` | cieľový server, predvolene `https://hypha.s33d.fr`; pri vlastnom hostovaní vaša adresa |
 | `HYPHA_TAGS` | štítky pridané ku všetkému, čo agent odošle: `env:prod,role:web` alebo `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | názov hostiteľa v HYPHA (predvolene názov systému) |
+| `HYPHA_LANG` | Jazyk miestneho denníka a príkazového riadka agenta (`en`, `de`, `ja`…), nastavený pri vytvorení súboru; príkaz zobrazený v **Nastavenia › Inštalovať agenta** používa jazyk rozhrania; predvolene `fr` |
 | `HYPHA_FORCE_CONF` | `1` prepíše `api_key` a `url` v existujúcej konfigurácii |
 | `HYPHA_TLS_PIN` | vlastný server s certifikátom podpísaným samým sebou alebo internou autoritou: odtlačok `sha256//…` jeho verejného kľúča, zobrazený v **Nastavenia › Nainštalovať agenta**; sťahovania ho kontrolujú a konfigurácia ho uchováva (`tls_pin`) |
 

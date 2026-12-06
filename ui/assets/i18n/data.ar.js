@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'للقراءة فقط: يبدأ المسؤول التحديثات.',
   'fleet.update': 'التحديث',
   'fleet.upd.idle': 'محدَّث',
+  'fleet.coll.disabled': 'معطّل',
+  'fleet.coll.absent': 'غير موجود',
   'fleet.upd.queued': 'مطلوب',
   'fleet.upd.downloading': 'قيد التنزيل',
   'fleet.upd.verifying': 'جارٍ فحص التوقيع',

@@ -22,7 +22,7 @@ lead: الوكيل نفسه، كخدمة خلفية تابعة لـ launchd، ل
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-ينزّل النص البرمجي الملف التنفيذي، ويتحقق من مجموعه SHA-256، ويكتب `/etc/hypha/hypha.yaml` (بالصلاحية 600)، ويثبّت الخدمة الخلفية `fr.s33d.hypha-agent` في `/Library/LaunchDaemons`، ثم يشغّلها. وتعمل `HYPHA_URL` و`HYPHA_TAGS` و`HYPHA_HOSTNAME` و`HYPHA_FORCE_CONF` و`HYPHA_TLS_PIN` كما في [Linux](/ar/docs/agent-linux/).
+ينزّل النص البرمجي الملف التنفيذي، ويتحقق من مجموعه SHA-256، ويكتب `/etc/hypha/hypha.yaml` (بالصلاحية 600)، ويثبّت الخدمة الخلفية `fr.s33d.hypha-agent` في `/Library/LaunchDaemons`، ثم يشغّلها. وتعمل `HYPHA_URL` و`HYPHA_TAGS` و`HYPHA_HOSTNAME` و`HYPHA_LANG` و`HYPHA_FORCE_CONF` و`HYPHA_TLS_PIN` كما في [Linux](/ar/docs/agent-linux/).
 
 | المسار | المحتوى |
 |---|---|

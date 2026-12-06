@@ -29,6 +29,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/agentlog"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -96,7 +97,7 @@ type Sender struct {
 	sentBytes atomic.Int64
 	dropped   atomic.Int64
 	lastOK    atomic.Int64
-	lastErr   atomic.Value // string
+	lastErr   atomic.Value // i18n.Msg
 	// secret : secret propre de l'agent (revue A4), présenté sur toutes les requêtes une fois reçu.
 	secret atomic.Value // string
 }
@@ -134,7 +135,7 @@ type payload struct {
 // New crée l'expéditeur ; en --dry-run, ni réseau ni tampon disque.
 func New(o Options) (*Sender, error) {
 	s := &Sender{o: o, limiter: agentlog.NewLimiter(time.Minute), queue: make(chan *payload, queueSize)}
-	s.lastErr.Store("")
+	s.lastErr.Store(i18n.Msg{})
 	if o.DryRun {
 		return s, nil
 	}
@@ -206,12 +207,12 @@ func ParsePins(v string) ([][]byte, error) {
 		}
 		sum, err := base64.StdEncoding.DecodeString(b64)
 		if err != nil || len(sum) != sha256.Size {
-			return nil, fmt.Errorf("tls_pin : %q n'est pas une empreinte SHA-256 en base64", p)
+			return nil, i18n.Errorf("tls_pin : %q n'est pas une empreinte SHA-256 en base64", p)
 		}
 		out = append(out, sum)
 	}
 	if len(out) == 0 {
-		return nil, fmt.Errorf("tls_pin vide")
+		return nil, i18n.Errorf("tls_pin vide")
 	}
 	return out, nil
 }
@@ -224,7 +225,7 @@ func PinOf(spkiDER []byte) string {
 
 func checkPin(cs tls.ConnectionState, pins [][]byte) error {
 	if len(cs.PeerCertificates) == 0 {
-		return fmt.Errorf("tls_pin : le serveur ne présente aucun certificat")
+		return i18n.Errorf("tls_pin : le serveur ne présente aucun certificat")
 	}
 	sum := sha256.Sum256(cs.PeerCertificates[0].RawSubjectPublicKeyInfo)
 	for _, p := range pins {
@@ -232,7 +233,7 @@ func checkPin(cs tls.ConnectionState, pins [][]byte) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("tls_pin : la clé du serveur (%s) n'est pas celle attendue", PinOf(cs.PeerCertificates[0].RawSubjectPublicKeyInfo))
+	return i18n.Errorf("tls_pin : la clé du serveur (%s) n'est pas celle attendue", PinOf(cs.PeerCertificates[0].RawSubjectPublicKeyInfo))
 }
 
 // Start lance l'ouvrier d'envoi et, si drain, celui qui vide le tampon disque.
@@ -413,7 +414,7 @@ func (s *Sender) attempt(ctx context.Context, route string, gz []byte) outcome {
 		if err != nil {
 			msg = err.Error()
 		}
-		s.lastErr.Store(fmt.Sprintf("%s : %s", route, msg))
+		s.lastErr.Store(i18n.F("%s : %s", route, msg))
 		d := s.growBackoff()
 		if s.limiter.Allow("retry") {
 			s.o.Logger.Warn("envoi en échec, nouvel essai plus tard", "route", route, "statut", status, "err", msg, "attente", d.Round(time.Second))
@@ -422,7 +423,7 @@ func (s *Sender) attempt(ctx context.Context, route string, gz []byte) outcome {
 	default:
 		// 400, 401, 403, 413 (et tout autre refus) : renvoyer ne servirait à rien.
 		s.dropped.Add(1)
-		s.lastErr.Store(fmt.Sprintf("%s : HTTP %d %s", route, status, detail))
+		s.lastErr.Store(i18n.F("%s : HTTP %d %s", route, status, detail))
 		if s.limiter.Allow(fmt.Sprintf("drop-%d", status)) {
 			s.o.Logger.Error("corps refusé par le serveur, abandonné", "route", route, "statut", status, "détail", detail, "conseil", hint(status))
 		}
@@ -504,7 +505,7 @@ func (s *Sender) DryRun() bool { return s.o.DryRun }
 // pour les envois.
 func (s *Sender) Do(ctx context.Context, method, route string, body map[string]any) (int, []byte, error) {
 	if s.o.DryRun || s.client == nil {
-		return 0, nil, fmt.Errorf("envoi coupé (--dry-run)")
+		return 0, nil, i18n.Errorf("envoi coupé (--dry-run)")
 	}
 	var rd io.Reader
 	if body != nil {
@@ -582,7 +583,7 @@ type Stats struct {
 	BufferedBytes int64 // octets en attente dans le tampon disque
 	BufferedCount int
 	LastOK        time.Time
-	LastError     string
+	LastError     i18n.Msg
 }
 
 // TakeStats rend les compteurs et remet à zéro ceux qui portent sur l'intervalle.
@@ -590,7 +591,7 @@ func (s *Sender) TakeStats() Stats {
 	st := Stats{
 		SentBytes: s.sentBytes.Swap(0),
 		Dropped:   s.dropped.Swap(0),
-		LastError: s.lastErr.Load().(string),
+		LastError: s.lastErr.Load().(i18n.Msg),
 	}
 	if ms := s.lastOK.Load(); ms > 0 {
 		st.LastOK = time.UnixMilli(ms)

@@ -38,6 +38,7 @@ The command shows the merged configuration, secrets masked, and names the source
 | `api_key` | (required) | ingestion key, `hph_` followed by 40 characters |
 | `url` | `https://hypha.s33d.fr` | intake server; your own address when self-hosting |
 | `hostname` | system name | host name in HYPHA |
+| `language` | `fr` | Language of the local log, `hypha-agent status`, and other commands: one of the 22 interface codes (`en`, `de`, `ja`…); `HYPHA_LANG` overrides it. Texts sent to HYPHA follow each user's language |
 | `tags` | `{}` | tags added to everything the agent sends; keys `a-z 0-9 _ . - /` |
 | `interval` | `15s` | metric and check interval (1 s minimum) |
 | `tls_skip_verify` | `false` | only disable certificate checks for a self-hosted server with an internal certificate |

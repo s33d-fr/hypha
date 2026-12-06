@@ -22,7 +22,7 @@ lead: Aynı ajan, launchd daemon'u olarak, Apple çipli ve Intel işlemcili Mac'
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-Betik ikili dosyayı indirir, SHA-256 toplamını denetler, `/etc/hypha/hypha.yaml` dosyasını (kip 600) yazar, `fr.s33d.hypha-agent` daemon'unu `/Library/LaunchDaemons` içine kurar ve ardından başlatır. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` ve `HYPHA_TLS_PIN`, [Linux](/tr/docs/agent-linux/)'ta olduğu gibi çalışır.
+Betik ikili dosyayı indirir, SHA-256 toplamını denetler, `/etc/hypha/hypha.yaml` dosyasını (kip 600) yazar, `fr.s33d.hypha-agent` daemon'unu `/Library/LaunchDaemons` içine kurar ve ardından başlatır. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` ve `HYPHA_TLS_PIN`, [Linux](/tr/docs/agent-linux/)'ta olduğu gibi çalışır.
 
 | Yol | İçerik |
 |---|---|

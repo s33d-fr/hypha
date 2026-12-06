@@ -18,6 +18,10 @@ url: https://hypha.s33d.fr
 # Nom de l'hôte dans HYPHA ; vide = nom système, en minuscules.
 hostname: ""
 
+# Langue du journal local et des commandes (status, check-config…) : un des 22 codes de l'interface ;
+# HYPHA_LANG la remplace. Les textes envoyés à HYPHA suivent la langue de chaque utilisateur.
+language: fr
+
 # Étiquettes ajoutées à tout ce que l'agent envoie (clés : a-z 0-9 _ . - /).
 tags: {}
 #  env: prod

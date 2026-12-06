@@ -141,28 +141,28 @@ func (l *listeners) close()                {}
 func (l *listeners) collect(ctx context.Context, now time.Time, b *model.SeriesBuilder, tags model.TagFunc) ([]model.Check, string) {
 	socks, err := l.plat.sockets(ctx)
 	if err != nil {
-		return nil, "erreur : " + err.Error()
+		return nil, i18n.F("erreur : %v", err).String()
 	}
 	rules := l.plat.rules()
 	if rules.wait != "" {
-		return nil, "partiel : " + rules.wait
+		return nil, i18n.F("partiel : %s", rules.wait).String()
 	}
 	if rules.unknown != "" {
 		c := model.Check{TS: model.Ms(now), Name: "defense.listeners", Status: model.CheckUnknown, Tags: tags(),
 			Message: i18n.F("ports en écoute sur le réseau : %s ; relevé non comparé, référence gardée", rules.unknown)}
-		return []model.Check{c}, "partiel : " + rules.unknown
+		return []model.Check{c}, i18n.F("partiel : %s", rules.unknown).String()
 	}
 	items := listenItems(socks, rules, l.ignore)
 	if !l.migrated {
 		err := l.tracker.Migrate(func(f *exposure.File) { migrateListeners(f, socks, l.plat.legacyRules(), rules, l.ignore, items) })
 		if err != nil {
-			return nil, "erreur : référence d'exposition non portée à la version courante : " + err.Error()
+			return nil, i18n.F("erreur : référence d'exposition non portée à la version courante : %v", err).String()
 		}
 		l.migrated = true
 	}
 	res, err := l.tracker.Update(now, items)
 	if err != nil {
-		return nil, "erreur : référence d'exposition non écrite : " + err.Error()
+		return nil, i18n.F("erreur : référence d'exposition non écrite : %v", err).String()
 	}
 	ts := model.Ms(now)
 	b.Gauge("defense.listeners.exposed", "count", float64(len(res.Current)))

@@ -3,6 +3,8 @@ package config
 import (
 	"strings"
 	"testing"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func TestV7Defaults(t *testing.T) {
@@ -55,7 +57,7 @@ func TestV7InstancesValidationAndRedaction(t *testing.T) {
 	}
 	// Identifiants en clair vers une autre machine : remarque.
 	c, _ = loadV5(t, "integrations:\n  nextcloud: {url: \"http://192.0.2.5\", username: admin, password: x}\n")
-	if !strings.Contains(strings.Join(c.Warnings, "\n"), "identifiants envoyés en clair") {
+	if !strings.Contains(strings.Join(i18n.Texts(c.Warnings), "\n"), "identifiants envoyés en clair") {
 		t.Errorf("remarque attendue : %v", c.Warnings)
 	}
 	_, errs = loadV5(t, "integrations:\n  nextcloud: {url: \"http://127.0.0.1\", username: admin}\n")

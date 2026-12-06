@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Samo za čitanje: ažuriranje pokreće administrator.',
   'fleet.update': 'Ažuriranje',
   'fleet.upd.idle': 'ažuran',
+  'fleet.coll.disabled': 'isključeno',
+  'fleet.coll.absent': 'nedostaje',
   'fleet.upd.queued': 'zatraženo',
   'fleet.upd.downloading': 'preuzimanje',
   'fleet.upd.verifying': 'provjera potpisa',

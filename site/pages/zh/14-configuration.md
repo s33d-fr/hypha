@@ -38,6 +38,7 @@ sudo hypha-agent check-config
 | `api_key` | （必填） | 接入密钥，`hph_` 后跟 40 个字符 |
 | `url` | `https://hypha.s33d.fr` | 接入服务器；自托管时填你自己的地址 |
 | `hostname` | 系统名称 | 在 HYPHA 中显示的主机名 |
+| `language` | `fr` | 本地日志、`hypha-agent status` 及其他命令的语言：22 个界面代码之一（`en`、`de`、`ja`…）；`HYPHA_LANG` 可覆盖此设置。发送至 HYPHA 的文本遵循每位用户的语言 |
 | `tags` | `{}` | 添加到 Agent 发送的所有数据上的标签；键允许 `a-z 0-9 _ . - /` |
 | `interval` | `15s` | 指标和检查的间隔（最小 1 秒） |
 | `tls_skip_verify` | `false` | 仅在使用内部证书的自托管服务器上才关闭证书校验 |

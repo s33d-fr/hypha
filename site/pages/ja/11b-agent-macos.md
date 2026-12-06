@@ -22,7 +22,7 @@ lead: 同じエージェントを launchd デーモンとして、Apple シリ�
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-スクリプトはバイナリをダウンロードして SHA-256 を検証し、`/etc/hypha/hypha.yaml`（パーミッション 600）を書き込み、`fr.s33d.hypha-agent` デーモンを `/Library/LaunchDaemons` にインストールしてから起動します。`HYPHA_URL`、`HYPHA_TAGS`、`HYPHA_HOSTNAME`、`HYPHA_FORCE_CONF`、`HYPHA_TLS_PIN` は [Linux](/ja/docs/agent-linux/) と同じように使えます。
+スクリプトはバイナリをダウンロードして SHA-256 を検証し、`/etc/hypha/hypha.yaml`（パーミッション 600）を書き込み、`fr.s33d.hypha-agent` デーモンを `/Library/LaunchDaemons` にインストールしてから起動します。`HYPHA_URL`、`HYPHA_TAGS`、`HYPHA_HOSTNAME`、`HYPHA_LANG`、`HYPHA_FORCE_CONF`、`HYPHA_TLS_PIN` は [Linux](/ja/docs/agent-linux/) と同じように使えます。
 
 | パス | 内容 |
 |---|---|

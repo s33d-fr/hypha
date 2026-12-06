@@ -78,7 +78,7 @@ func probeDNS(ctx context.Context, target string, cfg map[string]any) Result {
 	return Result{OK: true, LatencyMS: ptrMS(latency), Details: details}
 }
 
-var errDNSTimeout = errors.New("délai dépassé")
+var errDNSTimeout = i18n.Errorf("délai dépassé")
 
 // dnsQuery envoie la question en UDP (puis en TCP si la réponse est tronquée).
 func dnsQuery(ctx context.Context, ns, name string, qt dnsmessage.Type, timeout time.Duration) ([]string, uint32, dnsmessage.RCode, error) {

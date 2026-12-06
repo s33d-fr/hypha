@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -124,7 +125,7 @@ func profileInstance(t *testing.T, yaml string) config.OpenMetricsInstance {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) > 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) > 0 {
 		t.Fatalf("conf refusée : %v", errs)
 	}
 	return c.Integrations.OpenMetrics[0]
@@ -318,7 +319,7 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	errs := strings.Join(c.Validate(true), "\n")
+	errs := strings.Join(i18n.Texts(c.Validate(true)), "\n")
 	for _, want := range []string{"profil \"inconnu\" inconnu", "url invalide", "name en double", "identifiants dans l'url", "motif de métrique"} {
 		if !strings.Contains(errs, want) {
 			t.Errorf("erreur attendue %q dans :\n%s", want, errs)

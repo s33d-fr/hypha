@@ -230,7 +230,7 @@ func (a *activeDirectory) collect(ctx context.Context, now time.Time, b *model.S
 	}
 	if !a.d.present() {
 		if a.cfg.Enabled == "true" {
-			return nil, "erreur : rôle AD DS absent (service NTDS)"
+			return nil, i18n.F("erreur : rôle AD DS absent (service NTDS)").String()
 		}
 		_, st := a.det.failed("rôle AD DS absent")
 		return nil, st
@@ -303,7 +303,7 @@ func (a *activeDirectory) collect(ctx context.Context, now time.Time, b *model.S
 		if ntdsUp && (err == nil || errors.Is(err, errNoData)) {
 			checks = append(checks, connCheck("active_directory.can_connect", ts, true, i18n.F("annuaire en marche (compteurs NTDS lus)"), tags()))
 		}
-		return checks, "partiel : " + perr.Error()
+		return checks, i18n.F("partiel : %v", perr).String()
 	}
 	dirErr := ""
 	for _, e := range info.Errors {

@@ -364,7 +364,7 @@ func (k *Kubernetes) collect(ctx context.Context, now time.Time, b *model.Series
 		if silent, st := k.det.failed(msg.String()); silent {
 			return nil, st
 		}
-		return []model.Check{{TS: ts, Name: "kubernetes.can_connect", Status: model.CheckCrit, Message: msg, Tags: tags(base...)}}, "erreur : " + msg.String()
+		return []model.Check{{TS: ts, Name: "kubernetes.can_connect", Status: model.CheckCrit, Message: msg, Tags: tags(base...)}}, i18n.F("erreur : %s", msg.String()).String()
 	}
 	switch {
 	case k.url == "":
@@ -500,7 +500,7 @@ func (k *Kubernetes) collect(ctx context.Context, now time.Time, b *model.Series
 	if len(problems) > 0 {
 		conn.Status, conn.Message = model.CheckWarn, i18n.F("%s ; lecture partielle : %s", conn.Message, i18n.Join(problems, " ; ").Truncate(400))
 		checks = append(checks, conn)
-		return checks, "partiel : " + model.Truncate(problems[0].String(), 200)
+		return checks, i18n.F("partiel : %s", model.Truncate(problems[0].String(), 200)).String()
 	}
 	return append(checks, conn), "ok"
 }

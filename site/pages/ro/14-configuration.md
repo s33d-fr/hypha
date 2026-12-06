@@ -38,6 +38,7 @@ Comanda arată configurația îmbinată, cu secretele mascate, și numește fiș
 | `api_key` | (obligatorie) | cheie de ingestie, `hph_` urmat de 40 de caractere |
 | `url` | `https://hypha.s33d.fr` | serverul de primire; adresa ta, dacă îl găzduiești singur |
 | `hostname` | numele sistemului | numele gazdei în HYPHA |
+| `language` | `fr` | Limba jurnalului local, `hypha-agent status` și a celorlalte comenzi: unul dintre cele 22 de coduri ale interfeței (`en`, `de`, `ja`…); `HYPHA_LANG` o înlocuiește. Textele trimise către HYPHA urmează limba fiecărui utilizator |
 | `tags` | `{}` | etichete adăugate la tot ce trimite agentul; chei `a-z 0-9 _ . - /` |
 | `interval` | `15s` | intervalul metricilor și al verificărilor (minimum 1 s) |
 | `tls_skip_verify` | `false` | dezactivează verificarea certificatelor doar pentru un server autogăzduit cu certificat intern |

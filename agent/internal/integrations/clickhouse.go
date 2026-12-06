@@ -189,7 +189,7 @@ func (c *ClickHouse) collect(ctx context.Context, now time.Time, b *model.Series
 	}
 	checks := []model.Check{c.okCheck(ts, tags, i18n.F("ClickHouse %s joignable", ver[0][0]))}
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(errs, " ; ")).String()
 	}
 	return checks, "ok"
 }

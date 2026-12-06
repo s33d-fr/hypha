@@ -102,7 +102,7 @@ func (v *VSphere) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 	}
 	if len(v.targets) == 0 {
 		if v.cfg.Enabled == "true" {
-			return nil, "erreur : aucune cible vSphere"
+			return nil, i18n.F("erreur : aucune cible vSphere").String()
 		}
 		return nil, "absent"
 	}
@@ -112,7 +112,7 @@ func (v *VSphere) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 	v.mu.Unlock()
 	v.once.Do(v.start)
 	if s.at.IsZero() {
-		return nil, "partiel : premier relevé en cours"
+		return nil, i18n.F("partiel : premier relevé en cours").String()
 	}
 	ts := model.Ms(now)
 	if now.Sub(s.at) > 3*v.cfg.Interval.D()+time.Minute {
@@ -121,7 +121,7 @@ func (v *VSphere) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 			out = append(out, canConnect("vsphere", ts, false, i18n.F("aucun relevé depuis %s", now.Sub(s.at).Round(time.Second)),
 				tags("vsphere_target", t.cfg.Name)))
 		}
-		return out, "erreur : relevé périmé"
+		return out, i18n.F("erreur : relevé périmé").String()
 	}
 	out := make([]model.Check, 0, len(s.checks))
 	for _, c := range s.checks {
@@ -132,7 +132,7 @@ func (v *VSphere) collect(_ context.Context, now time.Time, b *model.SeriesBuild
 	}
 	v.pub.publish(now, s.resources, "vsphere", "ok")
 	if len(s.errs) > 0 {
-		return out, fmt.Sprintf("partiel : %d cible(s) en échec", len(s.errs))
+		return out, i18n.F("partiel : %d cible(s) en échec", len(s.errs)).String()
 	}
 	return out, "ok"
 }

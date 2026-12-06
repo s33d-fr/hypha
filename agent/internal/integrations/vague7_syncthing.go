@@ -80,7 +80,7 @@ func (s *Syncthing) collect(ctx context.Context, now time.Time, b *model.SeriesB
 		if kerr != nil {
 			reason = kerr.Error()
 		}
-		return []model.Check{s.okCheck(ts, tags, i18n.F("Syncthing joignable"))}, "partiel : " + reason
+		return []model.Check{s.okCheck(ts, tags, i18n.F("Syncthing joignable"))}, i18n.F("partiel : %s", reason).String()
 	}
 	s.http.headers = map[string]string{"X-API-Key": key}
 	var checks []model.Check
@@ -92,7 +92,7 @@ func (s *Syncthing) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	if err := s.http.getJSON(ctx, "/rest/system/version", &ver); err != nil {
 		// La clé est vérifiée ici : sans elle, rien d'autre ne se lit.
 		checks = append(checks, s.okCheck(ts, tags, i18n.F("Syncthing joignable")))
-		return checks, "partiel : " + err.Error()
+		return checks, i18n.F("partiel : %v", err).String()
 	}
 	b.Gauge("syncthing.info", "", 1, append(append([]string{}, kv...), "version", ver.Version)...)
 
@@ -142,7 +142,7 @@ func (s *Syncthing) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	}
 	checks = append(checks, s.okCheck(ts, tags, i18n.F("Syncthing %s joignable", ver.Version)))
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(errs, " ; ")).String()
 	}
 	return checks, "ok"
 }

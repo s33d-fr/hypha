@@ -166,7 +166,7 @@ func (w *windowsDNS) collect(ctx context.Context, now time.Time, b *model.Series
 	}
 	if !w.d.present() {
 		if w.cfg.Enabled == "true" {
-			return nil, "erreur : rôle DNS absent (service DNS)"
+			return nil, i18n.F("erreur : rôle DNS absent (service DNS)").String()
 		}
 		_, st := w.det.failed("rôle DNS absent")
 		return nil, st
@@ -293,7 +293,7 @@ func (w *windowsDNS) collect(ctx context.Context, now time.Time, b *model.Series
 		}
 	}
 	if perr != nil {
-		return checks, "partiel : " + perr.Error()
+		return checks, i18n.F("partiel : %v", perr).String()
 	}
 	return checks, "ok"
 }

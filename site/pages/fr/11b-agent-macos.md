@@ -22,7 +22,7 @@ lead: Le même agent, en démon launchd, pour les Mac à puce Apple et les Mac I
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_votre_cle bash
 ```
 
-Le script télécharge le binaire, vérifie sa somme SHA-256, écrit `/etc/hypha/hypha.yaml` (droits 600), pose le démon `fr.s33d.hypha-agent` dans `/Library/LaunchDaemons`, puis le démarre. Les variables `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` et `HYPHA_TLS_PIN` sont celles de [Linux](/docs/agent-linux/).
+Le script télécharge le binaire, vérifie sa somme SHA-256, écrit `/etc/hypha/hypha.yaml` (droits 600), pose le démon `fr.s33d.hypha-agent` dans `/Library/LaunchDaemons`, puis le démarre. Les variables `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` et `HYPHA_TLS_PIN` sont celles de [Linux](/docs/agent-linux/).
 
 | Chemin | Contenu |
 |---|---|

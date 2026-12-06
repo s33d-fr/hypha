@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Sondes dédiées (vague 3 des intégrations) : chaque logiciel est lu par son interface native
@@ -269,8 +271,8 @@ func (c *Config) normalizeDedicated() {
 		}
 	}
 	d := func() DedicatedIntegrations { return Default().Integrations.DedicatedIntegrations }
-	warn := func(s string) { c.Warnings = append(c.Warnings, s) }
-	fail := func(s string) { c.instErrs = append(c.instErrs, s) }
+	warn := func(m i18n.Msg) { c.Warnings = append(c.Warnings, m) }
+	fail := func(m i18n.Msg) { c.instErrs = append(c.instErrs, m) }
 	x := &in.DedicatedExtra
 	x.PHPFPM = decodeInstances("phpfpm", in.PHPFPM.Raw, func() PHPFPMConfig { v := d().PHPFPM; v.Enabled = "true"; return v },
 		func(v *PHPFPMConfig) *Multi { return &v.Multi }, warn, fail)
@@ -323,7 +325,7 @@ func (c *Config) normalizeDedicated() {
 // conf par défaut refusée bloque la mise à jour des agents Windows (0.8.0, corrigé en 0.8.1).
 func absPath(p string) bool { return strings.HasPrefix(p, "/") || filepath.IsAbs(p) }
 
-type vfn = func(string, ...any)
+type vfn = func(i18n.Format, ...any)
 
 func validURL(add vfn, at, key, raw string, schemes ...string) {
 	if raw == "" {

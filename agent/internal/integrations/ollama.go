@@ -105,7 +105,7 @@ func (o *Ollama) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 			return nil, st
 		}
 		return []model.Check{{TS: ts, Name: "ollama.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)}},
-			"erreur : " + err.Error()
+			i18n.F("erreur : %v", err).String()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 25*time.Second)
 	defer cancel()
@@ -156,7 +156,7 @@ func (o *Ollama) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	if err := o.get(ctx, base, "/api/ps", &ps); err != nil {
 		// Versions anciennes sans /api/ps : le reste est lu quand même.
 		msg = i18n.F("%s ; modèles chargés illisibles (%s)", msg, err)
-		state = "partiel : " + err.Error()
+		state = i18n.F("partiel : %v", err).String()
 	} else {
 		var size, vram float64
 		for i, m := range ps.Models {

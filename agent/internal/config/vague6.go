@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Vague 6 des intégrations : Jenkins (API JSON), GitHub (connecteur en lecture seule vers
@@ -135,8 +137,8 @@ func (c *Config) normalizeV6() {
 	trim(&in.Jenkins.URL, DefaultJenkinsURL)
 	trim(&in.Odoo.URL, DefaultOdooURL)
 	normRepos(&in.GitHub)
-	warn := func(s string) { c.Warnings = append(c.Warnings, s) }
-	fail := func(s string) { c.instErrs = append(c.instErrs, s) }
+	warn := func(m i18n.Msg) { c.Warnings = append(c.Warnings, m) }
+	fail := func(m i18n.Msg) { c.instErrs = append(c.instErrs, m) }
 	d := func() IntegrationsConfig { return Default().Integrations }
 	x := &in.V6Extra
 	x.Jenkins = decodeInstances("jenkins", in.Jenkins.Raw, func() JenkinsConfig { v := d().Jenkins; v.Enabled = "true"; return v },

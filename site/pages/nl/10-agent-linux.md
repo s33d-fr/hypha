@@ -31,6 +31,7 @@ Geaccepteerde variabelen:
 | `HYPHA_URL` | doelserver, standaard `https://hypha.s33d.fr`; je eigen adres bij zelf hosten |
 | `HYPHA_TAGS` | tags die worden toegevoegd aan alles wat de agent verstuurt: `env:prod,role:web` of `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | hostnaam in HYPHA (standaard de systeemnaam) |
+| `HYPHA_LANG` | Taal van het lokale logboek en van de opdrachtregel van de agent (`en`, `de`, `ja`…), ingesteld bij het aanmaken van het bestand; de opdracht weergegeven in **Instellingen › Agent installeren** gebruikt die van de interface; `fr` standaard |
 | `HYPHA_FORCE_CONF` | `1` herschrijft `api_key` en `url` in een bestaande configuratie |
 | `HYPHA_TLS_PIN` | zelf gehoste server met een zelfondertekend certificaat of een certificaat van een interne autoriteit: vingerafdruk `sha256//…` van zijn publieke sleutel, getoond in **Instellingen › Agent installeren**; de downloads controleren die en de configuratie bewaart hem (`tls_pin`) |
 

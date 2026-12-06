@@ -32,7 +32,7 @@ func TestHypervVMs(t *testing.T) {
 		st   int
 		text string
 	}{
-		"hyperv.vm/web":             {model.CheckOK, "web en marche ; 2 point(s) de contrôle, le plus ancien de 240h0m0s"},
+		"hyperv.vm/web":             {model.CheckOK, "web en marche ; 2 point(s) de contrôle, le plus ancien de 240 h"},
 		"hyperv.vm/base":            {model.CheckCrit, "état critique (RunningCritical)"},
 		"hyperv.vm/dc":              {model.CheckCrit, "démarrage automatique est « toujours »"},
 		"hyperv.vm/essai":           {model.CheckOK, "essai arrêtée"},

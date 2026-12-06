@@ -257,7 +257,7 @@ func (x *Bind) collect(ctx context.Context, now time.Time, b *model.SeriesBuilde
 	state := "ok"
 	if s.source == "rndc" {
 		msg = i18n.F("rndc status lu (canal de statistiques JSON injoignable : requêtes et zones non relevées)")
-		state = "partiel : canal de statistiques JSON injoignable, rndc status seul"
+		state = i18n.F("partiel : canal de statistiques JSON injoignable, rndc status seul").String()
 	}
 	return []model.Check{canConnect("bind", ts, true, msg, tags())}, state
 }

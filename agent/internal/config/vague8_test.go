@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func TestV8DefaultsInstancesAndRedaction(t *testing.T) {
@@ -41,7 +43,7 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
 	in := c.Integrations.IntegrationsV8
@@ -98,7 +100,7 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	errs := strings.Join(c.Validate(true), "\n")
+	errs := strings.Join(i18n.Texts(c.Validate(true)), "\n")
 	for _, want := range []string{
 		"integrations.adguard : username et password attendus", "integrations.pihole.url : schéma", "integrations.pihole.tags",
 		"integrations.unbound.command", "integrations.unbound.timeout", "integrations.unbound.config_file",
@@ -125,7 +127,7 @@ func TestV8DefaultsValid(t *testing.T) {
 	c.APIKey = testKey
 	c.normalize()
 	var errs []string
-	c.validateV8(func(f string, a ...any) { errs = append(errs, f) }, func(string, ...any) {})
+	c.validateV8(func(f i18n.Format, a ...any) { errs = append(errs, string(f)) }, func(i18n.Format, ...any) {})
 	if len(errs) != 0 {
 		t.Fatalf("conf par défaut refusée : %v", errs)
 	}

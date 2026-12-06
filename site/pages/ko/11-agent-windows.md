@@ -26,7 +26,7 @@ lead: 성능 카운터, 이벤트 로그, 서비스를 읽는 “Hypha Agent”�
 
 스크립트는 `hypha-agent.exe`를 `C:\Program Files\Hypha`에 내려받아 SHA-256 합계를 확인하고, `C:\ProgramData\Hypha\hypha.yaml`을 쓴 다음, **Hypha Agent** 서비스(짧은 이름 `HyphaAgent`)를 설치하고 시작해요. 자동 시작, LocalSystem 계정으로 실행되고 실패하면 다시 시작돼요.
 
-변수 `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF`, `HYPHA_TLS_PIN`(`curl.exe`를 통해, Windows Server 2019 이상)은 [Linux](/ko/docs/agent-linux/#install-in-one-command)와 같은 방식으로 동작해요.
+변수 `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF`, `HYPHA_TLS_PIN`(`curl.exe`를 통해, Windows Server 2019 이상)은 [Linux](/ko/docs/agent-linux/#install-in-one-command)와 같은 방식으로 동작해요.
 
 ## 확인하기
 

@@ -36,11 +36,14 @@ function updateBadge(a) {
     a.target_version ? h('span', { class: 'xsmall muted mono' }, '→ ' + a.target_version) : null);
 }
 
+// État d'un collecteur : codes de l'agent (ok, disabled, absent) traduits ; phrases déjà rendues par le serveur.
+function collState(v) { return v === 'disabled' || v === 'absent' ? t('fleet.coll.' + v) : String(v); }
+
 function collectors(a) {
   const c = a.collectors && typeof a.collectors === 'object' ? a.collectors
     : a.status && typeof a.status === 'object' && a.status.collectors ? a.status.collectors : null;
   if (!c || !Object.keys(c).length) return h('span', { class: 'muted' }, '-');
-  return h('div', { class: 'tags' }, Object.entries(c).slice(0, 10).map(([k, v]) => h('span', { class: ['badge', v === 'ok' ? 'ok' : v === 'absent' || v === 'disabled' ? 'muted' : 'warn'], title: k + ' : ' + v }, k)));
+  return h('div', { class: 'tags' }, Object.entries(c).slice(0, 10).map(([k, v]) => h('span', { class: ['badge', v === 'ok' ? 'ok' : v === 'absent' || v === 'disabled' ? 'muted' : 'warn'], title: k + ' : ' + collState(v) }, k)));
 }
 
 function capabilities(a) {

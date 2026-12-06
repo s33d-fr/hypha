@@ -458,7 +458,7 @@ func (o *OpenLDAP) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 	}
 	checks := []model.Check{o.okCheck(ts, tags, i18n.F("%s joignable", model.Truncate(version, 120)))}
 	if len(errs) > 0 {
-		return checks, "partiel : " + strings.Join(errs, " ; ")
+		return checks, i18n.F("partiel : %s", strings.Join(errs, " ; ")).String()
 	}
 	return checks, "ok"
 }

@@ -15,6 +15,7 @@ import (
 	"github.com/shirou/gopsutil/v4/mem"
 
 	"s33d.fr/hypha/agent/internal/hostfs"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -37,7 +38,7 @@ func readCPU() (cpuTimes, error) {
 		return cpuTimes{}, err
 	}
 	if len(t) == 0 {
-		return cpuTimes{}, fmt.Errorf("/proc/stat vide")
+		return cpuTimes{}, i18n.Errorf("/proc/stat vide")
 	}
 	c := t[0]
 	user := c.User + c.Nice
@@ -98,7 +99,7 @@ func (s *System) collectOS(b *model.SeriesBuilder, _ float64, cores int) []error
 	}
 
 	if total, running, zombie, err := processStates(); err != nil {
-		errs = append(errs, fmt.Errorf("processus : %w", err))
+		errs = append(errs, i18n.Errorf("processus : %w", err))
 	} else {
 		b.Gauge("system.processes.count", "count", float64(total))
 		b.Gauge("system.processes.running", "count", float64(running))
@@ -240,7 +241,7 @@ func readTCPStates() (map[string]int, error) {
 		f.Close()
 	}
 	if !found {
-		return nil, fmt.Errorf("/proc/net/tcp illisible")
+		return nil, i18n.Errorf("/proc/net/tcp illisible")
 	}
 	return out, nil
 }

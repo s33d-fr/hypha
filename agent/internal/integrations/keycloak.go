@@ -135,7 +135,7 @@ func (k *Keycloak) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 				}
 			}
 			return []model.Check{{TS: ts, Name: "keycloak.can_connect", Status: model.CheckCrit,
-				Message: i18n.F("Keycloak pas prêt : %s", firstNonEmpty(strings.Join(down, ", "), h.Status)), Tags: tags(kv...)}}, "erreur : pas prêt"
+				Message: i18n.F("Keycloak pas prêt : %s", firstNonEmpty(strings.Join(down, ", "), h.Status)), Tags: tags(kv...)}}, i18n.F("erreur : pas prêt").String()
 		}
 	}
 	state := "ok"
@@ -162,7 +162,7 @@ func (k *Keycloak) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 				return k.fail(ts, tags, err)
 			}
 			checks = append(checks, model.Check{TS: ts, Name: "keycloak.admin_api", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)})
-			state = "partiel : " + err.Error()
+			state = i18n.F("partiel : %v", err).String()
 		} else {
 			k.det.ok()
 			sort.Slice(realms, func(i, j int) bool { return realms[i].Realm < realms[j].Realm })
@@ -203,7 +203,7 @@ func (k *Keycloak) collect(ctx context.Context, now time.Time, b *model.SeriesBu
 			st, msg := model.CheckOK, i18n.F("API d'administration lue (%d royaume(s))", len(realms))
 			if len(errs) > 0 {
 				st, msg = model.CheckWarn, i18n.Join(errs, " ; ")
-				state = "partiel : " + msg.String()
+				state = i18n.F("partiel : %s", msg.String()).String()
 			}
 			checks = append(checks, model.Check{TS: ts, Name: "keycloak.admin_api", Status: st, Message: msg.Truncate(400), Tags: tags(kv...)})
 		}

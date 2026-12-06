@@ -151,7 +151,7 @@ func (p *probe) fail(ts int64, tags model.TagFunc, err error) ([]model.Check, st
 		return nil, st
 	}
 	return []model.Check{{TS: ts, Name: p.can, Status: model.CheckCrit, Message: i18n.FromErr(err),
-		Tags: tags(p.where...)}}, "erreur : " + err.Error()
+		Tags: tags(p.where...)}}, i18n.F("erreur : %v", err).String()
 }
 
 // okCheck : contrôle de joignabilité en OK.

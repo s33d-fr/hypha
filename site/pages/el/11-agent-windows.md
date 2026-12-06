@@ -26,7 +26,7 @@ lead: Μια υπηρεσία Windows, το "Hypha Agent", που διαβάζε
 
 Το script κατεβάζει το `hypha-agent.exe` στο `C:\Program Files\Hypha`, ελέγχει το άθροισμα SHA-256, γράφει το `C:\ProgramData\Hypha\hypha.yaml`, και μετά εγκαθιστά και εκκινεί την υπηρεσία **Hypha Agent** (σύντομο όνομα `HyphaAgent`), αυτόματη εκκίνηση, λογαριασμός LocalSystem, επανεκκίνηση σε περίπτωση αποτυχίας.
 
-Οι μεταβλητές `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` και `HYPHA_TLS_PIN` (μέσω `curl.exe`, Windows Server 2019 και νεότερο) λειτουργούν όπως σε [Linux](/el/docs/agent-linux/).
+Οι μεταβλητές `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` και `HYPHA_TLS_PIN` (μέσω `curl.exe`, Windows Server 2019 και νεότερο) λειτουργούν όπως σε [Linux](/el/docs/agent-linux/).
 
 ## Έλεγχος
 

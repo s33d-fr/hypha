@@ -17,6 +17,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Store est un répertoire d'état. En lecture seule (--dry-run), aucune écriture n'a lieu :
@@ -126,7 +128,7 @@ func (s *Store) WriteSecret(name string, data []byte) error {
 }
 
 // ErrReadOnly : écriture demandée sur un dossier d'état en lecture seule (--dry-run).
-var ErrReadOnly = errors.New("dossier d'état en lecture seule (--dry-run)")
+var ErrReadOnly = i18n.Errorf("dossier d'état en lecture seule (--dry-run)")
 
 // AgentID rend l'identifiant persistant de l'agent, créé au premier démarrage et jamais
 // régénéré (contrat § 5). En lecture seule, un identifiant éphémère est rendu sans être

@@ -144,9 +144,9 @@ func (s *Server) State() string {
 	defer s.mu.Unlock()
 	switch {
 	case len(s.errs) > 0 && len(s.listening) == 0:
-		return "erreur : " + strings.Join(s.errs, " ; ")
+		return i18n.F("erreur : %s", strings.Join(s.errs, " ; ")).String()
 	case len(s.errs) > 0:
-		return "partiel : " + strings.Join(s.errs, " ; ")
+		return i18n.F("partiel : %s", strings.Join(s.errs, " ; ")).String()
 	}
 	return "ok"
 }
@@ -236,7 +236,7 @@ func (s *Server) serveConn(ctx context.Context, c net.Conn) {
 	}
 }
 
-var errTooLong = errors.New("trame trop longue")
+var errTooLong = i18n.Errorf("trame trop longue")
 
 // readFrame lit une trame : « LONGUEUR SP MESSAGE » (octet-counting, RFC 6587 § 3.4.1) si elle
 // commence par un chiffre, sinon jusqu'à la fin de ligne.

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -44,7 +45,7 @@ func loadIntegrations(t *testing.T, key, body string) config.IntegrationsConfig 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) > 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) > 0 {
 		t.Fatalf("conf refusée : %v", errs)
 	}
 	return c.Integrations
@@ -132,7 +133,7 @@ func TestGuardTimeout(t *testing.T) {
 	var g guard
 	release := make(chan struct{})
 	_, err := guardRun(&g, 20*time.Millisecond, func() (int, error) { <-release; return 1, nil })
-	if err == nil || !strings.Contains(err.Error(), "délai de 20ms dépassé") {
+	if err == nil || !strings.Contains(err.Error(), "délai de 20 ms dépassé") {
 		t.Fatalf("délai : %v", err)
 	}
 	// Relevé précédent encore bloqué : on n'en empile pas un second.

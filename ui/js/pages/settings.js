@@ -151,6 +151,15 @@ async function renderInstall(root, ctx) {
     if (os === 'docker') return cmd.replace(/ (\S+\/agent-docker:)/, ` -e HYPHA_TLS_PIN='${pin}' $1`);
     return cmd;
   }
+  // Langue de l'interface : celle du journal local et de la ligne de commande de l'agent (clé language).
+  function withLang(cmd) {
+    const l = getLang();
+    if (!cmd || l === 'fr' || !/^[a-z]{2}$/.test(l)) return cmd;
+    if (os === 'linux' || os === 'macos') return cmd.replace('| sudo ', `| sudo HYPHA_LANG=${l} `);
+    if (os === 'windows') return cmd.replace("$env:HYPHA_API_KEY=", `$env:HYPHA_LANG='${l}'; $env:HYPHA_API_KEY=`);
+    if (os === 'docker') return cmd.replace(/ -e HYPHA_API_KEY=/, ` -e HYPHA_LANG=${l} -e HYPHA_API_KEY=`);
+    return cmd;
+  }
   const isPinned = () => !!(tlsInfo && tlsInfo.public === false && PIN_RE.test(tlsInfo.pin || ''));
 
   function drawCommands() {
@@ -159,7 +168,7 @@ async function renderInstall(root, ctx) {
     cmdEl.appendChild(h('div', { class: 'row mb-3' }, h('span', { class: 'small muted' }, t('install.version', { v: data.version || '-' })), h('span', { class: 'spacer' }),
       data.url ? h('span', { class: 'small muted mono' }, data.url) : null));
     cmdEl.appendChild(tabs(['linux', 'windows', 'macos', 'docker'].map((k) => ({ key: k, label: t('install.os.' + k) })), os, (k) => { os = k; ctx.setParams({ os: k }, { silent: true }); drawCommands(); }));
-    const cmd = pinned(withKey(data[os]));
+    const cmd = withLang(pinned(withKey(data[os])));
     const box = h('div', { class: 'col gap-3 mt-3' });
     box.appendChild(h('div', { class: 'small text-2' }, t('install.hint.' + os)));
     box.appendChild(cmd ? codeBlock(cmd) : h('div', { class: 'muted small' }, t('install.no_cmd')));

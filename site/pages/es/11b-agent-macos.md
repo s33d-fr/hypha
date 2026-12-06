@@ -22,7 +22,7 @@ lead: El mismo agente, como daemon de launchd, para Mac con chip de Apple y Mac 
 curl -fsSL https://hypha.s33d.fr/install/install.sh | sudo HYPHA_API_KEY=hph_your_key bash
 ```
 
-El script descarga el binario, comprueba su suma SHA-256, escribe `/etc/hypha/hypha.yaml` (modo 600), instala el daemon `fr.s33d.hypha-agent` en `/Library/LaunchDaemons` y después lo inicia. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` y `HYPHA_TLS_PIN` funcionan como en [Linux](/es/docs/agent-linux/).
+El script descarga el binario, comprueba su suma SHA-256, escribe `/etc/hypha/hypha.yaml` (modo 600), instala el daemon `fr.s33d.hypha-agent` en `/Library/LaunchDaemons` y después lo inicia. `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` y `HYPHA_TLS_PIN` funcionan como en [Linux](/es/docs/agent-linux/).
 
 | Ruta | Contenido |
 |---|---|

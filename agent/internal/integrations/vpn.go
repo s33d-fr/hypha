@@ -172,7 +172,7 @@ func (o *OpenVPN) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		}
 		if err != nil {
 			checks = append(checks, canConnect("openvpn", ts, false, i18n.FromErr(err), tags("instance", inst)))
-			state = "partiel : " + err.Error()
+			state = i18n.F("partiel : %v", err).String()
 			continue
 		}
 		fi, _ := os.Stat(f)

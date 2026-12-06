@@ -113,7 +113,7 @@ func (h *Hyperv) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 	}
 	if err == nil && r.Absent {
 		if h.cfg.Enabled == "true" {
-			return nil, "erreur : rôle Hyper-V absent (service vmms)"
+			return nil, i18n.F("erreur : rôle Hyper-V absent (service vmms)").String()
 		}
 		return nil, "absent"
 	}
@@ -121,7 +121,7 @@ func (h *Hyperv) collect(ctx context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := h.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return []model.Check{canConnect("hyperv", ts, false, i18n.FromErr(err).Truncate(300), tags())}, "erreur : " + err.Error()
+		return []model.Check{canConnect("hyperv", ts, false, i18n.FromErr(err).Truncate(300), tags())}, i18n.F("erreur : %v", err).String()
 	}
 	h.det.ok()
 	sort.Slice(r.VMs, func(i, j int) bool { return r.VMs[i].Name < r.VMs[j].Name })

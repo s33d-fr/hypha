@@ -46,7 +46,7 @@ func (u *Updates) collect(ctx context.Context, now time.Time, b *model.SeriesBui
 		if runtime.GOOS == "windows" {
 			checks = append(checks, model.Check{TS: ts, Name: "windows.updates.pending", Status: model.CheckUnknown, Message: msg, Tags: tags()})
 		}
-		return append(checks, canConnect("updates", ts, false, msg, tags())), "erreur : " + msg.String()
+		return append(checks, canConnect("updates", ts, false, msg, tags())), i18n.F("erreur : %s", msg.String()).String()
 	}
 	u.det.ok()
 	b.Gauge("system.updates.pending", "count", float64(r.Pending))

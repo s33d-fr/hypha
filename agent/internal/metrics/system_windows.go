@@ -13,6 +13,7 @@ import (
 	gnet "github.com/shirou/gopsutil/v4/net"
 	"golang.org/x/sys/windows"
 
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 )
 
@@ -69,7 +70,7 @@ func readCPU() (cpuTimes, error) {
 		return cpuTimes{}, err
 	}
 	if len(t) == 0 {
-		return cpuTimes{}, fmt.Errorf("aucun compteur processeur")
+		return cpuTimes{}, i18n.Errorf("aucun compteur processeur")
 	}
 	c := t[0]
 	return cpuTimes{
@@ -114,7 +115,7 @@ func (s *System) collectOS(b *model.SeriesBuilder, _ float64, _ int) []error {
 
 	// Fichiers d'échange : somme de tous les pagefile.sys.
 	if devs, err := mem.SwapDevices(); err != nil {
-		errs = append(errs, fmt.Errorf("fichier d'échange : %w", err))
+		errs = append(errs, i18n.Errorf("fichier d'échange : %w", err))
 	} else {
 		var used, free uint64
 		for _, d := range devs {

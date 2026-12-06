@@ -2,10 +2,14 @@
 
 package update
 
-import "errors"
+import (
+	"errors"
+
+	"s33d.fr/hypha/agent/internal/i18n"
+)
 
 func install(installPlan) error {
-	return errors.New("mise à jour automatique non prise en charge sur ce système")
+	return i18n.Errorf("mise à jour automatique non prise en charge sur ce système")
 }
 
 // ApplyStaged : sans objet hors Linux.

@@ -1151,14 +1151,14 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	msg := strings.Join(cfg.Validate(false), "\n")
+	msg := strings.Join(i18n.Texts(cfg.Validate(false)), "\n")
 	for _, want := range []string{"boxes[1] : name invalide", "password ou password_file manquant", `type "bbox" inconnu`,
 		"tls_pin invalide", `listeners.ignore : "ssh"`, "auth.threshold 0", `"pas-une-adresse"`} {
 		if !strings.Contains(msg, want) {
 			t.Errorf("erreur attendue %q dans :\n%s", want, msg)
 		}
 	}
-	if !strings.Contains(strings.Join(cfg.Warnings, "\n"), "url en clair (http)") {
+	if !strings.Contains(strings.Join(i18n.Texts(cfg.Warnings), "\n"), "url en clair (http)") {
 		t.Errorf("avertissement http attendu : %v", cfg.Warnings)
 	}
 	// Valeurs par défaut : défense active, aucune box.

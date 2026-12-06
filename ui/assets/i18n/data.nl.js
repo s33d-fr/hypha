@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Alleen lezen: de update wordt gestart door een beheerder.',
   'fleet.update': 'Update',
   'fleet.upd.idle': 'bijgewerkt',
+  'fleet.coll.disabled': 'uitgeschakeld',
+  'fleet.coll.absent': 'afwezig',
   'fleet.upd.queued': 'aangevraagd',
   'fleet.upd.downloading': 'downloaden',
   'fleet.upd.verifying': 'handtekening controleren',

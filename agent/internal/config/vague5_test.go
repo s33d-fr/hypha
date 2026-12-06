@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func loadV5(t *testing.T, yaml string) (*Config, string) {
@@ -17,7 +19,7 @@ func loadV5(t *testing.T, yaml string) (*Config, string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return c, strings.Join(c.Validate(true), "\n")
+	return c, strings.Join(i18n.Texts(c.Validate(true)), "\n")
 }
 
 func TestV5Defaults(t *testing.T) {

@@ -26,7 +26,7 @@ Začetek vrstice omogoči TLS 1.2, ki ga PowerShell 5.1 v sistemih Windows Serve
 
 Skripta prenese `hypha-agent.exe` v `C:\Program Files\Hypha`, preveri njegovo vsoto SHA-256, zapiše `C:\ProgramData\Hypha\hypha.yaml`, nato namesti in zažene storitev **Hypha Agent** (kratko ime `HyphaAgent`), samodejni zagon, račun LocalSystem, ob napaki ponovno zagnana.
 
-Spremenljivke `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_FORCE_CONF` in `HYPHA_TLS_PIN` (prek `curl.exe`, Windows Server 2019 in novejši) delujejo kot v [Linuxu](/sl/docs/agent-linux/#install-in-one-command).
+Spremenljivke `HYPHA_URL`, `HYPHA_TAGS`, `HYPHA_HOSTNAME`, `HYPHA_LANG`, `HYPHA_FORCE_CONF` in `HYPHA_TLS_PIN` (prek `curl.exe`, Windows Server 2019 in novejši) delujejo kot v [Linuxu](/sl/docs/agent-linux/#install-in-one-command).
 
 ## Preverjanje
 

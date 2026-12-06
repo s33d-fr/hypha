@@ -110,6 +110,8 @@ async def get_host(host_id: int, request: Request, p: Principal = Depends(viewer
             SELECT id, version, os, arch, last_ip, status, first_seen, last_seen
               FROM agents WHERE org_id = %s AND host_id = %s ORDER BY last_seen DESC LIMIT 1
         """, (p.org_id, host_id))
+        if host["agent"]:
+            agent_i18n.etat_agent(host["agent"].get("status"), lang)
         host["checks"] = await fetch_all(conn, """
             SELECT DISTINCT ON (check_name, tags) check_name AS name, status, message, tags, ts
               FROM check_runs
@@ -235,7 +237,7 @@ async def list_checks(request: Request, host_id: int | None = None, name: str = 
 
 
 @router.get("/agents")
-async def list_agents(p: Principal = Depends(viewer)):
+async def list_agents(request: Request, p: Principal = Depends(viewer)):
     async with rt().db.reader() as conn:
         rows = await fetch_all(conn, """
             SELECT a.id, h.hostname, a.version, a.os, a.arch, a.last_seen,
@@ -245,4 +247,7 @@ async def list_agents(p: Principal = Depends(viewer)):
              WHERE a.org_id = %s
              ORDER BY h.hostname NULLS LAST, a.id
         """, (HOST_DOWN_S, p.org_id))
+    lang = catalogue_i18n.from_request(request)
+    for r in rows:
+        agent_i18n.etat_agent(r.get("collectors"), lang)
     return ok(rows)

@@ -3,7 +3,6 @@ package integrations
 import (
 	"bytes"
 	"context"
-	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -165,7 +164,7 @@ func (g *Gunicorn) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		if silent, st := g.det.failed(err.Error()); silent {
 			return nil, st
 		}
-		return nil, "erreur : " + err.Error()
+		return nil, i18n.F("erreur : %v", err).String()
 	}
 	byPID := map[int]gunicornProc{}
 	for _, p := range procs {
@@ -255,7 +254,7 @@ func (g *Gunicorn) collect(_ context.Context, now time.Time, b *model.SeriesBuil
 		checks = append(checks, model.Check{TS: ts, Name: "gunicorn.is_running", Status: st, Message: msg, Tags: tags(kv...)})
 	}
 	if bad > 0 {
-		return checks, fmt.Sprintf("partiel : %d application(s) en défaut", bad)
+		return checks, i18n.F("partiel : %d application(s) en défaut", bad).String()
 	}
 	return checks, "ok"
 }

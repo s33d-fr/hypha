@@ -68,7 +68,7 @@ func (s *mailSession) smtpReply() (int, []string, error) {
 			return code, out, nil
 		}
 	}
-	return 0, nil, errors.New("réponse SMTP trop longue")
+	return 0, nil, i18n.Errorf("réponse SMTP trop longue")
 }
 
 func (s *mailSession) imapCmd(tag, cmd string) (string, []string, error) {
@@ -86,7 +86,7 @@ func (s *mailSession) imapCmd(tag, cmd string) (string, []string, error) {
 		}
 		untagged = append(untagged, l)
 	}
-	return "", nil, errors.New("réponse IMAP trop longue")
+	return "", nil, i18n.Errorf("réponse IMAP trop longue")
 }
 
 func (s *mailSession) greeting(proto string) (string, error) {

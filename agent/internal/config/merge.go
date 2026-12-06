@@ -5,7 +5,6 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
-	"fmt"
 	"io"
 	"net/url"
 	"os"
@@ -15,6 +14,8 @@ import (
 	"strings"
 
 	"gopkg.in/yaml.v3"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Fusion de la conf : le fichier principal, puis conf.d/*.yaml du même dossier dans l'ordre
@@ -31,11 +32,11 @@ type fileDoc struct {
 // parseDoc lit un fichier : YAML valide, objet au premier niveau, et types justes (décodage
 // strict dans une conf vierge, pour que l'erreur nomme ce fichier et sa ligne). Une clé
 // inconnue devient un avertissement, comme pour le fichier principal.
-func parseDoc(path string, data []byte, warnings *[]string) (fileDoc, error) {
+func parseDoc(path string, data []byte, warnings *[]i18n.Msg) (fileDoc, error) {
 	data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
 	var doc yaml.Node
 	if err := yaml.Unmarshal(data, &doc); err != nil {
-		return fileDoc{}, fmt.Errorf("%s : %w", path, err)
+		return fileDoc{}, i18n.Errorf("%s : %w", path, err)
 	}
 	if doc.Kind == 0 || len(doc.Content) == 0 {
 		return fileDoc{path: path}, nil
@@ -45,27 +46,27 @@ func parseDoc(path string, data []byte, warnings *[]string) (fileDoc, error) {
 		return fileDoc{path: path}, nil
 	}
 	if root.Kind != yaml.MappingNode {
-		return fileDoc{}, fmt.Errorf("%s : un objet YAML (clé: valeur) est attendu au premier niveau", path)
+		return fileDoc{}, i18n.Errorf("%s : un objet YAML (clé: valeur) est attendu au premier niveau", path)
 	}
 	scratch := Default()
 	if err := decode(data, scratch); err != nil {
-		return fileDoc{}, fmt.Errorf("%s : %w", path, err)
+		return fileDoc{}, i18n.Errorf("%s : %w", path, err)
 	}
 	for _, w := range scratch.Warnings {
-		*warnings = append(*warnings, path+" : "+w)
+		*warnings = append(*warnings, i18n.F("%s : %s", path, w))
 	}
 	return fileDoc{path: path, root: root}, nil
 }
 
 // readConfD lit les fichiers *.yaml de dir (absent = rien), triés par nom ; les fichiers
 // cachés (« . » en tête, fichiers temporaires d'un éditeur ou d'Ansible) sont ignorés.
-func readConfD(dir string, warnings *[]string) ([]fileDoc, error) {
+func readConfD(dir string, warnings *[]i18n.Msg) ([]fileDoc, error) {
 	entries, err := os.ReadDir(dir)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
 	}
 	if err != nil {
-		return nil, fmt.Errorf("%s : %w", dir, err)
+		return nil, i18n.Errorf("%s : %w", dir, err)
 	}
 	var names []string
 	for _, e := range entries {
@@ -81,7 +82,7 @@ func readConfD(dir string, warnings *[]string) ([]fileDoc, error) {
 		p := filepath.Join(dir, n)
 		data, err := os.ReadFile(p)
 		if err != nil {
-			return nil, fmt.Errorf("%s : %w", p, err)
+			return nil, i18n.Errorf("%s : %w", p, err)
 		}
 		d, err := parseDoc(p, data, warnings)
 		if err != nil {
@@ -109,7 +110,7 @@ func (c *Config) applyDocs(docs []fileDoc) error {
 		return nil
 	}
 	if err := merged.Decode(c); err != nil {
-		return fmt.Errorf("conf fusionnée (%s) : %w", strings.Join(c.Files, ", "), err)
+		return i18n.Errorf("conf fusionnée (%s) : %w", strings.Join(c.Files, ", "), err)
 	}
 	return nil
 }

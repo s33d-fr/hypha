@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 	"s33d.fr/hypha/agent/internal/state"
 )
@@ -122,7 +123,7 @@ func (f *Files) Run(ctx context.Context) {
 
 func statusFiles(n int) string {
 	if n == 0 {
-		return "ok (aucun fichier ne correspond pour l'instant)"
+		return i18n.F("ok (aucun fichier ne correspond pour l'instant)").String()
 	}
 	return "ok"
 }

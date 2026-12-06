@@ -12,6 +12,8 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Buffer est le tampon disque des envois en échec : un fichier par corps (déjà
@@ -66,7 +68,7 @@ func OpenBuffer(dir string, max int64) (*Buffer, error) {
 func (b *Buffer) Put(route string, gz []byte) (evicted int, err error) {
 	size := int64(len(route) + 1 + len(gz))
 	if size > b.max {
-		return 1, errors.New("corps plus gros que le tampon entier, jeté")
+		return 1, i18n.Errorf("corps plus gros que le tampon entier, jeté")
 	}
 	name := fmt.Sprintf("%020d-%06d.gz", time.Now().UnixNano(), b.seq.Add(1)%1000000)
 	path := filepath.Join(b.dir, name)

@@ -88,7 +88,7 @@ func (m *Memcached) collect(ctx context.Context, now time.Time, b *model.SeriesB
 			return nil, s
 		}
 		return []model.Check{{TS: ts, Name: "memcached.can_connect", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags(kv...)}},
-			"erreur : " + err.Error()
+			i18n.F("erreur : %v", err).String()
 	}
 	m.det.ok()
 	num := func(k string) (float64, bool) {

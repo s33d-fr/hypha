@@ -182,7 +182,7 @@ func (n *NvidiaGPU) queryProcesses(ctx context.Context) ([]gpuProc, error) {
 			break
 		}
 		if err != nil {
-			return nil, fmt.Errorf("processus illisibles : %v", err)
+			return nil, i18n.Errorf("processus illisibles : %v", err)
 		}
 		if len(rec) < 4 || !strings.HasPrefix(strings.TrimSpace(rec[0]), "GPU-") {
 			continue // « No running processes found » et lignes vides
@@ -225,7 +225,7 @@ func (n *NvidiaGPU) collect(ctx context.Context, now time.Time, b *model.SeriesB
 			return nil, st
 		}
 		return []model.Check{{TS: ts, Name: "gpu.can_query", Status: model.CheckCrit, Message: i18n.FromErr(err), Tags: tags()}},
-			"erreur : " + err.Error()
+			i18n.F("erreur : %v", err).String()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 40*time.Second)
 	defer cancel()
@@ -310,7 +310,7 @@ func (n *NvidiaGPU) collect(ctx context.Context, now time.Time, b *model.SeriesB
 	if n.cfg.ProcessesOn() {
 		procs, err := n.queryProcesses(ctx)
 		if err != nil {
-			state = "partiel : processus illisibles (" + err.Error() + ")"
+			state = i18n.F("partiel : processus illisibles (%v)", err).String()
 		} else {
 			count := map[string]float64{}
 			mem := map[string]map[string]float64{}

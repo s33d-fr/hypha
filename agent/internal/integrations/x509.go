@@ -6,7 +6,6 @@ import (
 	"context"
 	"crypto/x509"
 	"encoding/pem"
-	"fmt"
 	"math"
 	"os"
 	"path/filepath"
@@ -338,7 +337,7 @@ func (x *X509) collect(_ context.Context, now time.Time, b *model.SeriesBuilder,
 	}
 	state := "ok"
 	if bad > 0 {
-		state = fmt.Sprintf("partiel : %d certificat(s) illisible(s)", bad)
+		state = i18n.F("partiel : %d certificat(s) illisible(s)", bad).String()
 	}
 	checks = append(checks, canConnect("x509", ts, bad < len(certs), i18n.F("%d certificat(s) lus", len(certs)-bad), tags()))
 	return checks, state

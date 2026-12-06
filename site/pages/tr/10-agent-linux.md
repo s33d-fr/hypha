@@ -31,6 +31,7 @@ Kabul edilen değişkenler:
 | `HYPHA_URL` | hedef sunucu, varsayılan `https://hypha.s33d.fr`; kendi sunucunuzda barındırıyorsanız kendi adresiniz |
 | `HYPHA_TAGS` | ajanın gönderdiği her şeye eklenen etiketler: `env:prod,role:web` veya `{"env":"prod"}` |
 | `HYPHA_HOSTNAME` | HYPHA'daki ana makine adı (varsayılan olarak sistemin adı) |
+| `HYPHA_LANG` | Ajanın yerel günlüğü ve komut satırı dili (`en`, `de`, `ja`…), dosya oluşturulurken belirlenir; **Ayarlar › Ajanı yükle** bölümünde gösterilen komut arayüzün dilini kullanır; varsayılan `fr` |
 | `HYPHA_FORCE_CONF` | `1`, mevcut bir yapılandırmadaki `api_key` ve `url` değerlerini yeniden yazar |
 | `HYPHA_TLS_PIN` | kendinden imzalı veya dahili otoriteli sertifikası olan, kendi sunucunuzda barındırılan sunucu: açık anahtarının `sha256//…` parmak izi, **Ayarlar › Ajanı kurun** sayfasında gösterilir; indirmeler bunu denetler ve yapılandırma bunu saklar (`tls_pin`) |
 

@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func TestDedicatedDefaultsAndInstances(t *testing.T) {
@@ -37,7 +39,7 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
 	in := c.Integrations
@@ -94,7 +96,7 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	errs := strings.Join(c.Validate(true), "\n")
+	errs := strings.Join(i18n.Texts(c.Validate(true)), "\n")
 	for _, want := range []string{
 		"integrations.phpfpm.address", "integrations.phpfpm.status_path", "integrations.varnish.command",
 		"integrations.pgbouncer.dsn manquant", "integrations.proxysql.dsn", "client_id et client_secret vont ensemble",
@@ -106,7 +108,7 @@ integrations:
 			t.Errorf("erreur attendue « %s » absente de :\n%s", want, errs)
 		}
 	}
-	if !strings.Contains(strings.Join(c.Warnings, "\n"), "PrivateTmp") {
+	if !strings.Contains(strings.Join(i18n.Texts(c.Warnings), "\n"), "PrivateTmp") {
 		t.Errorf("avertissement /tmp attendu : %v", c.Warnings)
 	}
 }
@@ -118,7 +120,7 @@ func TestDedicatedDefaultsValid(t *testing.T) {
 	c.APIKey = testKey
 	c.normalize()
 	var errs []string
-	c.validateDedicated(func(f string, a ...any) { errs = append(errs, f) }, func(string, ...any) {})
+	c.validateDedicated(func(f i18n.Format, a ...any) { errs = append(errs, string(f)) }, func(i18n.Format, ...any) {})
 	if len(errs) != 0 {
 		t.Fatalf("conf par défaut refusée : %v", errs)
 	}

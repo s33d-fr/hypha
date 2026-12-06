@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Sous Windows, le défaut de deny_services ajoute RDP, Defender, pare-feu, journal d'événements,
@@ -75,7 +77,7 @@ tags: {role: base}
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
 	switch {
@@ -125,7 +127,7 @@ func TestConfDErrorOrigin(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	errs := c.Validate(true)
+	errs := i18n.Texts(c.Validate(true))
 	if len(errs) != 1 || !strings.Contains(errs[0], "community") || !strings.Contains(errs[0], "10-parc.yaml") {
 		t.Fatalf("erreur sans son fichier d'origine : %v", errs)
 	}
@@ -145,7 +147,7 @@ snmp:
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
 	y, err := c.RedactedYAML()
@@ -179,7 +181,7 @@ func TestValidateV04(t *testing.T) {
 	c.Checks.Processes = []ProcessCheck{{Name: "(", Match: "regex"}}
 	c.Integrations.VirtualBox.Resources = []string{"s33d-vm-*", "[", "a/b"}
 	c.normalize()
-	errs := strings.Join(c.Validate(true), "\n")
+	errs := strings.Join(i18n.Texts(c.Validate(true)), "\n")
 	for _, want := range []string{"rm_rf", "chemin absolu", "Mauvais Nom", "auth_key de 8", "expression régulière invalide",
 		`motif de nom invalide "["`, `motif de nom invalide "a/b"`} {
 		if !strings.Contains(errs, want) {
@@ -189,7 +191,7 @@ func TestValidateV04(t *testing.T) {
 	d := Default()
 	d.APIKey = testKey
 	d.normalize()
-	if errs := d.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(d.Validate(true)); len(errs) != 0 {
 		t.Fatalf("défauts invalides : %v", errs)
 	}
 	if d.Actions.Enabled || d.AutoUpdate || d.Synthetics.Enabled || d.SNMP.Traps.Enabled {
@@ -210,7 +212,7 @@ func TestConfDPluginsLegacyKey(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) > 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) > 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
 	in := c.Integrations
@@ -223,7 +225,7 @@ func TestConfDPluginsLegacyKey(t *testing.T) {
 	if len(c.PluginFiles) != 2 {
 		t.Fatalf("fichiers qui déclarent des greffons : %v", c.PluginFiles)
 	}
-	for _, w := range c.Warnings {
+	for _, w := range i18n.Texts(c.Warnings) {
 		if strings.Contains(w, "nagios") {
 			t.Fatalf("ancienne clé signalée comme inconnue : %s", w)
 		}

@@ -20,6 +20,8 @@ import (
 	"time"
 
 	"gopkg.in/yaml.v3"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 // Config reprend hypha.yaml clé pour clé.
@@ -27,6 +29,7 @@ type Config struct {
 	APIKey        string           `yaml:"api_key"`
 	URL           string           `yaml:"url"`
 	Hostname      string           `yaml:"hostname"`
+	Language      string           `yaml:"language"` // textes locaux ; HYPHA_LANG l'emporte, jamais la locale du système
 	RawTags       map[string]any   `yaml:"tags"`
 	Interval      Duration         `yaml:"interval"`
 	TLSSkipVerify bool             `yaml:"tls_skip_verify"`
@@ -62,12 +65,12 @@ type Config struct {
 	// origins : chemin de clé (« snmp.devices ») → fichier qui l'a posé en dernier.
 	origins map[string]string
 	// instErrs : erreurs de décodage des instances (§ 50), rendues par Validate.
-	instErrs []string
+	instErrs []i18n.Msg
 	// PluginFiles : fichiers qui déclarent integrations.plugins (contrôle de leur propriétaire
 	// avant de lancer la moindre commande).
 	PluginFiles []string `yaml:"-"`
 	// Warnings : remarques non bloquantes (clé inconnue, URL en clair…).
-	Warnings []string `yaml:"-"`
+	Warnings []i18n.Msg `yaml:"-"`
 	// Sources des valeurs surchargées par l'environnement, pour check-config.
 	FromEnv []string `yaml:"-"`
 }
@@ -271,7 +274,7 @@ func (d *Duration) UnmarshalYAML(n *yaml.Node) error {
 	}
 	v, err := time.ParseDuration(s)
 	if err != nil {
-		return fmt.Errorf("ligne %d : durée invalide %q (exemples : 15s, 1m)", n.Line, s)
+		return i18n.Errorf("ligne %d : durée invalide %q (exemples : 15s, 1m)", n.Line, s)
 	}
 	*d = Duration(v)
 	return nil
@@ -293,7 +296,7 @@ func (t *Tristate) UnmarshalYAML(n *yaml.Node) error {
 	case "false", "no", "off", "0":
 		*t = "false"
 	default:
-		return fmt.Errorf("ligne %d : valeur %q inattendue (auto, true ou false)", n.Line, n.Value)
+		return i18n.Errorf("ligne %d : valeur %q inattendue (auto, true ou false)", n.Line, n.Value)
 	}
 	return nil
 }
@@ -365,7 +368,7 @@ func Load(path string) (*Config, error) {
 		}
 		docs = append(docs, d)
 	case errors.Is(err, os.ErrNotExist) && os.Getenv("HYPHA_API_KEY") != "":
-		c.Warnings = append(c.Warnings, fmt.Sprintf("%s absent : configuration par défaut et variables d'environnement", path))
+		c.Warnings = append(c.Warnings, i18n.F("%s absent : configuration par défaut et variables d'environnement", path))
 	default:
 		return nil, err
 	}
@@ -397,7 +400,7 @@ func decode(data []byte, c *Config) error {
 	if !strings.Contains(err.Error(), "not found in type") {
 		return err
 	}
-	c.Warnings = append(c.Warnings, "clé inconnue ignorée : "+strings.TrimPrefix(err.Error(), "yaml: "))
+	c.Warnings = append(c.Warnings, i18n.F("clé inconnue ignorée : %s", strings.TrimPrefix(err.Error(), "yaml: ")))
 	dec = yaml.NewDecoder(bytes.NewReader(data))
 	if err := dec.Decode(c); err != nil && !errors.Is(err, io.EOF) {
 		return err
@@ -418,12 +421,20 @@ func (c *Config) applyEnv() {
 		c.TLSPin = v
 		c.FromEnv = append(c.FromEnv, "tls_pin (HYPHA_TLS_PIN)")
 	}
+	if v := strings.TrimSpace(os.Getenv("HYPHA_LANG")); v != "" {
+		c.Language = v
+		c.FromEnv = append(c.FromEnv, "language (HYPHA_LANG)")
+	}
 }
 
 func (c *Config) normalize() {
 	c.URL = strings.TrimRight(strings.TrimSpace(c.URL), "/")
 	c.APIKey = strings.TrimSpace(c.APIKey)
 	c.TLSPin = strings.TrimSpace(c.TLSPin)
+	c.Language = strings.ToLower(strings.TrimSpace(c.Language))
+	if c.Language == "" {
+		c.Language = "fr"
+	}
 	c.Tags = map[string]string{}
 	for k, v := range c.RawTags {
 		if v == nil {
@@ -468,16 +479,20 @@ var (
 
 // Validate rend les erreurs bloquantes ; les remarques vont dans c.Warnings.
 // requireKey est faux en --dry-run : rien n'est envoyé, la clé n'est pas nécessaire.
-func (c *Config) Validate(requireKey bool) []string {
-	var errs []string
-	add := func(f string, a ...any) { errs = append(errs, fmt.Sprintf(f, a...)) }
-	warn := func(f string, a ...any) { c.Warnings = append(c.Warnings, fmt.Sprintf(f, a...)) }
+func (c *Config) Validate(requireKey bool) []i18n.Msg {
+	var errs []i18n.Msg
+	add := func(f i18n.Format, a ...any) { errs = append(errs, i18n.F(f, a...)) }
+	warn := func(f i18n.Format, a ...any) { c.Warnings = append(c.Warnings, i18n.F(f, a...)) }
 
 	switch {
 	case c.APIKey == "" && requireKey:
 		add("api_key absente (dans le fichier ou par la variable HYPHA_API_KEY)")
 	case c.APIKey != "" && !apiKeyRe.MatchString(c.APIKey):
 		warn("api_key n'a pas la forme attendue (hph_ suivi de 40 caractères)")
+	}
+
+	if _, ok := i18n.Normalize(c.Language); c.Language != "" && !ok {
+		add("language invalide : %q (attendu : %s ; la variable HYPHA_LANG l'emporte)", c.Language, strings.Join(i18n.Langs, ", "))
 	}
 
 	if u, err := url.Parse(c.URL); err != nil || u.Host == "" || (u.Scheme != "https" && u.Scheme != "http") {
@@ -620,8 +635,8 @@ func (c *Config) Validate(requireKey bool) []string {
 	// Avec plusieurs fichiers, chaque erreur nomme celui qui a posé la clé fautive.
 	if len(c.Files) > 1 {
 		for i, e := range errs {
-			if f := c.originOf(e); f != "" {
-				errs[i] = e + " (fichier " + f + ")"
+			if f := c.originOf(e.String()); f != "" {
+				errs[i] = i18n.F("%s (fichier %s)", e, f)
 			}
 		}
 	}

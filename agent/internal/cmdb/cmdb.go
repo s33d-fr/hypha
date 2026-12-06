@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"s33d.fr/hypha/agent/internal/config"
+	"s33d.fr/hypha/agent/internal/i18n"
 	"s33d.fr/hypha/agent/internal/model"
 	"s33d.fr/hypha/agent/internal/state"
 	"s33d.fr/hypha/agent/internal/updates"
@@ -64,7 +65,7 @@ func (c *Collector) Once(ctx context.Context, force bool) {
 	defer func() {
 		if p := recover(); p != nil {
 			c.log.Error("inventaire en panique, relevé abandonné", "err", p)
-			c.setState("erreur : panique de l'inventaire")
+			c.setState(i18n.F("erreur : panique de l'inventaire").String())
 		}
 	}()
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
@@ -93,7 +94,7 @@ func (c *Collector) Once(ctx context.Context, force bool) {
 		c.log.Warn("empreinte de l'inventaire non écrite", "err", err)
 	}
 	if len(errs) > 0 {
-		c.setState("partiel : " + errs[0].Error())
+		c.setState(i18n.F("partiel : %v", errs[0]).String())
 	} else {
 		c.setState("ok")
 	}

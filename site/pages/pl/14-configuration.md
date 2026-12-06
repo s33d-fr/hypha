@@ -38,6 +38,7 @@ Polecenie pokazuje scaloną konfigurację z zamaskowanymi sekretami i wskazuje p
 | `api_key` | (wymagany) | klucz przyjmowania danych, `hph_` i 40 znaków |
 | `url` | `https://hypha.s33d.fr` | serwer przyjmujący dane; przy własnym hostingu Twój własny adres |
 | `hostname` | nazwa systemowa | nazwa hosta w HYPHA |
+| `language` | `fr` | Język lokalnego dziennika, `hypha-agent status` i innych poleceń: jeden z 22 kodów interfejsu (`en`, `de`, `ja`…); `HYPHA_LANG` go nadpisuje. Teksty wysyłane do HYPHA są w języku każdego użytkownika |
 | `tags` | `{}` | tagi dodawane do wszystkiego, co wysyła agent; klucze `a-z 0-9 _ . - /` |
 | `interval` | `15s` | odstęp między metrykami i kontrolami (minimum 1 s) |
 | `tls_skip_verify` | `false` | wyłączaj sprawdzanie certyfikatów tylko dla serwera na własnym hostingu z certyfikatem wewnętrznym |

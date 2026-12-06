@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"s33d.fr/hypha/agent/internal/i18n"
 )
 
 func TestInstancesDecodeMerge(t *testing.T) {
@@ -40,7 +42,7 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	if errs := c.Validate(true); len(errs) != 0 {
+	if errs := i18n.Texts(c.Validate(true)); len(errs) != 0 {
 		t.Fatalf("erreurs : %v", errs)
 	}
 	x := c.Integrations.Extra
@@ -88,7 +90,7 @@ integrations:
 	if err != nil {
 		t.Fatal(err)
 	}
-	all := strings.Join(c.Validate(true), "\n")
+	all := strings.Join(i18n.Texts(c.Validate(true)), "\n")
 	for _, want := range []string{
 		`integrations.aws.instances[1] : name "prod" en double`,
 		`integrations.aws.instances[1] (prod).regions : région invalide "paris"`,
@@ -102,7 +104,7 @@ integrations:
 			t.Errorf("message attendu absent : %s\n--- obtenus :\n%s", want, all)
 		}
 	}
-	if !strings.Contains(strings.Join(c.Warnings, "\n"), "integrations.kubernetes.instances[0] : clé inconnue ignorée") {
+	if !strings.Contains(strings.Join(i18n.Texts(c.Warnings), "\n"), "integrations.kubernetes.instances[0] : clé inconnue ignorée") {
 		t.Errorf("clé inconnue d'une instance non signalée : %v", c.Warnings)
 	}
 }

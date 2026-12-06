@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Iba na čítanie: aktualizáciu spúšťa správca.',
   'fleet.update': 'Aktualizácia',
   'fleet.upd.idle': 'aktuálne',
+  'fleet.coll.disabled': 'vypnuté',
+  'fleet.coll.absent': 'chýba',
   'fleet.upd.queued': 'vyžiadané',
   'fleet.upd.downloading': 'sťahovanie',
   'fleet.upd.verifying': 'overovanie podpisu',

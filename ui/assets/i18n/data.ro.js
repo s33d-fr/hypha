@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Doar citire: actualizarea se pornește de un administrator.',
   'fleet.update': 'Actualizare',
   'fleet.upd.idle': 'la zi',
+  'fleet.coll.disabled': 'dezactivat',
+  'fleet.coll.absent': 'absent',
   'fleet.upd.queued': 'cerută',
   'fleet.upd.downloading': 'descărcare',
   'fleet.upd.verifying': 'verificarea semnăturii',

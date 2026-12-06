@@ -610,6 +610,8 @@ export default {
   'fleet.read_only': 'Read only: an administrator starts updates.',
   'fleet.update': 'Update',
   'fleet.upd.idle': 'up to date',
+  'fleet.coll.disabled': 'disabled',
+  'fleet.coll.absent': 'absent',
   'fleet.upd.queued': 'requested',
   'fleet.upd.downloading': 'downloading',
   'fleet.upd.verifying': 'checking signature',

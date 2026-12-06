@@ -12,7 +12,7 @@ import (
 
 func TestFRendLeFrancaisEtLaForme(t *testing.T) {
 	m := F("%s : %d élément(s) ouvert(s), %.1f %% (%q) depuis %v", "box1", 3, 12.345, "a b", 90*time.Second)
-	want := fmt.Sprintf("%s : %d élément(s) ouvert(s), %.1f %% (%q) depuis %v", "box1", 3, 12.345, "a b", 90*time.Second)
+	want := fmt.Sprintf("%s : %d élément(s) ouvert(s), %.1f %% (%q) depuis %s", "box1", 3, 12.345, "a b", "1 min 30 s")
 	if m.String() != want {
 		t.Fatalf("français %q, attendu %q", m.String(), want)
 	}
