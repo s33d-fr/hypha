@@ -84,6 +84,33 @@ def test_composition_par_un_gabarit_pauvre(tables):
     assert A.reconnaitre("x : y") is None
 
 
+def test_date_de_l_agent_hors_du_francais(tables):
+    tables["fr"]["444444444444"] = "Hôte redémarré le {0}."
+    tables["en"]["444444444444"] = "Host restarted on {0}."
+    forme = {"k": "444444444444", "a": ["05/12/2026 à 20:00:16 CET"]}
+    assert A.render(forme, "en") == "Host restarted on 2026-12-05 20:00:16 CET."
+    assert A.render(forme, "fr") == "Hôte redémarré le 05/12/2026 à 20:00:16 CET."
+    assert A.accept(forme, "Hôte redémarré le 05/12/2026 à 20:00:16 CET.")
+    assert A.render({"k": "444444444444", "a": ["lundi à midi"]}, "en") == "Host restarted on lundi à midi."
+
+
+def test_pays_des_greffons_reconnus(monkeypatch):
+    racine = os.path.join(ICI, "..", "..", "deploy", "greffons_i18n")
+    if not os.path.isdir(racine):
+        pytest.skip("copie publique : greffons du parc absents")
+    monkeypatch.setattr(A, "_DIRS", (A._DIRS[0], racine))
+    for f in (A.table, A._catalogue, A.reconnaitre):
+        f.cache_clear()
+    f = A.reconnaitre("CRITICAL - couverture des états temps réel en baisse : Norvège et Suède : 41 % "
+                      "(25000 points servis, plus haut 61763 le 05/12 00h UTC) ; France : 30 min")
+    assert f is not None
+    ja = A.render(f, "ja")
+    assert "ノルウェーとスウェーデン" in ja and "Norvège" not in ja and "フランス" in ja, ja
+    monkeypatch.undo()
+    for f in (A.table, A._catalogue, A.reconnaitre):
+        f.cache_clear()
+
+
 def test_libelles_des_agents_0_17_reconnus():
     A._catalogue.cache_clear()
     A.reconnaitre.cache_clear()

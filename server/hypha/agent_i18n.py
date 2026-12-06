@@ -159,14 +159,22 @@ def valid(forme) -> bool:
     return ok(forme, 0)
 
 
+_DATE_FR = re.compile(r"(\d\d)/(\d\d)/(\d{4}) à (\d\d:\d\d(?::\d\d)?)( [A-Z]{2,5}| [+-]\d\d(?::?\d\d)?)?")
+
+
 def render(forme, lang: str, durees: bool = True) -> str | None:
     """Texte dans la langue ; None si une clé manque dans sa table. La forme doit être valide. Une valeur
-    brute au format des durées de Go se rend dans les unités de la langue (sauf durees=False)."""
+    brute au format des durées de Go se rend dans les unités de la langue, une date de l'agent en forme
+    ISO hors du français (sauf durees=False)."""
     if isinstance(forme, str):
         if durees and forme[-1:] == "s":
             ns = go_ns(forme)
             if ns is not None:
                 return duree(ns, lang)
+        if durees and lang != "fr" and " à " in forme:
+            m = _DATE_FR.fullmatch(forme)
+            if m:  # date écrite par l'agent (« 05/12/2026 à 20:00:16 CET ») : forme ISO hors du français
+                return f"{m[3]}-{m[2]}-{m[1]} {m[4]}{m[5] or ''}"
         return forme
     args = [render(x, lang, durees) for x in forme.get("a", [])]
     if any(a is None for a in args):
