@@ -23,6 +23,9 @@ const (
 	hasInterrupt = true
 	hasAwait     = false
 	hasInodes    = false
+	// La MIB TCP de Windows ne sépare pas les SYN retransmis : pas de part retransmise, qui
+	// sonnerait pour un serveur qui tente de joindre des hôtes muets.
+	hasTCPDataRetrans = false
 )
 
 type osState struct{}

@@ -26,6 +26,8 @@ const (
 	hasInterrupt = false
 	hasAwait     = true
 	hasInodes    = false
+	// Pas de relevé des segments TCP sous macOS.
+	hasTCPDataRetrans = false
 )
 
 type osState struct{}

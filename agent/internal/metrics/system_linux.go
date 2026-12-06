@@ -25,6 +25,8 @@ const (
 	hasInterrupt = false
 	hasAwait     = true
 	hasInodes    = true
+	// Retransmissions de données seules (SYN retirés) : la part retransmise a un sens.
+	hasTCPDataRetrans = true
 )
 
 type osState struct{}

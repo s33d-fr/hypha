@@ -55,7 +55,7 @@ CATALOG: dict[str, tuple[str | None, str, str]] = {
     "system.net.tcp.connections": ("count", "Connexions TCP par état", "system"),
     "system.net.tcp.out_segs": ("packet_per_second", "Segments TCP émis par seconde", "system"),
     "system.net.tcp.retrans_segs": ("packet_per_second", "Segments TCP retransmis par seconde (hors SYN sous Linux)", "system"),
-    "system.net.tcp.retrans_pct": ("percent", "Part des segments TCP retransmis", "system"),
+    "system.net.tcp.retrans_pct": ("percent", "Part des segments TCP retransmis (hors SYN, Linux)", "system"),
     "system.uptime": ("second", "Temps écoulé depuis le démarrage", "system"),
     "system.processes.count": ("count", "Nombre de processus", "system"),
     "system.processes.running": ("count", "Processus en cours d'exécution", "system"),

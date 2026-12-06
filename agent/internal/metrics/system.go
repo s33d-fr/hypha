@@ -402,7 +402,7 @@ func (s *System) tcpRates(b *model.SeriesBuilder, cur tcpCounters, dt float64) {
 		if okOut && okRe {
 			b.Gauge("system.net.tcp.out_segs", "packet_per_second", out)
 			b.Gauge("system.net.tcp.retrans_segs", "packet_per_second", re)
-			if cur.outSegs-p.outSegs >= tcpPctMinSegs {
+			if hasTCPDataRetrans && cur.outSegs-p.outSegs >= tcpPctMinSegs {
 				b.Gauge("system.net.tcp.retrans_pct", "percent", clampPct(re/out*100))
 			}
 		}
