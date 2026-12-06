@@ -2253,5 +2253,8 @@
 "En service depuis": "Szolgáltatásban óta",
 "Débits (par s)": "Átviteli sebesség (s⁻¹)",
 "Latence p95": "P95 késleltetés",
-"Disque plein dans {n0} h": "{n0} órán belül megtelik a lemez"
+"Disque plein dans {n0} h": "{n0} órán belül megtelik a lemez",
+"Retransmissions TCP": "TCP újrapróba",
+"Segments TCP retransmis (%)": "TCP újraküldött szegmensek (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Az újraküldött TCP szegmensek aránya 15 percben: az útvonalon, hálózati kártyán (valódi vagy emulált) vagy a hálózati kapcsolaton elveszett csomagok."
 }

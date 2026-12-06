@@ -2253,5 +2253,8 @@
 "Requêtes en cours et en attente, cache KV, jetons, préemptions, latences (premier jeton, entre jetons, de bout en bout, file d'attente).": "Query in corso e in attesa, cache KV, token, preemption, latenze (primo token, inter-token, end-to-end, coda).",
 "{{#is_alert}}{{name}} sur {{host}} : {{value}} (seuil {{threshold}}).{{/is_alert}}{{#is_warning}}{{name}} sur {{host}} approche du seuil : {{value}}.{{/is_warning}}{{#is_recovery}}{{name}} sur {{host}} : retour à la normale après {{duration}}.{{/is_recovery}}": "{{#is_alert}}{{name}} su {{host}}: {{value}} (soglia {{threshold}}).{{/is_alert}}{{#is_warning}}{{name}} su {{host}} si avvicina alla soglia: {{value}}.{{/is_warning}}{{#is_recovery}}{{name}} su {{host}}: ritorno alla normalità dopo {{duration}}.{{/is_recovery}}",
 "Latence p95": "Latenza p95",
-"Disque plein dans {n0} h": "Disco pieno tra {n0} h"
+"Disque plein dans {n0} h": "Disco pieno tra {n0} h",
+"Retransmissions TCP": "Ritrasmissioni TCP",
+"Segments TCP retransmis (%)": "Segmenti TCP ritrasmessi (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Quota di segmenti TCP ritrasmessi su 15 minuti: pacchetti persi in transito, da una scheda di rete (emulata o meno) o dal collegamento."
 }

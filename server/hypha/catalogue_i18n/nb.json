@@ -2253,5 +2253,8 @@
 "Temps moyen des serveurs amont (ms)": "Gjennomsnittlig tid for overordnede servere (ms)",
 "{{#is_alert}}{{name}} sur {{host}} : {{value}} (seuil {{threshold}}).{{/is_alert}}{{#is_warning}}{{name}} sur {{host}} approche du seuil : {{value}}.{{/is_warning}}{{#is_recovery}}{{name}} sur {{host}} : retour à la normale après {{duration}}.{{/is_recovery}}": "{{#is_alert}}Alarm: {{name}} på {{host}}: {{value}} (terskel {{threshold}}).{{/is_alert}}{{#is_warning}}Advarsel: {{name}} på {{host}} nærmer seg terskel: {{value}}.{{/is_warning}}{{#is_recovery}}{{name}} på {{host}}: tilbake til normalt etter {{duration}}.{{/is_recovery}}",
 "Latence p95": "P95-forsinkelse",
-"Disque plein dans {n0} h": "Full disk om {n0} timer"
+"Disque plein dans {n0} h": "Full disk om {n0} timer",
+"Retransmissions TCP": "TCP-omsendelser på nytt",
+"Segments TCP retransmis (%)": "TCP-segmenter sendt på nytt (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Andel av TCP-segmenter som sendes på nytt over 15 minutter: pakker tapt underveis, av et nettverkskort (emulert eller ikke) eller av lenken."
 }

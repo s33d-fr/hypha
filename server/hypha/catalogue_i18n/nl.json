@@ -2253,5 +2253,8 @@
 "Listes vides ou jamais lues": "Lege of nooit gelezen lijsten",
 "Dépôts, comptes par état, organisations, tickets ouverts et fermés, miroirs, versions publiées, mémoire et goroutines du serveur.": "Repositories, accounts per status, organisaties, open en gesloten tickets, mirrors, gepubliceerde versies, servergeheugen en goroutines.",
 "Latence p95": "P95-latentie",
-"Disque plein dans {n0} h": "Schijf vol in {n0} uur"
+"Disque plein dans {n0} h": "Schijf vol in {n0} uur",
+"Retransmissions TCP": "TCP-hertransmissies",
+"Segments TCP retransmis (%)": "Herzonden TCP-segmenten (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Deel van de hertransmissie van TCP-segmenten over 15 minuten: pakketten verloren op weg, door een netwerkkaart (emulatie of niet) of door de link."
 }

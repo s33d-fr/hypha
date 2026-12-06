@@ -2253,5 +2253,8 @@
 "Profil Java (tomcat, kafka, activemq, cassandra)": "Java profil (tomcat, kafka, activemq, cassandra)",
 "Nombre de parts actives dans une partition : au-delà de parts_to_delay_insert, les insertions ralentissent, puis sont refusées.": "Število aktivnih delov v particiji: nad parts_to_delay_insert se vstavljanja upočasnijo, nato pa so zavrnjena.",
 "Latence p95": "Zakasnitev p95",
-"Disque plein dans {n0} h": "Poln disk v {n0} h"
+"Disque plein dans {n0} h": "Poln disk v {n0} h",
+"Retransmissions TCP": "Ponovne oddaje TCP",
+"Segments TCP retransmis (%)": "Ponovno poslani segmenti TCP (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Delež ponovno poslanih odsekov TCP v 15 minutah: paketi, izgubljeni v prenosu, s strani omrežne kartice (resnične ali emulirane) ali na povezavi."
 }

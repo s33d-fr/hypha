@@ -2253,5 +2253,8 @@
 "Ligne Internet, débits et bande passante, températures, appareils connectés (nombres seuls), et ce que la box ouvre vers Internet.": "Internetová linka, rýchlosti a šírka pásma, teploty, pripojené zariadenia (len čísla) a to, čo box otvára smerom na Internet.",
 "Profil Java (tomcat, kafka, activemq, cassandra)": "Profil Java (tomcat, kafka, activemq, cassandra)",
 "Latence p95": "P95 Latencia",
-"Disque plein dans {n0} h": "Disk plný za {n0} h"
+"Disque plein dans {n0} h": "Disk plný za {n0} h",
+"Retransmissions TCP": "Preposielania TCP",
+"Segments TCP retransmis (%)": "Opakovane odoslané segmenty TCP (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Podiel opakovane odoslaných segmentov TCP za 15 minút: straty paketov na ceste, sieťovou kartou (skutočnou alebo emulovanou) alebo linkou."
 }

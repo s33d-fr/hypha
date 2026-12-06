@@ -2253,5 +2253,8 @@
 "Requêtes en cours et en attente, cache KV, jetons, préemptions, latences (premier jeton, entre jetons, de bout en bout, file d'attente).": "Εκκρεμείς και σε αναμονή ερωτήματα, cache KV, χάρτες, προεμβολές, καθυστερήσεις (πρώτος χάρτης, μεταξύ χαρτών, από άκρη σε άκρη, ουρά).",
 "{{^is_recovery}}{{host}} : sauvegarde de {{tags.backup_type}}/{{tags.backup_id}} en échec.{{/is_recovery}}{{#is_recovery}}{{host}} : sauvegarde de {{tags.backup_type}}/{{tags.backup_id}} de nouveau réussie.{{/is_recovery}}": "{{^is_recovery}}{{host}}: αποτυχία αντιγράφου ασφαλείας {{tags.backup_type}}/{{tags.backup_id}}.{{/is_recovery}}{{#is_recovery}}{{host}}: το αντίγραφο ασφαλείας {{tags.backup_type}}/{{tags.backup_id}} ολοκληρώθηκε ξανά με επιτυχία.{{/is_recovery}}",
 "Latence p95": "Καθυστέρηση p95",
-"Disque plein dans {n0} h": "Δίσκος γεμάτος σε {n0} ώρες"
+"Disque plein dans {n0} h": "Δίσκος γεμάτος σε {n0} ώρες",
+"Retransmissions TCP": "Επαναπομπές TCP",
+"Segments TCP retransmis (%)": "Επαναποσταλμένα τμήματα TCP (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Ποσοστό επαναπομπεμένων τμημάτων TCP σε 15 λεπτά: πακέτα χαμένα στη διαδρομή, από κάρτα δικτύου (εικονική ή πραγματική) ή από το链接."
 }

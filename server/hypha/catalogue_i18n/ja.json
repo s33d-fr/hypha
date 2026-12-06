@@ -2253,5 +2253,8 @@
 "Évictions": "エビクション",
 "KVM, libvirt et VirtualBox": "KVM、libvirt、VirtualBox",
 "Latence p95": "P95レイテンシ",
-"Disque plein dans {n0} h": "{n0}時間でディスクがいっぱい"
+"Disque plein dans {n0} h": "{n0}時間でディスクがいっぱい",
+"Retransmissions TCP": "TCP再送",
+"Segments TCP retransmis (%)": "再送TCPセグメント（%）",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15分間のTCPセグメント再送比率：転送中、ネットワークカード（実物または仮想）、またはリンクで失われたパケット。"
 }

@@ -215,6 +215,85 @@ var linuxTCPStates = map[string]string{
 	"09": "LAST_ACK", "0A": "LISTEN", "0B": "CLOSING", "0C": "SYN_RECV",
 }
 
+// readTCPCounters lit OutSegs et RetransSegs de la ligne « Tcp: » de /proc/net/snmp
+// (compteurs communs à IPv4 et IPv6), puis retire les SYN et SYN-ACK retransmis
+// (TCPSynRetrans de /proc/net/netstat) : un robot qui frappe des hôtes muets ou un serveur
+// visé par des balayages en retransmet en masse sans qu'aucun paquet soit perdu en route.
+func readTCPCounters() (tcpCounters, bool, error) {
+	data, err := os.ReadFile(hostfs.Proc("net", "snmp"))
+	if err != nil {
+		return tcpCounters{}, false, err
+	}
+	c, err := parseSNMPTCP(data)
+	if err != nil {
+		return c, false, err
+	}
+	if ext, err := os.ReadFile(hostfs.Proc("net", "netstat")); err == nil {
+		if syn, ok := parseSynRetrans(ext); ok && syn <= c.retransSegs {
+			c.retransSegs -= syn
+		}
+	}
+	return c, true, nil
+}
+
+// parseSynRetrans lit TCPSynRetrans de la ligne « TcpExt: » de /proc/net/netstat.
+func parseSynRetrans(data []byte) (uint64, bool) {
+	var head []string
+	for _, line := range strings.Split(string(data), "\n") {
+		if !strings.HasPrefix(line, "TcpExt:") {
+			continue
+		}
+		fl := strings.Fields(line)
+		if head == nil {
+			head = fl
+			continue
+		}
+		for i := 1; i < len(fl) && i < len(head); i++ {
+			if head[i] == "TCPSynRetrans" {
+				v, err := strconv.ParseUint(fl[i], 10, 64)
+				return v, err == nil
+			}
+		}
+		return 0, false
+	}
+	return 0, false
+}
+
+func parseSNMPTCP(data []byte) (tcpCounters, error) {
+	var head []string
+	for _, line := range strings.Split(string(data), "\n") {
+		if !strings.HasPrefix(line, "Tcp:") {
+			continue
+		}
+		fl := strings.Fields(line)
+		if head == nil {
+			head = fl
+			continue
+		}
+		var c tcpCounters
+		found := 0
+		for i := 1; i < len(fl) && i < len(head); i++ {
+			v, err := strconv.ParseUint(fl[i], 10, 64)
+			if err != nil {
+				continue
+			}
+			switch head[i] {
+			case "OutSegs":
+				c.outSegs = v
+				found++
+			case "RetransSegs":
+				c.retransSegs = v
+				found++
+			}
+		}
+		if found == 2 {
+			return c, nil
+		}
+		break
+	}
+	return tcpCounters{}, fmt.Errorf("/proc/net/snmp : compteurs TCP absents")
+}
+
 // readTCPStates compte les sockets TCP (IPv4 et IPv6) par état, sans chercher à quel
 // processus elles appartiennent : c'est le relevé léger des 15 s ; l'attribution aux
 // processus est faite par l'instantané des connexions, toutes les 60 s.

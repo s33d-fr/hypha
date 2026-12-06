@@ -154,6 +154,9 @@ func readDiskIO() (map[string]ioCounters, error) {
 	return out, nil
 }
 
+// readTCPCounters : pas de relevé des segments TCP sous macOS (contrat § 4, Linux et Windows).
+func readTCPCounters() (tcpCounters, bool, error) { return tcpCounters{}, false, nil }
+
 // readTCPStates compte les sockets TCP par état d'après netstat (IPv4 et IPv6).
 func readTCPStates() (map[string]int, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)

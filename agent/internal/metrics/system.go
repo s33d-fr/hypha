@@ -63,6 +63,7 @@ type System struct {
 	prevCPU *cpuTimes
 	prevIO  map[string]ioCounters
 	prevNet map[string]gnet.IOCountersStat
+	prevTCP *tcpCounters
 	osPrev  osState
 
 	diskAlerted map[string]bool
@@ -252,6 +253,15 @@ func (s *System) Collect(ctx context.Context, now time.Time, tags model.TagFunc)
 		}
 	}
 
+	// Segments TCP émis et retransmis, toutes interfaces : une carte qui perd des paquets en
+	// émission (carte réseau émulée, par exemple) ne laisse souvent aucune trace dans les
+	// compteurs d'erreurs des interfaces ; seules les retransmissions la trahissent.
+	if cur, ok, err := readTCPCounters(); err != nil {
+		fail("tcp segments", err)
+	} else if ok {
+		s.tcpRates(b, cur, dt)
+	}
+
 	// Durée de fonctionnement
 	if up, err := host.UptimeWithContext(ctx); err != nil {
 		fail("uptime", err)
@@ -373,6 +383,31 @@ func usageWithTimeout(path string, d time.Duration) (*disk.UsageStat, error) {
 	case <-time.After(d):
 		return nil, errUsageTimeout
 	}
+}
+
+// tcpCounters : segments TCP cumulés depuis le démarrage (IPv4 et IPv6).
+type tcpCounters struct {
+	outSegs, retransSegs uint64
+}
+
+// tcpPctMinSegs : en dessous de ce nombre de segments émis dans le cycle, la part retransmise
+// n'est pas rendue (une retransmission sur dix segments ferait 10 % sans rien dire du lien).
+const tcpPctMinSegs = 200
+
+// tcpRates rend les segments émis et retransmis par seconde, et la part retransmise.
+func (s *System) tcpRates(b *model.SeriesBuilder, cur tcpCounters, dt float64) {
+	if p := s.prevTCP; p != nil {
+		out, okOut := rate(cur.outSegs, p.outSegs, dt)
+		re, okRe := rate(cur.retransSegs, p.retransSegs, dt)
+		if okOut && okRe {
+			b.Gauge("system.net.tcp.out_segs", "packet_per_second", out)
+			b.Gauge("system.net.tcp.retrans_segs", "packet_per_second", re)
+			if cur.outSegs-p.outSegs >= tcpPctMinSegs {
+				b.Gauge("system.net.tcp.retrans_pct", "percent", clampPct(re/out*100))
+			}
+		}
+	}
+	s.prevTCP = &cur
 }
 
 // rate rend (cur − prev) / dt ; faux si le compteur est reparti de zéro.

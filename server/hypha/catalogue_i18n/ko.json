@@ -2253,5 +2253,8 @@
 "Disque manquant (critique) ou compteurs d'erreurs non nuls (avertissement) sur un système de fichiers Btrfs.": "Btrfs 파일 시스템에서 디스크 누락(경보) 또는 0이 아닌 오류 카운터(경고)",
 "Part non allouée des disques d'un Btrfs : à zéro, plus de nouveau bloc de métadonnées, écritures refusées malgré la place libre affichée.": "Btrfs 디스크의 미할당 공간: 0이며, 더 이상 메타데이터 블록이 없고 표시된 여유 공간에도 불구하고 쓰기가 거부됩니다.",
 "Latence p95": "p95 지연 시간",
-"Disque plein dans {n0} h": "{n0}시간 내 디스크 용량 초과"
+"Disque plein dans {n0} h": "{n0}시간 내 디스크 용량 초과",
+"Retransmissions TCP": "TCP 재전송",
+"Segments TCP retransmis (%)": "TCP 재전송 세그먼트(%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15분 동안 재전송된 TCP 세그먼트 비율: 전송 중, 네트워크 카드(가상이거나 실제) 또는 링크에서 손실된 패킷"
 }

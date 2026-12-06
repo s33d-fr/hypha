@@ -2253,5 +2253,8 @@
 "Jenkins marque des builds « stuck » : en attente bien au-delà de leur durée habituelle (aucun nœud ne porte l'étiquette demandée, exécuteurs tous pris).": "Jenkins 标记构建为“卡住”：等待时间远超其正常时长（没有节点具有所请求的标签，所有执行器均处于忙碌状态）。",
 "{{^is_recovery}}{{host}} : {{value}} délais dépassés par seconde ({{tags.scope}}).{{/is_recovery}}{{#is_recovery}}{{host}} : délais dépassés revenus à {{value}} par seconde ({{tags.scope}}).{{/is_recovery}}": "{{^is_recovery}}{{host}}：每秒 {{value}} 次超时（{{tags.scope}}）。{{/is_recovery}}{{#is_recovery}}{{host}}：超时次数已回落至每秒 {{value}} 次（{{tags.scope}}）。{{/is_recovery}}",
 "Latence p95": "P95 延迟",
-"Disque plein dans {n0} h": "{n0}小时后磁盘满"
+"Disque plein dans {n0} h": "{n0}小时后磁盘满",
+"Retransmissions TCP": "TCP 重传",
+"Segments TCP retransmis (%)": "TCP 重传分段（%）",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15分钟内重传的TCP段占比：在传输途中、由网卡（虚拟或物理）或由链路丢失的数据包。"
 }

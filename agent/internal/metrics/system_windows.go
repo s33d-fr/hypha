@@ -206,6 +206,45 @@ func readDrive(root string, out map[string]ioCounters) error {
 	return nil
 }
 
+var (
+	modiphlpapi            = windows.NewLazySystemDLL("iphlpapi.dll")
+	procGetTcpStatisticsEx = modiphlpapi.NewProc("GetTcpStatisticsEx")
+)
+
+// mibTCPStats reprend MIB_TCPSTATS (tcpmib.h) : quinze DWORD. Compteurs sur 32 bits : au
+// passage par zéro, rate() écarte le cycle.
+type mibTCPStats struct {
+	rtoAlgorithm, rtoMin, rtoMax, maxConn   uint32
+	activeOpens, passiveOpens, attemptFails uint32
+	estabResets, currEstab, inSegs, outSegs uint32
+	retransSegs, inErrs, outRsts, numConns  uint32
+}
+
+// readTCPCounters additionne les segments émis et retransmis d'IPv4 et d'IPv6
+// (GetTcpStatisticsEx) ; une pile IPv6 absente ne compte pas.
+func readTCPCounters() (tcpCounters, bool, error) {
+	var c tcpCounters
+	var firstErr error
+	got := false
+	for _, af := range []uintptr{windows.AF_INET, windows.AF_INET6} {
+		var st mibTCPStats
+		r, _, _ := procGetTcpStatisticsEx.Call(uintptr(unsafe.Pointer(&st)), af)
+		if r != 0 {
+			if firstErr == nil {
+				firstErr = fmt.Errorf("GetTcpStatisticsEx : code %d", r)
+			}
+			continue
+		}
+		got = true
+		c.outSegs += uint64(st.outSegs)
+		c.retransSegs += uint64(st.retransSegs)
+	}
+	if !got {
+		return tcpCounters{}, false, firstErr
+	}
+	return c, true, nil
+}
+
 // readTCPStates compte les connexions TCP (table de pile Windows, IPv4 et IPv6).
 func readTCPStates() (map[string]int, error) {
 	conns, err := gnet.Connections("tcp")

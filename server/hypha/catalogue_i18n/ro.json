@@ -2253,5 +2253,8 @@
 "Jours avant le 1er certificat échu": "Zile înainte de primul certificat expirat",
 "Profil Java (tomcat, kafka, activemq, cassandra)": "Profil Java (tomcat, kafka, activemq, cassandra)",
 "Latence p95": "Latență p95",
-"Disque plein dans {n0} h": "Disc plin în {n0} h"
+"Disque plein dans {n0} h": "Disc plin în {n0} h",
+"Retransmissions TCP": "Retransmiteri TCP",
+"Segments TCP retransmis (%)": "Segmente TCP retrase (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Proporția de segmente TCP retrmise pe 15 de minute : pachete pierdute în tranzit, de o placă de rețea (emulată sau nu) sau de link."
 }

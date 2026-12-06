@@ -2253,5 +2253,8 @@
 "Jours avant le 1er certificat échu": "İlk süresi dolan sertifikadan önceki günler",
 "{{^is_recovery}}{{host}} : la forge ({{tags.endpoint}}) ne répond plus.{{/is_recovery}}{{#is_recovery}}{{host}} : la forge répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: kod platformu ({{tags.endpoint}}) artık yanıt vermiyor.{{/is_recovery}}{{#is_recovery}}{{host}}: kod platformu yeniden yanıt veriyor.{{/is_recovery}}",
 "Disque plein dans {n0} h": "{n0} saat içinde disk dolu",
-"Latence p95": "P95 Gecikmesi"
+"Latence p95": "P95 Gecikmesi",
+"Retransmissions TCP": "TCP Yeniden Gönderimleri",
+"Segments TCP retransmis (%)": "Yeniden Gönderilen TCP Segmentleri (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15 dakikada yeniden gönderilen TCP segmentlerinin oranı: yolda, bir ağ kartı (gerçek veya sanal) veya bağlantı tarafından kaybedilen paketler."
 }

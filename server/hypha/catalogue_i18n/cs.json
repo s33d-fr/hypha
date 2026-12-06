@@ -2253,5 +2253,8 @@
 "Un port s'est ouvert sur une adresse réseau de l'hôte hors de la référence acceptée (la boucle locale n'est jamais comptée). Si c'est voulu : « hypha-agent exposition accepter listeners » ; l'alerte tombe aussi dès que le port se ferme.": "Port se otevřel na síťové adrese hostitele mimo přijatý seznam (smyčková adresa se nikdy nepočítá). Pokud je to zamýšleno: „hypha-agent exposition accept listeners“; výstraha také zmizí, jakmile se port uzavře.",
 "Redirection de port, ouverture UPnP, zone exposée (DMZ), accès à distance, service de la box ou pare-feu IPv6 coupé apparus hors de la référence acceptée. Si c'est voulu : « hypha-agent exposition accepter box-<nom> » sur l'hôte de l'agent ; l'alerte tombe aussi dès que l'ouverture disparaît.": "Přesměrování portu, otevření UPnP, vystavená zóna (DMZ), vzdálený přístup, služba routeru nebo vypnutý IPv6 firewall mimo přijatou referenci. Pokud je to zamýšleno: „hypha-agent exposition accepter box-<name>“ na hostiteli agenta; výstraha také zmizí, jakmile se otevření odstraní.",
 "Latence p95": "Latence p95",
-"Disque plein dans {n0} h": "Disk plný za {n0} h"
+"Disque plein dans {n0} h": "Disk plný za {n0} h",
+"Retransmissions TCP": "Retransmise TCP",
+"Segments TCP retransmis (%)": "Přenesené úseky TCP (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Podíl přezesílaných úseků TCP za 15 minut: ztracené pakety na cestě, síťovou kartou (emulovanou nebo skutečnou) nebo linkou."
 }

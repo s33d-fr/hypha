@@ -2253,5 +2253,8 @@
 "{{^is_recovery}}Box {{tags.box}} : capteur {{tags.sensor}} à {{value}} °C.{{/is_recovery}}{{#is_recovery}}Box {{tags.box}} : capteur {{tags.sensor}} revenu sous le seuil.{{/is_recovery}}": "{{^is_recovery}}Box {{tags.box}}: sensor {{tags.sensor}} vid {{value}} °C.{{/is_recovery}}{{#is_recovery}}Box {{tags.box}}: sensor {{tags.sensor}} åter under tröskelvärdet.{{/is_recovery}}",
 "Jours avant le 1er certificat échu": "Dagar innan det första utgångna certifikatet",
 "Latence p95": "P95-latens",
-"Disque plein dans {n0} h": "Disk full om {n0} h"
+"Disque plein dans {n0} h": "Disk full om {n0} h",
+"Retransmissions TCP": "Omdatabräddningar TCP",
+"Segments TCP retransmis (%)": "Omsända TCP-segment (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Andel omsända TCP-segment under 15 minuter: paket som förlorats på vägen, av ett nätverkskort (emulerat eller verkligt) eller av länken."
 }

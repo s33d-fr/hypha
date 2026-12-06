@@ -71,6 +71,7 @@ NETWORK = {
          "options": {"unit": "byte_per_second", "precision": 0}},
         {"id": "w8", "type": "query_value", "title": "Connexions TCP (total)", "x": 6, "y": 12, "w": 6, "h": 4,
          "queries": [{"q": "sum:system.net.tcp.connections{$host}"}], "options": {"unit": "count", "precision": 0}},
+        _ts("w9", "Segments TCP retransmis (%)", 0, 16, ["avg:system.net.tcp.retrans_pct{$host} by {host}"], "percent"),
     ],
 }
 

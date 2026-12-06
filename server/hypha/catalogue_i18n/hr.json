@@ -2253,5 +2253,8 @@
 "cert-manager": "cert-manager",
 "Profil Java (tomcat, kafka, activemq, cassandra)": "Java profil (tomcat, kafka, activemq, cassandra)",
 "Latence p95": "P95 latencija",
-"Disque plein dans {n0} h": "Disk pun za {n0} h"
+"Disque plein dans {n0} h": "Disk pun za {n0} h",
+"Retransmissions TCP": "Ponovne slanja TCP",
+"Segments TCP retransmis (%)": "Ponovno poslani TCP segmenti (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Udio retransmisijih TCP segmenata u 15 minuta: paketi izgubljeni u prijenosu, od mrežne kartice (stvarne ili emulirane) ili od veze."
 }

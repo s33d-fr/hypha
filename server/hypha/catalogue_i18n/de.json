@@ -2253,5 +2253,8 @@
 "cert-manager": "cert-manager",
 "Bout en bout et file d'attente, p95 (s)": "End-to-End und Warteschlange, p95 (s)",
 "Latence p95": "P95-Latenz",
-"Disque plein dans {n0} h": "Festplatte in {n0} h voll"
+"Disque plein dans {n0} h": "Festplatte in {n0} h voll",
+"Retransmissions TCP": "TCP-Neuübertragungen",
+"Segments TCP retransmis (%)": "Erneut übertragene TCP-Segmente (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Anteil der erneut gesendeten TCP-Segmente über 15 Minuten: auf dem Weg verlorene Pakete, durch eine Netzwerkkarte (echt oder emuliert) oder durch die Verbindung."
 }

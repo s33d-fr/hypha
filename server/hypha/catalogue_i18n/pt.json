@@ -2253,5 +2253,8 @@
 "Un port s'est ouvert sur une adresse réseau de l'hôte hors de la référence acceptée (la boucle locale n'est jamais comptée). Si c'est voulu : « hypha-agent exposition accepter listeners » ; l'alerte tombe aussi dès que le port se ferme.": "Uma porta abriu-se num endereço de rede do anfitrião fora da referência aceite (o loopback nunca é contado). Se for intencional: « hypha-agent exposition accept listeners »; o alerta também desaparece assim que a porta se fecha.",
 "Redirection de port, ouverture UPnP, zone exposée (DMZ), accès à distance, service de la box ou pare-feu IPv6 coupé apparus hors de la référence acceptée. Si c'est voulu : « hypha-agent exposition accepter box-<nom> » sur l'hôte de l'agent ; l'alerte tombe aussi dès que l'ouverture disparaît.": "Redirecionamento de porta, abertura UPnP, zona exposta (DMZ), acesso remoto, serviço do router ou firewall IPv6 desativado fora da referência aceite. Se for pretendido: « hypha-agent exposition accepter box-<nome> » no anfitrião do agente; o alerta também desaparece assim que a abertura deixa de existir.",
 "Latence p95": "Latência p95",
-"Disque plein dans {n0} h": "Disco cheio em {n0} h"
+"Disque plein dans {n0} h": "Disco cheio em {n0} h",
+"Retransmissions TCP": "Retransmissões TCP",
+"Segments TCP retransmis (%)": "Segmentos TCP retransmitidos (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Parte dos segmentos TCP retransmitidos em 15 minutos: pacotes perdidos no caminho, por uma placa de rede (emulada ou não) ou pela ligação."
 }

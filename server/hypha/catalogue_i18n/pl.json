@@ -2253,5 +2253,8 @@
 "Jours avant le 1er certificat échu": "Dni do pierwszego wygasłego certyfikatu",
 "Profil Java (tomcat, kafka, activemq, cassandra)": "Profil Java (tomcat, kafka, activemq, cassandra)",
 "Latence p95": "Opóźnienie p95",
-"Disque plein dans {n0} h": "Dysk pełny za {n0} h"
+"Disque plein dans {n0} h": "Dysk pełny za {n0} h",
+"Retransmissions TCP": "Retransmisje TCP",
+"Segments TCP retransmis (%)": "Retransmisje segmentów TCP (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Odsetek segmentów TCP przesyłanych ponownie w ciągu 15 minut: pakiety utracone w trakcie przesyłania, przez kartę sieciową (emulowaną lub rzeczywistą) lub przez łącze."
 }

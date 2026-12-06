@@ -2253,5 +2253,8 @@
 "cert-manager": "cert-manager",
 "PG active+clean (%)": "PG active+clean (%)",
 "Latence p95": "P95 Latency",
-"Disque plein dans {n0} h": "Disk full in {n0} h"
+"Disque plein dans {n0} h": "Disk full in {n0} h",
+"Retransmissions TCP": "TCP Retransmissions",
+"Segments TCP retransmis (%)": "Retransmitted TCP Segments (%)",
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Proportion of retransmitted TCP segments over 15 minutes: packets lost in transit, by a network card (real or emulated) or by the link."
 }
