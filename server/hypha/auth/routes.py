@@ -15,7 +15,7 @@ from . import accounts, signing
 from .accounts import COOKIE_NAME, SESSION_DAYS, session_cookie_name
 from .oidc import OidcError, pkce_pair, safe_next
 from .passwords import verify_password
-from .principal import Principal, any_user
+from .principal import Principal, any_user, bearer_token
 
 log = logging.getLogger("hypha.auth")
 router = APIRouter()
@@ -166,7 +166,8 @@ async def local_login(body: LocalLogin, request: Request):
 async def deconnexion(request: Request):
     runtime = rt()
     name = session_cookie_name(runtime.settings)
-    sid = request.cookies.get(name)
+    bearer = bearer_token(request)
+    sid = bearer if bearer is not None else request.cookies.get(name)
     if sid and len(sid) <= 100:
         async with runtime.db.writer() as conn:
             gone = await fetch_one(conn, """
@@ -181,6 +182,8 @@ async def deconnexion(request: Request):
                                    summary=f"déconnexion de {gone['email'] or gone['user_id']}", request=request)
         runtime.sessions.pop(sid)
     logout_url = "/"
+    if bearer is not None:
+        return JSONResponse({"status": "ok", "logout_url": None})      # application : ni cookie ni IdP
     if runtime.oidc is not None and runtime.settings.saas:
         logout_url = await runtime.oidc.end_session_url(runtime.settings.public_url + "/") or "/"
     resp = JSONResponse({"status": "ok", "logout_url": logout_url})

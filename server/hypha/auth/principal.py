@@ -144,6 +144,12 @@ async def managed_org(provider_org_id: int, tenant) -> int:
     return org_id
 
 
+def bearer_token(request: Request) -> str | None:
+    raw = request.headers.get("authorization") or ""
+    scheme, _, value = raw.partition(" ")
+    return value.strip() if scheme.lower() == "bearer" and value.strip() else None
+
+
 async def authenticate(request: Request) -> Principal:
     if request.headers.get("x-hypha-provider-key"):
         # § 53 : le fournisseur agit dans un espace qu'il gère (lecture, moniteurs), rôle member.
@@ -153,6 +159,13 @@ async def authenticate(request: Request) -> Principal:
     key = request.headers.get("x-hypha-app-key")
     if key:
         return await _from_app_key(key.strip())
+    bearer = bearer_token(request)
+    if bearer is not None:
+        # Application iOS ou Android (auth/mobile.py) : une ligne de sessions, jamais le cookie.
+        principal = await _from_session(bearer) if 0 < len(bearer) <= 100 else None
+        if principal:
+            return principal
+        raise unauthenticated(mode=rt().settings.mode)
     sid = request.cookies.get(session_cookie_name(rt().settings))
     if sid and len(sid) <= 100:
         principal = await _from_session(sid)

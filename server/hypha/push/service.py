@@ -20,7 +20,7 @@ from urllib.parse import quote, urlsplit
 import httpx
 
 from ..config import Settings
-from . import webpush
+from . import native, webpush
 
 log = logging.getLogger("hypha.push")
 
@@ -123,6 +123,8 @@ class PushRefused(Exception):
 def endpoint_ok(endpoint) -> bool:
     if not isinstance(endpoint, str) or len(endpoint) > 1000:
         return False
+    if endpoint.startswith(native.PREFIX):
+        return native.is_native(endpoint)      # application iOS ou Android (ticket du relais)
     parts = urlsplit(endpoint)
     host = (parts.hostname or "").lower()
     return parts.scheme == "https" and not parts.username and not parts.password and (parts.port in (None, 443)) \
@@ -145,6 +147,19 @@ def validate_keys(p256dh, auth) -> tuple[str, str]:
 
 def enabled(settings: Settings) -> bool:
     return bool(settings.vapid_private_key)
+
+
+def web_ready(settings: Settings) -> bool:
+    return public_key(settings) is not None
+
+
+def any_ready(settings: Settings) -> bool:
+    """Au moins un chemin : navigateurs (VAPID) ou applications (clés APNs/FCM, ou relais)."""
+    return web_ready(settings) or native.available(settings)
+
+
+def can_send(settings: Settings, sub: dict) -> bool:
+    return native.available(settings) if native.is_native(sub.get("endpoint")) else web_ready(settings)
 
 
 def public_key(settings: Settings) -> str | None:
@@ -248,6 +263,10 @@ async def _send_one(client: httpx.AsyncClient, settings: Settings, key, sub: dic
                     urgency: str, topic_key: str) -> tuple[str, str]:
     """Rend ('ok' | 'gone' | 'fail', détail)."""
     endpoint = sub["endpoint"]
+    if native.is_native(endpoint):
+        return await native.deliver(settings, client, sub, body, urgency, topic_key, TTL_S)
+    if key is None:
+        return "fail", "notifications des navigateurs coupées (HYPHA_VAPID_PRIVATE_KEY)"
     if not endpoint_ok(endpoint):
         return "gone", "adresse d'abonnement refusée"
     data = json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -308,7 +327,7 @@ async def recipients(conn, channel_id: int) -> tuple[int | None, list[dict]]:
 async def deliver(settings: Settings, client: httpx.AsyncClient, db, devices: list[dict], make_body,
                   urgency: str, topic_key: str, label: str) -> Result:
     """Envoie à chaque appareil (5 à la fois), retire les abonnements expirés, note réussites et échecs."""
-    key = webpush.load_private(settings.vapid_private_key)
+    key = webpush.load_private(settings.vapid_private_key) if web_ready(settings) else None
     sem = asyncio.Semaphore(CONCURRENCY)
     result = Result()
     ok_ids, gone_ids, failed = [], [], []
@@ -316,7 +335,7 @@ async def deliver(settings: Settings, client: httpx.AsyncClient, db, devices: li
     async def one(sub):
         async with sem:
             status, detail = await _send_one(client, settings, key, sub, make_body(sub), urgency, topic_key)
-        host = urlsplit(sub["endpoint"]).hostname or "?"
+        host = "application" if native.is_native(sub["endpoint"]) else (urlsplit(sub["endpoint"]).hostname or "?")
         if status == "ok":
             ok_ids.append(sub["id"])
         elif status == "gone":
@@ -345,10 +364,11 @@ async def deliver(settings: Settings, client: httpx.AsyncClient, db, devices: li
 
 async def send_notice(settings: Settings, client: httpx.AsyncClient, n, db) -> str:
     """Envoi d'une notification de moniteur (ou d'essai, d'incident) par un canal push."""
-    if not enabled(settings) or public_key(settings) is None:
+    if not any_ready(settings):
         raise PushRefused("notifications push non configurées sur ce serveur (HYPHA_VAPID_PRIVATE_KEY)")
     async with db.writer() as conn:
         org_id, devices = await recipients(conn, n.channel["id"])
+    devices = [d for d in devices if can_send(settings, d)]
     if not devices:
         raise PushRefused("aucun appareil abonné parmi les destinataires de ce canal")
     urgency = "normal" if n.state == "OK" and n.kind != "test" else "high"

@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"time"
 
@@ -40,7 +41,13 @@ var excludedFstypes = map[string]bool{
 	"selinuxfs": true, "nfsd": true, "fuse.lxcfs": true, "fuse.gvfsd-fuse": true, "fuse.portal": true,
 	// Supports optiques (ISO, CD, DVD) : pleins par construction, jamais une alerte de place.
 	"iso9660": true, "udf": true, "UDF": true, "CDFS": true, "cdfs": true,
+	// macOS : appareils vus par Xcode (CoreDevice), sans espace propre.
+	"devicefs": true,
 }
+
+// Montages en lecture seule ignorés (posé par system_darwin.go) : sous macOS, une image
+// scellée (runtime de simulateur iOS, DMG) est pleine par construction et rien ne l'écrit.
+var excludeReadOnly = false
 
 // Montages ignorés (contrat § 4).
 var excludedMountPrefixes = []string{"/snap/", "/run/", "/sys/", "/proc/", "/dev/"}
@@ -342,6 +349,9 @@ func (s *System) collectDisks(ctx context.Context, b *model.SeriesBuilder, now t
 
 func (s *System) excludedMount(p disk.PartitionStat) bool {
 	if excludedFstypes[p.Fstype] {
+		return true
+	}
+	if excludeReadOnly && slices.Contains(p.Opts, "ro") {
 		return true
 	}
 	m := p.Mountpoint

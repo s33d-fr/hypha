@@ -23,6 +23,35 @@ func TestExcludedMountOptique(t *testing.T) {
 	}
 }
 
+// Montages relevés sur un Mac de build (07/12) : les runtimes de simulateur iOS, scellés en
+// lecture seule, sont à 98 % par construction ; le volume de données doit rester mesuré.
+func TestExcludedMountLectureSeuleMacOS(t *testing.T) {
+	defer func(v bool) { excludeReadOnly = v }(excludeReadOnly)
+	s := &System{}
+	simu := disk.PartitionStat{Device: "/dev/disk5s1", Mountpoint: "/Library/Developer/CoreSimulator/Volumes/iOS_23F77",
+		Fstype: "apfs", Opts: []string{"ro", "nodev", "nosuid"}}
+	data := disk.PartitionStat{Device: "/dev/disk3s5", Mountpoint: "/System/Volumes/Data", Fstype: "apfs", Opts: []string{"rw"}}
+	nfs := disk.PartitionStat{Device: "192.0.2.10:/volume7", Mountpoint: "/opt/data19", Fstype: "nfs", Opts: []string{"rw", "nodev"}}
+	devfs := disk.PartitionStat{Device: "devices", Mountpoint: "/Users/x/Library/Developer/CoreDevice/DeviceFS", Fstype: "devicefs"}
+
+	excludeReadOnly = false
+	if s.excludedMount(simu) {
+		t.Error("lecture seule exclue hors macOS")
+	}
+	excludeReadOnly = true
+	if !s.excludedMount(simu) {
+		t.Error("runtime de simulateur en lecture seule compté comme disque")
+	}
+	if !s.excludedMount(devfs) {
+		t.Error("devicefs compté comme disque")
+	}
+	for _, p := range []disk.PartitionStat{data, nfs} {
+		if s.excludedMount(p) {
+			t.Errorf("volume en écriture exclu : %+v", p)
+		}
+	}
+}
+
 // Profil relevé sur un serveur de base de données le 19/11 : 14 % d'inactivité, 69 % d'attente disque.
 func TestCPUBusySansAttenteDisque(t *testing.T) {
 	prev := cpuTimes{total: 1000}

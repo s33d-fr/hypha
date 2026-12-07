@@ -100,6 +100,15 @@ class Settings:
     # Notifications push (Web Push) : clé privée VAPID P-256 en base64url ; vide = canal push coupé.
     vapid_private_key: str = field(default="", repr=False)
     vapid_subject: str = ""         # contact VAPID (mailto: ou https:) ; défaut : HYPHA_PUBLIC_URL
+    # Applications iOS et Android (push/native.py). Le serveur qui tient les clés APNs ou FCM de
+    # l'application (hypha.s33d.fr) livre lui-même et sert de relais ; un autre serveur passe par le
+    # relais nommé dans HYPHA_PUSH_RELAY (vide = notifications des applications coupées).
+    apns_key: str = field(default="", repr=False)   # contenu de la clé .p8 (HYPHA_APNS_KEY_FILE)
+    apns_key_id: str = ""
+    apns_team_id: str = ""
+    apns_topic: str = "fr.s33d.hypha"
+    fcm_account: dict = field(default_factory=dict, repr=False)  # compte de service (HYPHA_FCM_ACCOUNT_FILE)
+    push_relay: str = ""
     # Plafonds d'ingestion par espace (SaaS, hors formule interne ; 0 = sans plafond) : voir CAPS.
     caps: dict = field(default_factory=dict)
     rum_app_events_per_day: int = 0     # par application RUM et par jour UTC (0 = sans plafond)
@@ -220,10 +229,42 @@ def get_settings() -> Settings:
         billing_open=mode == "saas" and _env("HYPHA_FACTURATION", "fermee").lower() in ("ouverte", "open"),
         vapid_private_key=_env("HYPHA_VAPID_PRIVATE_KEY"),
         vapid_subject=_env("HYPHA_VAPID_SUBJECT"),
+        apns_key=_read_file(_env("HYPHA_APNS_KEY_FILE"), "HYPHA_APNS_KEY_FILE"),
+        apns_key_id=_env("HYPHA_APNS_KEY_ID"),
+        apns_team_id=_env("HYPHA_APNS_TEAM_ID"),
+        apns_topic=_env("HYPHA_APNS_TOPIC", "fr.s33d.hypha"),
+        fcm_account=_read_json(_env("HYPHA_FCM_ACCOUNT_FILE"), "HYPHA_FCM_ACCOUNT_FILE"),
+        push_relay=_env("HYPHA_PUSH_RELAY").rstrip("/"),
         caps={name: max(0, _int(env, default)) for name, (env, default) in CAPS.items()},
         rum_app_events_per_day=max(0, _int("HYPHA_RUM_APP_EVENTS_PER_DAY", RUM_APP_EVENTS_PER_DAY)),
         deleted_accounts=mode == "saas" and _bool("HYPHA_COMPTES_SUPPRIMES", True),
     )
+
+
+def _read_file(path: str, name: str) -> str:
+    """Contenu d'un fichier de secret ; vide si la variable n'est pas posée. Un chemin posé mais
+    illisible arrête le démarrage : une clé de push perdue en silence couperait les alertes."""
+    if not path:
+        return ""
+    try:
+        return Path(path).read_text(encoding="utf-8").strip()
+    except OSError as e:
+        raise SystemExit(f"{name} : {path} illisible ({e.strerror})")
+
+
+def _read_json(path: str, name: str) -> dict:
+    import json
+    raw = _read_file(path, name)
+    if not raw:
+        return {}
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        raise SystemExit(f"{name} : {path} n'est pas un JSON")
+    if not isinstance(data, dict) or not data.get("client_email") or not data.get("private_key") \
+            or not data.get("project_id"):
+        raise SystemExit(f"{name} : compte de service incomplet (client_email, private_key, project_id)")
+    return data
 
 
 def _sample(raw: str) -> float:

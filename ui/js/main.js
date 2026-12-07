@@ -16,6 +16,7 @@ if (location.pathname !== '/' && location.pathname !== '/index.html' && !LANG_EN
 }
 
 const root = document.getElementById('root');
+const MOBILE_NEXT = '/api/auth/mobile/fin';
 let app = null;
 
 function showPublic(info) {
@@ -28,6 +29,12 @@ async function boot() {
   try {
     let me = await get('/me', null, { quiet401: true });
     if (!me || typeof me !== 'object' || !me.user) throw Object.assign(new Error('bad /me'), { status: 401, body: me });
+    // Connexion de l'application iOS ou Android sur un serveur à comptes locaux : une fois connecté,
+    // retour à la page qui demande l'accord (seul ce chemin est suivi).
+    if (new URLSearchParams(location.search).get('suite') === MOBILE_NEXT) {
+      location.replace(MOBILE_NEXT);
+      return;
+    }
     me = await followOrg(me);
     registerServiceWorker();
     if (app) app.teardown();

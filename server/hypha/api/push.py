@@ -18,7 +18,7 @@ from ..auth.principal import ROLE_RANK, Principal, any_user
 from ..db import fetch_all, fetch_one
 from ..errors import ApiError, bad_request, forbidden, not_found
 from ..monitors import notify
-from ..push import service as push
+from ..push import native, service as push
 from ..runtime import rt
 from ..util import RateLimiter
 from . import monitors
@@ -42,7 +42,8 @@ def _person(p: Principal) -> Principal:
 async def config(p: Principal = Depends(any_user)):
     s = rt().settings
     key = push.public_key(s)
-    return ok({"enabled": key is not None, "public_key": key, "max_devices": push.MAX_DEVICES_PER_USER})
+    return ok({"enabled": key is not None, "public_key": key, "native": native.available(s),
+               "max_devices": push.MAX_DEVICES_PER_USER})
 
 
 @router.get("/push/subscriptions")
@@ -69,7 +70,7 @@ class SubscriptionIn(BaseModel):
 @router.post("/push/subscriptions")
 async def subscribe(body: SubscriptionIn, request: Request, p: Principal = Depends(any_user)):
     p = _person(p)
-    if push.public_key(rt().settings) is None:
+    if not push.can_send(rt().settings, {"endpoint": body.endpoint}):
         raise ApiError(409, "push_disabled", "notifications push non configurées sur ce serveur")
     if not push.endpoint_ok(body.endpoint):
         raise bad_request("adresse d'abonnement refusée : service de push du navigateur non reconnu (https)",
@@ -121,7 +122,7 @@ async def test_device(sub_id: int, p: Principal = Depends(any_user)):
     """Notification d'essai sur un appareil de l'utilisateur ; rend {ok, detail}."""
     p = _person(p)
     s = rt().settings
-    if push.public_key(s) is None:
+    if not push.any_ready(s):
         raise ApiError(409, "push_disabled", "notifications push non configurées sur ce serveur")
     if not _test_limiter.allow(p.user_id):
         raise ApiError(429, "rate_limited", "trop d'essais ; réessayez dans une minute")
@@ -130,6 +131,8 @@ async def test_device(sub_id: int, p: Principal = Depends(any_user)):
                                     "WHERE id = %s AND user_id = %s", (sub_id, p.user_id))
     if sub is None:
         raise not_found("appareil introuvable")
+    if not push.can_send(s, sub):
+        raise ApiError(409, "push_disabled", "notifications push non configurées sur ce serveur")
     lang = sub.get("lang") or "fr"
     text = {"fr": "Si vous lisez ceci, les alertes de HYPHA arriveront sur cet appareil.",
             "en": "If you can read this, HYPHA alerts will reach this device.",

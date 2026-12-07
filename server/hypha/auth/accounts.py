@@ -63,12 +63,13 @@ async def user_orgs(conn, user_id: int) -> list[dict]:
     """, (user_id,))
 
 
-async def create_session(conn, user_id: int, org_id: int | None, ip: str | None, user_agent: str | None) -> str:
+async def create_session(conn, user_id: int, org_id: int | None, ip: str | None, user_agent: str | None,
+                         days: int = SESSION_DAYS) -> str:
     sid = secrets.token_urlsafe(32)          # 43 caractères
     await conn.execute("""
         INSERT INTO sessions (id, user_id, org_id, expires_at, ip, user_agent)
         VALUES (%s, %s, %s, now() + make_interval(days => %s), %s, %s)
-    """, (sid, user_id, org_id, SESSION_DAYS, ip, (user_agent or "")[:500]))
+    """, (sid, user_id, org_id, days, ip, (user_agent or "")[:500]))
     await conn.execute("UPDATE users SET last_login_at = now() WHERE id = %s", (user_id,))
     return sid
 

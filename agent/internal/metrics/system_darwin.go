@@ -43,6 +43,7 @@ func init() {
 	} {
 		excludedMountsExact[m] = true
 	}
+	excludeReadOnly = true
 }
 
 // readCPU : temps cumulés de tous les cœurs (host_processor_info). "user" compte aussi nice.

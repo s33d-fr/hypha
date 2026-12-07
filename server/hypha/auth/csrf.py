@@ -31,6 +31,8 @@ EXEMPT_PREFIXES = (
     "/api/public/",             # tableaux partagés, pages de statut publiques
     "/api/stripe/webhook",      # signé par Stripe
     "/api/auth/connexion", "/api/auth/rappel", "/api/auth/local",
+    "/api/auth/mobile/jeton",   # code + vérificateur PKCE d'une application
+    "/api/relay/",              # relais des notifications des applications (ticket)
 )
 KEY_HEADERS = (b"x-hypha-app-key", b"x-hypha-provider-key")
 

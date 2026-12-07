@@ -21,8 +21,9 @@ from .api import (certificates, dbm, error_tracking, fleet, inventory, logs_extr
 from .api import billing
 from .api import provider as provider_routes
 from .api import push as push_routes
+from .api import relay as relay_routes
 from .ingest import agent_routes
-from .auth import accounts, routes as auth_routes
+from .auth import accounts, mobile as mobile_routes, routes as auth_routes
 from .auth.csrf import OriginCheck
 from .auth.oidc import OidcClient
 from .auth.passwords import hash_password
@@ -166,6 +167,8 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(ingest_routes.router)
     app.include_router(auth_routes.router)
+    app.include_router(mobile_routes.router)
+    app.include_router(relay_routes.router)
     for module in (infra, metrics, logs, log_filters, apm, events, monitors, slos, dashboards, synthetics, rum,
                    settings_routes, explain):
         app.include_router(module.router, prefix="/api/v1")

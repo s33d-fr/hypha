@@ -424,7 +424,7 @@ def test_disabled_server(client, monkeypatch):
     monkeypatch.delenv("HYPHA_VAPID_PRIVATE_KEY")
     get_settings.cache_clear()
     set_runtime(Runtime(settings=get_settings(), db=client.db))
-    assert client.get("/api/v1/push/config").json() == {"enabled": False, "public_key": None, "max_devices": 10}
+    assert client.get("/api/v1/push/config").json() == {"enabled": False, "public_key": None, "native": False, "max_devices": 10}
     assert client.post("/api/v1/push/subscriptions", json=sub_body()).json()["error"] == "push_disabled"
 
 
