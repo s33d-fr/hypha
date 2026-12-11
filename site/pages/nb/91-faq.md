@@ -81,7 +81,7 @@ Nei. Hver kobling ber om den minste lesetillatelsen: rollen Reader hos Azure, `c
 
 ### Hvordan fungerer forklaringen av en driftsstans?
 
-På en alarm, en vert, en logglinje eller en sporing samler HYPHA logger, metrikker, kontroller, hendelser og prosesser, og deretter beskriver modellen til S33D hva som skjer, den sannsynlige årsaken med bevisene, utbedringen og hvordan du hindrer at det skjer igjen. Regn med 5 til 30 sekunder.
+På en alarm, en vert, en logglinje eller en sporing samler HYPHA logger, metrikker, kontroller, hendelser og prosesser, og deretter beskriver modellen til S33D hva som skjer, den sannsynlige årsaken med bevisene, utbedringen og hvordan du hindrer at det skjer igjen. Regn med 10 til 90 sekunder.
 
 ### Handler KI-en på egen hånd på serverne mine?
 

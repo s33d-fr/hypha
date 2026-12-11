@@ -53,7 +53,7 @@
 <pre><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY=&#x27;hph_your_key&#x27;; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex</code></pre>
 <p>Η αρχή της γραμμής ενεργοποιεί το TLS 1.2, το οποίο λείπει από προεπιλογή στο PowerShell 5.1 των Windows Server 2016 και 2019. Η σελίδα <strong>Ρυθμίσεις › Εγκατάσταση του agent</strong> δίνει αυτή την εντολή έτοιμη για επικόλληση.</p>
 <p>Το script κατεβάζει το <code>hypha-agent.exe</code> στο <code>C:\Program Files\Hypha</code>, ελέγχει το άθροισμα SHA-256, γράφει το <code>C:\ProgramData\Hypha\hypha.yaml</code>, και μετά εγκαθιστά και εκκινεί την υπηρεσία <strong>Hypha Agent</strong> (σύντομο όνομα <code>HyphaAgent</code>), αυτόματη εκκίνηση, λογαριασμός LocalSystem, επανεκκίνηση σε περίπτωση αποτυχίας.</p>
-<p>Οι μεταβλητές <code>HYPHA_URL</code>, <code>HYPHA_TAGS</code>, <code>HYPHA_HOSTNAME</code>, <code>HYPHA_FORCE_CONF</code> και <code>HYPHA_TLS_PIN</code> (μέσω <code>curl.exe</code>, Windows Server 2019 και νεότερο) λειτουργούν όπως σε <a href="/el/docs/agent-linux/">Linux</a>.</p>
+<p>Οι μεταβλητές <code>HYPHA_URL</code>, <code>HYPHA_TAGS</code>, <code>HYPHA_HOSTNAME</code>, <code>HYPHA_LANG</code>, <code>HYPHA_FORCE_CONF</code> και <code>HYPHA_TLS_PIN</code> (μέσω <code>curl.exe</code>, Windows Server 2019 και νεότερο) λειτουργούν όπως σε <a href="/el/docs/agent-linux/">Linux</a>.</p>
 <h2 id="check">Έλεγχος<a class="anchor" href="#check" aria-hidden="true">#</a></h2>
 <pre><code class="language-powershell">&amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; status
 &amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; check-config

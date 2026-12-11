@@ -53,7 +53,7 @@
 <pre><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY=&#x27;hph_your_key&#x27;; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex</code></pre>
 <p>Začetek vrstice omogoči TLS 1.2, ki ga PowerShell 5.1 v sistemih Windows Server 2016 in 2019 privzeto nima. Stran <strong>Nastavitve › Namestite agenta</strong> ta ukaz prikaže pripravljen za lepljenje.</p>
 <p>Skripta prenese <code>hypha-agent.exe</code> v <code>C:\Program Files\Hypha</code>, preveri njegovo vsoto SHA-256, zapiše <code>C:\ProgramData\Hypha\hypha.yaml</code>, nato namesti in zažene storitev <strong>Hypha Agent</strong> (kratko ime <code>HyphaAgent</code>), samodejni zagon, račun LocalSystem, ob napaki ponovno zagnana.</p>
-<p>Spremenljivke <code>HYPHA_URL</code>, <code>HYPHA_TAGS</code>, <code>HYPHA_HOSTNAME</code>, <code>HYPHA_FORCE_CONF</code> in <code>HYPHA_TLS_PIN</code> (prek <code>curl.exe</code>, Windows Server 2019 in novejši) delujejo kot v <a href="/sl/docs/agent-linux/#install-in-one-command">Linuxu</a>.</p>
+<p>Spremenljivke <code>HYPHA_URL</code>, <code>HYPHA_TAGS</code>, <code>HYPHA_HOSTNAME</code>, <code>HYPHA_LANG</code>, <code>HYPHA_FORCE_CONF</code> in <code>HYPHA_TLS_PIN</code> (prek <code>curl.exe</code>, Windows Server 2019 in novejši) delujejo kot v <a href="/sl/docs/agent-linux/#install-in-one-command">Linuxu</a>.</p>
 <h2 id="preverjanje"><span id="check" aria-hidden="true"></span>Preverjanje<a class="anchor" href="#preverjanje" aria-hidden="true">#</a></h2>
 <pre><code class="language-powershell">&amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; status
 &amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; check-config

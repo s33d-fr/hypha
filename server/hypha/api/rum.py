@@ -20,7 +20,8 @@ from .common import ok, time_range
 
 router = APIRouter()
 
-FIELDS = "id, name, client_token, created_at, coalesce(settings -> 'allowed_origins', '[]'::jsonb) AS allowed_origins"
+FIELDS = ("id, name, client_token, created_at, coalesce(settings -> 'allowed_origins', '[]'::jsonb) AS allowed_origins, "
+          "coalesce((settings ->> 'allow_native')::boolean, false) AS allow_native")
 MAX_ORIGINS = 20
 
 
@@ -52,11 +53,13 @@ async def list_apps(p: Principal = Depends(viewer)):
 class RumAppIn(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     allowed_origins: list[str] | None = None
+    allow_native: bool = False      # § 54 : applications mobiles (envois sans Origin) admises
 
 
 class RumAppUpdate(BaseModel):
     name: str | None = Field(None, min_length=1, max_length=200)
     allowed_origins: list[str] | None = None
+    allow_native: bool | None = None
 
 
 @router.post("/rum/apps")
@@ -66,10 +69,11 @@ async def create_app(body: RumAppIn, request: Request, p: Principal = Depends(me
     async with rt().db.writer() as conn:
         row = await fetch_one(conn, f"INSERT INTO rum_apps (org_id, name, client_token, settings) "
                                     f"VALUES (%s, %s, %s, %s::jsonb) RETURNING {FIELDS}",
-                              (p.org_id, body.name.strip(), token, jdump({"allowed_origins": origins})))
+                              (p.org_id, body.name.strip(), token,
+                               jdump({"allowed_origins": origins, "allow_native": body.allow_native})))
         await audit.record(conn, org_id=p.org_id, principal=p, action="create", object_type="rum_app",
                            object_id=row["id"], summary=f"application RUM « {body.name.strip()} » créée",
-                           after={"allowed_origins": origins}, request=request)
+                           after={"allowed_origins": origins, "allow_native": body.allow_native}, request=request)
     return ok(row, 201)
 
 
@@ -86,14 +90,16 @@ async def update_app(app_id: int, body: RumAppUpdate, request: Request, p: Princ
         name = body.name.strip() if body.name is not None else current["name"]
         origins = clean_origins(body.allowed_origins) if body.allowed_origins is not None \
             else list(current["allowed_origins"] or [])
+        native = body.allow_native if body.allow_native is not None else bool(current.get("allow_native"))
         row = await fetch_one(conn, f"""
             UPDATE rum_apps SET name = %s, settings = settings || %s::jsonb
              WHERE org_id = %s AND id = %s RETURNING {FIELDS}
-        """, (name, jdump({"allowed_origins": origins}), p.org_id, app_id))
+        """, (name, jdump({"allowed_origins": origins, "allow_native": native}), p.org_id, app_id))
         await audit.record(conn, org_id=p.org_id, principal=p, action="update", object_type="rum_app",
                            object_id=app_id, summary=f"application RUM « {name} » modifiée",
-                           before={"name": current["name"], "allowed_origins": current["allowed_origins"]},
-                           after={"name": name, "allowed_origins": origins}, request=request)
+                           before={"name": current["name"], "allowed_origins": current["allowed_origins"],
+                                   "allow_native": current.get("allow_native")},
+                           after={"name": name, "allowed_origins": origins, "allow_native": native}, request=request)
     runtime.rum_apps.pop(row["client_token"])
     return ok(row)
 

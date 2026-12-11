@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /hr/privacy/
 title: Politika privatnosti HYPHA
-updated: 2026-12-04
+updated: 2026-12-11
 description: "Kako S33D obrađuje osobne podatke u usluzi HYPHA: podaci o računu i naplati, podaci o nadzoru klijenata, razdoblja zadržavanja, izvršitelji obrade, hosting u Francuskoj, prava ispitanika."
-lead: HYPHA hostira S33D na vlastitoj infrastrukturi, u Francuskoj. Ova stranica kaže koje podatke obrađujemo, zašto, koliko dugo, s kim i kako ostvarujete svoja prava. Verzija od 4. prosinca 2026. Ovaj je prijevod namijenjen lakšem razumijevanju. Vrijedi samo francuska verzija.
+lead: HYPHA hostira S33D na vlastitoj infrastrukturi, u Francuskoj. Ova stranica kaže koje podatke obrađujemo, zašto, koliko dugo, s kim i kako ostvarujete svoja prava. Verzija od 11. prosinca 2026. Ovaj je prijevod namijenjen lakšem razumijevanju. Vrijedi samo francuska verzija.
 ---
 
 > Ovaj je prijevod informativne naravi. Pravno obvezujuća je samo francuska verzija.
@@ -30,11 +30,14 @@ Kod vlastitog hostinga (paket Libre) S33D ne prima nikakve podatke: sve ostaje n
 | Račun: identifikator, adresa e-pošte, ime, datum zadnje prijave | stvoriti i osigurati pristup, povezati s prostorima | izvršavanje ugovora | dok račun postoji; brisanje na zahtjev, ili u roku od 25 sati nakon brisanja vašeg računa S33D |
 | Prostori: članstvo, uloga, pozivnice | upravljati pravima unutar prostora | izvršavanje ugovora | dok prostor postoji; vaše članstvo prestaje s vašim računom |
 | Sesija: kolačić `__Host-hypha_session`, IP adresa i preglednik sesije | održavati vašu prijavu | izvršavanje ugovora | 7 dana |
+| Sesija aplikacija za iOS i Android: token za prijavu spremljen u privjesku ključeva (iOS) ili šifriranoj pohrani (Android) uređaja, IP adresa i verzija aplikacije | održavanje prijave u aplikaciji | izvršavanje ugovora | 90 dana, obnavlja se dok se aplikacija koristi; briše se pri odjavi |
+| Obavijesti na uređaju: token uređaja (aplikacija) ili adresa pretplate (preglednik), ključevi za šifriranje obavijesti, jezik | slanje upozorenja koja ste odabrali | izvršavanje ugovora | dok su obavijesti uključene; brišu se čim Apple, Google ili izdavač preglednika javi da uređaj više ne postoji |
 | Revizijski dnevnik: autor, radnja, objekt, datum, IP adresa, preglednik | sigurnost, dokaz o promjenama | legitimni interes | 13 mjeseci; brisanjem računa vaši zapisi gube vaše ime, IP adresu i preglednik |
 | Naplata: naziv tvrtke, e-adresa za naplatu, država, PDV broj, pretplata, potrošnja, računi | naplaćivati plaćene pakete | izvršavanje ugovora, zakonska obveza | 10 godina za računovodstvene zapise |
 | Razmjene s podrškom | odgovarati na zahtjeve | izvršavanje ugovora, legitimni interes | 3 godine nakon zadnje razmjene |
 | Tehnički dnevnici poslužitelja: IP adresa, datum, tražena stranica, preglednik | sigurnost i ispravan rad usluge | legitimni interes, zakonska obveza | najviše 1 godina |
 | Mjerenje sučelja: prikazi stranica, vremena učitavanja, JavaScript pogreške, bez parametara adrese | otkloniti sporost i pogreške u sučelju | legitimni interes | 30 dana |
+| Mjerenje aplikacije za iOS i Android, nakon vaše privole: otvoreni zasloni, geste, pogreške i rušenja, pozivi prema hypha.s33d.fr (adresa bez parametara, status, trajanje), broj vašeg računa, model uređaja i verzija sustava | ispravljanje problema u aplikaciji | privola, koju možete povući u bilo kojem trenutku u Postavkama aplikacije | 30 dana |
 
 Račun S33D služi za prijavu u više usluga S33D. Ako se odlučite za prijavu s Googleom, Microsoftom, Appleom, Facebookom ili GitHubom, S33D od tog pružatelja prima samo vaš identifikator, provjerenu adresu e-pošte i ime; vašoj lozinki nikad nema pristup.
 
@@ -61,6 +64,7 @@ Razdoblje pregleda ovisi o paketu; podaci se zatim brišu kad se izvrši redovit
 | Metrike od jednog sata | nije prikazano | 15 mjeseci | 16 mjeseci |
 | Upiti prema bazama podataka (DBM) | 15 dana | 15 dana | 16 dana |
 | RUM događaji nadziranih web-mjesta | 30 dana | 30 dana | 31 dan |
+| Sesije korisnika nadziranih web-mjesta i aplikacija | 30 dana nakon posljednjeg posjeta | 30 dana nakon posljednjeg posjeta | 31 dan nakon posljednjeg posjeta |
 | Procesi, mrežne veze, spremnici | 3 dana | 3 dana | 4 dana |
 | Rezultati provjera | 30 dana | 30 dana | 31 dan |
 | Rezultati sintetičkih testova | 92 dana | 92 dana | 93 dana |
@@ -79,6 +83,7 @@ Podaci su dostupni samo osoblju tvrtke S33D kojem trebaju za Uslugu i članovima
 |---|---|---|---|
 | Stripe Payments Europe, Ltd. | plaćanje i naplata plaćenih paketa | identitet za naplatu, e-adresa, država, PDV broj, sredstvo plaćanja (uneseno kod Stripea), iznosi | Irska; mogući prijenosi u Sjedinjene Države, obuhvaćeni standardnim ugovornim klauzulama Europske komisije |
 | OVH SAS | hosting dvaju poštanskih relejnih poslužitelja tvrtke S33D | e-pošta s obavijestima i izvješćima (adresa primatelja, sadržaj alarma) | Francuska |
+| Apple Inc. (Apple Push Notification service), Google LLC (Firebase Cloud Messaging) i izdavač preglednika (Google, Mozilla, Apple, Microsoft) | dostava obavijesti na iPhone, iPad, Android telefon ili preglednik | token uređaja i obavijest šifrirana s kraja na kraj koju ne mogu pročitati; na iPhoneu i iPadu prikazuje se opći tekst („Nova obavijest. Otvorite HYPHA da biste je pročitali.”) ako je uređaj ne može dešifrirati | Sjedinjene Države; prijenosi obuhvaćeni standardnim ugovornim klauzulama Europske komisije |
 
 Nijedan drugi izvršitelj obrade ne prima podatke Usluge: nikakav alat za mjerenje publike, nikakva oglašivačka mreža, nikakav pružatelj umjetne inteligencije. SMS obavijesti, najavljene kao uskoro, dovest će do ažuriranja ovog popisa prije otvaranja.
 
@@ -102,10 +107,11 @@ S33D šifrira razmjene (HTTPS), čuva samo otisak API ključeva, svaku promjenu 
 | `__Host-hypha_oidc` (`hypha_oidc` bez HTTPS-a) | kolačić, nužan | zaštita prijave računom S33D | 10 minuta |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | lokalna pohrana | odabrani jezik, tema, izbornik i osvježavanje | dok ih ne obrišete |
 | `hypha_rum_sid` | pohrana sesije | mjerenje performansi sučelja | 30 minuta neaktivnosti i zatvaranje kartice |
+| `hypha_sid` | kolačić, mjerenje publike (nakon vaše privole) | povezivanje stranica sučelja koje pregledavate sa zahtjevima koje prima poslužitelj | 30 minuta neaktivnosti |
 
 Nema oglašivačkih kolačića ni kolačića društvenih mreža. Stranica za plaćanje Stripea postavlja vlastite kolačiće, koje uređuje politika Stripea.
 
-RUM skripta koju klijent postavlja na svoja web-mjesta ne postavlja nijedan kolačić; identifikator sesije čuva u kartici posjetitelja (`sessionStorage`) i prema zadanim postavkama uklanja parametre adrese. Klijent o tom mjerenju obavještava svoje posjetitelje.
+RUM skripta koju klijent postavlja na svoja web-mjesta postavlja kolačić `hypha_sid`: nasumično generirani identifikator sesije, koji se briše nakon 30 minuta neaktivnosti i koji dnevnici pristupa poslužitelja klijenta ponovno pronalaze (opcija `data-cookie="false"` ga uklanja). Bilježi pregledane stranice, klikove (naziv elementa, nikada unesenu vrijednost) i mrežne pozive (adresa bez parametara, status, trajanje) te prema zadanim postavkama uklanja parametre adrese. SDK-ovi za Android i iOS bilježe iste podatke u aplikacijama klijenta. Sesije rekonstruirane iz dnevnika pristupa nikada ne čuvaju vrijednost kolačića: samo otisak izračunat tajnom svojstvenom prostoru. Klijent o tom mjerenju obavještava svoje posjetitelje i pribavlja njihovu privolu kada to zakon zahtijeva.
 
 ## 8. Vaša prava
 
@@ -114,6 +120,15 @@ Imate pravo na pristup, ispravak, brisanje, ograničenje, prenosivost i prigovor
 Za podatke o nadzoru najprije se obratite klijentu koji koristi HYPHA: on je voditelj obrade. S33D svaki zahtjev koji primi prosljeđuje klijentu.
 
 Pritužbu možete podnijeti CNIL-u, francuskom tijelu za zaštitu podataka (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, [cnil.fr](https://www.cnil.fr)), ili tijelu svoje države.
+
+### Brisanje računa
+
+Vaš HYPHA račun je vaš S33D račun. Brišete ga u pregledniku ili u aplikaciji HYPHA (Postavke, „Izbriši moj račun”):
+
+1. otvorite [www.s33d.fr/compte/supprimer](https://www.s33d.fr/compte/supprimer) i prijavite se;
+2. potvrdite brisanje.
+
+U roku od 25 sati HYPHA briše vaš račun, vaše sesije u pregledniku i aplikacijama, vaše uređaje registrirane za obavijesti, vaše API ključeve i svaki prostor kojemu ste bili jedini član, zajedno s njegovim podacima. Ostaju računovodstvene isprave, 10 godina, bez naziva tvrtke, e-adrese za račune i PDV broja, te retci revizijskog zapisa, najviše 13 mjeseci, bez vašeg imena, IP adrese i preglednika. Za brisanje dijela podataka bez brisanja računa pišite na [contact@s33d.fr](mailto:contact@s33d.fr).
 
 ## 9. Promjene
 

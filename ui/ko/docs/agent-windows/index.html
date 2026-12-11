@@ -53,7 +53,7 @@
 <pre><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY=&#x27;hph_your_key&#x27;; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex</code></pre>
 <p>줄 맨 앞에서 TLS 1.2를 켜요. Windows Server 2016과 2019의 PowerShell 5.1은 기본으로 TLS 1.2를 쓰지 못하기 때문이에요. <strong>설정 › 에이전트 설치</strong> 페이지에서 이 명령을 바로 붙여 넣을 수 있게 보여 줘요.</p>
 <p>스크립트는 <code>hypha-agent.exe</code>를 <code>C:\Program Files\Hypha</code>에 내려받아 SHA-256 합계를 확인하고, <code>C:\ProgramData\Hypha\hypha.yaml</code>을 쓴 다음, <strong>Hypha Agent</strong> 서비스(짧은 이름 <code>HyphaAgent</code>)를 설치하고 시작해요. 자동 시작, LocalSystem 계정으로 실행되고 실패하면 다시 시작돼요.</p>
-<p>변수 <code>HYPHA_URL</code>, <code>HYPHA_TAGS</code>, <code>HYPHA_HOSTNAME</code>, <code>HYPHA_FORCE_CONF</code>, <code>HYPHA_TLS_PIN</code>(<code>curl.exe</code>를 통해, Windows Server 2019 이상)은 <a href="/ko/docs/agent-linux/#install-in-one-command">Linux</a>와 같은 방식으로 동작해요.</p>
+<p>변수 <code>HYPHA_URL</code>, <code>HYPHA_TAGS</code>, <code>HYPHA_HOSTNAME</code>, <code>HYPHA_LANG</code>, <code>HYPHA_FORCE_CONF</code>, <code>HYPHA_TLS_PIN</code>(<code>curl.exe</code>를 통해, Windows Server 2019 이상)은 <a href="/ko/docs/agent-linux/#install-in-one-command">Linux</a>와 같은 방식으로 동작해요.</p>
 <h2 id="check">확인하기<a class="anchor" href="#check" aria-hidden="true">#</a></h2>
 <pre><code class="language-powershell">&amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; status
 &amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; check-config

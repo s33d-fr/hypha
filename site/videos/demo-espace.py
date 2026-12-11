@@ -11,14 +11,20 @@ Comptes : « demo-video » (lecture seule, viewer) sert au navigateur sans tête
 Les secrets sortent sur la sortie standard seulement : la rediriger vers un fichier 600.
 """
 import asyncio
+import os
 import sys
 
 from hypha.auth import accounts
 from hypha.cli import _with_conn
 from hypha.db import fetch_one
 
-SLUG = "demo-video"
-NOMS = {"fr": ("Démo HYPHA", "Visiteur"), "en": ("HYPHA demo", "Visitor")}
+# DEMO_SLUG=demo-appli : espace permanent des applications iOS et Android (essais, captures, examen
+# des magasins), nourri en continu par demo-donnees.py depuis la machine de démonstration.
+SLUG = os.environ.get("DEMO_SLUG", "demo-video")
+NOMS = ({"fr": ("Démo appli", "Visiteur"), "en": ("App demo", "Visitor")} if SLUG == "demo-appli"
+        else {"fr": ("Démo HYPHA", "Visiteur"), "en": ("HYPHA demo", "Visitor")})
+# Comptes locaux propres à chaque espace : supprimer l'un ne touche jamais l'autre.
+LOGINS = ("demo-video", "demo-admin") if SLUG == "demo-video" else (SLUG, SLUG + "-admin")
 
 
 async def _org(conn):
@@ -31,8 +37,8 @@ async def creer(conn):
     org = await accounts.create_org(conn, NOMS["fr"][0], SLUG)
     if org["slug"] != SLUG:
         raise SystemExit("slug pris par un autre espace")
-    viewer = await accounts.upsert_local_user(conn, "demo-video", "!", None, NOMS["fr"][1])
-    admin = await accounts.upsert_local_user(conn, "demo-admin", "!", None, "Demo admin")
+    viewer = await accounts.upsert_local_user(conn, LOGINS[0], "!", None, NOMS["fr"][1])
+    admin = await accounts.upsert_local_user(conn, LOGINS[1], "!", None, "Demo admin")
     await accounts.add_membership(conn, org["id"], viewer, "viewer")
     await accounts.add_membership(conn, org["id"], admin, "admin")
     _, ingest = await accounts.create_api_key(conn, org["id"], "demo-donnees", "ingest")
@@ -72,7 +78,7 @@ async def supprimer(conn):
             """, (oid,))
         await conn.execute("DELETE FROM orgs WHERE id = %s", (oid,))
         print(f"espace {oid} supprimé")
-    for login in ("demo-video", "demo-admin"):
+    for login in LOGINS:
         await conn.execute("DELETE FROM sessions WHERE user_id IN (SELECT id FROM users WHERE sub = %s)", ("local:" + login,))
         await conn.execute("DELETE FROM users WHERE sub = %s", ("local:" + login,))
     print("comptes demo-video et demo-admin supprimés")

@@ -81,7 +81,7 @@ Nej. Varje koppling ber om den minsta läsbehörigheten: rollen Reader hos Azure
 
 ### Hur fungerar förklaringen av ett avbrott?
 
-På ett larm, en värd, en loggrad eller en spårning samlar HYPHA loggar, mätvärden, kontroller, händelser och processer, och sedan beskriver S33D:s modell vad som händer, den troliga orsaken med belägg, åtgärden och hur man förebygger det. Räkna med 5 till 30 sekunder.
+På ett larm, en värd, en loggrad eller en spårning samlar HYPHA loggar, mätvärden, kontroller, händelser och processer, och sedan beskriver S33D:s modell vad som händer, den troliga orsaken med belägg, åtgärden och hur man förebygger det. Räkna med 10 till 90 sekunder.
 
 ### Agerar AI:n på egen hand på mina servrar?
 

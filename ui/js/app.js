@@ -59,6 +59,8 @@ export const ROUTES = [
   { path: '/synthetics/:id/edit', nav: 'synthetics', title: 'nav.synthetics', load: page(() => import('./pages/synthetics.js')), view: 'form', time: false },
   { path: '/rum', nav: 'rum', title: 'nav.rum', load: page(() => import('./pages/rum.js')), view: 'list' },
   { path: '/rum/:id', nav: 'rum', title: 'nav.rum', load: page(() => import('./pages/rum.js')), view: 'app' },
+  { path: '/sessions', nav: 'sessions', title: 'nav.sessions', load: page(() => import('./pages/sessions.js')), view: 'list' },
+  { path: '/sessions/:key', nav: 'sessions', title: 'nav.sessions', load: page(() => import('./pages/sessions.js')), view: 'detail', time: false },
   { path: '/settings/keys', nav: 'settings', sub: 'settings.keys', title: 'nav.settings', load: page(() => import('./pages/settings.js')), view: 'keys', time: false },
   { path: '/settings/install', nav: 'settings', sub: 'settings.install', title: 'nav.settings', load: page(() => import('./pages/settings.js')), view: 'install', time: false },
   { path: '/settings/members', nav: 'settings', sub: 'settings.members', title: 'nav.settings', load: page(() => import('./pages/settings.js')), view: 'members', time: false },
@@ -97,6 +99,7 @@ const NAV = [
   { key: 'synthetics', icon: 'synthetic', path: '/synthetics' },
   { key: 'certificates', icon: 'shield', path: '/certificates' },
   { key: 'rum', icon: 'rum', path: '/rum' },
+  { key: 'sessions', icon: 'users', path: '/sessions' },
   { key: 'settings', icon: 'settings', path: '/settings/keys', sub: [['settings.keys', '/settings/keys'], ['settings.install', '/settings/install'], ['settings.members', '/settings/members'], ['settings.channels', '/settings/channels'], ['settings.logs', '/settings/logs'], ['settings.devices', '/settings/devices'], ['settings.fleet', '/settings/fleet'], ['settings.billing', '/settings/billing'], ['settings.usage', '/settings/usage'], ['settings.status-pages', '/settings/status-pages'], ['settings.reports', '/settings/reports'], ['settings.audit', '/settings/audit'], ['settings.actions', '/settings/actions'], ['settings.profile', '/settings/profile']] },
 ];
 

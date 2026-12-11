@@ -81,7 +81,7 @@ Nee. Elke connector vraagt de kleinste leesmachtiging: de rol Reader bij Azure, 
 
 ### Hoe werkt de uitleg bij een storing?
 
-Bij een alarm, een host, een logregel of een trace verzamelt HYPHA logboeken, metrieken, controles, gebeurtenissen en processen, waarna het model van S33D beschrijft wat er gebeurt, de waarschijnlijke oorzaak met het bewijs, de oplossing en hoe je het voorkomt. Reken op 5 tot 30 seconden.
+Bij een alarm, een host, een logregel of een trace verzamelt HYPHA logboeken, metrieken, controles, gebeurtenissen en processen, waarna het model van S33D beschrijft wat er gebeurt, de waarschijnlijke oorzaak met het bewijs, de oplossing en hoe je het voorkomt. Reken op 10 tot 90 seconden.
 
 ### Handelt de AI zelf op mijn servers?
 

@@ -78,6 +78,7 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 825 -subj "/CN=192.0.2.20" \
 | `HYPHA_SMTP_HOST`、`_PORT`、`_USER`、`_PASSWORD`、`_FROM`、`_SECURITY` | 通过邮件发送告警 |
 | `HYPHA_OIDC_ISSUER`、`_CLIENT_ID`、`_CLIENT_SECRET` | OpenID Connect 登录，作为本地账号之外的补充；只有受邀账号才能进入 |
 | `HYPHA_VAPID_PRIVATE_KEY`、`HYPHA_VAPID_SUBJECT` | 向手机和电脑发送推送通知：密钥由 `docker compose exec api python -m hypha vapid-key` 生成（参见[移动应用](/zh/docs/mobile-app/)）；为空时该渠道关闭 |
+| `HYPHA_PUSH_RELAY` | HYPHA iPhone 和 Android 应用的通知：设为 `https://hypha.s33d.fr` 时经由 S33D 的中继发送，中继只收到设备票据和它无法读取的端到端加密通知；留空（默认）则关闭这些通知，应用中的登录和查看仍可使用 |
 | `HYPHA_LLM_URL`、`HYPHA_LLM_MODEL` | 你的 Ollama 风格模型服务器（`api` 容器可访问）及其上的模型名称，用于故障解释和复盘；为空时该功能关闭 |
 | `HYPHA_LLM_TIMEOUT_S` | 等待模型应答的最长时间，单位为秒（默认 90）；没有 GPU 时，小型模型需要数分钟才能读完故障上下文：请设为 600（在套件的 nginx 之后最大为 900） |
 | `HYPHA_ALLOW_PRIVATE_TARGETS` | 允许拨测和 webhook 访问内部地址 |

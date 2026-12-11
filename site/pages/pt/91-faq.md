@@ -81,7 +81,7 @@ Não. Cada conector pede a menor permissão de leitura: função Reader no Azure
 
 ### Como funciona a explicação de avarias?
 
-Num alerta, num anfitrião, numa linha de registo ou num rastreio, o HYPHA reúne registos, métricas, verificações, eventos e processos, e depois o modelo da S33D descreve o que se passa, a causa provável com as suas provas, a correção e como evitar que se repita. Conte com 5 a 30 segundos.
+Num alerta, num anfitrião, numa linha de registo ou num rastreio, o HYPHA reúne registos, métricas, verificações, eventos e processos, e depois o modelo da S33D descreve o que se passa, a causa provável com as suas provas, a correção e como evitar que se repita. Conte com 10 a 90 segundos.
 
 ### A IA age sozinha nos meus servidores?
 

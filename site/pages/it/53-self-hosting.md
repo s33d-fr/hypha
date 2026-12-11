@@ -78,6 +78,7 @@ Immagini pubbliche: `registre-vm.s33d.fr/hypha/server` e `registre-vm.s33d.fr/hy
 | `HYPHA_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM`, `_SECURITY` | invio degli avvisi via email |
 | `HYPHA_OIDC_ISSUER`, `_CLIENT_ID`, `_CLIENT_SECRET` | accesso OpenID Connect, in aggiunta agli account locali; entrano solo gli account invitati |
 | `HYPHA_VAPID_PRIVATE_KEY`, `HYPHA_VAPID_SUBJECT` | notifiche push su telefoni e computer: chiave generata da `docker compose exec api python -m hypha vapid-key` (vedi [App mobile](/it/docs/mobile-app/)); vuota, il canale è disattivato |
+| `HYPHA_PUSH_RELAY` | notifiche delle app HYPHA per iPhone e Android: `https://hypha.s33d.fr` le fa passare dal relay di S33D, che riceve un ticket del dispositivo e una notifica cifrata end-to-end che non può leggere; vuoto (predefinito), queste notifiche sono disattivate, mentre accesso e consultazione dalle app funzionano comunque |
 | `HYPHA_LLM_URL`, `HYPHA_LLM_MODEL` | il tuo server di modelli in stile Ollama, raggiungibile dal container `api`, e il nome del modello su di esso, per le spiegazioni dei guasti e i postmortem; vuoto, la funzione è disattivata |
 | `HYPHA_LLM_TIMEOUT_S` | attesa massima per la risposta di un modello, in secondi (90 per impostazione predefinita); senza GPU, un modello piccolo impiega diversi minuti a leggere il contesto di un guasto: 600 (900 al massimo dietro l’nginx del kit) |
 | `HYPHA_ALLOW_PRIVATE_TARGETS` | consente test sintetici e webhook verso indirizzi interni |

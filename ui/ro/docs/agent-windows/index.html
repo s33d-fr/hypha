@@ -53,7 +53,7 @@
 <pre><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY=&#x27;hph_your_key&#x27;; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex</code></pre>
 <p>Începutul liniei activează TLS 1.2, care lipsește implicit din PowerShell 5.1 pe Windows Server 2016 și 2019. Pagina <strong>Setări › Instalează agentul</strong> îți dă această comandă gata de lipit.</p>
 <p>Scriptul descarcă <code>hypha-agent.exe</code> în <code>C:\Program Files\Hypha</code>, îi verifică suma SHA-256, scrie <code>C:\ProgramData\Hypha\hypha.yaml</code>, apoi instalează și pornește serviciul <strong>Hypha Agent</strong> (nume scurt <code>HyphaAgent</code>), cu pornire automată, cont LocalSystem, repornit în caz de eroare.</p>
-<p>Variabilele <code>HYPHA_URL</code>, <code>HYPHA_TAGS</code>, <code>HYPHA_HOSTNAME</code>, <code>HYPHA_FORCE_CONF</code> și <code>HYPHA_TLS_PIN</code> (prin <code>curl.exe</code>, Windows Server 2019 și mai nou) funcționează ca pe <a href="/ro/docs/agent-linux/#install-in-one-command">Linux</a>.</p>
+<p>Variabilele <code>HYPHA_URL</code>, <code>HYPHA_TAGS</code>, <code>HYPHA_HOSTNAME</code>, <code>HYPHA_LANG</code>, <code>HYPHA_FORCE_CONF</code> și <code>HYPHA_TLS_PIN</code> (prin <code>curl.exe</code>, Windows Server 2019 și mai nou) funcționează ca pe <a href="/ro/docs/agent-linux/#install-in-one-command">Linux</a>.</p>
 <h2 id="verificare"><span id="check" aria-hidden="true"></span>Verificare<a class="anchor" href="#verificare" aria-hidden="true">#</a></h2>
 <pre><code class="language-powershell">&amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; status
 &amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; check-config

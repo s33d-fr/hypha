@@ -81,7 +81,7 @@ Ne. Svaki konektor traži najmanje dopuštenje za čitanje: ulogu Reader kod Azu
 
 ### Kako radi objašnjenje ispada?
 
-Na alarmu, hostu, retku dnevnika ili tragu HYPHA prikuplja dnevnike, metrike, provjere, događaje i procese, a zatim model tvrtke S33D opisuje što se događa, vjerojatni uzrok s dokazima, popravak i kako to spriječiti. Računajte na 5 do 30 sekundi.
+Na alarmu, hostu, retku dnevnika ili tragu HYPHA prikuplja dnevnike, metrike, provjere, događaje i procese, a zatim model tvrtke S33D opisuje što se događa, vjerojatni uzrok s dokazima, popravak i kako to spriječiti. Računajte na 10 do 90 sekundi.
 
 ### Djeluje li umjetna inteligencija sama na mojim poslužiteljima?
 

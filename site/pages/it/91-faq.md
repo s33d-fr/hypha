@@ -81,7 +81,7 @@ No. Ogni connettore richiede il più piccolo permesso di lettura: ruolo Reader s
 
 ### Come funziona la spiegazione di un guasto?
 
-Su un allarme, un host, una riga di log o una traccia, HYPHA raccoglie log, metriche, controlli, eventi e processi, poi il modello di S33D descrive cosa sta succedendo, la causa probabile con le sue prove, la soluzione e come prevenirlo. Calcola da 5 a 30 secondi.
+Su un allarme, un host, una riga di log o una traccia, HYPHA raccoglie log, metriche, controlli, eventi e processi, poi il modello di S33D descrive cosa sta succedendo, la causa probabile con le sue prove, la soluzione e come prevenirlo. Calcola da 10 a 90 secondi.
 
 ### L’IA agisce da sola sui miei server?
 

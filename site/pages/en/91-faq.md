@@ -81,7 +81,7 @@ No. Each connector asks for the smallest read permission: Reader role at Azure, 
 
 ### How does outage explanation work?
 
-On an alert, a host, a log line or a trace, HYPHA gathers logs, metrics, checks, events and processes, then S33D's model describes what is happening, the probable cause with its evidence, the fix and how to prevent it. Allow 5 to 30 seconds.
+On an alert, a host, a log line or a trace, HYPHA gathers logs, metrics, checks, events and processes, then S33D's model describes what is happening, the probable cause with its evidence, the fix and how to prevent it. Allow 10 to 90 seconds.
 
 ### Does the AI act on my servers by itself?
 

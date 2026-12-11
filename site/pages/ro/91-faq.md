@@ -81,7 +81,7 @@ Nu. Fiecare conector cere cea mai mică permisiune de citire: rolul Reader la Az
 
 ### Cum funcționează explicarea unei defecțiuni?
 
-Pe o alertă, o gazdă, o linie de jurnal sau o urmă, HYPHA adună jurnale, metrici, verificări, evenimente și procese, apoi modelul S33D descrie ce se întâmplă, cauza probabilă cu dovezile ei, remedierea și cum să o previi. Contează pe 5 până la 30 de secunde.
+Pe o alertă, o gazdă, o linie de jurnal sau o urmă, HYPHA adună jurnale, metrici, verificări, evenimente și procese, apoi modelul S33D descrie ce se întâmplă, cauza probabilă cu dovezile ei, remedierea și cum să o previi. Contează pe 10 până la 90 de secunde.
 
 ### Acționează IA singură pe serverele mele?
 

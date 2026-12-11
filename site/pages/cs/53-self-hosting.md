@@ -78,6 +78,7 @@ Veřejné obrazy: `registre-vm.s33d.fr/hypha/server` a `registre-vm.s33d.fr/hyph
 | `HYPHA_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM`, `_SECURITY` | odesílání výstrah e-mailem |
 | `HYPHA_OIDC_ISSUER`, `_CLIENT_ID`, `_CLIENT_SECRET` | přihlášení přes OpenID Connect vedle místních účtů; dovnitř se dostanou jen pozvané účty |
 | `HYPHA_VAPID_PRIVATE_KEY`, `HYPHA_VAPID_SUBJECT` | push oznámení do telefonů a počítačů: klíč vygenerovaný příkazem `docker compose exec api python -m hypha vapid-key` (viz [Mobilní aplikace](/cs/docs/mobile-app/)); prázdné, kanál je vypnutý |
+| `HYPHA_PUSH_RELAY` | oznámení aplikací HYPHA pro iPhone a Android: `https://hypha.s33d.fr` je posílá přes relé S33D, které dostává tiket zařízení a end-to-end šifrované oznámení, jež nemůže přečíst; prázdné (výchozí) tato oznámení vypíná, přihlášení a prohlížení v aplikacích fungují i tak |
 | `HYPHA_LLM_URL`, `HYPHA_LLM_MODEL` | váš server s modelem typu Ollama, dosažitelný z kontejneru `api`, a název modelu na něm, pro vysvětlení výpadků a postmortemy; prázdné, funkce je vypnutá |
 | `HYPHA_LLM_TIMEOUT_S` | nejdelší čekání na odpověď modelu v sekundách (ve výchozím stavu 90); bez GPU malý model čte kontext výpadku několik minut: 600 (nejvýše 900 za nginxem sady) |
 | `HYPHA_INGEST_RATE_PER_MIN` | požadavků za minutu na klíč pro příjem dat a na proces API; 0 (výchozí při vlastním hostování): bez omezení. Nad limit odpověď 429 a agent odešle znovu později |

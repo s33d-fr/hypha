@@ -20,7 +20,9 @@ grave. Livré : `kv` (paires clé=valeur, valeurs entre guillemets admises).
 import json
 import re
 from collections.abc import Callable
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
+
+from ..sessions import last_forwarded
 
 from .body import LOG_COLUMNS, LOG_STATUSES
 
@@ -38,11 +40,16 @@ _UVICORN = re.compile(
 # 203.0.113.7 - - [18/Nov/2026:14:03:12 +0100] "GET /x?a=1 HTTP/1.1" 200 5123 "https://r/" "Mozilla/5.0" 0.012
 _COMBINED = re.compile(
     r'^(?P<ip>\S+) \S+ \S+ \[[^\]]+\] "(?P<method>[A-Z]+) (?P<path>[^ "]+)(?: [^"]*)?" (?P<status>\d{3}) '
-    r'(?P<bytes>\d+|-)(?: "(?:[^"\\]|\\.)*" "(?P<ua>(?:[^"\\]|\\.)*)")?(?: (?P<rt>\d+(?:\.\d+)?))?\s*$')
+    r'(?P<bytes>\d+|-)(?: "(?:[^"\\]|\\.)*" "(?P<ua>(?:[^"\\]|\\.)*)")?(?: (?P<rt>\d+(?:\.\d+)?))?'
+    r'(?: hypha_sid=(?P<sid>[0-9A-Za-z-]*))?\s*$')
 
 # %ci:%cp [%tr] %ft %b/%s %TR/%Tw/%Tc/%Tr/%Ta %ST %B %CC %CS %tsc %ac/%fc/%bc/%sc/%rc %sq/%bq %hr %hs %{+Q}r
 # 203.0.113.102:33317 [06/Feb/2009:12:14:14.655] http-in static/srv1 10/0/30/69/109 200 2750 - - ---- 1/1/1/1/0 0/0 {} {} "GET /index.html HTTP/1.1"
 # Recherche non ancrée au début : une ligne relayée par syslog porte « haproxy[1234]: » devant.
+# Bloc de session (contrat § 54), posé par `log-format` à la place des en-têtes capturés, avant la
+# requête : {hypha h=<hôte> x=<X-Forwarded-For> s=<cookie hypha_sid> k=<empreinte du cookie de
+# l'application> u=<agent utilisateur>}, valeurs encodées par `url_enc` (« - » : absente).
+_HAPROXY_BLOCK = re.compile(r' \{hypha ([^{}"]*)\} ')
 _HAPROXY = re.compile(
     r'(?P<ip>[0-9A-Fa-f.:]+):(?P<port>\d+) \[[^\]]+\] (?P<fe>\S+) (?P<be>[^/\s]+)/(?P<srv>\S+) '
     r'-?\d+/-?\d+/-?\d+/-?\d+/\+?(?P<ta>-?\d+) (?P<status>-?\d+) \+?(?P<bytes>\d+) '
@@ -89,6 +96,8 @@ def parse_access(message: str) -> dict | None:
             out["http.useragent"] = m["ua"].replace('\\"', '"')
         if m["rt"] is not None:
             out["duration"] = round(float(m["rt"]) * 1000, 3)      # $request_time est en secondes
+        if m["sid"] and m["sid"] != "-":
+            out["session.rum_id"] = m["sid"]                        # $cookie_hypha_sid (nginx), %{hypha_sid}C (Apache)
         return {k: v for k, v in out.items() if v is not None}
     if "] " in message and message.rstrip().endswith('"'):
         m = _HAPROXY.search(message)
@@ -101,8 +110,33 @@ def parse_access(message: str) -> dict | None:
         ta = int(m["ta"])
         if ta >= 0:
             out["duration"] = ta                                    # %Ta : temps actif total, en ms
+        block = _HAPROXY_BLOCK.search(message, 0, m.start("method"))
+        if block:
+            _haproxy_session(block.group(1), out)
         return {k: v for k, v in out.items() if v is not None}
     return None
+
+
+def _haproxy_session(text: str, out: dict) -> None:
+    fields = {}
+    for part in text.split(" "):
+        k, sep, v = part.partition("=")
+        if sep and v and v != "-":
+            fields[k] = unquote(v)[:600]
+    host = fields.get("h", "").strip().lower()
+    if host:
+        out["http.host"] = host.rsplit(":", 1)[0] if host.count(":") == 1 else host
+    real = last_forwarded(fields.get("x"))
+    if real:
+        out["network.peer.ip"] = out.get("network.client.ip")    # le reverse qui a relayé
+        out["network.client.ip"] = real
+    if fields.get("s"):
+        out["session.rum_id"] = fields["s"][:64]
+    fp = fields.get("k", "")
+    if len(fp) == 16 and all(c in "0123456789abcdefABCDEF" for c in fp):
+        out["session.cookie_fp"] = fp.lower()
+    if fields.get("u"):
+        out["http.useragent"] = fields["u"][:500]
 
 
 # ── analyse sécurité (contrat § 23) : sshd, sudo, su, fail2ban ─────────────────

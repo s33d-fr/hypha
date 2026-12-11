@@ -60,7 +60,10 @@ async def _from_app_key(key: str) -> Principal:
         raise forbidden("clé d'application révoquée", "revoked_api_key")
     if row["kind"] != "app":
         raise forbidden("une clé d'ingestion n'ouvre pas l'API de l'interface", "wrong_key_kind")
-    role = row["role"] or (APP_KEY_DEFAULT_ROLE if row["created_by"] is None else "viewer")
+    if row["created_by"] is not None and row["role"] is None:
+        # Auteur retiré de l'espace : sa clé part avec lui (avant le 11/12/2026, elle gardait la lecture).
+        raise forbidden("clé d'application d'un ancien membre de l'espace", "revoked_api_key")
+    role = row["role"] or APP_KEY_DEFAULT_ROLE
     return Principal(row["created_by"], row["email"], row["name"], row["org_id"], role, app_key_id=row["id"])
 
 

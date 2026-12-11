@@ -14,6 +14,7 @@ import psycopg
 from psycopg_pool import PoolTimeout
 
 from . import __version__, agent_i18n, comptes_supprimes, plans, telemetry
+from . import sessions as user_sessions
 from .actions import service as actions_service
 from .api import audit_routes
 from .auth import suppression
@@ -219,6 +220,9 @@ async def run_active(settings: Settings, lock_conn: psycopg.AsyncConnection) -> 
                             name="audit"),
         asyncio.create_task(every(60, "actions", lambda: actions_service.expire(db), 20, "worker.actions"),
                             name="actions"),
+        # Sessions des utilisateurs (contrat § 54) : 30 jours après leur dernière venue.
+        asyncio.create_task(aligned(3600, 1800, "sessions utilisateurs", lambda: user_sessions.purge(db),
+                                    "worker.user_sessions"), name="sessions utilisateurs"),
         # Suivi des erreurs (contrat § 25) : comptes horaires gardés 92 jours.
         asyncio.create_task(aligned(86400, 3 * 3600 + 600, "erreurs", lambda: error_tracking.purge_hits(db),
                                     "worker.error_hits"), name="erreurs"),

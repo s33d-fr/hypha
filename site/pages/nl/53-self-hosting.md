@@ -78,6 +78,7 @@ Openbare images: `registre-vm.s33d.fr/hypha/server` en `registre-vm.s33d.fr/hyph
 | `HYPHA_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM`, `_SECURITY` | alarmen per e-mail versturen |
 | `HYPHA_OIDC_ISSUER`, `_CLIENT_ID`, `_CLIENT_SECRET` | aanmelden via OpenID Connect, naast lokale accounts; alleen uitgenodigde accounts komen binnen |
 | `HYPHA_VAPID_PRIVATE_KEY`, `HYPHA_VAPID_SUBJECT` | pushmeldingen naar telefoons en computers: sleutel gegenereerd met `docker compose exec api python -m hypha vapid-key` (zie [Mobiele app](/nl/docs/mobile-app/)); leeg staat het kanaal uit |
+| `HYPHA_PUSH_RELAY` | meldingen van de HYPHA-apps voor iPhone en Android: `https://hypha.s33d.fr` stuurt ze via de relay van S33D, die een apparaatticket en een end-to-end versleutelde melding ontvangt die hij niet kan lezen; leeg (standaard) staan deze meldingen uit, aanmelden en raadplegen in de apps werken gewoon |
 | `HYPHA_LLM_URL`, `HYPHA_LLM_MODEL` | je modelserver in Ollama-stijl, bereikbaar vanuit de container `api`, en de modelnaam erop, voor uitleg bij storingen en post-mortems; leeg staat de functie uit |
 | `HYPHA_LLM_TIMEOUT_S` | maximale wachttijd op een antwoord van het model, in seconden (standaard 90); zonder GPU heeft een klein model enkele minuten nodig om de context van een storing te lezen: 600 (hoogstens 900 achter de nginx van de kit) |
 | `HYPHA_INGEST_RATE_PER_MIN` | verzoeken per minuut en per ingestiesleutel, per API-proces; 0 (standaard bij zelf hosten): geen limiet. Daarboven een antwoord 429 en de agent verstuurt later opnieuw |

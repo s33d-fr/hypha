@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /confidentialite/
 title: Politique de confidentialité de HYPHA
-updated: 2026-12-04
+updated: 2026-12-11
 description: Comment S33D traite les données personnelles dans le service HYPHA : données de compte et de facturation, données de supervision des clients, durées de conservation, sous-traitants, hébergement en France, droits des personnes.
-lead: HYPHA est hébergé par S33D sur son infrastructure en propre, en France. Cette page dit quelles données nous traitons, pourquoi, combien de temps, avec qui, et comment exercer vos droits. Version du 4 décembre 2026.
+lead: HYPHA est hébergé par S33D sur son infrastructure en propre, en France. Cette page dit quelles données nous traitons, pourquoi, combien de temps, avec qui, et comment exercer vos droits. Version du 11 décembre 2026.
 ---
 ## 1. Qui traite vos données
 
@@ -27,11 +27,14 @@ En auto-hébergement (formule Libre), S33D ne reçoit aucune donnée : tout rest
 | Compte : identifiant, adresse e-mail, nom, date de dernière connexion | créer et sécuriser l'accès, rattacher aux espaces | exécution du contrat | tant que le compte existe ; effacement sur demande, ou sous 25 heures après la suppression de votre compte S33D |
 | Espaces : appartenance, rôle, invitations | gérer les droits dans un espace | exécution du contrat | tant que l'espace existe ; votre place part avec votre compte |
 | Session : cookie `__Host-hypha_session`, adresse IP et navigateur de la session | maintenir la connexion | exécution du contrat | 7 jours |
+| Session des applications iOS et Android : jeton de connexion gardé dans le trousseau (iOS) ou le stockage chiffré (Android) de l'appareil, adresse IP et version de l'application | maintenir la connexion de l'application | exécution du contrat | 90 jours, renouvelés tant que l'application sert ; effacée à la déconnexion |
+| Notifications sur l'appareil : jeton d'appareil (application) ou adresse d'abonnement (navigateur), clés de chiffrement des notifications, langue | envoyer les alertes que vous avez choisies | exécution du contrat | tant que les notifications restent activées ; effacées dès qu'Apple, Google ou l'éditeur du navigateur signale l'appareil disparu |
 | Journal d'audit : auteur, action, objet, date, adresse IP, navigateur | sécurité, preuve des modifications | intérêt légitime | 13 mois ; vos lignes perdent votre nom, votre adresse IP et votre navigateur à la suppression de votre compte |
 | Facturation : raison sociale, e-mail de facturation, pays, numéro de TVA, abonnement, consommation, factures | facturer les formules payantes | exécution du contrat, obligation légale | 10 ans pour les pièces comptables |
 | Échanges avec le support | répondre aux demandes | exécution du contrat, intérêt légitime | 3 ans après le dernier échange |
 | Journaux techniques des serveurs : adresse IP, date, page demandée, navigateur | sécurité et bon fonctionnement du service | intérêt légitime, obligation légale | 1 an au plus |
 | Mesure de l'interface : pages vues, temps de chargement, erreurs JavaScript, sans paramètres d'adresse | corriger les lenteurs et les erreurs de l'interface | intérêt légitime | 30 jours |
+| Mesure de l'application iOS et Android, après votre accord : écrans ouverts, gestes, erreurs et plantages, appels vers hypha.s33d.fr (adresse sans paramètres, statut, durée), numéro de votre compte, modèle de l'appareil et version du système | corriger les problèmes de l'application | consentement, retirable à tout moment dans les Réglages de l'application | 30 jours |
 
 Le compte S33D sert à se connecter à plusieurs services de S33D. Si vous choisissez de vous connecter avec Google, Microsoft, Apple, Facebook ou GitHub, S33D ne reçoit de ce fournisseur que votre identifiant, votre adresse e-mail vérifiée et votre nom ; elle n'a jamais accès à votre mot de passe.
 
@@ -58,6 +61,7 @@ La durée de consultation dépend de la formule ; les données sont ensuite effa
 | Mesures au pas d'une heure | non affichées | 15 mois | 16 mois |
 | Requêtes de bases de données (DBM) | 15 jours | 15 jours | 16 jours |
 | Événements RUM des sites suivis | 30 jours | 30 jours | 31 jours |
+| Sessions des utilisateurs des sites et applications suivis | 30 jours après la dernière venue | 30 jours après la dernière venue | 31 jours après la dernière venue |
 | Processus, connexions réseau, conteneurs | 3 jours | 3 jours | 4 jours |
 | Résultats des contrôles | 30 jours | 30 jours | 31 jours |
 | Résultats des tests synthétiques | 92 jours | 92 jours | 93 jours |
@@ -76,6 +80,7 @@ Les données sont accessibles aux seules personnes de S33D qui en ont besoin pou
 |---|---|---|---|
 | Stripe Payments Europe, Ltd. | paiement et facturation des formules payantes | identité de facturation, e-mail, pays, numéro de TVA, moyen de paiement (saisi chez Stripe), montants | Irlande ; transferts possibles vers les États-Unis, encadrés par les clauses contractuelles types de la Commission européenne |
 | OVH SAS | hébergement des deux serveurs relais de messagerie de S33D | e-mails de notification et de rapport (adresse du destinataire, contenu de l'alerte) | France |
+| Apple Inc. (Apple Push Notification service), Google LLC (Firebase Cloud Messaging) et l'éditeur du navigateur (Google, Mozilla, Apple, Microsoft) | acheminement des notifications vers l'iPhone, l'iPad, le téléphone Android ou le navigateur | jeton d'appareil et notification chiffrée de bout en bout, illisible pour eux ; sur iPhone et iPad, un texte générique (« Nouvelle notification. Ouvrez HYPHA pour la lire. ») s'affiche si l'appareil ne peut pas la déchiffrer | États-Unis ; transferts encadrés par les clauses contractuelles types de la Commission européenne |
 
 Aucun autre sous-traitant ne reçoit de données du Service : ni outil de mesure d'audience, ni régie publicitaire, ni fournisseur d'IA. Les notifications par SMS, annoncées à venir, feront l'objet d'une mise à jour de cette liste avant leur ouverture.
 
@@ -99,10 +104,11 @@ S33D chiffre les échanges (HTTPS), ne garde que l'empreinte des clés d'API, tr
 | `__Host-hypha_oidc` (`hypha_oidc` sans HTTPS) | cookie, nécessaire | protéger la connexion par le compte S33D | 10 minutes |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | stockage local | langue, thème, menu et rafraîchissement choisis | jusqu'à effacement par vous |
 | `hypha_rum_sid` | stockage de session | mesure des performances de l'interface | 30 minutes d'inactivité, et la fermeture de l'onglet |
+| `hypha_sid` | cookie, mesure d'audience (après votre accord) | relier les pages vues de l'interface aux requêtes reçues par le serveur | 30 minutes d'inactivité |
 
 Aucun cookie publicitaire ni de réseau social. La page de paiement de Stripe pose ses propres cookies, régis par la politique de Stripe.
 
-Le script RUM que le client place sur ses propres sites ne pose aucun cookie ; il garde un identifiant de session dans l'onglet du visiteur (`sessionStorage`) et retire par défaut les paramètres des adresses. Le client informe ses visiteurs de cette mesure.
+Le script RUM que le client place sur ses propres sites pose un cookie `hypha_sid` : un identifiant de session tiré au hasard, effacé après 30 minutes d'inactivité, que les journaux d'accès du serveur du client retrouvent (l'option `data-cookie="false"` le retire). Il relève les pages vues, les clics (nom de l'élément, jamais une valeur saisie) et les appels réseau (adresse sans paramètres, statut, durée), et retire par défaut les paramètres des adresses. Les SDK Android et iOS relèvent les mêmes données dans les applications du client. Les sessions reconstituées à partir des journaux d'accès ne gardent jamais la valeur d'un cookie : seulement une empreinte calculée avec un secret propre à l'espace. Le client informe ses visiteurs de cette mesure et recueille leur accord quand la loi l'exige.
 
 ## 8. Vos droits
 
@@ -111,6 +117,15 @@ Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation
 Pour des données de supervision, adressez-vous d'abord au client qui utilise HYPHA : il en est responsable. S33D lui transmet toute demande reçue.
 
 Vous pouvez introduire une réclamation auprès de la CNIL (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, [cnil.fr](https://www.cnil.fr)).
+
+### Supprimer votre compte
+
+Votre compte HYPHA est votre compte S33D. Pour le supprimer, depuis un navigateur ou depuis l'application HYPHA (Réglages, « Supprimer mon compte ») :
+
+1. ouvrez [www.s33d.fr/compte/supprimer](https://www.s33d.fr/compte/supprimer) et connectez-vous ;
+2. confirmez la suppression.
+
+Sous 25 heures, HYPHA efface votre compte, vos sessions du navigateur et des applications, vos appareils inscrits aux notifications, vos clés d'API et chaque espace dont vous étiez le seul membre, avec ses données. Restent les pièces de facturation, 10 ans, sans raison sociale, e-mail de facturation ni numéro de TVA, et les lignes du journal d'audit, 13 mois au plus, sans votre nom, votre adresse IP ni votre navigateur. Pour effacer une partie de vos données sans supprimer le compte, écrivez à [contact@s33d.fr](mailto:contact@s33d.fr).
 
 ## 9. Modifications
 

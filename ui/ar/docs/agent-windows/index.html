@@ -53,7 +53,7 @@
 <pre><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY=&#x27;hph_your_key&#x27;; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex</code></pre>
 <p>يفعّل بدء السطر TLS 1.2، الذي لا يتوفر افتراضيًا في PowerShell 5.1 على Windows Server 2016 و2019. وتعطي صفحة <strong>الإعدادات › تثبيت الوكيل</strong> هذا الأمر جاهزًا للصق.</p>
 <p>ينزّل النص البرمجي <code>hypha-agent.exe</code> إلى <code>C:\Program Files\Hypha</code>، ويتحقق من مجموعه SHA-256، ويكتب <code>C:\ProgramData\Hypha\hypha.yaml</code>، ثم يثبّت خدمة <strong>Hypha Agent</strong> (الاسم المختصر <code>HyphaAgent</code>) ويشغّلها، بتشغيل تلقائي وحساب LocalSystem، وتُعاد عند الفشل.</p>
-<p>تعمل المتغيرات <code>HYPHA_URL</code> و<code>HYPHA_TAGS</code> و<code>HYPHA_HOSTNAME</code> و<code>HYPHA_FORCE_CONF</code> و<code>HYPHA_TLS_PIN</code> (عبر <code>curl.exe</code>، على Windows Server 2019 وما بعده) كما على <a href="/ar/docs/agent-linux/">Linux</a>.</p>
+<p>تعمل المتغيرات <code>HYPHA_URL</code> و<code>HYPHA_TAGS</code> و<code>HYPHA_HOSTNAME</code> و<code>HYPHA_LANG</code> و<code>HYPHA_FORCE_CONF</code> و<code>HYPHA_TLS_PIN</code> (عبر <code>curl.exe</code>، على Windows Server 2019 وما بعده) كما على <a href="/ar/docs/agent-linux/">Linux</a>.</p>
 <h2 id="check">التحقق<a class="anchor" href="#check" aria-hidden="true">#</a></h2>
 <pre><code class="language-powershell">&amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; status
 &amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; check-config

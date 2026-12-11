@@ -81,7 +81,7 @@ Nie. Każdy konektor prosi o najmniejsze uprawnienie odczytu: rola Reader w Azur
 
 ### Jak działa wyjaśnienie awarii?
 
-Przy alercie, hoście, wierszu logu lub śladzie HYPHA zbiera logi, metryki, kontrole, zdarzenia i procesy, a następnie model S33D opisuje, co się dzieje, prawdopodobną przyczynę wraz z dowodami, naprawę i sposób zapobiegania. Zarezerwuj od 5 do 30 sekund.
+Przy alercie, hoście, wierszu logu lub śladzie HYPHA zbiera logi, metryki, kontrole, zdarzenia i procesy, a następnie model S33D opisuje, co się dzieje, prawdopodobną przyczynę wraz z dowodami, naprawę i sposób zapobiegania. Zarezerwuj od 10 do 90 sekund.
 
 ### Czy AI samo działa na moich serwerach?
 

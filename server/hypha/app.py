@@ -17,7 +17,7 @@ from .api import (apm, dashboards, events, explain, health, infra, log_filters, 
                   settings_routes, slos, synthetics)
 from .api import actions, audit_routes, downtimes, incidents, problems, reports, status_pages
 from .api import (certificates, dbm, error_tracking, fleet, inventory, logs_extra, metadata, network,
-                  public_dashboards, services)
+                  public_dashboards, services, user_sessions)
 from .api import billing
 from .api import provider as provider_routes
 from .api import push as push_routes
@@ -178,7 +178,8 @@ def create_app() -> FastAPI:
     app.include_router(status_pages.public_router)
     # Collecte, données, plateforme (contrat §§ 14, 15, 23, 25 à 27, 29, 30).
     app.include_router(agent_routes.router)
-    for module in (inventory, fleet, logs_extra, error_tracking, services, network, dbm, metadata, certificates):
+    for module in (inventory, fleet, logs_extra, error_tracking, services, network, dbm, metadata, certificates,
+                   user_sessions):
         app.include_router(module.router, prefix="/api/v1")
     app.include_router(public_dashboards.router)
     # Formules et facturation (contrat § 52) ; le webhook Stripe est public et signé.

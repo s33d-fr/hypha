@@ -81,7 +81,7 @@ Nie. Každý konektor žiada o najmenšie oprávnenie na čítanie: rola Reader 
 
 ### Ako funguje vysvetlenie výpadku?
 
-Pri výstrahe, hostiteľovi, riadku záznamu alebo trase HYPHA zhromaždí záznamy, metriky, kontroly, udalosti a procesy a model S33D potom opíše, čo sa deje, pravdepodobnú príčinu vrátane dôkazov, opravu a ako tomu predísť. Rátajte s 5 až 30 sekundami.
+Pri výstrahe, hostiteľovi, riadku záznamu alebo trase HYPHA zhromaždí záznamy, metriky, kontroly, udalosti a procesy a model S33D potom opíše, čo sa deje, pravdepodobnú príčinu vrátane dôkazov, opravu a ako tomu predísť. Rátajte s 10 až 90 sekundami.
 
 ### Koná AI na mojich serveroch sama?
 

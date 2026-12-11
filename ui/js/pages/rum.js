@@ -178,13 +178,62 @@ function setupView(app) {
       codeBlock(snippet(app)),
       h('p', { class: 'small text-2' }, t('rum.setup.step2')),
       h('ul', { class: 'small text-2', style: { margin: '0', paddingLeft: '18px' } },
-        h('li', t('rum.setup.collect.views')), h('li', t('rum.setup.collect.vitals')), h('li', t('rum.setup.collect.errors')), h('li', t('rum.setup.collect.resources')), h('li', t('rum.setup.collect.spa'))))),
+        h('li', t('rum.setup.collect.views')), h('li', t('rum.setup.collect.vitals')), h('li', t('rum.setup.collect.errors')), h('li', t('rum.setup.collect.resources')), h('li', t('rum.setup.collect.spa')),
+        h('li', t('us.setup.collect.actions')), h('li', t('us.setup.collect.calls')), h('li', t('us.setup.collect.session'))))),
     panel(t('rum.setup.options'), h('div', { class: 'col gap-3' },
       h('table', { class: 'tbl' }, h('thead', h('tr', h('th', t('rum.setup.attr')), h('th', t('rum.setup.effect')))),
         h('tbody',
           [['data-token', 'rum.setup.opt.token'], ['data-service', 'rum.setup.opt.service'], ['data-env', 'rum.setup.opt.env'], ['data-version', 'rum.setup.opt.version'],
-            ['data-sample', 'rum.setup.opt.sample'], ['data-full-url', 'rum.setup.opt.full_url'], ['data-endpoint', 'rum.setup.opt.endpoint']]
+            ['data-sample', 'rum.setup.opt.sample'], ['data-full-url', 'rum.setup.opt.full_url'], ['data-endpoint', 'rum.setup.opt.endpoint'],
+            ['data-user', 'us.setup.opt.user'], ['data-session-cookie', 'us.setup.opt.cookie_name'], ['data-cookie', 'us.setup.opt.cookie'],
+            ['data-cookie-domain', 'us.setup.opt.cookie_domain'], ['data-trace', 'us.setup.opt.trace'], ['data-trace-origins', 'us.setup.opt.trace_origins']]
             .map(([a, k]) => h('tr', h('td', h('span', { class: 'mono small' }, a)), h('td', { class: 'wrap small' }, t(k)))))),
       h('p', { class: 'small muted' }, t('rum.setup.privacy')))),
-    originsPanel(app));
+    originsPanel(app),
+    serverPanel(app),
+    mobilePanel(app));
+}
+
+// § 54 : le serveur retrouve la session du navigateur dans ses journaux d'accès (cookie hypha_sid).
+function serverPanel() {
+  const nginx = "log_format hypha '$remote_addr - $remote_user [$time_local] \"$request\" $status $body_bytes_sent '\n" +
+    "                 '\"$http_referer\" \"$http_user_agent\" $request_time hypha_sid=$cookie_hypha_sid';\naccess_log /var/log/nginx/access.log hypha;";
+  const apache = 'LogFormat "%h %l %u %t \\"%r\\" %>s %b \\"%{Referer}i\\" \\"%{User-Agent}i\\" hypha_sid=%{hypha_sid}C" hypha\nCustomLog ${APACHE_LOG_DIR}/access.log hypha';
+  const haproxy = '# global : log /dev/log len 4096\n' +
+    'http-request set-var(txn.hy_h) req.hdr(host),url_enc\n' +
+    'http-request set-var(txn.hy_x) req.hdr(x-forwarded-for),url_enc\n' +
+    'http-request set-var(txn.hy_s) req.cook(hypha_sid),url_enc\n' +
+    'http-request set-var(txn.hy_k) req.cook(<cookie de session>),hmac(sha256,<secret base64>),bytes(0,8),hex if { req.cook(<cookie de session>) -m found }\n' +
+    'http-request set-var(txn.hy_u) req.fhdr(user-agent),bytes(0,200),url_enc\n' +
+    'log-format "%ci:%cp [%tr] %ft %b/%s %TR/%Tw/%Tc/%Tr/%Ta %ST %B %CC %CS %tsc %ac/%fc/%bc/%sc/%rc %sq/%bq {hypha h=%[var(txn.hy_h)] x=%[var(txn.hy_x)] s=%[var(txn.hy_s)] k=%[var(txn.hy_k)] u=%[var(txn.hy_u)]} %{+Q}r"';
+  return panel(t('us.setup.server.title'), h('div', { class: 'col gap-3' },
+    h('p', { class: 'small text-2' }, t('us.setup.server.hint')),
+    h('div', { class: 'small b' }, 'nginx'), codeBlock(nginx),
+    h('div', { class: 'small b' }, 'Apache'), codeBlock(apache),
+    h('div', { class: 'small b' }, 'HAProxy'), h('p', { class: 'small text-2' }, t('us.setup.server.haproxy')), codeBlock(haproxy)));
+}
+
+// § 54 : applications mobiles (SDK Android et iOS), envois sans en-tête Origin.
+function mobilePanel(app) {
+  const box = h('input', { type: 'checkbox', checked: !!app.allow_native });
+  box.addEventListener('change', async () => {
+    box.disabled = true;
+    try {
+      const r = await put('/rum/apps/' + encodeURIComponent(app.id), { allow_native: box.checked });
+      app.allow_native = !!(r && r.allow_native);
+      toast(t('rum.origins.saved'), 'ok');
+    } catch (e) { box.checked = !box.checked; toast(errorMessage(e), 'error'); }
+    box.disabled = false;
+  });
+  const endpoint = location.origin + '/api/v1/intake/rum';
+  const kotlin = 'HyphaRum.start(application, "' + endpoint + '", "' + (app.client_token || '') + '")\n' +
+    'HyphaRum.setUser("client-42")\nval client = OkHttpClient.Builder().addInterceptor(HyphaRum.interceptor("api.example.fr")).build()';
+  const swift = 'HyphaRum.start(endpoint: "' + endpoint + '", token: "' + (app.client_token || '') + '", appHosts: ["api.example.fr"])\n' +
+    'HyphaRum.setUser("client-42")\nlet (data, response) = try await HyphaRum.data(for: request)';
+  return panel(t('us.setup.mobile.title'), h('div', { class: 'col gap-3' },
+    h('p', { class: 'small text-2' }, t('us.setup.mobile.hint')),
+    h('label', { class: 'row gap-2 small' }, box, t('us.setup.mobile.allow')),
+    h('div', { class: 'small b' }, 'Android (Kotlin)'), codeBlock(kotlin),
+    h('div', { class: 'small b' }, 'iOS (Swift)'), codeBlock(swift),
+    h('p', { class: 'small muted' }, t('us.setup.mobile.sdk'))));
 }

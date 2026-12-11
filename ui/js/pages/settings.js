@@ -250,21 +250,93 @@ function collectorsCell(status) {
 }
 
 // ── Membres ───────────────────────────────────────────────────────────────
+// Modifier : rôle ; nom, adresse et mot de passe d'un compte local (et nom d'une invitation). Retirer :
+// la place dans l'organisation et les clés d'application du membre ; une invitation ou un compte local
+// qui ne tient plus aucune place est effacé, un compte SSO reste (il appartient à la personne).
+const MEMBER_ERRORS = ['last_owner', 'owner_required', 'identity_from_provider', 'invite_name_only', 'account_shared', 'login_taken', 'session_required'];
+function memberError(e) {
+  return e && MEMBER_ERRORS.includes(e.code) ? t('members.err.' + e.code) : errorMessage(e);
+}
+
 async function renderMembers(root, ctx) {
   const listEl = h('div');
   const canInvite = ['owner', 'admin'].includes(ctx.me.role);
+  const isOwner = ctx.me.role === 'owner';
+  const myId = ctx.me.user ? ctx.me.user.id : null;
   root.appendChild(h('div', { class: 'querybar' }, h('span', { class: 'muted small grow' }, t('members.intro')),
     canInvite ? h('button', { class: 'btn primary', type: 'button', onclick: () => inviteDialog(ctx) }, icon('plus', 14), t('members.invite')) : null));
   root.appendChild(panel(t('nav.settings.members'), listEl, { flush: true }));
+  const columns = [
+    { key: 'name', label: t('col.name'), value: (u) => u.name || u.email, render: (u) => h('span', { class: 'row' }, h('span', { class: 'user-avatar' }, String(u.name || u.email || '?').slice(0, 1).toUpperCase()), u.name || '-',
+      u.user_id === myId ? h('span', { class: 'badge muted' }, t('members.you')) : null,
+      u.pending ? h('span', { class: 'badge warn' }, t('members.pending')) : null,
+      u.login ? h('span', { class: 'badge muted', title: t('members.local') }, u.login) : null) },
+    { key: 'email', label: t('members.email') },
+    { key: 'role', label: t('members.role'), value: (u) => ROLES.indexOf(u.role), render: (u) => h('span', { class: ['badge', u.role === 'owner' ? 'info' : 'muted'] }, t('role.' + (u.role || 'member'))) },
+    { key: 'created_at', label: t('members.since'), align: 'r', value: (u) => toMs(u.created_at), render: (u) => fmtRel(u.created_at) },
+  ];
+  if (canInvite) {
+    columns.push({ key: 'actions', label: '', sort: false, align: 'r', render: (u) => {
+      if (u.role === 'owner' && !isOwner) return null;
+      return h('span', { class: 'row gap-2', style: { justifyContent: 'flex-end' } },
+        h('button', { class: 'btn sm', type: 'button', onclick: () => editMemberDialog(ctx, u) }, t('members.edit')),
+        h('button', { class: 'btn sm danger', type: 'button', onclick: () => removeMember(ctx, u, myId) }, t(u.pending ? 'members.cancel_invite' : 'members.remove')));
+    } });
+  }
   await section(listEl, async () => asList(await get('/org/members', null, { signal: ctx.signal }), 'members'), (list) => dataTable({
-    columns: [
-      { key: 'name', label: t('col.name'), value: (u) => u.name || u.email, render: (u) => h('span', { class: 'row' }, h('span', { class: 'user-avatar' }, String(u.name || u.email || '?').slice(0, 1).toUpperCase()), u.name || '-') },
-      { key: 'email', label: t('members.email') },
-      { key: 'role', label: t('members.role'), value: (u) => ROLES.indexOf(u.role), render: (u) => h('span', { class: ['badge', u.role === 'owner' ? 'info' : 'muted'] }, t('role.' + (u.role || 'member'))) },
-      { key: 'created_at', label: t('members.since'), align: 'r', value: (u) => toMs(u.created_at), render: (u) => fmtRel(u.created_at) },
-    ],
-    rows: list, sortKey: 'role', sortDir: 'asc', emptyText: t('members.none'),
+    columns, rows: list, sortKey: 'role', sortDir: 'asc', emptyText: t('members.none'),
   }));
+}
+
+function editMemberDialog(ctx, u) {
+  const isOwner = ctx.me.role === 'owner';
+  const role = select(ROLES.filter((r) => r !== 'owner' || isOwner).map((r) => ({ value: r, label: t('role.' + r) })), u.role);
+  const local = !!u.login;
+  const name = local || u.pending ? h('input', { class: 'input', type: 'text', maxlength: 200, value: u.name || '' }) : null;
+  const email = local ? h('input', { class: 'input', type: 'email', maxlength: 320, value: u.email || '' }) : null;
+  const password = local ? h('input', { class: 'input', type: 'password', minlength: 8, maxlength: 500, autocomplete: 'new-password' }) : null;
+  const err = h('div', { class: 'small', style: { color: 'var(--crit)' }, hidden: true });
+  const btn = h('button', { class: 'btn primary', type: 'button' }, t('action.save'));
+  const m = modal({
+    title: t('members.edit_title', { email: u.email || u.name || '' }),
+    body: h('div', { class: 'col gap-3' },
+      field(t('members.role'), role, t('members.role_hint')),
+      name ? field(t('col.name'), name) : null,
+      email ? field(t('members.email'), email) : null,
+      password ? field(t('members.password'), password, t('members.password_hint')) : null,
+      !local && !u.pending ? h('div', { class: 'muted small' }, t('members.sso_hint')) : null,
+      err),
+    actions: [h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, t('action.cancel')), btn],
+  });
+  btn.addEventListener('click', async () => {
+    const body = {};
+    if (role.value !== u.role) body.role = role.value;
+    if (name && name.value.trim() !== (u.name || '')) body.name = name.value.trim();
+    if (email && email.value.trim().toLowerCase() !== (u.email || '')) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) { err.textContent = t('members.bad_email'); err.hidden = false; return; }
+      body.email = email.value.trim();
+    }
+    if (password && password.value) {
+      if (password.value.length < 8) { err.textContent = t('members.password_short'); err.hidden = false; return; }
+      body.password = password.value;
+    }
+    if (!Object.keys(body).length) { m.close(); return; }
+    btn.disabled = true;
+    try { await put('/org/members/' + u.user_id, body); m.close(); toast(t('members.saved'), 'ok'); ctx.refresh(); } catch (e) { btn.disabled = false; err.textContent = memberError(e); err.hidden = false; }
+  });
+}
+
+async function removeMember(ctx, u, myId) {
+  const who = u.email || u.name || String(u.user_id);
+  const text = u.pending ? t('members.cancel_invite_text', { email: who })
+    : t(u.user_id === myId ? 'members.remove_self_text' : 'members.remove_text', { email: who }) + (u.user_id === myId ? '' : ' ' + t(u.login ? 'members.remove_local' : 'members.remove_keep'));
+  if (!(await confirmDialog({ title: t(u.pending ? 'members.cancel_invite' : 'members.remove_title'), text, confirmLabel: t(u.pending ? 'members.cancel_invite' : 'members.remove'), danger: true }))) return;
+  try {
+    await del('/org/members/' + u.user_id);
+    toast(t(u.pending ? 'members.invite_cancelled' : 'members.removed'), 'ok');
+    if (u.user_id === myId) { location.reload(); return; }
+    ctx.refresh();
+  } catch (e) { toast(memberError(e), 'error'); }
 }
 
 function inviteDialog(ctx) {

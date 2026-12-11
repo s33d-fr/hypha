@@ -78,6 +78,7 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 825 -subj "/CN=192.0.2.20" \
 | `HYPHA_SMTP_HOST`、`_PORT`、`_USER`、`_PASSWORD`、`_FROM`、`_SECURITY` | アラートのメール送信 |
 | `HYPHA_OIDC_ISSUER`、`_CLIENT_ID`、`_CLIENT_SECRET` | ローカルアカウントに加えた OpenID Connect によるログイン。招待されたアカウントだけが入れます |
 | `HYPHA_VAPID_PRIVATE_KEY`、`HYPHA_VAPID_SUBJECT` | スマートフォンとパソコンへのプッシュ通知：キーは `docker compose exec api python -m hypha vapid-key` で生成します（[モバイルアプリ](/ja/docs/mobile-app/)を参照）。空の場合、チャネルはオフです |
+| `HYPHA_PUSH_RELAY` | iPhone / Android 版 HYPHA アプリの通知：`https://hypha.s33d.fr` を指定すると S33D の中継を経由して送られます。中継が受け取るのはデバイス チケットと、中継自身は読めないエンドツーエンド暗号化された通知です。空（既定）ではこれらの通知は無効ですが、アプリからのサインインと閲覧は使えます |
 | `HYPHA_LLM_URL`、`HYPHA_LLM_MODEL` | `api` コンテナから到達できる、Ollama 型の自分のモデルサーバーと、その上のモデル名。障害の説明とポストモーテムに使います。空の場合、この機能はオフです |
 | `HYPHA_LLM_TIMEOUT_S` | モデルの回答を待つ最大時間（秒）。既定は 90 です。GPU がない場合、小さなモデルでも障害のコンテキストを読み取るのに数分かかります。600 を指定してください（キットの nginx 経由では最大 900） |
 | `HYPHA_INGEST_RATE_PER_MIN` | 取り込みキーごと、API プロセスごとの 1 分あたりのリクエスト数。0（セルフホストの既定）は無制限です。超えると 429 レスポンスが返り、エージェントは後で再送します |

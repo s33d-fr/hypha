@@ -99,3 +99,34 @@ def test_origins_are_validated_and_normalized(mk):
     assert r.status_code == 200 and r.json()["allowed_origins"] == ["https://www.client.fr"]
     params = c.db.params_of("UPDATE rum_apps SET name")[0]
     assert '"https://www.client.fr"' in params[1]
+
+
+def test_native_apps_admitted_only_when_allowed(mk):
+    # § 54 : un SDK mobile n'envoie pas d'Origin ; admis seulement si `allow_native` est posé.
+    def app_with(native):
+        base = rum_app(["https://www.client.fr"])
+
+        def respond(s, params):
+            if "FROM rum_apps WHERE client_token" in s:
+                return [{"id": 5, "org_id": 1, "name": "site",
+                         "settings": {"allowed_origins": ["https://www.client.fr"], "allow_native": native}}]
+            return base(s, params)
+        return respond
+    url = f"/api/v1/intake/rum?token={TOKEN}"
+    c = mk(app_with(True))
+    assert c.post(url, json={**BODY, "platform": "android"}).status_code == 202
+    r = c.post(url, json=BODY, headers={"Origin": "https://attaquant.example"})
+    assert r.status_code == 403, "une page d'un autre site reste refusée"
+    c = mk(app_with(False))
+    assert c.post(url, json=BODY).status_code == 403
+
+
+def test_presence_ping_without_events(mk):
+    # § 54 : la page visible signale sa présence toutes les minutes, sans événement.
+    c = mk(rum_app([]))
+    sid = "0123456789abcdef0123456789abcdef"
+    r = c.post(f"/api/v1/intake/rum?token={TOKEN}", json={"session_id": sid, "events": [], "ping": True,
+                                                          "user": {"id": "u-1"}},
+               headers={"Origin": "https://www.client.fr"})
+    assert r.status_code == 202 and r.json()["accepted"] == 0, r.text
+    assert not c.db.copies("rum_events")

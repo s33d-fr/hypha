@@ -81,7 +81,7 @@ Nem. Minden összekötő a legkisebb olvasási jogosultságot kéri: Reader szer
 
 ### Hogyan működik a leállás magyarázata?
 
-Egy riasztáson, gazdagépen, naplósoron vagy nyomkövetésen a HYPHA összegyűjti a naplókat, metrikákat, ellenőrzéseket, eseményeket és folyamatokat, majd az S33D modellje leírja, mi történik, mi a valószínű ok a bizonyítékaival, mi a javítás, és hogyan előzhető meg. Számíts 5–30 másodpercre.
+Egy riasztáson, gazdagépen, naplósoron vagy nyomkövetésen a HYPHA összegyűjti a naplókat, metrikákat, ellenőrzéseket, eseményeket és folyamatokat, majd az S33D modellje leírja, mi történik, mi a valószínű ok a bizonyítékaival, mi a javítás, és hogyan előzhető meg. Számíts 10–90 másodpercre.
 
 ### Magától cselekszik az MI a szervereimen?
 

@@ -81,7 +81,7 @@ Nein. Jeder Konnektor verlangt die kleinste Leseberechtigung: Rolle Reader bei A
 
 ### Wie funktioniert die Störungserklärung?
 
-Bei einem Alarm, einem Host, einer Logzeile oder einem Trace sammelt HYPHA Logs, Metriken, Prüfungen, Ereignisse und Prozesse, danach beschreibt das Modell von S33D, was geschieht, die wahrscheinliche Ursache samt Belegen, die Behebung und wie sich dem vorbeugen lässt. Rechnen Sie mit 5 bis 30 Sekunden.
+Bei einem Alarm, einem Host, einer Logzeile oder einem Trace sammelt HYPHA Logs, Metriken, Prüfungen, Ereignisse und Prozesse, danach beschreibt das Modell von S33D, was geschieht, die wahrscheinliche Ursache samt Belegen, die Behebung und wie sich dem vorbeugen lässt. Rechnen Sie mit 10 bis 90 Sekunden.
 
 ### Handelt die KI von selbst auf meinen Servern?
 

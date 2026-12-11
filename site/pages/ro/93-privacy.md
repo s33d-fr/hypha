@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /ro/privacy/
 title: Politica de confidențialitate HYPHA
-updated: 2026-12-04
+updated: 2026-12-11
 description: "Cum prelucrează S33D datele cu caracter personal în serviciul HYPHA: date de cont și de facturare, datele de monitorizare ale clienților, perioade de retenție, persoane împuternicite, găzduire în Franța, drepturile persoanelor vizate."
-lead: "HYPHA este găzduită de S33D pe propria infrastructură, în Franța. Această pagină spune ce date prelucrăm, de ce, cât timp, cu cine și cum îți poți exercita drepturile. Versiunea din 4 decembrie 2026. Această traducere în română are caracter informativ; versiunea franceză prevalează."
+lead: "HYPHA este găzduită de S33D pe propria infrastructură, în Franța. Această pagină spune ce date prelucrăm, de ce, cât timp, cu cine și cum îți poți exercita drepturile. Versiunea din 11 decembrie 2026. Această traducere în română are caracter informativ; versiunea franceză prevalează."
 ---
 > Această traducere are caracter informativ. Doar versiunea franceză face fe.
 
@@ -29,11 +29,14 @@ S33D acționează în două calități:
 | Cont: identificator, adresă de e-mail, nume, data ultimei autentificări | crearea și securizarea accesului, legarea de spațiile de lucru | executarea contractului | cât timp există contul; ștergere la cerere, sau în cel mult 25 de ore după ștergerea contului tău S33D |
 | Spații de lucru: apartenență, rol, invitații | gestionarea drepturilor într-un spațiu de lucru | executarea contractului | cât timp există spațiul de lucru; calitatea ta de membru încetează odată cu contul |
 | Sesiune: cookie-ul `__Host-hypha_session`, adresa IP și browserul sesiunii | menținerea ta autentificat | executarea contractului | 7 zile |
+| Sesiunea aplicațiilor iOS și Android: token de autentificare păstrat în portchei (iOS) sau în stocarea criptată (Android) a dispozitivului, adresa IP și versiunea aplicației | menținerea autentificării în aplicație | executarea contractului | 90 de zile, reînnoite cât timp aplicația este folosită; ștearsă la deconectare |
+| Notificări pe dispozitiv: tokenul dispozitivului (aplicație) sau adresa de abonare (browser), cheile de criptare a notificărilor, limba | trimiterea alertelor pe care le-ai ales | executarea contractului | cât timp notificările rămân activate; șterse de îndată ce Apple, Google sau editorul browserului semnalează că dispozitivul a dispărut |
 | Jurnal de audit: autor, acțiune, obiect, dată, adresă IP, browser | securitate, dovada modificărilor | interes legitim | 13 luni; la ștergerea contului, înregistrările tale își pierd numele, adresa IP și browserul tău |
 | Facturare: denumirea firmei, e-mail de facturare, țară, număr de TVA, abonament, consum, facturi | facturarea formulelor plătite | executarea contractului, obligație legală | 10 ani pentru documentele contabile |
 | Schimburi cu suportul | răspunsul la cereri | executarea contractului, interes legitim | 3 ani după ultimul schimb |
 | Jurnale tehnice ale serverului: adresă IP, dată, pagină cerută, browser | securitatea și buna funcționare a serviciului | interes legitim, obligație legală | cel mult 1 an |
 | Măsurarea interfeței: afișări de pagini, timpi de încărcare, erori JavaScript, fără parametri de adresă | remedierea lentorilor și a erorilor din interfață | interes legitim | 30 de zile |
+| Măsurarea aplicației iOS și Android, după acordul tău: ecrane deschise, gesturi, erori și blocări, apeluri către hypha.s33d.fr (adresă fără parametri, stare, durată), numărul contului tău, modelul dispozitivului și versiunea sistemului | corectarea problemelor aplicației | consimțământ, pe care îl poți retrage oricând din Setările aplicației | 30 de zile |
 
 Contul S33D servește la autentificarea la mai multe servicii S33D. Dacă alegi să te autentifici cu Google, Microsoft, Apple, Facebook sau GitHub, S33D primește de la acel furnizor doar identificatorul tău, adresa de e-mail verificată și numele; nu are niciodată acces la parola ta.
 
@@ -60,6 +63,7 @@ Perioada de vizualizare depinde de formulă; datele sunt apoi șterse la rularea
 | Metrici la o oră | nu se afișează | 15 luni | 16 luni |
 | Interogări de baze de date (DBM) | 15 zile | 15 zile | 16 zile |
 | Evenimente RUM ale site-urilor monitorizate | 30 de zile | 30 de zile | 31 de zile |
+| Sesiunile utilizatorilor site-urilor și aplicațiilor monitorizate | 30 de zile după ultima vizită | 30 de zile după ultima vizită | 31 de zile după ultima vizită |
 | Procese, conexiuni de rețea, containere | 3 zile | 3 zile | 4 zile |
 | Rezultate de verificare | 30 de zile | 30 de zile | 31 de zile |
 | Rezultate ale testelor sintetice | 92 de zile | 92 de zile | 93 de zile |
@@ -78,6 +82,7 @@ Datele sunt accesibile doar personalului S33D care are nevoie de ele pentru Serv
 |---|---|---|---|
 | Stripe Payments Europe, Ltd. | plata și facturarea formulelor plătite | identitate de facturare, e-mail, țară, număr de TVA, metodă de plată (introdusă la Stripe), sume | Irlanda; transferuri posibile către Statele Unite, acoperite de clauzele contractuale standard ale Comisiei Europene |
 | OVH SAS | găzduirea celor două servere de releu de poștă ale S33D | e-mailuri de notificare și de raport (adresa destinatarului, conținutul alertei) | Franța |
+| Apple Inc. (Apple Push Notification service), Google LLC (Firebase Cloud Messaging) și editorul browserului (Google, Mozilla, Apple, Microsoft) | livrarea notificărilor pe iPhone, iPad, telefon Android sau în browser | tokenul dispozitivului și o notificare criptată integral, pe care nu o pot citi; pe iPhone și iPad apare un text generic („Notificare nouă. Deschide HYPHA pentru a o citi.”) dacă dispozitivul nu o poate decripta | Statele Unite; transferuri acoperite de clauzele contractuale standard ale Comisiei Europene |
 
 Nicio altă persoană împuternicită nu primește date de la Serviciu: niciun instrument de măsurare a audienței, nicio rețea publicitară, niciun furnizor de IA. Notificările SMS, anunțate ca fiind în curând, vor duce la o actualizare a acestei liste înainte de deschiderea lor.
 
@@ -101,10 +106,11 @@ S33D criptează schimburile (HTTPS), păstrează doar amprenta cheilor API, înr
 | `__Host-hypha_oidc` (`hypha_oidc` fără HTTPS) | cookie, necesar | protejarea autentificării cu contul S33D | 10 minute |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | stocare locală | limba, tema, meniul și reîmprospătarea alese | până le ștergi |
 | `hypha_rum_sid` | stocare de sesiune | măsurarea performanței interfeței | 30 de minute de inactivitate și închiderea filei |
+| `hypha_sid` | cookie, măsurarea audienței (după acordul tău) | legarea paginilor interfeței pe care le vezi de cererile primite de server | 30 de minute de inactivitate |
 
 Niciun cookie publicitar sau de rețea socială. Pagina de plată Stripe setează propriile cookie-uri, guvernate de politica Stripe.
 
-Scriptul RUM pe care clientul îl plasează pe propriile site-uri nu setează niciun cookie; păstrează un identificator de sesiune în fila vizitatorului (`sessionStorage`) și elimină implicit parametrii de adresă. Clientul își informează vizitatorii despre această măsurare.
+Scriptul RUM pe care clientul îl plasează pe propriile site-uri setează un cookie `hypha_sid`: un identificator de sesiune generat aleatoriu, șters după 30 de minute de inactivitate, pe care jurnalele de acces ale serverului clientului îl regăsesc (opțiunea `data-cookie="false"` îl elimină). Înregistrează paginile vizualizate, clicurile (numele elementului, niciodată o valoare introdusă) și apelurile de rețea (adresă fără parametri, stare, durată) și elimină implicit parametrii de adresă. SDK-urile Android și iOS înregistrează aceleași date în aplicațiile clientului. Sesiunile reconstituite din jurnalele de acces nu păstrează niciodată valoarea unui cookie: doar o amprentă calculată cu un secret propriu spațiului de lucru. Clientul își informează vizitatorii despre această măsurare și obține consimțământul lor atunci când legea o cere.
 
 ## 8. Drepturile tale
 
@@ -113,6 +119,15 @@ Ai dreptul de acces, de rectificare, de ștergere, de restricționare, la portab
 Pentru datele de monitorizare, contactează mai întâi clientul care folosește HYPHA: el este operatorul. S33D transmite clientului orice cerere primită.
 
 Poți depune o plângere la CNIL, autoritatea franceză pentru protecția datelor (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, [cnil.fr](https://www.cnil.fr)), sau la autoritatea din țara ta.
+
+### Ștergerea contului
+
+Contul tău HYPHA este contul tău S33D. Pentru a-l șterge, dintr-un browser sau din aplicația HYPHA (Setări, „Șterge-mi contul”):
+
+1. deschide [www.s33d.fr/compte/supprimer](https://www.s33d.fr/compte/supprimer) și autentifică-te;
+2. confirmă ștergerea.
+
+În 25 de ore, HYPHA îți șterge contul, sesiunile din browser și din aplicații, dispozitivele înregistrate pentru notificări, cheile API și fiecare spațiu de lucru în care erai singurul membru, împreună cu datele lui. Rămân documentele de facturare, 10 ani, fără denumirea firmei, e-mailul de facturare sau codul de TVA, și rândurile jurnalului de audit, cel mult 13 luni, fără numele, adresa IP sau browserul tău. Pentru a șterge o parte din date fără a șterge contul, scrie la [contact@s33d.fr](mailto:contact@s33d.fr).
 
 ## 9. Modificări
 

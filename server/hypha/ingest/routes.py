@@ -4,7 +4,7 @@ import logging
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, Response
 
-from .. import agent_i18n, quotas
+from .. import agent_i18n, quotas, sessions
 from ..auth.csrf import origin_of
 from ..db import fetch_one
 from ..errors import ApiError
@@ -166,6 +166,7 @@ async def write_logs(conn, st: Store, org_id: int, rows: list[tuple]) -> tuple[i
     filters = LogFilters(runtime)
     rows, excluded = await filters.apply(conn, org_id, rows)
     rows = pipelines.process_rows(rows)             # § 12 : après les filtres du § 11
+    rows = await sessions.from_logs(conn, runtime, org_id, rows)   # § 54 : sessions des lignes d'accès
     batch = await extras.prepare_logs(conn, runtime, org_id, rows)
     written, d = await st.copy(conn, "logs", B.LOG_COLUMNS, batch.rows, 1)
     if batch.id_rows:
@@ -410,8 +411,13 @@ async def _rum(request: Request, token: str) -> JSONResponse:
         raise ApiError(401, "invalid_token", "jeton client RUM inconnu")
     # Origines admises (C5), déclarées par le client : le jeton est public, l'origine ne se choisit pas
     # depuis un navigateur. Liste vide : toute origine, comme avant.
-    allowed = (app.get("settings") or {}).get("allowed_origins") or []
-    if allowed and origin_of(request.headers.get("origin")) not in allowed:
+    # Sans en-tête Origin, l'envoi ne vient pas d'une page (un navigateur le pose toujours sur un POST
+    # CORS) : il vient d'une application mobile (SDK, § 54), admise seulement si le client l'a demandé
+    # (`allow_native`) quand une liste d'origines est posée.
+    app_settings = app.get("settings") or {}
+    allowed = app_settings.get("allowed_origins") or []
+    origin = request.headers.get("origin")
+    if allowed and not (origin is None and app_settings.get("allow_native")) and origin_of(origin) not in allowed:
         raise ApiError(403, "origin_not_allowed", "origine non admise pour cette application RUM")
     data = B.decompress(await read_raw(request), request.headers.get("content-encoding"))
     body = B.parse_json_object(data)
@@ -428,6 +434,8 @@ async def _rum(request: Request, token: str) -> JSONResponse:
         rows, occurrences = extras.rum_occurrences(rows, app.get("name") or f"rum-{app['id']}")
         written, d = await st.copy(conn, "rum_events", B.RUM_COLUMNS, rows, 2)
         await extras.record_occurrences(conn, runtime, app["org_id"], occurrences)
+        await sessions.from_rum(conn, runtime, app, body, rows, client_ip(request),
+                                request.headers.get("user-agent"), country)
         state.usage.add(app["org_id"], rum_events=written)
         state.count_rum_app(app, written)
         await extras.flush_due(conn, runtime, st)

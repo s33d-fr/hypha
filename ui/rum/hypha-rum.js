@@ -1,4 +1,4 @@
-/*! HYPHA RUM (S33D) : vues, signaux web (LCP, CLS, INP), erreurs JS, ressources lentes. Sans dépendance. */
+/*! HYPHA RUM (S33D) : sessions, vues, actions, appels réseau, signaux web (LCP, CLS, INP), erreurs JS, ressources lentes. Sans dépendance. */
 (function () {
   'use strict';
   if (window.__hyphaRum) return;
@@ -12,28 +12,53 @@
   var origin;
   try { origin = new URL(script.src, location.href).origin; } catch (e) { origin = location.origin; }
   var endpoint = attr('data-endpoint', origin + '/api/v1/intake/rum');
+  var endpointBase = endpoint.split('?')[0];
   endpoint += (endpoint.indexOf('?') >= 0 ? '&' : '?') + 'token=' + encodeURIComponent(token);
   var fullUrl = attr('data-full-url', 'false') === 'true';
   var base = { service: attr('data-service', null), env: attr('data-env', null), version: attr('data-version', null) };
   var sample = parseFloat(attr('data-sample', '1'));
   if (!(sample >= 0 && sample <= 1)) sample = 1;
+  // Cookie de session (contrat § 54) : il porte l'identifiant de la session vers le serveur, qui le
+  // retrouve dans ses journaux d'accès (même session côté navigateur et côté serveur). data-cookie="false" :
+  // pas de cookie, la session reste dans l'onglet (sessionStorage) et le serveur ne la voit pas.
+  var cookieName = attr('data-session-cookie', 'hypha_sid').replace(/[^A-Za-z0-9_-]/g, '');
+  var useCookie = attr('data-cookie', 'true') !== 'false';
+  var cookieDomain = attr('data-cookie-domain', null);
+  var traceOn = attr('data-trace', 'true') !== 'false';
+  var traceOrigins = (attr('data-trace-origins', '') || '').split(/[\s,]+/).filter(Boolean);
+  var userId = attr('data-user', null);
 
-  // Session : 30 min d'inactivité, conservée dans l'onglet. Décision d'échantillonnage par session.
   var SID = 'hypha_rum_sid';
+  var IDLE = 30 * 60 * 1000;
   var now = function () { return Date.now(); };
-  function randomId() {
-    var a = new Uint8Array(16);
+  function hex(n) {
+    var a = new Uint8Array(n);
     (window.crypto || window.msCrypto).getRandomValues(a);
     var s = '';
     for (var i = 0; i < a.length; i++) s += (a[i] < 16 ? '0' : '') + a[i].toString(16);
     return s;
   }
+  function readCookie() {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + cookieName + '=([0-9a-f]{32})-([01])'));
+    return m ? { id: m[1], keep: m[2] === '1' } : null;
+  }
+  function writeCookie(s) {
+    if (!useCookie) return;
+    var c = cookieName + '=' + s.id + '-' + (s.keep ? '1' : '0') + '; Path=/; Max-Age=' + (IDLE / 1000) + '; SameSite=Lax';
+    if (location.protocol === 'https:') c += '; Secure';
+    if (cookieDomain) c += '; Domain=' + cookieDomain;
+    try { document.cookie = c; } catch (e) { /* cookies refusés */ }
+  }
+  // Session : 30 min d'inactivité. Avec le cookie, tous les onglets du site partagent la session.
   function session() {
     var raw = null;
     try { raw = JSON.parse(sessionStorage.getItem(SID) || 'null'); } catch (e) { raw = null; }
-    if (!raw || now() - raw.last > 30 * 60 * 1000) raw = { id: randomId(), last: now(), keep: Math.random() < sample };
+    var c = useCookie ? readCookie() : null;
+    if (c && (!raw || raw.id !== c.id)) raw = { id: c.id, last: now(), keep: c.keep };
+    if (!raw || now() - raw.last > IDLE) raw = { id: hex(16), last: now(), keep: Math.random() < sample };
     raw.last = now();
     try { sessionStorage.setItem(SID, JSON.stringify(raw)); } catch (e) { /* stockage indisponible */ }
+    writeCookie(raw);
     return raw;
   }
   var sess = session();
@@ -61,24 +86,45 @@
     if (queue.length >= 30) flush(false);
   }
 
-  function flush(unloading) {
-    if (!queue.length) return;
-    sess = session();
-    var body = JSON.stringify({ session_id: sess.id, events: queue.splice(0, queue.length) });
+  var origFetch = window.fetch;
+  function send(body, unloading) {
     // fetch keepalive (JSON, CORS) d'abord ; sendBeacon en text/plain quand fetch n'est pas utilisable.
     var sent = false;
-    if (window.fetch && body.length < 60000) {
+    if (origFetch && body.length < 60000) {
       try {
-        fetch(endpoint, { method: 'POST', body: body, keepalive: true, credentials: 'omit', mode: 'cors', headers: { 'Content-Type': 'application/json' } })['catch'](function () {});
+        origFetch.call(window, endpoint, { method: 'POST', body: body, keepalive: true, credentials: 'omit', mode: 'cors', headers: { 'Content-Type': 'application/json' } })['catch'](function () {});
         sent = true;
       } catch (e) { sent = false; }
     }
     if (!sent && navigator.sendBeacon) {
       try { sent = navigator.sendBeacon(endpoint, new Blob([body], { type: 'text/plain;charset=UTF-8' })); } catch (e) { sent = false; }
     }
-    if (!sent && !unloading && window.XMLHttpRequest) {
-      try { var x = new XMLHttpRequest(); x.open('POST', endpoint, true); x.setRequestHeader('Content-Type', 'application/json'); x.send(body); } catch (e) { /* abandon */ }
+    if (!sent && !unloading && origXhrOpen) {
+      try { var x = new XMLHttpRequest(); x.__hyphaSkip = true; origXhrOpen.call(x, 'POST', endpoint, true); x.setRequestHeader('Content-Type', 'application/json'); x.send(body); } catch (e) { /* abandon */ }
     }
+  }
+  function envelope(events, ping) {
+    var o = { session_id: sess.id, platform: 'web', events: events };
+    if (userId) o.user = { id: clip(userId, 200) };
+    if (ping) o.ping = true;
+    return JSON.stringify(o);
+  }
+  var lastSent = now();
+  function flush(unloading) {
+    if (!queue.length) return;
+    sess = session();
+    lastSent = now();
+    send(envelope(queue.splice(0, queue.length), false), unloading);
+  }
+  // Présence : une page visible sans événement depuis une minute le signale (« ping »), pour que
+  // les utilisateurs actifs à l'instant T comptent ceux qui lisent sans cliquer. Rien quand l'onglet
+  // est caché, ni après 30 min sans geste de l'utilisateur.
+  var lastGesture = now();
+  function ping() {
+    if (document.visibilityState !== 'visible' || now() - lastGesture > IDLE || now() - lastSent < 55000) return;
+    sess = session();
+    lastSent = now();
+    send(envelope([], true), false);
   }
 
   // Vue initiale : navigation timing.
@@ -94,6 +140,7 @@
       extra.load_ms = Math.round(nav.loadEventEnd);
       extra.transfer_size = nav.transferSize;
       extra.nav_type = nav.type;
+      if (nav.responseStatus) extra.status = nav.responseStatus;
     }
     push('view', document.title, dur, extra);
   }
@@ -116,6 +163,95 @@
   window.addEventListener('popstate', spaView);
   window.addEventListener('hashchange', spaView);
 
+  // Actions de l'utilisateur (clics) : nom lisible de l'élément, jamais une valeur saisie. Un élément
+  // marqué data-hypha-private (ou dans un bloc marqué) ne donne que sa balise.
+  var actionsSent = 0;
+  function label(el) {
+    if (el.closest && el.closest('[data-hypha-private]')) return el.tagName.toLowerCase();
+    var n = el.getAttribute('data-hypha-action') || el.getAttribute('aria-label') || el.getAttribute('title');
+    if (!n && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA' && el.tagName !== 'SELECT') n = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!n && el.tagName === 'INPUT' && /^(submit|button|reset)$/i.test(el.type)) n = el.value;
+    if (!n) n = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.name ? '[' + el.name + ']' : '');
+    return clip(n, 80);
+  }
+  document.addEventListener('click', function (ev) {
+    lastGesture = now();
+    var el = ev.target && ev.target.closest ? ev.target.closest('a,button,[role=button],[role=link],[role=menuitem],[role=tab],input[type=submit],input[type=button],input[type=checkbox],input[type=radio],select,summary,label,[data-hypha-action]') : null;
+    if (!el || actionsSent >= 200) return;
+    actionsSent++;
+    var extra = { target: el.tagName.toLowerCase() };
+    if (el.tagName === 'A' && el.href) extra.href = clip(el.href.split('?')[0].split('#')[0], 300);
+    push('action', label(el), null, extra);
+  }, true);
+  ['keydown', 'scroll', 'touchstart'].forEach(function (t) { window.addEventListener(t, function () { lastGesture = now(); }, { passive: true, capture: true }); });
+
+  // Appels réseau (fetch, XMLHttpRequest) : méthode, adresse sans paramètres, statut, durée. Les
+  // échecs et les appels lents (> 1 s) partent toujours ; les autres, 100 par vue au plus. Un en-tête
+  // traceparent (W3C) part avec les appels du même site (et de data-trace-origins) : le serveur instrumenté
+  // rattache sa trace à la session.
+  var callsSent = 0;
+  function sameSite(u) {
+    try {
+      var o = new URL(u, location.href).origin;
+      return o === location.origin || traceOrigins.indexOf(o) >= 0;
+    } catch (e) { return false; }
+  }
+  function traceparent() {
+    var tid = hex(16);
+    return { header: '00-' + tid + '-' + hex(8) + '-01', id: tid };
+  }
+  function cleanUrl(u) {
+    try { var x = new URL(u, location.href); return x.origin + x.pathname; } catch (e) { return clip(String(u).split('?')[0], 500); }
+  }
+  function record(kind, method, url, status, started, tid) {
+    var dur = now() - started;
+    var failed = status === 0 || status >= 400;
+    if (!failed && dur <= 1000 && callsSent >= 100) return;
+    callsSent++;
+    push('resource', cleanUrl(url), dur, { kind: kind, method: method, status: status, trace_id: tid || undefined });
+  }
+  if (origFetch) {
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input : (input && input.url) || String(input);
+      if (url.indexOf(endpointBase) === 0) return origFetch.apply(this, arguments);
+      var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+      var started = now();
+      var tp = null;
+      if (traceOn && sameSite(url)) {
+        try {
+          tp = traceparent();
+          init = Object.assign({}, init || {});
+          var hdrs = new Headers(init.headers || (typeof input !== 'string' && input && input.headers) || {});
+          if (!hdrs.has('traceparent')) hdrs.set('traceparent', tp.header); else tp = null;
+          init.headers = hdrs;
+        } catch (e) { tp = null; }
+      }
+      var p = origFetch.call(this, input, init);
+      p.then(function (r) { record('fetch', method, url, r.status, started, tp && tp.id); },
+        function () { record('fetch', method, url, 0, started, tp && tp.id); });
+      return p;
+    };
+  }
+  var origXhrOpen = window.XMLHttpRequest && XMLHttpRequest.prototype.open;
+  if (origXhrOpen) {
+    var origSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function (method, url) {
+      this.__hypha = { method: String(method || 'GET').toUpperCase(), url: String(url) };
+      return origXhrOpen.apply(this, arguments);
+    };
+    XMLHttpRequest.prototype.send = function () {
+      var x = this, m = x.__hypha;
+      if (m && !x.__hyphaSkip && m.url.indexOf(endpointBase) !== 0) {
+        m.started = now();
+        if (traceOn && sameSite(m.url)) {
+          try { var tp = traceparent(); x.setRequestHeader('traceparent', tp.header); m.tid = tp.id; } catch (e) { /* en-têtes déjà partis */ }
+        }
+        x.addEventListener('loadend', function () { record('xhr', m.method, m.url, x.status || 0, m.started, m.tid); });
+      }
+      return origSend.apply(this, arguments);
+    };
+  }
+
   // Signaux web.
   var lcp = null; var cls = 0; var clsWin = 0; var clsFirst = 0; var clsLast = 0; var inp = null;
   var observe = function (type, cb, opts) {
@@ -133,7 +269,9 @@
   });
   observe('event', function (e) { if (e.interactionId && (inp === null || e.duration > inp)) inp = e.duration; }, { durationThreshold: 40 });
   observe('resource', function (e) {
-    if (e.duration > 1000 && e.name.indexOf(endpoint.split('?')[0]) !== 0) {
+    // fetch et XHR sont déjà suivis par leurs propres événements (avec le statut).
+    if (e.initiatorType === 'fetch' || e.initiatorType === 'xmlhttprequest') return;
+    if (e.duration > 1000 && e.name.indexOf(endpointBase) !== 0) {
       push('resource', clip(e.name.split('?')[0], 500), e.duration, { initiator: e.initiatorType, transfer_size: e.transferSize });
     }
   });
@@ -162,10 +300,19 @@
     push('error', (r && r.message) || clip(r, 300) || 'unhandledrejection', null, { stack: r && r.stack ? clip(r.stack, 4000) : undefined, kind: 'unhandledrejection' });
   });
 
-  // Envoi : toutes les 10 s, et à la sortie de la page.
+  // API de la page : identifiant de l'utilisateur (un identifiant interne plutôt qu'une adresse
+  // e-mail) et actions nommées.
+  window.hyphaRum = {
+    setUser: function (id) { userId = id === null || id === undefined ? null : String(id); },
+    addAction: function (name, extra) { lastGesture = now(); push('action', clip(name, 200), null, extra && typeof extra === 'object' ? extra : undefined); },
+    sessionId: function () { return sess.id; }
+  };
+
+  // Envoi : toutes les 10 s, présence toutes les 60 s, et à la sortie de la page.
   setInterval(function () { flush(false); }, 10000);
+  setInterval(ping, 60000);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') { sendVitals(); flush(true); }
+    if (document.visibilityState === 'hidden') { sendVitals(); flush(true); } else { lastGesture = now(); ping(); }
   });
   window.addEventListener('pagehide', function () { sendVitals(); flush(true); });
 })();

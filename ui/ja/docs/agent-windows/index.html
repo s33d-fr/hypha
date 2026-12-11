@@ -53,7 +53,7 @@
 <pre><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY=&#x27;hph_your_key&#x27;; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex</code></pre>
 <p>行の先頭で TLS 1.2 を有効にしています。Windows Server 2016 と 2019 の PowerShell 5.1 は、既定では TLS 1.2 を使えないためです。<strong>設定 › エージェントのインストール</strong>のページには、このコマンドが貼り付けられる形で表示されます。</p>
 <p>スクリプトは <code>hypha-agent.exe</code> を <code>C:\Program Files\Hypha</code> にダウンロードして SHA-256 を検証し、<code>C:\ProgramData\Hypha\hypha.yaml</code> を書き込み、<strong>Hypha Agent</strong> サービス（短い名前は <code>HyphaAgent</code>）をインストールして起動します。自動起動、LocalSystem アカウントで動作し、失敗時は再起動されます。</p>
-<p>変数 <code>HYPHA_URL</code>、<code>HYPHA_TAGS</code>、<code>HYPHA_HOSTNAME</code>、<code>HYPHA_FORCE_CONF</code>、<code>HYPHA_TLS_PIN</code>（<code>curl.exe</code> 経由で、Windows Server 2019 以降）は、<a href="/ja/docs/agent-linux/#install-in-one-command">Linux</a> と同じように使えます。</p>
+<p>変数 <code>HYPHA_URL</code>、<code>HYPHA_TAGS</code>、<code>HYPHA_HOSTNAME</code>、<code>HYPHA_LANG</code>、<code>HYPHA_FORCE_CONF</code>、<code>HYPHA_TLS_PIN</code>（<code>curl.exe</code> 経由で、Windows Server 2019 以降）は、<a href="/ja/docs/agent-linux/#install-in-one-command">Linux</a> と同じように使えます。</p>
 <h2 id="check">動作を確認する<a class="anchor" href="#check" aria-hidden="true">#</a></h2>
 <pre><code class="language-powershell">&amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; status
 &amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; check-config

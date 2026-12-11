@@ -17,9 +17,12 @@ import billingEn from '../assets/i18n/billing.en.js';
 // Application installable et notifications push : même principe.
 import pushFr from '../assets/i18n/push.fr.js';
 import pushEn from '../assets/i18n/push.en.js';
+// Sessions des utilisateurs (§ 54) : même principe.
+import sessionsFr from '../assets/i18n/sessions.fr.js';
+import sessionsEn from '../assets/i18n/sessions.en.js';
 
-Object.assign(fr, opsFr, dataFr, billingFr, pushFr);
-Object.assign(en, opsEn, dataEn, billingEn, pushEn);
+Object.assign(fr, opsFr, dataFr, billingFr, pushFr, sessionsFr);
+Object.assign(en, opsEn, dataEn, billingEn, pushEn, sessionsEn);
 
 // Langues proposées. locale : formats des nombres et des dates (chiffres occidentaux en arabe).
 const LANGS = [
@@ -47,7 +50,7 @@ const LANGS = [
   { code: 'ko', label: '한국어', locale: 'ko-KR' },
 ];
 const BY_CODE = Object.fromEntries(LANGS.map((l) => [l.code, l]));
-const PARTS = ['', 'ops.', 'data.', 'billing.', 'push.'];
+const PARTS = ['', 'ops.', 'data.', 'billing.', 'push.', 'sessions.'];
 const DICTS = { fr, en };
 const loading = {};
 

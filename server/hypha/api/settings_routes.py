@@ -4,14 +4,14 @@ import re
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Body, Depends, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .. import audit
 from ..auth import accounts
 from ..auth.passwords import hash_password
 from ..auth.principal import Principal, admin, viewer
 from ..db import fetch_all, fetch_one
-from ..errors import bad_request, forbidden, not_found
+from ..errors import ApiError, bad_request, forbidden, not_found
 from ..monitors import notify
 from ..push import service as push
 from ..runtime import rt
@@ -374,6 +374,51 @@ class MemberIn(BaseModel):
     name: str | None = Field(None, max_length=200)
 
 
+MEMBERS_LOCK = 7268011     # pg_advisory_xact_lock : une écriture de membres à la fois par espace
+
+TARGET_SQL = """
+    SELECT m.role, u.email, u.name, u.sub,
+           (SELECT count(*) FROM memberships m2 WHERE m2.user_id = u.id AND m2.org_id <> m.org_id) AS autres
+      FROM memberships m JOIN users u ON u.id = m.user_id
+     WHERE m.org_id = %s AND m.user_id = %s
+"""
+
+
+def _account_kind(sub: str | None) -> str:
+    """local : compte à mot de passe (auto-hébergé) ; invite : invitation en attente ; sso : compte du
+    fournisseur d'identité, dont le nom et l'adresse sont réécrits à chaque connexion (accounts.oidc_login)."""
+    sub = sub or ""
+    return "local" if sub.startswith("local:") else "invite" if sub.startswith("invite:") else "sso"
+
+
+async def _lock_members(conn, org_id: int) -> None:
+    # Le décompte des owners et l'écriture qui suit se tiennent : deux admins ne retirent pas chacun l'un
+    # des deux derniers owners en même temps.
+    await conn.execute("SELECT pg_advisory_xact_lock(%s, (%s)::int)", (MEMBERS_LOCK, int(org_id) % 2_000_000_000))
+
+
+async def _other_owners(conn, org_id: int, user_id: int) -> int:
+    row = await fetch_one(conn, "SELECT count(*) AS n FROM memberships WHERE org_id = %s AND role = 'owner' "
+                                "AND user_id <> %s", (org_id, user_id))
+    return int(row["n"]) if row else 0
+
+
+async def _cached_by(conn, user_id: int) -> tuple[list[bytes], list[str]]:
+    """Empreintes des clés `app` et sessions du compte : ce nœud les oublie après l'écriture (rôle ou
+    accès changés) ; les autres nœuds au plus tard après la durée de leur cache (60 s, 5 s)."""
+    keys = await fetch_all(conn, "SELECT key_hash FROM api_keys WHERE created_by = %s AND kind = 'app'", (user_id,))
+    sids = await fetch_all(conn, "SELECT id FROM sessions WHERE user_id = %s", (user_id,))
+    return [bytes(k["key_hash"]) for k in keys], [s["id"] for s in sids]
+
+
+def _forget(key_hashes: list[bytes], sids: list[str]) -> None:
+    runtime = rt()
+    for digest in key_hashes:
+        runtime.app_keys.pop(digest)
+    for sid in sids:
+        runtime.sessions.pop(sid)
+
+
 @router.post("/org/members")
 async def add_member(body: MemberIn, request: Request, p: Principal = Depends(admin)):
     if body.role == "owner" and p.role != "owner":
@@ -383,9 +428,15 @@ async def add_member(body: MemberIn, request: Request, p: Principal = Depends(ad
         raise bad_request("adresse e-mail invalide")
     runtime = rt()
     async with runtime.db.writer() as conn:
+        await _lock_members(conn, p.org_id)
         if body.login and body.password:
             if runtime.settings.saas:
                 raise bad_request("les comptes locaux n'existent qu'en auto-hébergé")
+            # Jamais le mot de passe d'un compte qui existe déjà : un admin prendrait la place de son
+            # titulaire, owner compris, dans cet espace comme dans les autres. Modifier un compte local
+            # passe par PUT /org/members/{id}, avec ses gardes.
+            if await fetch_one(conn, "SELECT id FROM users WHERE sub = %s", ("local:" + body.login,)):
+                raise ApiError(409, "login_taken", "cet identifiant existe déjà")
             pw_hash = await asyncio.to_thread(hash_password, body.password)
             user_id = await accounts.upsert_local_user(conn, body.login, pw_hash, email, body.name)
         else:
@@ -399,6 +450,8 @@ async def add_member(body: MemberIn, request: Request, p: Principal = Depends(ad
             user_id = row["id"]
         before = await fetch_one(conn, "SELECT role FROM memberships WHERE org_id = %s AND user_id = %s",
                                  (p.org_id, user_id))
+        if before and before["role"] == "owner" and p.role != "owner":
+            raise forbidden("seul un owner modifie un owner", "owner_required")
         await accounts.add_membership(conn, p.org_id, user_id, body.role)
         member = await fetch_one(conn, MEMBER_SQL + " AND u.id = %s", (p.org_id, user_id))
         await audit.record(conn, org_id=p.org_id, principal=p, action="update" if before else "create",
@@ -409,24 +462,124 @@ async def add_member(body: MemberIn, request: Request, p: Principal = Depends(ad
     return ok(member, 201)
 
 
+class MemberUpdate(BaseModel):
+    """Champs absents : inchangés. Nom, adresse et mot de passe : comptes locaux (et nom d'une invitation)
+    seulement ; ceux d'un compte SSO viennent de son fournisseur d'identité à chaque connexion."""
+    model_config = ConfigDict(extra="forbid")
+    role: str | None = Field(None, pattern="^(owner|admin|member|viewer)$")
+    name: str | None = Field(None, max_length=200)
+    email: str | None = Field(None, min_length=3, max_length=320)
+    password: str | None = Field(None, min_length=8, max_length=500)
+
+
+@router.put("/org/members/{user_id}")
+async def update_member(user_id: int, body: MemberUpdate, request: Request, p: Principal = Depends(admin)):
+    fields = body.model_dump(exclude_none=True)
+    if not fields:
+        raise bad_request("rien à modifier")
+    email = fields["email"].strip().lower() if "email" in fields else None
+    if email is not None and not _EMAIL_RE.match(email):
+        raise bad_request("adresse e-mail invalide")
+    if "password" in fields and p.session_id is None:
+        raise forbidden("session interactive requise : une clé d'application ne change pas un mot de passe",
+                        "session_required")
+    pw_hash = await asyncio.to_thread(hash_password, body.password) if body.password else None
+    async with rt().db.writer() as conn:
+        await _lock_members(conn, p.org_id)
+        t = await fetch_one(conn, TARGET_SQL, (p.org_id, user_id))
+        if t is None:
+            raise not_found("membre introuvable")
+        kind = _account_kind(t["sub"])
+        role = fields.get("role", t["role"])
+        if p.role != "owner" and (t["role"] == "owner" or role == "owner"):
+            raise forbidden("seul un owner modifie un owner ou en nomme un", "owner_required")
+        if t["role"] == "owner" and role != "owner" and await _other_owners(conn, p.org_id, user_id) == 0:
+            raise bad_request("l'organisation garderait zéro owner", "last_owner")
+        identity = [k for k in ("name", "email", "password") if k in fields]
+        if identity:
+            if kind == "sso":
+                raise bad_request("le nom et l'adresse de ce compte viennent de son fournisseur d'identité",
+                                  "identity_from_provider")
+            if kind == "invite" and identity != ["name"]:
+                raise bad_request("une invitation ne porte qu'un nom : pour une autre adresse, annulez-la et "
+                                  "invitez de nouveau", "invite_name_only")
+            # Un compte qui tient une place ailleurs n'appartient pas à cet espace seul : son admin n'en
+            # change ni le nom, ni l'adresse, ni le mot de passe.
+            if t["autres"]:
+                raise forbidden("ce compte appartient aussi à une autre organisation", "account_shared")
+        changes, before, after = [], {}, {}
+        if role != t["role"]:
+            await conn.execute("UPDATE memberships SET role = %s WHERE org_id = %s AND user_id = %s",
+                               (role, p.org_id, user_id))
+            changes.append(f"rôle {role} (avant {t['role']})")
+            before["role"], after["role"] = t["role"], role
+        if "name" in fields:
+            name = fields["name"].strip() or None
+            if name != t["name"]:
+                await conn.execute("UPDATE users SET name = %s WHERE id = %s", (name, user_id))
+                changes.append("nom")
+                before["name"], after["name"] = t["name"], name
+        if email is not None and email != t["email"]:
+            await conn.execute("UPDATE users SET email = %s WHERE id = %s", (email, user_id))
+            changes.append(f"adresse {email}")
+            before["email"], after["email"] = t["email"], email
+        key_hashes, sids = await _cached_by(conn, user_id)
+        if pw_hash:
+            await conn.execute("UPDATE users SET password_hash = %s WHERE id = %s", (pw_hash, user_id))
+            # Les sessions ouvertes du compte se ferment, sauf celle qui fait le geste.
+            closed = await fetch_all(conn, "DELETE FROM sessions WHERE user_id = %s AND id <> %s RETURNING id",
+                                     (user_id, p.session_id or ""))
+            changes.append(f"mot de passe changé, {len(closed)} session(s) fermée(s)")
+            after["password"] = "changé"
+        if changes:
+            await audit.record(conn, org_id=p.org_id, principal=p, action="update", object_type="member",
+                               object_id=user_id, summary=f"membre {t['email'] or user_id} : " + ", ".join(changes),
+                               before=before, after=after, request=request)
+        member = await fetch_one(conn, MEMBER_SQL + " AND u.id = %s", (p.org_id, user_id))
+    _forget(key_hashes, sids)
+    return ok(member)
+
+
 @router.delete("/org/members/{user_id}")
 async def remove_member(user_id: int, request: Request, p: Principal = Depends(admin)):
+    """Retire la place du compte dans l'espace et révoque ses clés `app` de l'espace. Une invitation en
+    attente, ou un compte local, qui ne tient plus aucune place est effacé ; un compte SSO reste (il
+    appartient à la personne, et à son fournisseur d'identité)."""
     async with rt().db.writer() as conn:
-        target = await fetch_one(conn, "SELECT m.role, u.email FROM memberships m JOIN users u ON u.id = m.user_id "
-                                       "WHERE m.org_id = %s AND m.user_id = %s", (p.org_id, user_id))
-        if target is None:
+        await _lock_members(conn, p.org_id)
+        t = await fetch_one(conn, TARGET_SQL, (p.org_id, user_id))
+        if t is None:
             raise not_found("membre introuvable")
-        if target["role"] == "owner":
+        if t["role"] == "owner":
             if p.role != "owner":
-                raise forbidden("seul un owner retire un owner")
-            owners = await fetch_one(conn, "SELECT count(*) AS n FROM memberships WHERE org_id = %s AND role = 'owner'",
-                                     (p.org_id,))
-            if owners["n"] <= 1:
-                raise bad_request("l'organisation garderait zéro owner")
+                raise forbidden("seul un owner retire un owner", "owner_required")
+            if await _other_owners(conn, p.org_id, user_id) == 0:
+                raise bad_request("l'organisation garderait zéro owner", "last_owner")
+        kind = _account_kind(t["sub"])
+        key_hashes, sids = await _cached_by(conn, user_id)
+        gone = kind in ("invite", "local") and not t["autres"]
+        # Clés `app` : celles de cet espace ; toutes, si le compte part (une clé sans auteur prendrait le
+        # rôle member, voir principal.py).
+        revoked = await fetch_all(conn, "UPDATE api_keys SET revoked_at = now() WHERE created_by = %s AND kind = 'app' "
+                                        "AND revoked_at IS NULL AND (org_id = %s OR %s) RETURNING id, prefix",
+                                  (user_id, p.org_id, gone))
         await conn.execute("DELETE FROM memberships WHERE org_id = %s AND user_id = %s", (p.org_id, user_id))
+        deleted = None
+        if gone:
+            deleted = await fetch_one(conn, "DELETE FROM users u WHERE u.id = %s "
+                                            "AND (u.sub LIKE 'invite:%%' OR u.sub LIKE 'local:%%') "
+                                            "AND NOT EXISTS (SELECT 1 FROM memberships m WHERE m.user_id = u.id) "
+                                            "RETURNING u.id", (user_id,))
+        summary = f"membre {t['email'] or user_id} retiré"
+        if revoked:
+            summary += f", {len(revoked)} clé(s) d'application révoquée(s) (" + ", ".join(
+                f"{r['prefix']}…" for r in revoked) + ")"
+        if deleted:
+            summary += ", invitation annulée" if kind == "invite" else ", compte local supprimé"
         await audit.record(conn, org_id=p.org_id, principal=p, action="delete", object_type="member",
-                           object_id=user_id, summary=f"membre {target['email'] or user_id} retiré",
-                           before=target, request=request)
+                           object_id=user_id, summary=summary,
+                           before={"role": t["role"], "email": t["email"], "account": kind}, request=request)
+    _forget(key_hashes, sids)
     return done()
 
 

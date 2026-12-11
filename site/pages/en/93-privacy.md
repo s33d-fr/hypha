@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /en/privacy/
 title: HYPHA privacy policy
-updated: 2026-12-04
+updated: 2026-12-11
 description: How S33D processes personal data in the HYPHA service: account and billing data, customers' monitoring data, retention periods, processors, hosting in France, data subject rights.
-lead: HYPHA is hosted by S33D on its own infrastructure, in France. This page says what data we process, why, for how long, with whom, and how to exercise your rights. Version of 4 December 2026. This English translation is provided for convenience; the French version prevails.
+lead: HYPHA is hosted by S33D on its own infrastructure, in France. This page says what data we process, why, for how long, with whom, and how to exercise your rights. Version of 11 December 2026. This English translation is provided for convenience; the French version prevails.
 ---
 ## 1. Who processes your data
 
@@ -27,11 +27,14 @@ When self-hosting (Libre plan), S33D receives no data: everything stays on the c
 | Account: identifier, email address, name, last sign-in date | create and secure access, link to workspaces | performance of the contract | as long as the account exists; erasure on request, or within 25 hours after you delete your S33D account |
 | Workspaces: membership, role, invitations | manage rights within a workspace | performance of the contract | as long as the workspace exists; your membership ends with your account |
 | Session: `__Host-hypha_session` cookie, IP address and browser of the session | keep you signed in | performance of the contract | 7 days |
+| iOS and Android app session: sign-in token kept in the device keychain (iOS) or encrypted storage (Android), IP address and app version | keep the app signed in | performance of the contract | 90 days, renewed while the app is in use; erased on sign-out |
+| Notifications on the device: device token (app) or subscription address (browser), notification encryption keys, language | send the alerts you chose | performance of the contract | while notifications stay enabled; erased as soon as Apple, Google or the browser publisher reports the device gone |
 | Audit log: author, action, object, date, IP address, browser | security, proof of changes | legitimate interest | 13 months; your entries lose your name, IP address and browser when you delete your account |
 | Billing: company name, billing email, country, VAT number, subscription, usage, invoices | bill paid plans | performance of the contract, legal obligation | 10 years for accounting records |
 | Exchanges with support | answer requests | performance of the contract, legitimate interest | 3 years after the last exchange |
 | Server technical logs: IP address, date, requested page, browser | security and proper operation of the service | legitimate interest, legal obligation | 1 year at most |
 | Interface measurement: page views, load times, JavaScript errors, without address parameters | fix slowness and errors in the interface | legitimate interest | 30 days |
+| iOS and Android app measurement, after your consent: screens opened, taps, errors and crashes, calls to hypha.s33d.fr (address without parameters, status, duration), your account number, device model and system version | fix problems in the app | consent, which you can withdraw at any time in the app's Settings | 30 days |
 
 The S33D account is used to sign in to several S33D services. If you choose to sign in with Google, Microsoft, Apple, Facebook or GitHub, S33D only receives your identifier, verified email address and name from that provider; it never has access to your password.
 
@@ -58,6 +61,7 @@ The viewing period depends on the plan; data is then erased when the regular dat
 | One-hour metrics | not shown | 15 months | 16 months |
 | Database queries (DBM) | 15 days | 15 days | 16 days |
 | RUM events of monitored sites | 30 days | 30 days | 31 days |
+| User sessions of monitored sites and applications | 30 days after the last visit | 30 days after the last visit | 31 days after the last visit |
 | Processes, network connections, containers | 3 days | 3 days | 4 days |
 | Check results | 30 days | 30 days | 31 days |
 | Synthetic test results | 92 days | 92 days | 93 days |
@@ -76,6 +80,7 @@ Data is only accessible to the S33D staff who need it for the Service, and to wo
 |---|---|---|---|
 | Stripe Payments Europe, Ltd. | payment and billing of paid plans | billing identity, email, country, VAT number, payment method (entered at Stripe), amounts | Ireland; possible transfers to the United States, covered by the European Commission's standard contractual clauses |
 | OVH SAS | hosting of S33D's two mail relay servers | notification and report emails (recipient address, alert content) | France |
+| Apple Inc. (Apple Push Notification service), Google LLC (Firebase Cloud Messaging) and the browser publisher (Google, Mozilla, Apple, Microsoft) | delivery of notifications to the iPhone, iPad, Android phone or browser | device token and an end-to-end encrypted notification they cannot read; on iPhone and iPad a generic text (“New notification. Open HYPHA to read it.”) is shown if the device cannot decrypt it | United States; transfers covered by the European Commission's standard contractual clauses |
 
 No other processor receives data from the Service: no audience measurement tool, no advertising network, no AI provider. SMS notifications, announced as coming, will lead to an update of this list before they open.
 
@@ -99,10 +104,11 @@ S33D encrypts exchanges (HTTPS), only keeps the fingerprint of API keys, records
 | `__Host-hypha_oidc` (`hypha_oidc` without HTTPS) | cookie, necessary | protect sign-in with the S33D account | 10 minutes |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | local storage | chosen language, theme, menu and refresh | until you clear them |
 | `hypha_rum_sid` | session storage | interface performance measurement | 30 minutes of inactivity, and closing the tab |
+| `hypha_sid` | cookie, audience measurement (after your consent) | linking the interface pages you view to the requests received by the server | 30 minutes of inactivity |
 
 No advertising or social network cookie. Stripe's payment page sets its own cookies, governed by Stripe's policy.
 
-The RUM script the customer places on its own sites sets no cookie; it keeps a session identifier in the visitor's tab (`sessionStorage`) and removes address parameters by default. The customer informs its visitors of this measurement.
+The RUM script the customer places on its own sites sets a `hypha_sid` cookie: a randomly drawn session identifier, deleted after 30 minutes of inactivity, which the access logs of the customer's server find again (the `data-cookie="false"` option removes it). It records the pages viewed, clicks (element name, never a typed value) and network calls (address without parameters, status, duration), and removes address parameters by default. The Android and iOS SDKs record the same data in the customer's applications. Sessions rebuilt from access logs never keep a cookie value: only a fingerprint computed with a secret specific to the space. The customer informs its visitors of this measurement and obtains their consent where the law requires it.
 
 ## 8. Your rights
 
@@ -111,6 +117,15 @@ You have the right of access, rectification, erasure, restriction, portability a
 For monitoring data, first contact the customer using HYPHA: it is the controller. S33D forwards any request it receives to the customer.
 
 You can lodge a complaint with the CNIL, the French data protection authority (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, [cnil.fr](https://www.cnil.fr)), or with the authority of your country.
+
+### Delete your account
+
+Your HYPHA account is your S33D account. To delete it, from a browser or from the HYPHA app (Settings, “Delete my account”):
+
+1. open [www.s33d.fr/compte/supprimer](https://www.s33d.fr/compte/supprimer) and sign in;
+2. confirm the deletion.
+
+Within 25 hours, HYPHA erases your account, your browser and app sessions, your devices registered for notifications, your API keys and every workspace of which you were the only member, with its data. What remains: billing records, 10 years, without company name, billing email or VAT number, and audit log lines, 13 months at most, without your name, IP address or browser. To erase part of your data without deleting the account, write to [contact@s33d.fr](mailto:contact@s33d.fr).
 
 ## 9. Changes
 

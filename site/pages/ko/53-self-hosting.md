@@ -78,6 +78,7 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 825 -subj "/CN=192.0.2.20" \
 | `HYPHA_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM`, `_SECURITY` | 경보를 이메일로 보내기 |
 | `HYPHA_OIDC_ISSUER`, `_CLIENT_ID`, `_CLIENT_SECRET` | 로컬 계정에 더해 OpenID Connect로 로그인. 초대받은 계정만 들어올 수 있어요 |
 | `HYPHA_VAPID_PRIVATE_KEY`, `HYPHA_VAPID_SUBJECT` | 휴대폰과 컴퓨터로 보내는 푸시 알림: 키는 `docker compose exec api python -m hypha vapid-key`로 만들어요([모바일 앱](/ko/docs/mobile-app/) 참고). 비어 있으면 채널이 꺼져요 |
+| `HYPHA_PUSH_RELAY` | iPhone 및 Android용 HYPHA 앱의 알림: `https://hypha.s33d.fr`로 설정하면 S33D 중계를 거쳐 전송되며, 중계는 기기 티켓과 자신이 읽을 수 없는 종단 간 암호화 알림만 받습니다. 비워 두면(기본값) 이 알림은 꺼지지만 앱에서의 로그인과 조회는 그대로 작동합니다 |
 | `HYPHA_LLM_URL`, `HYPHA_LLM_MODEL` | `api` 컨테이너에서 접근할 수 있는 Ollama 방식의 내 모델 서버와 그 서버의 모델 이름. 장애 설명과 사후 분석에 쓰여요. 비어 있으면 이 기능이 꺼져요 |
 | `HYPHA_LLM_TIMEOUT_S` | 모델의 응답을 기다리는 최대 시간(초). 기본값은 90이에요. GPU가 없으면 작은 모델도 장애 컨텍스트를 읽는 데 몇 분이 걸려요. 600으로 지정하세요(키트의 nginx 뒤에서는 최대 900) |
 | `HYPHA_INGEST_RATE_PER_MIN` | 수집 키마다, API 프로세스마다 분당 요청 수. 0(자체 호스팅 기본값)은 제한이 없어요. 넘으면 429 응답이 돌아오고 에이전트가 나중에 다시 보내요 |

@@ -81,7 +81,7 @@ Non. Chaque connecteur demande le plus petit droit de lecture : rôle Lecteur ch
 
 ### Comment fonctionne l'explication des pannes ?
 
-Sur une alerte, un hôte, une ligne de journal ou une trace, HYPHA rassemble journaux, mesures, contrôles, événements et processus, puis le modèle de S33D décrit ce qui se passe, la cause probable avec ses preuves, le correctif et comment éviter la récidive. Comptez de 5 à 30 secondes.
+Sur une alerte, un hôte, une ligne de journal ou une trace, HYPHA rassemble journaux, mesures, contrôles, événements et processus, puis le modèle de S33D décrit ce qui se passe, la cause probable avec ses preuves, le correctif et comment éviter la récidive. Comptez de 10 à 90 secondes.
 
 ### L'IA agit-elle seule sur mes serveurs ?
 

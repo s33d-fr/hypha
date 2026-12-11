@@ -78,6 +78,7 @@ Publika avbilder: `registre-vm.s33d.fr/hypha/server` och `registre-vm.s33d.fr/hy
 | `HYPHA_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM`, `_SECURITY` | skicka larm med e-post |
 | `HYPHA_OIDC_ISSUER`, `_CLIENT_ID`, `_CLIENT_SECRET` | inloggning med OpenID Connect, utöver lokala konton; bara inbjudna konton släpps in |
 | `HYPHA_VAPID_PRIVATE_KEY`, `HYPHA_VAPID_SUBJECT` | pushaviseringar till telefoner och datorer: nyckel som genereras med `docker compose exec api python -m hypha vapid-key` (se [Mobilapp](/sv/docs/mobile-app/)); tom är kanalen avstängd |
+| `HYPHA_PUSH_RELAY` | aviseringar från HYPHA-apparna för iPhone och Android: `https://hypha.s33d.fr` skickar dem via S33D:s relä, som tar emot en enhetsbiljett och en avisering krypterad från ände till ände som det inte kan läsa; tom (standard) är dessa aviseringar avstängda, inloggning och visning i apparna fungerar ändå |
 | `HYPHA_LLM_URL`, `HYPHA_LLM_MODEL` | din modellserver av Ollama-typ, nåbar från containern `api`, och modellens namn på den, för förklaringar av avbrott och efteranalyser; tom är funktionen avstängd |
 | `HYPHA_LLM_TIMEOUT_S` | längsta väntetid på ett svar från modellen, i sekunder (90 som standard); utan GPU behöver en liten modell flera minuter för att läsa ett avbrotts kontext: 600 (högst 900 bakom paketets nginx) |
 | `HYPHA_INGEST_RATE_PER_MIN` | förfrågningar per minut och per inmatningsnyckel, per API-process; 0 (standard vid egen drift): ingen gräns. Över gränsen ett svar 429 och agenten skickar igen senare |

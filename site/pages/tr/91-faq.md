@@ -81,7 +81,7 @@ Hayır. Her bağlayıcı olabilecek en küçük okuma iznini ister: Azure'da Rea
 
 ### Kesinti açıklaması nasıl çalışır?
 
-Bir alarmda, bir ana makinede, bir günlük satırında veya bir izde HYPHA günlükleri, metrikleri, kontrolleri, olayları ve süreçleri toplar; ardından S33D'nin modeli neler olduğunu, olası nedeni kanıtlarıyla, çözümü ve tekrarının nasıl önleneceğini anlatır. 5 ila 30 saniye bekleyin.
+Bir alarmda, bir ana makinede, bir günlük satırında veya bir izde HYPHA günlükleri, metrikleri, kontrolleri, olayları ve süreçleri toplar; ardından S33D'nin modeli neler olduğunu, olası nedeni kanıtlarıyla, çözümü ve tekrarının nasıl önleneceğini anlatır. 10 ila 90 saniye bekleyin.
 
 ### Yapay zekâ sunucularımda kendi başına işlem yapar mı?
 

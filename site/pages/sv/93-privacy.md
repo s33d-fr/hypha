@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /sv/privacy/
 title: HYPHA:s integritetspolicy
-updated: 2026-12-04
+updated: 2026-12-11
 description: "Hur S33D behandlar personuppgifter i tjänsten HYPHA: konto- och faktureringsdata, kunders övervakningsdata, lagringstider, biträden, hosting i Frankrike, de registrerades rättigheter."
-lead: HYPHA hostas av S33D på den egna infrastrukturen, i Frankrike. Den här sidan anger vilka data vi behandlar, varför, hur länge, med vem och hur du utövar dina rättigheter. Version från den 4 december 2026. Denna svenska översättning tillhandahålls för information; den franska versionen har företräde.
+lead: HYPHA hostas av S33D på den egna infrastrukturen, i Frankrike. Den här sidan anger vilka data vi behandlar, varför, hur länge, med vem och hur du utövar dina rättigheter. Version från den 11 december 2026. Denna svenska översättning tillhandahålls för information; den franska versionen har företräde.
 ---
 
 > Denna översättning är avsedd som information. Endast den franska versionen är juridiskt bindande.
@@ -30,11 +30,14 @@ Vid egen drift (planen Libre) tar S33D inte emot några data: allt stannar på k
 | Konto: identifierare, e-postadress, namn, datum för senaste inloggning | skapa och säkra åtkomst, koppla till miljöer | fullgörande av avtal | så länge kontot finns; radering på begäran, eller inom 25 timmar efter att du raderat ditt S33D-konto |
 | Miljöer: medlemskap, roll, inbjudningar | hantera rättigheter inom en miljö | fullgörande av avtal | så länge miljön finns; ditt medlemskap upphör med ditt konto |
 | Session: cookien `__Host-hypha_session`, IP-adress och webbläsare för sessionen | hålla dig inloggad | fullgörande av avtal | 7 dagar |
+| Session i iOS- och Android-apparna: inloggningstoken som sparas i enhetens nyckelring (iOS) eller krypterade lagring (Android), IP-adress och appversion | hålla appen inloggad | fullgörande av avtal | 90 dagar, förnyas så länge appen används; raderas vid utloggning |
+| Aviseringar på enheten: enhetstoken (app) eller prenumerationsadress (webbläsare), nycklar för kryptering av aviseringar, språk | skicka de larm du har valt | fullgörande av avtal | så länge aviseringarna är påslagna; raderas så snart Apple, Google eller webbläsarens utgivare meddelar att enheten har försvunnit |
 | Granskningslogg: upphovsperson, åtgärd, objekt, datum, IP-adress, webbläsare | säkerhet, bevis för ändringar | berättigat intresse | 13 månader; när du raderar ditt konto förlorar dina poster ditt namn, din IP-adress och din webbläsare |
 | Fakturering: företagsnamn, e-postadress för fakturor, land, momsnummer, prenumeration, användning, fakturor | fakturera betalda planer | fullgörande av avtal, rättslig förpliktelse | 10 år för bokföringshandlingar |
 | Kontakter med supporten | besvara förfrågningar | fullgörande av avtal, berättigat intresse | 3 år efter den senaste kontakten |
 | Tekniska serverloggar: IP-adress, datum, begärd sida, webbläsare | säkerhet och tjänstens korrekta funktion | berättigat intresse, rättslig förpliktelse | högst 1 år |
 | Mätning av gränssnittet: sidvisningar, laddningstider, JavaScript-fel, utan adressparametrar | åtgärda långsamhet och fel i gränssnittet | berättigat intresse | 30 dagar |
+| Mätning av iOS- och Android-appen, efter ditt samtycke: öppnade skärmar, gester, fel och krascher, anrop till hypha.s33d.fr (adress utan parametrar, status, varaktighet), ditt kontonummer, enhetsmodell och systemversion | rätta problem i appen | samtycke, som du när som helst kan återkalla i appens Inställningar | 30 dagar |
 
 S33D-kontot används för att logga in på flera S33D-tjänster. Om du väljer att logga in med Google, Microsoft, Apple, Facebook eller GitHub får S33D bara din identifierare, verifierade e-postadress och ditt namn från den leverantören; det har aldrig tillgång till ditt lösenord.
 
@@ -61,6 +64,7 @@ Visningstiden beror på planen; data raderas sedan när den regelbundna rensning
 | Mätvärden per timme | visas inte | 15 månader | 16 månader |
 | Databasfrågor (DBM) | 15 dagar | 15 dagar | 16 dagar |
 | RUM-händelser för övervakade webbplatser | 30 dagar | 30 dagar | 31 dagar |
+| Användarsessioner för övervakade webbplatser och applikationer | 30 dagar efter det senaste besöket | 30 dagar efter det senaste besöket | 31 dagar efter det senaste besöket |
 | Processer, nätverksanslutningar, containrar | 3 dagar | 3 dagar | 4 dagar |
 | Kontrollresultat | 30 dagar | 30 dagar | 31 dagar |
 | Resultat av syntetiska tester | 92 dagar | 92 dagar | 93 dagar |
@@ -79,6 +83,7 @@ Data är bara åtkomliga för den S33D-personal som behöver dem för Tjänsten,
 |---|---|---|---|
 | Stripe Payments Europe, Ltd. | betalning och fakturering av betalda planer | faktureringsidentitet, e-postadress, land, momsnummer, betalningssätt (angivet hos Stripe), belopp | Irland; möjliga överföringar till USA, täckta av Europeiska kommissionens standardavtalsklausuler |
 | OVH SAS | hosting av S33D:s två e-postreläservrar | e-postmeddelanden med aviseringar och rapporter (mottagarens adress, larmets innehåll) | Frankrike |
+| Apple Inc. (Apple Push Notification service), Google LLC (Firebase Cloud Messaging) och webbläsarens utgivare (Google, Mozilla, Apple, Microsoft) | leverans av aviseringar till iPhone, iPad, Android-telefon eller webbläsare | enhetstoken och en avisering krypterad från ände till ände som de inte kan läsa; på iPhone och iPad visas en allmän text (”Ny avisering. Öppna HYPHA för att läsa den.”) om enheten inte kan dekryptera den | USA; överföringar täckta av Europeiska kommissionens standardavtalsklausuler |
 
 Inget annat biträde tar emot data från Tjänsten: inget verktyg för publikmätning, inget annonsnätverk, ingen AI-leverantör. SMS-aviseringar, som aviserats som kommande, leder till en uppdatering av den här listan innan de öppnas.
 
@@ -102,10 +107,11 @@ S33D krypterar utbytena (HTTPS), sparar bara fingeravtrycket för API-nycklar, r
 | `__Host-hypha_oidc` (`hypha_oidc` utan HTTPS) | cookie, nödvändig | skydda inloggningen med S33D-kontot | 10 minuter |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | lokal lagring | valt språk, tema, meny och uppdatering | tills du rensar dem |
 | `hypha_rum_sid` | sessionslagring | mätning av gränssnittets prestanda | 30 minuters inaktivitet, och stängning av fliken |
+| `hypha_sid` | cookie, publikmätning (efter ditt samtycke) | koppla de sidor i gränssnittet som du visar till de förfrågningar som servern tar emot | 30 minuters inaktivitet |
 
 Ingen reklam- eller sociala nätverks-cookie. Stripes betalningssida sätter egna cookies, som styrs av Stripes policy.
 
-RUM-skriptet som kunden placerar på sina egna webbplatser sätter ingen cookie; det sparar en sessionsidentifierare i besökarens flik (`sessionStorage`) och tar som standard bort adressparametrar. Kunden informerar sina besökare om den här mätningen.
+RUM-skriptet som kunden placerar på sina egna webbplatser sätter en cookie `hypha_sid`: en slumpmässigt dragen sessionsidentifierare, som raderas efter 30 minuters inaktivitet och som åtkomstloggarna på kundens server hittar igen (alternativet `data-cookie="false"` tar bort den). Det registrerar visade sidor, klick (elementets namn, aldrig ett inmatat värde) och nätverksanrop (adress utan parametrar, status, varaktighet), och tar som standard bort adressparametrar. SDK:erna för Android och iOS registrerar samma data i kundens applikationer. Sessioner som återskapas från åtkomstloggar behåller aldrig värdet på en cookie: bara ett fingeravtryck som beräknas med en hemlighet som är unik för miljön. Kunden informerar sina besökare om den här mätningen och inhämtar deras samtycke där lagen kräver det.
 
 ## 8. Dina rättigheter
 
@@ -114,6 +120,15 @@ Du har rätt till tillgång, rättelse, radering, begränsning, dataportabilitet
 För övervakningsdata, kontakta först kunden som använder HYPHA: kunden är personuppgiftsansvarig. S33D vidarebefordrar varje begäran det får till kunden.
 
 Du kan lämna in ett klagomål till CNIL, den franska dataskyddsmyndigheten (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, [cnil.fr](https://www.cnil.fr)), eller till myndigheten i ditt eget land.
+
+### Ta bort ditt konto
+
+Ditt HYPHA-konto är ditt S33D-konto. Så tar du bort det, i en webbläsare eller i HYPHA-appen (Inställningar, ”Ta bort mitt konto”):
+
+1. öppna [www.s33d.fr/compte/supprimer](https://www.s33d.fr/compte/supprimer) och logga in;
+2. bekräfta borttagningen.
+
+Inom 25 timmar raderar HYPHA ditt konto, dina sessioner i webbläsaren och apparna, dina enheter som är registrerade för aviseringar, dina API-nycklar och varje miljö där du var den enda medlemmen, med dess data. Kvar blir faktureringsunderlagen, 10 år, utan företagsnamn, faktureringsadress för e-post eller momsnummer, och raderna i granskningsloggen, högst 13 månader, utan ditt namn, din IP-adress eller din webbläsare. För att radera en del av dina data utan att ta bort kontot, skriv till [contact@s33d.fr](mailto:contact@s33d.fr).
 
 ## 9. Ändringar
 

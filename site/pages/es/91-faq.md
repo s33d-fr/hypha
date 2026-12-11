@@ -81,7 +81,7 @@ No. Cada conector pide el permiso de lectura más pequeño: rol Reader en Azure,
 
 ### ¿Cómo funciona la explicación de una caída?
 
-Sobre una alerta, un host, una línea de registro o una traza, HYPHA reúne registros, métricas, comprobaciones, eventos y procesos, y después el modelo de S33D describe lo que está pasando, la causa probable con sus pruebas, la solución y cómo evitarlo. Calcula entre 5 y 30 segundos.
+Sobre una alerta, un host, una línea de registro o una traza, HYPHA reúne registros, métricas, comprobaciones, eventos y procesos, y después el modelo de S33D describe lo que está pasando, la causa probable con sus pruebas, la solución y cómo evitarlo. Calcula entre 10 y 90 segundos.
 
 ### ¿La IA actúa por sí sola en mis servidores?
 

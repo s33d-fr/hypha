@@ -78,6 +78,7 @@ Javne slike: `registre-vm.s33d.fr/hypha/server` in `registre-vm.s33d.fr/hypha/we
 | `HYPHA_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM`, `_SECURITY` | pošiljanje alarmov po e-pošti |
 | `HYPHA_OIDC_ISSUER`, `_CLIENT_ID`, `_CLIENT_SECRET` | prijava OpenID Connect poleg lokalnih računov; vstopijo samo povabljeni računi |
 | `HYPHA_VAPID_PRIVATE_KEY`, `HYPHA_VAPID_SUBJECT` | potisna obvestila na telefone in računalnike: ključ ustvari `docker compose exec api python -m hypha vapid-key` (glejte [Mobilna aplikacija](/sl/docs/mobile-app/)); če je prazno, je kanal izklopljen |
+| `HYPHA_PUSH_RELAY` | obvestila aplikacij HYPHA za iPhone in Android: `https://hypha.s33d.fr` jih pošlje prek releja S33D, ki prejme vstopnico naprave in od konca do konca šifrirano obvestilo, ki ga ne more prebrati; prazno (privzeto) ta obvestila izklopi, prijava in pregledovanje v aplikacijah pa delujeta tudi brez njih |
 | `HYPHA_LLM_URL`, `HYPHA_LLM_MODEL` | vaš strežnik modelov v slogu Ollama, dosegljiv iz vsebnika `api`, in ime modela na njem, za razlage izpadov in analize po incidentu; če je prazno, je funkcija izklopljena |
 | `HYPHA_LLM_TIMEOUT_S` | največje čakanje na odgovor modela v sekundah (privzeto 90); brez GPU majhen model potrebuje več minut za branje konteksta izpada: 600 (največ 900 za komplet nginx) |
 | `HYPHA_INGEST_RATE_PER_MIN` | zahtev na minuto in na ključ za zajem, na proces API; 0 (privzeto pri lastnem gostovanju): brez omejitve. Nad njo odgovor 429 in agent kasneje pošlje znova |

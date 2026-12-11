@@ -53,7 +53,7 @@
 <pre><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $env:HYPHA_API_KEY=&#x27;hph_your_key&#x27;; iwr -useb https://hypha.s33d.fr/install/install.ps1 | iex</code></pre>
 <p>这一行的开头启用了 TLS 1.2，而 Windows Server 2016 和 2019 上的 PowerShell 5.1 默认没有启用它。<strong>设置 › 安装 Agent</strong> 页面提供了可直接粘贴的这条命令。</p>
 <p>脚本会把 <code>hypha-agent.exe</code> 下载到 <code>C:\Program Files\Hypha</code>，校验其 SHA-256 值，写入 <code>C:\ProgramData\Hypha\hypha.yaml</code>，然后安装并启动 <strong>Hypha Agent</strong> 服务（短名称 <code>HyphaAgent</code>），自动启动，使用 LocalSystem 账户，失败时自动重启。</p>
-<p>变量 <code>HYPHA_URL</code>、<code>HYPHA_TAGS</code>、<code>HYPHA_HOSTNAME</code>、<code>HYPHA_FORCE_CONF</code> 和 <code>HYPHA_TLS_PIN</code>（通过 <code>curl.exe</code>，Windows Server 2019 及更高版本）的用法与 <a href="/zh/docs/agent-linux/#install-in-one-command">Linux</a> 相同。</p>
+<p>变量 <code>HYPHA_URL</code>、<code>HYPHA_TAGS</code>、<code>HYPHA_HOSTNAME</code>、<code>HYPHA_LANG</code>、<code>HYPHA_FORCE_CONF</code> 和 <code>HYPHA_TLS_PIN</code>（通过 <code>curl.exe</code>，Windows Server 2019 及更高版本）的用法与 <a href="/zh/docs/agent-linux/#install-in-one-command">Linux</a> 相同。</p>
 <h2 id="check">检查<a class="anchor" href="#check" aria-hidden="true">#</a></h2>
 <pre><code class="language-powershell">&amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; status
 &amp; &quot;C:\Program Files\Hypha\hypha-agent.exe&quot; check-config

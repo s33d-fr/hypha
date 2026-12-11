@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /cs/privacy/
 title: Zásady ochrany osobních údajů HYPHA
-updated: 2026-12-04
+updated: 2026-12-11
 description: "Jak S33D zpracovává osobní údaje ve službě HYPHA: údaje o účtu a fakturaci, monitorovací data zákazníků, doby uchovávání, zpracovatelé, hostování ve Francii, práva subjektů údajů."
-lead: "HYPHA je hostována společností S33D na její vlastní infrastruktuře ve Francii. Tato stránka říká, jaké údaje zpracováváme, proč, jak dlouho, s kým a jak uplatnit svá práva. Znění ze dne 4. prosince 2026. Tento překlad je poskytován pro pohodlí; rozhodující je francouzská verze."
+lead: "HYPHA je hostována společností S33D na její vlastní infrastruktuře ve Francii. Tato stránka říká, jaké údaje zpracováváme, proč, jak dlouho, s kým a jak uplatnit svá práva. Znění ze dne 11. prosince 2026. Tento překlad je poskytován pro pohodlí; rozhodující je francouzská verze."
 ---
 
 > Tento překlad má informativní povahu. Právně závazná je pouze francouzská verze.
@@ -30,11 +30,14 @@ Při vlastním hostování (tarif Libre) S33D nepřijímá žádná data: vše z
 | Účet: identifikátor, e-mailová adresa, jméno, datum posledního přihlášení | vytvoření a zabezpečení přístupu, propojení s prostory | plnění smlouvy | dokud účet existuje; vymazání na žádost, nebo do 25 hodin po smazání vašeho účtu S33D |
 | Prostory: členství, role, pozvání | správa práv v rámci prostoru | plnění smlouvy | dokud prostor existuje; vaše členství zaniká s vaším účtem |
 | Relace: cookie `__Host-hypha_session`, adresa IP a prohlížeč relace | udržení vašeho přihlášení | plnění smlouvy | 7 dní |
+| Relace aplikací pro iOS a Android: přihlašovací token uložený v klíčence (iOS) nebo v šifrovaném úložišti (Android) zařízení, IP adresa a verze aplikace | udržet aplikaci přihlášenou | plnění smlouvy | 90 dní, obnovováno, dokud se aplikace používá; smazáno při odhlášení |
+| Oznámení v zařízení: token zařízení (aplikace) nebo adresa odběru (prohlížeč), klíče pro šifrování oznámení, jazyk | posílat upozornění, která jste zvolili | plnění smlouvy | dokud jsou oznámení zapnutá; smazáno, jakmile Apple, Google nebo vydavatel prohlížeče ohlásí, že zařízení zaniklo |
 | Protokol auditu: autor, akce, objekt, datum, adresa IP, prohlížeč | bezpečnost, důkaz o změnách | oprávněný zájem | 13 měsíců; po smazání účtu vaše záznamy ztratí vaše jméno, adresu IP a prohlížeč |
 | Fakturace: název firmy, e-mail pro fakturaci, země, číslo DPH, předplatné, spotřeba, faktury | fakturace placených tarifů | plnění smlouvy, zákonná povinnost | 10 let pro účetní doklady |
 | Komunikace s podporou | vyřizování žádostí | plnění smlouvy, oprávněný zájem | 3 roky po poslední komunikaci |
 | Technické záznamy serveru: adresa IP, datum, požadovaná stránka, prohlížeč | bezpečnost a řádné fungování služby | oprávněný zájem, zákonná povinnost | nejvýše 1 rok |
 | Měření rozhraní: zobrazení stránek, doby načítání, chyby JavaScriptu, bez parametrů adresy | oprava pomalosti a chyb v rozhraní | oprávněný zájem | 30 dní |
+| Měření aplikace pro iOS a Android, po vašem souhlasu: otevřené obrazovky, gesta, chyby a pády, volání na hypha.s33d.fr (adresa bez parametrů, stav, doba trvání), číslo vašeho účtu, model zařízení a verze systému | oprava problémů aplikace | souhlas, který můžete kdykoli odvolat v Nastavení aplikace | 30 dní |
 
 Účet S33D slouží k přihlášení do několika služeb S33D. Pokud se přihlásíte přes Google, Microsoft, Apple, Facebook nebo GitHub, S33D od tohoto poskytovatele získá jen váš identifikátor, ověřenou e-mailovou adresu a jméno; k vašemu heslu nemá nikdy přístup.
 
@@ -61,6 +64,7 @@ Doba zobrazení závisí na tarifu; data se poté vymažou při pravidelném či
 | Metriky jedné hodiny | nezobrazují se | 15 měsíců | 16 měsíců |
 | Databázové dotazy (DBM) | 15 dní | 15 dní | 16 dní |
 | Události RUM sledovaných webů | 30 dní | 30 dní | 31 dní |
+| Relace uživatelů sledovaných webů a aplikací | 30 dní po poslední návštěvě | 30 dní po poslední návštěvě | 31 dní po poslední návštěvě |
 | Procesy, síťová spojení, kontejnery | 3 dny | 3 dny | 4 dny |
 | Výsledky kontrol | 30 dní | 30 dní | 31 dní |
 | Výsledky syntetických testů | 92 dní | 92 dní | 93 dní |
@@ -79,6 +83,7 @@ Data jsou přístupná jen zaměstnancům S33D, kteří je pro Službu potřebuj
 |---|---|---|---|
 | Stripe Payments Europe, Ltd. | platba a fakturace placených tarifů | fakturační identita, e-mail, země, číslo DPH, platební metoda (zadaná u Stripe), částky | Irsko; možné předávání do Spojených států, kryté standardními smluvními doložkami Evropské komise |
 | OVH SAS | hostování dvou poštovních přenosových serverů S33D | e-maily s oznámeními a sestavami (adresa příjemce, obsah výstrahy) | Francie |
+| Apple Inc. (Apple Push Notification service), Google LLC (Firebase Cloud Messaging) a vydavatel prohlížeče (Google, Mozilla, Apple, Microsoft) | doručování oznámení do iPhonu, iPadu, telefonu s Androidem nebo prohlížeče | token zařízení a end-to-end šifrované oznámení, které nemohou přečíst; na iPhonu a iPadu se zobrazí obecný text („Nové oznámení. Otevřete HYPHA a přečtěte si ho.“), pokud jej zařízení nedokáže dešifrovat | Spojené státy; předávání kryté standardními smluvními doložkami Evropské komise |
 
 Žádný jiný zpracovatel nepřijímá data ze Služby: žádný nástroj měření návštěvnosti, žádná reklamní síť, žádný poskytovatel AI. Oznámení SMS, oznámená jako připravovaná, povedou před svým otevřením k aktualizaci tohoto seznamu.
 
@@ -102,10 +107,11 @@ S33D šifruje komunikaci (HTTPS), uchovává jen otisk klíčů API, zapisuje ka
 | `__Host-hypha_oidc` (`hypha_oidc` bez HTTPS) | cookie, nezbytné | ochrana přihlášení účtem S33D | 10 minut |
 | `hypha.lang`, `hypha.theme`, `hypha.nav`, `hypha.refresh` | místní úložiště | zvolený jazyk, motiv, nabídka a obnovování | dokud je nesmažete |
 | `hypha_rum_sid` | úložiště relace | měření výkonu rozhraní | 30 minut nečinnosti a zavření karty |
+| `hypha_sid` | cookie, měření návštěvnosti (po vašem souhlasu) | propojení stránek rozhraní, které si prohlížíte, s požadavky přijatými serverem | 30 minut nečinnosti |
 
 Žádné reklamní cookie ani cookie sociálních sítí. Platební stránka Stripe nastavuje vlastní cookies, která se řídí zásadami Stripe.
 
-Skript RUM, který zákazník umístí na své vlastní weby, nenastavuje žádné cookie; uchovává identifikátor relace na kartě návštěvníka (`sessionStorage`) a ve výchozím stavu odstraňuje parametry adresy. Zákazník své návštěvníky o tomto měření informuje.
+Skript RUM, který zákazník umístí na své vlastní weby, nastavuje cookie `hypha_sid`: náhodně vygenerovaný identifikátor relace, mazaný po 30 minutách nečinnosti, který znovu nacházejí přístupové záznamy serveru zákazníka (volba `data-cookie="false"` toto cookie vypne). Zaznamenává zobrazené stránky, kliknutí (název prvku, nikdy zadanou hodnotu) a síťová volání (adresa bez parametrů, stav, doba trvání) a ve výchozím stavu odstraňuje parametry adresy. SDK pro Android a iOS zaznamenávají stejná data v aplikacích zákazníka. Relace rekonstruované z přístupových záznamů nikdy neuchovávají hodnotu cookie: pouze otisk vypočtený pomocí tajemství vlastního danému prostoru. Zákazník své návštěvníky o tomto měření informuje a tam, kde to zákon vyžaduje, získává jejich souhlas.
 
 ## 8. Vaše práva
 
@@ -114,6 +120,15 @@ Máte právo na přístup, opravu, výmaz, omezení zpracování a přenositelno
 U monitorovacích dat se nejprve obraťte na zákazníka, který HYPHA používá: je správcem. S33D každou žádost, kterou obdrží, předá zákazníkovi.
 
 Můžete podat stížnost u úřadu CNIL, francouzského úřadu pro ochranu osobních údajů (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, [cnil.fr](https://www.cnil.fr)), nebo u úřadu své země.
+
+### Smazání účtu
+
+Váš účet HYPHA je váš účet S33D. Smažete jej v prohlížeči nebo v aplikaci HYPHA (Nastavení, „Smazat můj účet“):
+
+1. otevřete [www.s33d.fr/compte/supprimer](https://www.s33d.fr/compte/supprimer) a přihlaste se;
+2. potvrďte smazání.
+
+Do 25 hodin HYPHA smaže váš účet, vaše relace v prohlížeči a v aplikacích, vaše zařízení registrovaná pro oznámení, vaše klíče API a každý prostor, jehož jste byli jediným členem, včetně jeho dat. Zůstávají účetní doklady, 10 let, bez obchodní firmy, fakturačního e-mailu a DIČ, a řádky auditního protokolu, nejvýše 13 měsíců, bez vašeho jména, IP adresy a prohlížeče. Chcete-li smazat část svých údajů bez smazání účtu, napište na [contact@s33d.fr](mailto:contact@s33d.fr).
 
 ## 9. Změny
 

@@ -81,7 +81,7 @@ Ne. Vsak konektor zahteva najmanjše dovoljenje za branje: vloga Reader pri Azur
 
 ### Kako deluje razlaga izpada?
 
-Na alarmu, gostitelju, vrstici dnevnika ali sledi HYPHA zbere dnevnike, metrike, preverjanja, dogodke in procese, nato model družbe S33D opiše, kaj se dogaja, verjetni vzrok z dokazi, popravek in kako to preprečiti. Računajte na 5 do 30 sekund.
+Na alarmu, gostitelju, vrstici dnevnika ali sledi HYPHA zbere dnevnike, metrike, preverjanja, dogodke in procese, nato model družbe S33D opiše, kaj se dogaja, verjetni vzrok z dokazi, popravek in kako to preprečiti. Računajte na 10 do 90 sekund.
 
 ### Ali umetna inteligenca sama ukrepa na mojih strežnikih?
 

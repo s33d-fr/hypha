@@ -90,8 +90,13 @@ def respond(sql: str, params) -> list[dict]:
                  "role": "owner" if params[0] == OWNER_SID else "member"}]
     if "FROM api_keys k" in s:
         role = "viewer" if params[0] == key_hash(VIEWER_KEY) else "member" if params[0] == key_hash(MEMBER_KEY) else "owner"
+        if STATE.get("key_author_left"):
+            role = None     # auteur de la clé retiré de l'espace (LEFT JOIN memberships vide)
         return [{"id": 2, "org_id": 1, "kind": "app", "revoked": False, "created_by": 1, "role": role,
                  "email": "alice@example.org", "name": "Alice"}]
+    if "FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.org_id = %s AND m.user_id = %s" in s \
+            and "AS autres" in s:
+        return [STATE["target"]] if params[1] == 5 and "target" in STATE else []
     m = GENERIC_ID.match(s)
     if m:
         ids = params[1] if isinstance(params[1], list) else [params[1]]
@@ -627,6 +632,48 @@ def test_member_invitation_always_goes_to_the_reserved_account(client):
     assert r.status_code == 201, r.text
     assert not sqls(client, "WHERE lower(email)")
     assert any(e[2][0] == "invite:eve@example.org" for e in sqls(client, "INSERT INTO users"))
+
+
+def test_app_key_of_a_member_who_left_is_refused(client):
+    # Avant le 11/12/2026, la clé d'un membre retiré de l'espace gardait la lecture (rôle viewer).
+    STATE["key_author_left"] = True
+    r = client.get("/api/v1/org/members", headers=OWNER)
+    assert r.status_code == 403 and r.json()["error"] == "revoked_api_key"
+
+
+def test_member_update_guards(client):
+    assert client.put("/api/v1/org/members/5", headers=OWNER, json={}).status_code == 400
+    assert client.put("/api/v1/org/members/5", headers=OWNER, json={"bidule": 1}).status_code == 400
+    assert client.put("/api/v1/org/members/5", headers=MEMBER, json={"role": "viewer"}).status_code == 403
+    r = client.put("/api/v1/org/members/5", headers=OWNER, json={"password": "motdepasse"})
+    assert r.status_code == 403 and r.json()["error"] == "session_required"
+    assert client.put("/api/v1/org/members/6", headers=OWNER, json={"role": "viewer"}).status_code == 404
+    STATE["target"] = {"role": "member", "email": "bob@example.org", "name": "Bob", "sub": "oidc|bob", "autres": 0}
+    r = client.put("/api/v1/org/members/5", headers=OWNER, json={"name": "Robert"})
+    assert r.status_code == 400 and r.json()["error"] == "identity_from_provider"
+    STATE["target"] = {"role": "member", "email": "bob@example.org", "name": None, "sub": "invite:bob@example.org",
+                       "autres": 0}
+    r = client.put("/api/v1/org/members/5", headers=OWNER, json={"email": "autre@example.org"})
+    assert r.status_code == 400 and r.json()["error"] == "invite_name_only"
+    r = client.put("/api/v1/org/members/5", headers=OWNER, json={"role": "viewer"})
+    assert r.status_code == 200 and sqls(client, "UPDATE memberships SET role")
+    assert sqls(client, "pg_advisory_xact_lock")
+    assert audited(client, "update", "member")
+
+
+def test_member_removal_revokes_app_keys_and_drops_the_invitation(client):
+    STATE["target"] = {"role": "viewer", "email": "eve@example.org", "name": None, "sub": "invite:eve@example.org",
+                       "autres": 0}
+    assert client.delete("/api/v1/org/members/5", headers=OWNER).status_code == 200
+    revoke = sqls(client, "UPDATE api_keys SET revoked_at = now() WHERE created_by")
+    assert revoke and revoke[0][2] == (5, 1, True)
+    assert sqls(client, "DELETE FROM users u WHERE u.id = %s")
+    assert audited(client, "delete", "member")
+    STATE["target"] = {"role": "member", "email": "bob@example.org", "name": "Bob", "sub": "oidc|bob", "autres": 0}
+    client.db.log.clear()
+    assert client.delete("/api/v1/org/members/5", headers=OWNER).status_code == 200
+    assert sqls(client, "UPDATE api_keys SET revoked_at")[0][2] == (5, 1, False)
+    assert not sqls(client, "DELETE FROM users")     # compte SSO : il appartient à la personne
 
 
 def test_settings_writes_are_audited(client):

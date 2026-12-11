@@ -78,6 +78,7 @@ Um dieses Zertifikat zu erneuern, ohne die Agents anzufassen, behalten Sie dense
 | `HYPHA_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM`, `_SECURITY` | Versand von Alarmen per E-Mail |
 | `HYPHA_OIDC_ISSUER`, `_CLIENT_ID`, `_CLIENT_SECRET` | Anmeldung über OpenID Connect zusätzlich zu lokalen Konten; nur eingeladene Konten kommen hinein |
 | `HYPHA_VAPID_PRIVATE_KEY`, `HYPHA_VAPID_SUBJECT` | Push-Benachrichtigungen auf Smartphones und Computer: Schlüssel, der mit `docker compose exec api python -m hypha vapid-key` erzeugt wird (siehe [Mobile App](/de/docs/mobile-app/)); leer, ist der Kanal aus |
+| `HYPHA_PUSH_RELAY` | Benachrichtigungen der HYPHA-Apps für iPhone und Android: `https://hypha.s33d.fr` leitet sie über das Relay von S33D, das ein Geräteticket und eine Ende-zu-Ende-verschlüsselte Benachrichtigung erhält, die es nicht lesen kann; leer (Standard) sind diese Benachrichtigungen aus, Anmeldung und Ansicht in den Apps funktionieren trotzdem |
 | `HYPHA_LLM_URL`, `HYPHA_LLM_MODEL` | Ihr Modellserver im Stil von Ollama, vom Container `api` aus erreichbar, und der Modellname darauf, für Störungserklärungen und Postmortems; leer, ist die Funktion aus |
 | `HYPHA_LLM_TIMEOUT_S` | maximale Wartezeit auf eine Modellantwort, in Sekunden (standardmäßig 90); ohne GPU braucht ein kleines Modell mehrere Minuten, um den Kontext einer Störung zu lesen: 600 (höchstens 900 hinter dem nginx des Kits) |
 | `HYPHA_ALLOW_PRIVATE_TARGETS` | Synthetic-Tests und Webhooks zu internen Adressen erlauben |

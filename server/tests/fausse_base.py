@@ -40,6 +40,10 @@ class Cur:
     async def execute(self, sql, params=None):
         return self
 
+    async def executemany(self, sql, params_seq):
+        self.log.append((sql, list(params_seq)))
+        return self
+
     async def __aenter__(self):
         return self
 
