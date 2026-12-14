@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'Pre preinštalovaného agenta, ktorý stratil priečinok stavu: vymaže odtlačok jeho vlastného tajomstva.',
   'fleet.identity.reset_text': 'Odtlačok vlastného tajomstva tohto agenta je vymazaný. Pri ďalšom kontakte dostane nové; dovtedy sa prijíma každá požiadavka nesúca jeho identifikátor. Robte to len pri preinštalovanom agentovi alebo agentovi, ktorého identitu prevzal niekto iný.',
   'fleet.identity.reset_done': 'Identita bola obnovená: nové tajomstvo pri ďalšom kontakte agenta',
+  'host.remove': "Odstrániť hostiteľa",
+  'host.remove_title': "Odstrániť {host}?",
+  'host.remove_text': "Hostiteľ zmizne zo zoznamu spolu so zdrojmi a zariadeniami, ktoré hlásil, a jeho upozornenia „Hostiteľ bez správ“ sa uzavrú. Jeho metriky a záznamy zostanú do konca doby uchovávania. Ak jeho agent znova začne posielať údaje, vráti sa ako nový hostiteľ.",
+  'host.remove_go': "Odstrániť",
+  'host.removed': "Hostiteľ odstránený: {host}",
+  'host.remove_active': "Ešte aktívny počas poslednej hodiny: {list}. Zastavte agenta a skúste to znova o hodinu.",
 };

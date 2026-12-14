@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'För en ominstallerad agent som har förlorat sin tillståndsmapp: raderar fingeravtrycket av dess egen hemlighet.',
   'fleet.identity.reset_text': 'Fingeravtrycket av den här agentens egen hemlighet raderas. Den får en ny vid sin nästa kontakt; till dess godtas varje förfrågan som bär dess identifierare. Gör det bara för en ominstallerad agent, eller en vars identitet har tagits av någon annan.',
   'fleet.identity.reset_done': 'Identiteten har återställts: ny hemlighet vid agentens nästa kontakt',
+  'host.remove': "Ta bort värd",
+  'host.remove_title': "Ta bort {host}?",
+  'host.remove_text': "Värden försvinner ur listan, tillsammans med de resurser och enheter den rapporterade, och dess larm ”Värd utan meddelanden” stängs. Dess mätvärden och loggar finns kvar till slutet av lagringstiden. Om agenten börjar skicka data igen kommer den tillbaka som en ny värd.",
+  'host.remove_go': "Ta bort",
+  'host.removed': "Värd borttagen: {host}",
+  'host.remove_active': "Fortfarande aktiv under den senaste timmen: {list}. Stoppa agenten och försök igen en timme senare.",
 };

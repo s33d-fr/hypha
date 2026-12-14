@@ -15,6 +15,7 @@ import { platformLabel } from './infra.js';
 import { explainButton, idValue } from '../components/explain.js';
 import { downtimeButton, downtimeBanner, coversHost } from './ops-shared.js';
 import { inventoryTab } from './inventory.js';
+import { removeHostButton } from './host-remove.js';
 
 const TABS = ['processes', 'connections', 'containers', 'checks', 'inventory', 'logs', 'meta'];
 
@@ -66,7 +67,8 @@ export async function render(root, ctx) {
     explainButton(ctx.me, { kind: 'host', host_id: idValue(host.id !== undefined ? host.id : id) }, { subject: name }),
     downtimeButton(ctx, { name: t('dt.host_name', { host: name }), subject: t('dt.host_subject', { host: name }), scope: { tags: { host: name } } }),
     h('a', { class: 'btn sm', href: href('/logs', { q: 'host:' + qv(name) }) }, icon('logs', 13), t('host.open_logs')),
-    h('a', { class: 'btn sm', href: href('/metrics', { e: JSON.stringify([{ agg: 'avg', metric: 'system.cpu.usage', filters: ['host:' + name], by: [] }]) }) }, icon('metrics', 13), t('host.open_metrics'))));
+    h('a', { class: 'btn sm', href: href('/metrics', { e: JSON.stringify([{ agg: 'avg', metric: 'system.cpu.usage', filters: ['host:' + name], by: [] }]) }) }, icon('metrics', 13), t('host.open_metrics')),
+    removeHostButton(ctx, host, name)));
 
   // Maintenance active qui couvre l'hôte (§ 16) : bandeau au-dessus de la synthèse.
   root.appendChild(downtimeBanner(ctx, (d) => coversHost(d, name, host.tags)));

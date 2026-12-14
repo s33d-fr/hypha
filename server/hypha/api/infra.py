@@ -3,10 +3,11 @@ import json
 
 from fastapi import APIRouter, Depends, Query, Request
 
-from .. import agent_i18n, catalogue_i18n
-from ..auth.principal import Principal, viewer
+from .. import agent_i18n, audit, catalogue_i18n
+from ..auth.principal import Principal, admin_session, viewer
 from ..db import fetch_all, fetch_one
-from ..errors import bad_request, not_found
+from ..errors import ApiError, bad_request, not_found
+from ..ingest import identity
 from ..runtime import rt
 from ..util import like_escape
 from .common import ok, parse_tag_filter, time_range
@@ -131,6 +132,84 @@ async def get_host(host_id: int, request: Request, p: Principal = Depends(viewer
             """, (p.org_id, twin["id"]))
             await agent_i18n.translate(conn, p.org_id, lang, twin["checks"])
     return ok(host)
+
+
+# Suppression d'un hôte : un hôte éteint pour de bon reste dans la liste et dans « Hôte sans
+# nouvelles » tant qu'un administrateur ne le retire pas. Il faut une heure de silence de l'hôte,
+# de ses ressources et de ses séries : un agent ou une source OTLP encore vivants le recréeraient
+# aussitôt, et un cache d'ingestion garderait son identifiant. Les points de mesure et les journaux
+# restent jusqu'à leur rétention ; l'audit consigne le geste.
+REMOVE_SILENCE_S = 3600
+
+REMOVE_HOST_SQL = """
+    SELECT id, hostname, kind, agent_id, tags, last_seen,
+           last_seen > now() - make_interval(secs => %s) AS recent
+      FROM hosts WHERE org_id = %s AND (id = %s OR via_host_id = %s)
+     ORDER BY (id = %s) DESC, id
+       FOR UPDATE
+"""
+SERIES_RECENT_SQL = """
+    SELECT 1 FROM metric_series
+     WHERE org_id = %s AND host_id = ANY(%s) AND last_seen > now() - make_interval(secs => %s) LIMIT 1
+"""
+# Les actions à distance partent en cascade avec l'hôte : leur historique (qui a proposé, approuvé,
+# avec quel résultat) est recopié dans la ligne d'audit de la suppression.
+ACTIONS_OF_SQL = """
+    SELECT id, host_id, kind, params, reason, status, proposed_by, proposed_by_ai, approved_by, approved_at,
+           finished_at, exit_code, left(output, 500) AS output, created_at
+      FROM agent_actions WHERE org_id = %s AND host_id = ANY(%s) ORDER BY id
+"""
+
+
+@router.delete("/hosts/{host_id}")
+async def remove_host(host_id: int, request: Request, p: Principal = Depends(admin_session)):
+    """Retire un hôte muet, et les ressources et équipements qu'il remontait. Un agent qui reparle
+    plus tard revient comme un hôte neuf : sa ligne `agents` part avec l'hôte, donc son secret propre
+    aussi (fenêtre de premier usage rouverte, comme « Réinitialiser l'identité ») ; d'où la session
+    interactive d'un administrateur, jamais une clé."""
+    async with rt().db.writer() as conn:
+        rows = await fetch_all(conn, REMOVE_HOST_SQL, (REMOVE_SILENCE_S, p.org_id, host_id, host_id, host_id))
+        if not rows or rows[0]["id"] != host_id:
+            raise not_found("hôte introuvable")
+        host, children = rows[0], rows[1:]
+        ids = [r["id"] for r in rows]
+        active = [r["hostname"] for r in rows if r["recent"]]
+        if not active and await fetch_one(conn, SERIES_RECENT_SQL, (p.org_id, ids, REMOVE_SILENCE_S)):
+            active = [host["hostname"]]
+        if active:
+            raise ApiError(409, "host_active", "hôte actif dans l'heure : " + ", ".join(active),
+                           active=active)
+        actions = await fetch_all(conn, ACTIONS_OF_SQL, (p.org_id, ids))
+        await conn.execute("DELETE FROM hosts WHERE org_id = %s AND id = ANY(%s)", (p.org_id, ids))
+        # Alertes « Hôte sans nouvelles » de ces noms, si plus aucun hôte ne les porte (un agent
+        # réinstallé laisse deux lignes pour un même nom) : le moniteur les oublierait au passage
+        # suivant sans données, ou les laisserait en NODATA selon son réglage.
+        names = sorted({r["hostname"] for r in rows if r["hostname"]})
+        kept = {r["hostname"] for r in await fetch_all(
+            conn, "SELECT DISTINCT hostname FROM hosts WHERE org_id = %s AND hostname = ANY(%s)", (p.org_id, names))}
+        groups = [f"host:{n}" for n in names if n not in kept]
+        if groups:
+            await conn.execute("""
+                DELETE FROM monitor_states s USING monitors m
+                 WHERE m.id = s.monitor_id AND m.org_id = %s AND m.type = 'host' AND s.group_key = ANY(%s)
+            """, (p.org_id, groups))
+        summary = f"hôte {host['hostname']} supprimé"
+        if children:
+            summary += f", avec {len(children)} ressource(s) : " + ", ".join(r["hostname"] for r in children)
+        if actions:
+            summary += f" ; {len(actions)} action(s) à distance recopiée(s) ici"
+        await audit.record(conn, org_id=p.org_id, principal=p, action="delete", object_type="host",
+                           object_id=host_id, summary=summary,
+                           before={"hotes": [{"id": r["id"], "hostname": r["hostname"], "kind": r["kind"],
+                                              "agent_id": r["agent_id"], "tags": r["tags"],
+                                              "last_seen": r["last_seen"]} for r in rows],
+                                   "actions": actions},
+                           request=request)
+    for r in rows:
+        if r["agent_id"]:
+            rt().hosts.pop((p.org_id, str(r["agent_id"])))
+            identity.forget(str(r["agent_id"]))
+    return ok({"removed": [{"id": r["id"], "hostname": r["hostname"]} for r in rows]})
 
 
 PROCESS_FIELDS = """p.host_id, h.hostname, p.ts, p.pid, p.ppid, p.name, p.username AS "user", p.cmdline,

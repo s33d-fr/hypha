@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'Za ponovno instaliranog agenta koji je izgubio mapu stanja: briše otisak njegove vlastite tajne.',
   'fleet.identity.reset_text': 'Otisak vlastite tajne ovog agenta je izbrisan. Novu će dobiti pri sljedećem kontaktu; do tada se prihvaća svaki zahtjev koji nosi njegov identifikator. Učinite to samo za ponovno instaliranog agenta ili agenta čiji je identitet preuzeo netko drugi.',
   'fleet.identity.reset_done': 'Identitet poništen: nova tajna pri sljedećem kontaktu agenta',
+  'host.remove': "Izbriši host",
+  'host.remove_title': "Izbrisati {host}?",
+  'host.remove_text': "Host nestaje s popisa zajedno s resursima i uređajima koje je prijavljivao, a njegova upozorenja „Host bez novosti” se zatvaraju. Njegove metrike i zapisnici ostaju do isteka razdoblja čuvanja. Ako njegov agent ponovno počne slati podatke, vraća se kao novi host.",
+  'host.remove_go': "Izbriši",
+  'host.removed': "Host izbrisan: {host}",
+  'host.remove_active': "Još aktivan u posljednjih sat vremena: {list}. Zaustavite agenta, a zatim pokušajte ponovno za sat vremena.",
 };

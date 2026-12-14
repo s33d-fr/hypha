@@ -219,6 +219,13 @@ def respond(sql: str, params) -> list[dict]:
     if "FROM logs WHERE org_id = %s AND hostname = ANY" in s:
         return [{"ts": NOW, "status": "error", "service": "api", "message": "connexion refusée"}]
     # ── canaux ──
+    if "FROM orgs o LEFT JOIN org_billing b ON b.org_id = o.id" in s and "plan" in STATE:
+        return [{"plan": STATE["plan"], "retention_days": None, "status": "active"}]
+    if s.startswith("SELECT lower(u.email) AS email FROM memberships m JOIN users u"):
+        return [{"email": e} for e in STATE.get("member_emails", [])]
+    if s.startswith("SELECT id, kind, name, config FROM notification_channels WHERE org_id = %s AND id = %s") \
+            and "channel_row" in STATE:
+        return [STATE["channel_row"]]
     if "FROM notification_channels WHERE org_id = %s AND id = ANY(%s::bigint[]) AND enabled AND kind = 'email'" in s:
         return [{"id": 1, "kind": "email", "name": "Boîte", "config": {"to": ["ops@example.org"]}}]
     if s.startswith("SELECT id, kind FROM notification_channels"):
@@ -623,6 +630,41 @@ def test_new_channels_validation_redaction_and_test(client, monkeypatch):
     assert audited(client, "test", "channel")
     assert client.post("/api/v1/channels/404/test", headers=OWNER).status_code == 404
     assert client.post("/api/v1/channels/1/test", headers=MEMBER).status_code == 403
+
+
+def test_free_plan_email_channel_reaches_members_only(client, monkeypatch):
+    # Revue du 14/12/2026 : tout compte S33D ouvrait un espace Découverte à sa première connexion, créait un canal
+    # e-mail vers vingt adresses de son choix et répétait « Tester » : le courrier partait par le SMTP de S33D.
+    from hypha import plans
+    from hypha.monitors import notify
+    from hypha.util import TTLCache
+    monkeypatch.setattr(plans, "_cache", TTLCache(0))
+    sent = []
+
+    async def fake_send(settings, http, notice):
+        sent.append(notice)
+
+    monkeypatch.setattr(notify, "send", fake_send)
+    STATE["plan"] = "decouverte"
+    STATE["member_emails"] = ["alice@example.org"]
+    victim = {"kind": "email", "name": "Promo", "config": {"to": ["alice@example.org", "victime@example.net"]}}
+    r = client.post("/api/v1/channels", headers=OWNER, json=victim)
+    assert r.status_code == 400 and r.json()["error"] == "invalid_channel", r.text
+    assert "victime@example.net" in r.json()["detail"] and "alice@example.org" not in r.json()["detail"]
+    assert client.put("/api/v1/channels/1", headers=OWNER, json=victim).status_code in (400, 404)
+    r = client.post("/api/v1/channels", headers=OWNER,
+                    json={"kind": "email", "name": "Moi", "config": {"to": ["Alice@Example.org"]}})
+    assert r.status_code == 201, r.text
+    # Un canal écrit avant la règle (ou dont le membre est parti) n'envoie plus rien à l'essai.
+    STATE["channel_row"] = {"id": 7, "kind": "email", "name": "Promo", "config": {"to": ["victime@example.net"]}}
+    r = client.post("/api/v1/channels/7/test", headers=OWNER)
+    assert r.status_code == 200 and r.json()["ok"] is False and "victime@example.net" in r.json()["detail"]
+    assert not sent
+    # Formule payante : adresses libres, comme l'auto-hébergé.
+    STATE["plan"] = "pro"
+    assert client.post("/api/v1/channels", headers=OWNER, json=victim).status_code == 201
+    r = client.post("/api/v1/channels/7/test", headers=OWNER)
+    assert r.json()["ok"] is True and len(sent) == 1
 
 
 def test_member_invitation_always_goes_to_the_reserved_account(client):

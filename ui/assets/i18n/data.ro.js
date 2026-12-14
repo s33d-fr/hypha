@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'Pentru un agent reinstalat care și-a pierdut dosarul de stare: șterge amprenta secretului său propriu.',
   'fleet.identity.reset_text': 'Amprenta secretului propriu al acestui agent este ștearsă. Va primi unul nou la următorul contact; până atunci, orice cerere care poartă identificatorul lui este acceptată. De făcut doar pentru un agent reinstalat sau a cărui identitate a fost luată de altcineva.',
   'fleet.identity.reset_done': 'Identitate resetată: secret nou la următorul contact al agentului',
+  'host.remove': "Șterge gazda",
+  'host.remove_title': "Ștergeți {host}?",
+  'host.remove_text': "Gazda iese din listă, împreună cu resursele și echipamentele pe care le raporta, iar alertele sale „Gazdă fără știri” se închid. Metricile și jurnalele sale rămân până la sfârșitul perioadei de păstrare. Dacă agentul său trimite din nou date, revine ca gazdă nouă.",
+  'host.remove_go': "Șterge",
+  'host.removed': "Gazdă ștearsă: {host}",
+  'host.remove_active': "Încă activă în ultima oră: {list}. Opriți agentul, apoi reîncercați peste o oră.",
 };

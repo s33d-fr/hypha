@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, Body, Depends, Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from .. import audit
+from .. import audit, plans
 from ..auth import accounts
 from ..auth.passwords import hash_password
 from ..auth.principal import Principal, admin, viewer
@@ -231,6 +231,37 @@ async def _check_push_members(conn, org_id: int, kind: str, config: dict) -> Non
         raise bad_request(f"config.users : pas membres de l'espace : {', '.join(map(str, missing))}", "invalid_channel")
 
 
+async def _email_outside_members(conn, org_id: int, kind: str, config: dict) -> list[str]:
+    """Adresses d'un canal e-mail qui ne sont pas celles d'un membre de l'espace, en SaaS et en formule
+    Découverte seulement (vide sinon).
+
+    Sans cette règle, tout compte S33D ouvrait un espace à sa première connexion, créait un canal vers vingt
+    adresses de son choix et répétait « Tester » : le courrier partait par le SMTP de S33D, sous notre nom,
+    portant un nom de canal qu'il écrivait. Une formule payante garde les adresses libres (client identifié
+    par son paiement) ; l'auto-hébergé envoie par son propre SMTP. Un compte réservé par invitation
+    (`invite:`) n'est pas un membre tant qu'il ne s'est pas connecté avec une adresse vérifiée."""
+    if kind != "email" or not rt().settings.saas:
+        return []
+    if not (await plans.get_plan(org_id, conn)).limited:
+        return []
+    rows = await fetch_all(conn, "SELECT lower(u.email) AS email FROM memberships m JOIN users u ON u.id = m.user_id "
+                                 "WHERE m.org_id = %s AND u.email IS NOT NULL AND u.sub NOT LIKE 'invite:%%'",
+                           (org_id,))
+    known = {r["email"] for r in rows}
+    return sorted({a for a in (config.get("to") or []) if a.lower() not in known})
+
+
+def _members_only_detail(outside: list[str]) -> str:
+    return ("config.to : en formule Découverte, un canal e-mail ne s'adresse qu'aux membres de l'espace "
+            f"(invitation acceptée) : {', '.join(outside)}")
+
+
+async def _check_email_members(conn, org_id: int, kind: str, config: dict) -> None:
+    outside = await _email_outside_members(conn, org_id, kind, config)
+    if outside:
+        raise bad_request(_members_only_detail(outside), "invalid_channel")
+
+
 @router.post("/channels")
 async def create_channel(body: ChannelIn, request: Request, p: Principal = Depends(admin)):
     try:
@@ -239,6 +270,7 @@ async def create_channel(body: ChannelIn, request: Request, p: Principal = Depen
         raise bad_request(str(e), "invalid_channel")
     async with rt().db.writer() as conn:
         await _check_push_members(conn, p.org_id, body.kind, config)
+        await _check_email_members(conn, p.org_id, body.kind, config)
         row = await fetch_one(conn, f"""
             INSERT INTO notification_channels (org_id, kind, name, config, enabled)
             VALUES (%s, %s, %s, %s::jsonb, %s) RETURNING {CHANNEL_FIELDS}
@@ -266,6 +298,7 @@ async def _update_channel(channel_id: int, data: dict, p: Principal, request: Re
         except ValueError as e:
             raise bad_request(str(e), "invalid_channel")
         await _check_push_members(conn, p.org_id, kind, config)
+        await _check_email_members(conn, p.org_id, kind, config)
         row = await fetch_one(conn, f"""
             UPDATE notification_channels SET kind = %s, name = %s, config = %s::jsonb, enabled = %s
              WHERE org_id = %s AND id = %s RETURNING {CHANNEL_FIELDS}
@@ -326,6 +359,8 @@ async def test_channel(channel_id: int, request: Request, p: Principal = Depends
         if channel is None:
             raise not_found("canal introuvable")
         org = await fetch_one(conn, "SELECT settings FROM orgs WHERE id = %s", (p.org_id,))
+        # Relu à l'essai : un canal écrit avant la règle, ou dont un membre est parti depuis.
+        outside = await _email_outside_members(conn, p.org_id, channel["kind"], channel.get("config") or {})
     allow = settings.allow_private_targets or bool(((org or {}).get("settings") or {}).get("allow_private_targets"))
     who = p.email or (f"clé:{p.app_key_id}" if p.app_key_id else "")
     notice = notify.Notice(channel, {"id": 0, "name": "Essai de canal", "type": "test"}, "*", "OK", None, None,
@@ -333,6 +368,8 @@ async def test_channel(channel_id: int, request: Request, p: Principal = Depends
                            f"« {channel['name']} » fonctionne.", settings.public_url, allow_private=allow, kind="test",
                            dedup_key=f"test:{channel_id}")
     try:
+        if outside:
+            raise TargetRefused(_members_only_detail(outside))
         async with notify.make_client() as client:
             detail = await notify.send(settings, client, notice)
         result = {"ok": True, "detail": detail or "message d'essai envoyé"}

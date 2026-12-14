@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': "用于重新安装且丢失状态目录的代理：清除其自身密钥的指纹。",
   'fleet.identity.reset_text': "此代理自身密钥的指纹将被清除。它会在下次联系时收到新的密钥；在此之前，任何带有其标识符的请求都会被接受。仅对重新安装的代理，或身份被他人占用的代理执行此操作。",
   'fleet.identity.reset_done': "身份已重置：代理下次联系时获得新密钥",
+  'host.remove': "删除主机",
+  'host.remove_title': "删除 {host}？",
+  'host.remove_text': "该主机将连同其上报的资源和设备一起从列表中移除，其“无心跳主机”告警随之关闭。其指标和日志保留至保留期结束。如果其代理再次发送数据，它将作为新主机重新出现。",
+  'host.remove_go': "删除",
+  'host.removed': "已删除主机：{host}",
+  'host.remove_active': "最近一小时内仍有活动：{list}。请先停止代理，一小时后再试。",
 };

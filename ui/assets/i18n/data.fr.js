@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': "Pour un agent réinstallé qui a perdu son dossier d’état : efface l’empreinte de son secret propre.",
   'fleet.identity.reset_text': "L’empreinte du secret propre de cet agent est effacée. Il en recevra un nouveau à son prochain contact ; d’ici là, toute requête qui porte son identifiant est acceptée. À faire seulement pour un agent réinstallé, ou dont l’identité a été prise par un autre.",
   'fleet.identity.reset_done': "Identité réinitialisée : nouveau secret au prochain contact de l’agent",
+  'host.remove': "Supprimer l’hôte",
+  'host.remove_title': "Supprimer {host} ?",
+  'host.remove_text': "L’hôte quitte la liste, avec les ressources et les équipements qu’il remontait, et ses alertes « Hôte sans nouvelles » se referment. Ses mesures et ses journaux restent jusqu’au terme de leur conservation. Si son agent se remet à émettre, il revient comme un hôte neuf.",
+  'host.remove_go': "Supprimer",
+  'host.removed': "Hôte supprimé : {host}",
+  'host.remove_active': "Encore actif dans l’heure : {list}. Arrêtez l’agent, puis réessayez une heure plus tard.",
 };

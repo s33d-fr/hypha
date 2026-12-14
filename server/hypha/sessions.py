@@ -52,6 +52,37 @@ def is_bot(user_agent: str | None) -> bool:
     return not user_agent or user_agent == "-" or bool(_BOT.search(user_agent))
 
 
+# Fichier statique : ce qu'un vrai navigateur charge avec chaque page, et qu'un aspirateur ne demande pas.
+_ASSET = re.compile(r"\.(?:js|mjs|css|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|map|mp3|ogg|m4a|wav|opus|"
+                    r"mp4|webm|glb|gltf|wasm)$|^/(?:_next|assets|static)/", re.I)
+
+
+def is_asset(path: str | None) -> bool:
+    return bool(path) and bool(_ASSET.search(str(path).split("?", 1)[0]))
+
+
+def browser_agent(user_agent: str | None) -> bool:
+    """Agent d'un navigateur de bureau ou de mobile. Les vues web des applications (Android « ; wv) »,
+    iOS sans « Safari/ ») chargent leurs fichiers en local : elles ne se jugent pas sur les statiques."""
+    ua = user_agent or ""
+    if not ua.startswith("Mozilla/") or "; wv)" in ua:
+        return False
+    if ("iPhone" in ua or "iPad" in ua or "iPod" in ua) and "Safari/" not in ua:
+        return False
+    return True
+
+
+def traceless_candidate(s: "Sess") -> bool:
+    """Visiteur que la règle des statiques peut classer robot : ni RUM ni cookie, agent de navigateur."""
+    return s.kind == "visitor" and not s.cookie_fp and not s.bot and browser_agent(s.user_agent)
+
+
+def batch_is_bot(s: "Sess") -> bool:
+    """Robot vu du lot seul : agent de robot, ou visiteur sans trace venu au moins deux fois sans un
+    seul fichier statique. La base refait le second calcul avec les compteurs cumulés."""
+    return s.bot or (traceless_candidate(s) and s.assets == 0 and s.requests >= 2)
+
+
 def parse_user_agent(ua: str | None) -> tuple[str | None, str | None, str | None]:
     """(navigateur, système, appareil) lus dans un agent utilisateur ; None quand on ne sait pas."""
     if not ua:
@@ -157,6 +188,7 @@ class Sess:
     errors: int = 0
     requests: int = 0
     http_errors: int = 0
+    assets: int = 0
     last_url: str | None = None
     targets: dict = field(default_factory=dict)   # (app, proxy, backend, server) → [first, last, req, err]
 
@@ -199,7 +231,7 @@ class Batch:
             return
         d.seen(s.first)
         d.seen(s.last)
-        for name in ("views", "actions", "errors", "requests", "http_errors"):
+        for name in ("views", "actions", "errors", "requests", "http_errors", "assets"):
             setattr(d, name, getattr(d, name) + getattr(s, name))
         for name in ("app", "platform", "user_id", "client_ip", "country", "user_agent", "cookie_fp", "last_url"):
             if getattr(d, name) is None:
@@ -272,7 +304,9 @@ def add_access(batch: Batch, attrs: dict, ts: int, hostname: str | None, secret:
     path = _get(attrs, "http.url_path")
     if path:
         s.last_url = str(path)[:500]
-    tkey = (str(host or "")[:200], str(hostname or "")[:120], str(_get(attrs, "haproxy.backend") or "")[:120],
+        if is_asset(path):
+            s.assets += 1
+    tkey =(str(host or "")[:200], str(hostname or "")[:120], str(_get(attrs, "haproxy.backend") or "")[:120],
             str(_get(attrs, "haproxy.server") or "")[:120])
     t = s.targets.get(tkey)
     if t is None:
@@ -324,8 +358,8 @@ UPSERT_SESSION = """
 INSERT INTO hypha.user_sessions AS u
   (org_id, session_key, kind, first_seen, last_seen, rum_app_id, app, platform, user_id, client_ip,
    country, user_agent, browser, os, device, is_bot, cookie_fp, views, actions, errors, requests,
-   http_errors, last_url)
-VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+   http_errors, last_url, agent_bot, assets, assets_connus)
+VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, true)
 ON CONFLICT (org_id, session_key) DO UPDATE SET
   first_seen = least(u.first_seen, excluded.first_seen),
   last_seen = greatest(u.last_seen, excluded.last_seen),
@@ -345,7 +379,14 @@ ON CONFLICT (org_id, session_key) DO UPDATE SET
        ELSE coalesce(u.os, excluded.os) END,
   device = CASE WHEN excluded.rum_app_id IS NOT NULL THEN coalesce(excluded.device, u.device)
        ELSE coalesce(u.device, excluded.device) END,
-  is_bot = u.is_bot AND excluded.is_bot,
+  agent_bot = coalesce(u.agent_bot, u.is_bot) AND excluded.agent_bot,
+  assets = u.assets + excluded.assets,
+  -- dernier paramètre : visiteur sans trace possible (traceless_candidate) ; règle des statiques sur les cumuls,
+  -- requêtes comptées depuis le début du compte des statiques (requests_avant : passé d'une ligne plus ancienne)
+  is_bot = (coalesce(u.agent_bot, u.is_bot) AND excluded.agent_bot)
+        OR (%s AND u.kind = 'visitor' AND excluded.kind = 'visitor'
+            AND u.cookie_fp IS NULL AND excluded.cookie_fp IS NULL AND u.assets + excluded.assets = 0
+            AND u.requests + excluded.requests - u.requests_avant >= 2),
   cookie_fp = coalesce(excluded.cookie_fp, u.cookie_fp),
   views = u.views + excluded.views,
   actions = u.actions + excluded.actions,
@@ -368,6 +409,22 @@ ON CONFLICT (org_id, session_key, app, proxy, backend, server) DO UPDATE SET
   is_bot = excluded.is_bot
 """
 
+# Cibles d'une session alignées sur son is_bot final (la règle des statiques se décide sur les cumuls de
+# la base) ; verrous pris dans l'ordre de la clé, comme l'écriture des cibles.
+SYNC_TARGETS = """
+WITH c AS (
+  SELECT t.org_id, t.session_key, t.app, t.proxy, t.backend, t.server, u.is_bot
+    FROM hypha.user_session_targets t
+    JOIN hypha.user_sessions u ON u.org_id = t.org_id AND u.session_key = t.session_key
+   WHERE u.org_id = %s AND u.session_key = ANY(%s) AND t.is_bot IS DISTINCT FROM u.is_bot
+   ORDER BY t.session_key, t.app, t.proxy, t.backend, t.server
+   FOR UPDATE OF t)
+UPDATE hypha.user_session_targets t SET is_bot = c.is_bot
+  FROM c
+ WHERE t.org_id = c.org_id AND t.session_key = c.session_key AND t.app = c.app AND t.proxy = c.proxy
+   AND t.backend = c.backend AND t.server = c.server
+"""
+
 
 def _dt(ms: int) -> datetime:
     return ms_to_dt(ms)
@@ -378,23 +435,29 @@ async def write(conn, org_id: int, batch: Batch) -> int:
     prennent les verrous de ligne dans le même ordre, sans interblocage)."""
     if not batch:
         return 0
-    rows, trows = [], []
+    rows, trows, candidates = [], [], []
     for key in sorted(batch.by_key):
         s = batch.by_key[key]
         browser, os_, device = parse_user_agent(s.user_agent)
         if s.platform in ("ios", "android"):
             os_ = "iOS" if s.platform == "ios" else "Android"
             device = device if device in ("mobile", "tablet") else "mobile"
+        cand = traceless_candidate(s)
+        bot = batch_is_bot(s)
+        if cand:
+            candidates.append(s.key)
         rows.append((org_id, s.key, s.kind, _dt(s.first), _dt(s.last), s.rum_app_id, s.app, s.platform, s.user_id,
-                     s.client_ip, s.country, s.user_agent, browser, os_, device, s.bot, s.cookie_fp, s.views,
-                     s.actions, s.errors, s.requests, s.http_errors, s.last_url))
+                     s.client_ip, s.country, s.user_agent, browser, os_, device, bot, s.cookie_fp, s.views,
+                     s.actions, s.errors, s.requests, s.http_errors, s.last_url, s.bot, s.assets, cand))
         for (app, proxy, backend, server) in sorted(s.targets):
             first, last, req, err = s.targets[(app, proxy, backend, server)]
-            trows.append((org_id, s.key, app, proxy, backend, server, _dt(first), _dt(last), req, err, s.bot))
+            trows.append((org_id, s.key, app, proxy, backend, server, _dt(first), _dt(last), req, err, bot))
     async with conn.cursor() as cur:
         await cur.executemany(UPSERT_SESSION, rows)
         if trows:
             await cur.executemany(UPSERT_TARGET, trows)
+        if candidates:
+            await cur.execute(SYNC_TARGETS, (org_id, candidates))
     return len(rows)
 
 
@@ -574,7 +637,7 @@ v AS (
   DELETE FROM hypha.user_sessions WHERE org_id = %(org)s AND last_seen >= %(since)s
      AND ((kind = 'visitor' AND session_key = ANY(%(keys)s) AND NOT EXISTS (SELECT 1 FROM twin))
           OR (kind = 'cookie' AND (session_key = ANY(%(keys)s) OR session_key IN (SELECT k FROM r))))
-  RETURNING session_key, first_seen, requests, http_errors, app, last_url, cookie_fp),
+  RETURNING session_key, first_seen, requests, http_errors, assets, app, last_url, cookie_fp),
 t AS (
   DELETE FROM hypha.user_session_targets WHERE org_id = %(org)s
      AND session_key IN (SELECT session_key FROM v)
@@ -591,6 +654,7 @@ UPDATE hypha.user_sessions u SET
   first_seen = least(u.first_seen, (SELECT min(first_seen) FROM v)),
   requests = u.requests + (SELECT coalesce(sum(requests), 0) FROM v),
   http_errors = u.http_errors + (SELECT coalesce(sum(http_errors), 0) FROM v),
+  assets = u.assets + (SELECT coalesce(sum(assets), 0) FROM v),
   app = coalesce(u.app, (SELECT app FROM v LIMIT 1)),
   last_url = coalesce(u.last_url, (SELECT last_url FROM v LIMIT 1)),
   cookie_fp = coalesce(u.cookie_fp, (SELECT cookie_fp FROM v WHERE cookie_fp IS NOT NULL LIMIT 1))

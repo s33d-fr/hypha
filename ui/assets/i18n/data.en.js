@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': "For a reinstalled agent that lost its state folder: erases the fingerprint of its own secret.",
   'fleet.identity.reset_text': "The fingerprint of this agent’s own secret is erased. It will receive a new one at its next contact; until then, any request carrying its identifier is accepted. Only do this for a reinstalled agent, or one whose identity was taken by someone else.",
   'fleet.identity.reset_done': "Identity reset: new secret at the agent’s next contact",
+  'host.remove': "Remove host",
+  'host.remove_title': "Remove {host}?",
+  'host.remove_text': "The host leaves the list, along with the resources and devices it reported, and its “Host without news” alerts close. Its metrics and logs stay until the end of their retention. If its agent sends data again, it comes back as a new host.",
+  'host.remove_go': "Remove",
+  'host.removed': "Host removed: {host}",
+  'host.remove_active': "Still active in the last hour: {list}. Stop the agent, then try again an hour later.",
 };

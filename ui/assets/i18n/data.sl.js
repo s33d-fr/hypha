@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'Za znova nameščenega agenta, ki je izgubil mapo stanja: izbriše prstni odtis njegove skrivnosti.',
   'fleet.identity.reset_text': 'Prstni odtis lastne skrivnosti tega agenta je izbrisan. Ob naslednjem stiku bo prejel novo; do takrat se sprejme vsaka zahteva z njegovim identifikatorjem. Storite to samo za znova nameščenega agenta ali agenta, katerega identiteto je prevzel drug.',
   'fleet.identity.reset_done': 'Identiteta ponastavljena: nova skrivnost ob naslednjem stiku agenta',
+  'host.remove': "Izbriši gostitelja",
+  'host.remove_title': "Želite izbrisati {host}?",
+  'host.remove_text': "Gostitelj izgine s seznama skupaj z viri in napravami, ki jih je sporočal, njegova opozorila »Gostitelj brez novic« pa se zaprejo. Njegove meritve in dnevniki ostanejo do konca obdobja hrambe. Če njegov agent znova pošlje podatke, se vrne kot nov gostitelj.",
+  'host.remove_go': "Izbriši",
+  'host.removed': "Gostitelj izbrisan: {host}",
+  'host.remove_active': "Še aktiven v zadnji uri: {list}. Ustavite agenta in poskusite znova čez eno uro.",
 };

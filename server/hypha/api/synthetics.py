@@ -9,8 +9,8 @@ from ..runtime import rt
 from ..synthetics import runner
 from ..synthetics.netguard import is_public
 from ..synthetics.probes import icmp_available
-from ..synthetics.validate import (keep_secret, literal_ip, location_host_ids, normalize_test, public_config,
-                                   step_hosts, target_host)
+from ..synthetics.validate import (MASK, keep_secret, literal_ip, location_host_ids, normalize_test,
+                                   public_config, step_hosts, target_host)
 from ..util import jdump, ms_to_dt
 from .common import done, ok, time_range
 
@@ -102,11 +102,32 @@ def _snapshot(row: dict) -> dict:
     return {k: row.get(k) for k in EDITABLE}
 
 
-def _public(row: dict) -> dict:
-    """Ligne rendue par l'API : config sans mot de passe en clair."""
-    if row and isinstance(row.get("config"), dict):
-        return {**row, "config": public_config(row.get("kind"), row["config"])}
-    return row
+def _masque_lecteur(part):
+    """En-têtes, variables et corps d'une requête masqués : un jeton d'API s'y range souvent."""
+    if not isinstance(part, dict):
+        return part
+    out = dict(part)
+    for key in ("headers", "variables"):
+        if isinstance(out.get(key), dict):
+            out[key] = {k: MASK for k in out[key]}
+    if out.get("body"):
+        out["body"] = MASK
+    return out
+
+
+def _public(row: dict, p: Principal | None = None) -> dict:
+    """Ligne rendue par l'API : config sans mot de passe en clair. Un lecteur (rôle sous membre)
+    ne lit pas non plus les en-têtes, variables et corps : il voit les résultats, pas les secrets."""
+    if not row:
+        return row
+    out = dict(row)
+    if isinstance(out.get("config"), dict):
+        out["config"] = public_config(out.get("kind"), out["config"])
+    if p is not None and not p.at_least("member"):
+        out["config"] = _masque_lecteur(out.get("config"))
+        if isinstance(out.get("steps"), list):
+            out["steps"] = [_masque_lecteur(s) for s in out["steps"]]
+    return out
 
 
 @router.get("/synthetics")
@@ -115,7 +136,7 @@ async def list_synthetics(request: Request, p: Principal = Depends(viewer)):
         rows = await fetch_all(conn, f"SELECT {FIELDS}, lr.*, upt.* FROM synthetic_tests t {LAST} "
                                      f"WHERE t.org_id = %s ORDER BY t.name, t.id", (p.org_id,))
         await agent_i18n.translate(conn, p.org_id, catalogue_i18n.from_request(request), rows, ("last_error",))
-    return ok([_public(r) for r in rows])
+    return ok([_public(r, p) for r in rows])
 
 
 @router.post("/synthetics")
@@ -138,7 +159,7 @@ async def get_synthetic(test_id: int, request: Request, p: Principal = Depends(v
     async with rt().db.reader() as conn:
         row = await _load(conn, p.org_id, test_id)
         await _translate(conn, p.org_id, request, row)
-        return ok(_public(row))
+        return ok(_public(row, p))
 
 
 @router.put("/synthetics/{test_id}")
@@ -150,7 +171,8 @@ async def update_synthetic(test_id: int, request: Request, data: dict = Body(...
                                   if isinstance(data.get("locations"), list) else None)
         merged = _snapshot(current)
         merged.update({k: v for k, v in data.items() if k in merged})
-        merged["config"] = keep_secret(merged.get("config"), current.get("config"))
+        merged["config"] = keep_secret(merged.get("config"), current.get("config"),
+                                       merged.get("target"), current.get("target"))
         test = await _validated(conn, p.org_id, merged, await _org_settings(conn, p.org_id), test_id)
         await conn.execute("""
             UPDATE synthetic_tests SET name = %s, kind = %s, target = %s, config = %s::jsonb, interval_s = %s,

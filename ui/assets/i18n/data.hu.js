@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'Újratelepített ügynökhöz, amely elvesztette az állapotmappáját: törli a saját titkának ujjlenyomatát.',
   'fleet.identity.reset_text': 'Az ügynök saját titkának ujjlenyomata törlődik. A következő kapcsolatfelvételkor újat kap; addig minden, az azonosítóját viselő kérést elfogad a kiszolgáló. Csak újratelepített ügynökhöz tedd, vagy olyanhoz, amelynek az azonosságát más átvette.',
   'fleet.identity.reset_done': 'Azonosság visszaállítva: új titok az ügynök következő kapcsolatfelvételekor',
+  'host.remove': "Gazdagép törlése",
+  'host.remove_title': "Törli ezt: {host}?",
+  'host.remove_text': "A gazdagép kikerül a listából az általa jelentett erőforrásokkal és eszközökkel együtt, és a „Gazdagép, amely nem küldött újabb információt” riasztásai lezárulnak. Mérőszámai és naplói a megőrzési idő végéig megmaradnak. Ha az ügynöke újra adatot küld, új gazdagépként tér vissza.",
+  'host.remove_go': "Törlés",
+  'host.removed': "Gazdagép törölve: {host}",
+  'host.remove_active': "Az elmúlt órában még aktív: {list}. Állítsa le az ügynököt, majd egy óra múlva próbálja újra.",
 };

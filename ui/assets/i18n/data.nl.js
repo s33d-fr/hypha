@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'Voor een opnieuw geïnstalleerde agent die zijn statusmap kwijt is: wist de vingerafdruk van zijn eigen geheim.',
   'fleet.identity.reset_text': 'De vingerafdruk van het eigen geheim van deze agent wordt gewist. Hij krijgt een nieuw geheim bij zijn volgende contact; tot dan wordt elk verzoek met zijn id geaccepteerd. Doe dit alleen voor een opnieuw geïnstalleerde agent, of een agent wiens identiteit door een ander is overgenomen.',
   'fleet.identity.reset_done': 'Identiteit opnieuw ingesteld: nieuw geheim bij het volgende contact van de agent',
+  'host.remove': "Host verwijderen",
+  'host.remove_title': "{host} verwijderen?",
+  'host.remove_text': "De host verdwijnt uit de lijst, samen met de resources en apparaten die hij meldde, en zijn meldingen ‘Host zonder nieuws’ worden gesloten. Zijn metrieken en logs blijven tot het einde van hun bewaartermijn. Als zijn agent weer gegevens verstuurt, komt hij terug als nieuwe host.",
+  'host.remove_go': "Verwijderen",
+  'host.removed': "Host verwijderd: {host}",
+  'host.remove_active': "Nog actief in het afgelopen uur: {list}. Stop de agent en probeer het een uur later opnieuw.",
 };

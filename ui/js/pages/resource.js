@@ -11,6 +11,7 @@ import { eventRow } from './events.js';
 import { explainButton, idValue } from '../components/explain.js';
 import { load } from './kit.js';
 import { downtimeButton, downtimeBanner, coversHost } from './ops-shared.js';
+import { removeHostButton } from './host-remove.js';
 
 // Courbes par type de ressource : [libellé, requête, unité].
 const CHARTS = {
@@ -46,7 +47,8 @@ export async function renderResource(root, ctx, host) {
     viaEl,
     h('span', { class: 'spacer' }),
     explainButton(ctx.me, { kind: 'host', host_id: idValue(id) }, { subject: name }),
-    downtimeButton(ctx, { name: t('dt.host_name', { host: name }), subject: t('dt.host_subject', { host: name }), scope: { tags: { host: name } } })));
+    downtimeButton(ctx, { name: t('dt.host_name', { host: name }), subject: t('dt.host_subject', { host: name }), scope: { tags: { host: name } } }),
+    removeHostButton(ctx, Object.assign({}, host, { id }), name)));
 
   if (host.via_host_id !== undefined && host.via_host_id !== null) {
     const link = h('a', { href: href('/infrastructure/host/' + encodeURIComponent(host.via_host_id)) }, host.via_hostname || '#' + host.via_host_id);

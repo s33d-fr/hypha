@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': "Para um agente reinstalado que perdeu a pasta de estado: apaga a impressão do seu segredo próprio.",
   'fleet.identity.reset_text': "A impressão do segredo próprio deste agente é apagada. Receberá um novo no próximo contacto; até lá, é aceite qualquer pedido que traga o seu identificador. Faça-o só para um agente reinstalado, ou cuja identidade tenha sido tomada por outro.",
   'fleet.identity.reset_done': "Identidade reposta: novo segredo no próximo contacto do agente",
+  'host.remove': "Eliminar anfitrião",
+  'host.remove_title': "Eliminar {host}?",
+  'host.remove_text': "O anfitrião sai da lista, com os recursos e equipamentos que reportava, e os seus alertas «Anfitrião sem novidades» fecham-se. As suas métricas e registos ficam até ao fim da sua retenção. Se o agente voltar a enviar dados, regressa como um novo anfitrião.",
+  'host.remove_go': "Eliminar",
+  'host.removed': "Anfitrião eliminado: {host}",
+  'host.remove_active': "Ainda ativo na última hora: {list}. Pare o agente e tente novamente uma hora depois.",
 };

@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'Dosyasını kaybeden yeniden kurulmuş bir ajan için: kendi sırrının parmak izini siler.',
   'fleet.identity.reset_text': 'Bu ajanın kendi sırrının parmak izi silindi. Bir sonraki temasında yeni bir sır alacak; o zamana kadar kimliğini taşıyan her istek kabul edilir. Yalnızca yeniden kurulmuş veya kimliği başkası tarafından ele geçirilmiş bir ajan için yapın.',
   'fleet.identity.reset_done': 'Kimlik sıfırlandı: ajanın bir sonraki temasında yeni sır',
+  'host.remove': "Ana makineyi sil",
+  'host.remove_title': "{host} silinsin mi?",
+  'host.remove_text': "Ana makine, bildirdiği kaynak ve cihazlarla birlikte listeden çıkar ve «Ana makineden haber yok» uyarıları kapanır. Metrikleri ve günlükleri saklama süresinin sonuna kadar kalır. Ajanı yeniden veri gönderirse yeni bir ana makine olarak geri döner.",
+  'host.remove_go': "Sil",
+  'host.removed': "Ana makine silindi: {host}",
+  'host.remove_active': "Son bir saat içinde hâlâ etkin: {list}. Ajanı durdurun, ardından bir saat sonra yeniden deneyin.",
 };

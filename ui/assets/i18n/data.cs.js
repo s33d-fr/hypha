@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'Pro přeinstalovaného agenta, který ztratil složku stavu: smaže otisk jeho vlastního tajemství.',
   'fleet.identity.reset_text': 'Otisk vlastního tajemství tohoto agenta je smazán. Při dalším kontaktu dostane nové; do té doby je přijat každý požadavek nesoucí jeho identifikátor. Dělejte to jen u přeinstalovaného agenta nebo agenta, jehož identitu převzal někdo jiný.',
   'fleet.identity.reset_done': 'Identita byla obnovena: nové tajemství při dalším kontaktu agenta',
+  'host.remove': "Smazat hostitele",
+  'host.remove_title': "Smazat {host}?",
+  'host.remove_text': "Hostitel zmizí ze seznamu spolu s prostředky a zařízeními, které hlásil, a jeho upozornění „Hostitel bez zpráv“ se uzavřou. Jeho metriky a protokoly zůstanou až do konce doby uchovávání. Pokud jeho agent znovu začne odesílat data, vrátí se jako nový hostitel.",
+  'host.remove_go': "Smazat",
+  'host.removed': "Hostitel smazán: {host}",
+  'host.remove_active': "Stále aktivní během poslední hodiny: {list}. Zastavte agenta a zkuste to znovu za hodinu.",
 };

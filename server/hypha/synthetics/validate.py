@@ -151,7 +151,8 @@ def normalize_config(kind: str, target: str, cfg) -> tuple[str, dict]:
             out[f"{key}_tls"] = mode
         password = cfg.get("password")
         if not isinstance(password, str) or not password or password == MASK or len(password) > 500:
-            raise ValueError("config.password est obligatoire (mot de passe de la boîte)")
+            raise ValueError("config.password est obligatoire (mot de passe de la boîte, à saisir de nouveau "
+                             "quand la boîte, un serveur ou l'identifiant change)")
         out["password"] = password
         for key in ("username", "from", "to", "reply_from"):
             value = cfg.get(key) or ""
@@ -336,11 +337,26 @@ def public_config(kind: str, config: dict | None) -> dict | None:
     return {**config, "password": MASK}
 
 
-def keep_secret(new_config, current_config) -> dict | None:
-    """À la modification, un mot de passe absent ou masqué garde la valeur enregistrée."""
+# Où part le mot de passe : le changer sans le saisir de nouveau l'enverrait à un autre serveur.
+_SECRET_ENDPOINT = ("smtp", "imap", "smtp_tls", "imap_tls", "username")
+
+
+def _endpoint(config: dict, target) -> tuple:
+    def value(k: str) -> str:
+        v = str(config.get(k) or "").strip().lower()
+        return v or ("auto" if k.endswith("_tls") else "")
+    return (str(target or "").strip().lower(), *(value(k) for k in _SECRET_ENDPOINT))
+
+
+def keep_secret(new_config, current_config, new_target=None, current_target=None) -> dict | None:
+    """À la modification, un mot de passe absent ou masqué garde la valeur enregistrée, tant que
+    la boîte, les serveurs, leur sécurité et l'identifiant ne changent pas. Sinon il faut le saisir
+    de nouveau : un membre ne lit jamais ce mot de passe, il ne doit pas pouvoir l'envoyer ailleurs."""
     if not isinstance(new_config, dict):
         return new_config
     if new_config.get("password") in (None, "", MASK) and isinstance(current_config, dict) \
             and current_config.get("password"):
+        if _endpoint(new_config, new_target) != _endpoint(current_config, current_target):
+            return {k: v for k, v in new_config.items() if k != "password"}
         return {**new_config, "password": current_config["password"]}
     return new_config

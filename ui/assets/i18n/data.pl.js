@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': "Dla agenta zainstalowanego ponownie, który stracił folder stanu: usuwa odcisk jego własnego sekretu.",
   'fleet.identity.reset_text': "Odcisk własnego sekretu tego agenta zostanie usunięty. Przy następnym kontakcie otrzyma nowy; do tego czasu przyjmowane jest każde żądanie z jego identyfikatorem. Rób to tylko dla agenta zainstalowanego ponownie lub takiego, którego tożsamość przejął ktoś inny.",
   'fleet.identity.reset_done': "Tożsamość zresetowana: nowy sekret przy następnym kontakcie agenta",
+  'host.remove': "Usuń host",
+  'host.remove_title': "Usunąć {host}?",
+  'host.remove_text': "Host znika z listy wraz z zasobami i urządzeniami, które zgłaszał, a jego alerty „Host bez nowych danych” zostają zamknięte. Jego metryki i logi pozostają do końca okresu przechowywania. Jeśli jego agent znów zacznie wysyłać dane, wróci jako nowy host.",
+  'host.remove_go': "Usuń",
+  'host.removed': "Usunięto host: {host}",
+  'host.remove_active': "Nadal aktywny w ostatniej godzinie: {list}. Zatrzymaj agenta i spróbuj ponownie za godzinę.",
 };

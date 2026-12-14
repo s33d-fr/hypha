@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': 'For en agent som er installert på nytt og har mistet tilstandsmappen sin: sletter fingeravtrykket av den egne hemmeligheten.',
   'fleet.identity.reset_text': 'Fingeravtrykket av denne agentens egen hemmelighet slettes. Den får en ny ved neste kontakt; inntil da godtas enhver forespørsel som bærer identifikatoren dens. Gjør dette bare for en agent som er installert på nytt, eller en hvis identitet er tatt av en annen.',
   'fleet.identity.reset_done': 'Identiteten er tilbakestilt: ny hemmelighet ved agentens neste kontakt',
+  'host.remove': "Slett vert",
+  'host.remove_title': "Slette {host}?",
+  'host.remove_text': "Verten forsvinner fra listen, sammen med ressursene og enhetene den rapporterte, og varslene «Vert uten nyheter» lukkes. Måledata og logger blir værende til oppbevaringstiden er ute. Hvis agenten sender data igjen, kommer den tilbake som en ny vert.",
+  'host.remove_go': "Slett",
+  'host.removed': "Vert slettet: {host}",
+  'host.remove_active': "Fortsatt aktiv den siste timen: {list}. Stopp agenten, og prøv igjen en time senere.",
 };

@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': "Para un agente reinstalado que perdió su carpeta de estado: borra la huella de su secreto propio.",
   'fleet.identity.reset_text': "Se borra la huella del secreto propio de este agente. Recibirá uno nuevo en su próximo contacto; hasta entonces, se acepta cualquier petición que lleve su identificador. Hágalo solo para un agente reinstalado, o cuya identidad haya tomado otro.",
   'fleet.identity.reset_done': "Identidad restablecida: nuevo secreto en el próximo contacto del agente",
+  'host.remove': "Eliminar el host",
+  'host.remove_title': "¿Eliminar {host}?",
+  'host.remove_text': "El host sale de la lista, junto con los recursos y equipos que reportaba, y sus alertas «Host sin novedades» se cierran. Sus métricas y registros se conservan hasta el final de su retención. Si su agente vuelve a enviar datos, regresa como un host nuevo.",
+  'host.remove_go': "Eliminar",
+  'host.removed': "Host eliminado: {host}",
+  'host.remove_active': "Aún activo en la última hora: {list}. Detenga el agente y vuelva a intentarlo una hora después.",
 };

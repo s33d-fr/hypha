@@ -40,12 +40,36 @@ def test_validate_mail_kinds():
 
 
 def test_secret_masking():
-    cfg = {"smtp": "a:587", "password": "s3cret"}
+    cfg = {"smtp": "a:587", "imap": "a:993", "password": "s3cret"}
     assert V.public_config("mail_roundtrip", cfg)["password"] == V.MASK and cfg["password"] == "s3cret"
-    assert V.keep_secret({"smtp": "b:587", "password": V.MASK}, cfg)["password"] == "s3cret"
-    assert V.keep_secret({"smtp": "b:587"}, cfg)["password"] == "s3cret"
-    assert V.keep_secret({"password": "neuf"}, cfg)["password"] == "neuf"
+    # Même boîte, mêmes serveurs : le mot de passe masqué ou absent garde la valeur enregistrée.
+    same = {"smtp": "a:587", "imap": "a:993", "wait_s": 60}
+    assert V.keep_secret({**same, "password": V.MASK}, cfg, "b@x.fr", "b@x.fr")["password"] == "s3cret"
+    assert V.keep_secret(same, cfg, "b@x.fr", "B@x.fr")["password"] == "s3cret"
+    # Serveur, sécurité, identifiant ou boîte changés : il faut le saisir de nouveau.
+    for changed, target in (({"smtp": "evil:587"}, "b@x.fr"), ({"imap": "evil:993"}, "b@x.fr"),
+                            ({"username": "autre"}, "b@x.fr"), ({"smtp_tls": "implicit"}, "b@x.fr"),
+                            ({}, "c@x.fr")):
+        out = V.keep_secret({**same, **changed, "password": V.MASK}, cfg, target, "b@x.fr")
+        assert "password" not in out
+    assert V.keep_secret({"smtp": "evil:587", "password": "neuf"}, cfg)["password"] == "neuf"
     assert V.public_config("http", {"method": "GET"}) == {"method": "GET"}
+
+
+def test_reader_does_not_see_request_secrets():
+    from hypha.api.synthetics import _public
+    from hypha.auth.principal import Principal
+    row = {"kind": "multistep", "config": {"method": "GET", "headers": {"Authorization": "Bearer abc"},
+                                           "variables": {"cle": "xyz"}, "body": "mdp=1"},
+           "steps": [{"url": "https://a.fr", "headers": {"X-Api-Key": "k"}, "body": "s"}]}
+    lecteur = _public(row, Principal(user_id=1, email=None, name=None, org_id=1, role="viewer"))
+    assert lecteur["config"]["headers"] == {"Authorization": V.MASK}
+    assert lecteur["config"]["variables"] == {"cle": V.MASK} and lecteur["config"]["body"] == V.MASK
+    assert lecteur["steps"][0]["headers"] == {"X-Api-Key": V.MASK} and lecteur["steps"][0]["body"] == V.MASK
+    assert lecteur["config"]["method"] == "GET" and lecteur["steps"][0]["url"] == "https://a.fr"
+    membre = _public(row, Principal(user_id=1, email=None, name=None, org_id=1, role="member"))
+    assert membre["config"]["headers"] == {"Authorization": "Bearer abc"} and membre["steps"] == row["steps"]
+    assert row["config"]["headers"] == {"Authorization": "Bearer abc"}
 
 
 # ── faux serveurs en clair (tls: off) ───────────────────────────────────────────────────

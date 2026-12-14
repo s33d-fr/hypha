@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': "Per un agente reinstallato che ha perso la cartella di stato: cancella l’impronta del suo segreto.",
   'fleet.identity.reset_text': "L’impronta del segreto proprio di questo agente viene cancellata. Ne riceverà uno nuovo al prossimo contatto; fino ad allora è accettata qualsiasi richiesta con il suo identificativo. Da fare solo per un agente reinstallato, o la cui identità è stata presa da un altro.",
   'fleet.identity.reset_done': "Identità reimpostata: nuovo segreto al prossimo contatto dell’agente",
+  'host.remove': "Elimina host",
+  'host.remove_title': "Eliminare {host}?",
+  'host.remove_text': "L’host esce dall’elenco, insieme alle risorse e ai dispositivi che segnalava, e i suoi avvisi «Host senza notizie» si chiudono. Le sue metriche e i suoi log restano fino al termine della conservazione. Se il suo agente torna a inviare dati, ricompare come un nuovo host.",
+  'host.remove_go': "Elimina",
+  'host.removed': "Host eliminato: {host}",
+  'host.remove_active': "Ancora attivo nell’ultima ora: {list}. Arresta l’agente, poi riprova un’ora dopo.",
 };

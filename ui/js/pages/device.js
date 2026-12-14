@@ -13,6 +13,7 @@ import { eventRow } from './events.js';
 import { explainButton, idValue } from '../components/explain.js';
 import { load, tile } from './kit.js';
 import { downtimeButton, downtimeBanner, coversHost } from './ops-shared.js';
+import { removeHostButton } from './host-remove.js';
 
 export function isDevice(host) {
   return !!host && (host.kind === 'network_device' || (host.device && typeof host.device === 'object' && (host.device.sys_object_id || host.device.address)));
@@ -83,7 +84,8 @@ export async function renderDevice(root, ctx, host) {
     explainButton(ctx.me, { kind: 'host', host_id: idValue(id) }, { subject: name }),
     downtimeButton(ctx, { name: t('dt.host_name', { host: name }), subject: t('dt.host_subject', { host: name }), scope: { tags: { host: name } } }),
     h('a', { class: 'btn sm', href: href('/metrics', { e: JSON.stringify([{ agg: 'avg', metric: 'snmp.ifBandwidthIn', filters: ['host:' + name], by: ['interface'] }]) }) }, icon('metrics', 13), t('host.open_metrics')),
-    h('a', { class: 'btn sm', href: href('/events', { q: 'source:snmp' }) }, icon('events', 13), t('device.traps'))));
+    h('a', { class: 'btn sm', href: href('/events', { q: 'source:snmp' }) }, icon('events', 13), t('device.traps')),
+    removeHostButton(ctx, Object.assign({}, host, { id }), name)));
 
   if (host.via_host_id !== undefined && host.via_host_id !== null) {
     const link = h('a', { href: href('/infrastructure/host/' + encodeURIComponent(host.via_host_id)) }, host.via_hostname || '#' + host.via_host_id);

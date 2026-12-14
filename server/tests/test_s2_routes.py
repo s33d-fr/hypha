@@ -777,6 +777,23 @@ def test_dashboard_export_import_clone_share(c):
     assert actions[:4] == ["import", "import", "clone", "share"]
 
 
+def test_shared_dashboard_edited_by_admin_only(c):
+    # Le lien public lit les widgets du tableau : un membre ne les change pas une fois partagé.
+    c.db.on("FROM dashboards WHERE org_id = %s AND id = %s", rows=[{**DASH, "share_token": "t" * 24}])
+    c.db.on("FROM api_keys k", rows=[{"id": 2, "org_id": 1, "kind": "app", "revoked": False, "created_by": 1,
+                                      "role": "member", "email": "bob@example.org", "name": "Bob"}])
+    widgets = [{"id": "w9", "type": "query_value", "queries": [{"q": "max:autre.metrique{*}"}]}]
+    r = c.put("/api/v1/dashboards/6", headers=UI, json={"widgets": widgets})
+    assert r.status_code == 403, r.text
+    assert not c.db.sql("UPDATE dashboards SET widgets")
+    c.db.rules.pop(0)       # partage retiré : le membre modifie de nouveau
+    c.db.rules.pop(0)
+    c.db.on("FROM api_keys k", rows=[{"id": 2, "org_id": 1, "kind": "app", "revoked": False, "created_by": 1,
+                                      "role": "member", "email": "bob@example.org", "name": "Bob"}])
+    c.db.on("FROM dashboards WHERE org_id = %s AND id = %s", rows=[dict(DASH)])
+    assert c.put("/api/v1/dashboards/6", headers=UI, json={"widgets": widgets}).status_code != 403
+
+
 def test_dashboard_catalogue_install(c):
     r = c.get("/api/v1/dashboards/catalogue", headers=UI)
     assert r.status_code == 200, r.text

@@ -1116,4 +1116,10 @@ export default {
   'fleet.identity.reset_help': "Für einen neu installierten Agenten ohne seinen Statusordner: löscht den Fingerabdruck seines eigenen Geheimnisses.",
   'fleet.identity.reset_text': "Der Fingerabdruck des eigenen Geheimnisses dieses Agenten wird gelöscht. Er erhält beim nächsten Kontakt ein neues; bis dahin wird jede Anfrage mit seiner Kennung angenommen. Nur für einen neu installierten Agenten tun, oder für einen, dessen Identität ein anderer übernommen hat.",
   'fleet.identity.reset_done': "Identität zurückgesetzt: neues Geheimnis beim nächsten Kontakt des Agenten",
+  'host.remove': "Host löschen",
+  'host.remove_title': "{host} löschen?",
+  'host.remove_text': "Der Host verschwindet aus der Liste, zusammen mit den Ressourcen und Geräten, die er gemeldet hat, und seine Alarme „Host ohne Neuigkeiten“ werden geschlossen. Seine Metriken und Logs bleiben bis zum Ende ihrer Aufbewahrung erhalten. Sendet sein Agent wieder Daten, kehrt er als neuer Host zurück.",
+  'host.remove_go': "Löschen",
+  'host.removed': "Host gelöscht: {host}",
+  'host.remove_active': "In der letzten Stunde noch aktiv: {list}. Stoppen Sie den Agenten und versuchen Sie es eine Stunde später erneut.",
 };

@@ -235,3 +235,86 @@ def test_access_lines_never_set_platform_of_rum_session():
          "network": {"client": {"ip": "203.0.113.40"}}, "session": {"rum_id": "bee3c694ce6b40af7be67a17b2cf2d80-1"}}
     k = S.add_access(b, a, TS, "lb01", SECRET)
     assert b.by_key[k].platform is None and "excluded.rum_app_id IS NOT NULL THEN excluded.platform" in S.UPSERT_SESSION
+
+
+FIREFOX = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:151.0) Gecko/20100101 Firefox/151.0"
+
+
+def _visit(b, path, ua=FIREFOX, ip="47.82.48.42", extra=None):
+    a = {"http": {"status_code": 200, "useragent": ua, "host": "entreprises.example.fr", "url_path": path},
+         "network": {"client": {"ip": ip}}, **(extra or {})}
+    return S.add_access(b, a, TS, "lb01", SECRET)
+
+
+def test_traceless_visitor_is_a_bot_until_an_asset_arrives():
+    b = S.Batch()
+    k = _visit(b, "/entreprise/a-123456789")
+    s = b.by_key[k]
+    assert S.traceless_candidate(s) and not S.batch_is_bot(s)       # une requête : visiteur d'un coup, pas jugé
+    _visit(b, "/api/entreprise/123456789")
+    assert s.requests == 2 and s.assets == 0 and S.batch_is_bot(s) and not s.bot
+    _visit(b, "/static/site.css?v=3")
+    assert s.assets == 1 and not S.batch_is_bot(s)
+
+
+def test_assets_and_browser_agents():
+    assert S.is_asset("/_next/static/chunks/a.js") and S.is_asset("/img/logo.webp?x=1") and S.is_asset("/assets/x")
+    assert not S.is_asset("/entreprise/js") and not S.is_asset("/api/entreprise/1") and not S.is_asset(None)
+    assert S.browser_agent(FIREFOX)
+    assert not S.browser_agent("Mozilla/5.0 (Linux; Android 17; SM-S942B Build/X; wv) AppleWebKit/537.36 Chrome/157")
+    assert not S.browser_agent("Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148")
+    assert S.browser_agent("Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 Version/27.2 Mobile/15E148 Safari/604.1")
+    assert not S.browser_agent("okhttp/5.1.0") and not S.browser_agent(None)
+
+
+def test_rule_spares_cookies_rum_apps_and_declared_bots():
+    b = S.Batch()
+    kc = _visit(b, "/a", extra={"session": {"cookie_fp": "a1b2c3d4e5f60718"}})
+    _visit(b, "/b", extra={"session": {"cookie_fp": "a1b2c3d4e5f60718"}})
+    assert not S.traceless_candidate(b.by_key[kc]) and not S.batch_is_bot(b.by_key[kc])
+    kw = _visit(b, "/api/x", ua="Mozilla/5.0 (Linux; Android 17; wv) Chrome/157")
+    _visit(b, "/api/y", ua="Mozilla/5.0 (Linux; Android 17; wv) Chrome/157")
+    assert not S.batch_is_bot(b.by_key[kw])
+    kb = _visit(b, "/a", ua="Mozilla/5.0 (compatible; ClaudeBot/1.0)")
+    s = b.by_key[kb]
+    assert s.bot and not S.traceless_candidate(s) and S.batch_is_bot(s)
+
+
+def test_write_passes_candidate_and_assets_in_order():
+    import asyncio
+
+    class Cur:
+        def __init__(self):
+            self.calls = []
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        async def executemany(self, q, rows):
+            self.calls.append((q, list(rows)))
+
+        async def execute(self, q, params):
+            self.calls.append((q, params))
+
+    class Conn:
+        def __init__(self):
+            self.c = Cur()
+
+        def cursor(self):
+            return self.c
+
+    b = S.Batch()
+    k = _visit(b, "/a")
+    _visit(b, "/b")
+    conn = Conn()
+    assert asyncio.run(S.write(conn, 7, b)) == 1
+    q, rows = conn.c.calls[0]
+    assert q == S.UPSERT_SESSION and q.count("%s") == len(rows[0]) == 26
+    assert "assets_connus)" in q and "%s, true)" in q and "- u.requests_avant >= 2" in q   # passé d'une ligne ancienne écarté
+    r = rows[0]
+    assert r[15] is True and r[23] is False and r[24] == 0 and r[25] is True   # is_bot, agent_bot, assets, candidat
+    assert conn.c.calls[1][1][0][-1] is True                                     # cibles au même is_bot
+    assert conn.c.calls[2] == (S.SYNC_TARGETS, (7, [k]))

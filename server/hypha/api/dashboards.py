@@ -10,7 +10,7 @@ from fastapi import APIRouter, Body, Depends, Request
 from .. import audit, catalogue_i18n
 from ..auth.principal import Principal, admin, member, viewer
 from ..db import fetch_all, fetch_one
-from ..errors import QueryError, bad_request, not_found
+from ..errors import QueryError, bad_request, forbidden, not_found
 from ..query import formulas as FX
 from ..runtime import rt
 from ..util import TAG_KEY_RE, jdump
@@ -299,6 +299,11 @@ async def update_dashboard(dashboard_id: int, request: Request, data: dict = Bod
             params.append(jdump(d[col]) if jsonb else d[col])
     async with rt().db.writer() as conn:
         before = await _load(conn, p.org_id, dashboard_id)
+        # Partager est réservé à un admin : le lien public lit les widgets du tableau. Un membre qui
+        # en changerait les widgets publierait d'autres données sans cette décision.
+        if before.get("share_token") and not p.at_least("admin"):
+            raise forbidden("tableau partagé en lecture publique : seul un admin le modifie "
+                            "(ou retirez d'abord le partage)")
         row = await fetch_one(conn, f"UPDATE dashboards SET {', '.join(sets)}, updated_at = now() "
                                     f"WHERE org_id = %s AND id = %s RETURNING {FIELDS}",
                               params + [p.org_id, dashboard_id])
