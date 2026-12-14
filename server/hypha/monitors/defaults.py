@@ -10,7 +10,8 @@ from ..util import jdump
 from . import templates
 from .validate import normalize_monitor
 
-DEFAULT_TEMPLATES = ("host_down", "disk_full", "memory_high", "systemd_unit", "windows_service", "cert_expiry")
+DEFAULT_TEMPLATES = ("host_down", "disk_full", "memory_high", "systemd_unit", "systemd_system", "windows_service",
+                     "cert_expiry")
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 

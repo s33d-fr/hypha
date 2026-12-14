@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "القرص ممتلٍ خلال {n0} ساعة",
 "Retransmissions TCP": "إعادة إرسال TCP",
 "Segments TCP retransmis (%)": "قطاعات TCP المعاد إرسالها (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "نسبة مقاطع TCP المعاد إرسالها خلال 15 دقيقة: حزم مفقودة أثناء النقل، بواسطة بطاقة شبكة (حقيقية أو محاكاة) أو بواسطة الربط."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "نسبة مقاطع TCP المعاد إرسالها خلال 15 دقيقة: حزم مفقودة أثناء النقل، بواسطة بطاقة شبكة (حقيقية أو محاكاة) أو بواسطة الربط.",
+"systemd ne répond plus": "systemd لا يستجيب",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd لا يستجيب أو النظام متجمد.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd يستجيب مرة أخرى.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "مدير systemd صامت منذ دقيقتين (PID 1 متجمد، الناقل مرفوض)، إقلاع عالق منذ 15 دقيقة أو إيقاف يستمر طويلاً. بدونه، لا تعد المراقبات وحدات systemd وموقّتاتها تحت المراقبة."
 }

@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Δίσκος γεμάτος σε {n0} ώρες",
 "Retransmissions TCP": "Επαναπομπές TCP",
 "Segments TCP retransmis (%)": "Επαναποσταλμένα τμήματα TCP (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Ποσοστό επαναπομπεμένων τμημάτων TCP σε 15 λεπτά: πακέτα χαμένα στη διαδρομή, από κάρτα δικτύου (εικονική ή πραγματική) ή από το链接."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Ποσοστό επαναπομπεμένων τμημάτων TCP σε 15 λεπτά: πακέτα χαμένα στη διαδρομή, από κάρτα δικτύου (εικονική ή πραγματική) ή από το链接.",
+"systemd ne répond plus": "Το systemd δεν αποκρίνεται",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: το systemd δεν αποκρίνεται ή το σύστημα έχει κολλήσει.{{/is_recovery}}{{#is_recovery}}{{host}}: το systemd αποκρίνεται ξανά.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "Ο διαχειριστής systemd αθόρυβος για 2 λεπτά (PID 1 παγωμένο, άρνηση bus), εκκίνηση κολλημένη για 15 λεπτά ή τερματισμός που παρατείνεται. Χωρίς αυτόν, οι μονάδες και οι χρονοδιακόπτες δεν παρακολουθούνται πλέον."
 }

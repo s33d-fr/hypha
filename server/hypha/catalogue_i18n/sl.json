@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Poln disk v {n0} h",
 "Retransmissions TCP": "Ponovne oddaje TCP",
 "Segments TCP retransmis (%)": "Ponovno poslani segmenti TCP (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Delež ponovno poslanih odsekov TCP v 15 minutah: paketi, izgubljeni v prenosu, s strani omrežne kartice (resnične ali emulirane) ali na povezavi."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Delež ponovno poslanih odsekov TCP v 15 minutah: paketi, izgubljeni v prenosu, s strani omrežne kartice (resnične ali emulirane) ali na povezavi.",
+"systemd ne répond plus": "systemd se ne odziva",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd se ne odziva ali je sistem zamrznjen.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd ponovno odgovarja.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "Upravitelj systemd molči že 2 minuti (PID 1 zmrznjen, zavrnil je vodilo), zagon je zataknjen že 15 minut ali pa se ustavljanje vleče. Brez njega enote in timerji niso več nadzorovani."
 }

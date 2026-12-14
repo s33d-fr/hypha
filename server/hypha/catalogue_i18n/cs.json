@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Disk plný za {n0} h",
 "Retransmissions TCP": "Retransmise TCP",
 "Segments TCP retransmis (%)": "Přenesené úseky TCP (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Podíl přezesílaných úseků TCP za 15 minut: ztracené pakety na cestě, síťovou kartou (emulovanou nebo skutečnou) nebo linkou."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Podíl přezesílaných úseků TCP za 15 minut: ztracené pakety na cestě, síťovou kartou (emulovanou nebo skutečnou) nebo linkou.",
+"systemd ne répond plus": "systemd neodpovídá",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd neodpovídá nebo je systém zaseklý.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd znovu odpovídá.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "Správce systemd nehlásí žádnou činnost 2 minuty (PID 1 zmrazen, sběrnice odmítá spojení), spouštění uvázlo na 15 minut nebo vypínání se táhne. Bez něj se jednotky ani časovače již nemonitorují."
 }

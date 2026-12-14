@@ -34,7 +34,7 @@ class Conn:
 
 
 NAMES = ["Hôte sans nouvelles", "Disque presque plein", "Mémoire saturée", "Unité systemd en échec",
-         "Service Windows arrêté", "Certificat proche de la fin"]
+         "systemd ne répond plus", "Service Windows arrêté", "Certificat proche de la fin"]
 
 
 def test_default_monitors_valid_and_wired():
@@ -57,17 +57,17 @@ def test_default_messages_say_recovery():
 def test_provision_org_channel_monitors_once():
     conn = Conn()
     out = asyncio.run(defaults.provision_org(conn, 5, 9, "jeanne@example.org"))
-    assert out == {"channel_id": 101, "monitor_ids": [102, 103, 104, 105, 106, 107]}
+    assert out == {"channel_id": 101, "monitor_ids": [102, 103, 104, 105, 106, 107, 108]}
     channel = [p for s, p in conn.sql if s.startswith("INSERT INTO notification_channels")]
     assert channel == [(5, "E-mail (jeanne@example.org)", '{"to":["jeanne@example.org"]}')] or \
         channel[0][2].replace(" ", "") == '{"to":["jeanne@example.org"]}'
     monitors = [p for s, p in conn.sql if s.startswith("INSERT INTO monitors")]
-    assert len(monitors) == 6 and all(p[6] == [101] for p in monitors)
+    assert len(monitors) == 7 and all(p[6] == [101] for p in monitors)
     assert any("default_monitors" in s for s, _ in conn.sql if s.startswith("UPDATE orgs"))
     # Auto-hébergé sans e-mail : les moniteurs sans canal.
     conn = Conn()
     out = asyncio.run(defaults.provision_org(conn, 5, None, None))
-    assert out["channel_id"] is None and len(out["monitor_ids"]) == 6
+    assert out["channel_id"] is None and len(out["monitor_ids"]) == 7
     # Déjà posés : rien.
     conn = Conn(done=True)
     assert asyncio.run(defaults.provision_org(conn, 5, 9, "jeanne@example.org")) == {"channel_id": None, "monitor_ids": []}

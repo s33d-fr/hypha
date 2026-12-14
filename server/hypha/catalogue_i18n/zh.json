@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "{n0}小时后磁盘满",
 "Retransmissions TCP": "TCP 重传",
 "Segments TCP retransmis (%)": "TCP 重传分段（%）",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15分钟内重传的TCP段占比：在传输途中、由网卡（虚拟或物理）或由链路丢失的数据包。"
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15分钟内重传的TCP段占比：在传输途中、由网卡（虚拟或物理）或由链路丢失的数据包。",
+"systemd ne répond plus": "systemd 无响应",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}:systemd 无响应或系统已卡死。{{/is_recovery}}{{#is_recovery}}{{host}}:systemd 已恢复响应。{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "systemd 管理器已 2 分钟无响应（PID 1 卡死、总线拒绝连接），启动已卡住 15 分钟或关机拖沓。此时单元和定时器不再受监控。"
 }

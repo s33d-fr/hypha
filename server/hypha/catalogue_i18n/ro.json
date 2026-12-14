@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Disc plin în {n0} h",
 "Retransmissions TCP": "Retransmiteri TCP",
 "Segments TCP retransmis (%)": "Segmente TCP retrase (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Proporția de segmente TCP retrmise pe 15 de minute : pachete pierdute în tranzit, de o placă de rețea (emulată sau nu) sau de link."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Proporția de segmente TCP retrmise pe 15 de minute : pachete pierdute în tranzit, de o placă de rețea (emulată sau nu) sau de link.",
+"systemd ne répond plus": "systemd nu mai răspunde",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd nu mai răspunde sau sistemul este blocat.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd răspunde din nou.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "Manager systemd mut de 2 minute (PID 1 înghețat, bus refuzat), pornire blocată de 15 minute sau oprire care se prelungește. Fără el, unitățile și cronometrele nu mai sunt supravegheate."
 }

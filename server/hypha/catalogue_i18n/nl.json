@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Schijf vol in {n0} uur",
 "Retransmissions TCP": "TCP-hertransmissies",
 "Segments TCP retransmis (%)": "Herzonden TCP-segmenten (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Deel van de hertransmissie van TCP-segmenten over 15 minuten: pakketten verloren op weg, door een netwerkkaart (emulatie of niet) of door de link."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Deel van de hertransmissie van TCP-segmenten over 15 minuten: pakketten verloren op weg, door een netwerkkaart (emulatie of niet) of door de link.",
+"systemd ne répond plus": "systemd reageert niet meer",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd reageert niet meer of het systeem is vastgelopen.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd reageert weer.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "Systemd-beheerder al 2 minuten stil (PID 1 bevroren, bus geweigerd), opstarten vastgelopen sinds 15 minuten of afsluiten dat sleurt. Zonder hem worden units en timers niet meer gemonitord."
 }

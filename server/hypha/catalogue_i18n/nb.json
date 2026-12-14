@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Full disk om {n0} timer",
 "Retransmissions TCP": "TCP-omsendelser på nytt",
 "Segments TCP retransmis (%)": "TCP-segmenter sendt på nytt (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Andel av TCP-segmenter som sendes på nytt over 15 minutter: pakker tapt underveis, av et nettverkskort (emulert eller ikke) eller av lenken."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Andel av TCP-segmenter som sendes på nytt over 15 minutter: pakker tapt underveis, av et nettverkskort (emulert eller ikke) eller av lenken.",
+"systemd ne répond plus": "systemd svarer ikke",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd svarer ikke lenger, eller systemet er låst.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd svarer igjen.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "systemd-behandler taus i 2 minutter (PID 1 frosset, bus nektet), oppstart blokkert i 15 minutter eller avslutning som tar lang tid. Uten den overvåkes enheter og tidsurere ikke lenger."
 }

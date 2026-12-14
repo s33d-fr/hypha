@@ -110,6 +110,12 @@ TEMPLATES = [
      "vars": [], "build": lambda v: _check("Unité systemd en échec", "systemd.unit", ["host", "unit"],
                                            message=two("{{host}} : l'unité {{tags.unit}} est en échec.",
                                                        "{{host}} : l'unité {{tags.unit}} est rétablie."))},
+    {"id": "systemd_system", "family": "Services", "name": "systemd ne répond plus",
+     "description": "Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis "
+                    "15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.",
+     "vars": [], "build": lambda v: _check("systemd ne répond plus", "systemd.system", ["host"], priority=1,
+                                           message=two("{{host}} : systemd ne répond plus ou le système est bloqué.",
+                                                       "{{host}} : systemd répond de nouveau."))},
     {"id": "windows_service", "family": "Services", "name": "Service Windows arrêté",
      "description": "Service Windows automatique arrêté ou service suivi en échec.",
      "vars": [], "build": lambda v: _check("Service Windows arrêté", "windows.service", ["host", "windows_service"],

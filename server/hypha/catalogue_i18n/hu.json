@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "{n0} órán belül megtelik a lemez",
 "Retransmissions TCP": "TCP újrapróba",
 "Segments TCP retransmis (%)": "TCP újraküldött szegmensek (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Az újraküldött TCP szegmensek aránya 15 percben: az útvonalon, hálózati kártyán (valódi vagy emulált) vagy a hálózati kapcsolaton elveszett csomagok."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Az újraküldött TCP szegmensek aránya 15 percben: az útvonalon, hálózati kártyán (valódi vagy emulált) vagy a hálózati kapcsolaton elveszett csomagok.",
+"systemd ne répond plus": "A systemd nem válaszol",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: a systemd nem válaszol, vagy a rendszer lefagyott.{{/is_recovery}}{{#is_recovery}}{{host}}: a systemd újra válaszol.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "A systemd-kezelő 2 perce nem jelez (PID 1 fagyott, busz elutasítva), elindítás 15 perce beragadt vagy leállás húzódik. Nélküle az egységek és az időzítők már nem kerülnek figyelésre."
 }

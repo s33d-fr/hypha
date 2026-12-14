@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "{n0}時間でディスクがいっぱい",
 "Retransmissions TCP": "TCP再送",
 "Segments TCP retransmis (%)": "再送TCPセグメント（%）",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15分間のTCPセグメント再送比率：転送中、ネットワークカード（実物または仮想）、またはリンクで失われたパケット。"
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15分間のTCPセグメント再送比率：転送中、ネットワークカード（実物または仮想）、またはリンクで失われたパケット。",
+"systemd ne répond plus": "systemd が応答しない",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd が応答しない、またはシステムが固まっています。{{/is_recovery}}{{#is_recovery}}{{host}}: systemd が再び応答しています。{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "systemdマネージャーが2分間応答なし（PID 1がフリーズ、バスが拒否）、起動が15分間ブロックまたはシャットダウンが長引いている。これがないと、ユニットとタイマーは監視されなくなる。"
 }

@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Disk pun za {n0} h",
 "Retransmissions TCP": "Ponovne slanja TCP",
 "Segments TCP retransmis (%)": "Ponovno poslani TCP segmenti (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Udio retransmisijih TCP segmenata u 15 minuta: paketi izgubljeni u prijenosu, od mrežne kartice (stvarne ili emulirane) ili od veze."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Udio retransmisijih TCP segmenata u 15 minuta: paketi izgubljeni u prijenosu, od mrežne kartice (stvarne ili emulirane) ili od veze.",
+"systemd ne répond plus": "systemd ne odgovara",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd više ne odgovara ili je sustav blokiran.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd ponovno odgovara.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "Systemd upravitelj je neaktivan već 2 minute (PID 1 zaleđen, sabirnica odbija), pokretanje zaglavljeno već 15 minuta ili gašenje koje se produžuje. Bez njega jedinice i tajmeri više se ne prate."
 }

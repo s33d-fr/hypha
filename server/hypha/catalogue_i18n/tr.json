@@ -2256,5 +2256,8 @@
 "Latence p95": "P95 Gecikmesi",
 "Retransmissions TCP": "TCP Yeniden Gönderimleri",
 "Segments TCP retransmis (%)": "Yeniden Gönderilen TCP Segmentleri (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15 dakikada yeniden gönderilen TCP segmentlerinin oranı: yolda, bir ağ kartı (gerçek veya sanal) veya bağlantı tarafından kaybedilen paketler."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15 dakikada yeniden gönderilen TCP segmentlerinin oranı: yolda, bir ağ kartı (gerçek veya sanal) veya bağlantı tarafından kaybedilen paketler.",
+"systemd ne répond plus": "systemd yanıt vermiyor",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd yanıt vermiyor veya sistem kilitlendi.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd yeniden yanıt veriyor.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "systemd yöneticisi 2 dakikadır sessiz (PID 1 dondu, veri yolu reddedildi), 15 dakikadır önyükleme takıldı ya da kapanma uzuyor. O olmadan birimler ve zamanlayıcılar artık izlenmiyor."
 }

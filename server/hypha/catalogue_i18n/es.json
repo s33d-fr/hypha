@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Disco lleno en {n0} h",
 "Retransmissions TCP": "Retransmisiones TCP",
 "Segments TCP retransmis (%)": "Segmentos TCP retransmitidos (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Parte de segmentos TCP retransmitidos en 15 minutos: paquetes perdidos en tránsito, por una tarjeta de red (emulada o no) o por el enlace."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Parte de segmentos TCP retransmitidos en 15 minutos: paquetes perdidos en tránsito, por una tarjeta de red (emulada o no) o por el enlace.",
+"systemd ne répond plus": "systemd no responde",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd ya no responde o el sistema está bloqueado.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd vuelve a responder.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "Gestor systemd en silencio desde hace 2 minutos (PID 1 bloqueado, bus rechazado), arranque bloqueado desde hace 15 minutos o apagado que se alarga. Sin él, las unidades y los temporizadores ya no se supervisan."
 }

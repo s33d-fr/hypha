@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "Disk full in {n0} h",
 "Retransmissions TCP": "TCP Retransmissions",
 "Segments TCP retransmis (%)": "Retransmitted TCP Segments (%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Proportion of retransmitted TCP segments over 15 minutes: packets lost in transit, by a network card (real or emulated) or by the link."
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "Proportion of retransmitted TCP segments over 15 minutes: packets lost in transit, by a network card (real or emulated) or by the link.",
+"systemd ne répond plus": "systemd not responding",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd is not responding or the system is stuck.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd is responding again.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "systemd manager silent for 2 minutes (PID 1 frozen, bus refused), startup stuck for 15 minutes or a shutdown that drags on. Without it, units and timers are no longer monitored."
 }

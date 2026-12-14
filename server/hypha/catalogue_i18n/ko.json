@@ -2256,5 +2256,8 @@
 "Disque plein dans {n0} h": "{n0}시간 내 디스크 용량 초과",
 "Retransmissions TCP": "TCP 재전송",
 "Segments TCP retransmis (%)": "TCP 재전송 세그먼트(%)",
-"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15분 동안 재전송된 TCP 세그먼트 비율: 전송 중, 네트워크 카드(가상이거나 실제) 또는 링크에서 손실된 패킷"
+"Part des segments TCP retransmis sur 15 minutes : paquets perdus en route, par une carte réseau (émulée ou non) ou par le lien.": "15분 동안 재전송된 TCP 세그먼트 비율: 전송 중, 네트워크 카드(가상이거나 실제) 또는 링크에서 손실된 패킷",
+"systemd ne répond plus": "systemd 응답 없음",
+"{{^is_recovery}}{{host}} : systemd ne répond plus ou le système est bloqué.{{/is_recovery}}{{#is_recovery}}{{host}} : systemd répond de nouveau.{{/is_recovery}}": "{{^is_recovery}}{{host}}: systemd가 응답하지 않거나 시스템이 멈추었습니다.{{/is_recovery}}{{#is_recovery}}{{host}}: systemd가 다시 응답합니다.{{/is_recovery}}",
+"Gestionnaire systemd muet depuis 2 minutes (PID 1 figé, bus refusé), démarrage bloqué depuis 15 minutes ou arrêt qui dure. Sans lui, les unités et les minuteries ne sont plus surveillées.": "systemd 관리자가 2분간 무응답(PID 1 멈춤, 버스 거부), 부팅이 15분간 멈추거나 종료가 길어짐. 이가 없으면 단위와 타이머를 더 이상 모니터링할 수 없습니다."
 }
