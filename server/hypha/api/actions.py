@@ -25,7 +25,7 @@ STATUSES = ("pending_approval", "approved", "sent", "running", "succeeded", "fai
 FIELDS = """a.id, a.host_id, h.hostname, a.agent_id, a.kind, a.params, a.reason, a.origin, a.status, a.proposed_by,
             pu.email AS proposed_by_email, a.proposed_by_ai, a.approved_by, au.email AS approved_by_email,
             a.approved_at, a.sent_at, a.finished_at, a.exit_code, a.output, a.expires_at, a.created_at,
-            a.signing_key_id"""
+            a.signing_key_id, a.grant_id"""
 FROM = """FROM agent_actions a LEFT JOIN hosts h ON h.id = a.host_id AND h.org_id = a.org_id
           LEFT JOIN users pu ON pu.id = a.proposed_by LEFT JOIN users au ON au.id = a.approved_by"""
 

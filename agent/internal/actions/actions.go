@@ -49,6 +49,9 @@ type Action struct {
 	Signed    string `json:"signed,omitempty"`
 	Signature string `json:"signature,omitempty"`
 	KeyID     string `json:"key_id,omitempty"`
+	// Grant : accord permanent (§ 55) au nom duquel le geste part, lu dans le contenu signé seul ;
+	// 0 : geste approuvé par un humain.
+	Grant int64 `json:"-"`
 
 	deadline time.Time // échéance ramenée à l'horloge locale
 	refuse   string    // motif d'un refus décidé à la réception (signature)
@@ -122,11 +125,12 @@ func (e *Executor) Capabilities() model.ActionCapabilities {
 	if slices.Contains(c.Kinds, "run_script") {
 		c.Scripts = config.SortedScriptNames(e.cfg.Scripts)
 	}
-	if slices.ContainsFunc(c.Kinds, func(k string) bool { return strings.HasSuffix(k, "_service") }) {
+	if slices.ContainsFunc(c.Kinds, func(k string) bool { return strings.HasSuffix(k, "_service") || k == "reset_failed" }) {
 		c.Services = append(c.Services, e.cfg.Services...)
 		c.DenyServices = append(append(c.DenyServices, selfServices...), e.cfg.DenyServices...)
 	}
 	c.SigningKeyID = e.PinnedKeyID()
+	c.Grants = runtime.GOOS == "linux"
 	return c
 }
 
@@ -204,7 +208,12 @@ func (e *Executor) handle(ctx context.Context, a Action) {
 		e.d.Report(ctx, a.ID, refused(why))
 		return
 	}
-	e.log.Info("action exécutée", "id", a.ID, "geste", a.Kind, "cible", plan.target)
+	if why := guard(ctx, a, plan.target); why != "" {
+		e.log.Warn("action refusée par l'état de l'unité", "id", a.ID, "geste", a.Kind, "motif", why)
+		e.d.Report(ctx, a.ID, refused(why))
+		return
+	}
+	e.log.Info("action exécutée", "id", a.ID, "geste", a.Kind, "cible", plan.target, "accord", a.Grant)
 	e.d.Report(ctx, a.ID, Result{Status: StatusRunning})
 	actx, cancel := context.WithTimeout(ctx, e.cfg.Timeout.D())
 	defer cancel()
@@ -213,6 +222,12 @@ func (e *Executor) handle(ctx context.Context, a Action) {
 	switch a.Kind {
 	case "restart_service", "start_service", "stop_service":
 		code, out := serviceAction(actx, strings.TrimSuffix(a.Kind, "_service"), plan.target)
+		res = finish(code, out)
+		if e.d.CheckService != nil {
+			e.d.CheckService(ctx, plan.target)
+		}
+	case "reset_failed":
+		code, out := resetFailed(actx, plan.target)
 		res = finish(code, out)
 		if e.d.CheckService != nil {
 			e.d.CheckService(ctx, plan.target)
@@ -302,7 +317,7 @@ func (e *Executor) decide(a Action, now time.Time) (plan, string) {
 		return plan{}, fmt.Sprintf("geste %s hors de actions.allow (%s)", a.Kind, strings.Join(e.cfg.Allow, ", "))
 	}
 	switch a.Kind {
-	case "restart_service", "start_service", "stop_service":
+	case "restart_service", "start_service", "stop_service", "reset_failed":
 		name := param(a.Params, "unit")
 		if name == "" {
 			name = param(a.Params, "service")

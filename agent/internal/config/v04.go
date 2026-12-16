@@ -41,7 +41,7 @@ type ActionsConfig struct {
 }
 
 // Gestes que l'agent sait faire (§ 28).
-var ActionKinds = []string{"restart_service", "start_service", "stop_service", "run_script", "update_agent"}
+var ActionKinds = []string{"restart_service", "start_service", "stop_service", "reset_failed", "run_script", "update_agent"}
 
 // DefaultDenyServices : unités jamais touchées par une action, même si services les admet.
 var DefaultDenyServices = []string{"sshd*", "ssh*", "hypha-agent*", "systemd-*"}

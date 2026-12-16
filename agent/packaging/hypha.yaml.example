@@ -216,7 +216,8 @@ auto_update: false
 # Le service de l'agent n'est jamais touché, quelle que soit la liste.
 actions:
   enabled: false
-  # Gestes admis : restart_service, start_service, stop_service, run_script, update_agent.
+  # Gestes admis : restart_service, start_service, stop_service, reset_failed (oublier l'échec
+  # d'une unité qui ne tournera plus), run_script, update_agent.
   allow: [restart_service, start_service, stop_service]
   # Unités systemd ou services Windows admis (motifs) ; "*" = tous, sauf deny_services.
   services: ["*"]

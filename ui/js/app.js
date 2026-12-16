@@ -47,6 +47,8 @@ export const ROUTES = [
   { path: '/downtimes/:id/edit', nav: 'downtimes', title: 'nav.downtimes', load: page(() => import('./pages/downtimes.js')), view: 'form', time: false },
   { path: '/incidents', nav: 'incidents', title: 'nav.incidents', load: page(() => import('./pages/incidents.js')), view: 'list', time: false },
   { path: '/incidents/:id', nav: 'incidents', title: 'nav.incidents', load: page(() => import('./pages/incidents.js')), view: 'detail', time: false },
+  { path: '/oncall', nav: 'oncall', title: 'nav.oncall', load: page(() => import('./pages/oncall.js')), view: 'list', time: false },
+  { path: '/oncall/:id', nav: 'oncall', title: 'nav.oncall', load: page(() => import('./pages/oncall.js')), view: 'detail', time: false },
   { path: '/slos', nav: 'slos', sub: 'slos.list', title: 'nav.slos', load: page(() => import('./pages/slo.js')), view: 'list', time: false },
   { path: '/slos/new', nav: 'slos', sub: 'slos.new', title: 'nav.slos', load: page(() => import('./pages/slo.js')), view: 'form', time: false },
   { path: '/slos/:id', nav: 'slos', sub: 'slos.list', title: 'nav.slos', load: page(() => import('./pages/slo.js')), view: 'detail', time: false },
@@ -74,6 +76,7 @@ export const ROUTES = [
   { path: '/settings/reports', nav: 'settings', sub: 'settings.reports', title: 'nav.settings', load: page(() => import('./pages/settings.js')), view: 'reports', time: false },
   { path: '/settings/audit', nav: 'settings', sub: 'settings.audit', title: 'nav.settings', load: page(() => import('./pages/settings.js')), view: 'audit' },
   { path: '/settings/actions', nav: 'settings', sub: 'settings.actions', title: 'nav.settings', load: page(() => import('./pages/settings.js')), view: 'actions', time: false },
+  { path: '/settings/oncall', nav: 'settings', sub: 'settings.oncall', title: 'nav.settings', load: page(() => import('./pages/settings.js')), view: 'oncall', time: false },
   { path: '/settings/profile', nav: 'settings', sub: 'settings.profile', title: 'nav.settings', load: page(() => import('./pages/settings.js')), view: 'profile', time: false },
 ];
 
@@ -94,14 +97,18 @@ const NAV = [
   { key: 'monitors', icon: 'monitor', path: '/monitors', sub: [['monitors.list', '/monitors'], ['monitors.new', '/monitors/new']] },
   { key: 'downtimes', icon: 'wrench', path: '/downtimes' },
   { key: 'incidents', icon: 'siren', path: '/incidents' },
+  { key: 'oncall', icon: 'agent', path: '/oncall' },
   { key: 'slos', icon: 'flag', path: '/slos', sub: [['slos.list', '/slos'], ['slos.new', '/slos/new']] },
   { key: 'dashboards', icon: 'dashboard', path: '/dashboards' },
   { key: 'synthetics', icon: 'synthetic', path: '/synthetics' },
   { key: 'certificates', icon: 'shield', path: '/certificates' },
   { key: 'rum', icon: 'rum', path: '/rum' },
   { key: 'sessions', icon: 'users', path: '/sessions' },
-  { key: 'settings', icon: 'settings', path: '/settings/keys', sub: [['settings.keys', '/settings/keys'], ['settings.install', '/settings/install'], ['settings.members', '/settings/members'], ['settings.channels', '/settings/channels'], ['settings.logs', '/settings/logs'], ['settings.devices', '/settings/devices'], ['settings.fleet', '/settings/fleet'], ['settings.billing', '/settings/billing'], ['settings.usage', '/settings/usage'], ['settings.status-pages', '/settings/status-pages'], ['settings.reports', '/settings/reports'], ['settings.audit', '/settings/audit'], ['settings.actions', '/settings/actions'], ['settings.profile', '/settings/profile']] },
+  { key: 'settings', icon: 'settings', path: '/settings/keys', sub: [['settings.keys', '/settings/keys'], ['settings.install', '/settings/install'], ['settings.members', '/settings/members'], ['settings.channels', '/settings/channels'], ['settings.logs', '/settings/logs'], ['settings.devices', '/settings/devices'], ['settings.fleet', '/settings/fleet'], ['settings.billing', '/settings/billing'], ['settings.usage', '/settings/usage'], ['settings.status-pages', '/settings/status-pages'], ['settings.reports', '/settings/reports'], ['settings.audit', '/settings/audit'], ['settings.actions', '/settings/actions'], ['settings.oncall', '/settings/oncall'], ['settings.profile', '/settings/profile']] },
 ];
+
+// Agent d'astreinte (§ 55) : en SaaS, seulement dans les espaces admis ; en auto-hébergé, toujours (la page dit s'il manque un modèle).
+export function oncallShown(me) { return !!me && (me.mode !== 'saas' || !!(me.features && me.features.oncall === true)); }
 
 function readPref(key, fallback) {
   try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
@@ -149,13 +156,14 @@ export function startApp(root, me, hooks) {
     const nav = h('nav', { class: 'nav', 'aria-label': t('nav.aria') });
     const cur = parseHash();
     for (const item of NAV) {
+      if (item.key === 'oncall' && !oncallShown(me)) continue;
       const active = match && match.route.nav === item.key;
       nav.appendChild(h('a', { class: ['nav-item', active ? 'active' : null], href: href(item.path), title: t('nav.' + item.key) },
         icon(item.icon, 16), h('span', { class: 'nav-label' }, t('nav.' + item.key)), item.key === 'problems' ? problemBadge() : null));
       if (item.sub) {
         const sub = h('div', { class: ['nav-sub', active ? 'open' : null] });
         for (const [key, p, extra] of item.sub) {
-          if (key === 'settings.billing' && me.mode !== 'saas') continue;
+          if ((key === 'settings.billing' && me.mode !== 'saas') || (key === 'settings.oncall' && !oncallShown(me))) continue;
           let on;
           if (key === 'logs.live') on = active && cur.params.get('live') === '1';
           else if (key === 'logs.search') on = active && cur.params.get('live') !== '1';

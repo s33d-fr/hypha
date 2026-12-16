@@ -90,6 +90,8 @@ type ActionCapabilities struct {
 	DenyServices []string `json:"deny_services"`
 	// SigningKeyID : clé d'approbation épinglée (revue A2), vide si aucune.
 	SigningKeyID string `json:"signing_key_id,omitempty"`
+	// Grants : l'agent vérifie l'état de l'unité avant un geste parti sur accord permanent (§ 55).
+	Grants bool `json:"grants,omitempty"`
 }
 
 // Device : fiche d'un équipement réseau (§ 14, host.device).

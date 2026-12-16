@@ -24,12 +24,14 @@ SEVERITY = {s: i for i, s in enumerate(
     ("emergency", "alert", "critical", "error", "warning", "notice", "info", "debug"))}
 
 LABELS = {
-    "fr": {"subject": "Sujet", "host": "Hôte", "monitor": "Moniteur", "checks": "Contrôles non OK",
+    "fr": {"subject": "Sujet", "host": "Hôte", "monitor": "Moniteur", "unit_logs": "Journal de l'unité (24 h)",
+           "checks": "Contrôles non OK",
            "logs": "Journaux de l'hôte", "metrics": "Métriques (30 min)", "processes": "Processus les plus gourmands",
            "events": "Événements (24 h)", "trace": "Spans de la trace (erreurs et chemin critique)",
            "trace_logs": "Journaux liés à la trace", "truncated": "… (tronqué)",
            "stack": "Pile d'appels", "occurrences": "Dernières occurrences"},
-    "en": {"subject": "Subject", "host": "Host", "monitor": "Monitor", "checks": "Non-OK checks",
+    "en": {"subject": "Subject", "host": "Host", "monitor": "Monitor", "unit_logs": "Unit log (24 h)",
+           "checks": "Non-OK checks",
            "logs": "Host logs", "metrics": "Metrics (30 min)", "processes": "Top processes",
            "events": "Events (24 h)", "trace": "Trace spans (errors and critical path)",
            "trace_logs": "Logs linked to the trace", "truncated": "… (truncated)",
@@ -48,6 +50,21 @@ def host_from_group(group: str | None) -> str | None:
     """Nom d'hôte porté par une clé de groupe de moniteur (`host:app-01,unit:x` → `app-01`)."""
     host = parse_group_key(group or "").get("host")
     return host if host and host != "N/A" else None
+
+
+def unit_from_group(group: str | None) -> str | None:
+    """Service systemd visé par une alerte d'unité ou de minuterie (`timer:x.timer` → `x.service`)."""
+    keys = parse_group_key(group or "")
+    if keys.get("unit"):
+        return keys["unit"]
+    timer = keys.get("timer") or ""
+    return timer.removesuffix(".timer") + ".service" if timer.endswith(".timer") else None
+
+
+def format_unit_logs(rows: list[dict]) -> str:
+    """Dernières lignes écrites par l'unité, dans l'ordre du temps. Un programme écrit souvent son
+    erreur en « info » (sortie standard) : la gravité ne trie rien ici."""
+    return "\n".join(f"- {fmt_ts(r['ts'])} {clip(r['message'], MAX_LOG_MESSAGE)}" for r in rows)
 
 
 def fmt_ts(value) -> str:

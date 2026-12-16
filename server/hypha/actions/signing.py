@@ -35,6 +35,8 @@ log = logging.getLogger("hypha.actions")
 HKDF_SALT = b"hypha/org-signing-keys"
 HKDF_INFO = b"hypha/actions-signing-key/v1"
 PAYLOAD_VERSION = 1
+# Geste parti sur un accord permanent (§ 55) : un agent qui ne connaît pas ses vérifications refuse cette version.
+GRANT_PAYLOAD_VERSION = 2
 MIN_SECRET_BYTES = 16
 
 KEY_SQL = "SELECT key_id, public_key, private_key_enc FROM org_signing_keys WHERE org_id = %s"
@@ -208,6 +210,8 @@ async def sign_action(conn, org_id: int, settings, action: dict) -> tuple[str, s
         "proposed_by": action.get("proposed_by"),
         "key_id": row["key_id"],
     }
+    if action.get("grant_id"):
+        payload.update(v=GRANT_PAYLOAD_VERSION, grant_id=action["grant_id"])
     text = canonical(payload)
     signature = base64.b64encode(priv.sign(text.encode("ascii"))).decode()
     return text, signature, row["key_id"]

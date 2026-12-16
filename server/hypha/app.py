@@ -18,7 +18,7 @@ from .api import (apm, dashboards, events, explain, health, infra, log_filters, 
 from .api import actions, audit_routes, downtimes, incidents, problems, reports, status_pages
 from .api import (certificates, dbm, error_tracking, fleet, inventory, logs_extra, metadata, network,
                   public_dashboards, services, user_sessions)
-from .api import billing
+from .api import billing, oncall
 from .api import provider as provider_routes
 from .api import push as push_routes
 from .api import relay as relay_routes
@@ -173,7 +173,7 @@ def create_app() -> FastAPI:
                    settings_routes, explain):
         app.include_router(module.router, prefix="/api/v1")
     # Alertes, incidents, exploitation (contrat §§ 16 à 24, 28).
-    for module in (problems, downtimes, incidents, status_pages, reports, audit_routes, actions):
+    for module in (problems, downtimes, incidents, status_pages, reports, audit_routes, actions, oncall):
         app.include_router(module.router, prefix="/api/v1")
     app.include_router(status_pages.public_router)
     # Collecte, données, plateforme (contrat §§ 14, 15, 23, 25 à 27, 29, 30).

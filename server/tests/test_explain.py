@@ -30,6 +30,18 @@ def test_host_from_group():
 
 # ── journaux : regroupement, ordre, troncature ─────────────────────────────────
 
+def test_unit_from_group():
+    assert C.unit_from_group("host:a,unit:fail2ban.service") == "fail2ban.service"
+    assert C.unit_from_group("host:a,timer:import.timer") == "import.service"
+    assert C.unit_from_group("host:a") is None and C.unit_from_group(None) is None
+
+
+def test_unit_logs_keep_info_lines_in_time_order():
+    t = datetime(2026, 12, 9, 4, 18, 3, tzinfo=timezone.utc)
+    text = C.format_unit_logs([{"ts": t, "message": "début"}, {"ts": t, "message": "certificate verify failed"}])
+    assert text.index("début") < text.index("certificate verify failed")
+
+
 def test_repeated_lines_are_grouped_with_count():
     rows = [{"ts": at(i), "status": "error", "service": "nginx",
              "message": f"upstream timed out (110) pid {1000 + i} after {i * 7} ms"} for i in range(5)]

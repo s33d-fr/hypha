@@ -8,8 +8,8 @@ import fnmatch
 import re
 import unicodedata
 
-KINDS = ("restart_service", "start_service", "stop_service", "run_script", "update_agent")
-SERVICE_KINDS = ("restart_service", "start_service", "stop_service")
+KINDS = ("restart_service", "start_service", "stop_service", "reset_failed", "run_script", "update_agent")
+SERVICE_KINDS = ("restart_service", "start_service", "stop_service", "reset_failed")
 # Gestes jamais proposés depuis une réponse de l'IA (ni retenus par service.proposals, ni acceptés
 # par POST /actions avec origin.explain) : l'arrêt d'un service se propose à la main.
 AI_REFUSED_KINDS = ("stop_service",)
@@ -28,38 +28,60 @@ _PS_RE = re.compile(r"\b(Restart|Start|Stop)-Service\s+(?:-Name\s+)?(?:\"([^\"]+
                     re.I)
 
 LABELS = {
-    "fr": {"restart_service": "Redémarrer {name} sur {host}", "start_service": "Démarrer {name} sur {host}",
+    "fr": {"reset_failed": "Oublier l’échec de {name} sur {host}",
+           "restart_service": "Redémarrer {name} sur {host}", "start_service": "Démarrer {name} sur {host}",
            "stop_service": "Arrêter {name} sur {host}", "reason": "Correctif proposé par l'IA : {command}"},
-    "en": {"restart_service": "Restart {name} on {host}", "start_service": "Start {name} on {host}",
+    "en": {"reset_failed": "Clear the failed state of {name} on {host}",
+           "restart_service": "Restart {name} on {host}", "start_service": "Start {name} on {host}",
            "stop_service": "Stop {name} on {host}", "reason": "Fix suggested by the AI: {command}"},
-    "es": {"restart_service": "Reiniciar {name} en {host}", "start_service": "Iniciar {name} en {host}",
+    "es": {"reset_failed": "Borrar el estado de fallo de {name} en {host}",
+           "restart_service": "Reiniciar {name} en {host}", "start_service": "Iniciar {name} en {host}",
            "stop_service": "Detener {name} en {host}", "reason": "Corrección propuesta por la IA: {command}"},
-    "de": {"restart_service": "{name} auf {host} neu starten", "start_service": "{name} auf {host} starten",
+    "de": {"reset_failed": "Fehlerstatus von {name} auf {host} zurücksetzen",
+           "restart_service": "{name} auf {host} neu starten", "start_service": "{name} auf {host} starten",
            "stop_service": "{name} auf {host} stoppen", "reason": "Von der KI vorgeschlagene Korrektur: {command}"},
-    "it": {"restart_service": "Riavvia {name} su {host}", "start_service": "Avvia {name} su {host}",
+    "it": {"reset_failed": "Azzera lo stato di errore di {name} su {host}",
+           "restart_service": "Riavvia {name} su {host}", "start_service": "Avvia {name} su {host}",
            "stop_service": "Arresta {name} su {host}", "reason": "Correzione proposta dall’IA: {command}"},
-    "pt": {"restart_service": "Reiniciar {name} em {host}", "start_service": "Iniciar {name} em {host}",
+    "pt": {"reset_failed": "Limpar o estado de falha de {name} em {host}",
+           "restart_service": "Reiniciar {name} em {host}", "start_service": "Iniciar {name} em {host}",
            "stop_service": "Parar {name} em {host}", "reason": "Correção proposta pela IA: {command}"},
-    "pl": {"restart_service": "Uruchom ponownie {name} na {host}", "start_service": "Uruchom {name} na {host}",
+    "pl": {"reset_failed": "Wyczyść stan błędu {name} na {host}",
+           "restart_service": "Uruchom ponownie {name} na {host}", "start_service": "Uruchom {name} na {host}",
            "stop_service": "Zatrzymaj {name} na {host}", "reason": "Poprawka zaproponowana przez AI: {command}"},
-    "el": {"restart_service": "Επανεκκίνηση {name} στο {host}", "start_service": "Εκκίνηση {name} στο {host}",
+    "el": {"reset_failed": "Καθαρισμός κατάστασης αποτυχίας του {name} στο {host}",
+           "restart_service": "Επανεκκίνηση {name} στο {host}", "start_service": "Εκκίνηση {name} στο {host}",
            "stop_service": "Διακοπή {name} στο {host}", "reason": "Διόρθωση που προτείνει η ΤΝ: {command}"},
-    "ar": {"restart_service": "إعادة تشغيل {name} على {host}", "start_service": "تشغيل {name} على {host}",
+    "ar": {"reset_failed": "مسح حالة الفشل لـ {name} على {host}",
+           "restart_service": "إعادة تشغيل {name} على {host}", "start_service": "تشغيل {name} على {host}",
            "stop_service": "إيقاف {name} على {host}", "reason": "إصلاح يقترحه الذكاء الاصطناعي: {command}"},
-    "zh": {"restart_service": "在 {host} 上重启 {name}", "start_service": "在 {host} 上启动 {name}",
+    "zh": {"reset_failed": "清除 {host} 上 {name} 的失败状态",
+           "restart_service": "在 {host} 上重启 {name}", "start_service": "在 {host} 上启动 {name}",
            "stop_service": "在 {host} 上停止 {name}", "reason": "AI 建议的修复：{command}"},
-    "nl": {"restart_service": "{name} herstarten op {host}", "start_service": "{name} starten op {host}", "stop_service": "{name} stoppen op {host}", "reason": "Door de AI voorgestelde oplossing: {command}"},
-    "sv": {"restart_service": "Starta om {name} på {host}", "start_service": "Starta {name} på {host}", "stop_service": "Stoppa {name} på {host}", "reason": "Åtgärd föreslagen av AI: {command}"},
-    "nb": {"restart_service": "Start {name} på nytt på {host}", "start_service": "Start {name} på {host}", "stop_service": "Stopp {name} på {host}", "reason": "Utbedring foreslått av KI: {command}"},
-    "cs": {"restart_service": "Restartovat {name} na {host}", "start_service": "Spustit {name} na {host}", "stop_service": "Zastavit {name} na {host}", "reason": "Opravu navrhla AI: {command}"},
-    "hu": {"restart_service": "{name} újraindítása ezen: {host}", "start_service": "{name} elindítása ezen: {host}", "stop_service": "{name} leállítása ezen: {host}", "reason": "A mesterséges intelligencia javasolt javítása: {command}"},
-    "ro": {"restart_service": "Repornește {name} pe {host}", "start_service": "Pornește {name} pe {host}", "stop_service": "Oprește {name} pe {host}", "reason": "Remediere propusă de IA: {command}"},
-    "sk": {"restart_service": "Reštartovať {name} na {host}", "start_service": "Spustiť {name} na {host}", "stop_service": "Zastaviť {name} na {host}", "reason": "Opravu navrhla AI: {command}"},
-    "hr": {"restart_service": "Ponovno pokreni {name} na {host}", "start_service": "Pokreni {name} na {host}", "stop_service": "Zaustavi {name} na {host}", "reason": "Ispravak koji predlaže umjetna inteligencija: {command}"},
-    "sl": {"restart_service": "Znova zaženi {name} na {host}", "start_service": "Zaženi {name} na {host}", "stop_service": "Ustavi {name} na {host}", "reason": "Popravek, ki ga predlaga umetna inteligenca: {command}"},
-    "tr": {"restart_service": "{host} üzerinde {name} hizmetini yeniden başlat", "start_service": "{host} üzerinde {name} hizmetini başlat", "stop_service": "{host} üzerinde {name} hizmetini durdur", "reason": "Yapay zekânın önerdiği düzeltme: {command}"},
-    "ja": {"restart_service": "{host} の {name} を再起動", "start_service": "{host} の {name} を起動", "stop_service": "{host} の {name} を停止", "reason": "AI が提案する修正：{command}"},
-    "ko": {"restart_service": "{host}에서 {name} 다시 시작", "start_service": "{host}에서 {name} 시작", "stop_service": "{host}에서 {name} 중지", "reason": "AI가 제안한 해결 방법: {command}"},
+    "nl": {"reset_failed": "Foutstatus van {name} op {host} wissen",
+           "restart_service": "{name} herstarten op {host}", "start_service": "{name} starten op {host}", "stop_service": "{name} stoppen op {host}", "reason": "Door de AI voorgestelde oplossing: {command}"},
+    "sv": {"reset_failed": "Rensa felstatus för {name} på {host}",
+           "restart_service": "Starta om {name} på {host}", "start_service": "Starta {name} på {host}", "stop_service": "Stoppa {name} på {host}", "reason": "Åtgärd föreslagen av AI: {command}"},
+    "nb": {"reset_failed": "Fjern feilstatus for {name} på {host}",
+           "restart_service": "Start {name} på nytt på {host}", "start_service": "Start {name} på {host}", "stop_service": "Stopp {name} på {host}", "reason": "Utbedring foreslått av KI: {command}"},
+    "cs": {"reset_failed": "Vymazat stav selhání {name} na {host}",
+           "restart_service": "Restartovat {name} na {host}", "start_service": "Spustit {name} na {host}", "stop_service": "Zastavit {name} na {host}", "reason": "Opravu navrhla AI: {command}"},
+    "hu": {"reset_failed": "{name} hibaállapotának törlése ezen: {host}",
+           "restart_service": "{name} újraindítása ezen: {host}", "start_service": "{name} elindítása ezen: {host}", "stop_service": "{name} leállítása ezen: {host}", "reason": "A mesterséges intelligencia javasolt javítása: {command}"},
+    "ro": {"reset_failed": "Șterge starea de eșec a {name} pe {host}",
+           "restart_service": "Repornește {name} pe {host}", "start_service": "Pornește {name} pe {host}", "stop_service": "Oprește {name} pe {host}", "reason": "Remediere propusă de IA: {command}"},
+    "sk": {"reset_failed": "Vymazať stav zlyhania {name} na {host}",
+           "restart_service": "Reštartovať {name} na {host}", "start_service": "Spustiť {name} na {host}", "stop_service": "Zastaviť {name} na {host}", "reason": "Opravu navrhla AI: {command}"},
+    "hr": {"reset_failed": "Obriši stanje pogreške za {name} na {host}",
+           "restart_service": "Ponovno pokreni {name} na {host}", "start_service": "Pokreni {name} na {host}", "stop_service": "Zaustavi {name} na {host}", "reason": "Ispravak koji predlaže umjetna inteligencija: {command}"},
+    "sl": {"reset_failed": "Počisti stanje napake za {name} na {host}",
+           "restart_service": "Znova zaženi {name} na {host}", "start_service": "Zaženi {name} na {host}", "stop_service": "Ustavi {name} na {host}", "reason": "Popravek, ki ga predlaga umetna inteligenca: {command}"},
+    "tr": {"reset_failed": "{host} üzerinde {name} hata durumunu temizle",
+           "restart_service": "{host} üzerinde {name} hizmetini yeniden başlat", "start_service": "{host} üzerinde {name} hizmetini başlat", "stop_service": "{host} üzerinde {name} hizmetini durdur", "reason": "Yapay zekânın önerdiği düzeltme: {command}"},
+    "ja": {"reset_failed": "{host} の {name} の失敗状態を消去",
+           "restart_service": "{host} の {name} を再起動", "start_service": "{host} の {name} を起動", "stop_service": "{host} の {name} を停止", "reason": "AI が提案する修正：{command}"},
+    "ko": {"reset_failed": "{host}에서 {name}의 실패 상태 지우기",
+           "restart_service": "{host}에서 {name} 다시 시작", "start_service": "{host}에서 {name} 시작", "stop_service": "{host}에서 {name} 중지", "reason": "AI가 제안한 해결 방법: {command}"},
 }
 
 
@@ -170,6 +192,8 @@ def validate_params(kind: str, params, os_name: str | None) -> dict:
     if not isinstance(params, dict):
         raise ValueError("params doit être un objet")
     windows = (os_name or "").lower() == "windows"
+    if kind == "reset_failed" and windows:
+        raise ValueError("reset_failed : unités systemd seulement")
     if kind in SERVICE_KINDS:
         if set(params) - {"unit", "service"} or len(params) != 1:
             raise ValueError("params : {\"unit\": …} (Linux) ou {\"service\": …} (Windows)")
@@ -206,7 +230,7 @@ def capable(capabilities: dict | None, kind: str, params: dict) -> tuple[bool, s
     # Agents 0.13.2 et suivants : motifs actions.services / deny_services annoncés. Même règle que
     # l'agent (suffixe .service facultatif sous Linux, casse ignorée sous Windows) : aucun bouton
     # ne propose un geste que l'agent refusera. Agent plus ancien : pas de motifs, pas de filtre.
-    if kind in ("restart_service", "start_service", "stop_service") and isinstance(act.get("services"), list):
+    if kind in SERVICE_KINDS and isinstance(act.get("services"), list):
         windows = "service" in params
         name = str((params.get("service") if windows else params.get("unit")) or "")
         if not windows and "." not in name:

@@ -6,17 +6,17 @@ import { get, post, put, del, asList, isAbort } from '../api.js';
 import { fmtRel, fmtDateTime, toMs } from '../format.js';
 import { section, empty, panel, modal, field, select, toast, confirmDialog, errorMessage, codeBlock, copyButton, tabs, kv, statusDot } from '../components/ui.js';
 import { dataTable } from '../components/table.js';
-import { getTheme, setTheme } from '../app.js';
+import { getTheme, setTheme, oncallShown } from '../app.js';
 import { renderLogFilters } from './log-filters.js';
 import { renderChannels } from './settings-channels.js';
 
-const VIEWS = ['keys', 'install', 'members', 'channels', 'logs', 'devices', 'fleet', 'billing', 'usage', 'status-pages', 'reports', 'audit', 'actions', 'profile'];
+const VIEWS = ['keys', 'install', 'members', 'channels', 'logs', 'devices', 'fleet', 'billing', 'usage', 'status-pages', 'reports', 'audit', 'actions', 'oncall', 'profile'];
 const ROLES = ['owner', 'admin', 'member', 'viewer'];
 
 export async function render(root, ctx) {
   const view = VIEWS.includes(ctx.route.view) ? ctx.route.view : 'keys';
   ctx.setCrumbs([{ label: t('nav.settings'), href: ctx.href('/settings/keys') }, { label: t('nav.settings.' + view) }]);
-  const shown = VIEWS.filter((k) => k !== 'billing' || (ctx.me && ctx.me.mode === 'saas'));
+  const shown = VIEWS.filter((k) => (k !== 'billing' || (ctx.me && ctx.me.mode === 'saas')) && (k !== 'oncall' || oncallShown(ctx.me)));
   root.appendChild(h('div', { class: 'mb-3' }, tabs(shown.map((k) => ({ key: k, label: t('nav.settings.' + k), href: ctx.href('/settings/' + k) })), view)));
   const body = h('div');
   root.appendChild(body);
@@ -36,6 +36,8 @@ export async function render(root, ctx) {
   if (view === 'reports') return (await import('./settings-reports.js')).renderReports(body, ctx);
   if (view === 'audit') return (await import('./settings-audit.js')).renderAudit(body, ctx);
   if (view === 'actions') return (await import('./settings-actions.js')).renderActions(body, ctx);
+  // Agent d'astreinte (§ 55).
+  if (view === 'oncall') return (await import('./oncall.js')).renderSettings(body, ctx);
   return renderProfile(body, ctx);
 }
 

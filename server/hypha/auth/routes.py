@@ -209,7 +209,8 @@ async def me_payload(conn, p: Principal) -> dict:
         plan = (await get_plan(p.org_id, conn)).code
     return {"user": user, "org": org, "orgs": orgs, "role": p.role, "mode": s.mode, "plan": plan,
             "features": {"explain": s.explain_enabled, "explain_timeout_s": s.llm_timeout_s,
-                         "billing": s.billing_enabled, "billing_open": s.billing_open}}
+                         "billing": s.billing_enabled, "billing_open": s.billing_open,
+                         "oncall": p.org_id is not None and s.oncall_open(p.org_id)}}
 
 
 @router.get("/api/v1/me")

@@ -100,6 +100,11 @@ def _worker(args) -> None:
     worker.run()
 
 
+def _oncall(args) -> None:
+    from .oncall import service
+    service.run()
+
+
 def _facturation(args) -> None:
     import asyncio
     import json
@@ -195,6 +200,7 @@ def main(argv=None) -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("api", help="API HTTP (uvicorn, HYPHA_LISTEN)").set_defaults(fn=_api)
     sub.add_parser("worker", help="moniteurs, synthétiques, agrégats, partitions").set_defaults(fn=_worker)
+    sub.add_parser("oncall", help="agent d'astreinte : enquête sur les alertes (HYPHA_ONCALL_LLM_URL)").set_defaults(fn=_oncall)
     sub.add_parser("migrate", help="applique schema/*.sql").set_defaults(fn=_migrate)
     p = sub.add_parser("create-org", help="crée une organisation")
     p.add_argument("--slug", required=True)

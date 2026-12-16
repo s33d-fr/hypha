@@ -114,6 +114,12 @@ class Settings:
     rum_app_events_per_day: int = 0     # par application RUM et par jour UTC (0 = sans plafond)
     # Passe des comptes S33D supprimés (comptes_supprimes.py) : SaaS seulement, HYPHA_COMPTES_SUPPRIMES=non la coupe.
     deleted_accounts: bool = False
+    # Agent d'astreinte (contrat § 55) : API compatible OpenAI ; vide = agent coupé sur ce serveur.
+    oncall_llm_url: str = ""
+    oncall_llm_model: str = ""
+    oncall_llm_key: str = field(default="", repr=False)
+    oncall_parallel: int = 2        # enquêtes menées en même temps
+    oncall_orgs: tuple[int, ...] = ()   # espaces admis (vide = tous) : le modèle est partagé
 
     @property
     def billing_enabled(self) -> bool:
@@ -123,6 +129,13 @@ class Settings:
     @property
     def explain_enabled(self) -> bool:
         return bool(self.llm_url and self.llm_model)
+
+    @property
+    def oncall_enabled(self) -> bool:
+        return bool(self.oncall_llm_url and self.oncall_llm_model)
+
+    def oncall_open(self, org_id: int) -> bool:
+        return self.oncall_enabled and (not self.oncall_orgs or org_id in self.oncall_orgs)
 
     @property
     def saas(self) -> bool:
@@ -238,6 +251,11 @@ def get_settings() -> Settings:
         caps={name: max(0, _int(env, default)) for name, (env, default) in CAPS.items()},
         rum_app_events_per_day=max(0, _int("HYPHA_RUM_APP_EVENTS_PER_DAY", RUM_APP_EVENTS_PER_DAY)),
         deleted_accounts=mode == "saas" and _bool("HYPHA_COMPTES_SUPPRIMES", True),
+        oncall_llm_url=_env("HYPHA_ONCALL_LLM_URL").rstrip("/").removesuffix("/v1"),
+        oncall_llm_model=_env("HYPHA_ONCALL_LLM_MODEL"),
+        oncall_llm_key=_env("HYPHA_ONCALL_LLM_KEY"),
+        oncall_parallel=min(8, max(1, _int("HYPHA_ONCALL_PARALLEL", 2))),
+        oncall_orgs=tuple(int(x) for x in _env("HYPHA_ONCALL_ORGS").replace(",", " ").split()),
     )
 
 

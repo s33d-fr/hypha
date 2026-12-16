@@ -10,7 +10,7 @@
 name: hypha
 
 x-server: &server
-  image: registre-vm.s33d.fr/hypha/server:${HYPHA_VERSION:-0.21.16}
+  image: registre-vm.s33d.fr/hypha/server:${HYPHA_VERSION:-0.23.0}
   env_file: .env
   environment:
     HYPHA_MODE: selfhosted
@@ -58,8 +58,17 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  # Agent d'astreinte (facultatif) : démarre avec COMPOSE_PROFILES=oncall dans .env.
+  oncall:
+    <<: *server
+    command: ["oncall"]
+    profiles: ["oncall"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   nginx:
-    image: registre-vm.s33d.fr/hypha/web:${HYPHA_VERSION:-0.21.16}
+    image: registre-vm.s33d.fr/hypha/web:${HYPHA_VERSION:-0.23.0}
     ports:
       - "${HYPHA_HTTPS_PORT:-443}:443"
     volumes:

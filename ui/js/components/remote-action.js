@@ -7,7 +7,7 @@ import { href } from '../router.js';
 import { fmtDateTime, fmtDuration, toMs } from '../format.js';
 import { modal, errorMessage, copyButton } from './ui.js';
 
-export const ACTION_KINDS = ['restart_service', 'start_service', 'stop_service', 'run_script', 'update_agent'];
+export const ACTION_KINDS = ['restart_service', 'start_service', 'stop_service', 'reset_failed', 'run_script', 'update_agent'];
 export const FINAL = ['succeeded', 'failed', 'rejected', 'expired', 'refused_by_agent'];
 const STEPS = ['pending_approval', 'approved', 'sent', 'running', 'done'];
 const POLL_MS = 2000;

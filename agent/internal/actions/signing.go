@@ -39,7 +39,8 @@ type pinnedKey struct {
 	PinnedAt  int64  `json:"pinned_at"`
 }
 
-// signedPayload : octets signés par le serveur (JSON canonique).
+// signedPayload : octets signés par le serveur (JSON canonique). Version 2 : geste parti sur un accord
+// permanent (grant_id) ; un agent plus ancien, qui ne connaît pas ses vérifications, la refuse.
 type signedPayload struct {
 	V         int            `json:"v"`
 	ID        int64          `json:"id"`
@@ -49,6 +50,7 @@ type signedPayload struct {
 	Params    map[string]any `json:"params"`
 	ExpiresAt int64          `json:"expires_at"`
 	KeyID     string         `json:"key_id"`
+	GrantID   int64          `json:"grant_id"` // accord permanent (§ 55), 0 : approuvé par un humain
 }
 
 // KeyID rend l'identifiant d'une clé publique (même calcul que le serveur).
@@ -160,9 +162,12 @@ func (e *Executor) verify(a *Action, announced *SigningKey) string {
 	if err := json.Unmarshal([]byte(a.Signed), &p); err != nil {
 		return "contenu signé illisible : action refusée"
 	}
+	a.Grant = 0
 	switch {
-	case p.V != 1:
+	case p.V != 1 && p.V != 2:
 		return fmt.Sprintf("contenu signé de version %d inconnue : action refusée", p.V)
+	case (p.V == 2) != (p.GrantID > 0):
+		return "accord permanent et version du contenu signé incohérents : action refusée"
 	case p.ID != a.ID:
 		return fmt.Sprintf("contenu signé pour l'action %d, reçu comme %d : refusée", p.ID, a.ID)
 	case !strings.EqualFold(p.AgentID, e.d.AgentID) || e.d.AgentID == "":
@@ -170,7 +175,7 @@ func (e *Executor) verify(a *Action, announced *SigningKey) string {
 	case p.KeyID != "" && p.KeyID != pinnedID:
 		return fmt.Sprintf("action signée par la clé %s, clé épinglée %s : refusée", p.KeyID, pinnedID)
 	}
-	a.Kind, a.Params, a.ExpiresAt = p.Kind, p.Params, p.ExpiresAt
+	a.Kind, a.Params, a.ExpiresAt, a.Grant = p.Kind, p.Params, p.ExpiresAt, p.GrantID
 	return ""
 }
 

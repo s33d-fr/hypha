@@ -17,6 +17,8 @@ CHECK_WINDOW = timedelta(minutes=15)
 EVENT_WINDOW = timedelta(hours=24)
 PROCESS_LOOKBACK = timedelta(days=3)
 MAX_LOG_ROWS = 1000
+MAX_UNIT_ROWS = 25
+UNIT_WINDOW = timedelta(hours=24)
 
 HOST_METRICS = ["system.cpu.usage", "system.mem.pct_used", "system.load.norm.1", "system.disk.in_use",
                 "system.swap.pct_used", "system.net.bytes_rcvd", "system.net.bytes_sent",
@@ -34,6 +36,16 @@ async def _host(conn, org_id: int, host_id: int | None = None, hostname: str | N
         return await fetch_one(conn, f"SELECT {HOST_FIELDS} FROM hosts WHERE org_id = %s AND hostname = %s "
                                      "ORDER BY last_seen DESC LIMIT 1", (org_id, hostname))
     return None
+
+
+async def unit_section(conn, ctx: C.Context, org_id: int, host: dict, unit: str, end: datetime) -> None:
+    """Ce que l'unité en cause a écrit, toutes gravités : passe avant les journaux de l'hôte."""
+    rows = await fetch_all(conn, """
+        SELECT ts, left(message, 600) AS message FROM logs
+         WHERE org_id = %s AND host_id = %s AND ts > %s AND ts <= %s AND attributes @> %s::jsonb
+         ORDER BY ts DESC, id DESC LIMIT %s
+    """, (org_id, host["id"], end - UNIT_WINDOW, end, json.dumps({"journald": {"unit": unit}}), MAX_UNIT_ROWS))
+    ctx.add("unit_logs", C.format_unit_logs(rows[::-1]))
 
 
 async def host_sections(conn, ctx: C.Context, org_id: int, host: dict, start: datetime, end: datetime) -> None:
@@ -189,5 +201,8 @@ async def collect(conn, org_id: int, req: Request) -> C.Context:
         start, end = anchor - WINDOW / 2, min(anchor + WINDOW / 2, now)
 
     if host is not None:
+        unit = C.unit_from_group(req.group) if req.kind == "alert" else None
+        if unit:
+            await unit_section(conn, ctx, org_id, host, unit, end)
         await host_sections(conn, ctx, org_id, host, start, end)
     return ctx
