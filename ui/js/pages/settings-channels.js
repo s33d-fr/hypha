@@ -7,10 +7,18 @@ import { section, empty, panel, modal, field, select, toast, confirmDialog, erro
 import { dataTable } from '../components/table.js';
 import { isAdmin } from './ops-shared.js';
 
-export const KINDS = ['email', 'push', 'webhook', 'slack', 'teams', 'mattermost', 'discord', 'googlechat', 'telegram', 'ntfy', 'pagerduty', 'opsgenie', 'glpi'];
+export const KINDS = ['email', 'push', 'webhook', 'slack', 'teams', 'mattermost', 'discord', 'googlechat', 'telegram', 'ntfy', 'pagerduty', 'opsgenie'];
+// Outils de tickets (§§ 57, 58) : réglés dans Réglages › Gestion des tickets, choisis par les moniteurs comme les autres canaux.
+export const TICKET_KINDS = ['glpi', 'servicenow', 'jira', 'itop', 'znuny', 'redmine'];
 const URL_KINDS = ['webhook', 'slack', 'teams', 'mattermost', 'discord', 'googlechat'];
 
-// Champs propres à chaque type (§ 18). secret : saisi masqué, jamais affiché dans la liste.
+// Champs propres à chaque type (§ 18). secret : saisi masqué, jamais affiché dans la liste ; bool : case à cocher.
+const ID = (v) => /^\d{1,9}$/.test(v);
+// Communs aux outils de tickets (§ 58) : seuil d'ouverture, maintenances ouvertes en changements.
+const TICKET_COMMON = [
+  { key: 'min_state', required: true, options: ['ALERT', 'WARN'], def: 'ALERT', label: 'tickets.f.min_state', hint: 'tickets.h.min_state' },
+  { key: 'maintenances', bool: true, def: false, label: 'tickets.f.maintenances', hint: 'tickets.h.maintenances' },
+];
 const FIELDS = {
   telegram: [
     { key: 'bot_token', secret: true, required: true, placeholder: '123456789:AA…', check: (v) => /^\d{5,}:[\w-]{20,}$/.test(v) },
@@ -36,15 +44,93 @@ const FIELDS = {
     { key: 'entities_id', required: false, placeholder: '0', check: (v) => /^\d{1,9}$/.test(v) },
     { key: 'itilcategories_id', required: false, check: (v) => /^\d{1,9}$/.test(v) },
     { key: 'requesttypes_id', required: false, check: (v) => /^\d{1,9}$/.test(v) },
+    ...TICKET_COMMON,
+  ],
+  // when : champ montré (et gardé) seulement si la condition tient ; redraw : redessine au changement.
+  servicenow: [
+    { key: 'url', required: true, placeholder: 'https://exemple.service-now.com', check: (v) => /^https:\/\/[^\s/]+/i.test(v) },
+    { key: 'auth', required: true, options: ['basic', 'oauth'], def: 'basic', redraw: true },
+    { key: 'username', required: true, when: (c) => (c.auth || 'basic') === 'basic' },
+    { key: 'password', secret: true, required: true, when: (c) => (c.auth || 'basic') === 'basic' },
+    { key: 'client_id', required: true, when: (c) => c.auth === 'oauth' },
+    { key: 'client_secret', secret: true, required: true, when: (c) => c.auth === 'oauth' },
+    { key: 'assignment_group', required: false },
+    { key: 'caller_id', required: false },
+    { key: 'category', required: false },
+    { key: 'resolve_state', required: false, placeholder: '6', check: (v) => /^\d{1,3}$/.test(v) },
+    { key: 'close_code', required: false, placeholder: 'Solution provided' },
+    { key: 'change_type', required: false, placeholder: 'normal' },
+    ...TICKET_COMMON,
+  ],
+  jira: [
+    { key: 'url', required: true, placeholder: 'https://exemple.atlassian.net', check: (v) => /^https:\/\/[^\s/]+/i.test(v) },
+    { key: 'deployment', required: true, options: ['cloud', 'datacenter'], def: 'cloud', redraw: true },
+    { key: 'email', required: true, placeholder: 'ops@exemple.fr', when: (c) => (c.deployment || 'cloud') === 'cloud', check: (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) },
+    { key: 'api_token', secret: true, required: true, when: (c) => (c.deployment || 'cloud') === 'cloud' },
+    { key: 'pat', secret: true, required: true, when: (c) => c.deployment === 'datacenter' },
+    { key: 'project_key', required: true, placeholder: 'OPS', check: (v) => /^[A-Z][A-Z0-9_]{0,29}$/.test(v) },
+    { key: 'issue_type', required: false, placeholder: 'Task' },
+    { key: 'incident_issue_type', required: false },
+    { key: 'change_issue_type', required: false },
+    { key: 'resolve_transition', required: false },
+    { key: 'resolution', required: false },
+    ...TICKET_COMMON,
+  ],
+  itop: [
+    { key: 'url', required: true, placeholder: 'https://itop.exemple.fr', check: (v) => /^https?:\/\/[^\s/]+/i.test(v) },
+    { key: 'username', required: true },
+    { key: 'password', secret: true, required: true },
+    { key: 'org_id', required: true, placeholder: '2', check: ID },
+    { key: 'caller_id', required: true, check: ID },
+    { key: 'team_id', required: true, check: ID },
+    { key: 'agent_id', required: true, check: ID },
+    { key: 'service_id', required: false, check: ID },
+    { key: 'servicesubcategory_id', required: false, check: ID },
+    { key: 'class', required: false, placeholder: 'UserRequest', check: (v) => /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(v) },
+    { key: 'incident_class', required: false, placeholder: 'Incident', check: (v) => /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(v) },
+    { key: 'change_class', required: false, placeholder: 'NormalChange', check: (v) => /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(v) },
+    { key: 'impact', required: false, placeholder: '2', check: (v) => /^[123]$/.test(v) },
+    { key: 'resolve_stimulus', required: false, placeholder: 'ev_resolve', check: (v) => /^ev_[a-z_]{1,36}$/.test(v) },
+    { key: 'resolution_code', required: false },
+    ...TICKET_COMMON,
+  ],
+  znuny: [
+    { key: 'url', required: true, placeholder: 'https://znuny.exemple.fr/otrs', check: (v) => /^https?:\/\/[^\s/]+/i.test(v) },
+    { key: 'username', required: true },
+    { key: 'password', secret: true, required: true },
+    { key: 'webservice', required: false, placeholder: 'GenericTicketConnectorREST', check: (v) => /^[A-Za-z0-9_.-]{1,100}$/.test(v) },
+    { key: 'queue', required: false, placeholder: 'Raw' },
+    { key: 'customer_user', required: true },
+    { key: 'ticket_type', required: false },
+    { key: 'incident_type', required: false },
+    { key: 'change_type', required: false },
+    { key: 'new_state', required: false, placeholder: 'new' },
+    { key: 'resolve_state', required: false, placeholder: 'closed successful' },
+    ...TICKET_COMMON,
+  ],
+  redmine: [
+    { key: 'url', required: true, placeholder: 'https://redmine.exemple.fr', check: (v) => /^https?:\/\/[^\s/]+/i.test(v) },
+    { key: 'api_key', secret: true, required: true },
+    { key: 'project', required: true, placeholder: 'exploitation', check: (v) => /^[A-Za-z0-9_.-]{1,100}$/.test(v) },
+    { key: 'tracker_id', required: false, check: ID },
+    { key: 'incident_tracker_id', required: false, check: ID },
+    { key: 'change_tracker_id', required: false, check: ID },
+    { key: 'new_status_id', required: false, check: ID },
+    { key: 'resolve_status_id', required: false, check: ID },
+    ...TICKET_COMMON,
   ],
 };
+const fieldLabel = (kind, f) => t(f.label || ('channels.f.' + kind + '.' + f.key));
+const fieldHint = (kind, f) => t(f.hint || ('channels.h.' + kind + '.' + f.key));
+
+const shownField = (f, cfg) => !f.when || f.when(cfg || {});
 
 function emptyConfig(kind) {
   if (kind === 'email') return { to: [] };
   if (kind === 'push') return { all: true };
   if (URL_KINDS.includes(kind)) return kind === 'webhook' ? { url: '', headers: {} } : { url: '' };
   const cfg = {};
-  for (const f of FIELDS[kind] || []) cfg[f.key] = f.def !== undefined ? f.def : '';
+  for (const f of FIELDS[kind] || []) if (shownField(f, cfg)) cfg[f.key] = f.def !== undefined ? f.def : '';
   return cfg;
 }
 
@@ -59,6 +145,10 @@ export function channelTarget(c) {
     case 'pagerduty': return t('channels.target.pagerduty', { k: tail(cfg.routing_key) });
     case 'opsgenie': return t('channels.target.opsgenie', { r: String(cfg.region || 'eu').toUpperCase() });
     case 'glpi': { let host = ''; try { host = new URL(cfg.url || '').host; } catch (e) { host = ''; } return t('channels.target.glpi', { h: host || '-' }); }
+    case 'servicenow': { let host = ''; try { host = new URL(cfg.url || '').host; } catch (e) { host = ''; } return t('channels.target.servicenow', { h: host || '-' }); }
+    case 'jira': { let host = ''; try { host = new URL(cfg.url || '').host; } catch (e) { host = ''; } return t('channels.target.jira', { h: host || '-', p: cfg.project_key || '-' }); }
+    case 'itop': case 'znuny': { let host = ''; try { host = new URL(cfg.url || '').host; } catch (e) { host = ''; } return t('channels.target.' + c.kind, { h: host || '-' }); }
+    case 'redmine': { let host = ''; try { host = new URL(cfg.url || '').host; } catch (e) { host = ''; } return t('channels.target.redmine', { h: host || '-', p: cfg.project || '-' }); }
     default: {
       const url = cfg.url || '';
       try { const u = new URL(url); return u.host + (u.pathname.length > 1 ? '/…' : ''); } catch (e) { return url ? url.slice(0, 40) : '-'; }
@@ -125,10 +215,11 @@ function pushRecipients(c, onChange) {
   return box;
 }
 
-function channelDialog(ctx, existing) {
+// labels : titres et bouton propres à une page (Gestion des tickets) ; sinon ceux des canaux.
+export function channelDialog(ctx, existing, kinds = KINDS, labels = {}) {
   let saved = existing ? JSON.parse(JSON.stringify(existing)) : null;
   let changed = false;
-  const c = existing ? JSON.parse(JSON.stringify(existing)) : { kind: 'email', name: '', config: emptyConfig('email'), enabled: true };
+  const c = existing ? JSON.parse(JSON.stringify(existing)) : { kind: kinds[0], name: '', config: emptyConfig(kinds[0]), enabled: true };
   c.config = c.config && typeof c.config === 'object' ? c.config : emptyConfig(c.kind);
   const box = h('div', { class: 'col gap-3' });
   const err = h('div', { class: 'small', style: { color: 'var(--crit)' }, hidden: true });
@@ -139,7 +230,7 @@ function channelDialog(ctx, existing) {
     clear(box);
     const name = h('input', { class: 'input', value: c.name || '' });
     name.addEventListener('input', () => { c.name = name.value; drawButtons(); });
-    box.appendChild(field(t('channels.f.kind'), select(KINDS.map((k) => ({ value: k, label: t('channels.kind.' + k) })), c.kind, (v) => { c.kind = v; c.config = emptyConfig(v); draw(); drawButtons(); }, { disabled: !!saved })));
+    box.appendChild(field(t('channels.f.kind'), select(kinds.map((k) => ({ value: k, label: t('channels.kind.' + k) })), c.kind, (v) => { c.kind = v; c.config = emptyConfig(v); draw(); drawButtons(); }, { disabled: !!saved })));
     box.appendChild(h('div', { class: 'xsmall muted', style: { marginTop: '-6px' } }, t('channels.kind_desc.' + c.kind)));
     box.appendChild(field(t('channels.f.name'), name));
     if (c.kind === 'email') {
@@ -164,14 +255,28 @@ function channelDialog(ctx, existing) {
       }
     } else {
       for (const f of FIELDS[c.kind] || []) {
+        if (!shownField(f, c.config)) continue;
+        if (f.bool) {
+          const cb = h('input', { type: 'checkbox', checked: c.config[f.key] === true });
+          cb.addEventListener('change', () => { c.config[f.key] = cb.checked; drawButtons(); });
+          box.appendChild(h('div', h('label', { class: 'check' }, cb, fieldLabel(c.kind, f)), h('div', { class: 'xsmall muted' }, fieldHint(c.kind, f))));
+          continue;
+        }
         let ctl;
-        if (f.options) ctl = select(f.options.map((o) => ({ value: o, label: t('channels.opt.' + f.key + '.' + o) })), c.config[f.key] || f.def, (v) => { c.config[f.key] = v; drawButtons(); });
+        if (f.options) ctl = select(f.options.map((o) => ({ value: o, label: t('channels.opt.' + f.key + '.' + o) })), c.config[f.key] || f.def, (v) => {
+          c.config[f.key] = v;
+          if (f.redraw) {               // champs dépendants : ceux qui disparaissent sont retirés de la configuration
+            for (const g of FIELDS[c.kind]) if (!shownField(g, c.config)) delete c.config[g.key]; else if (c.config[g.key] === undefined) c.config[g.key] = g.def !== undefined ? g.def : '';
+            draw();
+          }
+          drawButtons();
+        });
         else if (f.secret) ctl = secretInput(c.config[f.key], f.placeholder, (v) => { c.config[f.key] = v; drawButtons(); });
         else {
           ctl = h('input', { class: 'input mono', value: c.config[f.key] || '', placeholder: f.placeholder || '', spellcheck: 'false' });
           ctl.addEventListener('input', () => { c.config[f.key] = ctl.value.trim(); drawButtons(); });
         }
-        box.appendChild(field(t('channels.f.' + c.kind + '.' + f.key) + (f.required ? '' : ' (' + t('channels.optional') + ')'), ctl, t('channels.h.' + c.kind + '.' + f.key)));
+        box.appendChild(field(fieldLabel(c.kind, f) + (f.required ? '' : ' (' + t('channels.optional') + ')'), ctl, fieldHint(c.kind, f)));
       }
     }
     // Langue des messages du canal (le push suit la langue de chaque appareil) ; français par défaut, non stocké.
@@ -198,9 +303,10 @@ function channelDialog(ctx, existing) {
     if (c.kind === 'push') return c.config.all || (c.config.users || []).length ? null : t('channels.err.push_users');
     if (URL_KINDS.includes(c.kind)) return /^https:\/\//i.test(c.config.url || '') ? null : t('channels.err.https');
     for (const f of FIELDS[c.kind] || []) {
+      if (!shownField(f, c.config) || f.bool) continue;
       const v = String(c.config[f.key] || '');
-      if (f.required && !v) return t('form.required', { field: t('channels.f.' + c.kind + '.' + f.key) });
-      if (v && f.check && !f.check(v)) return t('channels.err.format', { field: t('channels.f.' + c.kind + '.' + f.key) });
+      if (f.required && !v) return t('form.required', { field: fieldLabel(c.kind, f) });
+      if (v && f.check && !f.check(v)) return t('channels.err.format', { field: fieldLabel(c.kind, f) });
     }
     return null;
   }
@@ -210,7 +316,7 @@ function channelDialog(ctx, existing) {
   const testLabel = h('span');
   testBtn.appendChild(testLabel);
   function drawButtons() {
-    saveBtn.textContent = saved ? t('action.save') : t('channels.create');
+    saveBtn.textContent = saved ? t('action.save') : t(labels.create || 'channels.create');
     saveBtn.disabled = !!saved && !dirty();
     testLabel.textContent = !saved || dirty() ? t('channels.save_and_test') : t('channels.test');
   }
@@ -257,7 +363,7 @@ function channelDialog(ctx, existing) {
   draw();
   drawButtons();
   const m = modal({
-    title: existing ? t('channels.edit') : t('channels.new'), body: box,
+    title: existing ? t(labels.edit || 'channels.edit') : t(labels.new || 'channels.new'), body: box,
     actions: [h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, t('action.close')), testBtn, saveBtn],
     onClose: () => { if (changed) ctx.refresh(); },
   });
@@ -268,9 +374,11 @@ export async function renderChannels(root, ctx) {
   const admin = isAdmin(ctx.me);
   root.appendChild(h('div', { class: 'querybar' }, h('span', { class: 'muted small grow' }, t('channels.intro')),
     admin ? h('button', { class: 'btn primary', type: 'button', onclick: () => channelDialog(ctx, null) }, icon('plus', 14), t('channels.new')) : null));
+  root.appendChild(h('div', { class: 'callout mb-3' }, icon('ticket', 16), h('span', { class: 'small' }, t('channels.tickets_moved'), ' ',
+    h('a', { href: ctx.href('/settings/tickets') }, t('nav.settings.tickets')))));
   if (!admin) root.appendChild(h('div', { class: 'callout mb-3' }, icon('lock', 16), h('span', { class: 'small' }, t('channels.admin_only'))));
   root.appendChild(panel(t('nav.settings.channels'), listEl, { flush: true }));
-  await section(listEl, async () => asList(await get('/channels', null, { signal: ctx.signal }), 'channels'), (list) => {
+  await section(listEl, async () => asList(await get('/channels', null, { signal: ctx.signal }), 'channels').filter((c) => !TICKET_KINDS.includes(c.kind)), (list) => {
     if (!list.length) return empty(t('channels.none_title'), t('channels.none_text'), admin ? h('button', { class: 'btn primary', type: 'button', onclick: () => channelDialog(ctx, null) }, icon('plus', 14), t('channels.new')) : null);
     return dataTable({
       columns: [

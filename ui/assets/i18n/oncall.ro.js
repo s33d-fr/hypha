@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Ștergerea unei stări de eșec',
   'act.label.reset_failed': 'Șterge starea de eșec a {target} pe {host}',
   'act.label.reset_failed_nohost': 'Ștergerea unei stări de eșec: {target}',
+  'oc.hold.badge': 'Agentul de gardă lucrează',
+  'oc.hold.title': 'Agentul de gardă se ocupă de această alertă. Nimeni nu este anunțat înainte de {d}, decât dacă termină mai devreme.',
+  'oc.hold.label': 'Așteptare înainte de anunțare',
+  'oc.hold.hint': 'În modul „Acționează pe bază de acord”, o alertă acoperită de un acord așteaptă agentul cel mult acest interval. Dacă o rezolvă, nimeni nu este anunțat; altfel, notificarea pleacă. O alertă P1 anunță întotdeauna imediat.',
+  'oc.hold.none': 'Anunță imediat',
 };

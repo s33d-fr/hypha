@@ -75,6 +75,57 @@ def ready(host: dict, kind: str, unit: str | None = None) -> bool:
 ADMIN = "SELECT 1 AS x FROM memberships WHERE org_id = %s AND user_id = %s AND role IN ('owner', 'admin')"
 
 
+async def permit(conn, org: int, kind: str, host: dict, unit: str, now: datetime) -> tuple[dict | None, str | None]:
+    """Accord qui laisse partir ce geste maintenant, ou le motif de son absence."""
+    held, grant = "no_grant", None
+    for g in await fetch_all(conn, "SELECT * FROM oncall_grants WHERE org_id = %s AND gesture = %s AND revoked_at IS NULL "
+                                   "AND expires_at > now() ORDER BY id", (org, kind)):
+        if not covers(g, kind, host["hostname"], unit, now):
+            continue
+        # L'accord vaut tant que son auteur est administrateur de l'espace.
+        if g["created_by"] is None or await fetch_one(conn, ADMIN, (org, g["created_by"])) is None:
+            continue
+        if not in_hours(g, now):
+            held = "hours"
+            continue
+        used = await fetch_one(conn, "SELECT count(*) AS n FROM agent_actions WHERE org_id = %s AND grant_id = %s "
+                                     "AND created_at > now() - interval '24 hours'", (org, g["id"]))
+        if used["n"] >= g["max_per_day"]:
+            held = "quota"
+            continue
+        grant = g
+        break
+    if grant is None:
+        return None, held
+    if await fetch_one(conn, "SELECT id FROM agent_actions WHERE org_id = %s AND host_id = %s AND grant_id IS NOT NULL "
+                             "AND kind = %s AND params ->> 'unit' = %s AND created_at > %s LIMIT 1",
+                       (org, host["host_id"], kind, unit, now - REPEAT)):
+        return grant, "repeat"
+    return grant, None
+
+
+def able(host: dict | None, kind: str, unit: str) -> bool:
+    return (host is not None and host["agent_id"] is not None and host.get("kind") == "agent" and ready(host, kind, unit))
+
+
+async def possible(conn, settings, org: int, group_key: str, now: datetime) -> bool:
+    """Un geste pourrait-il régler cette alerte ? Mêmes règles que `act`, sans conclusion de l'agent. Une unité
+    déjà traitée dans les 24 h est une rechute : aucun geste, même d'une autre famille, ne fait attendre."""
+    name = parse_group_key(group_key or "").get("host")
+    units = {k: target(group_key, k) for k in KIND.values()}
+    if not name or not any(units.values()) or not signing.enabled(settings):
+        return False
+    host = await host_agent(conn, org, hostname=name)
+    if host is None or await fetch_one(conn, "SELECT id FROM agent_actions WHERE org_id = %s AND host_id = %s AND grant_id "
+                                             "IS NOT NULL AND params ->> 'unit' = ANY(%s::text[]) AND created_at > %s LIMIT 1",
+                                       (org, host["host_id"], [u for u in units.values() if u], now - REPEAT)):
+        return False
+    for kind, unit in units.items():
+        if unit and able(host, kind, unit) and (await permit(conn, org, kind, host, unit, now))[1] is None:
+            return True
+    return False
+
+
 async def act(conn, settings, run: dict, verdict: dict) -> tuple[int | None, int | None, str | None]:
     """Fait partir le geste conclu, ou dit pourquoi il ne part pas. Même transaction que le verdict.
     Rend (action, accord, motif)."""
@@ -101,33 +152,11 @@ async def act(conn, settings, run: dict, verdict: dict) -> tuple[int | None, int
     if cfg["breaker_at"] is not None:
         return None, None, "breaker"
     host = await host_agent(conn, org, host_id=run["host_id"]) if run["host_id"] else None
-    if host is None or host["agent_id"] is None or host.get("kind") != "agent" or not ready(host, kind, unit):
+    if not able(host, kind, unit):
         return None, None, "agent"
-    now = datetime.now(timezone.utc)
-    held, grant = "no_grant", None
-    for g in await fetch_all(conn, "SELECT * FROM oncall_grants WHERE org_id = %s AND gesture = %s AND revoked_at IS NULL "
-                                   "AND expires_at > now() ORDER BY id", (org, kind)):
-        if not covers(g, kind, host["hostname"], unit, now):
-            continue
-        # L'accord vaut tant que son auteur est administrateur de l'espace.
-        if g["created_by"] is None or await fetch_one(conn, ADMIN, (org, g["created_by"])) is None:
-            continue
-        if not in_hours(g, now):
-            held = "hours"
-            continue
-        used = await fetch_one(conn, "SELECT count(*) AS n FROM agent_actions WHERE org_id = %s AND grant_id = %s "
-                                     "AND created_at > now() - interval '24 hours'", (org, g["id"]))
-        if used["n"] >= g["max_per_day"]:
-            held = "quota"
-            continue
-        grant = g
-        break
-    if grant is None:
-        return None, None, held
-    if await fetch_one(conn, "SELECT id FROM agent_actions WHERE org_id = %s AND host_id = %s AND grant_id IS NOT NULL "
-                             "AND kind = %s AND params ->> 'unit' = %s AND created_at > %s LIMIT 1",
-                       (org, host["host_id"], kind, unit, now - REPEAT)):
-        return None, grant["id"], "repeat"
+    grant, held = await permit(conn, org, kind, host, unit, datetime.now(timezone.utc))
+    if held is not None:
+        return None, grant and grant["id"], held
     return await _send(conn, settings, run, verdict, host, kind, unit, grant)
 
 

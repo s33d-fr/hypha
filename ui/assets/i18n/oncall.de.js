@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Fehlerzustand löschen',
   'act.label.reset_failed': 'Fehlerstatus von {target} auf {host} zurücksetzen',
   'act.label.reset_failed_nohost': 'Fehlerzustand löschen: {target}',
+  'oc.hold.badge': 'Bereitschaftsagent arbeitet',
+  'oc.hold.title': 'Der Bereitschaftsagent bearbeitet diesen Alarm. Vor {d} wird niemand benachrichtigt, außer er gibt früher ab.',
+  'oc.hold.label': 'Wartezeit vor der Benachrichtigung',
+  'oc.hold.hint': 'Im Modus „Mit Freigabe handeln“ wartet ein Alarm, den eine Freigabe abdeckt, höchstens so lange auf den Agenten. Behebt er ihn, wird niemand benachrichtigt; sonst geht die Benachrichtigung raus. Ein P1-Alarm benachrichtigt immer sofort.',
+  'oc.hold.none': 'Sofort benachrichtigen',
 };

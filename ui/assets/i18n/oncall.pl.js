@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Wyczyścić stan błędu',
   'act.label.reset_failed': 'Wyczyść stan błędu {target} na {host}',
   'act.label.reset_failed_nohost': 'Wyczyścić stan błędu: {target}',
+  'oc.hold.badge': 'Agent dyżurny pracuje',
+  'oc.hold.title': 'Agent dyżurny zajmuje się tym alertem. Nikt nie zostanie powiadomiony przed {d}, chyba że agent skończy wcześniej.',
+  'oc.hold.label': 'Czas oczekiwania przed powiadomieniem',
+  'oc.hold.hint': 'W trybie „Działanie za zgodą” alert objęty zgodą czeka na agenta najwyżej tyle czasu. Jeśli agent go usunie, nikt nie dostaje powiadomienia; w przeciwnym razie powiadomienie wychodzi. Alert P1 zawsze powiadamia od razu.',
+  'oc.hold.none': 'Powiadom od razu',
 };

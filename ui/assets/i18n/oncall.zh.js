@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': '清除失败状态',
   'act.label.reset_failed': '清除 {host} 上 {target} 的失败状态',
   'act.label.reset_failed_nohost': '清除失败状态：{target}',
+  'oc.hold.badge': '值班代理处理中',
+  'oc.hold.title': '值班代理正在处理此告警。{d} 之前不会通知任何人，除非它提前结束。',
+  'oc.hold.label': '通知前的等待时间',
+  'oc.hold.hint': '在“经批准后执行”模式下，授权范围内的告警最多等待代理这么长时间。若代理解决了告警，则不通知任何人；否则发出通知。P1 告警始终立即通知。',
+  'oc.hold.none': '立即通知',
 };

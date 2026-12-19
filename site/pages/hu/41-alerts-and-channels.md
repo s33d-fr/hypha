@@ -5,8 +5,8 @@ title: Riasztások, Problémák nézet és értesítési csatornák
 nav: Riasztások és csatornák
 section: Riasztás és beavatkozás
 order: 41
-updated: 2026-11-21
-description: "A HYPHA Problémák nézete, a nyugtázás, a prioritások, az eszkalációk és a tizenhárom értesítési csatorna: e-mail, push-értesítések, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, GLPI."
+updated: 2026-12-19
+description: "A HYPHA Problémák nézete, a nyugtázás, a prioritások, az eszkalációk, az értesítési csatornák (e-mail, push-értesítések, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie) és a jegykezelő eszközök: GLPI, ServiceNow, Jira, iTop, Znuny, Redmine."
 lead: Egyetlen lista arról, ami nincs rendben, prioritás szerint rendezve, és értesítések, amelyek oda jutnak el, ahol a csapat dolgozik.
 ---
 ## A Problémák nézet
@@ -46,23 +46,38 @@ Szűrők: prioritás, állapot, nyugtázott vagy nem, leállás vagy függőség
 | ntfy | szerver, téma, opcionális token |
 | PagerDuty | útválasztási kulcs (Events API v2): indítás, majd feloldás |
 | Opsgenie | API-kulcs és régió (EU vagy US): létrehozás, majd lezárás |
-| GLPI | REST API-cím, alkalmazás-token és egy felhasználó API-tokenje: jegy nyílik riasztáskor, megoldódik helyreálláskor (lásd alább) |
+| GLPI, ServiceNow, Jira, iTop, Znuny, Redmine | jegykezelő eszközök, csatlakoztatásuk: Beállítások › Jegykezelés (lásd alább) |
 
 Minden küldésnek 10 másodperce van a sikerre, és két újrapróbálkozása. A csatorna titkai (tokenek, kulcsok, fejlécek) soha többé nem jelennek meg.
 
 Az SMS-értesítések, amelyeket a Pro és az Entreprise csomagokhoz terveztünk (egyenként 0,10 € + ÁFA), még nem nyíltak meg.
 
-### GLPI-csatorna
+### Jegykezelő eszközök
 
-Egy riasztás jegyet nyit a [GLPI](https://glpi-project.org) rendszerben a REST API-ján (`apirest.php`) keresztül; a helyreállás megoldja azt.
+A Beállítások › **Jegykezelés** csatlakoztatja a GLPI-t, a ServiceNow-t, a Jirát (Cloud vagy Data Center, a Jira Service Managementtel együtt), az iTopot, a Znunyt (vagy a közösségi OTRS-t) és a Redmine-t. A HYPHA háromféle jegyet nyit bennük:
 
-- **Riasztás** (ALERT, WARN, nincs adat): jegy nyílik, a címe a monitor és a csoport, majd egy stabil hivatkozás (`[HYPHA-1a2b3c4d5e]`); a sürgőssége a monitor prioritását követi (P1 very high-tól P5 very low-ig). Amíg a jegy nincs megoldva, az emlékeztetők, az eszkalációk és a romlás **nyomon követési bejegyzést** adnak hozzá, ahelyett hogy másik jegyet nyitnának.
-- **Helyreállás**: egy „helyreállt” nyomon követési bejegyzés, majd egy **megoldás**: a jegy „Solved” állapotú lesz (a lezárás a GLPI-nál és a jóváhagyási szabályánál marad).
-- **Teszt küldése**: egy jegy nyílik, majd azonnal megoldódik.
+- **Problémák**: az eszközt csatornaként kell hozzáadni azokhoz a monitorokhoz, amelyeknek jegyet kell nyitniuk. Monitoronként és csoportonként egy jegy, amíg nincs megoldva. Alapértelmezés szerint csak riasztás nyit jegyet; a „Figyelmeztetés és riasztás” beállítás a figyelmeztetéseket és a hiányzó adatokat is hozzáveszi.
+- **Bejelentett incidensek**: egy eszköz **Incidensek** jelölőnégyzete minden bejelentett incidenshez jegyet nyit benne (lásd: [Incidensek](/hu/docs/incidents/)), súlyosságtól függetlenül. Minden állapotváltozás jegyzetet ír bele; az incidens megoldása megoldja a jegyet. Egy incidens jegyei az incidens oldalán jelennek meg.
+- **Karbantartások**: a karbantartások jelölőnégyzetével minden ütemezett karbantartásból **változás** lesz (lásd: [Leállások](/hu/docs/downtimes/)), az időablakával együtt. Egy módosítás jegyzetet ír bele; az ablak vége vagy a karbantartás törlése lezárja (ServiceNow és iTop: csak jegyzet, a változás lezárása a változáskezelési folyamatukra marad). A létrehozásakor már véget ért karbantartás semmit sem nyit; az ismétlődő karbantartás egyetlen változást nyit.
 
-Beállítások: a cím (`https://your-glpi/apirest.php`, vagy a GLPI címe, automatikusan kiegészítve), az **alkalmazás-token** (Setup › General › API: a REST API bekapcsolása, majd egy API-kliens a tokenjével) és egy **felhasználó API-tokenje** (Preferences › Remote access keys), lehetőleg egy szolgáltatásfiók Technician profillal (jegyet létrehozhat, nyomon követési bejegyzést és megoldást adhat hozzá). Opcionális: típus (incident vagy request), entitás, ITIL-kategória, kérés forrása (GLPI numerikus azonosítók). Az API-t kizárólag tokenekkel éri el a rendszer: nincs bejelentkezés és jelszó. Minden küldéshez egy munkamenet nyílik, majd záródik. A privát hálózaton lévő GLPI-t csak akkor éri el a rendszer, ha a munkaterület engedélyezi a privát célpontokat (saját üzemeltetés).
+A cím stabil hivatkozást hordoz (`[HYPHA-1a2b3c4d5e]`), amely a ServiceNow korrelációs mezőjébe és Jira-címkeként is bekerül. A további értesítések (emlékeztető, eszkaláció, instabilitás, ismétlés) jegyzetet írnak a nyitott jegybe. Helyreálláskor a HYPHA megoldja a jegyet, majd újraolvassa: az eszköz által nem alkalmazott megoldás hibaként jelenik meg.
 
-Tesztelve a GLPI 12.0.2-vel (hivatalos image, MariaDB 11.4): jegy nyílt „very high” sürgősséggel egy P1 monitorhoz, az emlékeztető nyomon követési bejegyzést adott hozzá, nyomon követési bejegyzés és megoldás helyreálláskor („Solved” állapot), csatornateszt, elutasított token (az `ERROR_GLPI_LOGIN_USER_TOKEN` hiba változtatás nélkül megjelenítve).
+**Követés**: a HYPHA kétpercenként újraolvas minden nyitott jegyet. A szám, az állapot és a felelős személy megjelenik a problémán, az incidensen és a Beállítások › Jegykezelés oldalon. Az eszközben kézzel lezárt jegy soha nem zárja le a riasztást; az a helyreállás, amelyet nem sikerült továbbítani, ennél az újraolvasásnál pótlódik.
+
+Semmi sem vész el, ha az eszköz nem érhető el: a kérés a HYPHA sorában vár, és 24 órán át újrapróbálkozik 1, 2, 5, 15, 30, majd 60 perc után (vagy az eszköz által kért késleltetés után). Minden létrehozás előtt a HYPHA megkeresi a hivatkozást az eszközben: a létrehozás után megszakadt küldés a meglévő jegyet veszi át, ahelyett hogy egy másodikat nyitna. A **Próbaküldés** jegyet nyit, jegyzetet ír bele, és azonnal megoldja.
+
+| Eszköz | Hozzáférés | Mit tesz a HYPHA |
+|---|---|---|
+| GLPI | REST API-cím (`apirest.php`), alkalmazás-token, egy felhasználó API-tokenje (Preferences › Remote access keys), lehetőleg egy szolgáltatásfiók Technician profillal | jegy (incidens vagy kérés), nyomon követési bejegyzések, megoldás („Solved” állapot); karbantartás változásként, a végén megoldva. Sürgősség a monitor prioritása szerint. Nem kötelező: entitás, ITIL-kategória, kérés forrása |
+| ServiceNow | a példány címe, fiók és jelszó vagy OAuth-kliens; itil szerepkör | incidens, munkajegyzetek, beállítható megoldási állapot és kód (üres kód: a példány egy aktív kódja); karbantartás változási kérelemként (`change_request`, beállítható típus), jegyzet a végén |
+| Jira | a webhely címe, API-token (Cloud) vagy személyes hozzáférési token (Data Center), projektkulcs | a választott típusú jegy (nem kötelező típusok incidensekhez és karbantartásokhoz), megjegyzések, átmenet kész állapotba |
+| iTop | cím, „REST Services User” profilú fiók, szervezet, csapat és ügyintéző | felhasználói kérés (vagy incidens, beállítható osztály), privát napló; helyreálláskor hozzárendelés a csapathoz és az ügyintézőhöz (az iTop nem old meg új kérést), majd megoldás; karbantartás normál változásként, jegyzet a végén, a lezárás a változáskezelési folyamatra marad |
+| Znuny | `/otrs` végű cím, ügyintéző és jelszó, meglévő ügyfélfelhasználó, a GenericTicketConnectorREST sablonból importált webszolgáltatás | jegy a választott sorban egy belső cikkel, utána belső cikkek, beállítható lezárási állapot („closed successful”); karbantartás a választott típusú jegyként. Az újraolvasások Znuny-munkameneten keresztül történnek: a jelszó soha nem jelenik meg címben |
+| Redmine | cím, API-kulcs (bekapcsolt REST webszolgáltatás), projekt | a választott tracker feladata, megjegyzések, lezárt állapot; karbantartás az ablak dátumaival ellátott feladatként |
+
+A GLPI, az iTop, a Znuny és a Redmine http-címet is elfogad egy saját hálózaton lévő eszközhöz; a ServiceNow és a Jira https-t követel meg. A privát hálózaton lévő eszközt csak akkor éri el a rendszer, ha a munkaterület engedélyezi a privát célpontokat (saját üzemeltetés).
+
+2026 decemberében kipróbálva a Jira Cloud, egy ServiceNow fejlesztői példány (csak itil szerepkörű fiókkal), a GLPI 12.0.3, az iTop 3.2.2, a Znuny 7.3.8 és a Redmine 6.1.7 ellen: mindegyiknél a csatorna próbája, bejelentett incidens megnyitva, majd megoldva, karbantartás változásként megnyitva, majd lezárva, az eszközben végzett, majd újraolvasott hozzárendelés. Jira: egy valódi riasztás 30 másodperc alatt jegyet nyitott, a kézzel lezárt jegyet pedig újraolvasta a HYPHA a riasztás lezárása nélkül. ServiceNow: a „Solution provided” ezen a példányon már nem létezik; ha a mező üresen marad, a megoldási kód a példány által elfogadott kódok közül kerül ki.
 
 ## Eszkalációk
 

@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Vymazať stav zlyhania',
   'act.label.reset_failed': 'Vymazať stav zlyhania {target} na {host}',
   'act.label.reset_failed_nohost': 'Vymazať stav zlyhania: {target}',
+  'oc.hold.badge': 'Pohotovostný agent pracuje',
+  'oc.hold.title': 'Pohotovostný agent rieši túto výstrahu. Pred {d} nebude nikto upozornený, ak neskončí skôr.',
+  'oc.hold.label': 'Čakanie pred upozornením',
+  'oc.hold.hint': 'V režime „Konať na základe súhlasu“ čaká výstraha krytá súhlasom na agenta najviac tento čas. Ak ju vyrieši, nikto nie je upozornený; inak sa upozornenie odošle. Výstraha P1 upozorní vždy okamžite.',
+  'oc.hold.none': 'Upozorniť okamžite',
 };

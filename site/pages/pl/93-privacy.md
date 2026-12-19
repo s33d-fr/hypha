@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /pl/privacy/
 title: Polityka prywatności HYPHA
-updated: 2026-12-11
+updated: 2026-12-19
 description: "Jak S33D przetwarza dane osobowe w usłudze HYPHA: dane konta i rozliczeń, dane monitorowania klientów, okresy retencji, podmioty przetwarzające, hosting we Francji, prawa osób, których dane dotyczą."
-lead: "HYPHA jest hostowana przez S33D na własnej infrastrukturze, we Francji. Ta strona mówi, jakie dane przetwarzamy, po co, jak długo, z kim i jak skorzystać ze swoich praw. Wersja z 11 grudnia 2026. To tłumaczenie na język polski udostępniono dla wygody; wiążąca jest wersja francuska."
+lead: "HYPHA jest hostowana przez S33D na własnej infrastrukturze, we Francji. Ta strona mówi, jakie dane przetwarzamy, po co, jak długo, z kim i jak skorzystać ze swoich praw. Wersja z 17 grudnia 2026. To tłumaczenie na język polski udostępniono dla wygody; wiążąca jest wersja francuska."
 ---
 > Tłumaczenie udostępnione dla wygody. Wiążąca jest wyłącznie wersja francuska.
 
@@ -86,7 +86,7 @@ Dane są dostępne wyłącznie dla pracowników S33D, którzy potrzebują ich do
 
 Żaden inny podmiot przetwarzający nie otrzymuje danych z Usługi: żadnego narzędzia pomiaru oglądalności, żadnej sieci reklamowej, żadnego dostawcy AI. Powiadomienia SMS, zapowiedziane jako wkrótce, spowodują aktualizację tej listy przed ich otwarciem.
 
-Kanały powiadomień konfigurowane przez klienta (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooki) otrzymują alerty na polecenie klienta; są to jego własni dostawcy. Podobnie konektory chmurowe czytają konta wskazane przez klienta, z jego własnych agentów.
+Kanały powiadomień konfigurowane przez klienta (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooki) i jego narzędzia do obsługi zgłoszeń (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) otrzymują alerty, a jeśli klient tak zdecyduje, także jego zgłoszone incydenty i okna serwisowe, na polecenie klienta; są to jego własni dostawcy. HYPHA odczytuje też w tych narzędziach do obsługi zgłoszeń stan i osobę przypisaną zgłoszeń, które otworzył. Podobnie konektory chmurowe czytają konta wskazane przez klienta, z jego własnych agentów.
 
 S33D może ujawnić dane organom, które się o nie zwracają w ramach prawnych.
 
@@ -110,7 +110,7 @@ S33D szyfruje wymianę danych (HTTPS), przechowuje wyłącznie odcisk kluczy API
 
 Żadnych ciasteczek reklamowych ani z sieci społecznościowych. Strona płatności Stripe ustawia własne ciasteczka, podlegające polityce Stripe.
 
-Skrypt RUM, który klient umieszcza na własnych witrynach, ustawia ciasteczko `hypha_sid`: losowo wygenerowany identyfikator sesji, usuwany po 30 minutach bezczynności, który odnajdują logi dostępu serwera klienta (opcja `data-cookie="false"` je wyłącza). Rejestruje oglądane strony, kliknięcia (nazwa elementu, nigdy wpisana wartość) i wywołania sieciowe (adres bez parametrów, status, czas trwania) oraz domyślnie usuwa parametry adresu. SDK dla Androida i iOS rejestrują te same dane w aplikacjach klienta. Sesje odtworzone z logów dostępu nigdy nie przechowują wartości ciasteczka: tylko odcisk obliczony z użyciem sekretu właściwego dla przestrzeni roboczej. Klient informuje swoich odwiedzających o tym pomiarze i uzyskuje ich zgodę, gdy wymaga tego prawo.
+Skrypt RUM, który klient umieszcza na własnych witrynach, ustawia ciasteczko `hypha_sid`: losowo wygenerowany identyfikator sesji, usuwany po 30 minutach bezczynności, który odnajdują logi dostępu serwera klienta (opcja `data-cookie="false"` je wyłącza). Rejestruje oglądane strony, kliknięcia (nazwa elementu, nigdy wpisana wartość) i wywołania sieciowe (adres bez parametrów, status, czas trwania) oraz domyślnie usuwa parametry adresu. SDK dla Androida i iOS rejestrują te same dane w aplikacjach klienta. Sesje odtworzone z logów dostępu nigdy nie przechowują wartości ciasteczka: tylko odcisk obliczony z użyciem sekretu właściwego dla przestrzeni roboczej. Klient informuje swoich odwiedzających o tym pomiarze i uzyskuje ich zgodę, gdy wymaga tego prawo. Gdy klient wysyła dzienniki dostępu swoich serwerów, strona z oglądalnością liczy też odwiedziny jego witryn i ich źródło: odcisk adresu i przeglądarki, obliczony z tym samym sekretem, służy do tego najwyżej cztery dni, potem zostają tylko liczby dzienne. S33D liczy w ten sposób odwiedziny hypha.s33d.fr.
 
 ## 8. Twoje prawa
 

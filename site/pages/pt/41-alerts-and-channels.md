@@ -5,8 +5,8 @@ title: Alertas, vista Problemas e canais de notificação
 nav: Alertas e canais
 section: Alertar e agir
 order: 41
-updated: 2026-11-21
-description: "A vista Problemas do HYPHA, a confirmação, as prioridades, os escalonamentos e os treze canais de notificação: correio eletrónico, notificações push, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, GLPI."
+updated: 2026-12-19
+description: "A vista Problemas do HYPHA, a confirmação, as prioridades, os escalonamentos, os canais de notificação (correio eletrónico, notificações push, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie) e as ferramentas de pedidos: GLPI, ServiceNow, Jira, iTop, Znuny, Redmine."
 lead: Uma única lista do que está mal, ordenada por prioridade, e notificações que chegam ao lugar onde a equipa trabalha.
 ---
 ## A vista Problemas
@@ -46,23 +46,38 @@ Filtros: prioridade, estado, confirmado ou não, retido por uma inatividade prog
 | ntfy | servidor, tópico, token opcional |
 | PagerDuty | chave de encaminhamento (Events API v2): disparar e depois resolver |
 | Opsgenie | chave de API e região (UE ou EUA): criar e depois fechar |
-| GLPI | endereço da API REST, token de aplicação e token de API de um utilizador: pedido aberto no alerta, resolvido na recuperação (ver abaixo) |
+| GLPI, ServiceNow, Jira, iTop, Znuny, Redmine | ferramentas de pedidos, ligadas em Definições › Gestão de tickets (ver abaixo) |
 
 Cada envio tem 10 segundos para ter êxito e duas novas tentativas. Os segredos de um canal (tokens, chaves, cabeçalhos) nunca voltam a ser mostrados.
 
 As notificações por SMS, previstas para as fórmulas Pro e Entreprise (0,10 € sem IVA cada), ainda não estão abertas.
 
-### Canal GLPI
+### Ferramentas de pedidos
 
-Um alerta abre um pedido no [GLPI](https://glpi-project.org) através da sua API REST (`apirest.php`); a recuperação resolve-o.
+Definições › **Gestão de tickets** liga o GLPI, o ServiceNow, o Jira (Cloud ou Data Center, incluindo o Jira Service Management), o iTop, o Znuny (ou o OTRS Community) e o Redmine. O HYPHA abre aí três tipos de pedidos:
 
-- **Alerta** (ALERT, WARN, sem dados): é aberto um pedido, intitulado com o monitor e o grupo seguidos de uma referência estável (`[HYPHA-1a2b3c4d5e]`); a sua urgência segue a prioridade do monitor (P1 muito alta a P5 muito baixa). Enquanto esse pedido não for resolvido, os lembretes, os escalonamentos e os agravamentos acrescentam-lhe um **acompanhamento** em vez de abrirem outro pedido.
-- **Recuperação**: um acompanhamento «recuperado» e depois uma **solução**: o pedido passa a «Resolvido» (o encerramento fica com o GLPI e a sua regra de aprovação).
-- **Enviar um teste**: um pedido aberto e resolvido logo a seguir.
+- **Problemas**: a ferramenta é acrescentada como canal aos monitores que devem abrir pedidos. Um pedido por monitor e por grupo enquanto não estiver resolvido. Por predefinição, só um alerta abre um; a definição «Aviso e alerta» acrescenta os avisos e a ausência de dados.
+- **Incidentes declarados**: a caixa **Incidentes** de uma ferramenta abre aí um pedido para cada incidente declarado (ver [Incidentes](/pt/docs/incidents/)), seja qual for a sua gravidade. Cada mudança de estado escreve aí uma nota; o incidente resolvido resolve o pedido. Os pedidos de um incidente são mostrados na sua página.
+- **Manutenções**: com a caixa das manutenções, cada manutenção agendada torna-se uma **mudança** (ver [Inatividade programada](/pt/docs/downtimes/)), com a sua janela. Uma alteração escreve aí uma nota; o fim da janela ou a eliminação da manutenção fecha-a (ServiceNow e iTop: só uma nota, o fecho de uma mudança fica a cargo do seu processo de mudanças). Uma manutenção já terminada quando é criada não abre nada; uma manutenção recorrente abre uma só mudança.
 
-Definições: o endereço (`https://your-glpi/apirest.php`, ou o endereço do GLPI, completado automaticamente), o **token de aplicação** (Setup › General › API: ativar a API REST e depois um cliente de API com o seu token) e um **token de API de utilizador** (Preferences › Remote access keys), de preferência uma conta de serviço com o perfil Technician (autorizada a criar pedidos e a acrescentar acompanhamentos e soluções). Opcionais: tipo (incidente ou pedido), entidade, categoria ITIL, origem do pedido (IDs numéricos do GLPI). A API é acedida apenas com tokens: sem nome de utilizador nem palavra-passe. Uma sessão é aberta e depois fechada a cada envio. Um GLPI numa rede privada só é alcançado quando o espaço de trabalho permite alvos privados (alojamento próprio).
+O título leva uma referência estável (`[HYPHA-1a2b3c4d5e]`), escrita também no campo de correlação do ServiceNow e como etiqueta do Jira. As notificações seguintes (lembrete, escalonamento, instabilidade, repetição) escrevem uma nota no pedido aberto. Na recuperação, o HYPHA resolve o pedido e depois relê-o: uma resolução que a ferramenta não aplicou é mostrada como erro.
 
-Testado com o GLPI 12.0.2 (imagem oficial, MariaDB 11.4): pedido aberto com urgência «muito alta» para um monitor P1, acompanhamento acrescentado pelo lembrete, acompanhamento e solução na recuperação (estado «Resolvido»), teste do canal, token rejeitado (o erro `ERROR_GLPI_LOGIN_USER_TOKEN` mostrado tal como está).
+**Seguimento**: a cada dois minutos, o HYPHA relê cada pedido aberto. O número, o estado e a pessoa atribuída são mostrados no problema, no incidente e em Definições › Gestão de tickets. Um pedido fechado à mão na ferramenta nunca fecha o alerta; uma recuperação que não pôde ser transmitida é recuperada nesta releitura.
+
+Nada se perde quando a ferramenta está inacessível: o pedido de envio aguarda na fila do HYPHA e é repetido após 1, 2, 5, 15, 30 e depois 60 minutos (ou após o prazo pedido pela ferramenta) durante 24 horas. Antes de cada criação, o HYPHA procura a referência na ferramenta: um envio interrompido após a criação retoma o pedido existente em vez de abrir um segundo. **Enviar um teste** abre um pedido, escreve nele uma nota e resolve-o logo a seguir.
+
+| Ferramenta | Acesso | O que o HYPHA faz |
+|---|---|---|
+| GLPI | endereço da API REST (`apirest.php`), token de aplicação, token de API de um utilizador (Preferences › Remote access keys), de preferência uma conta de serviço com o perfil Technician | pedido (incidente ou requisição), acompanhamentos, solução (estado «Resolvido»); manutenção como mudança, resolvida no fim. Urgência segundo a prioridade do monitor. Opcionais: entidade, categoria ITIL, origem do pedido |
+| ServiceNow | endereço da instância, conta e palavra-passe ou cliente OAuth; função itil | incidente, notas de trabalho, estado e código de resolução configuráveis (código vazio: um código ativo da instância); manutenção como pedido de mudança (`change_request`, tipo configurável), nota no fim |
+| Jira | endereço do site, token de API (Cloud) ou token de acesso pessoal (Data Center), chave do projeto | pedido do tipo escolhido (tipos opcionais para incidentes e manutenções), comentários, transição para um estado concluído |
+| iTop | endereço, conta com o perfil «REST Services User», organização, equipa e agente | pedido de utilizador (ou incidente, classe configurável), registo privado; na recuperação, atribuição à equipa e ao agente (o iTop não resolve um pedido novo) e depois resolução; manutenção como mudança normal, nota no fim, fecho deixado ao processo de mudanças |
+| Znuny | endereço terminado em `/otrs`, agente e palavra-passe, utilizador cliente existente, serviço web importado do modelo GenericTicketConnectorREST | pedido na fila escolhida com um artigo interno, artigos internos depois, estado de fecho configurável («closed successful»); manutenção como pedido do tipo escolhido. As releituras passam por uma sessão do Znuny: a palavra-passe nunca aparece num endereço |
+| Redmine | endereço, chave de API (serviço web REST ativado), projeto | tarefa do tracker escolhido, notas, estado fechado; manutenção como tarefa datada com a janela |
+
+O GLPI, o iTop, o Znuny e o Redmine aceitam um endereço http para uma ferramenta da sua rede; o ServiceNow e o Jira exigem https. Uma ferramenta numa rede privada só é alcançada quando o espaço de trabalho permite alvos privados (alojamento próprio).
+
+Testado em dezembro de 2026 com o Jira Cloud, uma instância de programador do ServiceNow (conta só com a função itil), GLPI 12.0.3, iTop 3.2.2, Znuny 7.3.8 e Redmine 6.1.7: em cada um, teste do canal, incidente declarado aberto e depois resolvido, manutenção aberta como mudança e depois fechada, atribuição feita na ferramenta e depois relida. Jira: um alerta real abriu um pedido em 30 segundos, e um pedido fechado à mão foi relido sem fechar o alerta. ServiceNow: «Solution provided» já não existe nessa instância; deixado vazio, o código de resolução é escolhido entre os códigos que a instância aceita.
 
 ## Escalonamentos
 

@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /ro/privacy/
 title: Politica de confidențialitate HYPHA
-updated: 2026-12-11
+updated: 2026-12-19
 description: "Cum prelucrează S33D datele cu caracter personal în serviciul HYPHA: date de cont și de facturare, datele de monitorizare ale clienților, perioade de retenție, persoane împuternicite, găzduire în Franța, drepturile persoanelor vizate."
-lead: "HYPHA este găzduită de S33D pe propria infrastructură, în Franța. Această pagină spune ce date prelucrăm, de ce, cât timp, cu cine și cum îți poți exercita drepturile. Versiunea din 11 decembrie 2026. Această traducere în română are caracter informativ; versiunea franceză prevalează."
+lead: "HYPHA este găzduită de S33D pe propria infrastructură, în Franța. Această pagină spune ce date prelucrăm, de ce, cât timp, cu cine și cum îți poți exercita drepturile. Versiunea din 17 decembrie 2026. Această traducere în română are caracter informativ; versiunea franceză prevalează."
 ---
 > Această traducere are caracter informativ. Doar versiunea franceză face fe.
 
@@ -86,7 +86,7 @@ Datele sunt accesibile doar personalului S33D care are nevoie de ele pentru Serv
 
 Nicio altă persoană împuternicită nu primește date de la Serviciu: niciun instrument de măsurare a audienței, nicio rețea publicitară, niciun furnizor de IA. Notificările SMS, anunțate ca fiind în curând, vor duce la o actualizare a acestei liste înainte de deschiderea lor.
 
-Canalele de notificare pe care le configurează clientul (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhook-uri) primesc alerte la instrucțiunile clientului; sunt proprii furnizori ai clientului. De asemenea, conectorii cloud citesc conturile pe care clientul le desemnează, de la proprii săi agenți.
+Canalele de notificare pe care le configurează clientul (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhook-uri) și instrumentele sale de gestionare a tichetelor (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) primesc alerte și, dacă clientul alege acest lucru, incidentele declarate și mentenanțele sale, la instrucțiunile clientului; sunt proprii furnizori ai clientului. HYPHA recitește, de asemenea, în aceste instrumente de gestionare a tichetelor, starea și persoana atribuită ale tichetelor pe care le-a deschis. De asemenea, conectorii cloud citesc conturile pe care clientul le desemnează, de la proprii săi agenți.
 
 S33D poate comunica date autorităților care le cer într-un cadru legal.
 
@@ -110,7 +110,7 @@ S33D criptează schimburile (HTTPS), păstrează doar amprenta cheilor API, înr
 
 Niciun cookie publicitar sau de rețea socială. Pagina de plată Stripe setează propriile cookie-uri, guvernate de politica Stripe.
 
-Scriptul RUM pe care clientul îl plasează pe propriile site-uri setează un cookie `hypha_sid`: un identificator de sesiune generat aleatoriu, șters după 30 de minute de inactivitate, pe care jurnalele de acces ale serverului clientului îl regăsesc (opțiunea `data-cookie="false"` îl elimină). Înregistrează paginile vizualizate, clicurile (numele elementului, niciodată o valoare introdusă) și apelurile de rețea (adresă fără parametri, stare, durată) și elimină implicit parametrii de adresă. SDK-urile Android și iOS înregistrează aceleași date în aplicațiile clientului. Sesiunile reconstituite din jurnalele de acces nu păstrează niciodată valoarea unui cookie: doar o amprentă calculată cu un secret propriu spațiului de lucru. Clientul își informează vizitatorii despre această măsurare și obține consimțământul lor atunci când legea o cere.
+Scriptul RUM pe care clientul îl plasează pe propriile site-uri setează un cookie `hypha_sid`: un identificator de sesiune generat aleatoriu, șters după 30 de minute de inactivitate, pe care jurnalele de acces ale serverului clientului îl regăsesc (opțiunea `data-cookie="false"` îl elimină). Înregistrează paginile vizualizate, clicurile (numele elementului, niciodată o valoare introdusă) și apelurile de rețea (adresă fără parametri, stare, durată) și elimină implicit parametrii de adresă. SDK-urile Android și iOS înregistrează aceleași date în aplicațiile clientului. Sesiunile reconstituite din jurnalele de acces nu păstrează niciodată valoarea unui cookie: doar o amprentă calculată cu un secret propriu spațiului de lucru. Clientul își informează vizitatorii despre această măsurare și obține consimțământul lor atunci când legea o cere. Când clientul trimite jurnalele de acces ale serverelor sale, pagina de audiență numără și vizitele site-urilor sale și proveniența lor: o amprentă a adresei și a browserului, calculată cu același secret, servește la aceasta cel mult patru zile, apoi rămân doar numere pe zi. S33D numără astfel și vizitele pe hypha.s33d.fr.
 
 ## 8. Drepturile tale
 

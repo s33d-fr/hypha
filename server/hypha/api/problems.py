@@ -84,7 +84,7 @@ async def list_problems(priority: str | None = None, acked: bool | None = None,
             SELECT m.id AS monitor_id, m.name AS monitor_name, m.type, m.priority, m.tags, m.query,
                    ms.group_key AS "group",
                    ms.state, ms.value, ms.since, ms.last_notified, ms.acked_by, ms.acked_at, ms.ack_comment,
-                   u.email AS acked_by_email, ms.suppressed, ms.flapping, ms.escalation_step,
+                   u.email AS acked_by_email, ms.suppressed, ms.flapping, ms.escalation_step, ms.held_until,
                    (m.muted_until IS NOT NULL AND m.muted_until > now()) AS muted
               FROM monitor_states ms JOIN monitors m ON m.id = ms.monitor_id
               LEFT JOIN users u ON u.id = ms.acked_by
@@ -97,7 +97,23 @@ async def list_problems(priority: str | None = None, acked: bool | None = None,
              GROUP BY l.ref
         """, (p.org_id,)) if rows else []
         books = await service_link.runbooks(conn, p.org_id) if rows else {}
-    return ok(present(rows, {r["ref"]: r["incident_id"] for r in links}, now_ms(), books))
+        # Outils de tickets (§ 57) : tickets vivants de chaque problème (numéro, adresse, personne affectée).
+        tickets = await fetch_all(conn, """
+            SELECT l.monitor_id, l.group_key, l.state, l.ext_key, l.ext_url, l.ext_status, l.ext_assignee,
+                   l.last_error, c.kind, c.name AS channel_name
+              FROM ticket_links l JOIN notification_channels c ON c.id = l.channel_id
+             WHERE l.org_id = %s AND l.state IN ('pending', 'open') AND l.object_type = 'alert'
+             ORDER BY l.id
+        """, (p.org_id,)) if rows else []
+    out = present(rows, {r["ref"]: r["incident_id"] for r in links}, now_ms(), books)
+    by_object: dict[str, list] = {}
+    for tk in tickets:
+        by_object.setdefault(f"{tk['monitor_id']}|{tk['group_key']}", []).append(
+            {k: tk[k] for k in ("state", "ext_key", "ext_url", "ext_status", "ext_assignee", "last_error", "kind",
+                                "channel_name")})
+    for x in out:
+        x["tickets"] = by_object.get(f"{x['monitor_id']}|{x['group']}", [])
+    return ok(out)
 
 
 @router.get("/problems/count")

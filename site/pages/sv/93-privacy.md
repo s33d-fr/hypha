@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /sv/privacy/
 title: HYPHA:s integritetspolicy
-updated: 2026-12-11
+updated: 2026-12-19
 description: "Hur S33D behandlar personuppgifter i tjänsten HYPHA: konto- och faktureringsdata, kunders övervakningsdata, lagringstider, biträden, hosting i Frankrike, de registrerades rättigheter."
-lead: HYPHA hostas av S33D på den egna infrastrukturen, i Frankrike. Den här sidan anger vilka data vi behandlar, varför, hur länge, med vem och hur du utövar dina rättigheter. Version från den 11 december 2026. Denna svenska översättning tillhandahålls för information; den franska versionen har företräde.
+lead: HYPHA hostas av S33D på den egna infrastrukturen, i Frankrike. Den här sidan anger vilka data vi behandlar, varför, hur länge, med vem och hur du utövar dina rättigheter. Version från den 17 december 2026. Denna svenska översättning tillhandahålls för information; den franska versionen har företräde.
 ---
 
 > Denna översättning är avsedd som information. Endast den franska versionen är juridiskt bindande.
@@ -87,7 +87,7 @@ Data är bara åtkomliga för den S33D-personal som behöver dem för Tjänsten,
 
 Inget annat biträde tar emot data från Tjänsten: inget verktyg för publikmätning, inget annonsnätverk, ingen AI-leverantör. SMS-aviseringar, som aviserats som kommande, leder till en uppdatering av den här listan innan de öppnas.
 
-De aviseringskanaler som kunden konfigurerar (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooks) tar emot larm på kundens instruktioner; det är kundens egna leverantörer. På samma sätt läser molnkopplingar de konton som kunden pekar ut, från kundens egna agenter.
+De aviseringskanaler som kunden konfigurerar (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooks) och kundens ärendehanteringsverktyg (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) tar emot larm och, om kunden väljer det, kundens anmälda incidenter och underhållsfönster, på kundens instruktioner; det är kundens egna leverantörer. HYPHA läser också, i dessa ärendehanteringsverktyg, tillbaka status och tilldelad person för de ärenden som HYPHA har öppnat. På samma sätt läser molnkopplingar de konton som kunden pekar ut, från kundens egna agenter.
 
 S33D kan lämna ut data till myndigheter som begär det inom en rättslig ram.
 
@@ -111,7 +111,7 @@ S33D krypterar utbytena (HTTPS), sparar bara fingeravtrycket för API-nycklar, r
 
 Ingen reklam- eller sociala nätverks-cookie. Stripes betalningssida sätter egna cookies, som styrs av Stripes policy.
 
-RUM-skriptet som kunden placerar på sina egna webbplatser sätter en cookie `hypha_sid`: en slumpmässigt dragen sessionsidentifierare, som raderas efter 30 minuters inaktivitet och som åtkomstloggarna på kundens server hittar igen (alternativet `data-cookie="false"` tar bort den). Det registrerar visade sidor, klick (elementets namn, aldrig ett inmatat värde) och nätverksanrop (adress utan parametrar, status, varaktighet), och tar som standard bort adressparametrar. SDK:erna för Android och iOS registrerar samma data i kundens applikationer. Sessioner som återskapas från åtkomstloggar behåller aldrig värdet på en cookie: bara ett fingeravtryck som beräknas med en hemlighet som är unik för miljön. Kunden informerar sina besökare om den här mätningen och inhämtar deras samtycke där lagen kräver det.
+RUM-skriptet som kunden placerar på sina egna webbplatser sätter en cookie `hypha_sid`: en slumpmässigt dragen sessionsidentifierare, som raderas efter 30 minuters inaktivitet och som åtkomstloggarna på kundens server hittar igen (alternativet `data-cookie="false"` tar bort den). Det registrerar visade sidor, klick (elementets namn, aldrig ett inmatat värde) och nätverksanrop (adress utan parametrar, status, varaktighet), och tar som standard bort adressparametrar. SDK:erna för Android och iOS registrerar samma data i kundens applikationer. Sessioner som återskapas från åtkomstloggar behåller aldrig värdet på en cookie: bara ett fingeravtryck som beräknas med en hemlighet som är unik för miljön. Kunden informerar sina besökare om den här mätningen och inhämtar deras samtycke där lagen kräver det. När kunden skickar sina servrars åtkomstloggar räknar publiksidan också besöken på kundens webbplatser och varifrån de kommer: ett fingeravtryck av adressen och webbläsaren, beräknat med samma hemlighet, används för detta i högst fyra dagar, sedan återstår bara siffror per dag. S33D räknar besöken på hypha.s33d.fr på samma sätt.
 
 ## 8. Dina rättigheter
 

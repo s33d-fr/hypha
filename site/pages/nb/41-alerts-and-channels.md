@@ -5,8 +5,8 @@ title: Alarmer, problemvisning og varslingskanaler
 nav: Alarmer og kanaler
 section: Varsle og handle
 order: 41
-updated: 2026-11-21
-description: "Problemvisningen i HYPHA, kvittering, prioriteter, eskaleringer og de tretten varslingskanalene: e-post, pushvarsler, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, GLPI."
+updated: 2026-12-19
+description: "Problemvisningen i HYPHA, kvittering, prioriteter, eskaleringer, varslingskanalene (e-post, pushvarsler, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie) og sakshåndteringsverktøyene: GLPI, ServiceNow, Jira, iTop, Znuny, Redmine."
 lead: En enkelt liste over det som er galt, sortert etter prioritet, og varsler som når fram til stedet der teamet jobber.
 ---
 ## Problemvisningen
@@ -46,23 +46,38 @@ Filtre: prioritet, tilstand, kvittert eller ikke, holdt tilbake av en nedetid el
 | ntfy | server, topic, valgfri token |
 | PagerDuty | rutingnøkkel (Events API v2): utløs, deretter løs |
 | Opsgenie | API-nøkkel og region (EU eller US): opprett, deretter lukk |
-| GLPI | adresse til REST-API-et, applikasjonstoken og en brukers API-token: sak åpnet ved alarm, løst ved gjenoppretting (se nedenfor) |
+| GLPI, ServiceNow, Jira, iTop, Znuny, Redmine | sakshåndteringsverktøy, koblet til i Innstillinger › Sakshåndtering (se nedenfor) |
 
 Hver sending har 10 sekunder på seg til å lykkes, og to nye forsøk. Hemmelighetene til en kanal (tokener, nøkler, headere) vises aldri igjen.
 
 SMS-varsler, planlagt for abonnementene Pro og Entreprise (0,10 € eks. mva. per stykk), er ikke åpne ennå.
 
-### GLPI-kanalen
+### Sakshåndteringsverktøy
 
-En alarm åpner en sak i [GLPI](https://glpi-project.org) gjennom REST-API-et (`apirest.php`); gjenopprettingen løser den.
+Innstillinger › **Sakshåndtering** kobler til GLPI, ServiceNow, Jira (Cloud eller Data Center, Jira Service Management inkludert), iTop, Znuny (eller OTRS Community) og Redmine. HYPHA åpner tre slags saker der:
 
-- **Alarm** (ALERT, WARN, ingen data): en sak åpnes, med tittel etter overvåkeren og gruppen fulgt av en stabil referanse (`[HYPHA-1a2b3c4d5e]`); hastegraden følger prioriteten til overvåkeren (P1 svært høy til P5 svært lav). Så lenge saken ikke er løst, legger påminnelser, eskaleringer og forverring til en **oppfølging** i den i stedet for å åpne en ny sak.
-- **Gjenoppretting**: en oppfølging «gjenopprettet», deretter en **løsning**: saken blir «Løst» (lukking forblir hos GLPI og godkjenningsregelen).
-- **Send en test**: en sak åpnes og løses med en gang.
+- **Problemer**: verktøyet legges til som kanal på overvåkerne som skal åpne saker. Én sak per overvåker og gruppe så lenge den ikke er løst. Som standard åpner bare en alarm en sak; innstillingen «Advarsel og alarm» tar med advarsler og manglende data.
+- **Meldte incidenter**: avkrysningsboksen **Incidenter** på et verktøy åpner en sak der for hver meldt incident (se [Incidenter](/nb/docs/incidents/)), uansett alvorlighetsgrad. Hver statusendring skriver et notat; når incidenten løses, løses saken. Sakene til en incident vises på siden til incidenten.
+- **Vedlikeholdsvinduer**: med avkrysningsboksen for vedlikeholdsvinduer blir hvert planlagt vedlikeholdsvindu en **endring** (se [Nedetider](/nb/docs/downtimes/)), med sitt tidsvindu. En redigering skriver et notat; slutten på vinduet eller slettingen av vedlikeholdsvinduet lukker endringen (ServiceNow og iTop: bare et notat, lukking av en endring forblir hos endringsprosessen deres). Et vedlikeholdsvindu som allerede er over når det opprettes, åpner ingenting; et gjentakende vedlikeholdsvindu åpner én enkelt endring.
 
-Innstillinger: adressen (`https://your-glpi/apirest.php`, eller GLPI-adressen, fullført automatisk), **applikasjonstokenen** (Setup › General › API: slå på REST-API-et, deretter en API-klient med tokenen) og en **brukers API-token** (Preferences › Remote access keys), helst en tjenestekonto med profilen Technician (som kan opprette saker og legge til oppfølginger og løsninger). Valgfritt: type (incident eller forespørsel), enhet, ITIL-kategori, forespørselskilde (numeriske ID-er i GLPI). API-et nås bare med tokener: ingen brukernavn eller passord. En økt åpnes og lukkes for hver sending. En GLPI på et privat nettverk nås bare når arbeidsområdet tillater private mål (egendrift).
+Tittelen har en stabil referanse (`[HYPHA-1a2b3c4d5e]`), som også skrives i korrelasjonsfeltet i ServiceNow og som Jira-etikett. Senere varsler (påminnelse, eskalering, ustabilitet, gjentakelse) skriver et notat på den åpne saken. Ved gjenoppretting løser HYPHA saken og leser den deretter på nytt: en løsning som verktøyet ikke har gjennomført, vises som en feil.
 
-Testet mot GLPI 12.0.2 (offisielt image, MariaDB 11.4): sak åpnet med hastegraden «svært høy» for en P1-overvåker, oppfølging lagt til av påminnelsen, oppfølging og løsning ved gjenoppretting (status «Løst»), test av kanalen, avvist token (feilen `ERROR_GLPI_LOGIN_USER_TOKEN` vist som den er).
+**Sporing**: annethvert minutt leser HYPHA hver åpne sak på nytt. Nummeret, statusen og den tildelte personen vises på problemet, på incidenten og i Innstillinger › Sakshåndtering. En sak som lukkes for hånd i verktøyet, lukker aldri alarmen; en gjenoppretting som ikke kunne overføres, tas igjen ved denne nye lesingen.
+
+Ingenting går tapt når verktøyet ikke kan nås: forespørselen venter i køen til HYPHA og prøves på nytt etter 1, 2, 5, 15, 30 og deretter 60 minutter (eller etter fristen verktøyet ber om) i 24 timer. Før hver oppretting ser HYPHA etter referansen i verktøyet: en sending som ble avbrutt etter opprettingen, tar over den eksisterende saken i stedet for å åpne en ny. **Send en test** åpner en sak, skriver et notat i den og løser den med en gang.
+
+| Verktøy | Tilgang | Hva HYPHA gjør |
+|---|---|---|
+| GLPI | adresse til REST-API-et (`apirest.php`), applikasjonstoken, en brukers API-token (Preferences › Remote access keys), helst en tjenestekonto med profilen Technician | sak (hendelse eller forespørsel), oppfølginger, løsning (status «Løst»); vedlikeholdsvindu som endring, løst ved slutten. Hastegrad etter overvåkerens prioritet. Valgfritt: enhet, ITIL-kategori, forespørselens kilde |
+| ServiceNow | adressen til instansen, konto og passord eller OAuth-klient; rollen itil | hendelse, arbeidsnotater, innstillbar løsningstilstand og løsningskode (tom kode: en aktiv kode i instansen); vedlikeholdsvindu som endringsforespørsel (`change_request`, innstillbar type), notat ved slutten |
+| Jira | adressen til nettstedet, API-token (Cloud) eller personlig tilgangstoken (Data Center), prosjektnøkkel | sak av valgt type (valgfrie typer for incidenter og vedlikeholdsvinduer), kommentarer, overgang til en fullført status |
+| iTop | adresse, konto med profilen «REST Services User», organisasjon, team og agent | brukerforespørsel (eller hendelse, innstillbar klasse), privat logg; ved gjenoppretting tildeling til teamet og agenten (iTop løser ikke en ny forespørsel) og deretter løsning; vedlikeholdsvindu som normal endring, notat ved slutten, lukking overlatt til endringsprosessen |
+| Znuny | adresse som slutter på `/otrs`, agent og passord, eksisterende kundebruker, webtjeneste importert fra malen GenericTicketConnectorREST | sak i valgt kø med en intern artikkel, deretter interne artikler, innstillbar lukkestatus («closed successful»); vedlikeholdsvindu som sak av valgt type. Lesingene går gjennom en Znuny-økt: passordet står aldri i en adresse |
+| Redmine | adresse, API-nøkkel (REST-webtjenesten slått på), prosjekt | sak med valgt tracker, notater, lukket status; vedlikeholdsvindu som sak datert etter vinduet |
+
+GLPI, iTop, Znuny og Redmine godtar en http-adresse for et verktøy på nettverket ditt; ServiceNow og Jira krever https. Et verktøy på et privat nettverk nås bare når arbeidsområdet tillater private mål (egendrift).
+
+Prøvd i desember 2026 mot Jira Cloud, en utviklerinstans av ServiceNow (konto med bare rollen itil), GLPI 12.0.3, iTop 3.2.2, Znuny 7.3.8 og Redmine 6.1.7: for hvert av dem test av kanalen, meldt incident åpnet og deretter løst, vedlikeholdsvindu åpnet som endring og deretter lukket, tildeling gjort i verktøyet og deretter lest på nytt. Jira: en ekte alarm åpnet en sak på 30 sekunder, og en sak som ble lukket for hånd ble lest på nytt uten at alarmen ble lukket. ServiceNow: «Solution provided» finnes ikke lenger i den instansen; står feltet tomt, hentes løsningskoden fra kodene instansen godtar.
 
 ## Eskaleringer
 

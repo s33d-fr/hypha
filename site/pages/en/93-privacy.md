@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /en/privacy/
 title: HYPHA privacy policy
-updated: 2026-12-11
+updated: 2026-12-19
 description: How S33D processes personal data in the HYPHA service: account and billing data, customers' monitoring data, retention periods, processors, hosting in France, data subject rights.
-lead: HYPHA is hosted by S33D on its own infrastructure, in France. This page says what data we process, why, for how long, with whom, and how to exercise your rights. Version of 11 December 2026. This English translation is provided for convenience; the French version prevails.
+lead: HYPHA is hosted by S33D on its own infrastructure, in France. This page says what data we process, why, for how long, with whom, and how to exercise your rights. Version of 17 December 2026. This English translation is provided for convenience; the French version prevails.
 ---
 ## 1. Who processes your data
 
@@ -84,7 +84,7 @@ Data is only accessible to the S33D staff who need it for the Service, and to wo
 
 No other processor receives data from the Service: no audience measurement tool, no advertising network, no AI provider. SMS notifications, announced as coming, will lead to an update of this list before they open.
 
-The notification channels the customer configures (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooks) receive alerts on the customer's instructions; they are the customer's own providers. Likewise, cloud connectors read the accounts the customer designates, from its own agents.
+The notification channels the customer configures (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooks) and its ticketing tools (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) receive alerts, and if it so chooses its declared incidents and maintenances, on the customer's instructions; they are the customer's own providers. HYPHA also reads back, in these ticketing tools, the status and assignee of the tickets it opened. Likewise, cloud connectors read the accounts the customer designates, from its own agents.
 
 S33D may disclose data to authorities requesting it within a legal framework.
 
@@ -108,7 +108,7 @@ S33D encrypts exchanges (HTTPS), only keeps the fingerprint of API keys, records
 
 No advertising or social network cookie. Stripe's payment page sets its own cookies, governed by Stripe's policy.
 
-The RUM script the customer places on its own sites sets a `hypha_sid` cookie: a randomly drawn session identifier, deleted after 30 minutes of inactivity, which the access logs of the customer's server find again (the `data-cookie="false"` option removes it). It records the pages viewed, clicks (element name, never a typed value) and network calls (address without parameters, status, duration), and removes address parameters by default. The Android and iOS SDKs record the same data in the customer's applications. Sessions rebuilt from access logs never keep a cookie value: only a fingerprint computed with a secret specific to the space. The customer informs its visitors of this measurement and obtains their consent where the law requires it.
+The RUM script the customer places on its own sites sets a `hypha_sid` cookie: a randomly drawn session identifier, deleted after 30 minutes of inactivity, which the access logs of the customer's server find again (the `data-cookie="false"` option removes it). It records the pages viewed, clicks (element name, never a typed value) and network calls (address without parameters, status, duration), and removes address parameters by default. The Android and iOS SDKs record the same data in the customer's applications. Sessions rebuilt from access logs never keep a cookie value: only a fingerprint computed with a secret specific to the space. The customer informs its visitors of this measurement and obtains their consent where the law requires it. When the customer sends its servers' access logs, the Audience page also counts visits to its sites and where they come from: a fingerprint of the address and browser, computed with the same secret, is used for this for four days at most, then only daily numbers remain. S33D counts the visits to hypha.s33d.fr this way.
 
 ## 8. Your rights
 

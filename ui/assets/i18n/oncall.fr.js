@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Effacer un état d’échec',
   'act.label.reset_failed': 'Oublier l’échec de {target} sur {host}',
   'act.label.reset_failed_nohost': 'Effacer un état d’échec : {target}',
+  'oc.hold.badge': 'Agent d’astreinte au travail',
+  'oc.hold.title': 'L’agent d’astreinte traite cette alerte. Personne n’est prévenu avant {d}, sauf s’il rend la main plus tôt.',
+  'oc.hold.label': 'Attente avant de prévenir',
+  'oc.hold.hint': 'En mode « Agir sur accord », une alerte qu’un accord permet de traiter attend l’agent, au plus ce délai. S’il la règle, personne n’est prévenu ; sinon la notification part. Une alerte de priorité P1 prévient toujours tout de suite.',
+  'oc.hold.none': 'Prévenir tout de suite',
 };

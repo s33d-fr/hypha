@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /nl/privacy/
 title: Privacybeleid van HYPHA
-updated: 2026-12-11
+updated: 2026-12-19
 description: "Hoe S33D persoonsgegevens verwerkt in de dienst HYPHA: account- en factureringsgegevens, monitoringgegevens van klanten, bewaartermijnen, verwerkers, hosting in Frankrijk, rechten van betrokkenen."
-lead: HYPHA wordt door S33D gehost op de eigen infrastructuur, in Frankrijk. Deze pagina zegt welke gegevens we verwerken, waarom, hoe lang, met wie en hoe je je rechten uitoefent. Versie van 11 december 2026. Deze Nederlandse vertaling wordt ter informatie verstrekt; de Franse versie prevaleert.
+lead: HYPHA wordt door S33D gehost op de eigen infrastructuur, in Frankrijk. Deze pagina zegt welke gegevens we verwerken, waarom, hoe lang, met wie en hoe je je rechten uitoefent. Versie van 17 december 2026. Deze Nederlandse vertaling wordt ter informatie verstrekt; de Franse versie prevaleert.
 ---
 
 > Deze vertaling dient ter informatie. Alleen de Franse versie is rechtsgeldig.
@@ -87,7 +87,7 @@ Gegevens zijn alleen toegankelijk voor het personeel van S33D dat ze nodig heeft
 
 Geen enkele andere verwerker ontvangt gegevens van de Dienst: geen tool voor publieksmeting, geen advertentienetwerk, geen AI-aanbieder. SMS-meldingen, die als binnenkort beschikbaar zijn aangekondigd, leiden tot een bijwerking van deze lijst voordat ze open gaan.
 
-De meldingskanalen die de klant configureert (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooks) ontvangen alarmen op instructie van de klant; het zijn de eigen aanbieders van de klant. Evenzo lezen cloudconnectoren de accounts die de klant aanwijst, vanuit zijn eigen agents.
+De meldingskanalen die de klant configureert (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooks) en zijn ticketsystemen (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) ontvangen alarmen en, als de klant dat wil, zijn gemelde incidenten en onderhoudsvensters, op instructie van de klant; het zijn de eigen aanbieders van de klant. HYPHA leest in die ticketsystemen ook de status en de toegewezen persoon terug van de tickets die het heeft geopend. Evenzo lezen cloudconnectoren de accounts die de klant aanwijst, vanuit zijn eigen agents.
 
 S33D kan gegevens verstrekken aan autoriteiten die daarom verzoeken binnen een wettelijk kader.
 
@@ -111,7 +111,7 @@ S33D versleutelt de uitwisselingen (HTTPS), bewaart alleen de vingerafdruk van A
 
 Geen reclame- of socialenetwerkcookie. De betaalpagina van Stripe plaatst eigen cookies, die onder het beleid van Stripe vallen.
 
-Het RUM-script dat de klant op zijn eigen sites plaatst, plaatst een cookie `hypha_sid`: een willekeurig gekozen sessie-identificatiecode, gewist na 30 minuten inactiviteit, die de toegangslogboeken van de server van de klant terugvinden (de optie `data-cookie="false"` schakelt hem uit). Het registreert de bekeken pagina’s, klikken (naam van het element, nooit een ingevoerde waarde) en netwerkaanroepen (adres zonder parameters, status, duur), en verwijdert standaard adresparameters. De SDK’s voor Android en iOS registreren dezelfde gegevens in de applicaties van de klant. Sessies die uit toegangslogboeken worden gereconstrueerd, bewaren nooit de waarde van een cookie: alleen een vingerafdruk die wordt berekend met een geheim dat eigen is aan de omgeving. De klant informeert zijn bezoekers over deze meting en vraagt hun toestemming waar de wet dat vereist.
+Het RUM-script dat de klant op zijn eigen sites plaatst, plaatst een cookie `hypha_sid`: een willekeurig gekozen sessie-identificatiecode, gewist na 30 minuten inactiviteit, die de toegangslogboeken van de server van de klant terugvinden (de optie `data-cookie="false"` schakelt hem uit). Het registreert de bekeken pagina’s, klikken (naam van het element, nooit een ingevoerde waarde) en netwerkaanroepen (adres zonder parameters, status, duur), en verwijdert standaard adresparameters. De SDK’s voor Android en iOS registreren dezelfde gegevens in de applicaties van de klant. Sessies die uit toegangslogboeken worden gereconstrueerd, bewaren nooit de waarde van een cookie: alleen een vingerafdruk die wordt berekend met een geheim dat eigen is aan de omgeving. De klant informeert zijn bezoekers over deze meting en vraagt hun toestemming waar de wet dat vereist. Als de klant de toegangslogboeken van zijn servers verstuurt, telt de pagina met bezoekcijfers ook de bezoeken aan zijn sites en hun herkomst: een vingerafdruk van het adres en de browser, berekend met hetzelfde geheim, dient daarvoor ten hoogste vier dagen, daarna blijven alleen dagcijfers over. Zo telt S33D ook de bezoeken aan hypha.s33d.fr.
 
 ## 8. Je rechten
 

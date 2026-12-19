@@ -2,7 +2,7 @@
 
 Canaux : courriel (SMTP, HTML + texte), webhook, Slack, Teams, Telegram, Discord, Google Chat,
 Mattermost (format Slack), ntfy, PagerDuty (Events API v2 : trigger/resolve), Opsgenie
-(create/close par alias), GLPI (ticket ouvert à l'alerte, suivi et solution à la reprise, glpi.py) et notifications push (Web Push vers les appareils des destinataires,
+(create/close par alias), outils de tickets (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine : file du worker, tickets/) et notifications push (Web Push vers les appareils des destinataires,
 hypha/push). Délai de 10 s par appel, deux reprises espacées (le push reprend lui-même appareil par
 appareil : un échec n'y est jamais renvoyé aux appareils déjà servis).
 
@@ -58,6 +58,7 @@ class Notice:
     logs: list = field(default_factory=list)      # 5 dernières lignes d'erreur de l'hôte (courriel)
     html_body: str | None = None                   # rapport : HTML déjà rendu
     dedup_key: str | None = None
+    extra: dict | None = None                      # outils de tickets : fenêtre d'une maintenance (start, end en ms)
 
     @property
     def lang(self) -> str:
@@ -310,9 +311,12 @@ async def _send(settings: Settings, client: httpx.AsyncClient, n: Notice, db=Non
             return
         await _post(client, PAGERDUTY_URL, pagerduty_event(n, cfg.get("routing_key", "")))
         return
-    if kind == "glpi":
-        from . import glpi
-        return await glpi.send(client, n, text_body)
+    if kind in ("glpi", "servicenow", "jira", "itop", "znuny", "redmine"):
+        # Outils de tickets (§§ 57, 58) : le worker passe par leur file ; ici, l'essai du canal seul ouvre un vrai ticket.
+        from ..tickets import service as tickets
+        if n.kind == "test":
+            return await tickets.test(client, n)
+        return "non transmis : un outil de tickets reçoit les problèmes, les incidents et les maintenances par sa file"
     if kind == "opsgenie":
         base = OPSGENIE_URLS.get(cfg.get("region", "eu"), OPSGENIE_URLS["eu"])
         headers = {"Authorization": f"GenieKey {cfg.get('api_key', '')}"}

@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /hu/privacy/
 title: A HYPHA adatvédelmi tájékoztatója
-updated: 2026-12-11
+updated: 2026-12-19
 description: "Hogyan kezeli az S33D a személyes adatokat a HYPHA szolgáltatásban: fiók- és számlázási adatok, az ügyfelek megfigyelési adatai, megőrzési idők, adatfeldolgozók, franciaországi üzemeltetés, az érintettek jogai."
-lead: "A HYPHA-t az S33D a saját infrastruktúráján üzemelteti, Franciaországban. Ez az oldal megmondja, milyen adatokat kezelünk, miért, mennyi ideig, kikkel, és hogyan gyakorolhatod a jogaidat. A 2026. december 11-i változat. Ez a magyar fordítás tájékoztató jellegű; a francia változat az irányadó."
+lead: "A HYPHA-t az S33D a saját infrastruktúráján üzemelteti, Franciaországban. Ez az oldal megmondja, milyen adatokat kezelünk, miért, mennyi ideig, kikkel, és hogyan gyakorolhatod a jogaidat. A 2026. december 17-i változat. Ez a magyar fordítás tájékoztató jellegű; a francia változat az irányadó."
 ---
 > Ez a fordítás tájékoztató jellegű. Kizárólag a francia változat az irányadó.
 
@@ -86,7 +86,7 @@ Az adatok csak azoknak az S33D-munkatársaknak érhetők el, akiknek a Szolgált
 
 Más adatfeldolgozó nem kap adatot a Szolgáltatástól: nincs közönségmérő eszköz, nincs hirdetési hálózat, nincs MI-szolgáltató. Az SMS-értesítések, amelyeket „hamarosan” jelzéssel hirdettek meg, megnyitásuk előtt e lista frissítését vonják maguk után.
 
-Az ügyfél által beállított értesítési csatornák (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhookok) az ügyfél utasítására kapnak riasztásokat; ezek az ügyfél saját szolgáltatói. Hasonlóképpen a felhőösszekötők az ügyfél által kijelölt fiókokat olvassák, az ő saját ügynökeiről.
+Az ügyfél által beállított értesítési csatornák (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhookok) és jegykezelő eszközei (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) az ügyfél utasítására kapnak riasztásokat, és ha az ügyfél így dönt, a bejelentett incidenseit és karbantartásait is; ezek az ügyfél saját szolgáltatói. A HYPHA ezekben a jegykezelő eszközökben az általa nyitott jegyek állapotát és felelős személyét is újraolvassa. Hasonlóképpen a felhőösszekötők az ügyfél által kijelölt fiókokat olvassák, az ő saját ügynökeiről.
 
 Az S33D törvényes keretek között kért adatokat kiadhat az azt kérő hatóságoknak.
 
@@ -110,7 +110,7 @@ Az S33D titkosítja a kommunikációt (HTTPS), az API-kulcsoknak csak az ujjleny
 
 Nincs reklám- vagy közösségi hálózati süti. A Stripe fizetési oldala saját sütiket állít be, a Stripe szabályzata szerint.
 
-A RUM-szkript, amelyet az ügyfél a saját webhelyeire helyez, beállít egy `hypha_sid` sütit: egy véletlenszerűen generált munkamenet-azonosítót, amely 30 perc inaktivitás után törlődik, és amelyet az ügyfél szerverének hozzáférési naplói újra megtalálnak (a `data-cookie="false"` beállítás kikapcsolja). Rögzíti a megtekintett oldalakat, a kattintásokat (az elem neve, soha nem egy beírt érték) és a hálózati hívásokat (cím paraméterek nélkül, állapot, időtartam), és alapértelmezés szerint eltávolítja a címparamétereket. Az Android és iOS SDK-k ugyanezeket az adatokat rögzítik az ügyfél alkalmazásaiban. A hozzáférési naplókból újraépített munkamenetek soha nem őrzik meg egy süti értékét: csak egy, a munkaterületre jellemző titokkal kiszámított ujjlenyomatot. Az ügyfél tájékoztatja a látogatóit erről a mérésről, és beszerzi a hozzájárulásukat, ahol a jogszabály előírja.
+A RUM-szkript, amelyet az ügyfél a saját webhelyeire helyez, beállít egy `hypha_sid` sütit: egy véletlenszerűen generált munkamenet-azonosítót, amely 30 perc inaktivitás után törlődik, és amelyet az ügyfél szerverének hozzáférési naplói újra megtalálnak (a `data-cookie="false"` beállítás kikapcsolja). Rögzíti a megtekintett oldalakat, a kattintásokat (az elem neve, soha nem egy beírt érték) és a hálózati hívásokat (cím paraméterek nélkül, állapot, időtartam), és alapértelmezés szerint eltávolítja a címparamétereket. Az Android és iOS SDK-k ugyanezeket az adatokat rögzítik az ügyfél alkalmazásaiban. A hozzáférési naplókból újraépített munkamenetek soha nem őrzik meg egy süti értékét: csak egy, a munkaterületre jellemző titokkal kiszámított ujjlenyomatot. Az ügyfél tájékoztatja a látogatóit erről a mérésről, és beszerzi a hozzájárulásukat, ahol a jogszabály előírja. Ha az ügyfél elküldi szerverei hozzáférési naplóit, a látogatottsági oldal a webhelyei látogatásait és azok forrását is számolja: a cím és a böngésző ugyanazzal a titokkal számított ujjlenyomata erre legfeljebb négy napig szolgál, utána csak napi számok maradnak. Az S33D így számolja a hypha.s33d.fr látogatásait is.
 
 ## 8. A jogaid
 

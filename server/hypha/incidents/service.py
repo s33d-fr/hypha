@@ -94,7 +94,14 @@ async def timeline(conn, incident_id: int, limit: int = 2000) -> list[dict]:
 
 async def detail(conn, org_id: int, incident_id: int) -> dict:
     inc = await load(conn, org_id, incident_id)
-    return {**inc, "links": await links(conn, incident_id), "timeline": await timeline(conn, incident_id)}
+    tickets = await fetch_all(conn, """
+        SELECT l.state, l.ext_key, l.ext_url, l.ext_status, l.ext_assignee, l.last_error, c.kind, c.name AS channel_name
+          FROM ticket_links l JOIN notification_channels c ON c.id = l.channel_id
+         WHERE l.org_id = %s AND l.object_type = 'incident' AND l.object_id = %s
+         ORDER BY l.id DESC LIMIT 20
+    """, (org_id, incident_id))
+    return {**inc, "links": await links(conn, incident_id), "timeline": await timeline(conn, incident_id),
+            "tickets": tickets}
 
 
 async def incident_channels(conn, settings: Settings, org_id: int) -> tuple[list[dict], bool]:

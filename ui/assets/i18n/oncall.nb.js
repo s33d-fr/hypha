@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Fjern en feiltilstand',
   'act.label.reset_failed': 'Fjern feilstatus for {target} på {host}',
   'act.label.reset_failed_nohost': 'Fjern en feiltilstand: {target}',
+  'oc.hold.badge': 'Vaktagenten arbeider',
+  'oc.hold.title': 'Vaktagenten håndterer denne alarmen. Ingen varsles før {d}, med mindre den blir ferdig tidligere.',
+  'oc.hold.label': 'Ventetid før varsling',
+  'oc.hold.hint': 'I modusen «Handle etter godkjenning» venter en alarm som dekkes av en godkjenning, på agenten, høyst så lenge. Løser agenten den, varsles ingen; ellers sendes varselet. En P1-alarm varsler alltid med en gang.',
+  'oc.hold.none': 'Varsle med en gang',
 };

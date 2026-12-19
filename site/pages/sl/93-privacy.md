@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /sl/privacy/
 title: Politika zasebnosti HYPHA
-updated: 2026-12-11
+updated: 2026-12-19
 description: "Kako S33D obdeluje osebne podatke v storitvi HYPHA: podatki o računu in obračunu, podatki o nadzoru strank, obdobja hrambe, obdelovalci, gostovanje v Franciji, pravice posameznikov, na katere se podatki nanašajo."
-lead: HYPHA gosti S33D na lastni infrastrukturi, v Franciji. Ta stran pove, katere podatke obdelujemo, zakaj, kako dolgo, s kom in kako uveljavljate svoje pravice. Različica z dne 11. decembra 2026. Ta prevod je namenjen lažjemu razumevanju. Velja samo francoska različica.
+lead: HYPHA gosti S33D na lastni infrastrukturi, v Franciji. Ta stran pove, katere podatke obdelujemo, zakaj, kako dolgo, s kom in kako uveljavljate svoje pravice. Različica z dne 17. decembra 2026. Ta prevod je namenjen lažjemu razumevanju. Velja samo francoska različica.
 ---
 
 > Ta prevod je zgolj informativen. Pravno zavezujoča je samo francoska različica.
@@ -87,7 +87,7 @@ Podatki so dostopni samo osebju družbe S33D, ki jih potrebuje za Storitev, in �
 
 Noben drug obdelovalec ne prejema podatkov Storitve: nobenega orodja za merjenje občinstva, nobenega oglaševalskega omrežja, nobenega ponudnika umetne inteligence. Obvestila SMS, napovedana kot kmalu, bodo pred odprtjem pripeljala do posodobitve tega seznama.
 
-Kanali za obveščanje, ki jih stranka nastavi (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, spletni klici), prejemajo alarme po navodilih stranke; so lastni ponudniki stranke. Prav tako oblačni konektorji berejo račune, ki jih stranka določi, z njenih lastnih agentov.
+Kanali za obveščanje, ki jih stranka nastavi (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, spletni klici), in njena orodja za zahtevke (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) prejemajo alarme in, če se stranka tako odloči, njene razglašene incidente in vzdrževanja, po navodilih stranke; so lastni ponudniki stranke. HYPHA v teh orodjih za zahtevke tudi znova prebere stanje in dodeljeno osebo zahtevkov, ki jih je odprla. Prav tako oblačni konektorji berejo račune, ki jih stranka določi, z njenih lastnih agentov.
 
 S33D lahko razkrije podatke organom, ki jih zahtevajo v pravnem okviru.
 
@@ -111,7 +111,7 @@ S33D šifrira izmenjave (HTTPS), hrani samo prstni odtis ključev API, vsako spr
 
 Nobenega oglaševalskega piškotka ali piškotka družbenega omrežja. Plačilna stran Stripe nastavi lastne piškotke, ki jih ureja politika družbe Stripe.
 
-Skript RUM, ki ga stranka vstavi na svoja spletna mesta, nastavi piškotek `hypha_sid`: naključno ustvarjen identifikator seje, ki se izbriše po 30 minutah nedejavnosti in ki ga dnevniki dostopa strežnika stranke znova najdejo (možnost `data-cookie="false"` ga odstrani). Beleži ogledane strani, klike (ime elementa, nikoli vnesene vrednosti) in omrežne klice (naslov brez parametrov, stanje, trajanje) ter privzeto odstrani parametre naslova. SDK-ja za Android in iOS beležita iste podatke v aplikacijah stranke. Seje, obnovljene iz dnevnikov dostopa, nikoli ne hranijo vrednosti piškotka: samo prstni odtis, izračunan s skrivnostjo, lastno prostoru. Stranka o tem merjenju obvesti svoje obiskovalce in pridobi njihovo privolitev, kadar to zahteva zakon.
+Skript RUM, ki ga stranka vstavi na svoja spletna mesta, nastavi piškotek `hypha_sid`: naključno ustvarjen identifikator seje, ki se izbriše po 30 minutah nedejavnosti in ki ga dnevniki dostopa strežnika stranke znova najdejo (možnost `data-cookie="false"` ga odstrani). Beleži ogledane strani, klike (ime elementa, nikoli vnesene vrednosti) in omrežne klice (naslov brez parametrov, stanje, trajanje) ter privzeto odstrani parametre naslova. SDK-ja za Android in iOS beležita iste podatke v aplikacijah stranke. Seje, obnovljene iz dnevnikov dostopa, nikoli ne hranijo vrednosti piškotka: samo prstni odtis, izračunan s skrivnostjo, lastno prostoru. Stranka o tem merjenju obvesti svoje obiskovalce in pridobi njihovo privolitev, kadar to zahteva zakon. Ko stranka pošilja dnevnike dostopa svojih strežnikov, stran z obiskanostjo šteje tudi obiske njenih spletišč in njihov izvor: odtis naslova in brskalnika, izračunan z isto skrivnostjo, se za to uporablja največ štiri dni, nato ostanejo samo dnevne številke. S33D tako šteje tudi obiske hypha.s33d.fr.
 
 ## 8. Vaše pravice
 

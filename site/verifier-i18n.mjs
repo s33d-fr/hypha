@@ -8,7 +8,7 @@ const lang = process.argv[2];
 if (!lang) { console.error('langue attendue (es, de, it, pt, pl, el, ar, zh, nl, sv, nb, cs, hu, ro, sk, hr, sl, tr, ja, ko)'); process.exit(2); }
 import { fileURLToPath } from 'node:url';
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'ui', 'assets', 'i18n');
-const FILES = ['', 'ops.', 'data.', 'billing.', 'push.'];
+const FILES = ['', 'ops.', 'data.', 'billing.', 'push.', 'sessions.', 'oncall.', 'audience.', 'tickets.'];
 const vars = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
 // Exemples de syntaxe affichés tels quels, traduits par chaque langue (français compris) : pas des variables.
 const LITTERAUX = new Set(['metrics.syntax_hint', 'synth.vars.hint', 'synth.extract.hint']);

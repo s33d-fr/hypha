@@ -317,7 +317,7 @@ async def remember(conn, org_id: int, items) -> int:
         rows[h] = (forme, today + datetime.timedelta(days=days), mark)
     if not rows:
         return 0
-    hs = list(rows)
+    hs = sorted(rows)          # même ordre partout : deux nœuds ne se bloquent pas
     try:
         async with conn.transaction():
             await conn.execute("""

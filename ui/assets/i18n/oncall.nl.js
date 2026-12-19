@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Een foutstatus wissen',
   'act.label.reset_failed': 'Foutstatus van {target} op {host} wissen',
   'act.label.reset_failed_nohost': 'Een foutstatus wissen: {target}',
+  'oc.hold.badge': 'Wachtdienstagent aan het werk',
+  'oc.hold.title': 'De wachtdienstagent behandelt deze melding. Niemand krijgt bericht vóór {d}, tenzij hij eerder klaar is.',
+  'oc.hold.label': 'Wachten voor het waarschuwen',
+  'oc.hold.hint': 'In de modus ‘Handelen met toestemming’ wacht een melding die onder een toestemming valt hoogstens zo lang op de agent. Lost hij die op, dan krijgt niemand bericht; anders gaat de melding uit. Een P1-melding waarschuwt altijd meteen.',
+  'oc.hold.none': 'Meteen waarschuwen',
 };

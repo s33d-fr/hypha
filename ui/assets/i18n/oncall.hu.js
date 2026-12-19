@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Hibaállapot törlése',
   'act.label.reset_failed': '{target} hibaállapotának törlése ezen: {host}',
   'act.label.reset_failed_nohost': 'Hibaállapot törlése: {target}',
+  'oc.hold.badge': 'Az ügyeletes ügynök dolgozik',
+  'oc.hold.title': 'Az ügyeletes ügynök foglalkozik ezzel a riasztással. {d} előtt senki sem kap értesítést, hacsak hamarabb nem végez.',
+  'oc.hold.label': 'Várakozás az értesítés előtt',
+  'oc.hold.hint': 'A „Cselekvés engedéllyel” módban az engedéllyel lefedett riasztás legfeljebb ennyi ideig vár az ügynökre. Ha megoldja, senki sem kap értesítést; különben az értesítés elindul. A P1 riasztás mindig azonnal értesít.',
+  'oc.hold.none': 'Azonnali értesítés',
 };

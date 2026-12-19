@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Rensa ett feltillstånd',
   'act.label.reset_failed': 'Rensa felstatus för {target} på {host}',
   'act.label.reset_failed_nohost': 'Rensa ett feltillstånd: {target}',
+  'oc.hold.badge': 'Jouragenten arbetar',
+  'oc.hold.title': 'Jouragenten hanterar det här larmet. Ingen meddelas före {d}, om den inte blir klar tidigare.',
+  'oc.hold.label': 'Väntan innan någon meddelas',
+  'oc.hold.hint': 'I läget ”Agera med godkännande” väntar ett larm som omfattas av ett godkännande på agenten, högst så här länge. Om agenten löser det meddelas ingen, annars skickas aviseringen. Ett P1-larm meddelas alltid direkt.',
+  'oc.hold.none': 'Meddela direkt',
 };

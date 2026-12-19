@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /sk/privacy/
 title: Zásady ochrany osobných údajov HYPHA
-updated: 2026-12-11
+updated: 2026-12-19
 description: "Ako S33D spracúva osobné údaje v službe HYPHA: údaje o účte a fakturácii, monitorovacie údaje zákazníkov, doby uchovávania, sprostredkovatelia, hostovanie vo Francúzsku, práva dotknutých osôb."
-lead: "HYPHA je hostovaná spoločnosťou S33D na jej vlastnej infraštruktúre vo Francúzsku. Táto stránka hovorí, aké údaje spracúvame, prečo, ako dlho, s kým a ako uplatniť svoje práva. Znenie z 11. decembra 2026. Tento preklad sa poskytuje pre pohodlie; rozhodujúca je francúzska verzia."
+lead: "HYPHA je hostovaná spoločnosťou S33D na jej vlastnej infraštruktúre vo Francúzsku. Táto stránka hovorí, aké údaje spracúvame, prečo, ako dlho, s kým a ako uplatniť svoje práva. Znenie z 17. decembra 2026. Tento preklad sa poskytuje pre pohodlie; rozhodujúca je francúzska verzia."
 ---
 
 > Tento preklad má informatívny charakter. Právne záväzná je iba francúzska verzia.
@@ -87,7 +87,7 @@ Keď vymažete svoj účet S33D, HYPHA za bežných podmienok do 25 hodín vyma�
 
 Žiadny iný sprostredkovateľ neprijíma údaje zo Služby: žiadny nástroj merania návštevnosti, žiadna reklamná sieť, žiadny poskytovateľ AI. Oznámenia SMS, oznámené ako pripravované, povedú pred svojím otvorením k aktualizácii tohto zoznamu.
 
-Kanály oznámení, ktoré zákazník nastaví (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooky), prijímajú výstrahy na pokyn zákazníka; sú to vlastní poskytovatelia zákazníka. Rovnako cloudové konektory čítajú účty, ktoré zákazník určí, zo svojich vlastných agentov.
+Kanály oznámení, ktoré zákazník nastaví (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhooky), a jeho nástroje na správu tiketov (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) prijímajú výstrahy, a ak si to zákazník želá, aj jeho nahlásené incidenty a údržby, na pokyn zákazníka; sú to vlastní poskytovatelia zákazníka. HYPHA v týchto nástrojoch na správu tiketov tiež znova načítava stav a priradenú osobu tiketov, ktoré otvoril. Rovnako cloudové konektory čítajú účty, ktoré zákazník určí, zo svojich vlastných agentov.
 
 S33D môže sprístupniť údaje orgánom, ktoré o ne žiadajú v zákonnom rámci.
 
@@ -111,7 +111,7 @@ S33D šifruje komunikáciu (HTTPS), uchováva len odtlačok kľúčov API, zapis
 
 Žiadne reklamné cookie ani cookie sociálnych sietí. Platobná stránka Stripe nastavuje vlastné cookies, ktoré sa riadia zásadami Stripe.
 
-Skript RUM, ktorý zákazník umiestni na svoje vlastné weby, nastavuje cookie `hypha_sid`: náhodne vygenerovaný identifikátor relácie, mazaný po 30 minútach nečinnosti, ktorý znovu nachádzajú prístupové záznamy servera zákazníka (voľba `data-cookie="false"` toto cookie vypne). Zaznamenáva zobrazené stránky, kliknutia (názov prvku, nikdy zadanú hodnotu) a sieťové volania (adresa bez parametrov, stav, trvanie) a predvolene odstraňuje parametre adresy. SDK pre Android a iOS zaznamenávajú rovnaké údaje v aplikáciách zákazníka. Relácie zrekonštruované z prístupových záznamov nikdy neuchovávajú hodnotu cookie: iba odtlačok vypočítaný pomocou tajomstva vlastného danému priestoru. Zákazník svojich návštevníkov o tomto meraní informuje a tam, kde to zákon vyžaduje, získava ich súhlas.
+Skript RUM, ktorý zákazník umiestni na svoje vlastné weby, nastavuje cookie `hypha_sid`: náhodne vygenerovaný identifikátor relácie, mazaný po 30 minútach nečinnosti, ktorý znovu nachádzajú prístupové záznamy servera zákazníka (voľba `data-cookie="false"` toto cookie vypne). Zaznamenáva zobrazené stránky, kliknutia (názov prvku, nikdy zadanú hodnotu) a sieťové volania (adresa bez parametrov, stav, trvanie) a predvolene odstraňuje parametre adresy. SDK pre Android a iOS zaznamenávajú rovnaké údaje v aplikáciách zákazníka. Relácie zrekonštruované z prístupových záznamov nikdy neuchovávajú hodnotu cookie: iba odtlačok vypočítaný pomocou tajomstva vlastného danému priestoru. Zákazník svojich návštevníkov o tomto meraní informuje a tam, kde to zákon vyžaduje, získava ich súhlas. Keď zákazník odosiela protokoly prístupu svojich serverov, stránka návštevnosti počíta aj návštevy jeho webov a ich pôvod: odtlačok adresy a prehliadača, vypočítaný s tým istým tajomstvom, na to slúži najviac štyri dni, potom zostávajú iba denné čísla. S33D takto počíta aj návštevy hypha.s33d.fr.
 
 ## 8. Vaše práva
 

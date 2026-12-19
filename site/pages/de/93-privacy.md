@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /de/privacy/
 title: Datenschutzerklärung von HYPHA
-updated: 2026-12-11
+updated: 2026-12-19
 description: "Wie S33D personenbezogene Daten im Dienst HYPHA verarbeitet: Konto- und Abrechnungsdaten, Monitoring-Daten der Kunden, Aufbewahrungsfristen, Auftragsverarbeiter, Hosting in Frankreich, Rechte betroffener Personen."
-lead: HYPHA wird von S33D auf seiner eigenen Infrastruktur in Frankreich gehostet. Diese Seite sagt, welche Daten wir verarbeiten, warum, wie lange, mit wem und wie Sie Ihre Rechte ausüben. Fassung vom 11. Dezember 2026. Diese deutsche Übersetzung dient der Information; maßgeblich ist die französische Fassung.
+lead: HYPHA wird von S33D auf seiner eigenen Infrastruktur in Frankreich gehostet. Diese Seite sagt, welche Daten wir verarbeiten, warum, wie lange, mit wem und wie Sie Ihre Rechte ausüben. Fassung vom 17. Dezember 2026. Diese deutsche Übersetzung dient der Information; maßgeblich ist die französische Fassung.
 ---
 > Diese Übersetzung dient Ihrer Information. Rechtsverbindlich ist allein die französische Fassung.
 
@@ -86,7 +86,7 @@ Die Daten sind nur dem Personal von S33D zugänglich, das sie für den Dienst be
 
 Kein anderer Auftragsverarbeiter erhält Daten aus dem Dienst: kein Werkzeug zur Reichweitenmessung, kein Werbenetzwerk, kein KI-Anbieter. SMS-Benachrichtigungen, die als in Kürze verfügbar angekündigt sind, führen vor ihrer Freischaltung zu einer Aktualisierung dieser Liste.
 
-Die vom Kunden konfigurierten Benachrichtigungskanäle (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, Webhooks) erhalten Alarme auf Weisung des Kunden; es sind die eigenen Dienstleister des Kunden. Ebenso lesen Cloud-Konnektoren die vom Kunden benannten Konten aus, von dessen eigenen Agents aus.
+Die vom Kunden konfigurierten Benachrichtigungskanäle (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, Webhooks) und seine Ticket-Tools (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) erhalten Alarme und, wenn er es wünscht, seine gemeldeten Incidents und Wartungsfenster auf Weisung des Kunden; es sind die eigenen Dienstleister des Kunden. HYPHA liest in diesen Ticket-Tools außerdem den Status und die zugewiesene Person der Tickets aus, die es eröffnet hat. Ebenso lesen Cloud-Konnektoren die vom Kunden benannten Konten aus, von dessen eigenen Agents aus.
 
 S33D kann Daten an Behörden weitergeben, die sie im rechtlichen Rahmen anfordern.
 
@@ -110,7 +110,7 @@ S33D verschlüsselt den Austausch (HTTPS), bewahrt von API-Schlüsseln nur den F
 
 Kein Werbe- oder Social-Network-Cookie. Die Zahlungsseite von Stripe setzt eigene Cookies, die der Richtlinie von Stripe unterliegen.
 
-Das RUM-Skript, das der Kunde auf seinen eigenen Websites einbindet, setzt ein Cookie `hypha_sid`: eine zufällig gezogene Sitzungskennung, die nach 30 Minuten Inaktivität gelöscht wird und die die Zugriffslogs des Servers des Kunden wiederfinden (die Option `data-cookie="false"` entfernt es). Es erfasst die aufgerufenen Seiten, Klicks (Name des Elements, nie ein eingegebener Wert) und Netzwerkaufrufe (Adresse ohne Parameter, Status, Dauer) und entfernt standardmäßig Adressparameter. Die SDKs für Android und iOS erfassen dieselben Daten in den Anwendungen des Kunden. Aus Zugriffslogs rekonstruierte Sitzungen behalten nie den Wert eines Cookies, sondern nur einen Fingerabdruck, der mit einem eigenen Geheimnis des Workspace berechnet wird. Der Kunde informiert seine Besucher über diese Messung und holt ihre Einwilligung ein, wo das Gesetz es verlangt.
+Das RUM-Skript, das der Kunde auf seinen eigenen Websites einbindet, setzt ein Cookie `hypha_sid`: eine zufällig gezogene Sitzungskennung, die nach 30 Minuten Inaktivität gelöscht wird und die die Zugriffslogs des Servers des Kunden wiederfinden (die Option `data-cookie="false"` entfernt es). Es erfasst die aufgerufenen Seiten, Klicks (Name des Elements, nie ein eingegebener Wert) und Netzwerkaufrufe (Adresse ohne Parameter, Status, Dauer) und entfernt standardmäßig Adressparameter. Die SDKs für Android und iOS erfassen dieselben Daten in den Anwendungen des Kunden. Aus Zugriffslogs rekonstruierte Sitzungen behalten nie den Wert eines Cookies, sondern nur einen Fingerabdruck, der mit einem eigenen Geheimnis des Workspace berechnet wird. Der Kunde informiert seine Besucher über diese Messung und holt ihre Einwilligung ein, wo das Gesetz es verlangt. Wenn der Kunde die Zugriffsprotokolle seiner Server sendet, zählt die Seite Reichweite auch die Besuche seiner Websites und ihre Herkunft: Ein Fingerabdruck von Adresse und Browser, berechnet mit demselben Geheimnis, dient dazu höchstens vier Tage, danach bleiben nur Zahlen pro Tag. S33D zählt so auch die Besuche von hypha.s33d.fr.
 
 ## 8. Ihre Rechte
 

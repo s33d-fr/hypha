@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Počistiti stanje napake',
   'act.label.reset_failed': 'Počisti stanje napake za {target} na {host}',
   'act.label.reset_failed_nohost': 'Počistiti stanje napake: {target}',
+  'oc.hold.badge': 'Dežurni agent dela',
+  'oc.hold.title': 'Dežurni agent obravnava ta alarm. Pred {d} ni obveščen nihče, razen če konča prej.',
+  'oc.hold.label': 'Čakanje pred obvestilom',
+  'oc.hold.hint': 'V načinu »Ukrepaj z odobritvijo« alarm, ki ga pokriva odobritev, čaka na agenta največ toliko časa. Če ga reši, ni obveščen nihče; sicer se obvestilo pošlje. Alarm P1 vedno obvesti takoj.',
+  'oc.hold.none': 'Obvesti takoj',
 };

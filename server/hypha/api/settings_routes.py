@@ -25,9 +25,10 @@ router = APIRouter()
 KEY_FIELDS = "id, name, kind, prefix, created_at, last_used_at, revoked_at, created_by"
 CHANNEL_FIELDS = "id, kind, name, config, enabled, created_at"
 CHANNEL_KINDS = ("email", "webhook", "slack", "teams", "telegram", "discord", "googlechat", "mattermost", "ntfy",
-                 "pagerduty", "opsgenie", "push", "glpi")
+                 "pagerduty", "opsgenie", "push", "glpi", "servicenow", "jira", "itop", "znuny", "redmine")
 PUSH_MAX_USERS = 50
-SECRET_FIELDS = ("headers", "bot_token", "routing_key", "api_key", "token", "app_token", "user_token")
+SECRET_FIELDS = ("headers", "bot_token", "routing_key", "api_key", "token", "app_token", "user_token",
+                 "password", "client_secret", "api_token", "pat")
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 _TELEGRAM_TOKEN_RE = re.compile(r"^\d{3,15}:[A-Za-z0-9_-]{20,100}$")
 _TELEGRAM_CHAT_RE = re.compile(r"^(-?\d{1,20}|@[A-Za-z0-9_]{4,64})$")
@@ -165,6 +166,8 @@ def _validate_channel(kind: str, config) -> dict:
             raise ValueError("config.region attendu : eu|us")
         return {"api_key": _match(config.get("api_key"), _OPSGENIE_KEY_RE, "config.api_key : clé d'API Opsgenie"),
                 "region": region}
+    if kind in ("servicenow", "jira", "itop", "znuny", "redmine"):
+        return _validate_ticket_tool(kind, config)
     if kind == "glpi":
         # API REST de GLPI : adresse (…/apirest.php), jeton de l'application et jeton d'API d'un utilisateur ;
         # entité, catégorie, source de la demande et type (1 incident, 2 demande) facultatifs.
@@ -187,9 +190,152 @@ def _validate_channel(kind: str, config) -> dict:
         if t not in (1, 2):
             raise ValueError("config.ticket_type attendu : 1 (incident) ou 2 (demande)")
         out["ticket_type"] = t
-        return out
+        return {**out, **_ticket_common(config, "ALERT")}
     # slack, teams, discord, googlechat, mattermost : un webhook entrant en https.
     return {"url": _url(config.get("url"), True)}
+
+
+def _text_field(config: dict, key: str, what: str, max_len: int = 200, required: bool = False,
+                regex: re.Pattern | None = None) -> str | None:
+    v = config.get(key)
+    if v in (None, ""):
+        if required:
+            raise ValueError(what)
+        return None
+    if not isinstance(v, str) or len(v.strip()) > max_len or (regex and not regex.match(v.strip())):
+        raise ValueError(what)
+    return v.strip()
+
+
+_NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,63}$")
+_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
+
+
+def _ticket_common(config: dict, default_min: str = "ALERT") -> dict:
+    """Réglages communs aux outils de tickets (§§ 57, 58) : seuil d'ouverture, maintenances en changements."""
+    min_state = config.get("min_state") or default_min
+    if min_state not in ("ALERT", "WARN"):
+        raise ValueError("config.min_state attendu : ALERT|WARN")
+    out = {"min_state": min_state}
+    m = config.get("maintenances", False)
+    if not isinstance(m, bool):
+        raise ValueError("config.maintenances : vrai ou faux")
+    if m:
+        out["maintenances"] = True
+    return out
+
+
+def _int_field(config: dict, key: str, what: str, required: bool = False, lo: int = 0, hi: int = 10 ** 9) -> int | None:
+    v = config.get(key)
+    if v in (None, ""):
+        if required:
+            raise ValueError(what)
+        return None
+    if isinstance(v, str) and v.strip().isdigit():
+        v = int(v.strip())
+    if isinstance(v, bool) or not isinstance(v, int) or not lo <= v < hi:
+        raise ValueError(what)
+    return v
+
+
+def _validate_ticket_tool(kind: str, config: dict) -> dict:
+    """Outils de tickets (contrat §§ 57, 58) : adresse, accès, seuil d'ouverture et réglages de résolution. Les outils
+    hébergés chez le client (iTop, Znuny, Redmine, comme GLPI) admettent http ; ServiceNow et Jira exigent https."""
+    out: dict = {"url": _url(config.get("url"), kind in ("servicenow", "jira")), **_ticket_common(config)}
+    if kind == "redmine":
+        out["api_key"] = _text_field(config, "api_key", "config.api_key : clé d'API du compte Redmine", 200, True)
+        out["project"] = _text_field(config, "project", "config.project : identifiant du projet Redmine", 100, True,
+                                     _SLUG_RE)
+        for key in ("tracker_id", "incident_tracker_id", "change_tracker_id", "resolve_status_id", "new_status_id"):
+            v = _int_field(config, key, f"config.{key} : identifiant numérique Redmine", lo=1)
+            if v:
+                out[key] = v
+        return out
+    if kind == "itop":
+        out["username"] = _text_field(config, "username", "config.username : compte iTop (profil REST)", required=True)
+        out["password"] = _text_field(config, "password", "config.password : mot de passe du compte", 500, True)
+        out["org_id"] = _int_field(config, "org_id", "config.org_id : identifiant de l'organisation iTop", True, 1)
+        # Une demande iTop « nouvelle » ne se résout pas : HYPHA l'affecte d'abord à cette équipe et à cet agent
+        # (chemin éprouvé contre iTop 3.2.2 ; sans eux, ev_resolve n'existe pas dans l'état « new »).
+        out["team_id"] = _int_field(config, "team_id", "config.team_id : identifiant de l'équipe iTop qui reçoit les demandes", True, 1)
+        out["agent_id"] = _int_field(config, "agent_id", "config.agent_id : identifiant de l'agent iTop, membre de l'équipe", True, 1)
+        # Le demandeur est obligatoire sur une demande iTop (chemin éprouvé contre iTop 3.2.2 avec un demandeur).
+        out["caller_id"] = _int_field(config, "caller_id", "config.caller_id : identifiant de la personne qui fait la demande", True, 1)
+        for key in ("service_id", "servicesubcategory_id"):
+            v = _int_field(config, key, f"config.{key} : identifiant numérique iTop", lo=1)
+            if v:
+                out[key] = v
+        for key in ("class", "incident_class", "change_class"):
+            v = _text_field(config, key, f"config.{key} : nom de classe iTop", 64, regex=_NAME_RE)
+            if v:
+                out[key] = v
+        v = _text_field(config, "resolve_stimulus", "config.resolve_stimulus : stimulus iTop (ev_…)", 40,
+                        regex=re.compile(r"^ev_[a-z_]{1,36}$"))
+        if v:
+            out["resolve_stimulus"] = v
+        v = _text_field(config, "resolution_code", "config.resolution_code : code de résolution iTop", 100)
+        if v:
+            out["resolution_code"] = v
+        v = _int_field(config, "impact", "config.impact attendu : 1, 2 ou 3", lo=1, hi=4)
+        if v:
+            out["impact"] = v
+        return out
+    if kind == "znuny":
+        out["username"] = _text_field(config, "username", "config.username : identifiant de l'agent Znuny", required=True)
+        out["password"] = _text_field(config, "password", "config.password : mot de passe de l'agent", 500, True)
+        v = _text_field(config, "webservice", "config.webservice : nom du service web Znuny", 100, regex=_SLUG_RE)
+        if v:
+            out["webservice"] = v
+        out["queue"] = _text_field(config, "queue", "config.queue : file Znuny (ex. Raw)", 200) or "Raw"
+        # TicketCreate exige un client existant (ou une adresse) : éprouvé contre Znuny 7.3.8 avec un utilisateur client.
+        out["customer_user"] = _text_field(config, "customer_user",
+                                           "config.customer_user : identifiant d'un utilisateur client Znuny ou adresse e-mail",
+                                           required=True)
+        for key in ("ticket_type", "incident_type", "change_type", "new_state", "resolve_state"):
+            v = _text_field(config, key, f"config.{key} : texte de 200 caractères au plus")
+            if v:
+                out[key] = v
+        return out
+    if kind == "servicenow":
+        auth = config.get("auth") or "basic"
+        if auth not in ("basic", "oauth"):
+            raise ValueError("config.auth attendu : basic|oauth")
+        out["auth"] = auth
+        if auth == "basic":
+            out["username"] = _text_field(config, "username", "config.username : compte de l'instance", required=True)
+            out["password"] = _text_field(config, "password", "config.password : mot de passe du compte", 500, True)
+        else:
+            out["client_id"] = _text_field(config, "client_id", "config.client_id : identifiant du client OAuth", required=True)
+            out["client_secret"] = _text_field(config, "client_secret", "config.client_secret : secret du client OAuth",
+                                               500, True)
+        for key in ("assignment_group", "caller_id", "category", "close_code", "change_type"):
+            v = _text_field(config, key, f"config.{key} : texte de 200 caractères au plus")
+            if v:
+                out[key] = v
+        rs = config.get("resolve_state")
+        if rs not in (None, ""):
+            rs = str(rs).strip()
+            if not rs.isdigit() or len(rs) > 3:
+                raise ValueError("config.resolve_state : valeur numérique de l'état « résolu » (6 par défaut)")
+            out["resolve_state"] = rs
+        return out
+    deployment = config.get("deployment") or "cloud"
+    if deployment not in ("cloud", "datacenter"):
+        raise ValueError("config.deployment attendu : cloud|datacenter")
+    out["deployment"] = deployment
+    if deployment == "cloud":
+        out["email"] = _text_field(config, "email", "config.email : adresse du compte Atlassian", 254, True, _EMAIL_RE)
+        out["api_token"] = _text_field(config, "api_token", "config.api_token : jeton d'API du compte", 500, True)
+    else:
+        out["pat"] = _text_field(config, "pat", "config.pat : jeton d'accès personnel", 500, True)
+    out["project_key"] = _text_field(config, "project_key", "config.project_key : clé du projet (ex. OPS)", 30, True,
+                                     re.compile(r"^[A-Z][A-Z0-9_]{0,29}$"))
+    out["issue_type"] = _text_field(config, "issue_type", "config.issue_type : nom du type de ticket", 100) or "Task"
+    for key in ("resolve_transition", "resolution", "incident_issue_type", "change_issue_type"):
+        v = _text_field(config, key, f"config.{key} : texte de 100 caractères au plus", 100)
+        if v:
+            out[key] = v
+    return out
 
 
 def _redact(row: dict, p: Principal) -> dict:

@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Cancellare uno stato di errore',
   'act.label.reset_failed': 'Azzera lo stato di errore di {target} su {host}',
   'act.label.reset_failed_nohost': 'Cancellare uno stato di errore: {target}',
+  'oc.hold.badge': 'Agente di reperibilità al lavoro',
+  'oc.hold.title': 'L’agente di reperibilità sta trattando questo allarme. Nessuno viene avvisato prima delle {d}, salvo che finisca prima.',
+  'oc.hold.label': 'Attesa prima di avvisare',
+  'oc.hold.hint': 'In modalità «Agire su autorizzazione», un allarme coperto da un’autorizzazione attende l’agente, al massimo per questo tempo. Se lo risolve, nessuno viene avvisato; altrimenti la notifica parte. Un allarme P1 avvisa sempre subito.',
+  'oc.hold.none': 'Avvisare subito',
 };

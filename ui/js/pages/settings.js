@@ -10,7 +10,7 @@ import { getTheme, setTheme, oncallShown } from '../app.js';
 import { renderLogFilters } from './log-filters.js';
 import { renderChannels } from './settings-channels.js';
 
-const VIEWS = ['keys', 'install', 'members', 'channels', 'logs', 'devices', 'fleet', 'billing', 'usage', 'status-pages', 'reports', 'audit', 'actions', 'oncall', 'profile'];
+const VIEWS = ['keys', 'install', 'members', 'channels', 'tickets', 'logs', 'devices', 'fleet', 'billing', 'usage', 'status-pages', 'reports', 'audit', 'actions', 'oncall', 'profile'];
 const ROLES = ['owner', 'admin', 'member', 'viewer'];
 
 export async function render(root, ctx) {
@@ -24,6 +24,8 @@ export async function render(root, ctx) {
   if (view === 'install') return renderInstall(body, ctx);
   if (view === 'members') return renderMembers(body, ctx);
   if (view === 'channels') return renderChannels(body, ctx);
+  // Outils de tickets (§ 57).
+  if (view === 'tickets') return (await import('./settings-tickets.js')).renderTickets(body, ctx);
   // Données 0.4.0 (§§ 14, 23, 27, 30) : journaux (filtres, métriques, masquage), équipements, flotte, consommation.
   if (view === 'logs') return (await import('./log-settings.js')).renderLogSettings(body, ctx);
   if (view === 'devices') return (await import('./settings-data.js')).renderDevicesSettings(body, ctx);

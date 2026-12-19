@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Hata durumunu temizle',
   'act.label.reset_failed': '{host} üzerinde {target} hata durumunu temizle',
   'act.label.reset_failed_nohost': 'Hata durumunu temizle: {target}',
+  'oc.hold.badge': 'Nöbetçi ajan çalışıyor',
+  'oc.hold.title': 'Nöbetçi ajan bu alarmla ilgileniyor. Daha erken bitirmezse {d} öncesinde kimseye bildirim gitmez.',
+  'oc.hold.label': 'Bildirimden önce bekleme',
+  'oc.hold.hint': '“Onayla hareket et” modunda, bir onayın kapsadığı alarm ajanı en çok bu kadar bekler. Ajan çözerse kimseye bildirim gitmez; çözemezse bildirim gönderilir. P1 alarmı her zaman hemen bildirilir.',
+  'oc.hold.none': 'Hemen bildir',
 };

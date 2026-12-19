@@ -3,7 +3,7 @@
 import { h, clear, icon } from '../dom.js';
 import { t, tn } from '../i18n.js';
 import { get, post, del, asList, isAbort } from '../api.js';
-import { fmtRel, fmtDateTime, fmtUnit, fmtDuration, isNum, toMs } from '../format.js';
+import { fmtRel, fmtTime, fmtDateTime, fmtUnit, fmtDuration, isNum, toMs } from '../format.js';
 import { section, empty, panel, searchInput, pills, select, badgeState, tagList, dropdown, menuItem, toast, confirmDialog, errorMessage, kv, errorState, loading } from '../components/ui.js';
 import { dataTable } from '../components/table.js';
 import { monitorState, isMuted, mutedUntilMs, stateRank, alertGroup, alertState, MONITOR_TYPES } from './monitors-shared.js';
@@ -288,6 +288,7 @@ async function renderDetail(root, ctx) {
     const out = [];
     const a = ackedInfo(r) || (r.acked_at ? { by: r.acked_by_name || r.acked_by || '', at: r.acked_at, comment: r.ack_comment || '' } : null);
     if (a) out.push(h('span', { class: 'badge ok', title: [t('ack.by', { who: a.by || '?', d: fmtDateTime(a.at) }), a.comment].filter(Boolean).join('\n') }, icon('ack', 12), t('ack.acked')));
+    if (r.held_until) out.push(h('span', { class: 'badge info', title: t('oc.hold.title', { d: fmtTime(r.held_until) }) }, icon('siren', 12), t('oc.hold.badge')));
     if (r.suppressed) out.push(h('span', { class: 'badge info', title: t('problems.sup_title.' + (['downtime', 'dependency', 'flapping'].includes(r.suppressed) ? r.suppressed : 'other')) }, icon('wrench', 12), t('problems.sup_label.' + (['downtime', 'dependency', 'flapping'].includes(r.suppressed) ? r.suppressed : 'other'))));
     if (r.flapping) out.push(h('span', { class: 'badge warn' }, t('problems.flapping')));
     if (isNum(r.escalation_step) && r.escalation_step > 0) out.push(h('span', { class: 'badge alert' }, t('problems.escalation', { n: r.escalation_step })));

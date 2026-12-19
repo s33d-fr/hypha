@@ -5,8 +5,8 @@ title: Alerts, Problems view and notification channels
 nav: Alerts and channels
 section: Alert and act
 order: 41
-updated: 2026-11-21
-description: The HYPHA Problems view, acknowledgement, priorities, escalations, and the thirteen notification channels: email, push notifications, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, GLPI.
+updated: 2026-12-19
+description: The HYPHA Problems view, acknowledgement, priorities, escalations, the notification channels (email, push notifications, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie) and the ticketing tools: GLPI, ServiceNow, Jira, iTop, Znuny, Redmine.
 lead: A single list of what is wrong, sorted by priority, and notifications that reach the place where the team works.
 ---
 ## The Problems view
@@ -46,23 +46,38 @@ Filters: priority, state, acknowledged or not, held by a downtime or a dependenc
 | ntfy | server, topic, optional token |
 | PagerDuty | routing key (Events API v2): trigger then resolve |
 | Opsgenie | API key and region (EU or US): create then close |
-| GLPI | REST API address, application token and a user's API token: ticket opened on alert, solved on recovery (see below) |
+| GLPI, ServiceNow, Jira, iTop, Znuny, Redmine | ticketing tools, connected in Settings › Ticketing (see below) |
 
 Each send has 10 seconds to succeed, and two retries. A channel's secrets (tokens, keys, headers) are never shown again.
 
 SMS notifications, planned for the Pro and Entreprise plans (€0.10 excl. VAT each), are not open yet.
 
-### GLPI channel
+### Ticketing tools
 
-An alert opens a ticket in [GLPI](https://glpi-project.org) through its REST API (`apirest.php`); the recovery solves it.
+Settings › **Ticketing** connects GLPI, ServiceNow, Jira (Cloud or Data Center, Jira Service Management included), iTop, Znuny (or OTRS Community) and Redmine. HYPHA opens three kinds of tickets there:
 
-- **Alert** (ALERT, WARN, no data): a ticket is opened, titled with the monitor and group followed by a stable reference (`[HYPHA-1a2b3c4d5e]`); its urgency follows the monitor priority (P1 very high to P5 very low). While that ticket is not solved, reminders, escalations and worsening add a **follow-up** to it instead of opening another ticket.
-- **Recovery**: a “recovered” follow-up, then a **solution**: the ticket becomes “Solved” (closing stays with GLPI and its approval rule).
-- **Send a test**: a ticket opened then solved right away.
+- **Problems**: add the tool as a channel to the monitors that should open tickets. One ticket per monitor and group while it is not resolved. By default only an alert opens one; the “Warning and alert” setting adds warnings and missing data.
+- **Declared incidents**: the **Incidents** box of a tool opens a ticket there for each declared incident (see [Incidents](/en/docs/incidents/)), whatever its severity. Each status change adds a note; resolving the incident resolves the ticket. An incident's tickets show on its page.
+- **Maintenances**: with the maintenance box, each scheduled maintenance becomes a **change** (see [Downtimes](/en/docs/downtimes/)), with its window. An edit adds a note; the end of the window or deleting the maintenance closes it (ServiceNow and iTop: a note only, closing a change stays with their change process). A maintenance already over when created opens nothing; a recurring maintenance opens a single change.
 
-Settings: the address (`https://your-glpi/apirest.php`, or the GLPI address, completed automatically), the **application token** (Setup › General › API: enable the REST API, then an API client with its token) and a **user's API token** (Preferences › Remote access keys), preferably a service account with the Technician profile (allowed to create tickets and add follow-ups and solutions). Optional: type (incident or request), entity, ITIL category, request source (GLPI numeric IDs). The API is reached with tokens only: no login or password. A session is opened then closed for each send. A GLPI on a private network is only reached when the workspace allows private targets (self-hosting).
+The title carries a stable reference (`[HYPHA-1a2b3c4d5e]`), also written to the ServiceNow correlation field and as a Jira label. Following notifications (reminder, escalation, flapping, repeat) add a note to the open ticket. On recovery, HYPHA resolves the ticket, then reads it back: a resolution the tool did not take is shown as an error.
 
-Tested against GLPI 12.0.2 (official image, MariaDB 11.4): ticket opened with “very high” urgency for a P1 monitor, follow-up added by the reminder, follow-up and solution on recovery (status “Solved”), channel test, rejected token (the `ERROR_GLPI_LOGIN_USER_TOKEN` error shown as is).
+**Tracking**: every two minutes, HYPHA reads back each open ticket. Number, status and assignee show on the problem, on the incident and in Settings › Ticketing. A ticket closed by hand in the tool never closes the alert; a recovery that could not be sent is caught up at this read.
+
+Nothing is lost when the tool is unreachable: the request waits in HYPHA's queue, retried after 1, 2, 5, 15, 30 then 60 minutes (or the delay the tool asks for) for 24 hours. Before each creation, HYPHA searches the tool for the reference: a send cut after creation picks up the existing ticket instead of opening a second one. **Send a test** opens a ticket, adds a note and resolves it at once.
+
+| Tool | Access | What HYPHA does |
+|---|---|---|
+| GLPI | REST API address (`apirest.php`), application token, a user's API token (Preferences › Remote access keys), preferably a service account with the Technician profile | ticket (incident or request), followups, solution (status “Solved”); maintenance as a change, solved at the end. Urgency from the monitor's priority. Optional: entity, ITIL category, request source |
+| ServiceNow | instance address, account and password or OAuth client; itil role | incident, work notes, configurable resolution state and code (empty code: an active code of the instance); maintenance as a change request (`change_request`, configurable type), note at the end |
+| Jira | site address, API token (Cloud) or personal access token (Data Center), project key | issue of the chosen type (optional types for incidents and maintenances), comments, transition to a done status |
+| iTop | address, account with the “REST Services User” profile, organization, team and agent | user request (or incident, configurable class), private log; on recovery, assignment to the team and agent (iTop does not resolve a new request) then resolution; maintenance as a normal change, note at the end, closing left to the change process |
+| Znuny | address ending in `/otrs`, agent and password, existing customer user, web service imported from the GenericTicketConnectorREST template | ticket in the chosen queue with an internal article, internal articles afterwards, configurable close state (“closed successful”); maintenance as a ticket of the chosen type. Read-backs go through a Znuny session: the password never appears in an address |
+| Redmine | address, API key (REST web service enabled), project | issue of the chosen tracker, notes, closed status; maintenance as an issue dated with the window |
+
+GLPI, iTop, Znuny and Redmine accept an http address for a tool on your network; ServiceNow and Jira require https. A tool on a private network is reached only if the workspace allows private targets (self-hosting).
+
+Tested in December 2026 against Jira Cloud, a ServiceNow developer instance (account with the itil role only), GLPI 12.0.3, iTop 3.2.2, Znuny 7.3.8 and Redmine 6.1.7: for each, channel test, declared incident opened then resolved, maintenance opened as a change then closed, assignment made in the tool then read back. Jira: a real alert opened a ticket within 30 seconds, and a ticket closed by hand was read back without closing the alert. ServiceNow: “Solution provided” no longer exists on that instance; left empty, the resolution code is taken from the codes the instance accepts.
 
 ## Escalations
 

@@ -219,6 +219,7 @@ async function renderDetail(root, ctx) {
 
 const KINDS = ['reset_failed', 'restart_service'];
 const DAYS = [7, 30, 90, 365];
+const WAITS = [0, 10, 20, 30, 45, 60];
 const names = (v) => v.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean);
 const hour = (n) => String(n).padStart(2, '0') + ':00';
 
@@ -304,15 +305,18 @@ export async function renderSettings(root, ctx) {
   root.appendChild(slot);
   await section(slot, () => Promise.all([get('/oncall', null, { signal: ctx.signal }), get('/oncall/grants', null, { signal: ctx.signal })]), ([o, grants]) => {
     const lang = select(languages().map((l) => ({ value: l.code, label: l.label })), o.lang, null, { style: { width: 'auto' }, disabled: !admin });
+    const waits = WAITS.includes(o.hold_minutes) ? WAITS : [...WAITS, o.hold_minutes].sort((a, b) => a - b);
+    const hold = select(waits.map((n) => ({ value: n, label: n ? n + ' min' : t('oc.hold.none') })), o.hold_minutes, null, { style: { width: 'auto' }, disabled: !admin });
     const save = async (mode, node) => {
       node.disabled = true;
       try {
-        await put('/oncall', { mode, lang: lang.value });
+        await put('/oncall', { mode, lang: lang.value, hold_minutes: Number(hold.value) });
         toast(t('oc.saved'), 'ok');
       } catch (e) { toast(errorMessage(e), 'error'); }
       ctx.refresh();
     };
     lang.addEventListener('change', () => save(o.mode, lang));
+    hold.addEventListener('change', () => save(o.mode, hold));
     const choice = (mode) => {
       const input = h('input', { type: 'radio', name: 'oncall-mode', checked: o.mode === mode, disabled: !admin || (mode !== 'off' && !o.available) });
       input.addEventListener('change', () => save(mode, input));
@@ -323,6 +327,7 @@ export async function renderSettings(root, ctx) {
       h('p', { class: 'small text-2' }, t('oc.intro')),
       o.available ? null : h('div', { class: 'callout warn' }, icon('warn', 16), h('span', { class: 'small' }, t('oc.note.unavailable'))),
       choice('off'), choice('observe'), choice('act'),
+      field(t('oc.hold.label'), hold, t('oc.hold.hint')),
       field(t('oc.lang'), lang, t('oc.lang_hint')),
       admin ? null : h('p', { class: 'small muted' }, t('oc.admin_only'))),
     { actions: h('a', { class: 'btn sm', href: ctx.href('/oncall') }, icon('siren', 13), t('nav.oncall')) }),

@@ -14,6 +14,7 @@ from ..incidents import service as S
 from ..ingest.extras import mask_for_llm, state_of
 from ..monitors.notify import deliver_all
 from ..runtime import rt
+from ..tickets import service as tickets
 from ..util import jdump, now_ms, parse_group_key
 from .common import ok
 
@@ -115,6 +116,8 @@ async def _notify(background: BackgroundTasks, conn, org_id: int, inc: dict, mes
     settings = rt().settings
     channels, allow = await S.incident_channels(conn, settings, org_id)
     notices = S.notices(settings, inc, channels, message, previous, allow)
+    # Outils de tickets (§ 58) : écrits dans leur file dans la transaction de la route ; les autres après COMMIT.
+    notices = await tickets.enqueue(conn, org_id, notices)
     if notices:
         background.add_task(deliver_all, settings, notices)
 

@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Limpar um estado de falha',
   'act.label.reset_failed': 'Limpar o estado de falha de {target} em {host}',
   'act.label.reset_failed_nohost': 'Limpar um estado de falha: {target}',
+  'oc.hold.badge': 'Agente de prevenção a trabalhar',
+  'oc.hold.title': 'O agente de prevenção está a tratar este alerta. Ninguém é avisado antes das {d}, salvo se terminar mais cedo.',
+  'oc.hold.label': 'Espera antes de avisar',
+  'oc.hold.hint': 'No modo «Agir com autorização», um alerta coberto por uma autorização espera pelo agente, no máximo este tempo. Se ele o resolver, ninguém é avisado; caso contrário, a notificação é enviada. Um alerta P1 avisa sempre de imediato.',
+  'oc.hold.none': 'Avisar de imediato',
 };

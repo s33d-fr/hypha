@@ -23,9 +23,13 @@ import sessionsEn from '../assets/i18n/sessions.en.js';
 // Agent d'astreinte (§ 55) : même principe.
 import oncallFr from '../assets/i18n/oncall.fr.js';
 import oncallEn from '../assets/i18n/oncall.en.js';
+import audienceFr from '../assets/i18n/audience.fr.js';
+import audienceEn from '../assets/i18n/audience.en.js';
+import ticketsFr from '../assets/i18n/tickets.fr.js';
+import ticketsEn from '../assets/i18n/tickets.en.js';
 
-Object.assign(fr, opsFr, dataFr, billingFr, pushFr, sessionsFr, oncallFr);
-Object.assign(en, opsEn, dataEn, billingEn, pushEn, sessionsEn, oncallEn);
+Object.assign(fr, opsFr, dataFr, billingFr, pushFr, sessionsFr, oncallFr, audienceFr, ticketsFr);
+Object.assign(en, opsEn, dataEn, billingEn, pushEn, sessionsEn, oncallEn, audienceEn, ticketsEn);
 
 // Langues proposées. locale : formats des nombres et des dates (chiffres occidentaux en arabe).
 const LANGS = [
@@ -53,7 +57,7 @@ const LANGS = [
   { code: 'ko', label: '한국어', locale: 'ko-KR' },
 ];
 const BY_CODE = Object.fromEntries(LANGS.map((l) => [l.code, l]));
-const PARTS = ['', 'ops.', 'data.', 'billing.', 'push.', 'sessions.', 'oncall.'];
+const PARTS = ['', 'ops.', 'data.', 'billing.', 'push.', 'sessions.', 'oncall.', 'audience.', 'tickets.'];
 const DICTS = { fr, en };
 const loading = {};
 

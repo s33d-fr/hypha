@@ -72,6 +72,16 @@
     return location.origin + location.pathname + (frag.length > 1 ? frag : '');
   }
   function clip(s, n) { s = s === null || s === undefined ? '' : String(s); return s.length > n ? s.slice(0, n) : s; }
+  // Campagne (contrat § 56), seulement avec data-campaign="true" : les trois étiquettes utm_ d'un lien de publicité
+  // ou de publication, rien d'autre des paramètres de l'adresse (recherches, identifiants). À annoncer aux visiteurs.
+  function campaign(extra) {
+    if (attr('data-campaign', 'false') !== 'true') return extra;
+    try {
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v) extra[k] = clip(v, 100); });
+    } catch (e) { /* navigateur sans URLSearchParams */ }
+    return extra;
+  }
   function attrs(extra) {
     var o = {};
     for (var k in base) if (base[k] !== null) o[k] = base[k];
@@ -131,6 +141,7 @@
   function initialView() {
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     var extra = { referrer: document.referrer ? clip(document.referrer.split('?')[0], 300) : undefined, viewport: window.innerWidth + 'x' + window.innerHeight, lang: navigator.language };
+    campaign(extra);
     var dur = null;
     if (nav) {
       dur = nav.loadEventEnd > 0 ? nav.loadEventEnd : nav.domContentLoadedEventEnd;

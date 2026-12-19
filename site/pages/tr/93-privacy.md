@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /tr/privacy/
 title: HYPHA gizlilik politikası
-updated: 2026-12-11
+updated: 2026-12-19
 description: "S33D'nin HYPHA hizmetinde kişisel verileri nasıl işlediği: hesap ve faturalandırma verileri, müşterilerin izleme verileri, saklama süreleri, veri işleyenler, Fransa'da barındırma, ilgili kişilerin hakları."
-lead: HYPHA, S33D tarafından kendi altyapısında, Fransa'da barındırılır. Bu sayfa hangi verileri, neden, ne kadar süreyle, kimlerle işlediğimizi ve haklarınızı nasıl kullanacağınızı anlatır. 11 Aralık 2026 tarihli sürüm. Bu Türkçe çeviri kolaylık sağlamak amacıyla sunulmuştur; Fransızca sürüm geçerlidir.
+lead: HYPHA, S33D tarafından kendi altyapısında, Fransa'da barındırılır. Bu sayfa hangi verileri, neden, ne kadar süreyle, kimlerle işlediğimizi ve haklarınızı nasıl kullanacağınızı anlatır. 17 Aralık 2026 tarihli sürüm. Bu Türkçe çeviri kolaylık sağlamak amacıyla sunulmuştur; Fransızca sürüm geçerlidir.
 ---
 
 > Bu çeviri bilgi amaçlıdır. Yalnızca Fransızca sürüm hukuken bağlayıcıdır.
@@ -87,7 +87,7 @@ Veriler yalnızca Hizmet için ihtiyaç duyan S33D personeli tarafından ve çal
 
 Hizmetteki verileri başka hiçbir veri işleyen almaz: ne bir kitle ölçüm aracı, ne bir reklam ağı, ne de bir yapay zekâ sağlayıcısı. Yakında olarak duyurulan SMS bildirimleri, açılmadan önce bu listenin güncellenmesine yol açacaktır.
 
-Müşterinin yapılandırdığı bildirim kanalları (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhook'lar) alarmları müşterinin talimatıyla alır; bunlar müşterinin kendi sağlayıcılarıdır. Aynı şekilde bulut bağlayıcıları, müşterinin belirlediği hesapları müşterinin kendi ajanlarından okur.
+Müşterinin yapılandırdığı bildirim kanalları (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhook'lar) ve kayıt yönetimi araçları (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) alarmları ve müşteri isterse bildirilen olaylarını ve bakımlarını müşterinin talimatıyla alır; bunlar müşterinin kendi sağlayıcılarıdır. HYPHA bu kayıt yönetimi araçlarında açtığı kayıtların durumunu ve atanan kişisini de yeniden okur. Aynı şekilde bulut bağlayıcıları, müşterinin belirlediği hesapları müşterinin kendi ajanlarından okur.
 
 S33D, verileri yasal bir çerçevede talep eden makamlara açıklayabilir.
 
@@ -111,7 +111,7 @@ S33D alışverişleri şifreler (HTTPS), API anahtarlarının yalnızca parmak i
 
 Reklam veya sosyal ağ çerezi yoktur. Stripe'ın ödeme sayfası, Stripe'ın politikasına tabi kendi çerezlerini yerleştirir.
 
-Müşterinin kendi sitelerine yerleştirdiği RUM betiği bir `hypha_sid` çerezi yerleştirir: rastgele üretilen, 30 dakika hareketsizlikten sonra silinen ve müşterinin sunucusunun erişim günlüklerinin yeniden bulduğu bir oturum tanımlayıcısı (`data-cookie="false"` seçeneği onu kaldırır). Görüntülenen sayfaları, tıklamaları (öğe adı, asla girilen bir değer değil) ve ağ çağrılarını (parametresiz adres, durum, süre) kaydeder ve adres parametrelerini varsayılan olarak kaldırır. Android ve iOS SDK'ları aynı verileri müşterinin uygulamalarında kaydeder. Erişim günlüklerinden yeniden oluşturulan oturumlar bir çerezin değerini asla saklamaz: yalnızca çalışma alanına özgü bir gizli anahtarla hesaplanan bir parmak izi saklanır. Müşteri ziyaretçilerini bu ölçüm hakkında bilgilendirir ve yasanın gerektirdiği durumlarda ziyaretçilerin onayını alır.
+Müşterinin kendi sitelerine yerleştirdiği RUM betiği bir `hypha_sid` çerezi yerleştirir: rastgele üretilen, 30 dakika hareketsizlikten sonra silinen ve müşterinin sunucusunun erişim günlüklerinin yeniden bulduğu bir oturum tanımlayıcısı (`data-cookie="false"` seçeneği onu kaldırır). Görüntülenen sayfaları, tıklamaları (öğe adı, asla girilen bir değer değil) ve ağ çağrılarını (parametresiz adres, durum, süre) kaydeder ve adres parametrelerini varsayılan olarak kaldırır. Android ve iOS SDK'ları aynı verileri müşterinin uygulamalarında kaydeder. Erişim günlüklerinden yeniden oluşturulan oturumlar bir çerezin değerini asla saklamaz: yalnızca çalışma alanına özgü bir gizli anahtarla hesaplanan bir parmak izi saklanır. Müşteri ziyaretçilerini bu ölçüm hakkında bilgilendirir ve yasanın gerektirdiği durumlarda ziyaretçilerin onayını alır. Müşteri sunucularının erişim günlüklerini gönderdiğinde, ziyaret istatistikleri sayfası sitelerinin ziyaretlerini ve geldikleri yeri de sayar: adresin ve tarayıcının aynı sırla hesaplanan parmak izi bunun için en fazla dört gün kullanılır, sonra yalnızca günlük sayılar kalır. S33D, hypha.s33d.fr ziyaretlerini de böyle sayar.
 
 ## 8. Haklarınız
 

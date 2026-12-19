@@ -5,8 +5,8 @@ title: Alarmen, het overzicht Problemen en meldingskanalen
 nav: Alarmen en kanalen
 section: Alarmeren en handelen
 order: 41
-updated: 2026-11-21
-description: "Het overzicht Problemen van HYPHA, bevestiging, prioriteiten, escalaties en de dertien meldingskanalen: e-mail, pushmeldingen, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, GLPI."
+updated: 2026-12-19
+description: "Het overzicht Problemen van HYPHA, bevestiging, prioriteiten, escalaties, de meldingskanalen (e-mail, pushmeldingen, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie) en de ticketsystemen: GLPI, ServiceNow, Jira, iTop, Znuny, Redmine."
 lead: Eén enkele lijst van wat er misgaat, gesorteerd op prioriteit, en meldingen die aankomen op de plek waar het team werkt.
 ---
 ## Het overzicht Problemen
@@ -46,23 +46,38 @@ Filters: prioriteit, status, bevestigd of niet, vastgehouden door een downtime o
 | ntfy | server, topic, optioneel token |
 | PagerDuty | routeringssleutel (Events API v2): trigger en daarna resolve |
 | Opsgenie | API-sleutel en regio (EU of US): aanmaken en daarna sluiten |
-| GLPI | adres van de REST-API, applicatietoken en het API-token van een gebruiker: ticket geopend bij alarm, opgelost bij herstel (zie hieronder) |
+| GLPI, ServiceNow, Jira, iTop, Znuny, Redmine | ticketsystemen, gekoppeld in Instellingen › Ticketbeheer (zie hieronder) |
 
 Elke verzending heeft 10 seconden om te slagen en twee nieuwe pogingen. De geheimen van een kanaal (tokens, sleutels, headers) worden nooit meer getoond.
 
 SMS-meldingen, gepland voor de abonnementen Pro en Entreprise (€ 0,10 excl. btw per stuk), zijn nog niet geopend.
 
-### GLPI-kanaal
+### Ticketsystemen
 
-Een alarm opent een ticket in [GLPI](https://glpi-project.org) via zijn REST-API (`apirest.php`); het herstel lost het op.
+Instellingen › **Ticketbeheer** koppelt GLPI, ServiceNow, Jira (Cloud of Data Center, Jira Service Management inbegrepen), iTop, Znuny (of OTRS Community) en Redmine. HYPHA opent daar drie soorten tickets:
 
-- **Alarm** (ALERT, WARN, geen gegevens): er wordt een ticket geopend, met als titel de monitor en groep gevolgd door een stabiele referentie (`[HYPHA-1a2b3c4d5e]`); de urgentie volgt de prioriteit van de monitor (P1 zeer hoog tot P5 zeer laag). Zolang dat ticket niet is opgelost, voegen herinneringen, escalaties en verslechtering er een **opvolging** aan toe in plaats van een ander ticket te openen.
-- **Herstel**: een opvolging “hersteld” en daarna een **oplossing**: het ticket wordt “Opgelost” (sluiten blijft bij GLPI en zijn goedkeuringsregel).
-- **Een test sturen**: een ticket dat wordt geopend en meteen opgelost.
+- **Problemen**: het hulpmiddel wordt als kanaal toegevoegd aan de monitors die tickets moeten openen. Eén ticket per monitor en groep zolang het niet is opgelost. Standaard opent alleen een alarm er een; de instelling “Waarschuwing en alarm” voegt waarschuwingen en ontbrekende gegevens toe.
+- **Gemelde incidenten**: het vakje **Incidenten** van een hulpmiddel opent daar een ticket voor elk gemeld incident (zie [Incidenten](/nl/docs/incidents/)), ongeacht de ernst. Elke statuswijziging schrijft er een notitie in; het opgeloste incident lost het ticket op. De tickets van een incident staan op de pagina ervan.
+- **Onderhoudsvensters**: met het vakje voor onderhoudsvensters wordt elk gepland onderhoudsvenster een **wijziging** (zie [Downtimes](/nl/docs/downtimes/)), met zijn venster. Een aanpassing schrijft er een notitie in; het einde van het venster of het verwijderen van het onderhoudsvenster sluit de wijziging (ServiceNow en iTop: alleen een notitie, het sluiten van een wijziging blijft bij hun wijzigingsproces). Een onderhoudsvenster dat bij het aanmaken al voorbij is, opent niets; een terugkerend onderhoudsvenster opent één enkele wijziging.
 
-Instellingen: het adres (`https://your-glpi/apirest.php`, of het adres van GLPI, automatisch aangevuld), het **applicatietoken** (Setup › General › API: de REST-API inschakelen en daarna een API-client met zijn token) en het **API-token van een gebruiker** (Preferences › Remote access keys), bij voorkeur een serviceaccount met het profiel Technician (mag tickets aanmaken en opvolgingen en oplossingen toevoegen). Optioneel: type (incident of verzoek), entiteit, ITIL-categorie, bron van het verzoek (numerieke ID’s van GLPI). De API wordt alleen met tokens benaderd: geen aanmeldnaam of wachtwoord. Voor elke verzending wordt een sessie geopend en daarna gesloten. Een GLPI in een privénetwerk wordt alleen bereikt als de omgeving privédoelen toestaat (zelf hosten).
+De titel draagt een stabiele referentie (`[HYPHA-1a2b3c4d5e]`), die ook in het correlatieveld van ServiceNow en als Jira-label wordt geschreven. Volgende meldingen (herinnering, escalatie, instabiliteit, herhaling) schrijven een notitie op het open ticket. Bij herstel lost HYPHA het ticket op en leest het daarna opnieuw: een oplossing die het hulpmiddel niet heeft doorgevoerd, wordt als fout getoond.
 
-Getest tegen GLPI 12.0.2 (officiële image, MariaDB 11.4): ticket geopend met urgentie “zeer hoog” voor een P1-monitor, opvolging toegevoegd door de herinnering, opvolging en oplossing bij herstel (status “Opgelost”), kanaaltest, geweigerd token (de fout `ERROR_GLPI_LOGIN_USER_TOKEN` getoond zoals ze is).
+**Bijhouden**: elke twee minuten leest HYPHA elk open ticket opnieuw. Het nummer, de status en de toegewezen persoon worden getoond bij het probleem, bij het incident en in Instellingen › Ticketbeheer. Een ticket dat in het hulpmiddel met de hand is gesloten, sluit het alarm nooit; een herstel dat niet kon worden doorgegeven, wordt bij dit opnieuw lezen ingehaald.
+
+Er gaat niets verloren als het hulpmiddel onbereikbaar is: het verzoek wacht in de wachtrij van HYPHA en wordt 24 uur lang opnieuw geprobeerd na 1, 2, 5, 15, 30 en daarna 60 minuten (of na de vertraging die het hulpmiddel vraagt). Vóór elke aanmaak zoekt HYPHA de referentie in het hulpmiddel: een verzending die na de aanmaak werd afgebroken, neemt het bestaande ticket over in plaats van een tweede te openen. **Test versturen** opent een ticket, schrijft er een notitie in en lost het meteen op.
+
+| Hulpmiddel | Toegang | Wat HYPHA doet |
+|---|---|---|
+| GLPI | adres van de REST-API (`apirest.php`), applicatietoken, API-token van een gebruiker (Preferences › Remote access keys), bij voorkeur een serviceaccount met het profiel Technician | ticket (incident of aanvraag), opvolgingen, oplossing (status “Opgelost”); onderhoudsvenster als wijziging, aan het einde opgelost. Urgentie volgens de prioriteit van de monitor. Optioneel: entiteit, ITIL-categorie, bron van de aanvraag |
+| ServiceNow | adres van de instance, account en wachtwoord of OAuth-client; rol itil | incident, werknotities, instelbare oplossingsstatus en oplossingscode (lege code: een actieve code van de instance); onderhoudsvenster als change request (`change_request`, instelbaar type), notitie aan het einde |
+| Jira | adres van de site, API-token (Cloud) of persoonlijk toegangstoken (Data Center), projectsleutel | ticket van het gekozen type (optionele typen voor incidenten en onderhoudsvensters), opmerkingen, transitie naar een afgeronde status |
+| iTop | adres, account met het profiel “REST Services User”, organisatie, team en agent | gebruikersverzoek (of incident, instelbare klasse), privélogboek; bij herstel toewijzing aan het team en de agent (iTop lost geen nieuw verzoek op) en daarna oplossing; onderhoudsvenster als normale wijziging, notitie aan het einde, sluiten overgelaten aan het wijzigingsproces |
+| Znuny | adres dat eindigt op `/otrs`, agent en wachtwoord, bestaande klantgebruiker, webservice geïmporteerd uit het sjabloon GenericTicketConnectorREST | ticket in de gekozen wachtrij met een intern artikel, daarna interne artikelen, instelbare sluitstatus (“closed successful”); onderhoudsvenster als ticket van het gekozen type. Het opnieuw lezen gaat via een Znuny-sessie: het wachtwoord staat nooit in een adres |
+| Redmine | adres, API-sleutel (REST-webservice ingeschakeld), project | issue van de gekozen tracker, notities, gesloten status; onderhoudsvenster als issue met de data van het venster |
+
+GLPI, iTop, Znuny en Redmine accepteren een http-adres voor een hulpmiddel in uw netwerk; ServiceNow en Jira vereisen https. Een hulpmiddel in een privénetwerk wordt alleen bereikt als de omgeving privédoelen toestaat (zelf hosten).
+
+Getest in december 2026 met Jira Cloud, een ontwikkelaarsinstance van ServiceNow (account met alleen de rol itil), GLPI 12.0.3, iTop 3.2.2, Znuny 7.3.8 en Redmine 6.1.7: telkens test van het kanaal, gemeld incident geopend en daarna opgelost, onderhoudsvenster geopend als wijziging en daarna gesloten, toewijzing gedaan in het hulpmiddel en daarna teruggelezen. Jira: een echt alarm opende binnen 30 seconden een ticket, en een met de hand gesloten ticket werd teruggelezen zonder het alarm te sluiten. ServiceNow: “Solution provided” bestaat niet meer op die instance; als het veld leeg blijft, wordt de oplossingscode gekozen uit de codes die de instance aanvaardt.
 
 ## Escalaties
 

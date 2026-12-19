@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Borrar un estado de fallo',
   'act.label.reset_failed': 'Borrar el estado de fallo de {target} en {host}',
   'act.label.reset_failed_nohost': 'Borrar un estado de fallo: {target}',
+  'oc.hold.badge': 'Agente de guardia trabajando',
+  'oc.hold.title': 'El agente de guardia está tratando esta alerta. No se avisa a nadie antes de las {d}, salvo que termine antes.',
+  'oc.hold.label': 'Espera antes de avisar',
+  'oc.hold.hint': 'En el modo «Actuar con autorización», una alerta cubierta por una autorización espera al agente, como máximo este tiempo. Si la resuelve, no se avisa a nadie; si no, se envía la notificación. Una alerta P1 avisa siempre de inmediato.',
+  'oc.hold.none': 'Avisar de inmediato',
 };

@@ -5,8 +5,8 @@ title: Výstrahy, pohľad Problémy a kanály oznámení
 nav: Výstrahy a kanály
 section: Výstrahy a akcie
 order: 41
-updated: 2026-11-21
-description: "Pohľad Problémy v HYPHA, potvrdenie, priority, eskalácie a trinásť kanálov oznámení: e-mail, push oznámenia, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, GLPI."
+updated: 2026-12-19
+description: "Pohľad Problémy v HYPHA, potvrdenie, priority, eskalácie, kanály oznámení (e-mail, push oznámenia, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie) a nástroje na správu tiketov: GLPI, ServiceNow, Jira, iTop, Znuny, Redmine."
 lead: Jediný zoznam toho, čo je zle, zoradený podľa priority, a oznámenia, ktoré dorazia tam, kde tím pracuje.
 ---
 ## Pohľad Problémy
@@ -46,23 +46,38 @@ Filtre: priorita, stav, potvrdené či nie, pozdržané výpadkom alebo závislo
 | ntfy | server, téma, voliteľný token |
 | PagerDuty | smerovací kľúč (Events API v2): spustenie a potom vyriešenie |
 | Opsgenie | kľúč API a región (EU alebo US): vytvorenie a potom uzavretie |
-| GLPI | adresa REST API, token aplikácie a token API používateľa: tiket otvorený pri výstrahe, vyriešený pri obnovení (pozrite nižšie) |
+| GLPI, ServiceNow, Jira, iTop, Znuny, Redmine | nástroje na správu tiketov, pripojené v Nastavenia › Správa tiketov (pozrite nižšie) |
 
 Každé odoslanie má 10 sekúnd na úspech a dva opakované pokusy. Tajné údaje kanála (tokeny, kľúče, hlavičky) sa už nikdy nezobrazia.
 
 Oznámenia SMS, plánované pre plány Pro a Entreprise (0,10 € bez DPH za kus), zatiaľ nie sú otvorené.
 
-### Kanál GLPI
+### Nástroje na správu tiketov
 
-Výstraha otvorí tiket v [GLPI](https://glpi-project.org) cez jeho REST API (`apirest.php`); obnovenie ho vyrieši.
+Nastavenia › **Správa tiketov** pripojí GLPI, ServiceNow, Jiru (Cloud alebo Data Center, vrátane Jira Service Management), iTop, Znuny (alebo komunitné OTRS) a Redmine. HYPHA v nich otvára tri druhy tiketov:
 
-- **Výstraha** (ALERT, WARN, bez údajov): otvorí sa tiket s názvom tvoreným monitorom a skupinou, za ktorými nasleduje stabilná referencia (`[HYPHA-1a2b3c4d5e]`); jeho naliehavosť zodpovedá priorite monitora (P1 veľmi vysoká až P5 veľmi nízka). Kým tento tiket nie je vyriešený, pripomenutia, eskalácie a zhoršenia k nemu pridávajú **sledovanie** namiesto otvorenia ďalšieho tiketu.
-- **Obnovenie**: sledovanie „obnovené“, potom **riešenie**: tiket sa zmení na „Vyriešené“ (uzavretie zostáva na GLPI a jeho schvaľovacom pravidle).
-- **Odoslať test**: tiket otvorený a hneď potom vyriešený.
+- **Problémy**: nástroj sa pridá ako kanál k monitorom, ktoré majú otvárať tikety. Jeden tiket na monitor a skupinu, kým nie je vyriešený. Predvolene ho otvorí iba výstraha; nastavenie „Upozornenie a výstraha“ pridá upozornenia a chýbajúce údaje.
+- **Nahlásené incidenty**: políčko **Incidenty** pri nástroji v ňom otvorí tiket pre každý nahlásený incident (pozrite [Incidenty](/sk/docs/incidents/)), bez ohľadu na jeho závažnosť. Každá zmena stavu doň zapíše poznámku; vyriešenie incidentu vyrieši tiket. Tikety incidentu sa zobrazujú na jeho stránke.
+- **Údržby**: s políčkom údržieb sa každá plánovaná údržba stane **zmenou** (pozrite [Výpadky](/sk/docs/downtimes/)), s jej časovým oknom. Úprava doň zapíše poznámku; koniec okna alebo vymazanie údržby zmenu uzavrie (ServiceNow a iTop: iba poznámka, uzavretie zmeny zostáva na ich procese riadenia zmien). Údržba, ktorá sa pri vytvorení už skončila, neotvorí nič; opakovaná údržba otvorí jedinú zmenu.
 
-Nastavenia: adresa (`https://your-glpi/apirest.php` alebo adresa GLPI, doplnená automaticky), **token aplikácie** (Setup › General › API: zapnite REST API, potom klient API s jeho tokenom) a **token API používateľa** (Preferences › Remote access keys), najlepšie servisný účet s profilom Technician (oprávnený vytvárať tikety a pridávať sledovania a riešenia). Voliteľné: typ (incident alebo požiadavka), entita, kategória ITIL, zdroj požiadavky (číselné identifikátory GLPI). K API sa pristupuje iba pomocou tokenov: žiadne prihlasovacie meno ani heslo. Pre každé odoslanie sa relácia otvorí a potom zatvorí. Na GLPI v privátnej sieti sa dosiahne, iba keď priestor povoľuje privátne ciele (vlastné hostovanie).
+Názov nesie stabilnú referenciu (`[HYPHA-1a2b3c4d5e]`), zapísanú aj do korelačného poľa ServiceNow a ako štítok Jira. Ďalšie oznámenia (pripomenutie, eskalácia, nestabilita, opakovanie) zapíšu poznámku do otvoreného tiketu. Pri obnovení HYPHA tiket vyrieši a potom ho znova načíta: riešenie, ktoré nástroj neprijal, sa zobrazí ako chyba.
 
-Vyskúšané proti GLPI 12.0.2 (oficiálny obraz, MariaDB 11.4): tiket otvorený s naliehavosťou „veľmi vysoká“ pre monitor P1, sledovanie pridané pripomenutím, sledovanie a riešenie pri obnovení (stav „Vyriešené“), test kanála, odmietnutý token (chyba `ERROR_GLPI_LOGIN_USER_TOKEN` zobrazená tak, ako je).
+**Priebežná kontrola**: každé dve minúty HYPHA znova načíta každý otvorený tiket. Číslo, stav a priradená osoba sa zobrazujú pri probléme, pri incidente a v Nastavenia › Správa tiketov. Tiket ručne uzavretý v nástroji nikdy neuzavrie výstrahu; obnovenie, ktoré sa nepodarilo odovzdať, sa pri tomto načítaní dobehne.
+
+Nič sa nestratí, keď je nástroj nedostupný: požiadavka čaká vo fronte HYPHA a počas 24 hodín sa opakuje po 1, 2, 5, 15, 30 a potom 60 minútach (alebo po prestávke, ktorú si nástroj vyžiada). Pred každým vytvorením HYPHA hľadá referenciu v nástroji: odoslanie prerušené po vytvorení prevezme existujúci tiket namiesto otvorenia druhého. **Odoslať skúšku** otvorí tiket, zapíše doň poznámku a hneď ho vyrieši.
+
+| Nástroj | Prístup | Čo HYPHA robí |
+|---|---|---|
+| GLPI | adresa REST API (`apirest.php`), token aplikácie, token API používateľa (Preferences › Remote access keys), najlepšie servisný účet s profilom Technician | tiket (incident alebo požiadavka), sledovania, riešenie (stav „Vyriešené“); údržba ako zmena, vyriešená na konci. Naliehavosť podľa priority monitora. Voliteľne: entita, kategória ITIL, zdroj požiadavky |
+| ServiceNow | adresa inštancie, účet a heslo alebo klient OAuth; rola itil | incident, pracovné poznámky, nastaviteľný stav a kód riešenia (prázdny kód: aktívny kód inštancie); údržba ako žiadosť o zmenu (`change_request`, nastaviteľný typ), poznámka na konci |
+| Jira | adresa webu, token API (Cloud) alebo osobný prístupový token (Data Center), kľúč projektu | tiket zvoleného typu (voliteľné typy pre incidenty a údržby), komentáre, prechod do stavu dokončené |
+| iTop | adresa, účet s profilom „REST Services User“, organizácia, tím a agent | používateľská požiadavka (alebo incident, nastaviteľná trieda), súkromný denník; pri obnovení priradenie tímu a agentovi (iTop novú požiadavku nevyrieši) a potom vyriešenie; údržba ako normálna zmena, poznámka na konci, uzavretie ponechané procesu riadenia zmien |
+| Znuny | adresa končiaca na `/otrs`, agent a heslo, existujúci zákaznícky používateľ, webová služba importovaná zo šablóny GenericTicketConnectorREST | tiket vo zvolenom fronte s interným článkom, potom interné články, nastaviteľný stav uzavretia („closed successful“); údržba ako tiket zvoleného typu. Opakované načítania prebiehajú cez reláciu Znuny: heslo sa nikdy neobjaví v adrese |
+| Redmine | adresa, kľúč API (zapnutá webová služba REST), projekt | úloha zvoleného trackera, poznámky, uzavretý stav; údržba ako úloha s dátumami okna |
+
+GLPI, iTop, Znuny a Redmine prijmú adresu http pre nástroj vo vašej sieti; ServiceNow a Jira vyžadujú https. Na nástroj v privátnej sieti sa dosiahne, iba keď priestor povoľuje privátne ciele (vlastné hostovanie).
+
+Overené v decembri 2026 proti Jira Cloud, vývojárskej inštancii ServiceNow (účet iba s rolou itil), GLPI 12.0.3, iTop 3.2.2, Znuny 7.3.8 a Redmine 6.1.7: pri každom skúška kanála, nahlásený incident otvorený a potom vyriešený, údržba otvorená ako zmena a potom uzavretá, priradenie urobené v nástroji a znova načítané. Jira: skutočná výstraha otvorila tiket do 30 sekúnd a tiket zatvorený ručne bol znova načítaný bez zatvorenia výstrahy. ServiceNow: „Solution provided“ na tejto inštancii už neexistuje; keď pole zostane prázdne, kód riešenia sa vezme z kódov, ktoré inštancia prijíma.
 
 ## Eskalácie
 

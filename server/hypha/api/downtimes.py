@@ -10,6 +10,7 @@ from ..errors import bad_request, not_found
 from ..monitors import downtime as D
 from ..monitors import maintenance
 from ..runtime import rt
+from ..tickets import service as tickets
 from ..util import dt_to_ms, jdump, ms_to_dt, now_ms
 from .common import done, ok
 
@@ -97,6 +98,7 @@ async def create_downtime(request: Request, data: dict = Body(...), p: Principal
         await audit.record(conn, org_id=p.org_id, principal=p, action="create", object_type="downtime",
                            object_id=row["id"], summary=f"maintenance « {dt['name']} » planifiée", after=dt,
                            request=request)
+        await tickets.downtime_event(conn, rt().settings, p.org_id, row, "created")
     return ok(present(row, datetime.now(timezone.utc)), 201)
 
 
@@ -124,6 +126,7 @@ async def update_downtime(downtime_id: int, request: Request, data: dict = Body(
         await audit.record(conn, org_id=p.org_id, principal=p, action="update", object_type="downtime",
                            object_id=downtime_id, summary=f"maintenance « {dt['name']} » modifiée",
                            before=before, after=dt, request=request)
+        await tickets.downtime_event(conn, rt().settings, p.org_id, row, "updated")
     return ok(present(row, datetime.now(timezone.utc)))
 
 
@@ -143,4 +146,5 @@ async def delete_downtime(downtime_id: int, request: Request, p: Principal = Dep
         await audit.record(conn, org_id=p.org_id, principal=p, action="delete", object_type="downtime",
                            object_id=downtime_id, summary=f"maintenance « {row['name']} » supprimée", before=row,
                            request=request)
+        await tickets.downtime_event(conn, rt().settings, p.org_id, row, "deleted")
     return done()

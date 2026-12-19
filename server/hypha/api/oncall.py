@@ -31,8 +31,9 @@ FROM = """FROM oncall_runs r JOIN monitors m ON m.id = r.monitor_id AND m.org_id
 
 
 async def _settings(conn, org_id: int) -> dict:
-    row = await fetch_one(conn, "SELECT mode, lang, updated_at, breaker_at FROM oncall_settings WHERE org_id = %s", (org_id,))
-    return row or {"mode": "off", "lang": "fr", "updated_at": None, "breaker_at": None}
+    row = await fetch_one(conn, "SELECT mode, lang, updated_at, breaker_at, hold_minutes FROM oncall_settings "
+                               "WHERE org_id = %s", (org_id,))
+    return row or {"mode": "off", "lang": "fr", "updated_at": None, "breaker_at": None, "hold_minutes": 20}
 
 
 @router.get("/oncall")
@@ -63,22 +64,26 @@ async def set_mode(request: Request, data: dict = Body(...), p: Principal = Depe
         raise bad_request(f"mode attendu : {'|'.join(MODES)}")
     if lang is not None and lang not in LANGS:
         raise bad_request("langue inconnue")
+    hold = data.get("hold_minutes")
+    if hold is not None and (isinstance(hold, bool) or not isinstance(hold, int) or not 0 <= hold <= 60):
+        raise bad_request("hold_minutes : 0 à 60")
     if mode != "off" and not rt().settings.oncall_open(p.org_id):
         raise ApiError(503, "llm_unavailable", "agent d'astreinte sans modèle, ou espace non admis, sur ce serveur "
                                                "(HYPHA_ONCALL_LLM_URL, HYPHA_ONCALL_ORGS)")
     async with rt().db.writer() as conn:
         before = await _settings(conn, p.org_id)
-        lang = lang or before["lang"]
+        lang, hold = lang or before["lang"], before["hold_minutes"] if hold is None else hold
         await conn.execute("""
-            INSERT INTO oncall_settings (org_id, mode, lang, updated_by) VALUES (%s, %s, %s, %s)
-            ON CONFLICT (org_id) DO UPDATE SET mode = EXCLUDED.mode, lang = EXCLUDED.lang,
+            INSERT INTO oncall_settings (org_id, mode, lang, hold_minutes, updated_by) VALUES (%s, %s, %s, %s, %s)
+            ON CONFLICT (org_id) DO UPDATE SET mode = EXCLUDED.mode, lang = EXCLUDED.lang, hold_minutes = EXCLUDED.hold_minutes,
                    updated_by = EXCLUDED.updated_by, updated_at = now()
-        """, (p.org_id, mode, lang, p.user_id))
+        """, (p.org_id, mode, lang, hold, p.user_id))
         if mode != "act":
             await G.withdraw(conn, p.org_id)
         await audit.record(conn, org_id=p.org_id, principal=p, action="update", object_type="oncall_settings",
                            object_id=p.org_id, summary=f"agent d'astreinte : {before['mode']} → {mode}",
-                           before={"mode": before["mode"], "lang": before["lang"]}, after={"mode": mode, "lang": lang},
+                           before={k: before[k] for k in ("mode", "lang", "hold_minutes")},
+                           after={"mode": mode, "lang": lang, "hold_minutes": hold},
                            request=request)
         return ok(await _settings(conn, p.org_id))
 

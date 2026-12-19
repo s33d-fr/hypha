@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': '실패 상태 지우기',
   'act.label.reset_failed': '{host}에서 {target}의 실패 상태 지우기',
   'act.label.reset_failed_nohost': '실패 상태 지우기: {target}',
+  'oc.hold.badge': '당직 에이전트 작업 중',
+  'oc.hold.title': '당직 에이전트가 이 경보를 처리하고 있습니다. 먼저 끝나지 않는 한 {d} 전에는 아무에게도 알리지 않습니다.',
+  'oc.hold.label': '알림 전 대기 시간',
+  'oc.hold.hint': '‘승인에 따라 조치’ 모드에서는 승인 범위에 든 경보가 최대 이 시간 동안 에이전트를 기다립니다. 에이전트가 해결하면 아무에게도 알리지 않고, 그렇지 않으면 알림을 보냅니다. P1 경보는 항상 즉시 알립니다.',
+  'oc.hold.none': '즉시 알림',
 };

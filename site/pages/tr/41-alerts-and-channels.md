@@ -5,8 +5,8 @@ title: Alarmlar, Sorunlar görünümü ve bildirim kanalları
 nav: Alarmlar ve kanallar
 section: Uyarı ve müdahale
 order: 41
-updated: 2026-11-21
-description: "HYPHA Sorunlar görünümü, onaylama, öncelikler, yükseltmeler ve on üç bildirim kanalı: e-posta, anlık bildirimler, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, GLPI."
+updated: 2026-12-19
+description: "HYPHA Sorunlar görünümü, onaylama, öncelikler, yükseltmeler, bildirim kanalları (e-posta, anlık bildirimler, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie) ve kayıt yönetimi araçları: GLPI, ServiceNow, Jira, iTop, Znuny, Redmine."
 lead: Neyin ters gittiğinin önceliğe göre sıralanmış tek bir listesi ve ekibin çalıştığı yere ulaşan bildirimler.
 ---
 ## Sorunlar görünümü
@@ -46,23 +46,38 @@ Süzgeçler: öncelik, durum, onaylanmış olup olmadığı, bir kesinti süresi
 | ntfy | sunucu, konu, isteğe bağlı belirteç |
 | PagerDuty | yönlendirme anahtarı (Events API v2): tetikle, ardından çöz |
 | Opsgenie | API anahtarı ve bölge (EU veya US): oluştur, ardından kapat |
-| GLPI | REST API adresi, uygulama belirteci ve bir kullanıcının API belirteci: alarmda bir kayıt açılır, düzelmede çözülür (aşağıya bakın) |
+| GLPI, ServiceNow, Jira, iTop, Znuny, Redmine | kayıt yönetimi araçları, Ayarlar › Talep yönetimi içinde bağlanır (aşağıya bakın) |
 
 Her gönderimin başarılı olması için 10 saniyesi ve iki yeniden denemesi vardır. Bir kanalın gizli bilgileri (belirteçler, anahtarlar, başlıklar) bir daha asla gösterilmez.
 
 Pro ve Entreprise planları için öngörülen SMS bildirimleri (tanesi 0,10 € KDV hariç) henüz açık değildir.
 
-### GLPI kanalı
+### Kayıt yönetimi araçları
 
-Bir alarm, REST API'si (`apirest.php`) üzerinden [GLPI](https://glpi-project.org) içinde bir kayıt açar; düzelme onu çözer.
+Ayarlar › **Talep yönetimi**, GLPI, ServiceNow, Jira (Cloud veya Data Center, Jira Service Management dahil), iTop, Znuny (veya OTRS Community) ve Redmine araçlarını bağlar. HYPHA bu araçlarda üç tür kayıt açar:
 
-- **Alarm** (ALERT, WARN, veri yok): bir kayıt açılır; başlığı izleyici ve grup, ardından kararlı bir referanstır (`[HYPHA-1a2b3c4d5e]`); aciliyeti izleyicinin önceliğini izler (P1 çok yüksek, P5 çok düşük). Bu kayıt çözülene kadar hatırlatmalar, yükseltmeler ve kötüleşme, başka bir kayıt açmak yerine ona bir **takip** ekler.
-- **Düzelme**: bir “düzeldi” takibi, ardından bir **çözüm**: kayıt “Çözüldü” olur (kapatma, GLPI'de ve onay kuralında kalır).
-- **Test gönder**: bir kayıt açılır ve hemen çözülür.
+- **Sorunlar**: araç, kayıt açması gereken izleyicilere kanal olarak eklenir. Çözülmediği sürece her izleyici ve grup için bir kayıt. Varsayılan olarak yalnızca bir alarm kayıt açar; “Uyarı ve alarm” ayarı uyarıları ve veri yokluğunu da ekler.
+- **Bildirilen olaylar**: bir aracın **Olaylar** kutusu, bildirilen her olay için o araçta bir kayıt açar (bkz. [Olaylar](/tr/docs/incidents/)), olayın önem derecesi ne olursa olsun. Her durum değişikliği bir not yazar; olayın çözülmesi kaydı çözer. Bir olayın kayıtları, olayın sayfasında görünür.
+- **Bakımlar**: bakım kutusuyla, planlanan her bakım kendi zaman aralığıyla bir **değişiklik** olur (bkz. [Kesinti süreleri](/tr/docs/downtimes/)). Bir düzenleme bir not yazar; aralığın bitmesi veya bakımın silinmesi değişikliği kapatır (ServiceNow ve iTop: yalnızca bir not, bir değişikliğin kapatılması kendi değişiklik süreçlerine kalır). Oluşturulduğunda zaten bitmiş bir bakım hiçbir şey açmaz; yinelenen bir bakım tek bir değişiklik açar.
 
-Ayarlar: adres (`https://your-glpi/apirest.php` veya GLPI adresi, otomatik tamamlanır), **uygulama belirteci** (Setup › General › API: REST API'sini etkinleştirin, ardından belirteciyle bir API istemcisi) ve **bir kullanıcının API belirteci** (Preferences › Remote access keys); tercihen Technician profiline sahip bir hizmet hesabı (kayıt açmaya, takip ve çözüm eklemeye yetkili). İsteğe bağlı: tür (olay veya talep), varlık, ITIL kategorisi, talep kaynağı (GLPI sayısal kimlikleri). API'ye yalnızca belirteçlerle erişilir: oturum açma adı veya parola yok. Her gönderim için bir oturum açılır, ardından kapatılır. Özel bir ağdaki GLPI'ye yalnızca çalışma alanı özel hedeflere izin verdiğinde erişilir (kendi sunucunuzda barındırma).
+Başlık kararlı bir referans taşır (`[HYPHA-1a2b3c4d5e]`); bu referans ServiceNow ilişkilendirme alanına ve Jira etiketi olarak da yazılır. Sonraki bildirimler (hatırlatma, yükseltme, kararsızlık, tekrar) açık kayda bir not yazar. Düzelmede HYPHA kaydı çözer, ardından yeniden okur: aracın uygulamadığı bir çözüm hata olarak gösterilir.
 
-GLPI 12.0.2'ye karşı denendi (resmî imaj, MariaDB 11.4): bir P1 izleyicisi için “çok yüksek” aciliyetle açılan kayıt, hatırlatmayla eklenen takip, düzelmede takip ve çözüm (durum “Çözüldü”), kanal testi, reddedilen belirteç (`ERROR_GLPI_LOGIN_USER_TOKEN` hatası olduğu gibi gösterilir).
+**Güncel durum**: HYPHA her iki dakikada bir her açık kaydı yeniden okur. Numara, durum ve atanan kişi sorunun üzerinde, olayın üzerinde ve Ayarlar › Talep yönetimi içinde gösterilir. Araçta elle kapatılan bir kayıt alarmı asla kapatmaz; iletilemeyen bir düzelme bu yeniden okumada telafi edilir.
+
+Araca erişilemediğinde hiçbir şey kaybolmaz: istek HYPHA kuyruğunda bekler ve 24 saat boyunca 1, 2, 5, 15, 30, ardından 60 dakika sonra (veya aracın istediği gecikmeden sonra) yeniden denenir. Her oluşturmadan önce HYPHA referansı araçta arar: oluşturmadan sonra kesilen bir gönderim, ikinci bir kayıt açmak yerine mevcut kaydı devralır. **Deneme gönder** bir kayıt açar, içine bir not yazar ve hemen çözer.
+
+| Araç | Erişim | HYPHA ne yapar |
+|---|---|---|
+| GLPI | REST API adresi (`apirest.php`), uygulama belirteci, bir kullanıcının API belirteci (Preferences › Remote access keys), tercihen Technician profiline sahip bir hizmet hesabı | kayıt (olay veya istek), takipler, çözüm (“Çözüldü” durumu); bakım değişiklik olarak, sonunda çözülür. Aciliyet izleyicinin önceliğine göre. İsteğe bağlı: varlık, ITIL kategorisi, istek kaynağı |
+| ServiceNow | örnek adresi, hesap ve parola veya OAuth istemcisi; itil rolü | olay, çalışma notları, ayarlanabilir çözüm durumu ve kodu (boş kod: örneğin etkin bir kodu); bakım değişiklik isteği olarak (`change_request`, ayarlanabilir tür), sonunda bir not |
+| Jira | site adresi, API belirteci (Cloud) veya kişisel erişim belirteci (Data Center), proje anahtarı | seçilen türde kayıt (olaylar ve bakımlar için isteğe bağlı türler), yorumlar, tamamlanmış bir duruma geçiş |
+| iTop | adres, “REST Services User” profiline sahip hesap, kuruluş, ekip ve temsilci | kullanıcı isteği (veya olay, ayarlanabilir sınıf), özel günlük; düzelmede ekibe ve temsilciye atama (iTop yeni bir isteği çözmez), ardından çözüm; bakım normal değişiklik olarak, sonunda bir not, kapatma değişiklik sürecine bırakılır |
+| Znuny | `/otrs` ile biten adres, temsilci ve parola, mevcut bir müşteri kullanıcısı, GenericTicketConnectorREST şablonundan içe aktarılan web hizmeti | seçilen kuyrukta dahili bir makaleyle kayıt, ardından dahili makaleler, ayarlanabilir kapanış durumu (“closed successful”); bakım seçilen türde bir kayıt olarak. Yeniden okumalar bir Znuny oturumu üzerinden yapılır: parola hiçbir zaman bir adreste görünmez |
+| Redmine | adres, API anahtarı (REST web hizmeti etkin), proje | seçilen tracker içinde bir iş, notlar, kapalı durum; bakım, zaman aralığının tarihlerini taşıyan bir iş olarak |
+
+GLPI, iTop, Znuny ve Redmine, ağınızdaki bir araç için http adresi kabul eder; ServiceNow ve Jira https gerektirir. Özel bir ağdaki bir araca yalnızca çalışma alanı özel hedeflere izin verdiğinde erişilir (kendi sunucunuzda barındırma).
+
+Aralık 2026’da Jira Cloud, bir ServiceNow geliştirici örneği (yalnızca itil rolüne sahip hesap), GLPI 12.0.3, iTop 3.2.2, Znuny 7.3.8 ve Redmine 6.1.7 ile denendi: her biri için kanal denemesi, bildirilen olay açıldı ve ardından çözüldü, bakım değişiklik olarak açıldı ve ardından kapatıldı, araçta yapılıp ardından yeniden okunan atama. Jira: gerçek bir alarm 30 saniyede bir kayıt açtı ve elle kapatılan bir kayıt alarm kapanmadan yeniden okundu. ServiceNow: “Solution provided” bu örnekte artık yok; boş bırakılırsa çözüm kodu örneğin kabul ettiği kodlar arasından alınır.
 
 ## Yükseltmeler
 

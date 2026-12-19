@@ -22,6 +22,7 @@ class OrgContext:
     active: list = field(default_factory=list)          # [D.Active]
     host_tags: dict | None = None                       # hostname → étiquettes (si une maintenance en a besoin)
     down_hosts: set = field(default_factory=set)        # hôtes dont un moniteur `host` est en ALERT
+    hold_minutes: int = 0                               # attente de l'agent d'astreinte (§ 55) ; 0 = aucune
 
 
 async def load(conn, now: datetime) -> list[dict]:

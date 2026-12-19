@@ -5,8 +5,8 @@ title: Výstrahy, pohled Problémy a kanály oznámení
 nav: Výstrahy a kanály
 section: Výstrahy a akce
 order: 41
-updated: 2026-11-21
-description: "Pohled Problémy v HYPHA, potvrzení, priority, eskalace a třináct kanálů oznámení: e-mail, push oznámení, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, GLPI."
+updated: 2026-12-19
+description: "Pohled Problémy v HYPHA, potvrzení, priority, eskalace, kanály oznámení (e-mail, push oznámení, webhook, Slack, Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie) a nástroje pro správu tiketů: GLPI, ServiceNow, Jira, iTop, Znuny, Redmine."
 lead: Jediný seznam toho, co je špatně, seřazený podle priority, a oznámení, která dorazí tam, kde tým pracuje.
 ---
 ## Pohled Problémy
@@ -46,23 +46,38 @@ Filtry: priorita, stav, potvrzeno či nikoli, pozdrženo výpadkem nebo závislo
 | ntfy | server, téma, volitelný token |
 | PagerDuty | směrovací klíč (Events API v2): spuštění a poté vyřešení |
 | Opsgenie | klíč API a region (EU nebo US): vytvoření a poté uzavření |
-| GLPI | adresa REST API, token aplikace a token API uživatele: tiket otevřený při výstraze, vyřešený při obnovení (viz níže) |
+| GLPI, ServiceNow, Jira, iTop, Znuny, Redmine | nástroje pro správu tiketů, připojené v Nastavení › Správa tiketů (viz níže) |
 
 Každé odeslání má 10 sekund na úspěch a dva opakované pokusy. Tajné údaje kanálu (tokeny, klíče, hlavičky) se už nikdy nezobrazí.
 
 Oznámení SMS, plánovaná pro tarify Pro a Entreprise (0,10 € bez DPH za kus), zatím nejsou otevřena.
 
-### Kanál GLPI
+### Nástroje pro správu tiketů
 
-Výstraha otevře tiket v [GLPI](https://glpi-project.org) přes jeho REST API (`apirest.php`); obnovení jej vyřeší.
+Nastavení › **Správa tiketů** připojí GLPI, ServiceNow, Jiru (Cloud nebo Data Center, včetně Jira Service Management), iTop, Znuny (nebo komunitní OTRS) a Redmine. HYPHA v nich otevírá tři druhy tiketů:
 
-- **Výstraha** (ALERT, WARN, bez dat): otevře se tiket s názvem tvořeným monitorem a skupinou, za nimiž následuje stabilní reference (`[HYPHA-1a2b3c4d5e]`); jeho naléhavost odpovídá prioritě monitoru (P1 velmi vysoká až P5 velmi nízká). Dokud tento tiket není vyřešen, připomenutí, eskalace a zhoršení k němu přidávají **sledování** místo otevření dalšího tiketu.
-- **Obnovení**: sledování „obnoveno“, poté **řešení**: tiket se změní na „Vyřešeno“ (uzavření zůstává na GLPI a jeho schvalovacím pravidle).
-- **Odeslat test**: tiket otevřený a hned poté vyřešený.
+- **Problémy**: nástroj se přidá jako kanál k monitorům, které mají otevírat tikety. Jeden tiket na monitor a skupinu, dokud není vyřešen. Ve výchozím nastavení ho otevře jen výstraha; nastavení „Varování a výstraha“ přidá varování a chybějící data.
+- **Nahlášené incidenty**: políčko **Incidenty** u nástroje v něm otevře tiket pro každý nahlášený incident (viz [Incidenty](/cs/docs/incidents/)), bez ohledu na jeho závažnost. Každá změna stavu do něj zapíše poznámku; vyřešení incidentu vyřeší tiket. Tikety incidentu se zobrazují na jeho stránce.
+- **Údržby**: s políčkem údržeb se každá plánovaná údržba stane **změnou** (viz [Výpadky](/cs/docs/downtimes/)), s jejím časovým oknem. Úprava do ní zapíše poznámku; konec okna nebo smazání údržby změnu uzavře (ServiceNow a iTop: jen poznámka, uzavření změny zůstává na jejich procesu řízení změn). Údržba, která už při vytvoření skončila, neotevře nic; opakovaná údržba otevře jedinou změnu.
 
-Nastavení: adresa (`https://your-glpi/apirest.php` nebo adresa GLPI, doplněná automaticky), **token aplikace** (Setup › General › API: zapněte REST API, poté klient API s jeho tokenem) a **token API uživatele** (Preferences › Remote access keys), nejlépe servisní účet s profilem Technician (oprávněný vytvářet tikety a přidávat sledování a řešení). Volitelné: typ (incident nebo požadavek), entita, kategorie ITIL, zdroj požadavku (číselné identifikátory GLPI). K API se přistupuje pouze pomocí tokenů: žádné přihlašovací jméno ani heslo. Pro každé odeslání se relace otevře a poté zavře. Na GLPI v privátní síti se dosáhne, jen když prostor povoluje privátní cíle (vlastní hostování).
+Název nese stabilní referenci (`[HYPHA-1a2b3c4d5e]`), zapsanou také do korelačního pole ServiceNow a jako štítek Jira. Další oznámení (připomenutí, eskalace, nestabilita, opakování) zapíší poznámku do otevřeného tiketu. Při obnovení HYPHA tiket vyřeší a poté ho znovu načte: řešení, které nástroj nepřijal, se zobrazí jako chyba.
 
-Vyzkoušeno proti GLPI 12.0.2 (oficiální obraz, MariaDB 11.4): tiket otevřený s naléhavostí „velmi vysoká“ pro monitor P1, sledování přidané připomenutím, sledování a řešení při obnovení (stav „Vyřešeno“), test kanálu, odmítnutý token (chyba `ERROR_GLPI_LOGIN_USER_TOKEN` zobrazená tak, jak je).
+**Průběžná kontrola**: každé dvě minuty HYPHA znovu načte každý otevřený tiket. Číslo, stav a přiřazená osoba se zobrazují u problému, u incidentu a v Nastavení › Správa tiketů. Tiket ručně uzavřený v nástroji nikdy neuzavře výstrahu; obnovení, které se nepodařilo předat, se při tomto načtení dožene.
+
+Nic se neztratí, když je nástroj nedostupný: požadavek čeká ve frontě HYPHA a po dobu 24 hodin se opakuje po 1, 2, 5, 15, 30 a poté 60 minutách (nebo po prodlevě, kterou si nástroj vyžádá). Před každým vytvořením HYPHA hledá referenci v nástroji: odeslání přerušené po vytvoření převezme existující tiket místo otevření druhého. **Odeslat zkoušku** otevře tiket, zapíše do něj poznámku a hned ho vyřeší.
+
+| Nástroj | Přístup | Co HYPHA dělá |
+|---|---|---|
+| GLPI | adresa REST API (`apirest.php`), token aplikace, token API uživatele (Preferences › Remote access keys), nejlépe servisní účet s profilem Technician | tiket (incident nebo požadavek), sledování, řešení (stav „Vyřešeno“); údržba jako změna, vyřešená na konci. Naléhavost podle priority monitoru. Volitelně: entita, kategorie ITIL, zdroj požadavku |
+| ServiceNow | adresa instance, účet a heslo nebo klient OAuth; role itil | incident, pracovní poznámky, nastavitelný stav a kód řešení (prázdný kód: aktivní kód instance); údržba jako žádost o změnu (`change_request`, nastavitelný typ), poznámka na konci |
+| Jira | adresa webu, token API (Cloud) nebo osobní přístupový token (Data Center), klíč projektu | tiket zvoleného typu (volitelné typy pro incidenty a údržby), komentáře, přechod do stavu dokončeno |
+| iTop | adresa, účet s profilem „REST Services User“, organizace, tým a agent | uživatelský požadavek (nebo incident, nastavitelná třída), soukromý deník; při obnovení přiřazení týmu a agentovi (iTop nový požadavek nevyřeší) a poté vyřešení; údržba jako normální změna, poznámka na konci, uzavření ponecháno procesu řízení změn |
+| Znuny | adresa končící na `/otrs`, agent a heslo, existující zákaznický uživatel, webová služba importovaná ze šablony GenericTicketConnectorREST | tiket ve zvolené frontě s interním článkem, poté interní články, nastavitelný stav uzavření („closed successful“); údržba jako tiket zvoleného typu. Opakovaná načtení probíhají přes relaci Znuny: heslo se nikdy neobjeví v adrese |
+| Redmine | adresa, klíč API (zapnutá webová služba REST), projekt | úkol zvoleného trackeru, poznámky, uzavřený stav; údržba jako úkol s daty okna |
+
+GLPI, iTop, Znuny a Redmine přijmou adresu http pro nástroj ve vaší síti; ServiceNow a Jira vyžadují https. Na nástroj v privátní síti se dosáhne, jen když prostor povoluje privátní cíle (vlastní hostování).
+
+Ověřeno v prosinci 2026 proti Jira Cloud, vývojářské instanci ServiceNow (účet jen s rolí itil), GLPI 12.0.3, iTop 3.2.2, Znuny 7.3.8 a Redmine 6.1.7: u každého zkouška kanálu, nahlášený incident otevřený a poté vyřešený, údržba otevřená jako změna a poté uzavřená, přiřazení provedené v nástroji a znovu načtené. Jira: skutečná výstraha otevřela tiket do 30 sekund a tiket zavřený ručně byl znovu načten, aniž by se výstraha zavřela. ServiceNow: „Solution provided“ na této instanci už neexistuje; když pole zůstane prázdné, kód řešení se vezme z kódů, které instance přijímá.
 
 ## Eskalace
 

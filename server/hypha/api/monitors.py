@@ -209,7 +209,7 @@ async def get_monitor(monitor_id: int, p: Principal = Depends(viewer)):
         states = await fetch_all(conn, """
             SELECT ms.group_key AS "group", ms.state, ms.value, ms.since, ms.last_eval, ms.last_notified,
                    ms.acked_by, ms.acked_at, ms.ack_comment, u.email AS acked_by_email, ms.flapping,
-                   ms.escalation_step, ms.suppressed
+                   ms.escalation_step, ms.suppressed, ms.held_until
               FROM monitor_states ms LEFT JOIN users u ON u.id = ms.acked_by
              WHERE ms.monitor_id = %s ORDER BY ms.group_key
         """, (monitor_id,))
@@ -377,7 +377,7 @@ async def list_alerts(p: Principal = Depends(viewer)):
         rows = await fetch_all(conn, """
             SELECT m.id AS monitor_id, m.name AS monitor_name, m.type, m.tags, m.priority, ms.group_key AS "group",
                    ms.state, ms.value, ms.since, ms.last_eval, ms.last_notified, ms.acked_at IS NOT NULL AS acked,
-                   ms.suppressed, ms.flapping,
+                   ms.suppressed, ms.flapping, ms.held_until,
                    (m.muted_until IS NOT NULL AND m.muted_until > now()) AS muted
               FROM monitor_states ms JOIN monitors m ON m.id = ms.monitor_id
              WHERE m.org_id = %s AND m.enabled AND ms.state <> 'OK'

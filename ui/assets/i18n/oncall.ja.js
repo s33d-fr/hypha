@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': '失敗状態を消去',
   'act.label.reset_failed': '{host} の {target} の失敗状態を消去',
   'act.label.reset_failed_nohost': '失敗状態を消去：{target}',
+  'oc.hold.badge': '当番エージェントが対応中',
+  'oc.hold.title': '当番エージェントがこのアラートに対応しています。早く終わらない限り、{d} までは誰にも通知しません。',
+  'oc.hold.label': '通知までの待ち時間',
+  'oc.hold.hint': '「承認に基づいて実行」モードでは、承認の対象となるアラートは最長でこの時間だけエージェントを待ちます。エージェントが解決すれば誰にも通知せず、解決しなければ通知を送ります。P1 のアラートは常にすぐ通知します。',
+  'oc.hold.none': 'すぐに通知',
 };

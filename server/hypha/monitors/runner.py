@@ -18,7 +18,9 @@ from psycopg_pool import PoolTimeout
 from ..config import Settings
 from ..db import Database, fetch_all, fetch_one
 from ..errors import QueryError
+from ..oncall import hold
 from ..query import logs_ql, metrics_exec, metrics_ql as mql
+from ..tickets import service as tickets
 from ..util import TTLCache, bucket_floor, group_key, jdump, like_escape, ms_to_dt, nice_step, now_ms, parse_group_key
 from . import algorithms as A
 from . import composite
@@ -44,7 +46,7 @@ def _prev_states(rows: list[dict]) -> dict[str, ev.PrevState]:
     return {r["group_key"]: ev.PrevState(r["state"], r["value"], r["since"], r["last_eval"], r["last_notified"],
                                          acked=r.get("acked_at") is not None, flapping=bool(r.get("flapping")),
                                          escalation_step=r.get("escalation_step") or 0,
-                                         suppressed=r.get("suppressed"))
+                                         suppressed=r.get("suppressed"), held_until=r.get("held_until"))
             for r in rows}
 
 
@@ -604,6 +606,7 @@ async def apply(conn, m: dict, prev: dict[str, ev.PrevState], measured: dict, se
                 streaks=db_streaks if db_streaks is not None else STREAKS.get(m["id"]),
                 out_since=out_since)
     STREAKS[m["id"]] = p.streaks
+    held = await hold.retain(conn, settings, m, prev, p, now, org.hold_minutes, suppress)
     for group, state, value, since, last_eval, last_notified in p.upserts:
         flapping, step, reason, _ = p.flags[group]
         await conn.execute("""
@@ -616,6 +619,7 @@ async def apply(conn, m: dict, prev: dict[str, ev.PrevState], measured: dict, se
                    flapping = EXCLUDED.flapping, escalation_step = EXCLUDED.escalation_step,
                    suppressed = EXCLUDED.suppressed
         """, (m["id"], group, state, value, since, last_eval, last_notified, flapping, step, reason))
+    await hold.write(conn, m["id"], held)
     for group in p.deletes:
         await conn.execute("DELETE FROM monitor_states WHERE monitor_id = %s AND group_key = %s", (m["id"], group))
     if db_streaks is not None and (db_streaks or p.streaks):
@@ -699,6 +703,9 @@ async def apply(conn, m: dict, prev: dict[str, ev.PrevState], measured: dict, se
                        f" est instable : au moins {opts.flap_changes} changements d'état en {minutes} min. "
                        "Notifications suspendues jusqu'à stabilité.")
             notices += await notices_for(group, state, value, None, message, "flapping", base)
+        elif motive == "released":
+            message = text_for(group, state, value, ev.OK)
+            notices += await notices_for(group, state, value, ev.OK, message, "alert", base)
         else:
             message = text_for(group, state, value, None)
             notices += await notices_for(group, state, value, None, message, "reminder", base)
@@ -733,6 +740,8 @@ async def evaluate_all(db: Database, notifier: Notifier, settings: Settings, con
         downtimes = await maintenance.load(conn, now)
         await maintenance.emit_events(conn, downtimes, now)
         contexts = await maintenance.contexts(conn, downtimes, now)
+        for org_id, minutes in (await hold.orgs(conn)).items():
+            contexts.setdefault(org_id, maintenance.OrgContext()).hold_minutes = minutes
     sem = asyncio.Semaphore(concurrency)
     alive = {m["id"] for m in monitors}
     for mid in [k for k in STREAKS if k not in alive]:
@@ -754,6 +763,8 @@ async def evaluate_all(db: Database, notifier: Notifier, settings: Settings, con
                     allow = settings.allow_private_targets or bool((m["org_settings"] or {}).get("allow_private_targets"))
                     org = contexts.setdefault(m["org_id"], maintenance.OrgContext())
                     notices = await apply(conn, m, prev, measured, settings, channels, allow, org, db_streaks)
+                    # Outils de tickets (§ 57) : écrits dans leur file dans la même transaction que l'état.
+                    notices = await tickets.enqueue(conn, m["org_id"], notices)
                 for n in notices:
                     notifier.submit(n)
             except (QueryError, ValueError, KeyError) as e:

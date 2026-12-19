@@ -2,8 +2,8 @@
 ne retarde aucune alerte. Un seul actif sur les nœuds, par verrou consultatif PostgreSQL.
 
 Mode « observe » : le verdict est écrit au bilan, sans geste. Mode « act » : un geste conclu part s'il est
-couvert par un accord donné d'avance (gestures.py). Le verdict ne referme jamais une alerte et ne retient
-aucune notification."""
+couvert par un accord donné d'avance (gestures.py). Le verdict ne referme jamais une alerte ; les notifications
+sont retenues et relâchées par le worker des alertes (hold.py)."""
 import asyncio
 import json
 import logging
@@ -21,12 +21,12 @@ from ..logsetup import setup_logging
 from ..runtime import Runtime, rt, set_runtime
 from ..util import jdump
 from . import gestures, loop
+from .hold import LOCK_ID
 from .llm import Model, ModelError
 from .tools import MAX_RESULT, Reader, stamp
 
 log = logging.getLogger("hypha.oncall")
 
-LOCK_ID = 7268006
 RETRY_S = 30
 TICK_S = 20
 WINDOW = timedelta(minutes=30)      # une enquête par moniteur et par fenêtre

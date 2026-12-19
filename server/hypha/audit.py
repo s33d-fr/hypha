@@ -10,7 +10,7 @@ from .util import jdump
 
 SECRET_HINTS = ("password", "secret", "token", "api_key", "apikey", "key_hash", "authorization",
                 "webhook", "routing_key", "community", "auth_key", "priv_key")
-SECRET_EXACT = {"url", "headers"}      # config d'un canal : l'URL d'un webhook entrant vaut un secret
+SECRET_EXACT = {"url", "headers", "pat"}   # config d'un canal : l'URL d'un webhook entrant vaut un secret ; pat = jeton Jira
 MAX_TEXT = 2000
 
 

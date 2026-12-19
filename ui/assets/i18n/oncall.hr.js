@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Izbrisati stanje pogreške',
   'act.label.reset_failed': 'Obriši stanje pogreške za {target} na {host}',
   'act.label.reset_failed_nohost': 'Izbrisati stanje pogreške: {target}',
+  'oc.hold.badge': 'Dežurni agent radi',
+  'oc.hold.title': 'Dežurni agent obrađuje ovaj alarm. Nitko se ne obavještava prije {d}, osim ako ne završi ranije.',
+  'oc.hold.label': 'Čekanje prije obavijesti',
+  'oc.hold.hint': 'U načinu „Djeluj uz odobrenje” alarm obuhvaćen odobrenjem čeka agenta najviše ovoliko. Ako ga riješi, nitko se ne obavještava; inače se obavijest šalje. Alarm P1 uvijek obavještava odmah.',
+  'oc.hold.none': 'Obavijesti odmah',
 };

@@ -1,9 +1,10 @@
 // Problèmes (§ 17) : tous les groupes hors OK de l'organisation, par priorité puis ancienneté.
 // Durée qui court, filtres, acquittement (seul ou en lot), Expliquer, maintenance, incident, réparation.
 import { h, clear, icon } from '../dom.js';
+import { ticketBadge } from './tickets-shared.js';
 import { t, tn } from '../i18n.js';
 import { get, asList, isAbort } from '../api.js';
-import { fmtUnit, fmtDateTime, fmtRel, fmtInt, isNum, toMs } from '../format.js';
+import { fmtUnit, fmtDateTime, fmtRel, fmtTime, fmtInt, isNum, toMs } from '../format.js';
 import { panel, searchInput, pills, select, badgeState, dropdown, menuItem, loading } from '../components/ui.js';
 import { dataTable } from '../components/table.js';
 import { explainButton, explainEnabled, openExplain, idValue } from '../components/explain.js';
@@ -158,10 +159,12 @@ export async function render(root, ctx) {
         icon('ack', 12), t('ack.acked')));
       if (a.comment) out.push(h('span', { class: 'xsmall text-2 ellipsis ack-comment', title: a.comment }, a.comment));
     }
+    if (p.held_until) out.push(h('span', { class: 'badge info', title: t('oc.hold.title', { d: fmtTime(p.held_until) }) }, icon('siren', 12), t('oc.hold.badge')));
     if (p.suppressed) out.push(h('span', { class: 'badge info', title: t('problems.sup_title.' + (['downtime', 'dependency', 'flapping'].includes(p.suppressed) ? p.suppressed : 'other')) }, icon('wrench', 12), t('problems.sup_label.' + (['downtime', 'dependency', 'flapping'].includes(p.suppressed) ? p.suppressed : 'other'))));
     if (p.flapping) out.push(h('span', { class: 'badge warn', title: t('problems.flapping_title') }, t('problems.flapping')));
     if (p.muted) out.push(h('span', { class: 'badge muted', title: t('monitors.muted') }, icon('mute', 12)));
     if (isNum(p.escalation_step) && p.escalation_step > 0) out.push(h('span', { class: 'badge alert', title: t('problems.escalation_title') }, t('problems.escalation', { n: p.escalation_step })));
+    for (const tk of p.tickets || []) out.push(ticketBadge(tk, { assignee: true }));
     if (p.incident_id) out.push(h('a', { class: 'badge info', href: href('/incidents/' + p.incident_id), title: t('inc.open') }, icon('siren', 12), p.incident_number ? 'INC-' + p.incident_number : t('inc.short')));
     if (p.runbook_url && /^https?:\/\//i.test(p.runbook_url)) out.push(h('a', { class: 'badge muted', href: p.runbook_url, target: '_blank', rel: 'noopener noreferrer' }, icon('external', 12), t('problems.runbook')));
     return out.length ? h('div', { class: 'tags' }, out) : h('span', { class: 'muted' }, '-');

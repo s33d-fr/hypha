@@ -135,4 +135,9 @@ export default {
   'act.kind.reset_failed': 'Clear a failed state',
   'act.label.reset_failed': 'Clear the failed state of {target} on {host}',
   'act.label.reset_failed_nohost': 'Clear a failed state: {target}',
+  'oc.hold.badge': 'On-call agent at work',
+  'oc.hold.title': 'The on-call agent is handling this alert. Nobody is notified before {d}, unless it hands over earlier.',
+  'oc.hold.label': 'Wait before notifying',
+  'oc.hold.hint': 'In “Act on approval” mode, an alert that an approval covers waits for the agent, for this long at most. If the agent clears it, nobody is notified; otherwise the notification goes out. A P1 alert always notifies at once.',
+  'oc.hold.none': 'Notify at once',
 };

@@ -12,6 +12,7 @@ import { renderMarkdown, explainEnabled } from '../components/explain.js';
 import { histogramChart } from './logs-shared.js';
 import { monitorState } from './monitors-shared.js';
 import { canWrite, isAdmin, listErrorState, liveDuration, severityBadge, PRIORITIES } from './ops-shared.js';
+import { ticketBadge } from './tickets-shared.js';
 
 const STATUSES = ['active', 'stable', 'resolved'];
 const LINK_KINDS = ['monitor', 'host', 'slo', 'synthetic', 'service', 'issue'];
@@ -276,7 +277,8 @@ async function renderDetail(root, ctx) {
       h('span', t('inc.declared_at', { d: fmtDateTime(inc.detected_at || inc.created_at) })),
       inc.resolved_at ? h('span', t('inc.resolved_at', { d: fmtDateTime(inc.resolved_at) })) : null,
       h('span', { class: 'row', style: { gap: '6px' } }, t('inc.f.commander'), writer ? commanderSelect(members, inc.commander_id, (v) => update({ commander_id: v }, t('inc.saved')), { class: 'input sm', style: { width: 'auto' } })
-        : h('b', memberName(members, inc.commander_id) || t('inc.no_commander')))));
+        : h('b', memberName(members, inc.commander_id) || t('inc.no_commander'))),
+      (inc.tickets || []).length ? h('span', { class: 'row wrap', style: { gap: '4px' } }, t('inc.tickets'), ...inc.tickets.map((tk) => ticketBadge(tk, { assignee: true }))) : null));
   }
 
   async function changeStatus(k) {

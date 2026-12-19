@@ -44,7 +44,10 @@ _BOT = re.compile(
     r"pingdom|statuscake|nagios|zabbix|check_http|hypha-agent|hypha-synthetics|prometheus|"
     r"curl/|wget/|python-requests|python-urllib|aiohttp|httpx|go-http-client|java/|apache-httpclient|"
     r"libwww|lwp::|scrapy|node-fetch|axios/|undici|headlesschrome|phantomjs|ahrefs|semrush|mj12|"
-    r"dataforseo|petalbot|bytespider|gptbot|claudebot|perplexity|ccbot|amazonbot|applebot",
+    r"dataforseo|petalbot|bytespider|gptbot|claudebot|perplexity|ccbot|amazonbot|applebot|"
+    # Robots qui se nomment dans un agent de navigateur : « (compatible; nom/version) » (les vieux Internet
+    # Explorer portent aussi « compatible; MSIE ») et « +https://… », l'adresse de leur notice.
+    r"compatible;(?! ?MSIE)|\+https?://|googleother|google-adstxt|google-read-aloud",
     re.I)
 
 
@@ -140,6 +143,12 @@ def last_forwarded(xff: str | None) -> str | None:
         return str(ipaddress.ip_address(cand))
     except ValueError:
         return None
+
+
+def conflict(e: Exception) -> bool:
+    """Deux écritures se sont gênées (interblocage, sérialisation) : la connexion reste bonne, le point de sauvegarde suffit."""
+    import psycopg
+    return isinstance(e, (psycopg.errors.DeadlockDetected, psycopg.errors.SerializationFailure))
 
 
 async def org_secret(conn, runtime, org_id: int) -> bytes:
@@ -379,11 +388,14 @@ ON CONFLICT (org_id, session_key) DO UPDATE SET
        ELSE coalesce(u.os, excluded.os) END,
   device = CASE WHEN excluded.rum_app_id IS NOT NULL THEN coalesce(excluded.device, u.device)
        ELSE coalesce(u.device, excluded.device) END,
-  agent_bot = coalesce(u.agent_bot, u.is_bot) AND excluded.agent_bot,
+  -- la clé d'un visiteur contient son agent : le dernier classement de l'agent fait foi pour les lignes existantes
+  agent_bot = CASE WHEN u.kind = 'visitor' AND excluded.kind = 'visitor' THEN excluded.agent_bot
+                   ELSE coalesce(u.agent_bot, u.is_bot) AND excluded.agent_bot END,
   assets = u.assets + excluded.assets,
   -- dernier paramètre : visiteur sans trace possible (traceless_candidate) ; règle des statiques sur les cumuls,
   -- requêtes comptées depuis le début du compte des statiques (requests_avant : passé d'une ligne plus ancienne)
-  is_bot = (coalesce(u.agent_bot, u.is_bot) AND excluded.agent_bot)
+  is_bot = (CASE WHEN u.kind = 'visitor' AND excluded.kind = 'visitor' THEN excluded.agent_bot
+                 ELSE coalesce(u.agent_bot, u.is_bot) AND excluded.agent_bot END)
         OR (%s AND u.kind = 'visitor' AND excluded.kind = 'visitor'
             AND u.cookie_fp IS NULL AND excluded.cookie_fp IS NULL AND u.assets + excluded.assets = 0
             AND u.requests + excluded.requests - u.requests_avant >= 2),
@@ -516,11 +528,15 @@ async def from_logs(conn, runtime, org_id: int, rows: list[tuple]) -> list[tuple
 async def _from_logs(conn, runtime, org_id: int, rows: list[tuple], candidates: list[int]) -> list[tuple]:
     import json
 
+    from . import audience
+    from .ingest import extras
     from .ingest.body import LOG_COLUMNS
-    i_attrs, i_ts, i_host = (LOG_COLUMNS.index(c) for c in ("attributes", "ts", "hostname"))
+    i_attrs, i_ts, i_host, i_msg = (LOG_COLUMNS.index(c) for c in ("attributes", "ts", "hostname", "message"))
     async with conn.transaction():          # point de sauvegarde : un échec ne casse pas la transaction
         secret = await org_secret(conn, runtime, org_id)
+        cfg = await audience.settings_for(conn, runtime, org_id)
     batch = Batch()
+    hits = audience.Hits(secret, cfg["tz"], cfg["nets"])       # audience des sites (contrat § 56)
     out = list(rows)
     keyed = []
     for i in candidates:
@@ -528,6 +544,7 @@ async def _from_logs(conn, runtime, org_id: int, rows: list[tuple], candidates: 
         attrs = json.loads(r[i_attrs])
         ts = r[i_ts]
         ts_ms = int(ts.timestamp() * 1000) if isinstance(ts, datetime) else int(ts)
+        hits.add(attrs, ts_ms, r[i_msg])
         key = add_access(batch, attrs, ts_ms, r[i_host], secret)
         if key is not None:
             keyed.append((i, attrs, key))
@@ -537,7 +554,7 @@ async def _from_logs(conn, runtime, org_id: int, rows: list[tuple], candidates: 
             remap = await _visitors_of_rum(conn, org_id, batch)
     except Exception as e:  # noqa: BLE001 — sans rattachement, le visiteur reste une session à part
         import psycopg
-        if isinstance(e, psycopg.OperationalError) and not isinstance(e, psycopg.errors.TransactionRollbackError):
+        if isinstance(e, psycopg.OperationalError) and not conflict(e):
             raise
         log.warning("visiteurs de l'espace %s non rattachés au RUM : %s", org_id, e)
     for old, new in remap.items():
@@ -557,6 +574,8 @@ async def _from_logs(conn, runtime, org_id: int, rows: list[tuple], candidates: 
                 await merge_visitors(conn, org_id, sid, keys, first - MERGE_WINDOW_S * 1000)
     if batch:
         await _write_safely(conn, runtime, org_id, batch, then)
+    if hits.rows:
+        await extras._isolated(conn, extras.state_of(runtime), "audience", lambda: audience.write_hits(conn, org_id, hits))
     return out
 
 
@@ -690,7 +709,7 @@ async def _write_safely(conn, runtime, org_id: int, batch: Batch, then=None) -> 
         async with conn.transaction():
             await then()
     except Exception as e:  # noqa: BLE001 — rattachement manqué : le visiteur reste une session à part
-        if isinstance(e, psycopg.OperationalError) and not isinstance(e, psycopg.errors.TransactionRollbackError):
+        if isinstance(e, psycopg.OperationalError) and not conflict(e):
             raise
         log.warning("visiteurs de l'espace %s non rattachés au RUM : %s", org_id, e)
 

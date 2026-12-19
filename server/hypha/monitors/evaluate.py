@@ -139,6 +139,7 @@ class PrevState:
     flapping: bool = False
     escalation_step: int = 0
     suppressed: str | None = None
+    held_until: datetime | None = None   # notification retenue pour l'agent d'astreinte (§ 55)
 
 
 @dataclass
@@ -149,7 +150,7 @@ class Plan:
     renotify: list = field(default_factory=list)      # (group, state, value)
     flags: dict = field(default_factory=dict)         # groupe → (flapping, escalation_step, suppressed, clear_ack)
     escalations: list = field(default_factory=list)   # (group, state, value, marche 1…, définition)
-    notices: list = field(default_factory=list)       # (group, state, value, motif) : flapping | flapping_end | suppression_end
+    notices: list = field(default_factory=list)       # (group, state, value, motif) : flapping | flapping_end | suppression_end | released
     streaks: dict = field(default_factory=dict)       # groupe → (état visé, évaluations consécutives)
     suppressed: dict = field(default_factory=dict)    # groupe → motif de suppression des transitions
 

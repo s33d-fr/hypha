@@ -3,9 +3,9 @@ id: privacy
 kind: page
 path: /it/privacy/
 title: Informativa sulla privacy di HYPHA
-updated: 2026-12-11
+updated: 2026-12-19
 description: Come S33D tratta i dati personali nel servizio HYPHA: dati dell’account e di fatturazione, dati di monitoraggio dei clienti, periodi di conservazione, responsabili del trattamento, hosting in Francia, diritti degli interessati.
-lead: "HYPHA è ospitato da S33D sulla propria infrastruttura, in Francia. Questa pagina indica quali dati trattiamo, perché, per quanto tempo, con chi e come esercitare i tuoi diritti. Versione dell’11 dicembre 2026. Questa traduzione italiana è fornita per comodità; fa fede la versione francese."
+lead: "HYPHA è ospitato da S33D sulla propria infrastruttura, in Francia. Questa pagina indica quali dati trattiamo, perché, per quanto tempo, con chi e come esercitare i tuoi diritti. Versione dell’17 dicembre 2026. Questa traduzione italiana è fornita per comodità; fa fede la versione francese."
 ---
 > Traduzione fornita per comodità. Fa fede soltanto la versione francese.
 
@@ -86,7 +86,7 @@ I dati sono accessibili solo al personale di S33D che ne ha bisogno per il Servi
 
 Nessun altro responsabile riceve dati dal Servizio: nessuno strumento di misurazione dell’audience, nessuna rete pubblicitaria, nessun fornitore di IA. Le notifiche SMS, annunciate come in arrivo, comporteranno un aggiornamento di questo elenco prima della loro apertura.
 
-I canali di notifica che il cliente configura (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhook) ricevono gli avvisi su istruzione del cliente; sono fornitori del cliente stesso. Allo stesso modo, i connettori cloud leggono gli account che il cliente indica, dai propri agenti.
+I canali di notifica che il cliente configura (Slack, Microsoft Teams, Telegram, Discord, Google Chat, Mattermost, ntfy, PagerDuty, Opsgenie, webhook) e i suoi strumenti di ticketing (GLPI, ServiceNow, Jira, iTop, Znuny, Redmine) ricevono gli avvisi e, se lo sceglie, i suoi incidenti dichiarati e le sue manutenzioni, su istruzione del cliente; sono fornitori del cliente stesso. HYPHA rilegge inoltre, in questi strumenti di ticketing, lo stato e la persona assegnata dei ticket che ha aperto. Allo stesso modo, i connettori cloud leggono gli account che il cliente indica, dai propri agenti.
 
 S33D può comunicare dati alle autorità che ne facciano richiesta in un quadro legale.
 
@@ -110,7 +110,7 @@ S33D cifra gli scambi (HTTPS), conserva solo l’impronta delle chiavi API, regi
 
 Nessun cookie pubblicitario o di social network. La pagina di pagamento di Stripe imposta i propri cookie, disciplinati dalla politica di Stripe.
 
-Lo script RUM che il cliente inserisce nei propri siti imposta un cookie `hypha_sid`: un identificatore di sessione estratto a caso, cancellato dopo 30 minuti di inattività, che i log di accesso del server del cliente ritrovano (l’opzione `data-cookie="false"` lo rimuove). Registra le pagine visualizzate, i clic (nome dell’elemento, mai un valore digitato) e le chiamate di rete (indirizzo senza parametri, stato, durata), e rimuove per impostazione predefinita i parametri di indirizzo. Gli SDK Android e iOS registrano gli stessi dati nelle applicazioni del cliente. Le sessioni ricostruite a partire dai log di accesso non conservano mai il valore di un cookie: solo un’impronta calcolata con un segreto proprio del workspace. Il cliente informa i propri visitatori di questa misurazione e raccoglie il loro consenso quando la legge lo richiede.
+Lo script RUM che il cliente inserisce nei propri siti imposta un cookie `hypha_sid`: un identificatore di sessione estratto a caso, cancellato dopo 30 minuti di inattività, che i log di accesso del server del cliente ritrovano (l’opzione `data-cookie="false"` lo rimuove). Registra le pagine visualizzate, i clic (nome dell’elemento, mai un valore digitato) e le chiamate di rete (indirizzo senza parametri, stato, durata), e rimuove per impostazione predefinita i parametri di indirizzo. Gli SDK Android e iOS registrano gli stessi dati nelle applicazioni del cliente. Le sessioni ricostruite a partire dai log di accesso non conservano mai il valore di un cookie: solo un’impronta calcolata con un segreto proprio del workspace. Il cliente informa i propri visitatori di questa misurazione e raccoglie il loro consenso quando la legge lo richiede. Quando il cliente invia i registri di accesso dei suoi server, la pagina Audience conta anche le visite dei suoi siti e la loro provenienza: un'impronta dell'indirizzo e del browser, calcolata con lo stesso segreto, serve a questo per quattro giorni al massimo, poi restano solo numeri giornalieri. S33D conta così le visite di hypha.s33d.fr.
 
 ## 8. I tuoi diritti
 

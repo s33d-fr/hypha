@@ -74,17 +74,24 @@ def state_of(runtime) -> IngestState:
 
 
 async def _isolated(conn, state: IngestState, what: str, fn) -> bool:
-    """Exécute `fn` dans un point de sauvegarde ; une erreur de données est journalisée, pas propagée."""
+    """Exécute `fn` dans un point de sauvegarde ; une erreur de données est journalisée, pas propagée. Un interblocage
+    annule ce seul point : `fn` est rejouée une fois, puis abandonnée comme une erreur de données."""
     import psycopg
-    try:
-        async with conn.transaction():
-            await fn()
-        return True
-    except psycopg.OperationalError:
-        raise
-    except psycopg.Error as e:
-        state.warn(what, e)
-        return False
+
+    from ..sessions import conflict
+    for last in (False, True):
+        try:
+            async with conn.transaction():
+                await fn()
+            return True
+        except psycopg.Error as e:
+            if conflict(e) and not last:
+                continue
+            if isinstance(e, psycopg.OperationalError) and not conflict(e):
+                raise
+            state.warn(what, e)
+            return False
+    return False
 
 
 # ── configuration par organisation ─────────────────────────────────────────────
