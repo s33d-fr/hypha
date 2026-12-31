@@ -4,6 +4,8 @@
 // qu'avec l'accord du visiteur (bandeau de consentement, consentement-boot.js), dès l'accord donné.
 (function () {
   if (location.hostname !== 'hypha.s33d.fr') return;
+  // Dans l'application iOS ou Android, l'accord et la mesure sont ceux de l'application.
+  if (document.documentElement.classList.contains('appli')) return;
   var charge = false;
   function charger() {
     if (charge) return;

@@ -116,6 +116,25 @@ async def fetch_all(conn, sql: str, params=None) -> list[dict]:
     return await cur.fetchall()
 
 
+async def fetch_recent(conn, sql: str, params, texte: bool) -> list[dict]:
+    """Lignes les plus récentes (`ORDER BY ts DESC … LIMIT`), cherchées par leur texte si `texte`.
+
+    PostgreSQL ne sait pas si un mot est rare. Il lit du plus récent au plus ancien : immédiat pour un mot
+    courant, interminable pour un mot rare ou absent. Passé deux secondes, la requête repart sans ce parcours :
+    index trigramme sur les tranches finies, lecture parallèle de la tranche ouverte (migration 030)."""
+    if not texte:
+        return await fetch_all(conn, sql, params)
+    try:
+        async with conn.transaction():
+            await conn.execute("SET LOCAL statement_timeout = '2s'")
+            return await fetch_all(conn, sql, params)
+    except psycopg.errors.QueryCanceled:
+        pass
+    async with conn.transaction():
+        await conn.execute("SET LOCAL enable_indexscan = off")
+        return await fetch_all(conn, sql, params)
+
+
 async def fetch_one(conn, sql: str, params=None) -> dict | None:
     cur = await conn.execute(sql, params)
     return await cur.fetchone()

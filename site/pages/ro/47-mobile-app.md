@@ -5,13 +5,19 @@ title: "HYPHA pe telefon: aplicație instalabilă și notificări push"
 nav: Aplicația mobilă
 section: Alertare și acțiune
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Instalează HYPHA ca aplicație pe Android, pe iPhone (iOS 16.4 sau mai nou) sau pe un calculator, activează notificările push, primește o alertă, citește cauza și confirmă din notificare.
-lead: O aplicație de gardă fără magazin de aplicații. HYPHA se instalează din browser, sună pe telefonul tău, deschide problema cu explicația cauzei ei și se confirmă dintr-o atingere.
+lead: O aplicație de gardă, din magazine sau direct din browser. HYPHA se instalează din browser, sună pe telefonul tău, deschide problema cu explicația cauzei ei și se confirmă dintr-o atingere.
 ---
+## Din App Store sau Google Play
+
+Aplicația HYPHA este în [App Store](https://apps.apple.com/app/id6844237104) (iPhone) și în [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Arată problemele, cauza lor și gazdele, confirmă o alertă și primește notificări criptate doar pentru telefonul tău. De la versiunea 1.1, fila **Explorare** deschide celelalte pagini ale HYPHA: metrici, jurnale, monitoare, incidente, panouri de control și setări.
+
+La prima pornire, păstrează hypha.s33d.fr sau atinge **Alt server** ca să introduci adresa propriului server, apoi autentifică-te. Restul acestei pagini descrie instalarea din browser.
+
 ## Instalează HYPHA
 
-Interfața HYPHA se instalează ca aplicație: o pictogramă pe ecranul de pornire, propria fereastră, deschisă direct pe **Probleme**, scurtături către Probleme și Incidente (apăsare lungă pe pictogramă, pe Android și pe calculatoare). Nimic nu trece printr-un magazin de aplicații.
+Interfața HYPHA se instalează ca aplicație: o pictogramă pe ecranul de pornire, propria fereastră, deschisă direct pe **Probleme**, scurtături către Probleme și Incidente (apăsare lungă pe pictogramă, pe Android și pe calculatoare).
 
 ### Android
 

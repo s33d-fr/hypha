@@ -5,13 +5,19 @@ title: "HYPHA i telefonen: installerbar app och pushaviseringar"
 nav: Mobilapp
 section: Larma och agera
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Installera HYPHA som app på Android, på iPhone (iOS 16.4 eller senare) eller på en dator, aktivera pushaviseringar, ta emot ett larm, läs orsaken och kvittera från aviseringen.
-lead: En jourapp utan appbutik. HYPHA installeras från webbläsaren, ringer i telefonen, öppnar problemet med förklaringen av dess orsak och kvitteras med ett tryck.
+lead: En jourapp, från appbutikerna eller direkt från webbläsaren. HYPHA installeras från webbläsaren, ringer i telefonen, öppnar problemet med förklaringen av dess orsak och kvitteras med ett tryck.
 ---
+## Från App Store eller Google Play
+
+HYPHA-appen finns i [App Store](https://apps.apple.com/app/id6844237104) (iPhone) och på [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Den visar problem, deras orsak och dina värdar, kvitterar ett larm och tar emot aviseringar som är krypterade enbart för din telefon. Från version 1.1 öppnar fliken **Utforska** de andra sidorna i ditt HYPHA: mätvärden, loggar, övervakare, incidenter, instrumentpaneler och inställningar.
+
+Behåll hypha.s33d.fr vid första starten eller tryck på **Annan server** för att ange adressen till din egen server, och logga sedan in. Resten av sidan handlar om installation från webbläsaren.
+
 ## Installera HYPHA
 
-HYPHA-gränssnittet installeras som en app: en ikon på hemskärmen, ett eget fönster som öppnas direkt på **Problem**, genvägar till Problem och Incidenter (långt tryck på ikonen, på Android och på datorer). Inget går via en appbutik.
+HYPHA-gränssnittet installeras som en app: en ikon på hemskärmen, ett eget fönster som öppnas direkt på **Problem**, genvägar till Problem och Incidenter (långt tryck på ikonen, på Android och på datorer).
 
 ### Android
 

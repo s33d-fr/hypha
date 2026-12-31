@@ -5,13 +5,19 @@ title: HYPHA sur le téléphone : application installable et notifications push
 nav: Application mobile
 section: Alerter et agir
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Installer HYPHA comme une application sur Android, sur iPhone (iOS 16.4 et plus) ou sur l'ordinateur, activer les notifications push, recevoir une alerte, lire la cause et acquitter depuis la notification.
-lead: Une application d'astreinte sans magasin d'applications. HYPHA s'installe depuis le navigateur, sonne sur le téléphone, ouvre le problème avec l'explication de sa cause et s'acquitte d'un geste.
+lead: Une application d'astreinte, depuis les magasins ou depuis le navigateur. HYPHA s'installe depuis le navigateur, sonne sur le téléphone, ouvre le problème avec l'explication de sa cause et s'acquitte d'un geste.
 ---
+## Depuis l'App Store ou Google Play
+
+L'application HYPHA est sur l'[App Store](https://apps.apple.com/app/id6844237104) (iPhone) et sur [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Elle montre les problèmes, leur cause et les hôtes, acquitte une alerte et reçoit des notifications chiffrées pour votre seul téléphone. À partir de la version 1.1, l'onglet **Explorer** ouvre les autres pages de votre HYPHA : métriques, journaux, moniteurs, incidents, tableaux de bord et réglages.
+
+Au premier lancement, gardez hypha.s33d.fr ou touchez **Autre serveur** pour saisir l'adresse de votre propre serveur, puis connectez-vous. La suite de cette page décrit l'installation depuis le navigateur.
+
 ## Installer HYPHA
 
-L'interface de HYPHA s'installe comme une application : icône sur l'écran d'accueil, fenêtre à elle, ouverture directe sur **Problèmes**, raccourcis vers Problèmes et Incidents (appui long sur l'icône, sur Android et sur ordinateur). Rien ne passe par un magasin d'applications.
+L'interface de HYPHA s'installe comme une application : icône sur l'écran d'accueil, fenêtre à elle, ouverture directe sur **Problèmes**, raccourcis vers Problèmes et Incidents (appui long sur l'icône, sur Android et sur ordinateur).
 
 ### Android
 

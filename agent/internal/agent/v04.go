@@ -300,6 +300,6 @@ func (a *Agent) reportAction(ctx context.Context, id int64, r actions.Result) {
 // checkServiceNow envoie aussitôt le contrôle de l'unité touchée par une action.
 func (a *Agent) checkServiceNow(ctx context.Context, name string) {
 	if cs := a.checks.CheckService(ctx, name, a.tags); len(cs) > 0 {
-		a.sender.Post(sender.RouteChecks, map[string]any{"checks": cs}, nil)
+		a.sender.PostNow(sender.RouteChecks, map[string]any{"checks": cs})
 	}
 }

@@ -5,13 +5,19 @@ title: "HYPHA auf Ihrem Smartphone: installierbare App und Push-Benachrichtigung
 nav: Mobile App
 section: Alarmieren und handeln
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: HYPHA als App auf Android, auf dem iPhone (iOS 16.4 oder neuer) oder auf einem Computer installieren, Push-Benachrichtigungen aktivieren, einen Alarm erhalten, die Ursache lesen und aus der Benachrichtigung heraus bestätigen.
-lead: Eine Bereitschafts-App ohne App Store. HYPHA wird aus dem Browser installiert, klingelt auf Ihrem Smartphone, öffnet das Problem mit der Erklärung seiner Ursache und wird mit einem Tippen bestätigt.
+lead: Eine Bereitschafts-App, aus den Stores oder direkt aus dem Browser. HYPHA wird aus dem Browser installiert, klingelt auf Ihrem Smartphone, öffnet das Problem mit der Erklärung seiner Ursache und wird mit einem Tippen bestätigt.
 ---
+## Aus dem App Store oder von Google Play
+
+Die HYPHA-App gibt es im [App Store](https://apps.apple.com/app/id6844237104) (iPhone) und bei [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Sie zeigt Probleme, deren Ursache und Ihre Hosts, bestätigt Alarme und empfängt Benachrichtigungen, die nur für Ihr Telefon verschlüsselt sind. Ab Version 1.1 öffnet der Tab **Erkunden** die übrigen Seiten Ihres HYPHA: Metriken, Logs, Monitore, Incidents, Dashboards und Einstellungen.
+
+Behalten Sie beim ersten Start hypha.s33d.fr bei oder tippen Sie auf **Anderer Server**, um die Adresse Ihres eigenen Servers einzugeben, und melden Sie sich an. Der Rest dieser Seite beschreibt die Installation aus dem Browser.
+
 ## HYPHA installieren
 
-Die HYPHA-Oberfläche lässt sich als App installieren: ein Symbol auf dem Startbildschirm, ein eigenes Fenster, das direkt auf **Probleme** öffnet, Verknüpfungen zu Problemen und Incidents (langes Drücken auf das Symbol, unter Android und auf Computern). Nichts läuft über einen App Store.
+Die HYPHA-Oberfläche lässt sich als App installieren: ein Symbol auf dem Startbildschirm, ein eigenes Fenster, das direkt auf **Probleme** öffnet, Verknüpfungen zu Problemen und Incidents (langes Drücken auf das Symbol, unter Android und auf Computern).
 
 ### Android
 

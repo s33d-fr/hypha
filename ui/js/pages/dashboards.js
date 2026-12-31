@@ -13,6 +13,7 @@ import { MAP_METRICS } from '../components/hexmap.js';
 import { parseHash } from '../router.js';
 import { rangeFromParams } from '../time.js';
 import { download, isAdmin, canWrite, isMissingRoute, stamp } from './kit.js';
+import { EMBED } from '../embed.js';
 
 const ROW_H = 72;
 const GAP = 10;
@@ -219,8 +220,8 @@ async function renderList(root, ctx) {
   const writable = canWrite(ctx.me);
   root.appendChild(h('div', { class: 'querybar' }, search,
     h('button', { class: 'btn', type: 'button', onclick: () => catalogueDialog(ctx) }, icon('layers', 14), t('dash.cat.button')),
-    writable ? h('button', { class: 'btn', type: 'button', onclick: () => importDialog(ctx) }, icon('upload', 14), t('dash.import.button')) : null,
-    writable ? h('button', { class: 'btn primary', type: 'button', onclick: () => newDashboardDialog(ctx, null, folders()) }, icon('plus', 14), t('dash.new')) : null));
+    writable ? h('button', { class: 'btn sans-appli', type: 'button', onclick: () => importDialog(ctx) }, icon('upload', 14), t('dash.import.button')) : null,
+    writable ? h('button', { class: 'btn primary edition-tableau', type: 'button', onclick: () => newDashboardDialog(ctx, null, folders()) }, icon('plus', 14), t('dash.new')) : null));
   root.appendChild(folderEl);
   root.appendChild(panel(t('nav.dashboards'), body, { flush: true, actions: countEl }));
   let rows = [];
@@ -254,7 +255,7 @@ async function renderList(root, ctx) {
           writable ? h('button', { class: 'btn ghost sm icon', type: 'button', title: t('dash.duplicate'), onclick: async () => {
             try { newDashboardDialog(ctx, unwrap(await get('/dashboards/' + d.id)), folders()); } catch (e) { toast(errorMessage(e), 'error'); }
           } }, icon('copy', 13)) : null,
-          h('button', { class: 'btn ghost sm icon', type: 'button', title: t('dash.export'), onclick: () => exportDashboard(d) }, icon('download', 13)),
+          h('button', { class: 'btn ghost sm icon sans-appli', type: 'button', title: t('dash.export'), onclick: () => exportDashboard(d) }, icon('download', 13)),
           writable ? h('button', { class: 'btn ghost sm icon danger', type: 'button', title: t('action.delete'), onclick: async () => {
             if (!(await confirmDialog({ title: t('dash.delete_title'), text: t('dash.delete_text', { name: d.title || '' }), confirmLabel: t('action.delete'), danger: true }))) return;
             try { await del('/dashboards/' + d.id); toast(t('dash.deleted'), 'ok'); ctx.refresh(); } catch (e) { toast(errorMessage(e), 'error'); }
@@ -464,12 +465,12 @@ async function renderBoard(root, ctx) {
       REFRESH.map((s2) => h('option', { value: s2, selected: s2 === refreshS }, s2 ? t('dash.refresh_every', { s: s2 >= 60 ? (s2 / 60) + ' min' : s2 + ' s' }) : t('dash.refresh_off'))));
     rsel.addEventListener('change', () => { refreshS = Number(rsel.value) || 0; ctx.setParams({ refresh: String(refreshS) }, { silent: true }); armRefresh(); });
     head.appendChild(rsel);
-    head.appendChild(h('button', { class: 'btn sm', type: 'button', title: t('dash.tv.title'), onclick: () => tvDialog() }, icon('tv', 13), t('dash.tv.button')));
-    if (writable) head.appendChild(h('button', { class: 'btn sm', type: 'button', onclick: () => { editing = true; ctx.setParams({ edit: '1' }, { silent: true }); drawAll(); } }, icon('edit', 13), t('action.edit')));
+    head.appendChild(h('button', { class: 'btn sm sans-appli', type: 'button', title: t('dash.tv.title'), onclick: () => tvDialog() }, icon('tv', 13), t('dash.tv.button')));
+    if (writable) head.appendChild(h('button', { class: 'btn sm edition-tableau', type: 'button', onclick: () => { editing = true; ctx.setParams({ edit: '1' }, { silent: true }); drawAll(); } }, icon('edit', 13), t('action.edit')));
     const more = h('button', { class: 'btn sm icon', type: 'button', title: t('dash.more') }, icon('menu', 13));
     head.appendChild(dropdown(more, (close) => h('div',
       writable ? menuItem(t('dash.duplicate'), () => { close(); newDashboardDialog(ctx, Object.assign({}, dash, { widgets, template_vars: vars }), dash.folder ? [dash.folder] : []); }, { icon: 'copy' }) : null,
-      menuItem(t('dash.export'), () => { close(); exportDashboard(Object.assign({}, dash, { widgets, template_vars: vars })); }, { icon: 'download' }),
+      EMBED ? null : menuItem(t('dash.export'), () => { close(); exportDashboard(Object.assign({}, dash, { widgets, template_vars: vars })); }, { icon: 'download' }),
       isAdmin(ctx.me) ? menuItem(t('dash.share.menu'), () => { close(); shareDialog(); }, { icon: 'share' }) : null,
       writable ? h('div', { class: 'menu-sep' }) : null,
       writable ? menuItem(t('action.delete'), async () => {
@@ -646,7 +647,7 @@ async function renderBoard(root, ctx) {
     if (editing) grid.setAttribute('data-no-autorefresh', '1'); else grid.removeAttribute('data-no-autorefresh');
     if (!widgets.length) {
       grid.appendChild(h('div', { style: { gridColumn: '1 / -1', gridRow: '1 / span 3' } }, empty(t('dash.empty_title'), t('dash.empty_text'),
-        writable ? h('button', { class: 'btn primary', type: 'button', onclick: () => { if (!editing) { editing = true; ctx.setParams({ edit: '1' }, { silent: true }); drawHead(); } editWidget(null); } }, icon('plus', 14), t('dash.add_widget')) : null)));
+        writable ? h('button', { class: 'btn primary edition-tableau', type: 'button', onclick: () => { if (!editing) { editing = true; ctx.setParams({ edit: '1' }, { silent: true }); drawHead(); } editWidget(null); } }, icon('plus', 14), t('dash.add_widget')) : null)));
       return;
     }
     for (const w of widgets) grid.appendChild(widgetEl(w));

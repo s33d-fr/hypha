@@ -40,7 +40,7 @@ export async function render(root, ctx) {
   const countEl = h('span', { class: 'sub' });
   const search = searchInput({ placeholder: t('cert.search_ph'), value: q, onInput: (v) => { q = v; ctx.setParams({ q: v || null }, { silent: true }); draw(); } });
   search.style.flex = '1 1 280px';
-  const csvBtn = h('button', { class: 'btn', type: 'button', onclick: () => exportCsv() }, icon('download', 13), t('inv.export_csv'));
+  const csvBtn = h('button', { class: 'btn sans-appli', type: 'button', onclick: () => exportCsv() }, icon('download', 13), t('inv.export_csv'));
   root.appendChild(h('div', { class: 'querybar' }, search,
     pills([{ key: 'all', label: t('cert.only.all') }, { key: 'problems', label: t('cert.only.problems') }, { key: 'agent', label: t('cert.only.agent') }, { key: 'synthetic', label: t('cert.only.synthetic') }], only,
       (k) => { only = k; ctx.setParams({ only: k === 'all' ? null : k }, { silent: true }); draw(); }),

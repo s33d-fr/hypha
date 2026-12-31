@@ -1,13 +1,13 @@
 """Journaux (contrat § 7) : recherche paginée, facettes, histogramme, suivi en direct."""
 import base64
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Query
 
 from .. import retention
 from ..auth.principal import Principal, viewer
-from ..db import fetch_all
+from ..db import fetch_all, fetch_recent
 from ..errors import QueryError, bad_request
 from ..query import logs_ql
 from ..runtime import rt
@@ -26,6 +26,11 @@ def compile_or_400(q: str | None) -> tuple[str, list]:
         return logs_ql.compile_query(q)
     except QueryError as e:
         raise bad_request(str(e), "invalid_query")
+
+
+def cherche_texte(frag: str) -> bool:
+    """La requête compilée cherche-t-elle un texte dans le message ?"""
+    return "lower(message) LIKE" in frag
 
 
 def _encode_cursor(ts: datetime, row_id: int) -> str:
@@ -53,11 +58,11 @@ async def search(q: str = "", from_: int | None = Query(None, alias="from"), to:
         params += [cts, cid]
     params.append(limit + 1)
     async with rt().db.reader() as conn:
-        rows = await fetch_all(conn, f"""
+        rows = await fetch_recent(conn, f"""
             SELECT {LOG_FIELDS} FROM {rel}
              WHERE org_id = %s AND ts >= %s AND ts < %s AND {frag} {page}
              ORDER BY ts DESC, id DESC LIMIT %s
-        """, params)
+        """, params, cherche_texte(frag))
     next_cursor = None
     if len(rows) > limit:
         rows = rows[:limit]
@@ -93,7 +98,7 @@ async def facets(q: str = "", from_: int | None = Query(None, alias="from"), to:
     params = [x for _, path in extra for x in (path, ".".join(path))]
     params += [p.org_id, ms_to_dt(start), ms_to_dt(end)] + qparams + [FACET_SAMPLE]
     async with rt().db.reader() as conn:
-        rows = await fetch_all(conn, f"""
+        rows = await fetch_recent(conn, f"""
             WITH m AS (
                 SELECT status, service, hostname, source{cols} FROM {rel}
                  WHERE org_id = %s AND ts >= %s AND ts < %s AND {frag}
@@ -103,7 +108,7 @@ async def facets(q: str = "", from_: int | None = Query(None, alias="from"), to:
                    GROUPING(status) AS g_status, GROUPING(service) AS g_service,
                    GROUPING(hostname) AS g_host, GROUPING(source) AS g_source
               FROM m GROUP BY GROUPING SETS ((status), (service), (hostname), (source){sets})
-        """, params)
+        """, params, cherche_texte(frag))
     out: dict[str, list] = {"status": [], "service": [], "host": [], "source": []}
     for name, _ in extra:
         out["@" + name] = []
@@ -146,14 +151,15 @@ async def histogram(q: str = "", from_: int | None = Query(None, alias="from"), 
 @router.get("/logs/tail")
 async def tail(q: str = "", after_id: int | None = None, p: Principal = Depends(viewer)):
     frag, qparams = compile_or_400(q)
-    # Fenêtre de 10 minutes : le suivi en direct ne lit que les partitions du jour.
-    base = f"SELECT {LOG_FIELDS} FROM logs WHERE org_id = %s AND ts > now() - interval '10 minutes' AND {frag}"
+    # Fenêtre de 10 minutes, bornée ici et non par now() : PostgreSQL écarte les autres tranches dès la planification.
+    since = datetime.now(timezone.utc) - timedelta(minutes=10)
+    base = f"SELECT {LOG_FIELDS} FROM logs WHERE org_id = %s AND ts > %s AND {frag}"
     async with rt().db.reader() as conn:
         if after_id is None:
-            rows = await fetch_all(conn, base + " ORDER BY ts DESC, id DESC LIMIT 100", [p.org_id] + qparams)
+            rows = await fetch_all(conn, base + " ORDER BY ts DESC, id DESC LIMIT 100", [p.org_id, since] + qparams)
             rows.sort(key=lambda r: r["id"])
         else:
             rows = await fetch_all(conn, base + " AND id > %s ORDER BY id LIMIT 500",
-                                   [p.org_id] + qparams + [after_id])
+                                   [p.org_id, since] + qparams + [after_id])
     last_id = max((r["id"] for r in rows), default=after_id)
     return ok({"logs": rows, "last_id": last_id})

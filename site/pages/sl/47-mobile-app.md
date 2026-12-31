@@ -5,13 +5,19 @@ title: "HYPHA na telefonu: namestljiva aplikacija in potisna obvestila"
 nav: Mobilna aplikacija
 section: Alarmi in ukrepanje
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Namestite HYPHA kot aplikacijo v Androidu, na iPhonu (iOS 16.4 ali novejši) ali na računalniku, vklopite potisna obvestila, prejmite alarm, preberite vzrok in ga potrdite iz obvestila.
-lead: Aplikacija za dežurstvo brez trgovine z aplikacijami. HYPHA se namesti iz brskalnika, zazvoni na telefonu, odpre težavo z razlago njenega vzroka in se potrdi z enim dotikom.
+lead: Aplikacija za dežurstvo, iz trgovin ali neposredno iz brskalnika. HYPHA se namesti iz brskalnika, zazvoni na telefonu, odpre težavo z razlago njenega vzroka in se potrdi z enim dotikom.
 ---
+## Iz trgovine App Store ali Google Play
+
+Aplikacija HYPHA je na voljo v [App Store](https://apps.apple.com/app/id6844237104) (iPhone) in [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Pokaže težave, njihov vzrok in gostitelje, potrdi opozorilo in prejema obvestila, šifrirana samo za vaš telefon. Od različice 1.1 zavihek **Razišči** odpre druge strani vaše HYPHA: metrike, dnevnike, monitorje, incidente, nadzorne plošče in nastavitve.
+
+Ob prvem zagonu pustite hypha.s33d.fr ali tapnite **Drugi strežnik** in vnesite naslov svojega strežnika, nato se prijavite. Preostanek te strani opisuje namestitev iz brskalnika.
+
 ## Namestitev HYPHA
 
-Vmesnik HYPHA se namesti kot aplikacija: ikona na začetnem zaslonu, lastno okno, odpiranje neposredno na **Težave**, bližnjici do Težav in Incidentov (dolg pritisk na ikono, v Androidu in na računalnikih). Nič ne gre prek trgovine z aplikacijami.
+Vmesnik HYPHA se namesti kot aplikacija: ikona na začetnem zaslonu, lastno okno, odpiranje neposredno na **Težave**, bližnjici do Težav in Incidentov (dolg pritisk na ikono, v Androidu in na računalnikih).
 
 ### Android
 

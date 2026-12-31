@@ -4,6 +4,8 @@
 // confidentialité de la langue de la page ; S33DCookies.open() rouvre le bandeau (pied de page).
 (function () {
   if (location.hostname !== 'hypha.s33d.fr') return;
+  // Dans l'application iOS ou Android, l'accord et la mesure sont ceux de l'application.
+  if (document.documentElement.classList.contains('appli')) return;
   // Lien « Cookies » des pages de documentation (caché par défaut) : visible et actif ici seulement.
   function liens() {
     document.querySelectorAll('[data-s33d-cookies]').forEach(function (a) {

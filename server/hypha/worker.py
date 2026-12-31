@@ -204,6 +204,9 @@ async def run_active(settings: Settings, lock_conn: psycopg.AsyncConnection) -> 
         asyncio.create_task(aligned(3600, 120, "partitions", lambda: call(db, "SELECT hypha.maintain_partitions()"),
                                     "worker.partitions"),
                             name="partitions"),
+        # Index de recherche des journaux (migration 030) : une tranche finie par passage.
+        asyncio.create_task(aligned(600, 90, "index des journaux", lambda: call(db, "SELECT hypha.index_closed_logs()"),
+                                    "worker.logs_index"), name="index des journaux"),
         asyncio.create_task(every(60, "moniteurs", lambda: evaluate_all(db, notifier, settings), 10,
                                   "worker.monitors"), name="moniteurs"),
         asyncio.create_task(every(5, "synthétiques", synthetics.tick, 5), name="synthétiques"),

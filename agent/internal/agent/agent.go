@@ -496,6 +496,7 @@ func (a *Agent) metricsCycle(ctx context.Context, now time.Time) {
 	if len(events) > 0 {
 		a.sender.Post(sender.RouteEvents, map[string]any{"events": events}, nil)
 	}
+	a.sender.Beat()
 }
 
 // integrationsCycle : PostgreSQL, HAProxy, nginx.

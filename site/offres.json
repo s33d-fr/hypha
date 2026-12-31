@@ -1,0 +1,18 @@
+[
+  {"@type": "Offer", "name": "Pro", "price": "2.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
+   "priceSpecification": [
+     {"@type": "UnitPriceSpecification", "name": "Pro", "price": "2.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "billingDuration": "P1M",
+      "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "host / month"}},
+     {"@type": "UnitPriceSpecification", "name": "Pro (yearly)", "price": "1.50", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "billingDuration": "P1Y",
+      "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "host / month"}},
+     {"@type": "UnitPriceSpecification", "name": "Pro (network device or cloud resource)", "price": "0.50", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "billingDuration": "P1M",
+      "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "device / month"}}]},
+  {"@type": "Offer", "name": "Entreprise", "description": "Pro + 250 EUR / month", "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
+   "priceSpecification": [
+     {"@type": "UnitPriceSpecification", "name": "Entreprise (added to Pro)", "price": "250.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "billingDuration": "P1M",
+      "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "month"}},
+     {"@type": "UnitPriceSpecification", "name": "Pro", "price": "2.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false, "billingDuration": "P1M",
+      "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "host / month"}}]},
+  {"@type": "Offer", "name": "Découverte", "description": "5 hosts", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
+  {"@type": "Offer", "name": "Libre", "description": "Self-hosted", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}
+]

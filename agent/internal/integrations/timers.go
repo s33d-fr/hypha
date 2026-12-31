@@ -50,6 +50,9 @@ func parseShowBlocks(text string) []map[string]string {
 		m := map[string]string{}
 		for _, l := range strings.Split(blk, "\n") {
 			if k, v, ok := strings.Cut(l, "="); ok {
+				if prev, twice := m[k]; twice {
+					v = prev + "\n" + v // une ligne par déclencheur : TimersMonotonic porte OnBootUSec ET OnUnitActiveUSec
+				}
 				m[k] = v
 			}
 		}
@@ -119,7 +122,7 @@ func calendarPeriodOf(text string) time.Duration {
 // timerCheck décide de l'état d'un timer.
 func timerCheck(t timerProps, period time.Duration, now time.Time) (int, i18n.Msg) {
 	switch t.unitResult {
-	case "", "success":
+	case "", "success", "exec-condition": // exec-condition : passage sauté par ExecCondition=, un saut voulu (systemd ne le compte pas en échec)
 	default:
 		return model.CheckCrit, i18n.F("dernier passage de %s en échec (Result: %s)", t.unit, t.unitResult)
 	}

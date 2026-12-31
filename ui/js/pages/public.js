@@ -1,5 +1,7 @@
 // Accueil public : présentation de HYPHA, installation de l'agent et connexion (SSO S33D, ou compte
 // local en auto-hébergé). Styles : assets/css/accueil.css (charte S33D, tout sous .acc).
+// La page du service hébergé est aussi écrite en HTML dans ui/index.html et ui/<langue>/index.html, pour les
+// lecteurs sans JavaScript : après un changement ici ou dans les clés public.*, lancer `node site/accueils.mjs`.
 import { h, icon, mount } from '../dom.js';
 import { t, getLang, setLang, languages } from '../i18n.js';
 
@@ -15,7 +17,9 @@ const POINTS = [
   ['synthetic', 'public.p.synth.t', 'public.p.synth.d'],
 ];
 
-const CHIFFRES = ['step', 'free', 'port', 'pro'];
+const CHIFFRES = ['pro', 'step', 'port', 'free'];
+const FORMULES = [['pro', 'Pro'], ['ent', 'Entreprise']];
+const CONTACT = 'mailto:contact@s33d.fr?subject=HYPHA%20Entreprise';
 // Captures de démonstration (écran Problèmes, explication réelle du modèle) disponibles par langue.
 const DEMOS = ['fr', 'en', 'es', 'de', 'it', 'pt', 'pl', 'el', 'ar', 'zh'];
 
@@ -53,8 +57,9 @@ function commands(key, version) {
 }
 const SYSTEMS = ['linux', 'windows', 'macos', 'docker'];
 
-function connectUrl() {
-  const next = '/' + (location.hash || '#/overview');
+// Seule une route de l'application (« #/… ») est suivie ; une ancre de l'accueil (« #installer ») ne l'est pas.
+function connectUrl(route) {
+  const next = '/' + (route || (location.hash.startsWith('#/') ? location.hash : '#/overview'));
   return '/api/auth/connexion?next=' + encodeURIComponent(next);
 }
 
@@ -115,8 +120,8 @@ function brand() {
     h('span', { class: 'acc-logo-texte' }, h('span', { class: 'acc-logo-s33d' }, 'S33D'), h('span', { class: 'acc-logo-nom' }, 'HYPHA')));
 }
 
-function title() {
-  return h('h1', { class: 'acc-titre', id: 'acc-titre' }, h('span', t('public.h1a')), h('em', t('public.h1b')));
+function title(a, b) {
+  return h('h1', { class: 'acc-titre', id: 'acc-titre' }, h('span', t(a)), ' ', h('em', t(b)));
 }
 
 // Bloc d'installation : onglets Linux, Windows, macOS, Docker ; commande à copier ; téléchargement manuel.
@@ -264,7 +269,7 @@ export function renderPublic(root, info) {
             h('div', { class: 'acc-heros-texte' },
               expiredNote(),
               h('span', { class: 'acc-surtitre' }, t('public.kicker')),
-              title(),
+              title('public.saas.h1a', 'public.saas.h1b'),
               h('p', { class: 'acc-chapeau' }, t('public.lead')),
               h('div', { class: 'acc-actions' },
                 h('a', { class: 'acc-btn azur', href: connectUrl() }, t('public.start'), icon('arrow', 17)),
@@ -308,6 +313,18 @@ export function renderPublic(root, info) {
               h('span', { class: 'acc-point-ic' }, icon(ic, 20)),
               h('div', h('b', t(ti)), h('span', t(de)))))))),
 
+        h('section', { class: 'acc-section', id: 'tarifs', 'aria-labelledby': 'acc-tarifs' },
+          h('div', { class: 'acc-env' },
+            h('div', { class: 'acc-tete' }, h('span', { class: 'acc-embleme' }, icon('check', 26)),
+              h('div', h('h2', { id: 'acc-tarifs' }, t('public.foot.pricing')), h('p', t('public.prix.d')))),
+            h('div', { class: 'acc-prix' }, FORMULES.map(([k, nom]) => h('div', { class: 'acc-carte acc-formule' },
+              h('h3', nom),
+              h('p', { class: 'acc-formule-prix' }, h('b', t(`public.prix.${k}.v`)), ' ', h('span', t(`public.prix.${k}.u`))),
+              h('ul', [1, 2, 3, 4, 5, 6].map((n) => h('li', t(`public.prix.${k}.${n}`)))),
+              k === 'pro' ? h('a', { class: 'acc-btn azur', href: connectUrl('#/settings/billing') }, t('public.prix.pro.cta'))
+                : h('a', { class: 'acc-btn clair', href: CONTACT }, t('public.prix.ent.cta'))))),
+            h('p', { class: 'acc-prix-tous' }, h('a', { href: sitePage('pricing') }, t('public.prix.tous'))))),
+
         h('section', { class: 'acc-section' },
           h('div', { class: 'acc-env' },
             h('div', { class: 'acc-bandeau' },
@@ -331,7 +348,7 @@ export function renderPublic(root, info) {
       h('main', { id: 'acc-contenu' },
         h('section', { class: 'acc-heros', 'aria-labelledby': 'acc-titre' },
           h('div', { class: 'acc-env acc-heros-grille' },
-            h('div', expiredNote(), title(), h('p', { class: 'acc-chapeau' }, t('public.lead_self'))),
+            h('div', expiredNote(), title('public.h1a', 'public.h1b'), h('p', { class: 'acc-chapeau' }, t('public.lead_self'))),
             h('aside', card))),
         h('div', { class: 'acc-horizon', 'aria-hidden': 'true' }),
         h('section', { class: 'acc-section', 'aria-labelledby': 'acc-supervise' },
@@ -378,9 +395,17 @@ export function renderPublic(root, info) {
     if (window.S33DNoel) poser(); else window.addEventListener('load', poser, { once: true });
   }
 
-  document.title = 'HYPHA · ' + t('public.title_suffix');
+  // Titre et description : les mêmes que dans l'en-tête de ui/<langue>/index.html (service hébergé).
+  function entete() {
+    if (mode === 'selfhosted') { document.title = 'HYPHA · ' + t('public.title_suffix'); return; }
+    document.title = t('public.page_title');
+    const d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute('content', t('public.desc'));
+  }
+
+  entete();
   draw();
   if (mode === null) {
-    probeMode().then((m) => { mode = m; if (root.querySelector('.acc') && m === 'selfhosted') draw(); });
+    probeMode().then((m) => { mode = m; if (root.querySelector('.acc') && m === 'selfhosted') { entete(); draw(); } });
   }
 }

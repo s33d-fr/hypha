@@ -5,13 +5,19 @@ title: "HYPHA op je telefoon: installeerbare app en pushmeldingen"
 nav: Mobiele app
 section: Alarmeren en handelen
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Installeer HYPHA als app op Android, op iPhone (iOS 16.4 of nieuwer) of op een computer, schakel pushmeldingen in, ontvang een alarm, lees de oorzaak en bevestig vanuit de melding.
-lead: Een bereikbaarheidsapp zonder appstore. HYPHA installeer je vanuit de browser, laat je telefoon overgaan, opent het probleem met de uitleg van de oorzaak en wordt met één tik bevestigd.
+lead: Een app voor de wachtdienst, uit de appstores of rechtstreeks uit de browser. HYPHA installeer je vanuit de browser, laat je telefoon overgaan, opent het probleem met de uitleg van de oorzaak en wordt met één tik bevestigd.
 ---
+## Uit de App Store of Google Play
+
+De HYPHA-app staat in de [App Store](https://apps.apple.com/app/id6844237104) (iPhone) en op [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Ze toont problemen, hun oorzaak en je hosts, bevestigt een waarschuwing en ontvangt meldingen die alleen voor jouw telefoon versleuteld zijn. Vanaf versie 1.1 opent het tabblad **Verkennen** de andere pagina's van je HYPHA: metrieken, logboeken, monitoren, incidenten, dashboards en instellingen.
+
+Laat bij de eerste start hypha.s33d.fr staan of tik op **Andere server** om het adres van je eigen server in te voeren en meld je aan. De rest van deze pagina gaat over installeren vanuit de browser.
+
 ## HYPHA installeren
 
-De HYPHA-interface installeert als app: een pictogram op het beginscherm, een eigen venster, dat direct opent op **Problemen**, snelkoppelingen naar Problemen en Incidenten (lang indrukken op het pictogram, op Android en op computers). Er gaat niets via een appstore.
+De HYPHA-interface installeert als app: een pictogram op het beginscherm, een eigen venster, dat direct opent op **Problemen**, snelkoppelingen naar Problemen en Incidenten (lang indrukken op het pictogram, op Android en op computers).
 
 ### Android
 

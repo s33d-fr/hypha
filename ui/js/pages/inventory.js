@@ -47,7 +47,7 @@ export async function render(root, ctx) {
   search.style.flex = '1 1 280px';
   const tagInput = h('input', { class: 'input mono', value: tagParam, placeholder: 'env:prod', style: { width: '160px' }, title: t('inv.tag_title') });
   tagInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') ctx.setParams({ tag: tagInput.value.trim() || null }); });
-  const csvBtn = h('button', { class: 'btn', type: 'button', onclick: () => exportCsv() }, icon('download', 13), t('inv.export_csv'));
+  const csvBtn = h('button', { class: 'btn sans-appli', type: 'button', onclick: () => exportCsv() }, icon('download', 13), t('inv.export_csv'));
   root.appendChild(h('div', { class: 'querybar' }, search, osSlot, tagInput,
     pills([{ key: 'all', label: t('inv.only.all') }, { key: 'updates', label: t('inv.only.updates') }, { key: 'security', label: t('inv.only.security') }, { key: 'reboot', label: t('inv.only.reboot') }], only,
       (k) => { only = k; ctx.setParams({ only: k === 'all' ? null : k }, { silent: true }); draw(); }),
@@ -156,7 +156,7 @@ function packageSearch(ctx) {
   const body = h('div');
   const countEl = h('span', { class: 'sub' });
   let rows = [];
-  const csvBtn = h('button', { class: 'btn sm', type: 'button', disabled: true, onclick: () => {
+  const csvBtn = h('button', { class: 'btn sm sans-appli', type: 'button', disabled: true, onclick: () => {
     download('hypha-paquet-' + (name.value.trim() || 'paquet') + '-' + stamp() + '.csv', toCsv([
       { label: 'hostname', value: (r) => r.hostname }, { label: 'name', value: (r) => r.name }, { label: 'version', value: (r) => r.version }, { label: 'arch', value: (r) => r.arch },
     ], rows), 'text/csv;charset=utf-8');

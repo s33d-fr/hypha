@@ -88,6 +88,7 @@ class Settings:
     allow_private_targets: bool
     ingest_rate_per_min: int
     rum_rate_per_min: int
+    intake_batch: bool          # envoi groupé des agents ; faux = 404, chaque agent revient aux routes simples
     llm_url: str                # API de type Ollama ; vide = explication des pannes coupée
     llm_model: str
     llm_timeout_s: float
@@ -230,6 +231,7 @@ def get_settings() -> Settings:
         # En SaaS, un test ou un webhook vers une adresse privée sonderait le réseau d'S33D.
         allow_private_targets=_bool("HYPHA_ALLOW_PRIVATE_TARGETS", mode == "selfhosted"),
         ingest_rate_per_min=_int("HYPHA_INGEST_RATE_PER_MIN", INGEST_RATE_SAAS if mode == "saas" else 0),
+        intake_batch=_bool("HYPHA_INTAKE_BATCH", True),
         rum_rate_per_min=_int("HYPHA_RUM_RATE_PER_MIN", 120),
         llm_url=_env("HYPHA_LLM_URL").rstrip("/"),
         llm_model=_env("HYPHA_LLM_MODEL", "qwen3.5:35b"),

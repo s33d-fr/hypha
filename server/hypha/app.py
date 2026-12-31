@@ -23,6 +23,7 @@ from .api import provider as provider_routes
 from .api import push as push_routes
 from .api import relay as relay_routes
 from .ingest import agent_routes
+from .ingest import batch as ingest_batch
 from .auth import accounts, mobile as mobile_routes, routes as auth_routes
 from .auth.csrf import OriginCheck
 from .auth.oidc import OidcClient
@@ -178,6 +179,7 @@ def create_app() -> FastAPI:
     app.include_router(status_pages.public_router)
     # Collecte, données, plateforme (contrat §§ 14, 15, 23, 25 à 27, 29, 30).
     app.include_router(agent_routes.router)
+    app.include_router(ingest_batch.router)
     for module in (inventory, fleet, logs_extra, error_tracking, services, network, dbm, metadata, certificates,
                    user_sessions, audience):
         app.include_router(module.router, prefix="/api/v1")

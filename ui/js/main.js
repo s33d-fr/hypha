@@ -7,6 +7,7 @@ import { startApp } from './app.js';
 import { renderPublic } from './pages/public.js';
 import { parseHash, buildHash } from './router.js';
 import { registerServiceWorker } from './pwa.js';
+import { EMBED, embedSessionLost } from './embed.js';
 
 // Lien venu d'un courriel ou d'une notification (`/monitors/6`) : la route passe dans le hash.
 // Les entrées de langue (/en/, /es/, /ar/…) restent telles quelles : ce ne sont pas des routes.
@@ -17,10 +18,20 @@ if (location.pathname !== '/' && location.pathname !== '/index.html' && !LANG_EN
 
 const root = document.getElementById('root');
 const MOBILE_NEXT = '/api/auth/mobile/fin';
+// Le service hébergé porte dans sa page un accueil écrit en HTML (site/accueils.mjs), que theme-boot.js laisse
+// voir tant que rien n'annonce une session. Lu avant tout rendu : #root est remplacé ensuite.
+const VITRINE = location.hostname === 'hypha.s33d.fr' && !document.documentElement.classList.contains('attente');
 let app = null;
 
+// Repère lu par theme-boot.js au chargement suivant : l'accueil ne passe pas devant une personne connectée.
+function markSession(on) {
+  try { if (on) localStorage.setItem('hypha.session', '1'); else localStorage.removeItem('hypha.session'); } catch (e) { /* stockage indisponible */ }
+}
+
 function showPublic(info) {
+  if (EMBED) { embedSessionLost(); return; }
   if (app) { app.teardown(); app = null; }
+  markSession(false);
   root.classList.remove('boot');
   renderPublic(root, Object.assign({ onLoggedIn: boot }, info || {}));
 }
@@ -36,7 +47,8 @@ async function boot() {
       return;
     }
     me = await followOrg(me);
-    registerServiceWorker();
+    if (!EMBED) registerServiceWorker();
+    markSession(true);
     if (app) app.teardown();
     app = startApp(root, me, { onLogout: () => showPublic({ mode: me.mode }) });
   } catch (e) {
@@ -44,7 +56,10 @@ async function boot() {
       showPublic({ mode: e.body && typeof e.body === 'object' ? e.body.mode : undefined });
       return;
     }
+    // API injoignable pour un visiteur (panne, ou robot à qui robots.txt interdit /api/) : l'accueil reste, pas l'erreur.
+    if (VITRINE && !app) { showPublic({ mode: 'saas' }); return; }
     root.classList.remove('boot');
+    document.title = 'HYPHA · ' + t('public.title_suffix');
     mount(root, h('div', { class: 'public' },
       h('div', { class: 'public-top' }, h('span', { class: 'brand' }, h('img', { src: 'assets/img/hypha.svg', alt: '' }), h('span', { class: 'brand-name' }, 'HYPHA'))),
       h('div', { style: { maxWidth: '520px', margin: '10vh auto', width: '100%' } }, errorState(e, boot))));
@@ -86,7 +101,4 @@ onUnauthorized(() => {
 });
 
 // La langue retenue (espagnol, arabe…) se charge avant le premier rendu.
-initLang().then(() => {
-  document.title = 'HYPHA · ' + t('public.title_suffix');
-  boot();
-});
+initLang().then(boot);

@@ -61,13 +61,26 @@ async def read_raw(request: Request, limit: int = B.MAX_BODY) -> bytes:
     return b"".join(chunks)
 
 
+class Part(Request):
+    """Une partie d'un envoi groupé (batch.py) : la requête du lot, sous le chemin de la route visée,
+    avec la clé déjà contrôlée et le corps déjà décodé."""
+
+    def __init__(self, batch: Request, route: str, key, body: dict):
+        super().__init__({**batch.scope, "path": route, "raw_path": route.encode("ascii")})
+        self.key = key
+        self.parsed = body
+
+
 async def prologue(request: Request):
     """Clé (401/403 avant tout décodage), puis corps décompressé, puis objet `agent`."""
     st = store()
-    key = await st.auth_ingest(extract_key(request.headers))
-    raw = await read_raw(request)
-    data = B.decompress(raw, request.headers.get("content-encoding"))
-    body = B.parse_json_object(data)
+    if isinstance(request, Part):
+        key, body = request.key, request.parsed
+    else:
+        key = await st.auth_ingest(extract_key(request.headers))
+        raw = await read_raw(request)
+        data = B.decompress(raw, request.headers.get("content-encoding"))
+        body = B.parse_json_object(data)
     agent = B.parse_agent(body)
     # Revue A4 : secret propre exigé d'un agent qui en a un (403 sinon), pour l'identité portée par le
     # corps et pour l'agent qui interroge un équipement (via) ; preuve gardée pour A5.

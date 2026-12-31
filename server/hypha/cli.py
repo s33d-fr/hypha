@@ -15,13 +15,17 @@ log = logging.getLogger("hypha.cli")
 def _api(args) -> None:
     import uvicorn
     s = get_settings()
+    # TLS facultatif : HYPHA_TLS_CERT (chaîne complète) et HYPHA_TLS_KEY, chemins de fichiers PEM.
+    cert, cle = os.environ.get("HYPHA_TLS_CERT", ""), os.environ.get("HYPHA_TLS_KEY", "")
+    if bool(cert) != bool(cle):
+        raise SystemExit("HYPHA_TLS_CERT et HYPHA_TLS_KEY vont ensemble")
     uvicorn.run(
         "hypha.app:create_app", factory=True,
         host=s.listen_host, port=s.listen_port, workers=s.workers,
         # L'IP du client ne vient de X-Forwarded-For que si la connexion arrive d'un proxy de confiance.
         proxy_headers=True, forwarded_allow_ips=",".join(ip.strip() for ip in s.trusted_proxies.split(",") if ip.strip()),
         log_config=None, access_log=s.access_log, server_header=False,
-        timeout_graceful_shutdown=20,
+        timeout_graceful_shutdown=20, ssl_certfile=cert or None, ssl_keyfile=cle or None,
     )
 
 

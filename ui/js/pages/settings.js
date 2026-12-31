@@ -9,6 +9,7 @@ import { dataTable } from '../components/table.js';
 import { getTheme, setTheme, oncallShown } from '../app.js';
 import { renderLogFilters } from './log-filters.js';
 import { renderChannels } from './settings-channels.js';
+import { embedHidden } from '../embed.js';
 
 const VIEWS = ['keys', 'install', 'members', 'channels', 'tickets', 'logs', 'devices', 'fleet', 'billing', 'usage', 'status-pages', 'reports', 'audit', 'actions', 'oncall', 'profile'];
 const ROLES = ['owner', 'admin', 'member', 'viewer'];
@@ -16,7 +17,7 @@ const ROLES = ['owner', 'admin', 'member', 'viewer'];
 export async function render(root, ctx) {
   const view = VIEWS.includes(ctx.route.view) ? ctx.route.view : 'keys';
   ctx.setCrumbs([{ label: t('nav.settings'), href: ctx.href('/settings/keys') }, { label: t('nav.settings.' + view) }]);
-  const shown = VIEWS.filter((k) => (k !== 'billing' || (ctx.me && ctx.me.mode === 'saas')) && (k !== 'oncall' || oncallShown(ctx.me)));
+  const shown = VIEWS.filter((k) => !embedHidden(k) && (k !== 'billing' || (ctx.me && ctx.me.mode === 'saas')) && (k !== 'oncall' || oncallShown(ctx.me)));
   root.appendChild(h('div', { class: 'mb-3' }, tabs(shown.map((k) => ({ key: k, label: t('nav.settings.' + k), href: ctx.href('/settings/' + k) })), view)));
   const body = h('div');
   root.appendChild(body);

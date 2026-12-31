@@ -44,6 +44,12 @@
 .acc-saut { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--azur-500); color: #04101f !important; font-weight: 600; }
 .acc-saut:focus { top: 12px; }
 
+/* Accueil écrit en HTML dans la page (site/accueils.mjs), remplacé par l'interface dès qu'elle est prête.
+   « attente » est posée par js/theme-boot.js : session probable, lien vers une route, serveur auto-hébergé. */
+.accueil-attente { display: none; }
+.attente .accueil-attente { display: grid; }
+.attente .accueil-statique { display: none; }
+
 /* ── Barre haute (verre de nuit) ──────────────────────────────── */
 .acc-barre {
   position: sticky; top: 0; z-index: 50; height: var(--barre); color: var(--texte-nuit);
@@ -230,6 +236,17 @@ a.acc-pastille:hover { border-color: var(--azur-300); color: var(--azur-700) !im
 .acc-point b { display: block; font: 700 16px/1.3 var(--titre); margin: 2px 0 4px; }
 .acc-point span { color: var(--encre-2); font-size: 14.5px; line-height: 1.5; }
 
+/* Tarifs : Pro et Entreprise */
+.acc-prix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.acc-formule { display: flex; flex-direction: column; align-items: flex-start; }
+.acc-formule h3 { font-size: 19px; }
+.acc-formule-prix { margin: 12px 0 0 !important; color: var(--encre-3); font-size: 14.5px; }
+.acc-formule-prix b { display: block; font: 700 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--titre); letter-spacing: -.03em; color: var(--encre); }
+.acc-formule ul { margin: 18px 0 24px; padding-inline-start: 1.15em; display: grid; gap: 8px; color: var(--encre-2); font-size: 15px; line-height: 1.5; }
+.acc-formule li::marker { color: var(--azur-600); }
+.acc-formule .acc-btn { margin-top: auto; }
+.acc-prix-tous { margin: 18px 0 0 !important; font-weight: 600; }
+
 /* Bandeau : auto-hébergement */
 .acc-bandeau {
   position: relative; overflow: hidden; isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: clamp(26px, 4vw, 44px);
@@ -282,7 +299,7 @@ a.acc-pastille:hover { border-color: var(--azur-300); color: var(--azur-700) !im
   .acc-logo-nom { margin-top: 0; font-size: 18px; }
   .acc-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; margin-top: 40px; }
   .acc-actions .acc-btn { flex: 1 1 100%; }
-  .acc-trois, .acc-points { grid-template-columns: minmax(0, 1fr); }
+  .acc-trois, .acc-points, .acc-prix { grid-template-columns: minmax(0, 1fr); }
   .acc-carte { padding: 18px; border-radius: 20px; }
   .acc-onglets { display: flex; width: 100%; }
   .acc-onglets button { flex: 1 1 0; padding: 0 8px; }

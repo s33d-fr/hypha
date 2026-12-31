@@ -88,8 +88,14 @@ function fromPath() {
   return m && supported(m[1]) ? m[1] : null;
 }
 
+function fromAppli() {
+  const v = document.documentElement.getAttribute('data-appli-langue');
+  return v && supported(v) ? v : null;
+}
+
 // Langue voulue ; son dictionnaire est chargé par initLang() s'il n'est pas d'office en mémoire.
-let lang = readStored() || fromPath() || 'fr';
+// Dans l'application iOS ou Android, la langue est celle de l'application (theme-boot.js).
+let lang = fromAppli() || readStored() || fromPath() || 'fr';
 
 function applyDocument() {
   const el = document.documentElement;

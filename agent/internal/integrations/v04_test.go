@@ -296,6 +296,11 @@ func TestSystemdTimers(t *testing.T) {
 	if d := monotonicPeriod("{ OnUnitActiveUSec=1d ; next_elapse=Thu 2026-11-19 06:12:01 CET }"); d != 24*time.Hour {
 		t.Fatal(d)
 	}
+	// Deux déclencheurs, donc deux lignes TimersMonotonic, dans un ordre qui varie (garde des VM, HYFRA01, 21/12).
+	deux := parseShowBlocks("Id=x.timer\nTimersMonotonic={ OnUnitActiveUSec=1min ; next_elapse=1w }\nTimersMonotonic={ OnBootUSec=3min ; next_elapse=3min }\n")
+	if d := monotonicPeriod(deux[0]["TimersMonotonic"]); d != time.Minute {
+		t.Fatalf("période perdue quand la minuterie a deux déclencheurs : %s", d)
+	}
 	if s := calendarSpec("{ OnCalendar=*-*-* 06,18:00:00 ; next_elapse=Wed 2026-11-18 18:00:00 CET }"); s != "*-*-* 06,18:00:00" {
 		t.Fatal(s)
 	}
@@ -310,6 +315,10 @@ func TestSystemdTimers(t *testing.T) {
 	now := time.Now()
 	if st, _ := timerCheck(timerProps{unit: "x.service", unitResult: "exit-code"}, time.Hour, now); st != model.CheckCrit {
 		t.Fatal("passage en échec non vu")
+	}
+	sauté := timerProps{unit: "x.service", unitResult: "exec-condition", unitActive: "inactive", lastTrigger: now.Add(-30 * time.Minute).UnixMicro()}
+	if st, _ := timerCheck(sauté, time.Hour, now); st != model.CheckOK {
+		t.Fatal("passage sauté par ExecCondition= vu en échec")
 	}
 	if st, _ := timerCheck(timerProps{unit: "x.service", unitResult: "success", lastTrigger: now.Add(-3 * time.Hour).UnixMicro()}, time.Hour, now); st != model.CheckWarn {
 		t.Fatal("timer en retard non vu")

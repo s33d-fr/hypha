@@ -5,13 +5,19 @@ title: 手机上的 HYPHA：可安装的应用与推送通知
 nav: 移动应用
 section: 告警与处置
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: 在 Android、iPhone（iOS 16.4 或更高版本）或电脑上将 HYPHA 安装为应用，启用推送通知，收到告警，查看原因并在通知中直接确认。
-lead: 一款无需应用商店的值班应用。HYPHA 可从浏览器安装，在手机上响铃，打开问题并附上其原因的解释，一点即可确认。
+lead: 可从应用商店安装，也可直接从浏览器安装的值班应用。HYPHA 可从浏览器安装，在手机上响铃，打开问题并附上其原因的解释，一点即可确认。
 ---
+## 从 App Store 或 Google Play 安装
+
+HYPHA 应用已上架 [App Store](https://apps.apple.com/app/id6844237104)（iPhone）和 [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha)（Android）。它显示问题、原因和主机，可确认告警，并接收仅为你的手机加密的通知。从 1.1 版起，**探索**标签页可打开 HYPHA 的其他页面：指标、日志、监控器、事件、仪表板和设置。
+
+首次启动时保留 hypha.s33d.fr，或点按 **其他服务器** 输入你自己的服务器地址，然后登录。本页其余内容介绍从浏览器安装。
+
 ## 安装 HYPHA
 
-HYPHA 界面可以安装为应用：主屏幕上有一个图标，拥有独立窗口，直接打开**问题**页面，并提供指向问题和事件的快捷方式（在 Android 和电脑上长按图标）。整个过程不经过任何应用商店。
+HYPHA 界面可以安装为应用：主屏幕上有一个图标，拥有独立窗口，直接打开**问题**页面，并提供指向问题和事件的快捷方式（在 Android 和电脑上长按图标）。
 
 ### Android
 

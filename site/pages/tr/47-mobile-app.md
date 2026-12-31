@@ -5,13 +5,19 @@ title: "Telefonunuzda HYPHA: yüklenebilir uygulama ve anlık bildirimler"
 nav: Mobil uygulama
 section: Uyarı ve müdahale
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: HYPHA'yı Android'de, iPhone'da (iOS 16.4 veya üzeri) ya da bir bilgisayarda uygulama olarak kurun, anlık bildirimleri etkinleştirin, bir alarm alın, nedeni okuyun ve bildirimden üstlenin.
-lead: Uygulama mağazası olmayan bir nöbet uygulaması. HYPHA tarayıcıdan kurulur, telefonunuzda çalar, sorunu nedeninin açıklamasıyla birlikte açar ve tek dokunuşla üstlenilir.
+lead: Mağazalardan ya da doğrudan tarayıcıdan bir nöbet uygulaması. HYPHA tarayıcıdan kurulur, telefonunuzda çalar, sorunu nedeninin açıklamasıyla birlikte açar ve tek dokunuşla üstlenilir.
 ---
+## App Store veya Google Play'den
+
+HYPHA uygulaması [App Store](https://apps.apple.com/app/id6844237104) (iPhone) ve [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android) üzerindedir. Sorunları, nedenlerini ve ana bilgisayarları gösterir, bir uyarıyı onaylar ve yalnızca telefonunuz için şifrelenmiş bildirimler alır. 1.1 sürümünden itibaren **Keşfet** sekmesi HYPHA'nızın diğer sayfalarını açar: metrikler, günlükler, izleyiciler, olaylar, panolar ve ayarlar.
+
+İlk açılışta hypha.s33d.fr adresini bırakın veya kendi sunucunuzun adresini girmek için **Diğer sunucu** öğesine dokunun, ardından oturum açın. Bu sayfanın geri kalanı tarayıcıdan kurulumu anlatır.
+
 ## HYPHA'yı kurun
 
-HYPHA arayüzü bir uygulama olarak kurulur: ana ekranda bir simge, kendi penceresi, doğrudan **Sorunlar** ekranında açılış, Sorunlar ve Olaylar için kısayollar (Android'de ve bilgisayarlarda simgeye uzun basın). Hiçbir şey bir uygulama mağazasından geçmez.
+HYPHA arayüzü bir uygulama olarak kurulur: ana ekranda bir simge, kendi penceresi, doğrudan **Sorunlar** ekranında açılış, Sorunlar ve Olaylar için kısayollar (Android'de ve bilgisayarlarda simgeye uzun basın).
 
 ### Android
 

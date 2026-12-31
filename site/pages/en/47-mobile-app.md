@@ -5,13 +5,19 @@ title: HYPHA on your phone: installable app and push notifications
 nav: Mobile app
 section: Alert and act
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Install HYPHA as an app on Android, on iPhone (iOS 16.4 or later) or on a computer, enable push notifications, receive an alert, read the cause and acknowledge from the notification.
-lead: An on-call app without an app store. HYPHA installs from the browser, rings on your phone, opens the problem with the explanation of its cause and is acknowledged in one tap.
+lead: An on-call app, from the app stores or straight from the browser. HYPHA installs from the browser, rings on your phone, opens the problem with the explanation of its cause and is acknowledged in one tap.
 ---
+## From the App Store or Google Play
+
+The HYPHA app is on the [App Store](https://apps.apple.com/app/id6844237104) (iPhone) and on [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). It shows problems, their cause and your hosts, acknowledges an alert and receives notifications encrypted for your phone only. From version 1.1, the **Explore** tab opens the other pages of your HYPHA: metrics, logs, monitors, incidents, dashboards and settings.
+
+At first launch, keep hypha.s33d.fr or tap **Other server** to enter the address of your own server, then sign in. The rest of this page covers installing from the browser.
+
 ## Install HYPHA
 
-The HYPHA interface installs as an app: an icon on the home screen, its own window, opening straight on **Problems**, shortcuts to Problems and Incidents (long press on the icon, on Android and on computers). Nothing goes through an app store.
+The HYPHA interface installs as an app: an icon on the home screen, its own window, opening straight on **Problems**, shortcuts to Problems and Incidents (long press on the icon, on Android and on computers).
 
 ### Android
 

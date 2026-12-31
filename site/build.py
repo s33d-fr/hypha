@@ -114,6 +114,10 @@ SECTIONS["ko"] = ["시작하기", "에이전트 설치", "통합", "관찰", "�
 
 # Vidéos servies sous /media/videos/ ; durée en secondes (ISO 8601 dans les données structurées).
 VIDEOS = json.load(open(os.path.join(ICI, "videos", "videos.json"), encoding="utf-8"))
+# Offres schema.org : communes à la page des tarifs et aux accueils (site/accueils.mjs).
+OFFRES = json.load(open(os.path.join(ICI, "offres.json"), encoding="utf-8"))
+# Dernière modification des 22 accueils, pour le plan du site : à changer avec leur contenu.
+ACCUEILS_MAJ = "2026-12-26"
 
 
 def esc(s):
@@ -440,7 +444,7 @@ def page_html(p, pages, by_id):
             + "".join(nav_link(k, lab) for k, lab in (("docs", t["docs"]), ("pricing", t["pricing"]), ("faq", t["faq"]),
                                                        ("legal", t["legal"]), ("terms", t["terms"]), ("privacy", t["privacy"])))
             + f'<a href="#" data-s33d-cookies hidden>{esc(COOKIES.get(lang, "Cookies"))}</a>'
-            + '<a href="https://s33d.fr" rel="noopener">s33d.fr</a></div></footer>')
+            + '<a href="https://www.s33d.fr/" rel="noopener">s33d.fr</a></div></footer>')
     script = ("<script>(function(){var c=" + json.dumps(t["copy"]) + ",d=" + json.dumps(t["copied"]) + ";"
               "document.querySelectorAll('.doc pre').forEach(function(p){var b=document.createElement('button');"
               "b.type='button';b.className='copy';b.textContent=c;b.onclick=function(){var x=p.querySelector('code');"
@@ -519,14 +523,11 @@ def structured(p, ctx, special, url):
                     "duration": f"PT{v['duration']}S", "inLanguage": vl})
     if p["id"] == "pricing":
         out.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HYPHA",
-                    "applicationCategory": "BusinessApplication", "operatingSystem": "Linux, Windows",
-                    "url": SITE, "publisher": {"@type": "Organization", "name": "S33D", "url": "https://s33d.fr"},
-                    "offers": [
-                        {"@type": "Offer", "name": "Libre", "price": "0", "priceCurrency": "EUR"},
-                        {"@type": "Offer", "name": "Découverte", "price": "0", "priceCurrency": "EUR"},
-                        {"@type": "Offer", "name": "Pro", "priceCurrency": "EUR", "priceSpecification": {
-                            "@type": "UnitPriceSpecification", "price": "2.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": False,
-                            "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitText": "host / month"}}}]})
+                    "applicationCategory": "BusinessApplication", "operatingSystem": "Linux, Windows, macOS",
+                    "url": SITE + "/", "inLanguage": lang, "description": p["description"],
+                    "publisher": {"@type": "Organization", "@id": "https://www.s33d.fr/#organization", "name": "S33D",
+                                  "url": "https://www.s33d.fr/"},
+                    "offers": OFFRES})
     return out
 
 
@@ -553,13 +554,13 @@ def main():
     for p in pages:
         write(p["path"], page_html(p, pages, by_id))
     # Plan du site : chaque page avec sa version dans l'autre langue. Les entrées de l'accueil
-    # (ui/index.html, ui/en/index.html, ui/es/index.html…, écrites à la main) viennent en tête.
+    # (ui/index.html, ui/en/index.html, ui/es/index.html…, écrites par site/accueils.mjs) viennent en tête.
     entrees = [("fr", "/")] + [(lg, f"/{lg}/") for lg in LANGS[1:]]
     accueil = "".join(f'<xhtml:link rel="alternate" hreflang="{lg}" href="{SITE}{u}"/>'
                       for lg, u in entrees + [("x-default", "/")])
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    sm += [f"<url><loc>{SITE}{u}</loc>{accueil}</url>" for _, u in entrees]
+    sm += [f"<url><loc>{SITE}{u}</loc><lastmod>{ACCUEILS_MAJ}</lastmod>{accueil}</url>" for _, u in entrees]
     for p in sorted(pages, key=lambda x: x["path"]):
         sm.append(f"<url><loc>{SITE}{p['path']}</loc>")
         if p.get("updated"):

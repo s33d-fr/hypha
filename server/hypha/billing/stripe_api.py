@@ -10,6 +10,7 @@ import hmac
 import json
 import logging
 import time
+import urllib.parse
 import uuid
 
 import httpx
@@ -75,7 +76,10 @@ class Stripe:
                     if method in ("GET", "DELETE"):
                         resp = await client.request(method, API + path, params=data, headers=headers)
                     else:
-                        resp = await client.request(method, API + path, data=data, headers=headers)
+                        # httpx refuse une liste de couples dans `data` en asynchrone : corps encodé ici.
+                        resp = await client.request(
+                            method, API + path, content=urllib.parse.urlencode(data),
+                            headers={**headers, "Content-Type": "application/x-www-form-urlencoded"})
             except httpx.HTTPError as e:
                 if attempt == 2:
                     raise StripeError(0, "network", f"Stripe injoignable ({type(e).__name__})")

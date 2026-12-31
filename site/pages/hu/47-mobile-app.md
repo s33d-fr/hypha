@@ -5,13 +5,19 @@ title: "A HYPHA a telefonodon: telepíthető alkalmazás és push-értesítések
 nav: Mobilalkalmazás
 section: Riasztás és beavatkozás
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Telepítsd a HYPHA-t alkalmazásként Androidra, iPhone-ra (iOS 16.4 vagy újabb) vagy számítógépre, kapcsold be a push-értesítéseket, fogadj riasztást, olvasd el az okát, és nyugtázd az értesítésből.
-lead: Ügyeleti alkalmazás alkalmazásbolt nélkül. A HYPHA a böngészőből települ, megszólal a telefonodon, megnyitja a problémát az ok magyarázatával, és egyetlen érintéssel nyugtázható.
+lead: Ügyeleti alkalmazás, az áruházakból vagy közvetlenül a böngészőből. A HYPHA a böngészőből települ, megszólal a telefonodon, megnyitja a problémát az ok magyarázatával, és egyetlen érintéssel nyugtázható.
 ---
+## Az App Store-ból vagy a Google Playről
+
+A HYPHA alkalmazás elérhető az [App Store](https://apps.apple.com/app/id6844237104) (iPhone) és a [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android) kínálatában. Megmutatja a problémákat, azok okát és a gazdagépeket, nyugtázza a riasztást, és csak a te telefonodnak titkosított értesítéseket fogad. Az 1.1-es verziótól a **Felfedezés** lap megnyitja a HYPHA többi oldalát: metrikák, naplók, monitorok, incidensek, irányítópultok és beállítások.
+
+Az első indításkor hagyd meg a hypha.s33d.fr címet, vagy a **Egyéb szerver** gombbal add meg a saját szervered címét, majd jelentkezz be. Az oldal további része a böngészőből való telepítést írja le.
+
 ## A HYPHA telepítése
 
-A HYPHA felülete alkalmazásként települ: ikon a kezdőképernyőn, saját ablak, amely közvetlenül a **Problémák** nézetre nyílik, gyorsparancsok a Problémákhoz és az Incidensekhez (hosszú nyomás az ikonon, Androidon és számítógépeken). Semmi sem megy át alkalmazásboltokon.
+A HYPHA felülete alkalmazásként települ: ikon a kezdőképernyőn, saját ablak, amely közvetlenül a **Problémák** nézetre nyílik, gyorsparancsok a Problémákhoz és az Incidensekhez (hosszú nyomás az ikonon, Androidon és számítógépeken).
 
 ### Android
 

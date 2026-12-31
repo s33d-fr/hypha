@@ -277,31 +277,38 @@ class Rollup:
     """Tâche du worker : hier et aujourd'hui toutes les dix minutes ; au démarrage, les jours que le RUM garde entiers."""
 
     def __init__(self, db) -> None:
-        self.db, self.full = db, True
+        self.db, self.whole = db, set()     # espaces dont tous les jours gardés ont été calculés depuis le démarrage
 
     async def tick(self) -> str:
-        async with self.db.writer() as conn:
-            orgs = await fetch_all(conn, "SELECT org_id FROM hypha.rum_apps UNION SELECT org_id FROM hypha.audience_hits ORDER BY 1")
-        done = 0
-        for o in orgs:
-            org = o["org_id"]
-            async with self.db.writer() as conn:
-                cfg = await load_settings(conn, org)
-                today = datetime.now(zone(cfg["tz"])).date()
-                first = today - timedelta(days=1)
-                if self.full:
-                    oldest = await fetch_one(conn, "SELECT min(ts) AS ts FROM hypha.rum_events WHERE org_id = %s", (org,))
-                    if oldest and oldest["ts"]:
-                        # Premier jour gardé : entamé par la rétention, il garde la valeur déjà calculée.
-                        first = min(first, max(today - timedelta(days=RUM_DAYS),
-                                               oldest["ts"].astimezone(zone(cfg["tz"])).date() + timedelta(days=1)))
-            for i in range((today - first).days + 1):
-                async with self.db.writer() as conn:
-                    await compute_day(conn, org, first + timedelta(days=i), cfg)
-                done += 1
-        self.full = False
+        # La purge passe d'abord : une erreur de calcul ne garde jamais les empreintes au-delà de leur durée.
         async with self.db.writer() as conn:
             await conn.execute("DELETE FROM hypha.audience_hits WHERE day < current_date - %s", (HITS_DAYS,))
             for table in ("audience_daily", "audience_top", "audience_tags"):
                 await conn.execute(f"DELETE FROM hypha.{table} WHERE day < current_date - make_interval(months => %s)", (KEEP_MONTHS,))
+            orgs = await fetch_all(conn, "SELECT org_id FROM hypha.rum_apps UNION SELECT org_id FROM hypha.audience_hits ORDER BY 1")
+        done, failed = 0, []
+        for o in orgs:
+            org = o["org_id"]
+            try:
+                async with self.db.writer() as conn:
+                    cfg = await load_settings(conn, org)
+                    today = datetime.now(zone(cfg["tz"])).date()
+                    first = today - timedelta(days=1)
+                    if org not in self.whole:
+                        oldest = await fetch_one(conn, "SELECT min(ts) AS ts FROM hypha.rum_events WHERE org_id = %s", (org,))
+                        if oldest and oldest["ts"]:
+                            # Premier jour gardé : entamé par la rétention, il garde la valeur déjà calculée.
+                            first = min(first, max(today - timedelta(days=RUM_DAYS),
+                                                   oldest["ts"].astimezone(zone(cfg["tz"])).date() + timedelta(days=1)))
+                for i in range((today - first).days + 1):
+                    async with self.db.writer() as conn:
+                        await compute_day(conn, org, first + timedelta(days=i), cfg)
+                    done += 1
+                self.whole.add(org)
+            except Exception:
+                # Un espace en erreur n'arrête pas les autres ; il reprend tous ses jours au tour suivant.
+                log.exception("audience : calcul de l'espace %s en erreur", org)
+                failed.append(org)
+        if failed:
+            raise RuntimeError(f"audience : {len(failed)} espace(s) en erreur ({', '.join(map(str, failed))}), {done} jour(s) calculés")
         return f"{done} jour(s)"

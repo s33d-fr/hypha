@@ -57,6 +57,7 @@ func TestRetryThroughBuffer(t *testing.T) {
 	s.Start(ctx, true)
 	durable := make(chan struct{}, 1)
 	s.Post(RouteMetrics, map[string]any{"series": []model.Series{}}, func() { durable <- struct{}{} })
+	s.Beat()
 	select {
 	case <-durable: // rangé sur disque après le 503
 	case <-time.After(5 * time.Second):
@@ -128,5 +129,23 @@ func TestBufferEviction(t *testing.T) {
 	_, route, gz, ok := b.Oldest()
 	if !ok || route != "/r" || len(gz) != 1000 {
 		t.Fatalf("relecture : %v %q %d", ok, route, len(gz))
+	}
+}
+
+// Des envois simultanés refusés ensemble n'allongent l'attente qu'une fois, et l'attente reste
+// sous le délai de « Hôte sans nouvelles » (300 s) après une longue suite d'échecs.
+func TestBackoffStaysBelowHostSilence(t *testing.T) {
+	s := &Sender{}
+	for range 5 {
+		s.growBackoff()
+	}
+	if s.backoff != minBackoff {
+		t.Errorf("cinq échecs simultanés : attente de base %v, attendu %v", s.backoff, minBackoff)
+	}
+	for range 20 {
+		s.nextTry = time.Time{} // l'attente précédente est écoulée
+		if d := s.growBackoff(); d > 2*time.Minute {
+			t.Fatalf("attente de %v : l'hôte serait déclaré muet", d)
+		}
 	}
 }

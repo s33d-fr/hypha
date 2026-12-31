@@ -5,13 +5,19 @@ title: "HYPHA en tu móvil: aplicación instalable y notificaciones push"
 nav: Aplicación móvil
 section: Alertar y actuar
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Instala HYPHA como aplicación en Android, en iPhone (iOS 16.4 o posterior) o en un ordenador, activa las notificaciones push, recibe una alerta, lee la causa y reconoce el problema desde la notificación.
-lead: Una aplicación de guardia sin tienda de aplicaciones. HYPHA se instala desde el navegador, suena en tu móvil, abre el problema con la explicación de su causa y se reconoce con un toque.
+lead: Una aplicación de guardia, desde las tiendas o desde el navegador. HYPHA se instala desde el navegador, suena en tu móvil, abre el problema con la explicación de su causa y se reconoce con un toque.
 ---
+## Desde el App Store o Google Play
+
+La aplicación HYPHA está en el [App Store](https://apps.apple.com/app/id6844237104) (iPhone) y en [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Muestra los problemas, su causa y los hosts, reconoce una alerta y recibe notificaciones cifradas solo para tu teléfono. A partir de la versión 1.1, la pestaña **Explorar** abre las demás páginas de tu HYPHA: métricas, registros, monitores, incidentes, paneles de control y ajustes.
+
+Al abrirla por primera vez, deja hypha.s33d.fr o toca **Otro servidor** para escribir la dirección de tu propio servidor y luego inicia sesión. El resto de esta página trata de la instalación desde el navegador.
+
 ## Instalar HYPHA
 
-La interfaz de HYPHA se instala como una aplicación: un icono en la pantalla de inicio, su propia ventana, que se abre directamente en **Problemas**, y accesos directos a Problemas e Incidentes (pulsación larga en el icono, en Android y en ordenadores). Nada pasa por una tienda de aplicaciones.
+La interfaz de HYPHA se instala como una aplicación: un icono en la pantalla de inicio, su propia ventana, que se abre directamente en **Problemas**, y accesos directos a Problemas e Incidentes (pulsación larga en el icono, en Android y en ordenadores).
 
 ### Android
 

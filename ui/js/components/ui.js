@@ -2,6 +2,7 @@
 import { h, icon, clear, on } from '../dom.js';
 import { t } from '../i18n.js';
 import { isAbort } from '../api.js';
+import { EMBED } from '../embed.js';
 
 export function loading(label) {
   return h('div', { class: 'state sm' }, h('span', { class: 'spinner' }), label ? h('div', { class: 'mt-2 small' }, label) : null);
@@ -23,6 +24,8 @@ export function errorMessage(err) {
   if (err.status === 413) return t('err.413');
   // Limite de formule (§ 52) : message traduit, la limite en paramètre.
   if (err.status === 402 && err.code === 'plan_limit' && err.body && err.body.quota) {
+    // Dans l'application, la limite sans invitation à changer de formule.
+    if (EMBED) return t('billing.limits') + (err.body.limit ? ' : ' + err.body.limit : '');
     const key = 'billing.limit.' + err.body.quota;
     const msg = t(key, { limit: err.body.limit });
     return msg === key ? (err.detail || t('err.unknown')) : msg;
@@ -33,7 +36,7 @@ export function errorMessage(err) {
 }
 
 export function errorState(err, retry) {
-  const detail = err && (err.detail || err.code) ? [err.code, err.detail].filter(Boolean).join(' : ') : '';
+  const detail = err && !(EMBED && err.code === 'plan_limit') && (err.detail || err.code) ? [err.code, err.detail].filter(Boolean).join(' : ') : '';
   return h('div', { class: 'state error' },
     h('div', errorMessage(err)),
     detail && detail !== errorMessage(err) ? h('div', { class: 'detail' }, detail) : null,
@@ -116,6 +119,16 @@ on(document, 'keydown', (e) => {
     if (top && top.dismissable !== false) { e.preventDefault(); top.close(); }
   }
 });
+
+// Bouton « retour » de l'application : ferme d'abord ce qui est ouvert par-dessus la page. Vrai = le geste est servi.
+if (EMBED) window.hyphaRetour = () => {
+  const menu = document.querySelector('.dropdown > .menu');
+  if (menu) { menu.parentElement.close(); return true; }
+  const top = openLayers[openLayers.length - 1];
+  if (!top) return false;
+  if (top.dismissable !== false) top.close();
+  return true;
+};
 
 export function modal({ title, body, actions, wide, dismissable = true, onClose }) {
   const back = h('div', { class: 'modal-back' });
@@ -217,6 +230,14 @@ export function menuItem(label, onClick, opts = {}) {
 }
 
 // ── Onglets ───────────────────────────────────────────────────────────────
+// Rangée plus large que l'écran : l'élément actif est amené sous les yeux.
+export function showActive(bar) {
+  requestAnimationFrame(() => {
+    const a = bar.querySelector('.active');
+    if (a && bar.scrollWidth > bar.clientWidth) bar.scrollLeft += a.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - a.offsetWidth) / 2;
+  });
+}
+
 export function tabs(items, active, onChange) {
   const bar = h('div', { class: 'tabs', role: 'tablist' });
   for (const it of items) {
@@ -230,6 +251,7 @@ export function tabs(items, active, onChange) {
         it.count !== undefined && it.count !== null ? h('span', { class: 'count' }, String(it.count)) : null));
     }
   }
+  if (EMBED) showActive(bar);
   return bar;
 }
 

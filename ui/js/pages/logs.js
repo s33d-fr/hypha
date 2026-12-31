@@ -11,6 +11,7 @@ import { explainButton, idValue } from '../components/explain.js';
 import { openFilterForm, canWriteFilters } from './log-filters.js';
 import { renderPatterns, openContext, SECURITY_FACETS, outcomeColor, securityShortcuts } from './logs-extra.js';
 import { viewsMenu } from '../components/views.js';
+import { EMBED } from '../embed.js';
 
 const FACETS = [['status', 'logs.facet.status'], ['service', 'logs.facet.service'], ['host', 'logs.facet.host'], ['source', 'logs.facet.source']];
 // Facettes d'attributs (§ 12) : affichées seulement si le serveur en rend des valeurs.
@@ -99,7 +100,8 @@ export async function render(root, ctx) {
     return tabs([{ key: 'list', label: t('logs.tab.list') }, { key: 'patterns', label: t('logs.tab.patterns') }], tab, (k) => ctx.setParams({ tab: k === 'list' ? null : k, focus: null }));
   }
   root.appendChild(h('div', { class: 'logs-layout' },
-    facetsEl,
+    // Dans l'application, les facettes se déplient : les lignes viennent d'abord.
+    EMBED ? h('details', { class: 'panel repli' }, h('summary', icon('filter', 14), t('monitors.f.filters')), facetsEl) : facetsEl,
     h('div', { class: 'col gap-3', style: { minWidth: '0' } },
       h('section', { class: 'panel' }, histEl),
       tab === 'patterns'

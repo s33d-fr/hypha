@@ -5,13 +5,19 @@ title: "HYPHA på telefonen: installerbar app og push-varsler"
 nav: Mobilapp
 section: Varsle og handle
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Installer HYPHA som en app på Android, på iPhone (iOS 16.4 eller nyere) eller på en datamaskin, slå på push-varsler, motta en alarm, les årsaken og kvitter fra varselet.
-lead: En vaktapp uten appbutikk. HYPHA installeres fra nettleseren, ringer på telefonen, åpner problemet med forklaringen på årsaken og kvitteres med ett trykk.
+lead: En vaktapp, fra appbutikkene eller rett fra nettleseren. HYPHA installeres fra nettleseren, ringer på telefonen, åpner problemet med forklaringen på årsaken og kvitteres med ett trykk.
 ---
+## Fra App Store eller Google Play
+
+HYPHA-appen finnes i [App Store](https://apps.apple.com/app/id6844237104) (iPhone) og på [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Den viser problemer, årsaken deres og vertene dine, kvitterer et varsel og mottar varsler som er kryptert bare for telefonen din. Fra versjon 1.1 åpner fanen **Utforsk** de andre sidene i din HYPHA: metrikker, logger, overvåkere, incidenter, dashbord og innstillinger.
+
+Behold hypha.s33d.fr ved første oppstart, eller trykk på **Annen server** for å skrive inn adressen til din egen server, og logg deretter inn. Resten av siden handler om installasjon fra nettleseren.
+
 ## Installer HYPHA
 
-HYPHA-grensesnittet installeres som en app: et ikon på startskjermen, et eget vindu, åpning rett på **Problemer**, snarveier til Problemer og Incidenter (langt trykk på ikonet, på Android og på datamaskiner). Ingenting går via en appbutikk.
+HYPHA-grensesnittet installeres som en app: et ikon på startskjermen, et eget vindu, åpning rett på **Problemer**, snarveier til Problemer og Incidenter (langt trykk på ikonet, på Android og på datamaskiner).
 
 ### Android
 

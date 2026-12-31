@@ -123,9 +123,9 @@ async def catalog(conn, org_id: int, start, end, only: str | None = None) -> lis
     apm = await apm_stats(conn, org_id, start, end)
     log_errors = {r["service"]: r["n"] for r in await fetch_all(conn, """
         SELECT service, count(*) AS n FROM logs
-         WHERE org_id = %s AND ts > now() - interval '1 hour' AND status = ANY(%s::text[]) AND service = ANY(%s::text[])
+         WHERE org_id = %s AND ts > %s AND status = ANY(%s::text[]) AND service = ANY(%s::text[])
          GROUP BY service
-    """, (org_id, SEVERE, names))}
+    """, (org_id, now - timedelta(hours=1), SEVERE, names))}
     issues = {r["service"]: r["n"] for r in await fetch_all(conn, """
         SELECT service, count(*) AS n FROM error_issues WHERE org_id = %s AND status = 'open'
            AND service = ANY(%s::text[]) GROUP BY service

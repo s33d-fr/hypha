@@ -5,13 +5,19 @@ title: "HYPHA na telefonu: instalirajuća aplikacija i push obavijesti"
 nav: Mobilna aplikacija
 section: Alarmi i djelovanje
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Instalirajte HYPHA kao aplikaciju na Androidu, na iPhoneu (iOS 16.4 ili noviji) ili na računalu, uključite push obavijesti, primite alarm, pročitajte uzrok i potvrdite ga iz obavijesti.
-lead: Aplikacija za dežurstvo bez trgovine aplikacijama. HYPHA se instalira iz preglednika, zvoni na vašem telefonu, otvara problem s objašnjenjem njegova uzroka i potvrđuje se jednim dodirom.
+lead: Aplikacija za dežurstvo, iz trgovina ili izravno iz preglednika. HYPHA se instalira iz preglednika, zvoni na vašem telefonu, otvara problem s objašnjenjem njegova uzroka i potvrđuje se jednim dodirom.
 ---
+## Iz App Storea ili Google Playa
+
+Aplikacija HYPHA dostupna je na [App Store](https://apps.apple.com/app/id6844237104) (iPhone) i [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Prikazuje probleme, njihov uzrok i hostove, potvrđuje upozorenje i prima obavijesti šifrirane samo za vaš telefon. Od verzije 1.1 kartica **Istraži** otvara ostale stranice vaše HYPHA-e: metrike, dnevnike, monitore, incidente, nadzorne ploče i postavke.
+
+Pri prvom pokretanju zadržite hypha.s33d.fr ili dodirnite **Drugi poslužitelj** i upišite adresu vlastitog poslužitelja, a zatim se prijavite. Ostatak ove stranice opisuje instalaciju iz preglednika.
+
 ## Instalacija HYPHA
 
-Sučelje HYPHA instalira se kao aplikacija: ikona na početnom zaslonu, vlastiti prozor, otvaranje izravno na **Problemi**, prečaci do Problema i Incidenata (dugi pritisak na ikonu, na Androidu i na računalima). Ništa ne ide preko trgovine aplikacijama.
+Sučelje HYPHA instalira se kao aplikacija: ikona na početnom zaslonu, vlastiti prozor, otvaranje izravno na **Problemi**, prečaci do Problema i Incidenata (dugi pritisak na ikonu, na Androidu i na računalima).
 
 ### Android
 

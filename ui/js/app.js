@@ -5,10 +5,11 @@ import { get, post, isAbort } from './api.js';
 import { parseHash, matchRoute, navigate, setParams, href } from './router.js';
 import { PRESETS, rangeFromParams, rangeParams } from './time.js';
 import { fmtDateTime, toLocalInput, fromLocalInput } from './format.js';
-import { dropdown, menuItem, errorState, loading, toast } from './components/ui.js';
+import { dropdown, menuItem, errorState, loading, toast, showActive } from './components/ui.js';
 import { destroyAllCharts } from './components/chart.js';
 import { problemBadge, startProblemCounter } from './components/problem-count.js';
 import { unsubscribeDevice } from './pwa.js';
+import { EMBED, embedHidden } from './embed.js';
 
 const page = (loader) => loader;
 
@@ -147,10 +148,35 @@ export function startApp(root, me, hooks) {
   const sidebar = h('aside', { class: 'sidebar' });
   const topbar = h('header', { class: 'topbar' });
   const content = h('main', { class: 'content', id: 'page', tabindex: '-1' });
-  app.appendChild(sidebar);
-  app.appendChild(h('div', { class: 'main' }, topbar, content));
+  const subnav = h('nav', { class: 'subnav', 'aria-label': t('nav.aria') });
+  if (!EMBED) app.appendChild(sidebar);
+  app.appendChild(h('div', { class: 'main' }, topbar, EMBED ? subnav : null, content));
   mount(root, app);
   root.classList.remove('boot');
+
+  // Sous-pages d'une section : dans la barre latérale du site, en pastilles dans l'application.
+  function subLinks(item, match) {
+    const cur = parseHash();
+    const active = !!match && match.route.nav === item.key;
+    return (item.sub || []).filter(([key]) => !((key === 'settings.billing' && me.mode !== 'saas') || (key === 'settings.oncall' && !oncallShown(me))))
+      .map(([key, p, extra]) => {
+        let on;
+        if (key === 'logs.live') on = active && cur.params.get('live') === '1';
+        else if (key === 'logs.search') on = active && cur.params.get('live') !== '1';
+        else on = active && match.route.sub === key;
+        return h('a', { class: on ? 'active' : null, href: href(p, extra || null) }, t('nav.' + key));
+      });
+  }
+
+  // Les réglages portent déjà leurs onglets dans la page.
+  function renderSubnav(match) {
+    clear(subnav);
+    const item = match ? NAV.find((n) => n.key === match.route.nav) : null;
+    const links = item && item.key !== 'settings' ? subLinks(item, match) : [];
+    subnav.hidden = links.length < 2;
+    links.forEach((a) => subnav.appendChild(a));
+    showActive(subnav);
+  }
 
   function renderSidebar(match) {
     clear(sidebar);
@@ -158,24 +184,12 @@ export function startApp(root, me, hooks) {
       h('span', { class: 'brand-mark' }, h('img', { src: 'assets/img/hypha.svg', alt: '' })),
       h('span', { class: 'brand-name' }, h('small', 'S33D'), 'HYPHA')));
     const nav = h('nav', { class: 'nav', 'aria-label': t('nav.aria') });
-    const cur = parseHash();
     for (const item of NAV) {
       if (item.key === 'oncall' && !oncallShown(me)) continue;
       const active = match && match.route.nav === item.key;
       nav.appendChild(h('a', { class: ['nav-item', active ? 'active' : null], href: href(item.path), title: t('nav.' + item.key) },
         icon(item.icon, 16), h('span', { class: 'nav-label' }, t('nav.' + item.key)), item.key === 'problems' ? problemBadge() : null));
-      if (item.sub) {
-        const sub = h('div', { class: ['nav-sub', active ? 'open' : null] });
-        for (const [key, p, extra] of item.sub) {
-          if ((key === 'settings.billing' && me.mode !== 'saas') || (key === 'settings.oncall' && !oncallShown(me))) continue;
-          let on;
-          if (key === 'logs.live') on = active && cur.params.get('live') === '1';
-          else if (key === 'logs.search') on = active && cur.params.get('live') !== '1';
-          else on = active && match.route.sub === key;
-          sub.appendChild(h('a', { class: on ? 'active' : null, href: href(p, extra || null) }, t('nav.' + key)));
-        }
-        if (active) nav.appendChild(sub);
-      }
+      if (item.sub && active) nav.appendChild(h('div', { class: 'nav-sub open' }, subLinks(item, match)));
     }
     sidebar.appendChild(nav);
     const collapsed = app.classList.contains('nav-collapsed');
@@ -300,6 +314,13 @@ export function startApp(root, me, hooks) {
     clear(topbar);
     clear(toolsEl);
     const usesTime = !match || match.route.time !== false;
+    if (EMBED) {
+      if (usesTime) topbar.appendChild(timePicker(range, true));
+      topbar.appendChild(h('span', { class: 'spacer' }));
+      topbar.appendChild(refreshSelect());
+      topbar.appendChild(h('button', { class: 'btn icon', type: 'button', title: t('action.refresh'), 'aria-label': t('action.refresh'), onclick: () => route({ keepScroll: true }) }, icon('refresh', 16)));
+      return;
+    }
     topbar.appendChild(crumbsEl);
     toolsEl.appendChild(timePicker(range, usesTime));
     toolsEl.appendChild(h('button', { class: 'btn icon', type: 'button', title: t('action.refresh'), onclick: () => route({ keepScroll: true }) }, icon('refresh', 14)));
@@ -332,12 +353,13 @@ export function startApp(root, me, hooks) {
   async function route(opts = {}) {
     const loc = parseHash();
     if (loc.segs.length === 0) { navigate('/overview', null, { replace: true }); return; }
-    const match = matchRoute(ROUTES, loc.segs);
+    let match = matchRoute(ROUTES, loc.segs);
+    if (match && embedHidden(match.route.view)) match = null;
     const scrollTop = opts.keepScroll ? content.scrollTop : 0;
     cleanupPage();
     const my = ++seq;
     const range = rangeFromParams(loc.params);
-    renderSidebar(match);
+    if (EMBED) renderSubnav(match); else renderSidebar(match);
     renderTopbar(match, range);
     clear(content);
     if (!match) {
@@ -390,7 +412,7 @@ export function startApp(root, me, hooks) {
   let alertsAt = 0;
   let alerts = [];
   function planBanner(container, match) {
-    if (me.mode !== 'saas' || !me.plan || me.plan === 'interne') return;
+    if (EMBED || me.mode !== 'saas' || !me.plan || me.plan === 'interne') return;
     if (match && match.route.view === 'billing') return;
     const slot = h('div', { class: 'col gap-2 mb-3' });
     container.appendChild(slot);

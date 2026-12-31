@@ -116,17 +116,17 @@ async def preview_filter(q: str = "", p: Principal = Depends(viewer)):
         frag, qparams = logs_ql.compile_query(q)
     except QueryError as e:
         raise bad_request(str(e), "invalid_query")
-    window = "ts > now() - interval '1 hour'"
+    window, since = "ts > %s", ms_to_dt(now_ms() - 3_600_000)
     async with rt().db.reader() as conn:
         match = await fetch_one(conn, f"""
             SELECT count(*) AS n, count(*) FILTER (WHERE status = ANY(%s::text[])) AS severe
               FROM logs WHERE org_id = %s AND {window} AND {frag}
-        """, [sorted(SEVERE), p.org_id] + qparams)
-        total = await fetch_one(conn, f"SELECT count(*) AS n FROM logs WHERE org_id = %s AND {window}", (p.org_id,))
+        """, [sorted(SEVERE), p.org_id, since] + qparams)
+        total = await fetch_one(conn, f"SELECT count(*) AS n FROM logs WHERE org_id = %s AND {window}", (p.org_id, since))
         sample = await fetch_all(conn, f"""
             SELECT {LOG_FIELDS} FROM logs WHERE org_id = %s AND {window} AND {frag}
              ORDER BY ts DESC, id DESC LIMIT 5
-        """, [p.org_id] + qparams)
+        """, [p.org_id, since] + qparams)
     per_hour, all_lines = match["n"], total["n"]
     # `errors` : lignes error et plus graves de l'aperçu, qu'un « sample » ne jette jamais.
     return ok({"per_hour": per_hour, "share": per_hour / all_lines if all_lines else 0.0, "sample": sample,

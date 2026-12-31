@@ -125,10 +125,13 @@ def test_no_estimate_when_logs_are_missing_or_partial():
 
 def test_change_compares_whole_days_only():
     rows = [row(day(n), "rum", "3", v) for n, v in [(0, 99)] + [(n, 20) for n in range(1, 8)] + [(n, 10) for n in range(8, 15)]]
-    # 15e jour absent : la mesure commence le premier jour de la période comparée, qui peut être entamé.
-    get = lambda r: next(s for s in R.assemble(APPS, R.site_map(APPS, []), r, day(6), LAST, "day") if s["name"] == "Shop")["measured"]  # noqa: E731
+    get = lambda r, s=None: next(x for x in R.assemble(APPS, R.site_map(APPS, []), r, day(6), LAST, "day", s)  # noqa: E731
+                                 if x["name"] == "Shop")["measured"]
+    # Mesure commencée le premier jour de la période comparée, qui peut être entamé : pas d'évolution.
     assert get(rows)["change"] is None
-    assert get(rows + [row(day(15), "rum", "3", 10)])["change"] == 1.0
+    assert get(rows, {"rum": day(14), "http": None})["change"] is None
+    # La route ne charge jamais de ligne avant ce premier jour : la date de début vient de toute la table.
+    assert get(rows, {"rum": day(40), "http": None})["change"] == 1.0
 
 
 def test_link_tag():
@@ -201,3 +204,44 @@ def test_visitor_merge_conflict_does_not_lose_the_rum_batch(monkeypatch):
     monkeypatch.setattr(extras, "state_of", lambda r: None)
     monkeypatch.setattr(extras, "_isolated", done)
     asyncio.run(S._write_safely(Conn(), None, 1, S.Batch(), deadlock))
+
+
+def test_rollup_purges_first_and_an_org_error_does_not_stop_the_others(monkeypatch):
+    """Une erreur de calcul sur un espace ne bloque ni la purge des empreintes ni les autres espaces, et se voit."""
+    import asyncio
+    import contextlib
+
+    sql, computed = [], []
+
+    class Conn:
+        async def execute(self, q, p=None):
+            sql.append(q)
+
+    class Db:
+        @contextlib.asynccontextmanager
+        async def writer(self):
+            yield Conn()
+
+    async def orgs(conn, q, p=None):
+        return [{"org_id": 1}, {"org_id": 2}]
+
+    async def oldest(conn, q, p=None):
+        return None
+
+    async def settings(conn, org):
+        return {"tz": "Europe/Paris"}
+
+    async def compute(conn, org, day, cfg):
+        if org == 1:
+            raise ValueError("délai SQL")
+        computed.append((org, day))
+
+    monkeypatch.setattr(A, "fetch_all", orgs)
+    monkeypatch.setattr(A, "fetch_one", oldest)
+    monkeypatch.setattr(A, "load_settings", settings)
+    monkeypatch.setattr(A, "compute_day", compute)
+    r = A.Rollup(Db())
+    with pytest.raises(RuntimeError, match="1 espace"):
+        asyncio.run(r.tick())
+    assert any("audience_hits" in q and "DELETE" in q for q in sql)
+    assert {o for o, _ in computed} == {2} and r.whole == {2}

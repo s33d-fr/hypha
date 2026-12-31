@@ -59,14 +59,19 @@ def site_map(apps: list[dict], seen: list[dict]) -> dict[str, int]:
     return out
 
 
-def assemble(apps: list[dict], hosts: dict[str, int], rows: list[dict], first: date, last: date, bucket: str) -> list[dict]:
+def assemble(apps: list[dict], hosts: dict[str, int], rows: list[dict], first: date, last: date, bucket: str,
+             since: dict[str, date | None] | None = None) -> list[dict]:
     """Sites de la page. `rows` couvre deux fois la période, pour l'évolution sur des jours entiers : les N jours
-    finis hier contre les N jours d'avant. Pas d'évolution quand la mesure n'existait pas au début des N jours d'avant."""
+    finis hier contre les N jours d'avant. Pas d'évolution quand la mesure n'existait pas au début des N jours d'avant.
+    `since` : premier jour de chaque mesure dans toute la table. Les lignes chargées commencent au premier des N jours
+    d'avant : leur plus petit jour ne dit jamais si la mesure existait déjà avant lui."""
     n = (last - first).days + 1
     bs = {b: i for i, b in enumerate(buckets(first, last, bucket))}
     cur = (last - timedelta(days=n), last - timedelta(days=1))
     prev = (cur[0] - timedelta(days=n), cur[0] - timedelta(days=1))
-    since = {k: min((r["day"] for r in rows if r["kind"] == k), default=None) for k in ("rum", "http")}
+    if since is None:
+        since = {k: min((r["day"] for r in rows if r["kind"] == k), default=None) for k in ("rum", "http")}
+    since = {k: since.get(k) for k in ("rum", "http")}
     sites: dict[str, dict] = {}
 
     def site(key: str, name: str) -> dict:
@@ -138,7 +143,7 @@ async def _load(conn, org: int, days: int, bucket: str) -> dict:
                                  "WHERE org_id = %s AND day >= %s AND day <= %s", (org, last - timedelta(days=2 * days), last))
     since = {r["kind"]: r["day"] for r in await fetch_all(
         conn, "SELECT kind, min(day) AS day FROM audience_daily WHERE org_id = %s GROUP BY kind", (org,))}
-    sites = assemble(apps, site_map(apps, seen), rows, first, last, bucket)
+    sites = assemble(apps, site_map(apps, seen), rows, first, last, bucket, since)
     iso = lambda d: d.isoformat() if d else None  # noqa: E731
     return {"tz": cfg["tz"], "days": days, "bucket": bucket, "from": iso(first), "to": iso(last),
             "buckets": [iso(b) for b in buckets(first, last, bucket)], "measured_since": iso(since.get("rum")),

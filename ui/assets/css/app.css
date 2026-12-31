@@ -820,3 +820,66 @@ h1, h2, .page-title, .drawer-head h2, .login-card h2 { font-family: var(--titre)
 :root[lang="ja"] h1, :root[lang="ja"] h2, :root[lang="ja"] .page-title { word-break: auto-phrase; }
 :root[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 :root[lang="ja"] body { line-break: strict; overflow-wrap: break-word; }
+
+/* ── Dans l'application iOS ou Android (embed.js) ───────────────────────── */
+/* La page seule : l'application porte le titre, la navigation et le retour ; ici la période, l'actualisation et
+   les sous-pages. Cibles au doigt, champs à 16 px (sous cette taille, iOS agrandit la page à la saisie). */
+.appli { --topbar-h: 52px; --row-h: 40px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+.appli body { overscroll-behavior: none; }
+.appli .sans-appli, .appli .kbd { display: none !important; }
+.appli .topbar { padding: 0 var(--sp-3); }
+.appli .btn { min-height: 38px; }
+.appli .btn.sm, .appli .pill-group button { min-height: 34px; }
+.appli .btn.icon { min-width: 38px; }
+.appli .btn.sm.icon { min-width: 34px; }
+.appli .tiles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.appli .menu-item { min-height: 42px; }
+.appli .input, .appli input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .appli select, .appli textarea { font-size: 16px; }
+.appli .input:not(textarea), .appli select.input { min-height: 38px; }
+/* Listes : même hauteur que les autres champs sur iPhone, qui garde sinon son propre dessin. */
+.appli select:not([multiple]) {
+  -webkit-appearance: none; appearance: none; padding-inline-end: 28px; background-repeat: no-repeat; background-size: 5px 5px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 14px center, right 9px center;
+}
+[dir="rtl"].appli select:not([multiple]) { background-position: left 9px center, left 14px center; }
+.appli .topbar .timepicker .btn > span, .appli .topbar .timepicker .btn > svg:last-child { display: block; }
+.appli .topbar > .timepicker { flex: 0 1 auto; min-width: 0; }
+.appli .subnav { flex: 0 0 auto; display: flex; gap: 8px; padding: 8px var(--sp-3); overflow-x: auto; scrollbar-width: none; background: var(--surface); border-bottom: 1px solid var(--border); }
+.appli .subnav::-webkit-scrollbar { display: none; }
+.appli .subnav a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--border-strong); color: var(--text-2); font-size: var(--fs); }
+.appli .subnav a.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); font-weight: 600; }
+.appli .querybar .input, .appli .querybar input { font-family: var(--font); }
+@supports not (-webkit-touch-callout: none) {
+  .appli .input, .appli input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .appli select, .appli textarea { font-size: 14px; }
+}
+.appli .repli > summary { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 var(--sp-3); cursor: pointer; font-weight: 600; list-style: none; }
+.appli .repli > summary::-webkit-details-marker { display: none; }
+.appli .repli > .panel { border: 0; border-top: 1px solid var(--border); border-radius: 0; position: static; }
+.appli .facet-row { min-height: 34px; }
+.appli .tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.appli .tabs::-webkit-scrollbar { display: none; }
+.appli .toasts { max-width: calc(100vw - 24px); }
+@media (max-width: 760px) {
+  .appli .panel-head { flex-wrap: wrap; }
+  .appli .log-head { display: none; }
+  .appli .log-row { grid-template-columns: 3px auto auto minmax(0, 1fr) !important; gap: 2px 10px; padding: 7px 10px 7px 0; align-items: baseline; }
+  .appli .log-row > .sbar { grid-row: 1 / span 2; }
+  .appli .log-row .c-host { display: none; }
+  .appli .log-row .c-svc { display: block; }
+  .appli .log-row .msg { grid-row: 2; grid-column: 2 / -1; white-space: normal; word-break: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .appli .mq { grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1.4fr); }
+  .appli .mq > * { grid-column: 2 / -1; }
+  .appli .mq > .qid { grid-column: 1; }
+  .appli .mq > .qid + * { grid-column: 2; }
+  .appli .mq > .qid + * + * { grid-column: 3; }
+  .appli .mq > .qid + input { grid-column: 2 / -1 !important; }
+  .appli .wf-row, .appli .wf-head { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); }
+  .appli .drawer, .appli .modal { max-width: 100vw; }
+  .appli .modal-foot { flex-wrap: wrap; }
+}
+@media (max-width: 900px) { .appli .edition-tableau { display: none !important; } }
+.appli .mq .ac, .appli .mq .ac .input { width: 100%; min-width: 0; }
+
+/* Page encore vide (données en route) : l'attente se voit, sur le site comme dans l'application. */
+.view:empty::before { content: ""; display: block; width: 24px; height: 24px; margin: 48px auto; border-radius: 50%; border: 2px solid var(--border-strong); border-top-color: var(--accent); animation: spin .8s linear infinite; }

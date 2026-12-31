@@ -5,13 +5,19 @@ title: "HYPHA w telefonie: aplikacja instalowana i powiadomienia push"
 nav: Aplikacja mobilna
 section: Alerty i działania
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Zainstaluj HYPHA jako aplikację na Androidzie, na iPhonie (iOS 16.4 lub nowszy) albo na komputerze, włącz powiadomienia push, odbierz alert, przeczytaj przyczynę i potwierdź z poziomu powiadomienia.
-lead: Aplikacja dyżurna bez sklepu z aplikacjami. HYPHA instaluje się z przeglądarki, dzwoni na telefonie, otwiera problem z wyjaśnieniem jego przyczyny i jest potwierdzana jednym dotknięciem.
+lead: Aplikacja dyżurna, ze sklepów albo prosto z przeglądarki. HYPHA instaluje się z przeglądarki, dzwoni na telefonie, otwiera problem z wyjaśnieniem jego przyczyny i jest potwierdzana jednym dotknięciem.
 ---
+## Z App Store lub Google Play
+
+Aplikacja HYPHA jest w [App Store](https://apps.apple.com/app/id6844237104) (iPhone) i w [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Pokazuje problemy, ich przyczynę i hosty, potwierdza alert i odbiera powiadomienia szyfrowane tylko dla Twojego telefonu. Od wersji 1.1 karta **Eksploruj** otwiera pozostałe strony Twojej HYPHA: metryki, logi, monitory, incydenty, pulpity i ustawienia.
+
+Przy pierwszym uruchomieniu zostaw hypha.s33d.fr albo dotknij **Inny serwer**, aby wpisać adres własnego serwera, a potem się zaloguj. Dalsza część tej strony opisuje instalację z przeglądarki.
+
 ## Zainstaluj HYPHA
 
-Interfejs HYPHA instaluje się jako aplikacja: ikona na ekranie głównym, własne okno, otwieranie wprost na **Problemach**, skróty do Problemów i Incydentów (długie przytrzymanie ikony, na Androidzie i na komputerach). Nic nie przechodzi przez sklep z aplikacjami.
+Interfejs HYPHA instaluje się jako aplikacja: ikona na ekranie głównym, własne okno, otwieranie wprost na **Problemach**, skróty do Problemów i Incydentów (długie przytrzymanie ikony, na Androidzie i na komputerach).
 
 ### Android
 

@@ -7,7 +7,7 @@ from fastapi import APIRouter, Body, Depends, Query, Request
 
 from .. import audit, retention
 from ..auth.principal import Principal, admin, member, viewer
-from ..db import fetch_all, fetch_one
+from ..db import fetch_all, fetch_one, fetch_recent
 from ..errors import QueryError, bad_request, forbidden, not_found
 from ..ingest import extras
 from ..ingest import sensitive as S
@@ -17,7 +17,7 @@ from ..query.patterns import group_patterns
 from ..runtime import rt
 from ..util import jdump, ms_to_dt
 from .common import done, ok, time_range
-from .logs import LOG_FIELDS, compile_or_400
+from .logs import LOG_FIELDS, cherche_texte, compile_or_400
 
 router = APIRouter()
 
@@ -37,11 +37,11 @@ async def log_patterns(q: str = "", from_: int | None = Query(None, alias="from"
     start, end, rel = await retention.window(p.org_id, "logs", *time_range(from_, to))
     frag, qparams = compile_or_400(q)
     async with rt().db.reader() as conn:
-        rows = await fetch_all(conn, f"""
+        rows = await fetch_recent(conn, f"""
             SELECT message, status, service, ts FROM {rel}
              WHERE org_id = %s AND ts >= %s AND ts < %s AND {frag}
              ORDER BY ts DESC LIMIT %s
-        """, [p.org_id, ms_to_dt(start), ms_to_dt(end)] + qparams + [PATTERN_SAMPLE])
+        """, [p.org_id, ms_to_dt(start), ms_to_dt(end)] + qparams + [PATTERN_SAMPLE], cherche_texte(frag))
     return ok(group_patterns(rows, limit))
 
 

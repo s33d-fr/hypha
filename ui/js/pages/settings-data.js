@@ -8,6 +8,7 @@ import { dataTable } from '../components/table.js';
 import { timeChart } from '../components/chart.js';
 import { load, tile } from './kit.js';
 import { isDevice } from './device.js';
+import { EMBED } from '../embed.js';
 
 // ── Équipements ───────────────────────────────────────────────────────────
 // La conf SNMP reste dans l'agent : le générateur ne demande aucun secret et ne transmet rien.
@@ -122,7 +123,7 @@ export async function renderUsage(root, ctx) {
   root.appendChild(h('div', { class: 'querybar' }, h('span', { class: 'muted small grow' }, t('usage.intro')),
     pills([{ key: '7', label: t('time.preset.7d') }, { key: '30', label: t('time.preset.30d') }, { key: '90', label: t('usage.90d') }], span, (k) => ctx.setParams({ days: k === '30' ? null : k }))));
   // Formule (§ 52) : limites, consommation facturable et estimation sur la page dédiée.
-  if (ctx.me && ctx.me.mode === 'saas' && ctx.me.plan && ctx.me.plan !== 'interne') {
+  if (!EMBED && ctx.me && ctx.me.mode === 'saas' && ctx.me.plan && ctx.me.plan !== 'interne') {
     root.appendChild(h('div', { class: 'callout mb-3' }, icon('info', 16),
       h('span', t('usage.to_billing'), ' ', h('a', { href: ctx.href('/settings/billing') }, t('nav.settings.billing')))));
   }

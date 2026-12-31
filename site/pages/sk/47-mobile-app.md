@@ -5,13 +5,19 @@ title: "HYPHA v telefóne: inštalovateľná aplikácia a push oznámenia"
 nav: Mobilná aplikácia
 section: Výstrahy a akcie
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: "Nainštalujte si HYPHA ako aplikáciu na Androide, iPhone (iOS 16.4 alebo novší) alebo počítači, povoľte push oznámenia, prijmite výstrahu, prečítajte si príčinu a potvrďte priamo z oznámenia."
-lead: Pohotovostná aplikácia bez obchodu s aplikáciami. HYPHA sa inštaluje z prehliadača, zvoní v telefóne, otvorí problém s vysvetlením jeho príčiny a potvrdí sa jedným klepnutím.
+lead: Pohotovostná aplikácia, z obchodov alebo priamo z prehliadača. HYPHA sa inštaluje z prehliadača, zvoní v telefóne, otvorí problém s vysvetlením jeho príčiny a potvrdí sa jedným klepnutím.
 ---
+## Z App Store alebo Google Play
+
+Aplikácia HYPHA je v [App Store](https://apps.apple.com/app/id6844237104) (iPhone) a na [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Ukazuje problémy, ich príčinu a hostiteľov, potvrdzuje upozornenie a prijíma oznámenia šifrované len pre váš telefón. Od verzie 1.1 karta **Preskúmať** otvára ostatné stránky vašej HYPHA: metriky, záznamy, monitory, incidenty, prístrojové panely a nastavenia.
+
+Pri prvom spustení ponechajte hypha.s33d.fr, alebo ťuknite na **Iný server** a zadajte adresu vlastného servera, a prihláste sa. Zvyšok tejto stránky opisuje inštaláciu z prehliadača.
+
 ## Inštalácia HYPHA
 
-Rozhranie HYPHA sa inštaluje ako aplikácia: ikona na domovskej obrazovke, vlastné okno, otvorenie rovno na **Problémy**, odkazy na Problémy a Incidenty (dlhé stlačenie ikony, na Androide a na počítačoch). Nič neprechádza obchodom s aplikáciami.
+Rozhranie HYPHA sa inštaluje ako aplikácia: ikona na domovskej obrazovke, vlastné okno, otvorenie rovno na **Problémy**, odkazy na Problémy a Incidenty (dlhé stlačenie ikony, na Androide a na počítačoch).
 
 ### Android
 

@@ -1,10 +1,10 @@
 // Package sender envoie les corps JSON au serveur (contrat § 3) : gzip, en-tête
 // X-Hypha-Api-Key, objet "agent" ajouté à chaque corps, reprise sur 429/5xx/réseau avec
-// recul exponentiel (1 s → 5 min) et tampon disque, abandon journalisé sur 400/401/403/413.
+// recul exponentiel (1 s → 1 min) et tampon disque, abandon journalisé sur 400/401/403/413.
 //
-// Les collecteurs ne sont jamais bloqués par le réseau : Post compresse puis confie le
-// corps à une file ; un ouvrier l'envoie, ou le range sur disque si le serveur ne répond
-// pas. Un second ouvrier vide le tampon disque quand le serveur revient.
+// Les collecteurs ne sont jamais bloqués par le réseau : Post confie le corps à une file ; un
+// ouvrier regroupe les corps d'un intervalle et les envoie (batch.go), ou les range sur disque si
+// le serveur ne répond pas. Un second ouvrier vide le tampon disque quand le serveur revient.
 package sender
 
 import (
@@ -56,9 +56,11 @@ func RouteActionResult(id int64) string {
 	return fmt.Sprintf("/api/v1/agent/actions/%d/result", id)
 }
 
+// maxBackoff reste sous le délai de « Hôte sans nouvelles » (300 s) : après une panne courte du
+// serveur, l'agent revient avant que le moniteur le déclare muet.
 const (
 	minBackoff     = time.Second
-	maxBackoff     = 5 * time.Minute
+	maxBackoff     = time.Minute
 	requestTimeout = 30 * time.Second
 	queueSize      = 64
 )
@@ -85,7 +87,11 @@ type Sender struct {
 	buf     *Buffer
 	limiter *agentlog.Limiter
 
-	queue    chan *payload
+	queue     chan *payload
+	queuedRaw atomic.Int64 // octets non compressés dans la file
+	beat      chan struct{}
+	batchOff  atomic.Int64 // envoi groupé coupé jusqu'à cet instant (UnixNano)
+
 	closeMu  sync.RWMutex
 	closed   bool
 	workerWG sync.WaitGroup
@@ -126,15 +132,35 @@ func (s *Sender) setIdentity(h http.Header) {
 	}
 }
 
+// payload est un corps en route : raw pour un corps qui peut entrer dans un lot, gz pour les autres.
 type payload struct {
 	route     string
+	raw       []byte
 	gz        []byte
+	urgent    bool
 	onDurable func()
+}
+
+func (p *payload) compressed() ([]byte, error) {
+	if p.gz == nil {
+		gz, err := compress(p.raw)
+		if err != nil {
+			return nil, err
+		}
+		p.gz = gz
+	}
+	return p.gz, nil
+}
+
+func (p *payload) done() {
+	if p.onDurable != nil {
+		p.onDurable()
+	}
 }
 
 // New crée l'expéditeur ; en --dry-run, ni réseau ni tampon disque.
 func New(o Options) (*Sender, error) {
-	s := &Sender{o: o, limiter: agentlog.NewLimiter(time.Minute), queue: make(chan *payload, queueSize)}
+	s := &Sender{o: o, limiter: agentlog.NewLimiter(time.Minute), queue: make(chan *payload, queueSize), beat: make(chan struct{}, 1)}
 	s.lastErr.Store(i18n.Msg{})
 	if o.DryRun {
 		return s, nil
@@ -270,6 +296,15 @@ func (s *Sender) Close() {
 // Un objet agent déjà posé dans fields est gardé : un équipement SNMP envoie sous sa propre
 // identité (§ 14).
 func (s *Sender) Post(route string, fields map[string]any, onDurable func()) {
+	s.enqueue(route, fields, onDurable, false)
+}
+
+// PostNow envoie sans attendre la fin de l'intervalle (effet d'un geste que quelqu'un regarde).
+func (s *Sender) PostNow(route string, fields map[string]any) {
+	s.enqueue(route, fields, nil, true)
+}
+
+func (s *Sender) enqueue(route string, fields map[string]any, onDurable func(), urgent bool) {
 	if _, ok := fields["agent"]; !ok {
 		fields["agent"] = s.o.Agent
 	}
@@ -285,23 +320,27 @@ func (s *Sender) Post(route string, fields map[string]any, onDurable func()) {
 		}
 		return
 	}
-	gz, err := compress(raw)
-	if err != nil {
-		s.o.Logger.Error("compression impossible", "route", route, "err", err)
-		return
+	p := &payload{route: route, raw: raw, onDurable: onDurable, urgent: urgent}
+	if !batchable(route) || len(raw) > batchMaxPart {
+		if _, err := p.compressed(); err != nil {
+			s.o.Logger.Error("compression impossible", "route", route, "err", err)
+			return
+		}
+		p.raw = nil
 	}
-	p := &payload{route: route, gz: gz, onDurable: onDurable}
 
 	s.closeMu.RLock()
 	defer s.closeMu.RUnlock()
-	if s.closed {
+	if s.closed || s.queuedRaw.Load()+int64(len(p.raw)) > queueMaxRaw {
 		s.toBuffer(p)
 		return
 	}
+	s.queuedRaw.Add(int64(len(p.raw)))
 	select {
 	case s.queue <- p:
 	default:
 		// File pleine : le serveur est lent ; le disque prend le relais.
+		s.queuedRaw.Add(-int64(len(p.raw)))
 		s.toBuffer(p)
 	}
 }
@@ -328,50 +367,47 @@ func (s *Sender) print(route string, raw []byte) {
 	fmt.Fprintf(s.o.Out, "### POST %s (%d octets JSON)\n%s\n\n", route, len(raw), pretty.Bytes())
 }
 
-// worker envoie les corps de la file un par un.
-func (s *Sender) worker(ctx context.Context) {
-	for p := range s.queue {
-		if ctx.Err() != nil || s.inBackoff() {
-			s.toBuffer(p)
-			continue
-		}
-		switch s.attempt(ctx, p.route, p.gz) {
-		case outcomeOK, outcomeDrop:
-			if p.onDurable != nil {
-				p.onDurable()
-			}
-		case outcomeRetry:
-			s.toBuffer(p)
-		}
-	}
-}
-
-// drainer vide le tampon disque, du plus ancien au plus récent, quand le recul le permet.
+// drainer vide le tampon disque, du plus ancien au plus récent, quand le recul le permet. Un corps
+// refusé pour débit ou plafond (429) fait attendre le tampon seul : les envois du moment continuent.
 func (s *Sender) drainer(ctx context.Context) {
 	t := time.NewTicker(time.Second)
 	defer t.Stop()
+	var wait time.Duration
+	var next time.Time
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-t.C:
 		}
-		for ctx.Err() == nil && !s.inBackoff() {
+		for ctx.Err() == nil && !s.inBackoff() && !time.Now().Before(next) {
 			name, route, gz, ok := s.buf.Oldest()
 			if !ok {
 				break
 			}
 			res := s.attempt(ctx, route, gz)
+			if res == outcomeQuota {
+				wait = min(max(2*wait, minBackoff), maxBackoff)
+				next = time.Now().Add(wait)
+				break
+			}
 			if res == outcomeRetry {
 				break
 			}
+			wait = 0
 			s.buf.Remove(name)
 		}
 	}
 }
 
 func (s *Sender) toBuffer(p *payload) {
-	evicted, err := s.buf.Put(p.route, p.gz)
+	gz, err := p.compressed()
+	if err != nil {
+		s.dropped.Add(1)
+		s.o.Logger.Error("compression impossible", "route", p.route, "err", err)
+		return
+	}
+	evicted, err := s.buf.Put(p.route, gz)
 	if evicted > 0 {
 		s.dropped.Add(int64(evicted))
 		if s.limiter.Allow("evict") {
@@ -398,37 +434,77 @@ const (
 	outcomeOK outcome = iota
 	outcomeRetry
 	outcomeDrop
+	outcomeQuota // 429 : le serveur répond, ce corps attend
 )
 
 // attempt fait un POST et classe le résultat selon le contrat.
 func (s *Sender) attempt(ctx context.Context, route string, gz []byte) outcome {
-	status, detail, err := s.post(ctx, route, gz)
+	status, body, err := s.roundTrip(ctx, route, gz)
 	switch {
 	case err == nil && status/100 == 2:
-		s.sentBytes.Add(int64(len(gz)))
-		s.lastOK.Store(time.Now().UnixMilli())
-		s.resetBackoff()
+		var v partVerdict
+		_ = json.Unmarshal(body, &v)
+		s.noteServerDropped(route, v.Accepted, v.Dropped)
+		s.accepted(len(gz))
 		return outcomeOK
-	case err != nil || status == http.StatusTooManyRequests || status >= 500:
-		msg := detail
+	case err == nil && status == http.StatusTooManyRequests:
+		msg := refusal(status, body)
+		s.lastErr.Store(i18n.F("%s : %s", route, msg))
+		if s.limiter.Allow("retry") {
+			s.o.Logger.Warn("envoi refusé pour débit ou plafond, gardé sur disque", "route", route, "err", msg)
+		}
+		return outcomeQuota
+	case err != nil || status >= 500:
+		msg := refusal(status, body)
 		if err != nil {
 			msg = err.Error()
 		}
-		s.lastErr.Store(i18n.F("%s : %s", route, msg))
-		d := s.growBackoff()
-		if s.limiter.Allow("retry") {
-			s.o.Logger.Warn("envoi en échec, nouvel essai plus tard", "route", route, "statut", status, "err", msg, "attente", d.Round(time.Second))
-		}
+		s.retryLater(route, status, msg)
 		return outcomeRetry
 	default:
 		// 400, 401, 403, 413 (et tout autre refus) : renvoyer ne servirait à rien.
-		s.dropped.Add(1)
-		s.lastErr.Store(i18n.F("%s : HTTP %d %s", route, status, detail))
-		if s.limiter.Allow(fmt.Sprintf("drop-%d", status)) {
-			s.o.Logger.Error("corps refusé par le serveur, abandonné", "route", route, "statut", status, "détail", detail, "conseil", hint(status))
-		}
+		s.drop(route, status, refusal(status, body))
 		return outcomeDrop
 	}
+}
+
+// accepted : le serveur a pris un envoi de n octets compressés.
+func (s *Sender) accepted(n int) {
+	s.sentBytes.Add(int64(n))
+	s.lastOK.Store(time.Now().UnixMilli())
+	s.resetBackoff()
+}
+
+// retryLater note l'échec et allonge l'attente avant tout nouvel envoi.
+func (s *Sender) retryLater(route string, status int, msg string) {
+	s.lastErr.Store(i18n.F("%s : %s", route, msg))
+	d := s.growBackoff()
+	if s.limiter.Allow("retry") {
+		s.o.Logger.Warn("envoi en échec, nouvel essai plus tard", "route", route, "statut", status, "err", msg, "attente", d.Round(time.Second))
+	}
+}
+
+// drop note un corps refusé pour de bon.
+func (s *Sender) drop(route string, status int, detail string) {
+	s.dropped.Add(1)
+	s.lastErr.Store(i18n.F("%s : HTTP %d %s", route, status, detail))
+	if s.limiter.Allow(fmt.Sprintf("drop-%d", status)) {
+		s.o.Logger.Error("corps refusé par le serveur, abandonné", "route", route, "statut", status, "détail", detail, "conseil", hint(status))
+	}
+}
+
+// noteServerDropped signale les éléments que le serveur a écartés d'un corps accepté.
+func (s *Sender) noteServerDropped(route string, accepted, dropped int) {
+	if dropped == 0 || !s.limiter.Allow("server-dropped") {
+		return
+	}
+	if route == RouteLogs {
+		// Le compte des journaux inclut les lignes retirées par les filtres d'exclusion de
+		// l'espace (contrat § 11) : un écart y est le cas normal, pas une anomalie.
+		s.o.Logger.Info("le serveur a écarté des lignes de journal (filtres d'exclusion compris)", "route", route, "acceptés", accepted, "écartés", dropped)
+		return
+	}
+	s.o.Logger.Warn("le serveur a écarté des éléments (horodatage hors fenêtre ou élément invalide)", "route", route, "acceptés", accepted, "écartés", dropped)
 }
 
 func hint(status int) string {
@@ -448,10 +524,11 @@ func hint(status int) string {
 	return ""
 }
 
-func (s *Sender) post(ctx context.Context, route string, gz []byte) (int, string, error) {
+// roundTrip fait un POST d'un corps compressé et rend le statut et la réponse.
+func (s *Sender) roundTrip(ctx context.Context, route string, gz []byte) (int, []byte, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, s.o.URL+route, bytes.NewReader(gz))
 	if err != nil {
-		return 0, "", err
+		return 0, nil, err
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Content-Encoding", "gzip")
@@ -460,37 +537,11 @@ func (s *Sender) post(ctx context.Context, route string, gz []byte) (int, string
 	s.setIdentity(req.Header)
 	resp, err := s.client.Do(req)
 	if err != nil {
-		return 0, "", err
+		return 0, nil, err
 	}
 	defer resp.Body.Close()
-	body, _ := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
-	var r struct {
-		Error    string `json:"error"`
-		Detail   string `json:"detail"`
-		Accepted int    `json:"accepted"`
-		Dropped  int    `json:"dropped"`
-	}
-	_ = json.Unmarshal(body, &r)
-	if resp.StatusCode/100 == 2 {
-		if r.Dropped > 0 && s.limiter.Allow("server-dropped") {
-			if route == "/api/v1/intake/logs" {
-				// Le compte des journaux inclut les lignes retirées par les filtres d'exclusion de
-				// l'espace (contrat § 11) : un écart y est le cas normal, pas une anomalie.
-				s.o.Logger.Info("le serveur a écarté des lignes de journal (filtres d'exclusion compris)", "route", route, "acceptés", r.Accepted, "écartés", r.Dropped)
-			} else {
-				s.o.Logger.Warn("le serveur a écarté des éléments (horodatage hors fenêtre ou élément invalide)", "route", route, "acceptés", r.Accepted, "écartés", r.Dropped)
-			}
-		}
-		return resp.StatusCode, "", nil
-	}
-	detail := r.Detail
-	if r.Error != "" {
-		detail = r.Error + " : " + r.Detail
-	}
-	if detail == "" {
-		detail = http.StatusText(resp.StatusCode)
-	}
-	return resp.StatusCode, detail, nil
+	body, _ := io.ReadAll(io.LimitReader(resp.Body, 256<<10))
+	return resp.StatusCode, body, nil
 }
 
 // Agent rend l'objet agent des corps.
@@ -561,11 +612,15 @@ func (s *Sender) resetBackoff() {
 	s.mu.Unlock()
 }
 
-// growBackoff double l'attente (1 s, 2 s, 4 s… 5 min) avec un peu d'aléa, pour que
+// growBackoff double l'attente (1 s, 2 s, 4 s… 1 min) avec un peu d'aléa, pour que
 // 50 agents ne reviennent pas tous à la même seconde après une panne du serveur.
+// Les envois partis ensemble échouent ensemble : seul le premier échec allonge l'attente.
 func (s *Sender) growBackoff() time.Duration {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if left := time.Until(s.nextTry); left > 0 {
+		return left
+	}
 	if s.backoff == 0 {
 		s.backoff = minBackoff
 	} else {

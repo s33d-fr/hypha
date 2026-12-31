@@ -5,13 +5,19 @@ title: "O HYPHA no seu telemóvel: aplicação instalável e notificações push
 nav: Aplicação móvel
 section: Alertar e agir
 order: 47
-updated: 2026-11-20
+updated: 2026-12-30
 description: Instalar o HYPHA como aplicação no Android, no iPhone (iOS 16.4 ou posterior) ou num computador, ativar as notificações push, receber um alerta, ler a causa e reconhecer o problema a partir da notificação.
-lead: Uma aplicação de prevenção sem loja de aplicações. O HYPHA instala-se a partir do navegador, toca no seu telemóvel, abre o problema com a explicação da sua causa e reconhece-se com um toque.
+lead: Uma aplicação de prevenção, a partir das lojas ou do navegador. O HYPHA instala-se a partir do navegador, toca no seu telemóvel, abre o problema com a explicação da sua causa e reconhece-se com um toque.
 ---
+## A partir da App Store ou do Google Play
+
+A aplicação HYPHA está na [App Store](https://apps.apple.com/app/id6844237104) (iPhone) e no [Google Play](https://play.google.com/store/apps/details?id=fr.s33d.hypha) (Android). Mostra os problemas, a sua causa e os anfitriões, reconhece um alerta e recebe notificações cifradas só para o seu telefone. A partir da versão 1.1, o separador **Explorar** abre as outras páginas do seu HYPHA: métricas, registos, monitores, incidentes, painéis e definições.
+
+No primeiro arranque, mantenha hypha.s33d.fr ou toque em **Outro servidor** para introduzir o endereço do seu próprio servidor e inicie sessão. O resto desta página descreve a instalação a partir do navegador.
+
 ## Instalar o HYPHA
 
-A interface do HYPHA instala-se como aplicação: um ícone no ecrã principal, a sua própria janela, a abrir diretamente em **Problemas**, atalhos para Problemas e Incidentes (pressão longa no ícone, no Android e nos computadores). Nada passa por uma loja de aplicações.
+A interface do HYPHA instala-se como aplicação: um ícone no ecrã principal, a sua própria janela, a abrir diretamente em **Problemas**, atalhos para Problemas e Incidentes (pressão longa no ícone, no Android e nos computadores).
 
 ### Android
 
