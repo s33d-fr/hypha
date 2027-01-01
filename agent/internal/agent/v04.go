@@ -127,7 +127,7 @@ func (a *Agent) setupV04() error {
 		a.snmp = snmp.New(cfg.SNMP, snmp.Options{
 			AgentID: a.agentID, AgentVersion: a.opt.Version, Hostname: a.hostname, Tags: cfg.Tags,
 			Store: a.store, Log: a.log,
-			Post:      func(route string, fields map[string]any) { a.sender.Post(route, fields, nil) },
+			Post:      a.post,
 			SetStatus: func(s string) { a.status.Set("snmp", s) },
 		})
 		a.status.Set("snmp", "ok")
@@ -300,6 +300,7 @@ func (a *Agent) reportAction(ctx context.Context, id int64, r actions.Result) {
 // checkServiceNow envoie aussitôt le contrôle de l'unité touchée par une action.
 func (a *Agent) checkServiceNow(ctx context.Context, name string) {
 	if cs := a.checks.CheckService(ctx, name, a.tags); len(cs) > 0 {
+		a.repeats.Note(time.Now(), a.agentID, cs)
 		a.sender.PostNow(sender.RouteChecks, map[string]any{"checks": cs})
 	}
 }

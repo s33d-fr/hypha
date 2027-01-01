@@ -90,6 +90,7 @@ type Agent struct {
 	procs    *procs.Collector
 	docker   *docker.Collector
 	checks   *checks.Runner
+	repeats  *checks.Repeats
 	statsd   *statsd.Server
 	integr   *integrations.Runner
 	agentID  string
@@ -137,6 +138,7 @@ func New(cfg *config.Config, opt Options) (*Agent, error) {
 		status:  status.New(),
 		limiter: agentlog.NewLimiter(time.Minute),
 		started: time.Now(),
+		repeats: checks.NewRepeats(),
 	}
 	if err := a.store.Ensure(); err != nil {
 		return nil, i18n.Errorf("répertoire d'état %s : %w", a.store.Dir, err)
@@ -190,7 +192,7 @@ func New(cfg *config.Config, opt Options) (*Agent, error) {
 	a.updates = &updates.Checker{}
 	a.integr = integrations.New(cfg.Integrations, integrations.Deps{
 		Log: a.log, SetStatus: a.status.Set, Updates: a.updates,
-		Post:    func(route string, fields map[string]any) { a.sender.Post(route, fields, nil) },
+		Post:    a.post,
 		AgentID: a.agentID, AgentVersion: a.opt.Version, Tags: a.cfg.Tags, Store: a.store,
 		SecurityChannel: runtime.GOOS == "windows" && cfg.Logs.Enabled &&
 			config.SecurityChannelRead(cfg.Logs.WindowsEventlog, cfg.Integrations),
@@ -491,7 +493,7 @@ func (a *Agent) metricsCycle(ctx context.Context, now time.Time) {
 		a.status.Set("checks", "ok")
 		a.status.Clear("checks")
 	}
-	a.sender.Post(sender.RouteChecks, map[string]any{"checks": append(cs, extraChecks...)}, nil)
+	a.post(sender.RouteChecks, map[string]any{"checks": append(cs, extraChecks...)})
 	events = append(events, ce...)
 	if len(events) > 0 {
 		a.sender.Post(sender.RouteEvents, map[string]any{"events": events}, nil)
@@ -506,13 +508,29 @@ func (a *Agent) integrationsCycle(ctx context.Context, now time.Time) {
 		a.postSeries(series)
 	}
 	if len(checks) > 0 {
-		a.sender.Post(sender.RouteChecks, map[string]any{"checks": checks}, nil)
+		a.post(sender.RouteChecks, map[string]any{"checks": checks})
 	}
 	// Les intégrations actives entrent dans les capacités : l'inventaire part de nouveau
 	// après le premier cycle, sans attendre 5 minutes.
 	if !a.opt.Once && a.integrFirst.CompareAndSwap(false, true) {
 		a.hostCycle(ctx, now)
 	}
+}
+
+// post met un corps en file. Les contrôles passent tous par ici, ceux des équipements SNMP et des
+// connecteurs compris : un OK inchangé attend son tour (checks.Repeats), et un corps vide ne part pas.
+func (a *Agent) post(route string, fields map[string]any) {
+	if cs, ok := fields["checks"].([]model.Check); ok && route == sender.RouteChecks {
+		owner := a.agentID
+		if info, ok := fields["agent"].(model.AgentInfo); ok {
+			owner = info.ID
+		}
+		if cs = a.repeats.Filter(time.Now(), owner, cs); len(cs) == 0 {
+			return
+		}
+		fields["checks"] = cs
+	}
+	a.sender.Post(route, fields, nil)
 }
 
 // postSeries découpe un grand nombre de séries (StatsD très bavard) en plusieurs envois.

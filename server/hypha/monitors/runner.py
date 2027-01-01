@@ -350,13 +350,14 @@ async def measure(conn, m: dict, prev: dict[str, ev.PrevState], detail: dict | N
 
     elif mtype == "service_check":
         by = q.get("by", ["host"])
+        window = ev.check_window(q)
         rows = await fetch_all(conn, """
             SELECT DISTINCT ON (c.host_id, c.tags) h.hostname, c.tags, c.status
               FROM check_runs c LEFT JOIN hosts h ON h.id = c.host_id AND h.org_id = c.org_id
              WHERE c.org_id = %s AND c.check_name = %s AND c.ts > now() - make_interval(secs => %s)
                AND c.tags @> %s::jsonb
              ORDER BY c.host_id, c.tags, c.ts DESC
-        """, (org, q["check"], q.get("window_s", 300), jdump(q.get("tags") or {})))
+        """, (org, q["check"], window, jdump(q.get("tags") or {})))
         statuses: dict[str, list[int]] = {}
         for r in rows:
             tags = r["tags"] or {}
@@ -369,7 +370,7 @@ async def measure(conn, m: dict, prev: dict[str, ev.PrevState], detail: dict | N
             alive = {r["hostname"] for r in await fetch_all(conn, """
                 SELECT hostname FROM hosts
                  WHERE org_id = %s AND last_seen > now() - make_interval(secs => %s)
-            """, (org, q.get("window_s", 300)))}
+            """, (org, window))}
             for g in ev.recovered_groups(prev, measured, alive):
                 measured[g] = (ev.OK, 0.0)
         if q["check"] in ev.PROBLEM_ONLY_CHECKS:
@@ -377,7 +378,7 @@ async def measure(conn, m: dict, prev: dict[str, ev.PrevState], detail: dict | N
             # aucune, c'est l'état normal, affiché OK (groupe « * ») plutôt que « sans données ».
             any_alive = await fetch_one(conn, """
                 SELECT 1 AS up FROM hosts WHERE org_id = %s AND last_seen > now() - make_interval(secs => %s) LIMIT 1
-            """, (org, q.get("window_s", 300)))
+            """, (org, window))
             if any_alive:
                 measured.setdefault("*", (ev.OK, 0.0))
 

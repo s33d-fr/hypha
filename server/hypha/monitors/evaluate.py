@@ -60,6 +60,15 @@ def worst_check_status(statuses: list[int]) -> int:
     return max(statuses, key=lambda s: rank.get(s, 1))
 
 
+# L'agent ne répète un contrôle resté OK que toutes les 2 min (contrat § 3.4) : sous ce plancher, un
+# groupe sain paraîtrait muet entre deux envois.
+MIN_CHECK_WINDOW_S = 300
+
+
+def check_window(query: dict) -> int:
+    return max(query.get("window_s") or 0, MIN_CHECK_WINDOW_S)
+
+
 def synthetic_window(no_data_s: int, interval_s: int | None) -> int:
     """Fenêtre de lecture des résultats d'un test synthétique : au moins deux passages et une minute.
 

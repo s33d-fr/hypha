@@ -21,7 +21,7 @@ func (a *Agent) postResults(series []model.Series, checks []model.Check) {
 		a.postSeries(series)
 	}
 	if len(checks) > 0 {
-		a.sender.Post(sender.RouteChecks, map[string]any{"checks": checks}, nil)
+		a.post(sender.RouteChecks, map[string]any{"checks": checks})
 	}
 }
 

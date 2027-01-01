@@ -186,3 +186,8 @@ def test_thresholds_below_comparator():
     with pytest.raises(ValueError):
         normalize_monitor({**BASE, "query": dict(BASE["query"], comparator="<"),
                            "thresholds": {"critical": 10, "warning": 5}})
+
+
+def test_check_window_never_shorter_than_the_agent_repeat():
+    """Un contrôle resté OK n'arrive que toutes les 2 min : une fenêtre de 60 s le croirait muet."""
+    assert [ev.check_window(q) for q in ({}, {"window_s": 60}, {"window_s": 300}, {"window_s": 5400})] == [300, 300, 300, 5400]
