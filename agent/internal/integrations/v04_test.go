@@ -345,6 +345,14 @@ func TestTimerCalendarGap(t *testing.T) {
 	if st, _ := timerCheckDue(tp, due, time.Date(2026, 11, 18, 7, 45, 0, 0, time.UTC)); st != model.CheckWarn {
 		t.Fatal("deux passages manqués non signalés")
 	}
+	// RandomizedDelaySec : systemd tire l'heure au sort, le retard se juge au bout de ce délai.
+	tp.delay = parseSystemdSpan("12h")
+	if st, msg := timerCheckDue(tp, due, time.Date(2026, 11, 18, 19, 0, 0, 0, time.UTC)); st != model.CheckOK {
+		t.Fatalf("passage tiré au sort vu en retard : %s", msg)
+	}
+	if st, _ := timerCheckDue(tp, due, time.Date(2026, 11, 18, 19, 45, 0, 0, time.UTC)); st != model.CheckWarn {
+		t.Fatal("retard au-delà du tirage au sort non signalé")
+	}
 	if !secondElapseUTC("Next elapse: never\n").IsZero() {
 		t.Fatal("sortie sans passage")
 	}

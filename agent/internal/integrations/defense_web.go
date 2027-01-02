@@ -9,7 +9,9 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -34,7 +36,8 @@ import (
 // Contrôle defense.web : avertissement si une adresse dépasse le seuil dans la fenêtre. Mesures :
 // defense.web.probes (par type, depuis le relevé précédent), defense.web.lines, defense.web.bytes,
 // defense.web.skipped, defense.web.files, defense.web.offenders. Événements : un par adresse et par
-// heure au plus, avec trois requêtes en exemple.
+// heure au plus, avec trois requêtes en exemple et leur code de réponse ; une requête servie (2xx)
+// prend la première place.
 
 //go:embed defense_data/restricted-files.data
 var crsRestrictedFiles string
@@ -56,7 +59,35 @@ func webMatchers() (*acMatcher, *acMatcher) {
 	return webRestricted, webOSFiles
 }
 
-// dataLines : entrées d'un fichier .data du CRS (ni commentaires ni lignes vides), en minuscules.
+// webCommonDirs : dossiers du CRS dont le nom est un mot courant d'une adresse ordinaire
+// (« /api/services/openvpn/history »). Hors des deux listes : commonDir les cherche à part.
+var webCommonDirs = []string{"openvpn/", "perl/", "wg-clients/"}
+
+var webSystemParents = map[string]bool{"etc": true, "lib": true, "local": true, "opt": true, "root": true, "config": true, ".config": true}
+
+// commonDir : un de ces dossiers ouvre la chaîne ou la valeur d'un paramètre, ou suit un dossier du système.
+func commonDir(s string) bool {
+	for _, d := range webCommonDirs {
+		for from := 0; ; {
+			i := strings.Index(s[from:], d)
+			if i < 0 {
+				break
+			}
+			i += from
+			from = i + len(d)
+			before, slash := strings.CutSuffix(s[:i], "/")
+			if before == "" || strings.HasSuffix(before, "=") {
+				return true
+			}
+			if slash && webSystemParents[before[strings.LastIndexAny(before, "/=")+1:]] {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// dataLines : entrées d'un fichier .data du CRS (ni commentaires, ni lignes vides, ni webCommonDirs), en minuscules.
 func dataLines(s string) []string {
 	var out []string
 	for _, l := range strings.Split(s, "\n") {
@@ -64,7 +95,9 @@ func dataLines(s string) []string {
 		if l == "" || strings.HasPrefix(l, "#") {
 			continue
 		}
-		out = append(out, strings.ToLower(l))
+		if l = strings.ToLower(l); !slices.Contains(webCommonDirs, l) {
+			out = append(out, l)
+		}
 	}
 	return out
 }
@@ -84,6 +117,7 @@ type webSrc struct {
 	mins    map[int64]int
 	kinds   map[string]bool
 	samples []string
+	served  bool // un exemple porte une réponse 2xx
 }
 
 type webWatch struct {
@@ -317,7 +351,7 @@ func (w *webWatch) readFile(p string, first bool, budget int64, now time.Time, c
 
 // inspect lit une ligne d'accès ; compte le sondage s'il y en a un.
 func (w *webWatch) inspect(line string, minute int64, cnt *webCounts) {
-	addr, target, ok := parseAccessLine(line)
+	addr, target, code, ok := parseAccessLine(line)
 	if !ok {
 		return
 	}
@@ -341,39 +375,52 @@ func (w *webWatch) inspect(line string, minute int64, cnt *webCounts) {
 	}
 	s.mins[minute]++
 	s.kinds[kind] = true
-	if len(s.samples) < 3 {
-		s.samples = append(s.samples, model.Truncate(target, 120))
+	sample := model.Truncate(target, 120)
+	if code != "" {
+		sample += " (" + code + ")"
+	}
+	switch {
+	case strings.HasPrefix(code, "2") && !s.served:
+		s.served = true
+		s.samples = append([]string{sample}, s.samples[:min(len(s.samples), 2)]...)
+	case len(s.samples) < 3:
+		s.samples = append(s.samples, sample)
 	}
 }
 
-// parseAccessLine : adresse du client et cible de la requête d'une ligne common / combined, avec
-// ou sans « vhost:port » en tête (vhost_combined d'Apache).
-func parseAccessLine(line string) (addr, target string, ok bool) {
+// parseAccessLine : adresse du client, cible de la requête et code de réponse (« » s'il n'est pas lisible)
+// d'une ligne common / combined, avec ou sans « vhost:port » en tête (vhost_combined d'Apache).
+func parseAccessLine(line string) (addr, target, code string, ok bool) {
 	q := strings.IndexByte(line, '"')
 	if q < 0 {
-		return "", "", false
+		return "", "", "", false
 	}
 	head := strings.Fields(line[:q])
 	if len(head) == 0 {
-		return "", "", false
+		return "", "", "", false
 	}
 	addr = head[0]
 	if net.ParseIP(addr) == nil && len(head) > 1 && net.ParseIP(head[1]) != nil {
 		addr = head[1]
 	}
 	if net.ParseIP(addr) == nil {
-		return "", "", false
+		return "", "", "", false
 	}
 	rest := line[q+1:]
 	end := strings.IndexByte(rest, '"')
 	if end < 0 {
-		return "", "", false
+		return "", "", "", false
 	}
 	req := strings.Fields(rest[:end])
 	if len(req) < 2 {
-		return "", "", false
+		return "", "", "", false
 	}
-	return addr, req[1], true
+	if f := strings.Fields(rest[end+1:]); len(f) > 0 && len(f[0]) == 3 {
+		if n, err := strconv.Atoi(f[0]); err == nil && n >= 100 {
+			code = f[0]
+		}
+	}
+	return addr, req[1], code, true
 }
 
 // probeKind : type de sondage d'une cible de requête, ou « ».
@@ -398,10 +445,10 @@ func probeKind(target string) string {
 		path = path[:i]
 	}
 	restricted, osFiles := webMatchers()
-	if restricted.match(path) {
+	if restricted.match(path) || commonDir(path) {
 		return webKindSensitive
 	}
-	if osFiles.match(dec) {
+	if osFiles.match(dec) || commonDir(dec) {
 		return webKindOS
 	}
 	return ""

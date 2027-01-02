@@ -40,6 +40,7 @@ type timerProps struct {
 	lastTrigger            int64 // µs depuis l'époque, 0 = jamais
 	calendar, monotonic    string
 	unitResult, unitActive string
+	delay                  time.Duration // RandomizedDelaySec : systemd retarde chaque passage d'autant au plus
 }
 
 // parseShowBlocks lit la sortie de « systemctl show » de plusieurs unités (blocs séparés par
@@ -137,7 +138,7 @@ func timerCheck(t timerProps, period time.Duration, now time.Time) (int, i18n.Ms
 	msg := i18n.F("dernier passage il y a %s", ago.Round(time.Minute))
 	if period > 0 {
 		msg = i18n.F("dernier passage il y a %s (période %s)", ago.Round(time.Minute), period)
-		if ago > 2*period+10*time.Minute {
+		if ago > 2*period+t.delay+10*time.Minute {
 			return model.CheckWarn, i18n.F("n'a pas tourné depuis deux périodes : %s", msg)
 		}
 	}
@@ -179,7 +180,7 @@ func (s *SystemdTimers) collect(ctx context.Context, now time.Time, _ *model.Ser
 	// Dernier passage : LastTriggerUSec en secondes Unix (--timestamp=unix, systemd ≥ 251) ;
 	// sinon, durée monotone depuis le démarrage (« 22h 43min 13.2s ») ajoutée à la date de
 	// démarrage.
-	props := []string{"Id", "ActiveState", "Unit", "LastTriggerUSec", "LastTriggerUSecMonotonic", "TimersCalendar", "TimersMonotonic"}
+	props := []string{"Id", "ActiveState", "Unit", "LastTriggerUSec", "LastTriggerUSecMonotonic", "TimersCalendar", "TimersMonotonic", "RandomizedDelayUSec"}
 	base := []string{"show", "--no-pager", "--property=" + strings.Join(props, ",")}
 	tout, err := runTool(ctx, 10*time.Second, sc, append(append(append([]string{}, base...), "--timestamp=unix", "--"), timers...)...)
 	if err != nil {
@@ -192,7 +193,8 @@ func (s *SystemdTimers) collect(ctx context.Context, now time.Time, _ *model.Ser
 	var list []timerProps
 	var units []string
 	for _, m := range parseShowBlocks(string(tout)) {
-		t := timerProps{id: m["Id"], active: m["ActiveState"], unit: m["Unit"], calendar: m["TimersCalendar"], monotonic: m["TimersMonotonic"]}
+		t := timerProps{id: m["Id"], active: m["ActiveState"], unit: m["Unit"], calendar: m["TimersCalendar"], monotonic: m["TimersMonotonic"],
+			delay: parseSystemdSpan(m["RandomizedDelayUSec"])}
 		t.lastTrigger = lastTrigger(m["LastTriggerUSec"], m["LastTriggerUSecMonotonic"], boot)
 		list = append(list, t)
 		units = append(units, t.unit)
@@ -254,12 +256,13 @@ func lastTrigger(real, mono string, boot uint64) int64 {
 }
 
 // timerCheckDue : timer à calendrier dont le deuxième passage prévu après le dernier
-// déclenchement est connu ; WARN dix minutes après ce passage s'il n'a pas eu lieu.
+// déclenchement est connu ; WARN dix minutes après ce passage, tirage au sort compris, s'il n'a pas eu lieu.
 func timerCheckDue(t timerProps, due time.Time, now time.Time) (int, i18n.Msg) {
 	st, msg := timerCheck(t, 0, now)
 	if st != model.CheckOK || t.lastTrigger == 0 {
 		return st, msg
 	}
+	due = due.Add(t.delay)
 	if now.After(due.Add(10 * time.Minute)) {
 		return model.CheckWarn, i18n.F("n'a pas tourné depuis deux passages prévus : %s, deuxième passage attendu le %s",
 			msg, due.Local().Format("02/01 15:04"))

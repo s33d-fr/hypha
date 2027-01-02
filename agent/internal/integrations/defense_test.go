@@ -1000,6 +1000,16 @@ func TestProbeKind(t *testing.T) {
 		"/entreprise/dupont-502240534":   "",
 		"/assets/app.js?v=12":            "",
 		"/static/css/environment.css":    "",
+		"/api/services/openvpn/history":  "",
+		"/docs/perl/intro":               "",
+		"/api/batch?paths=%2Fapi%2Fservices%2Fws03%2Fhistory%3Flimit%3D120%2C%2Fapi%2Fservices%2Fopenvpn%2Fhistory%3Flimit%3D120": "",
+		"/openvpn/client.ovpn":           webKindSensitive,
+		"/etc/openvpn/server.conf":       webKindSensitive,
+		"/x?f=/etc/openvpn/server.conf":  webKindOS,
+		"/x?f=openvpn/server.conf":       webKindOS,
+		"/x?f=%2Fopenvpn%2Fserver.conf":  webKindOS,
+		"/app/.openvpn/client":           webKindSensitive,
+		"/api/services/openvpn/../.env":  webKindTraversal,
 	} {
 		if got := probeKind(target); got != want {
 			t.Errorf("%s : %q, attendu %q", target, got, want)
@@ -1013,9 +1023,12 @@ func TestParseAccessLine(t *testing.T) {
 		`site.example:443 2001:db8::7 - - [02/Dec/2026:20:05:59 +0100] "POST /a?b=1 HTTP/2.0" 200 12 "-" "x"`: {"2001:db8::7", "/a?b=1"},
 		`192.0.2.1 - - [02/Dec/2026:20:05:59 +0100] "-" 408 0 "-" "-"`:                                        {"", ""},
 	} {
-		a, tg, _ := parseAccessLine(line)
+		a, tg, code, _ := parseAccessLine(line)
 		if a != want[0] || tg != want[1] {
 			t.Errorf("%q : %q %q", line, a, tg)
+		}
+		if want[0] != "" && len(code) != 3 {
+			t.Errorf("%q : code %q", line, code)
 		}
 	}
 }
@@ -1059,6 +1072,17 @@ func TestWebWatch(t *testing.T) {
 	evs := sink.take()
 	if len(evs) != 1 || !strings.Contains(evs[0].Text.String(), "/.git/HEAD") {
 		t.Fatalf("événement : %+v", evs)
+	}
+	// Une requête servie passe en tête des exemples ; une ligne sans code lisible reste comptée.
+	f, _ = os.OpenFile(log, os.O_APPEND|os.O_WRONLY, 0)
+	_, _ = f.WriteString("\n")
+	for _, p := range [][2]string{{"/.env", "404"}, {"/.git/config", "-"}, {"/.git/HEAD", "403"}, {"/.aws/credentials", "200"}, {"/wp-config.php", "404"}} {
+		_, _ = f.WriteString(`198.51.100.67 - - [x] "GET ` + p[0] + ` HTTP/1.1" ` + p[1] + ` 1 "-" "-"` + "\n")
+	}
+	f.Close()
+	collect()
+	if evs = sink.take(); len(evs) != 1 || !strings.Contains(evs[0].Text.String(), "/.aws/credentials (200) ; /.env (404) ; /.git/config.") {
+		t.Fatalf("exemples : %+v", evs)
 	}
 	// Rotation : nouveau fichier lu depuis son début.
 	_ = os.Rename(log, log+".1")
